@@ -34,9 +34,9 @@
               "speaker_label": "Goldin",
               "emotion_direction": "Flustered",
               "portrait_emotion": "base",
-              "text": "My lord, there's wet paper stuck to the throne again.",
+              "text": "My lord, there is wet paper stuck to the throne again.",
               "id": "V130R_JOIN_RIVER_FROG_001",
-              "line": "[Goldin|Flustered]: My lord, there's wet paper stuck to the throne again."
+              "line": "[Goldin|Flustered]: My lord, there is wet paper stuck to the throne again."
             },
             {
               "speaker_id": "CHR_PONGDANG",
@@ -70,36 +70,36 @@
               "speaker_label": "Bati",
               "emotion_direction": "Dry",
               "portrait_emotion": "dry",
-              "text": "Before rent, look at this royal notice to fill the waterway.",
+              "text": "Before rent, consider this royal notice to fill the waterway.",
               "id": "V130R_JOIN_RIVER_FROG_005",
-              "line": "[Bati|Dry]: Before rent, look at this royal notice to fill the waterway."
+              "line": "[Bati|Dry]: Before rent, consider this royal notice to fill the waterway."
             },
             {
               "speaker_id": "CHR_PONGDANG",
               "speaker_label": "Pongdang",
               "emotion_direction": "Determined",
               "portrait_emotion": "determined",
-              "text": "They want to dump dirt in my pond, you know. I wouldn't even take them as tenants.",
+              "text": "They want to dump dirt in my pond, you know. I would not even take them as tenants.",
               "id": "V130R_JOIN_RIVER_FROG_006",
-              "line": "[Pongdang|Determined]: They want to dump dirt in my pond, you know. I wouldn't even take them as tenants."
+              "line": "[Pongdang|Determined]: They want to dump dirt in my pond, you know. I would not even take them as tenants."
             },
             {
               "speaker_id": "CHR_DARKLORD_PLAYER",
               "speaker_label": "Demon Lord",
               "emotion_direction": "Boastful",
               "portrait_emotion": "proud",
-              "text": "Fine! My royal might shall protect every last drop!",
+              "text": "Then every drop shall enjoy the protection of my majesty!",
               "id": "V130R_JOIN_RIVER_FROG_007",
-              "line": "[Demon Lord|Boastful]: Fine! My royal might shall protect every last drop!"
+              "line": "[Demon Lord|Boastful]: Then every drop shall enjoy the protection of my majesty!"
             },
             {
               "speaker_id": "CHR_PONGDANG",
               "speaker_label": "Pongdang",
               "emotion_direction": "Deadpan",
               "portrait_emotion": "base",
-              "text": "Then lift your cloak, please. You're mopping my living room, you know.",
+              "text": "Then lift your cloak, please. You are mopping my living room, you know.",
               "id": "V130R_JOIN_RIVER_FROG_008",
-              "line": "[Pongdang|Deadpan]: Then lift your cloak, please. You're mopping my living room, you know."
+              "line": "[Pongdang|Deadpan]: Then lift your cloak, please. You are mopping my living room, you know."
             }
           ]
         },

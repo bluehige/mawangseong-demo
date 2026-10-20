@@ -61,9 +61,9 @@
               "speaker_label": "噗咚",
               "emotion_direction": "坚决",
               "portrait_emotion": "determined",
-              "text": "那就算租客吧。房租我用守桥来抵呢。",
+              "text": "那就算租客吧。租金用守桥来付，就是这么回事呢。",
               "id": "V130R_JOIN_RIVER_FROG_004",
-              "line": "[噗咚|坚决]: 那就算租客吧。房租我用守桥来抵呢。"
+              "line": "[噗咚|坚决]: 那就算租客吧。租金用守桥来付，就是这么回事呢。"
             },
             {
               "speaker_id": "CHR_BATI",
@@ -79,18 +79,18 @@
               "speaker_label": "噗咚",
               "emotion_direction": "坚定",
               "portrait_emotion": "determined",
-              "text": "这是要往我池塘里倒土呢。他们连租客都别想当呢。",
+              "text": "这是要往我池塘里倒土呢。那边连租客都当不了呢。",
               "id": "V130R_JOIN_RIVER_FROG_006",
-              "line": "[噗咚|坚定]: 这是要往我池塘里倒土呢。他们连租客都别想当呢。"
+              "line": "[噗咚|坚定]: 这是要往我池塘里倒土呢。那边连租客都当不了呢。"
             },
             {
               "speaker_id": "CHR_DARKLORD_PLAYER",
               "speaker_label": "魔王",
               "emotion_direction": "逞强",
               "portrait_emotion": "proud",
-              "text": "好！本王威严之下，连一滴池水都会护住！",
+              "text": "好！本王的威严将保护池塘里的每一滴水！",
               "id": "V130R_JOIN_RIVER_FROG_007",
-              "line": "[魔王|逞强]: 好！本王威严之下，连一滴池水都会护住！"
+              "line": "[魔王|逞强]: 好！本王的威严将保护池塘里的每一滴水！"
             },
             {
               "speaker_id": "CHR_PONGDANG",
