@@ -262,7 +262,7 @@
           "id": "STORY_D15_COMBAT_01_001",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "방패병 막았어요! 하지만 셀렌이 뒤에서 들어와요!",
+          "text_ko": "방패병 막았어요! 근데 뒤로 셀렌이 들어와요!",
           "emotion_direction": "집중",
           "portrait_emotion": "happy",
           "source_line": 1122
@@ -271,7 +271,7 @@
           "id": "STORY_D15_COMBAT_01_002",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "중간 도둑을 먼저 확인하십시오. 보스만 보면 금고가 빕니다.",
+          "text_ko": "중간 도둑부터 잡으십시오. 보스만 보면 금고가 먼저 빕니다.",
           "emotion_direction": "침착함",
           "portrait_emotion": "stern",
           "source_line": 1123

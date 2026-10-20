@@ -35,7 +35,7 @@
           "id": "STORY_D13_MANAGEMENT_003",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "안 들어오면 밖에서 기다리라고 하지 뭐.",
+          "text_ko": "문틀에 끼면 밖에서 기다리라 하지 뭐.",
           "emotion_direction": "신남",
           "portrait_emotion": "eager",
           "source_line": 924
@@ -108,7 +108,7 @@
           "id": "STORY_D13_MANAGEMENT_011",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "그리고 저 방패, 생각보다 불 잘 받을 것 같은데.",
+          "text_ko": "게다가 저 큰 문짝, 불은 아주 잘 붙겠는데?",
           "emotion_direction": "부드러움",
           "portrait_emotion": "proud",
           "source_line": 932
@@ -139,7 +139,7 @@
           "id": "STORY_D13_PRECOMBAT_001",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "방패병 하나가 전열을 오래 묶고 조사관이 뒤를 읽습니다. 후반 도둑까지 시선을 남겨두십시오.",
+          "text_ko": "방패병 하나가 앞을 오래 묶고 조사관이 뒤를 읽습니다. 후반 도둑까지 눈을 남겨 두십시오.",
           "emotion_direction": "전술적",
           "portrait_emotion": "stern",
           "source_line": 937
@@ -272,7 +272,7 @@
           "id": "STORY_D13_COMBAT_01_002",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "붙잡는 것만으로 충분합니다. 혼자 쓰러뜨리려 하지 마십시오.",
+          "text_ko": "붙잡기만 하면 됩니다. 혼자 쓰러뜨릴 필요는 없습니다.",
           "emotion_direction": "침착함",
           "portrait_emotion": "stern",
           "source_line": 953
@@ -281,7 +281,7 @@
           "id": "STORY_D13_COMBAT_01_003",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "푸딩이 묶었어. 옆면을 태울게.",
+          "text_ko": "푸딩이 묶었어. 옆구리 구울게.",
           "emotion_direction": "집중",
           "portrait_emotion": "cast",
           "source_line": 954
@@ -290,7 +290,7 @@
           "id": "STORY_D13_COMBAT_01_004",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "그리고 뒤에 숨은 조사관은 내가 맡는다!",
+          "text_ko": "그럼 뒤에 숨은 조사관은 내 차지다!",
           "emotion_direction": "기세등등",
           "portrait_emotion": "eager",
           "source_line": 955
@@ -417,7 +417,7 @@
           "id": "STORY_D13_RESULT_WIN_001",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "방패병 대응 완료. 속도보다 버티는 시간을 우선하는 병과입니다.",
+          "text_ko": "방패병 대응 완료. 속도보다 버티는 게 우선인 병과입니다.",
           "emotion_direction": "평가",
           "portrait_emotion": "stern",
           "source_line": 967
@@ -435,7 +435,7 @@
           "id": "STORY_D13_RESULT_WIN_003",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "천천히 망가뜨리는 적이 가장 비쌉니다.",
+          "text_ko": "천천히 부수는 적이 제일 비싸거든요.",
           "emotion_direction": "씁쓸함",
           "portrait_emotion": "accounting",
           "source_line": 969
@@ -471,7 +471,7 @@
           "id": "STORY_D13_RESULT_WIN_007",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "다음에는 직접 보고서에 써달라고 부탁해요.",
+          "text_ko": "다음엔 보고서에 직접 쓰게 해달라고 해요.",
           "emotion_direction": "웃음",
           "portrait_emotion": "happy",
           "source_line": 973
@@ -508,7 +508,7 @@
           "id": "STORY_D13_RESULT_WIN_011",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "두 번째 승급은 아직 보류하겠습니다. 대신 성 자체를 키울 준비가 필요합니다.",
+          "text_ko": "두 번째 승급은 잠시 미루죠. 다음엔 성 자체를 넓힐 준비부터 해야 합니다.",
           "emotion_direction": "보고",
           "portrait_emotion": "stern",
           "source_line": 977
@@ -517,7 +517,7 @@
           "id": "STORY_D13_RESULT_WIN_012",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "내일부터는 무서운 이야기를 하겠습니다. 성 업그레이드 비용 이야기입니다.",
+          "text_ko": "내일은 정말 무서운 이야기를 하겠습니다. 성 업그레이드 비용입니다.",
           "emotion_direction": "장부를 펼치며",
           "portrait_emotion": "accounting",
           "source_line": 978

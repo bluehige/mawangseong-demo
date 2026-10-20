@@ -17,7 +17,7 @@
           "id": "STORY_D25_MANAGEMENT_001",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "마왕, 다시 승부합시다. 이번에는 서로 준비한 전부로.",
+          "text_ko": "마왕, 다시 붙어 봅시다. 이번엔 서로 가진 전부로.",
           "emotion_direction": "진지",
           "portrait_emotion": "determined",
           "source_line": 1945
@@ -35,7 +35,7 @@
           "id": "STORY_D25_MANAGEMENT_003",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "길은 외웠습니다. 그리고 지난번처럼 기술 이름만 크게 외치지도 않을 겁니다.",
+          "text_ko": "길은 외웠습니다. 지난번처럼 기술 이름만 크게 외치지도 않을 겁니다.",
           "emotion_direction": "민망",
           "portrait_emotion": "determined",
           "source_line": 1947
@@ -44,7 +44,7 @@
           "id": "STORY_D25_MANAGEMENT_004",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "그건 조금 아쉬운데. 꽤 재미있었거든.",
+          "text_ko": "그건 좀 아쉬운데. 꽤 재밌었거든.",
           "emotion_direction": "장난",
           "portrait_emotion": "eager",
           "source_line": 1948
@@ -53,7 +53,7 @@
           "id": "STORY_D25_MANAGEMENT_005",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "오늘은 외친 뒤에 실제로 돌진합니다.",
+          "text_ko": "오늘은 외치고 진짜로 돌진합니다.",
           "emotion_direction": "당당",
           "portrait_emotion": "determined",
           "source_line": 1949
@@ -71,7 +71,7 @@
           "id": "STORY_D25_MANAGEMENT_007",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "레온은 선발대 뒤에 진입합니다. 돌진으로 전열을 뚫은 뒤 ‘용기의 외침’으로 후속대를 강화합니다.",
+          "text_ko": "레온은 선발대 뒤로 들어옵니다. 돌진으로 전열을 뚫고 ‘용기의 외침’으로 후속대를 강화합니다.",
           "emotion_direction": "설명",
           "portrait_emotion": "tutorial",
           "source_line": 1951
@@ -89,7 +89,7 @@
           "id": "STORY_D25_MANAGEMENT_009",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "그때가 가장 확실한 집중 공격 기회입니다.",
+          "text_ko": "그때가 집중 공격하기 제일 좋은 때입니다.",
           "emotion_direction": "고개끄덕",
           "portrait_emotion": "stern",
           "source_line": 1953
@@ -134,7 +134,7 @@
           "id": "STORY_D25_MANAGEMENT_014",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "좋습니다. 저도 오늘은 왕좌 앞까지 천천히 물러서지 않겠습니다.",
+          "text_ko": "좋습니다. 저도 오늘은 왕좌 앞까지 한 발도 안 물러섭니다.",
           "emotion_direction": "웃음",
           "portrait_emotion": "determined",
           "source_line": 1958
@@ -156,7 +156,7 @@
           "id": "STORY_D25_PRECOMBAT_001",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "레온이 거의 도착했습니다. 돌진 경로의 전열을 보강하십시오.",
+          "text_ko": "레온이 거의 왔습니다. 돌진 길목의 전열을 보강하십시오.",
           "emotion_direction": "경고",
           "portrait_emotion": "stern",
           "source_line": 1962
@@ -174,7 +174,7 @@
           "id": "STORY_D25_PRECOMBAT_003",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "받아 볼게. 첫날보다 내가 얼마나 단단해졌는지 보여 줄래.",
+          "text_ko": "받아 볼게. 첫날보다 얼마나 단단해졌는지 보여 줄게.",
           "emotion_direction": "결심",
           "portrait_emotion": "brave",
           "source_line": 1964
@@ -334,7 +334,7 @@
           "id": "STORY_D25_COMBAT_01_004",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "우리도 외치자! 다들… 더 세게 해!",
+          "text_ko": "우리도 외치자! 다들… 더 세게 쳐!",
           "emotion_direction": "아이디어",
           "portrait_emotion": "eager",
           "source_line": 1983
@@ -377,7 +377,7 @@
           "id": "STORY_D25_COMBAT_02_003",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "외침에 끌려가지 마. 레온을 전열에서 떼어 놓는다.",
+          "text_ko": "외침에 휘둘리지 마. 레온을 전열에서 떼어 내.",
           "emotion_direction": "명령",
           "portrait_emotion": "command",
           "source_line": 1986
@@ -524,7 +524,7 @@
           "id": "STORY_D25_COMBAT_05_002",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "공병 뒤로 조사관도 따라붙습니다. 레온에게 시선이 쏠려 기록을 내주지 마십시오.",
+          "text_ko": "공병 뒤에 조사관도 붙었습니다. 레온만 보다 기록까지 털리지 마십시오.",
           "emotion_direction": "경고",
           "portrait_emotion": "stern",
           "source_line": 1997
@@ -533,7 +533,7 @@
           "id": "STORY_D25_COMBAT_05_003",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "핀은 레온을 묶으면서 조사관 길도 닫아. 마지막까지 셋을 따로 본다!",
+          "text_ko": "핀은 레온을 묶으면서 조사관 길도 닫아. 끝까지 셋 다 따로 본다!",
           "emotion_direction": "명령",
           "portrait_emotion": "command",
           "source_line": 1998
@@ -607,7 +607,7 @@
           "id": "STORY_D25_RESULT_WIN_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "첫날엔 입구에서 길을 잃었지. 많이 왔어.",
+          "text_ko": "첫날엔 입구에서 길을 잃더니. 많이 컸네.",
           "emotion_direction": "숨고름",
           "portrait_emotion": "serious",
           "source_line": 2006
@@ -661,7 +661,7 @@
           "id": "STORY_D25_RESULT_WIN_008",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "오늘은 세어 보니 한 번에 돌아왔네.",
+          "text_ko": "세어 보니 오늘은 한 번에 왔네.",
           "emotion_direction": "미소",
           "portrait_emotion": "proud",
           "source_line": 2012
@@ -670,7 +670,7 @@
           "id": "STORY_D25_RESULT_WIN_009",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "시설 피해는 지금 계산하겠습니다. 레온, 문짝 수리비는 결과와 별도로 청구합니다.",
+          "text_ko": "시설 피해는 바로 계산하겠습니다. 레온, 문짝 수리비는 승패와 별개로 청구합니다.",
           "emotion_direction": "장부확인",
           "portrait_emotion": "accounting",
           "source_line": 2013
@@ -742,7 +742,7 @@
           "id": "STORY_D25_RESULT_WIN_017",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "왕국이 더는 이곳을 장난스러운 소굴로 분류하지 않습니다.",
+          "text_ko": "왕국이 더는 이곳을 장난 소굴로 보지 않습니다.",
           "emotion_direction": "예고",
           "portrait_emotion": "stern",
           "source_line": 2021

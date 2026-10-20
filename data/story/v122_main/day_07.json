@@ -165,7 +165,7 @@
           "id": "STORY_D07_PRECOMBAT_002",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "가능은 합니다. 미래의 마왕님께서 현재의 마왕님에게 돈을 보내 주시면 됩니다.",
+          "text_ko": "되긴 합니다. 미래의 마왕님께서 지금의 마왕님께 돈을 보내 주시면요.",
           "emotion_direction": "건조",
           "portrait_emotion": "accounting",
           "source_line": 500
@@ -201,7 +201,7 @@
           "id": "STORY_D07_PRECOMBAT_006",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "정답은 없습니다. 오늘 배치와 앞으로의 운영에 맞는 시설을 고르십시오.",
+          "text_ko": "정답은 없습니다. 오늘 배치와 앞으로의 운영에 맞는 걸 고르십시오.",
           "emotion_direction": "차분",
           "portrait_emotion": "stern",
           "source_line": 504
@@ -210,7 +210,7 @@
           "id": "STORY_D07_PRECOMBAT_007",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "좋아. 완벽한 성은 나중에 만들고, 오늘 필요한 성부터 만든다.",
+          "text_ko": "좋아. 완벽한 성은 나중에 짓고, 오늘 필요한 성부터 짓는다.",
           "emotion_direction": "결단",
           "portrait_emotion": "command",
           "source_line": 505
@@ -219,7 +219,7 @@
           "id": "STORY_D07_PRECOMBAT_008",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "처음으로 예산 안에서 나온 마왕다운 말씀입니다. 기록해 두겠습니다.",
+          "text_ko": "처음으로 예산 안에서 나온 마왕다운 말씀입니다. 적어 두겠습니다.",
           "emotion_direction": "조금 흡족",
           "portrait_emotion": "relieved",
           "source_line": 506
@@ -323,7 +323,7 @@
           "id": "STORY_D07_COMBAT_02_004",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "방어선 안정. 선택한 시설이 제대로 기능하고 있습니다.",
+          "text_ko": "방어선은 안정적입니다. 강화한 시설도 제 몫을 하네요.",
           "emotion_direction": "인정",
           "portrait_emotion": "stern",
           "source_line": 517
@@ -363,7 +363,7 @@
           "id": "STORY_D07_RESULT_WIN_003",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "투자 비용은 컸지만 수리비 예상치가 내려갔습니다. 장기적으로는 이익입니다.",
+          "text_ko": "목돈은 들었지만 앞으론 수리비가 줄어듭니다. 길게 보면 남는 장사죠.",
           "emotion_direction": "계산",
           "portrait_emotion": "accounting",
           "source_line": 523
@@ -408,7 +408,7 @@
           "id": "STORY_D07_RESULT_WIN_008",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "내일은 푸딩·곱·핀의 성장 징후를 점검하겠습니다. 로로의 정찰 보고도 도착할 예정입니다.",
+          "text_ko": "내일은 푸딩·곱·핀이 얼마나 컸는지 살피겠습니다. 로로의 정찰 보고도 들어올 겁니다.",
           "emotion_direction": "예고",
           "portrait_emotion": "stern",
           "source_line": 528

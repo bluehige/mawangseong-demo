@@ -61,9 +61,9 @@
               "speaker_label": "噗咚",
               "emotion_direction": "坚决",
               "portrait_emotion": "determined",
-              "text": "那就算租客吧。租金用守桥来付，就是这么回事呢。",
+              "text": "那我当租客吧，拿守桥抵房租呢。",
               "id": "V130R_JOIN_RIVER_FROG_004",
-              "line": "[噗咚|坚决]: 那就算租客吧。租金用守桥来付，就是这么回事呢。"
+              "line": "[噗咚|坚决]: 那我当租客吧，拿守桥抵房租呢。"
             },
             {
               "speaker_id": "CHR_BATI",
@@ -10642,9 +10642,9 @@
               "speaker_label": "魔王",
               "emotion_direction": "温柔",
               "portrait_emotion": "base",
-              "text": "你的下一个咒式比墙钱优先。这次一起看。",
+              "text": "先看咒式，墙钱以后再说。一起看吧。",
               "id": "V130R_BOND_IMP_2_003",
-              "line": "[魔王|温柔]: 你的下一个咒式比墙钱优先。这次一起看。"
+              "line": "[魔王|温柔]: 先看咒式，墙钱以后再说。一起看吧。"
             },
             {
               "speaker_id": "CHR_PYNN",
@@ -11468,9 +11468,9 @@
               "speaker_label": "魔王",
               "emotion_direction": "慌张",
               "portrait_emotion": "flustered",
-              "text": "披风灰没了。比面对面打招呼，本王还听得明白。",
+              "text": "披风的灰没了。这比打招呼说得还明白。",
               "id": "V130R_BOND_UNDER_BED_SHADOW_1_003",
-              "line": "[魔王|慌张]: 披风灰没了。比面对面打招呼，本王还听得明白。"
+              "line": "[魔王|慌张]: 披风的灰没了。这比打招呼说得还明白。"
             },
             {
               "speaker_id": "CHR_SHH",
@@ -13120,9 +13120,9 @@
               "speaker_label": "魔王",
               "emotion_direction": "温柔",
               "portrait_emotion": "base",
-              "text": "水滴节拍好，本王知道。下次先看看睡着的家人的节拍。",
+              "text": "水滴节拍好，本王知道。下次先看看家人睡没睡。",
               "id": "V130R_BOND_WAR_DRUMMER_2_003",
-              "line": "[魔王|温柔]: 水滴节拍好，本王知道。下次先看看睡着的家人的节拍。"
+              "line": "[魔王|温柔]: 水滴节拍好，本王知道。下次先看看家人睡没睡。"
             },
             {
               "speaker_id": "CHR_DUDUM",
@@ -13238,9 +13238,9 @@
               "speaker_label": "魔王",
               "emotion_direction": "温柔",
               "portrait_emotion": "base",
-              "text": "你叫蜡诺诺小月亮，那边也不那么抖了。",
+              "text": "叫蜡诺诺小月亮后，你也不那么抖了。",
               "id": "V130R_BOND_MOON_TRACKER_1_003",
-              "line": "[魔王|温柔]: 你叫蜡诺诺小月亮，那边也不那么抖了。"
+              "line": "[魔王|温柔]: 叫蜡诺诺小月亮后，你也不那么抖了。"
             },
             {
               "speaker_id": "CHR_LUMI",
@@ -14014,9 +14014,9 @@
               "speaker_label": "托克托克",
               "emotion_direction": "开心",
               "portrait_emotion": "happy",
-              "text": "没坏，也可以有手来。托克托克。",
+              "text": "没坏也能来擦擦。托克托克。",
               "id": "V130R_BOND_ARMORED_BEETLE_2_004",
-              "line": "[托克托克|开心]: 没坏，也可以有手来。托克托克。"
+              "line": "[托克托克|开心]: 没坏也能来擦擦。托克托克。"
             }
           ]
         },

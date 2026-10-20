@@ -445,7 +445,7 @@
           "id": "STORY_D24_COMBAT_04_002",
           "speaker_id": "CHR_INVESTIGATOR_IRIS",
           "speaker_label": "아이리스",
-          "text_ko": "기존 지도와 실제 대응 불일치. 마왕군이 의도적으로 전열 위치를 변경했습니다.",
+          "text_ko": "지도랑 실제 대응이 다릅니다. 마왕군이 일부러 전열 위치를 바꿨습니다.",
           "emotion_direction": "분석",
           "portrait_emotion": "inquisitive",
           "source_line": 1916
@@ -528,7 +528,7 @@
           "id": "STORY_D24_RESULT_WIN_003",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "내 위치에는 별 세 개 그려 줘.",
+          "text_ko": "내 자리엔 별 세 개 그려 줘.",
           "emotion_direction": "신남",
           "portrait_emotion": "eager",
           "source_line": 1925
@@ -546,7 +546,7 @@
           "id": "STORY_D24_RESULT_WIN_005",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "수정된 기록까지 받았습니다. 내일 정오, 정식으로 재도전하겠습니다.",
+          "text_ko": "고친 기록까지 다 받았습니다. 내일 정오, 정식으로 재도전합니다.",
           "emotion_direction": "전언",
           "portrait_emotion": "determined",
           "source_line": 1927
@@ -564,7 +564,7 @@
           "id": "STORY_D24_RESULT_WIN_007",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "실제 돌진과 용기의 외침을 전술로 연결합니다. 기술 이름만 외치던 견습이 아닙니다.",
+          "text_ko": "실제 돌진과 용기의 외침을 전술로 엮습니다. 기술 이름만 외치던 견습이 아닙니다.",
           "emotion_direction": "진지",
           "portrait_emotion": "stern",
           "source_line": 1929
@@ -591,7 +591,7 @@
           "id": "STORY_D24_RESULT_WIN_010",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "레온은 이제 우스운 침입자가 아니다. 내 성의 끝까지 올 자격이 있는 라이벌이다.",
+          "text_ko": "레온은 이제 우스운 침입자가 아니다. 내 성의 끝까지 올 만한 라이벌이다.",
           "emotion_direction": "진지",
           "portrait_emotion": "serious",
           "source_line": 1932

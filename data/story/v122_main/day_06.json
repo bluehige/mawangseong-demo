@@ -53,7 +53,7 @@
           "id": "STORY_D06_MANAGEMENT_005",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "마왕님, 숨긴 위치까지 설명하실 필요는 없었습니다.",
+          "text_ko": "마왕님, 숨긴 곳까지 알려 주실 필요는 없었습니다.",
           "emotion_direction": "건조",
           "portrait_emotion": "dry",
           "source_line": 417
@@ -278,7 +278,7 @@
           "id": "STORY_D06_COMBAT_02_002",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "진행 상황을 실시간으로 보고하지 말고 발부터 움직여.",
+          "text_ko": "입으로 생중계하지 말고 발부터 움직여.",
           "emotion_direction": "놀림",
           "portrait_emotion": "proud",
           "source_line": 440
@@ -296,7 +296,7 @@
           "id": "STORY_D06_COMBAT_02_004",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "네가 자꾸 시험하러 오니까 말이지. 다음엔 만점 받을 준비를 해라.",
+          "text_ko": "네가 자꾸 시험하러 오니까 말이지. 다음엔 만점 줄 준비나 해라.",
           "emotion_direction": "진심 섞인 자랑",
           "portrait_emotion": "proud",
           "source_line": 442

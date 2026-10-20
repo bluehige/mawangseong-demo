@@ -80,7 +80,7 @@
           "id": "STORY_D08_MANAGEMENT_008",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "농담처럼 보여도 실제 성장 징후가 맞습니다. 셋 모두 다음 역할로 넘어갈 준비를 시작했습니다.",
+          "text_ko": "장난 같아도 확실히 자랐다는 뜻입니다. 셋 다 다음 역할을 맡을 준비를 시작했습니다.",
           "emotion_direction": "차분",
           "portrait_emotion": "stern",
           "source_line": 564
@@ -354,7 +354,7 @@
           "id": "STORY_D08_RESULT_WIN_008",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "과장할 필요가 없을지도 모릅니다. 왕국이 정식 조사관 아이리스를 보내고 있습니다.",
+          "text_ko": "부풀릴 필요도 없겠습니다. 왕국이 정식 조사관 아이리스를 보내고 있거든요.",
           "emotion_direction": "예고",
           "portrait_emotion": "stern",
           "source_line": 597

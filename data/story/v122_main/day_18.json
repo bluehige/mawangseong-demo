@@ -510,7 +510,7 @@
           "id": "STORY_D18_COMBAT_03_003",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "밀어주지 마. 저 상태가 제일 방어하기 편해.",
+          "text_ko": "밀어 주지 마! 걸려 있어야 굽기 제일 편해.",
           "emotion_direction": "흥미",
           "portrait_emotion": "proud",
           "source_line": 1414,
@@ -559,7 +559,7 @@
           "id": "STORY_D18_RESULT_WIN_001",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "선택한 적 역할에 맞춰 수비 조합을 바꾸며 봉쇄선을 돌파했습니다.",
+          "text_ko": "남겨 둔 적 역할에 맞춰 수비를 바꿔 봉쇄선을 뚫었습니다.",
           "emotion_direction": "평가",
           "portrait_emotion": "stern",
           "source_line": 1419
@@ -568,7 +568,7 @@
           "id": "STORY_D18_RESULT_WIN_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "적을 줄이는 것보다 어떤 적을 남길지 고르는 게 더 어렵네.",
+          "text_ko": "적을 줄이는 것보다 누굴 남길지 고르는 게 더 어렵네.",
           "emotion_direction": "피곤함",
           "portrait_emotion": "serious",
           "source_line": 1420
@@ -577,7 +577,7 @@
           "id": "STORY_D18_RESULT_WIN_003",
           "speaker_id": "CHR_THIEF_NIA",
           "speaker_label": "니아",
-          "text_ko": "그걸 알면 이제 초보는 아니지. 도둑도 항상 제일 비싼 물건만 훔치진 않거든.",
+          "text_ko": "그걸 알면 이제 초보는 아니지. 도둑도 늘 제일 비싼 것만 털진 않거든.",
           "emotion_direction": "인정",
           "portrait_emotion": "teasing",
           "source_line": 1421
@@ -613,7 +613,7 @@
           "id": "STORY_D18_RESULT_WIN_007",
           "speaker_id": "CHR_THIEF_NIA",
           "speaker_label": "니아",
-          "text_ko": "감사는 됐어. 나도 왕국이 내 길을 자기들 것처럼 쓰는 꼴이 싫었을 뿐이야.",
+          "text_ko": "감사는 됐어. 왕국이 내 길을 자기들 길처럼 쓰는 꼴이 싫었을 뿐이야.",
           "emotion_direction": "어색함",
           "portrait_emotion": "teasing",
           "source_line": 1425
@@ -622,7 +622,7 @@
           "id": "STORY_D18_RESULT_WIN_008",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "이유가 뭐든 오늘은 네 정보 덕분에 지켰어. 그건 기억할게.",
+          "text_ko": "이유가 뭐든 오늘은 네 정보 덕분에 지켰어. 기억해 두마.",
           "emotion_direction": "진심",
           "portrait_emotion": "serious",
           "source_line": 1426
@@ -649,7 +649,7 @@
           "id": "STORY_D18_RESULT_WIN_011",
           "speaker_id": "CHR_ROLO",
           "speaker_label": "로로",
-          "text_ko": "봉쇄대가 후퇴하면서 명령서 하나를 잃어버렸어. 문제는 원본을 우리가 주웠다는 거야.",
+          "text_ko": "봉쇄대가 물러나면서 명령서 하나를 흘렸어. 문제는 우리가 주운 게 원본이야.",
           "emotion_direction": "경계",
           "portrait_emotion": "mischief",
           "source_line": 1429
@@ -658,7 +658,7 @@
           "id": "STORY_D18_RESULT_WIN_012",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "그렇다면 내일은 그 종이를 되찾으러 올 겁니다.",
+          "text_ko": "그럼 내일은 그 종이를 되찾으러 올 겁니다.",
           "emotion_direction": "불길함",
           "portrait_emotion": "stern",
           "source_line": 1430

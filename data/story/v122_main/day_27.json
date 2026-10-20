@@ -219,7 +219,7 @@
           "id": "STORY_D27_PRECOMBAT_008",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "비싸다는 건 중요하다는 뜻을 숫자로 번역한 겁니다.",
+          "text_ko": "비싸다는 건, 중요하다는 말을 숫자로 한 겁니다.",
           "emotion_direction": "당당",
           "portrait_emotion": "accounting",
           "source_line": 2134
@@ -228,7 +228,7 @@
           "id": "STORY_D27_PRECOMBAT_009",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "오늘만큼은 논리가 맞습니다.",
+          "text_ko": "오늘만은 맞는 말입니다.",
           "emotion_direction": "건조",
           "portrait_emotion": "dry",
           "source_line": 2135
@@ -463,7 +463,7 @@
           "id": "STORY_D27_COMBAT_04_003",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "여기 방패가 하나 더 늘었는데 아무도 놀라지 않네!",
+          "text_ko": "여기 방패 하나 더 왔는데 아무도 안 놀라네!",
           "emotion_direction": "힘겨움",
           "portrait_emotion": "happy",
           "source_line": 2157
@@ -497,7 +497,7 @@
           "id": "STORY_D27_COMBAT_05_001",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "그건 좀 멋있는 말이었다!",
+          "text_ko": "방금 그 말 좀 멋있었다!",
           "emotion_direction": "웃음",
           "portrait_emotion": "happy",
           "source_line": 2159

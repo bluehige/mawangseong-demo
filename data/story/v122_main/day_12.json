@@ -434,7 +434,7 @@
           "id": "STORY_D12_RESULT_WIN_001",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "첫 승급 운용은 성공입니다. 선택한 역할이 전투 안에서 분명히 작동했습니다.",
+          "text_ko": "첫 승급 운용은 성공입니다. 선택한 역할이 전투에서 확실히 통했습니다.",
           "emotion_direction": "평가",
           "portrait_emotion": "stern",
           "source_line": 875
@@ -443,7 +443,7 @@
           "id": "STORY_D12_RESULT_WIN_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "생각보다 다들 서운해하지 않아서 다행이다.",
+          "text_ko": "생각보다 다들 안 서운해해서 다행이군.",
           "emotion_direction": "안도",
           "portrait_emotion": "soft",
           "source_line": 876
@@ -551,7 +551,7 @@
           "id": "STORY_D12_RESULT_WIN_011",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "간식 한 개와 훈련 두 배라면 비용 대비 효율은 좋습니다.",
+          "text_ko": "간식 하나로 훈련 두 배라니, 남는 장사군요.",
           "emotion_direction": "계산적",
           "portrait_emotion": "accounting",
           "source_line": 891
@@ -560,7 +560,7 @@
           "id": "STORY_D12_RESULT_WIN_012",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "오늘 먼저 간 한 명도, 뒤에서 자리를 지킨 둘도 다 잘했다.",
+          "text_ko": "오늘 먼저 나선 한 명도, 뒤를 지킨 둘도 다 잘했다.",
           "emotion_direction": "따뜻함",
           "portrait_emotion": "soft",
           "source_line": 892

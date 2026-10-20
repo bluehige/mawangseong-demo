@@ -35,7 +35,7 @@
           "id": "STORY_D10_MANAGEMENT_003",
           "speaker_id": "CHR_ROLO",
           "speaker_label": "로로",
-          "text_ko": "처음엔 한 글자 틀렸는데 제가 몰래 고쳤습니다. 글씨체가 좀 다르긴 합니다.",
+          "text_ko": "한 글자가 틀려서 제가 몰래 고쳤습니다. 그 한 글자만 제 필체긴 합니다.",
           "emotion_direction": "머뭇",
           "portrait_emotion": "mischief",
           "source_line": 685
@@ -44,7 +44,7 @@
           "id": "STORY_D10_MANAGEMENT_004",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "현상금 액수는 아직 작습니다. 이름 칸이 현상금 칸보다 긴 상태입니다.",
+          "text_ko": "현상금 액수는 아직 작습니다. 이름 칸이 현상금 칸보다 더 깁니다.",
           "emotion_direction": "확인",
           "portrait_emotion": "accounting",
           "source_line": 686
@@ -71,7 +71,7 @@
           "id": "STORY_D10_MANAGEMENT_007",
           "speaker_id": "CHR_INVESTIGATOR_IRIS",
           "speaker_label": "아이리스",
-          "text_ko": "보고 내용은 정확했습니다. 오늘은 실제 방어력을 최종 확인하겠습니다.",
+          "text_ko": "제 보고는 정확했습니다. 오늘은 실제 방어력을 최종 확인하겠습니다.",
           "emotion_direction": "멀리서 차분",
           "portrait_emotion": "inquisitive",
           "source_line": 689
@@ -251,7 +251,7 @@
           "id": "STORY_D10_COMBAT_02_002",
           "speaker_id": "CHR_THIEF_NIA",
           "speaker_label": "니아",
-          "text_ko": "정답은 애초에 남의 성에 안 들어가는 거야.",
+          "text_ko": "정답은 애초에 남의 성에 안 들어오는 거야.",
           "emotion_direction": "화면 밖 웃음",
           "portrait_emotion": "offscreen",
           "source_line": 710
@@ -260,7 +260,7 @@
           "id": "STORY_D10_COMBAT_02_003",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "놀려도 소용없다! 이번엔 마왕의 왕좌 앞까지 반드시 간다!",
+          "text_ko": "놀려도 소용없다! 이번엔 마왕의 왕좌 앞까지 꼭 간다!",
           "emotion_direction": "다시 결의",
           "portrait_emotion": "determined",
           "source_line": 711
@@ -269,7 +269,7 @@
           "id": "STORY_D10_COMBAT_02_004",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "와라, 레온. 네가 공부한 만큼 우리도 자랐다. 오늘은 누가 더 많이 배웠는지 확인하자!",
+          "text_ko": "와라, 레온. 네가 외우는 동안 우리도 자랐다. 누가 더 배웠나 시험해 보자!",
           "emotion_direction": "진심",
           "portrait_emotion": "serious",
           "source_line": 712
@@ -291,7 +291,7 @@
           "id": "STORY_D10_RESULT_WIN_001",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "또 졌네. 분명 지도를 외웠는데, 너희 움직임은 지도에 없었어.",
+          "text_ko": "또 졌네. 지도는 다 외웠는데, 너희 움직임은 지도에 없었어.",
           "emotion_direction": "숨을 고르며",
           "portrait_emotion": "determined",
           "source_line": 716
@@ -300,7 +300,7 @@
           "id": "STORY_D10_RESULT_WIN_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "성은 방으로만 서 있는 게 아니다. 안에서 움직이는 녀석들이 성을 만드는 거다.",
+          "text_ko": "성은 방으로만 서는 게 아니다. 안에서 뛰는 녀석들이 성을 만드는 거지.",
           "emotion_direction": "뿌듯",
           "portrait_emotion": "proud",
           "source_line": 717
@@ -327,7 +327,7 @@
           "id": "STORY_D10_RESULT_WIN_005",
           "speaker_id": "CHR_INVESTIGATOR_IRIS",
           "speaker_label": "아이리스",
-          "text_ko": "길드 보고를 수정하겠습니다. 이곳은 임시 소굴이 아니라 성장 중인 마왕성입니다.",
+          "text_ko": "길드 보고서를 고치겠습니다. 여긴 임시 소굴이 아닌 자라나는 마왕성입니다.",
           "emotion_direction": "인정",
           "portrait_emotion": "inquisitive",
           "source_line": 720
@@ -345,7 +345,7 @@
           "id": "STORY_D10_RESULT_WIN_007",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "대신 공식 경고문, 조사 비용, 등록 심사 같은 단어들이 장부로 달려오고 있습니다.",
+          "text_ko": "대신 공식 경고문, 조사 비용, 등록 심사가 제 장부로 달려오고 있죠.",
           "emotion_direction": "걱정",
           "portrait_emotion": "panic",
           "source_line": 722
@@ -354,7 +354,7 @@
           "id": "STORY_D10_RESULT_WIN_008",
           "speaker_id": "CHR_ROLO",
           "speaker_label": "로로",
-          "text_ko": "방금 전령을 봤습니다! 왕국 인장이 찍힌 경고문이 내일 아침 도착합니다!",
+          "text_ko": "방금 전령을 봤습니다! 왕국 인장 찍힌 경고문이 내일 아침 도착합니다!",
           "emotion_direction": "예고",
           "portrait_emotion": "mischief",
           "source_line": 723
