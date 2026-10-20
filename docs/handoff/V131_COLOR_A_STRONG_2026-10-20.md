@@ -9,6 +9,7 @@
 - 시작 tuple: main `f048a2b2c870b30c878d56ffab7061e1bb0cd9e5`, origin/main `0ac9fdc7f1a5f3d2e8cc23ca2ec771873094c53b`, v1.2.5 `f757ffa9f9e962158f2123856c8568a3163ecb6c`.
 - main/origin 불일치·원격 최신성 미확정. main 정책/CURRENT·0146a를 읽었다. fetch/push/main/태그/PR/Steam 조작 없음.
 - WORKSTREAM_ID: `V131_COLOR_A_STRONG_20261020`. 영어 로컬 커밋만.
+- 종료 시 로컬 main/origin/main은 모두 `d0e9436ff030ac2b3df330d0f4b9e6cdd0532b67`로 갱신돼 있었다. reflog는 `Synchronize main after PR #110 merge`와 `fetch origin: fast-forward`를 표시한다. 본 세션에서 실행한 동기화가 아니며 정책 AGENTS 차이는 없다. 지정 제품 브랜치/기준 SHA를 유지했고 원격을 직접 조회하지 않았다.
 
 ## 2. 이번 세션 목표
 사용자 10/20 15:04 **A 강화** 결정에 따라 0146a B의 낮은 채도/밝기·깊은 그림자에 렌더 보정으로 접근한다. 원본 그림 보존·기본 ON·3언어 OFF 옵션·실제 EXE/4분할/DAY27/FPS까지 구현했다. 이전 A 기본 OFF/방식 선택 대기를 대체한다. B 후보 제품 연결·출시·전체 캠페인·다른 작업은 제외한다.
