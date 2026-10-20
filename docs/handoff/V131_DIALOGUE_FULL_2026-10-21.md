@@ -2,7 +2,7 @@
 
 **사용자 확인 대기.**
 
-처리 3159/10508개, 장 묶음 적용 21개. Codex 대사 작성·수정 0자.
+처리 3390/10508개, 장 묶음 적용 22개. Codex 대사 작성·수정 0자.
 0160d 지침·좋은 예/나쁜 예·캐릭터 성격표를 그대로 사용했다. 파일럿 동결 원문을 기준으로 아르곤 응답 문자열을 직접 적용한다.
 
 ## 1. 메타데이터
@@ -22,12 +22,12 @@
 
 | 언어 | 대상 | 처리 | 변경 | 원문 유지 | 변경률 |
 |---|---:|---:|---:|---:|---:|
-| ko | 3508 | 1053 | 132 | 921 | 12.54% |
-| en | 3500 | 1053 | 151 | 902 | 14.34% |
-| zh_CN | 3500 | 1053 | 168 | 885 | 15.95% |
+| ko | 3508 | 1130 | 136 | 994 | 12.04% |
+| en | 3500 | 1130 | 161 | 969 | 14.25% |
+| zh_CN | 3500 | 1130 | 175 | 955 | 15.49% |
 
-- 호출 260회 / 입력 6,154,475 / 출력 212,844 / thinking 0 토큰.
-- 추정 비용 $14.437390. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
+- 호출 278회 / 입력 6,603,294 / 출력 229,935 / thinking 0 토큰.
+- 추정 비용 $15.505938. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
 
 ## 4. 변경 파일
 
@@ -57,7 +57,7 @@
 
 ## 8. 다음 작업
 
-남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
+남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
 전체 적용 후 0121b 3언어×해상도×배율, 대화 소유권·DAY1~30 headless, 실제 EXE 6장 확인.
 헤드의 별도 병합 지시 전까지 사용자 확인 대기.
 
@@ -2431,3 +2431,171 @@
 - `셀렌의 현장 지휘 저지: 공병 실패를 보완한 왕국 선발대의 진군 체계를 끊었다. (day21_selen_rally_stopped)` (zh_CN)
   - 원문: 阻止瑟伦现场指挥：切断了王国先遣队为弥补工兵失败而建立的进军体系。(day21_selen_rally_stopped)
   - 아르곤: 阻止瑟伦现场指挥：切断了王国先遣队为弥补工兵失败而建立的进军体系。(day21_selen_rally_stopped)
+
+### STORY_D22_COMBAT_01
+
+- `STORY_D22_COMBAT_01_001` (ko)
+  - 원문: 조사관이 곧 들어옵니다. 기록을 완성하기 전에 끊으십시오.
+  - 아르곤: 조사관이 곧 들어옵니다. 기록을 완성하기 전에 끊으십시오.
+- `STORY_D22_COMBAT_01_002` (ko)
+  - 원문: 전열 이동 확인. 후방 시설 대응이 늦어질 가능성 높음.
+  - 아르곤: 전열 이동 확인. 후방 시설 대응이 늦어질 가능성 높음.
+- `STORY_D22_COMBAT_01_003` (ko)
+  - 원문: 그 계산에 내가 갑자기 네 쪽으로 뛰는 건 들어 있어?
+  - 아르곤: 그 계산에 내가 갑자기 네 쪽으로 뛰는 건 들어 있어?
+
+### STORY_D22_COMBAT_02
+
+- `STORY_D22_COMBAT_02_001` (ko)
+  - 원문: 더 나빠졌는데.
+  - 아르곤: 더 나빠졌는데.
+- `STORY_D22_COMBAT_02_002` (ko)
+  - 원문: 잡을 확률 말고 사고 칠 확률인가 봐.
+  - 아르곤: 잡을 확률 말고 사고 칠 확률인가 봐.
+- `STORY_D22_COMBAT_02_003` (ko)
+  - 원문: 곱은 조사관. 핀은 공병 경로. 푸딩은 탐험대를 묶어.
+  - 아르곤: 곱은 조사관. 핀은 공병 경로. 푸딩은 탐험대를 묶어.
+
+### STORY_D22_COMBAT_03
+
+- `STORY_D22_COMBAT_03_001` (ko)
+  - 원문: 활성 시설 확인. 무력화 장치 설치 시작.
+  - 아르곤: 활성 시설 확인. 무력화 장치 설치 시작.
+- `STORY_D22_COMBAT_03_002` (ko)
+  - 원문: 설치 위치 보였어. 장치부터 부술게.
+  - 아르곤: 설치 위치 보였어. 장치부터 부술게.
+- `STORY_D22_COMBAT_03_003` (ko)
+  - 원문: 시설을 멈추면 수익도 멈춥니다. 핀에게 오늘만큼은 탄약 제한을 해제하겠습니다.
+  - 아르곤: 시설을 멈추면 수익도 멈춥니다. 핀에게 오늘만큼은 탄약 제한을 해제하겠습니다.
+
+### STORY_D22_COMBAT_04
+
+- `STORY_D22_COMBAT_04_001` (ko)
+  - 원문: 마음속에 있었습니다.
+  - 아르곤: 마음속에 있었습니다.
+- `STORY_D22_COMBAT_04_002` (ko)
+  - 원문: 공병 뒤로 늦은 탐험가가 하나 더 합류합니다. 도둑은 그 다음에 보물실로 향합니다.
+  - 아르곤: 공병 뒤로 늦은 탐험가가 하나 더 붙고, 도둑은 그 틈에 보물실로 갑니다.
+- `STORY_D22_COMBAT_04_003` (ko)
+  - 원문: 시설 쪽에 병력을 전부 빼지 마. 앞을 비우면 도둑 길까지 열린다.
+  - 아르곤: 시설 쪽에 병력을 전부 빼지 마. 앞을 비우면 도둑 길까지 열린다.
+
+### STORY_D22_COMBAT_05
+
+- `STORY_D22_COMBAT_05_001` (ko)
+  - 원문: 푸딩은 전열 유지. 곱, 조사관 정리되면 후방으로 돌아.
+  - 아르곤: 푸딩은 전열 유지. 곱, 조사관 정리되면 후방으로 돌아.
+- `STORY_D22_COMBAT_05_002` (ko)
+  - 원문: 이번엔 진짜 돌아올게!
+  - 아르곤: 이번엔 진짜 돌아올게!
+- `STORY_D22_COMBAT_05_003` (ko)
+  - 원문: 오늘 두 번째로 믿어 본다!
+  - 아르곤: 오늘 두 번째로 믿어 본다!
+
+### STORY_D22_COMBAT_06
+
+- `STORY_D22_COMBAT_06_001` (ko)
+  - 원문: 후방 배송 갑니다!
+  - 아르곤: 후방 배송 갑니다!
+- `STORY_D22_COMBAT_06_001` (en)
+  - 원문: Express delivery to the rear!
+  - 아르곤: Express delivery to the rear!
+- `STORY_D22_COMBAT_06_001` (zh_CN)
+  - 원문: 后方急送，来了！
+  - 아르곤: 后方急送，来了！
+
+### STORY_D22_MANAGEMENT
+
+- `STORY_D22_MANAGEMENT_001` (ko)
+  - 원문: 큰일이에요! 왕국 쪽에서 우리 교대 시간을 적은 종이를 주웠어요.
+  - 아르곤: 큰일이에요! 왕국 쪽에서 우리 교대 시간을 적은 종이를 주웠어요.
+- `STORY_D22_MANAGEMENT_002` (ko)
+  - 원문: 어디 보자. ‘푸딩, 아침 순찰 뒤 간식.’ 이것까지 적었어?
+  - 아르곤: 어디 보자. ‘푸딩, 아침 순찰 뒤 간식.’ 이것까지 적었어?
+- `STORY_D22_MANAGEMENT_011` (ko)
+  - 원문: 침입자는 원래 초대장을 기다리지 않습니다.
+  - 아르곤: 침입자는 원래 초대장을 기다리지 않습니다.
+
+### STORY_D22_PRECOMBAT
+
+- `STORY_D22_PRECOMBAT_001` (ko)
+  - 원문: 탐험대 뒤로 조사관이 들어오고, 곧 공병이 시설 쪽으로 빠집니다.
+  - 아르곤: 탐험대 뒤로 조사관이 들어오고, 곧 공병이 시설 쪽으로 빠집니다.
+- `STORY_D22_PRECOMBAT_002` (ko)
+  - 원문: 저도 저쪽 정찰표를 만들어 왔어요.
+  - 아르곤: 저도 저쪽 정찰표를 만들어 왔어요.
+- `STORY_D22_PRECOMBAT_011` (ko)
+  - 원문: 저쪽도 우리를 읽고, 우리도 저쪽을 읽네.
+  - 아르곤: 저쪽도 우리를 읽고, 우리도 저쪽을 읽네.
+
+### STORY_D22_RESULT_WIN
+
+- `STORY_D22_RESULT_WIN_001` (ko)
+  - 원문: 기록 회수 실패. 마왕군의 교대 방식이 전투 중 변경됐습니다.
+  - 아르곤: 기록 회수 실패. 마왕군의 교대 방식이 전투 중 변경됐습니다.
+- `STORY_D22_RESULT_WIN_002` (ko)
+  - 원문: 시간표는 훔칠 수 있어도 우리 생각까지 가져가진 못해.
+  - 아르곤: 시간표는 훔칠 수 있어도 우리 생각까지 가져가진 못해.
+- `STORY_D22_RESULT_WIN_011` (ko)
+  - 원문: 언제 들어갔습니까?
+  - 아르곤: 언제 들어갔습니까?
+
+### data/campaign_days.json#/day_22/combat_start_lines
+
+- `28d274cfd3488a61792a895d::ko` (ko)
+  - 원문: 바티: 정찰대가 들어옵니다. 감시초소 예고를 확인하고 공병과 도둑의 갈림길을 지키십시오.
+  - 아르곤: 바티: 정찰대가 들어옵니다. 감시초소 예고를 확인하고 공병과 도둑의 갈림길을 지키십시오.
+- `바티: 정찰대가 들어옵니다. 감시초소 예고를 확인하고 공병과 도둑의 갈림길을 지키십시오.` (en)
+  - 원문: Bati: Scouts incoming. Check the Watch Post's warning and guard the fork between the Sapper's and Thief's routes.
+  - 아르곤: Bati: Scouts incoming. Check the Watch Post's warning and guard the fork between the Sapper's and Thief's routes.
+- `바티: 정찰대가 들어옵니다. 감시초소 예고를 확인하고 공병과 도둑의 갈림길을 지키십시오.` (zh_CN)
+  - 원문: 巴蒂：侦察队正在进入。请确认瞭望哨预告，守住工兵与盗贼路线的岔口。
+  - 아르곤: 巴蒂：侦察队正在进入。请确认瞭望哨预告，守住工兵与盗贼路线的岔口。
+
+### data/campaign_days.json#/day_22/combat_timed_lines/0
+
+- `b5ca6fa3d42fe99cc7960970::ko` (ko)
+  - 원문: 아이리스: 조사관이 5초 뒤 진입합니다. 기록을 완성하기 전에 끊어야 합니다.
+  - 아르곤: 아이리스: 조사관이 5초 뒤 진입합니다. 기록을 완성하기 전에 끊어야 합니다.
+- `아이리스: 조사관이 5초 뒤 진입합니다. 기록을 완성하기 전에 끊어야 합니다.` (en)
+  - 원문: Iris: An Investigator enters in 5s. Stop them before they finish their records.
+  - 아르곤: Iris: An Investigator enters in 5s. Stop them before they finish their records.
+- `아이리스: 조사관이 5초 뒤 진입합니다. 기록을 완성하기 전에 끊어야 합니다.` (zh_CN)
+  - 원문: 艾莉丝：调查官5秒后进入。必须在他完成记录前截住。
+  - 아르곤: 艾莉丝：调查官5秒后进入。必须在他完成记录前截住。
+
+### data/campaign_days.json#/day_22/combat_timed_lines/1
+
+- `391262f9409f0650ea4a64de::ko` (ko)
+  - 원문: 바티: 도둑이 5초 뒤 보물실로 향합니다. 시설 방어 병력을 전부 빼지 마십시오.
+  - 아르곤: 바티: 도둑이 5초 뒤 보물실로 향합니다. 시설 방어 병력을 전부 빼지 마십시오.
+- `바티: 도둑이 5초 뒤 보물실로 향합니다. 시설 방어 병력을 전부 빼지 마십시오.` (en)
+  - 원문: Bati: A Thief heads for the Treasury in 5s. Do not pull every defender away from your facilities.
+  - 아르곤: Bati: A Thief heads for the Treasury in 5s. Do not pull every defender away from your facilities.
+- `바티: 도둑이 5초 뒤 보물실로 향합니다. 시설 방어 병력을 전부 빼지 마십시오.` (zh_CN)
+  - 원문: 巴蒂：盗贼5秒后将前往宝库。请勿抽走所有设施守军。
+  - 아르곤: 巴蒂：盗贼5秒后将前往宝库。请勿抽走所有设施守军。
+
+### data/campaign_days.json#/day_22/management_lines
+
+- `06340709f6310ae6beed6c60::ko` (ko)
+  - 원문: 아이리스: 북쪽 감시탑의 두 번째 봉화는 발견 신호가 아닙니다. 교대 시간을 기록했다는 신호예요.
+  - 아르곤: 아이리스: 북쪽 감시탑의 두 번째 봉화는 발견 신호가 아닙니다. 교대 시간을 기록했다는 신호예요.
+- `aac7f4a3eb51f254b69d22cd::ko` (ko)
+  - 원문: 바티: 조사관은 길을 읽고 공병은 시설을 멈춥니다. 둘이 붙기 전에 어느 쪽부터 끊을지 정하십시오.
+  - 아르곤: 바티: 조사관은 길을 읽고 공병은 시설을 멈춥니다. 둘이 붙기 전에 어느 쪽부터 끊을지 정하십시오.
+- `cfd6c7ca6a2fc9c6c7e4e22e::ko` (ko)
+  - 원문: 바티: 오늘까지 승급 인원은 한 명입니다. 두 번째 승급 심사는 내일 열립니다.
+  - 아르곤: 바티: 오늘까지 승급 인원은 한 명입니다. 두 번째 승급 심사는 내일 열립니다.
+
+### data/campaign_days.json#/day_22/result_lines
+
+- `1dc080cebbe4fec96e196753::ko` (ko)
+  - 원문: 감시탑 정보전 승리: 왕국 정찰대가 마왕성의 교대 시간을 기록하지 못했다. (day22_watchtower_intel_secured)
+  - 아르곤: 감시탑 정보전 승리: 왕국 정찰대가 마왕성의 교대 시간을 기록하지 못했다. (day22_watchtower_intel_secured)
+- `7a6a7d39f5e9f48747dcb1b2::ko` (ko)
+  - 원문: 성장 보고: 두 번째 승급 심사에 필요한 전투 기록이 준비됐다. (day23_second_promotion_preview)
+  - 아르곤: 성장 보고: 두 번째 승급 심사에 필요한 전투 기록이 준비됐다. (day23_second_promotion_preview)
+- `감시탑 정보전 승리: 왕국 정찰대가 마왕성의 교대 시간을 기록하지 못했다. (day22_watchtower_intel_secured)` (en)
+  - 원문: Watchtower Intelligence Victory: Prevented Kingdom scouts from recording the Demon Castle's troop rotation times. (day22_watchtower_intel_secured)
+  - 아르곤: Watchtower Intelligence Victory: Prevented Kingdom scouts from recording the Demon Castle's troop rotation times. (day22_watchtower_intel_secured)

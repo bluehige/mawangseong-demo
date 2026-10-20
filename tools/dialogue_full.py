@@ -301,6 +301,16 @@ def rejected_fragments_0160d():
     raise RuntimeError('0160d rejection guard unavailable')
 
 
+@lru_cache(maxsize=1)
+def bundled_glyphs():
+    from fontTools.ttLib import TTFont
+    glyphs=set()
+    for name in ('NEXON_Maplestory_Light.otf','NEXON_Maplestory_Bold.otf','NotoSansCJKkr-Regular.otf'):
+        font=TTFont(ROOT/'assets/fonts'/name)
+        glyphs.update(font.getBestCmap());font.close()
+    return glyphs
+
+
 def errors(row, text, glossary):
     issues = d.static_errors(row,text,glossary)
     if not isinstance(text,str):return issues
@@ -308,6 +318,8 @@ def errors(row, text, glossary):
     if any(ord(c)<32 and c not in '\n\t\r' for c in text): issues.append('control character')
     if any(unicodedata.category(c)=='Cf' and c not in row['text'] for c in text):issues.append('invisible formatting character inserted')
     if text!=row['text']:
+        unsupported={ord(c) for c in text if c not in row['text'] and c!='\n' and ord(c) not in bundled_glyphs()}
+        if unsupported:issues.append('unsupported bundled glyph: '+','.join(f'U+{c:04X}' for c in sorted(unsupported)))
         rejected=frozen_template()[0]['bad_examples_0160c_editorial_do_not_imitate']
         rejected_strings=[v for v in rejected.values() if isinstance(v,str)]
         if any(s in text for s in rejected_strings): issues.append('rejected editorial phrase')
