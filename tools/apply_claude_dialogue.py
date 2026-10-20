@@ -31,7 +31,7 @@ def read_rows():
 
 
 def inputs():
-    paths = sorted(p for p in INPUT.glob('*.json') if not p.name.endswith('.idx.json') and p.name != 'argon_fix.json')
+    paths = sorted(p for p in INPUT.glob('*.json') if not p.name.endswith('.idx.json') and p.name not in ('argon_fix.json', 'width_fix.json'))
     assert {p.stem for p in paths} == ({f'ko_{i:02}' for i in range(12)} | {f'en_{i:02}' for i in range(26)} | {f'zh_CN_{i:02}' for i in range(8)})
     values, records = {}, []
     for path in paths + [INPUT / 'argon_fix.json']:
@@ -156,10 +156,69 @@ def apply():
     print(json.dumps({'applied_inputs': len(values), 'changed_source_files': len([s for s, h in source_before.items() if digest((ROOT / s).read_bytes()) != h]), 'aliases': len(aliases), 'status_counts': audit['status_counts']}, ensure_ascii=False))
 
 
+def width_fix():
+    assert f.git('branch', '--show-current') == 'codex/v131-text'
+    audit = f.d.read(AUDIT)
+    assert 'width_fix' not in audit, 'Already applied; use verify instead'
+    path = INPUT / 'width_fix.json'
+    values = json.loads(path.read_bytes().decode('utf-8'))
+    assert isinstance(values, dict) and len(values) == 7
+    assert all(isinstance(v, str) for v in values.values())
+    rows, fields = read_rows()
+    by_uid = {r['uid']: r for r in rows}
+    assert all(uid in by_uid and by_uid[uid]['representation'] == 'body' for uid in values)
+    # These seven pointers have no Korean lookup-key aliases to regenerate.
+    manifest = f.d.read(f.OUT / 'manifest.json')
+    assert not any(r.get('alias_ko_uid') in values for r in manifest)
+    bodies = {r['key']: r for r in rows if r['representation'] == 'body'}
+    changed_keys = {by_uid[uid]['key'] for uid in values}
+    documents, scripts = {}, {}
+    edits = collections.defaultdict(dict)
+    before_rows = []
+    for row in rows:
+        body = row if row['representation'] == 'body' else bodies[row['key'].removesuffix('::mirror')]
+        if body['key'] not in changed_keys:
+            continue
+        prior = row['selected']
+        assert source_value(row, documents, scripts).encode('utf-8') == prior.encode('utf-8'), row['uid']
+        before_rows.append(dict(row))
+        value = values[body['uid']]
+        if row['representation'] == 'transcript_mirror':
+            original_body = body['original']
+            assert row['original'].endswith(original_body)
+            prefix = row['original'][:-len(original_body)] if original_body else row['original']
+            value = prefix + value
+        row.update(selected=value, provenance='claude_width_fix', status='reviewed_changed', call_index='')
+        row['selected_chars'] = str(len(value))
+        row['changed'] = str(row['original'] != value)
+        row['sha256_utf8'] = f.sha(value)
+        row['body_sha256_utf8'] = f.sha(values[body['uid']])
+        assert not row['source_file'].endswith('.gd')
+        edits[row['source_file']][row['pointer']] = (prior, value)
+    for source, changes in edits.items():
+        f.write_values(source, changes)
+    with f.COMPARISON.open('w', encoding='utf-8', newline='') as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(rows)
+    audit['width_fix'] = {'path': path.relative_to(ROOT).as_posix(), 'sha256': digest(path.read_bytes()),
+                          'values': values, 'before_rows': before_rows, 'base_sha': f.git('rev-parse', 'HEAD'),
+                          'provenance': 'claude_width_fix'}
+    f.save(AUDIT, audit)
+    print(json.dumps({'width_fix_inputs': len(values), 'synchronized_rows': len(before_rows), 'source_files': len(edits),
+                      'input_sha256': audit['width_fix']['sha256']}, ensure_ascii=False))
+
+
 def verify():
     audit = f.d.read(AUDIT)
     values, records = inputs()
     assert records == audit['inputs'], 'Input bytes changed after application'
+    width_record = audit.get('width_fix')
+    if width_record:
+        raw = (ROOT / width_record['path']).read_bytes()
+        assert digest(raw) == width_record['sha256'], 'Width-fix input bytes changed after application'
+        assert json.loads(raw.decode('utf-8')) == width_record['values']
+        values.update(width_record['values'])
     rows, _ = read_rows()
     bodies = {r['key']: r for r in rows if r['representation'] == 'body'}
     before = {r['uid']: r for r in audit['before_rows']}
@@ -188,6 +247,9 @@ def verify():
             body = bodies[body_key]
             prefix = old[:-len(body['original'])] if body['original'] else old
             assert new == prefix + body['selected'], uid
+        if width_record and (uid in width_record['values'] or
+                             (row['representation'] == 'transcript_mirror' and body['uid'] in width_record['values'])):
+            assert row['provenance'] == 'claude_width_fix', uid
         problems = []
         if len(new) > len(old):
             problems.append('character_count_exceeds_original')
@@ -240,9 +302,11 @@ def verify():
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('phase', choices=['apply', 'verify'])
+    parser.add_argument('phase', choices=['apply', 'width-fix', 'verify'])
     args = parser.parse_args()
     if args.phase == 'apply':
         apply()
+    elif args.phase == 'width-fix':
+        width_fix()
     else:
         raise SystemExit(verify())

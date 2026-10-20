@@ -89,7 +89,7 @@
           "id": "STORY_D25_MANAGEMENT_009",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "그때가 집중 공격하기 제일 좋은 때입니다.",
+          "text_ko": "그때가 집중 공격하기 딱 좋습니다.",
           "emotion_direction": "고개끄덕",
           "portrait_emotion": "stern",
           "source_line": 1953
@@ -607,7 +607,7 @@
           "id": "STORY_D25_RESULT_WIN_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "첫날엔 입구에서 길을 잃더니. 많이 컸네.",
+          "text_ko": "첫날엔 입구에서 헤맸지. 많이 컸네.",
           "emotion_direction": "숨고름",
           "portrait_emotion": "serious",
           "source_line": 2006
@@ -670,7 +670,7 @@
           "id": "STORY_D25_RESULT_WIN_009",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "시설 피해는 바로 계산하겠습니다. 레온, 문짝 수리비는 승패와 별개로 청구합니다.",
+          "text_ko": "시설 피해는 바로 계산하겠습니다. 레온, 문짝 수리비는 따로 청구합니다.",
           "emotion_direction": "장부확인",
           "portrait_emotion": "accounting",
           "source_line": 2013

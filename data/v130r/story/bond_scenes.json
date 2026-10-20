@@ -4128,9 +4128,9 @@
           "speaker_label": "마왕",
           "emotion_direction": "다정",
           "portrait_emotion": "base",
-          "text": "초청장이 나보다 먼저 자리에 앉았군.",
+          "text": "초청장이 나보다 먼저 왔군.",
           "id": "V130R_BOND_BAT_COURIER_1_003",
-          "line": "[마왕|다정]: 초청장이 나보다 먼저 자리에 앉았군."
+          "line": "[마왕|다정]: 초청장이 나보다 먼저 왔군."
         },
         {
           "speaker_id": "CHR_POPO",
