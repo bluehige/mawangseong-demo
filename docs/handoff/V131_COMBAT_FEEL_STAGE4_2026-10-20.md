@@ -66,7 +66,7 @@
 | 실제 EXE 전/후·Computer Use F6 재생 | 양쪽 부팅·실전 재생·별도 대표 장면·정상 종료 | `tmp/v131_feel/stage4/exe-before.json`, `exe-after.json` |
 | DAY30 FPS | 전60.2376 / 후60.1623, p95 전17.146 / 후17.167ms, 실제 적 최대9·17종 | `tmp/v131_feel/stage4/fps-comparison.json` |
 | Python 컴파일·알파 불변·Git 공백 | PASS | 실행기 py_compile, alpha_cleanup.json, git diff --check |
-| 지정 저장소 정책 검사 | 종료 문서 커밋 뒤 지정 명령으로 확인 예정 | `tmp/v131_feel/stage4/repository-policy.log` |
+| `tools/ci/ValidateRepositoryPolicy.ps1 -BaseRef codex/v130-final -HeadRef codex/v131` | **PASS·출처 오류0**,242 final files/28 commits 검사. 최종 문서 커밋 뒤 같은 명령 재확인 | `tmp/v131_feel/stage4/repository-policy.log` |
 
 ### 타이밍
 
@@ -128,7 +128,7 @@
 
 - 시작 clean. 제품/자산/도구/직접 검사만 명시적으로 스테이징해 영어 로컬 커밋, 이후 본 인계/CURRENT만 별도 문서 커밋한다. 최종 SHA는 `git log -1`로 확인한다.
 - 모든 사용자 저장 원본 불변. 테스트 저장·설정·성능 자료는 격리 프로필 전용이다.
-- 제품17경로 커밋과 출처 버전 형식만 정정한 커밋 완료. 현재 종료 문서만 변경 중이다. 무관 UID126개 정리·자체 UID3개 보존, Godot/EXE 종료0개 확인.
+- 제품17경로 커밋과 출처 버전 형식만 정정한 커밋 완료. 이후에는 종료 문서만 커밋했다. 무관 UID126개 정리·자체 UID3개 보존, 작업트리 clean·Godot/EXE 종료0개 확인. 원격 push 없음.
 
 ## 10. 종료 체크리스트
 
@@ -136,4 +136,4 @@
 - [x] 원본·정확한 프롬프트·SOURCE.md·알파 전후 감사.
 - [x] 직접155·관련2,000·전후 시간373개씩 검증.
 - [x] 실제 EXE 전후·FPS·GIF 최종 수집.
-- [ ] 지정 정책 출처 오류0·영어 로컬 커밋·문서 갱신·clean·Godot0.
+- [x] 지정 정책 출처 오류0·영어 로컬 커밋·문서 갱신·clean·Godot0.
