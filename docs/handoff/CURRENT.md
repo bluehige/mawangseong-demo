@@ -1,3 +1,13 @@
+## 2026-10-21 V131 스프라이트 재제작 배치2 / PARTIAL · 적14종 완성 / 2종2줄 인계
+
+[배치2 제작·검증·제약 인계](V131_REDRAW_BATCH2_2026-10-21.md), [원작/바이블16종 묶음](../../tmp/v131_redraw/batch/batch2/bibles-review.png), [로컬 검토 안내](../../tmp/v131_redraw/batch/batch2/REVIEW.md), [비활성 프로필 초안](../../assets/source/imagegen/v131_redraw_batch2/profile-draft.json). `codex/v131-art`에서 로컬 v131 최신108b8c53을482077d5로 먼저 병합했다. 아트·도구·검증 SHA `7c6e0e7b4a940e56855f778acc5047c25b55872d`. 원본244장·줄 후보228개 중190줄/884프레임 통과, 적14종 양방향 완성·후보시트30장/840프레임. 기존 라이브 JSON 유지, 신규 연결0·Godot0·v131 worktree 수정0. 연결은0147d다.
+
+미달은 explorer SE attack(높이19.8675%>12%)과 royal_scout SE skill(몸체에서20px 넘게 떨어진 조각), 각각 초기1+재생성3회 소진이다. 두 종의 NE 시트만 보관하고 incomplete_profiles의 등록 적격을 false로 뒀다. 장부 SE공격 몸체 축소는 첫 후보를 영구 미채택하고 attempt2를 확대 확인해 해결했다. SOURCE16종·관련12테스트·원본244해시/알파·초안/시트 검증 PASS, 발 오차·셀 경계·저알파 잡음0. 직접열람14장/모두960px 이하. 실제 게임·전체 회귀/플레이/별도 전체 검수는 미실행이다.
+
+영어 로컬 커밋만, push/fetch/PR/태그/main/Steam0, 원격 최신성 미확정. 기존 font import·배치1 찍찍단 미커밋 원본 등51파일 해시 보존. 이번 배치 새 원본은 모두 커밋했다. **다음: 헤드 검토·0147d 연결 검증, 배치3 적17종과 이번 미달2줄. 기존 배치1 미달3종4줄은 별도 이월이며 재시도하지 않았다.**
+
+---
+
 ## 2026-10-21 V131 스프라이트 재제작 배치1 / PARTIAL · 18종 완성 / 3종4줄 인계
 
 [배치1 제작·검증·제약 인계](V131_REDRAW_BATCH1_2026-10-21.md), [원작/바이블 묶음](../../tmp/v131_redraw/batch/batch1/bibles-review.png), [로컬 검토 안내](../../tmp/v131_redraw/batch/batch1/REVIEW.md), [비활성 프로필 초안](../../assets/source/imagegen/v131_redraw_batch1/profile-draft.json). `codex/v131-art`에서 사용자10/20 22:21 지시에 따라 `codex/v131`의7623ad83을 fast-forward 병합하고 동료21종 제작을 시도했다. 콘텐츠/도구 검증 SHA `82b30522b5ea16e084135ecc6a5b27c4d4089cd5`. 원본352장·줄 후보330개 중248줄/1,156프레임 통과, 완성18종·후보 시트38장. 기존 live JSON·게임 코드·데이터 동일, 신규 프로필 연결0·Godot0·v131 worktree 수정0. 연결은0147d다.
