@@ -58,27 +58,50 @@ def main():
  elif a.mode=='launch':common.run([str(target),'--','--feel-'+a.label],'v131_feel-exe-'+a.label,target.parent,timeout=180)
  elif a.mode=='timing':
   # Same frozen campaign entry, RNG, AI and 60Hz clock. Raster shortcut avoids capture cost.
-  command=[common.engine(),'--headless','--path',str(project),'res://tools/tests/V131CombatFeelDuration.tscn','--','count=1']
   # The capture autoload owns and frees its own GameRoot; it must not also run
   # while the duration scene owns a different campaign instance.
   config=project/'project.godot';original=config.read_text(encoding='utf-8')
   config.write_text(re.sub(r'^RedrawProbe=.*\n','',original,flags=re.M),encoding='utf-8')
-  try:common.run(command,'v131_feel-duration-'+a.label,project,timeout=600)
+  try:
+   results=[]
+   source=(project/'tools/tests/V131CombatFeelDuration.gd').read_text(encoding='utf-8')
+   scene=(project/'tools/tests/V131CombatFeelDuration.tscn').read_text(encoding='utf-8')
+   # One fresh process per archived day avoids stale presentation/controller
+   # references after the previous battle's screen teardown.
+   for day in [1,10,20,30]:
+    name='V131RedrawDuration'+str(day)
+    (project/'tools/tests'/(name+'.gd')).write_text(source.replace('for day in [1,10,20,30]:','for day in ['+str(day)+']:'),encoding='utf-8')
+    (project/'tools/tests'/(name+'.tscn')).write_text(scene.replace('V131CombatFeelDuration.gd',name+'.gd'),encoding='utf-8')
+    label='v131_feel-duration-'+a.label+'-day'+str(day)
+    command=[common.engine(),'--headless','--path',str(project),'res://tools/tests/'+name+'.tscn','--','count=1']
+    common.run(command,label,project,timeout=600)
+    files=list((OUT/'profiles'/label).rglob('durations.json'))
+    if len(files)!=1:raise RuntimeError('Missing per-day duration evidence')
+    results+=json.loads(files[0].read_text(encoding='utf-8'))
+   (OUT/('duration-'+a.label+'.json')).write_text(json.dumps(results,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
   finally:config.write_text(original,encoding='utf-8')
  else:
   from PIL import Image,ImageOps,ImageDraw
-  results={}
+  results={};images={}
   for label in ['before','after']:
    folder=next((OUT/'profiles'/('v131_feel-exe-'+label)).rglob('pilot-exe.json')).parent
    data=json.loads((folder/'pilot-exe.json').read_text());results[label]=data
    frames=[Image.open(path).convert('RGB') for path in sorted(folder.glob('capture-*.png'))]
+   images[label]=frames
    frames[0].save(OUT/(label+'.gif'),save_all=True,append_images=frames[1:],duration=45,loop=0)
    results[label]['captures']=len(frames)
   results['same_actor_stats']=results['before']['actors']==results['after']['actors']
+  pairs=[]
+  for left,right in zip(images['before'],images['after']):
+   frame=Image.new('RGB',(960,294),'#20292b');draw=ImageDraw.Draw(frame)
+   draw.text((8,6),'ORIGINAL',fill='white');draw.text((488,6),'REDRAW / 2.57x slow motion',fill='white')
+   frame.paste(left.resize((480,270)),(0,24));frame.paste(right.resize((480,270)),(480,24));pairs.append(frame)
+  pairs[0].save(OUT/'comparison.gif',save_all=True,append_images=pairs[1:],duration=45,loop=0)
+  results['gif_playback']={'frame_ms':45,'sampled_simulation_step_ms':17.5,'slow_motion_factor':45/17.5,'directions':['SE','NE'],'frames_per_direction':24}
   durations={}
   for label in ['before','after']:
-   matches=list((OUT/'profiles'/('v131_feel-duration-'+label)).rglob('durations.json'))
-   if matches:durations[label]=json.loads(matches[0].read_text())
+   path=OUT/('duration-'+label+'.json')
+   if path.exists():durations[label]=json.loads(path.read_text(encoding='utf-8'))
   results['durations']=durations
   if len(durations)==2:
    results['timing_equal']=durations['before']==durations['after']
