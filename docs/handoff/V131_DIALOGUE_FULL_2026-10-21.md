@@ -2,7 +2,7 @@
 
 **사용자 확인 대기.**
 
-처리 0/10508개, 장 묶음 적용 0개. Codex 대사 작성·수정 0자.
+처리 114/10508개, 장 묶음 적용 1개. Codex 대사 작성·수정 0자.
 0160d 지침·좋은 예/나쁜 예·캐릭터 성격표를 그대로 사용했다. 파일럿 동결 원문을 기준으로 아르곤 응답 문자열을 직접 적용한다.
 
 ## 1. 메타데이터
@@ -22,12 +22,12 @@
 
 | 언어 | 대상 | 처리 | 변경 | 원문 유지 | 변경률 |
 |---|---:|---:|---:|---:|---:|
-| ko | 3508 | 0 | 0 | 0 | 0% |
-| en | 3500 | 0 | 0 | 0 | 0% |
-| zh_CN | 3500 | 0 | 0 | 0 | 0% |
+| ko | 3508 | 38 | 14 | 24 | 36.84% |
+| en | 3500 | 38 | 14 | 24 | 36.84% |
+| zh_CN | 3500 | 38 | 14 | 24 | 36.84% |
 
-- 호출 0회 / 입력 0 / 출력 0 / thinking 0 토큰.
-- 추정 비용 $0.000000. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
+- 호출 18회 / 입력 375,118 / 출력 10,959 / thinking 0 토큰.
+- 추정 비용 $0.859826. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
 
 ## 4. 변경 파일
 
@@ -57,7 +57,7 @@
 
 ## 8. 다음 작업
 
-남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY01, DAY02, DAY03, DAY04, DAY05, DAY06, DAY07, DAY08, DAY09, DAY10, DAY11, DAY12, DAY13, DAY14, DAY15, DAY16, DAY17, DAY18, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
+남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY02, DAY03, DAY04, DAY05, DAY06, DAY07, DAY08, DAY09, DAY10, DAY11, DAY12, DAY13, DAY14, DAY15, DAY16, DAY17, DAY18, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
 전체 적용 후 0121b 3언어×해상도×배율, 대화 소유권·DAY1~30 headless, 실제 EXE 6장 확인.
 헤드의 별도 병합 지시 전까지 사용자 확인 대기.
 
@@ -67,3 +67,123 @@
 
 ## 10. 장면별 대표 비교
 
+
+### STORY_D01_COMBAT_TIME_01
+
+- `STORY_D01_COMBAT_TIME_01_001` (ko)
+  - 원문: 여기가 소문난 수상한 구멍인가요? 안녕하세요. 혹시 오늘 무너지실 예정인가요?
+  - 아르곤: 여기가 소문난 수상한 구멍인가요? 안녕하세요. 혹시 오늘 무너지실 예정인가요?
+- `STORY_D01_COMBAT_TIME_01_002` (ko)
+  - 원문: 구멍이 아니다! 아직 외벽 설치 전인 마왕성이다!
+  - 아르곤: 구멍이 아니다! 아직 외벽 설치 전인 마왕성이다!
+- `STORY_D01_COMBAT_TIME_01_001` (en)
+  - 원문: Is this the suspicious hole I've heard about? Hello! Are you scheduled to collapse today?
+  - 아르곤: Is this the suspicious hole I've heard about? Hello! Are you scheduled to collapse today?
+
+### STORY_D01_COMBAT_TIME_02
+
+- `STORY_D01_COMBAT_TIME_02_001` (ko)
+  - 원문: 침입자는 탐험가 밀로입니다. 호기심이 많고 눈치가 조금 부족합니다.
+  - 아르곤: 침입자는 탐험가 밀로입니다. 호기심이 많고 눈치가 조금 부족합니다.
+- `STORY_D01_COMBAT_TIME_02_002` (ko)
+  - 원문: 오, 앞에는 말랑한 벽이 있고 뒤에서는 불이 날아오네요. 독특한 환영식이군요.
+  - 아르곤: 오, 앞에는 말랑한 벽이 있고 뒤에서는 불이 날아오네요. 독특한 환영식이군요.
+- `STORY_D01_COMBAT_TIME_02_001` (en)
+  - 원문: The intruder is Milo, an explorer. Plenty of curiosity. Rather less common sense.
+  - 아르곤: The intruder is Milo, an explorer. Plenty of curiosity. Rather less common sense.
+
+### STORY_D01_COMBAT_TIME_03
+
+- `STORY_D01_COMBAT_TIME_03_001` (ko)
+  - 원문: 푸딩은 벽 아니야! 벽보다 귀엽고, 벽보다 잘 튕겨!
+  - 아르곤: 푸딩은 벽 아니야! 벽보다 귀엽고, 벽보다 잘 튕겨!
+- `STORY_D01_COMBAT_TIME_03_002` (ko)
+  - 원문: 환영식 맞아. 선물은 화염구고, 교환과 환불은 안 돼.
+  - 아르곤: 환영식 맞아. 선물은 화염구고, 교환과 환불은 안 돼.
+- `STORY_D01_COMBAT_TIME_03_001` (en)
+  - 원문: Pudding's not a wall! Pudding's cuter and bouncier!
+  - 아르곤: Pudding's not a wall! Pudding's cuter and bouncier!
+
+### STORY_D01_COMBAT_TIME_04
+
+- `STORY_D01_COMBAT_TIME_04_001` (ko)
+  - 원문: 잠깐만요. 조사서 제목을 ‘별일 없는 동굴’에서 ‘별일이 너무 많은 동굴’로 고칠게요!
+  - 아르곤: 잠깐만요. 조사서 제목을 ‘별일 없는 동굴’에서 ‘별일이 너무 많은 동굴’로 고칠게요!
+- `STORY_D01_COMBAT_TIME_04_002` (ko)
+  - 원문: 마지막 단어도 고쳐라. 동굴이 아니라 마왕성이다. 별 세 개짜리로 써라!
+  - 아르곤: 마지막 단어도 고쳐라. 동굴이 아니라 마왕성이다. 별 세 개짜리로 써라!
+- `STORY_D01_COMBAT_TIME_04_001` (en)
+  - 원문: One moment! I'm changing my report from 'Uneventful Cave' to 'Far Too Eventful Cave'!
+  - 아르곤: One moment! I'm changing my report from 'Uneventful Cave' to 'Far Too Eventful Cave'!
+
+### STORY_D01_MANAGEMENT_ENTRY
+
+- `STORY_D01_MANAGEMENT_ENTRY_001` (ko)
+  - 원문: 마왕성의 첫 회의가 열렸다. 첫 안건은 뜻밖에도 천장에서 떨어졌다.
+  - 아르곤: 마왕성의 첫 회의가 열렸다. 첫 안건은 뜻밖에도 천장에서 떨어졌다.
+- `STORY_D01_MANAGEMENT_ENTRY_002` (ko)
+  - 원문: 크흠. 첫 회의를 시작한다. 왕국을 두려움에 떨게 할 계획부터 듣겠다!
+  - 아르곤: 크흠! 첫 회의다. 왕국을 벌벌 떨게 할 계획부터 보고하라!
+- `STORY_D01_MANAGEMENT_ENTRY_003` (ko)
+  - 원문: 왕국보다 먼저 천장에서 물방울이 떨고 있습니다.
+  - 아르곤: 왕국보다 천장 물방울이 먼저 떨고 있습니다.
+
+### STORY_D01_PLACEMENT_FRONT
+
+- `STORY_D01_PLACEMENT_FRONT_001` (ko)
+  - 원문: 푸딩 옆이다! 곱, 말랑한 벽 옆의 안 말랑한 주먹 한다!
+  - 아르곤: 푸딩 옆이다! 곱, 말랑한 벽 옆의 안 말랑한 주먹 한다!
+- `STORY_D01_PLACEMENT_FRONT_002` (ko)
+  - 원문: 둘이 막으면 두 배로 안 지나가!
+  - 아르곤: 둘이 막으면 두 배로 안 지나가!
+- `STORY_D01_PLACEMENT_FRONT_001` (en)
+  - 원문: Next to Pudding! Gob be the not-squishy fist beside the squishy wall!
+  - 아르곤: Next to Pudding! Gob be the not-squishy fist beside the squishy wall!
+
+### STORY_D01_PLACEMENT_REAR
+
+- `STORY_D01_PLACEMENT_REAR_001` (ko)
+  - 원문: 핀 옆이다! 불 피한 녀석은 곱이 때린다!
+  - 아르곤: 핀 옆이다! 불 피한 녀석은 곱이 때린다!
+- `STORY_D01_PLACEMENT_REAR_002` (ko)
+  - 원문: 좋아. 나는 굽고 넌 뒤집어. 완벽한 조리 순서야.
+  - 아르곤: 좋아. 나는 굽고 넌 뒤집어. 완벽한 조리 순서야.
+- `STORY_D01_PLACEMENT_REAR_001` (en)
+  - 원문: Next to Pynn! Gob hit anyone who dodges the fire!
+  - 아르곤: Next to Pynn! Gob hit anyone who dodges the fire!
+
+### STORY_D01_PRECOMBAT
+
+- `STORY_D01_PRECOMBAT_001` (ko)
+  - 원문: 푸딩은 앞이 제자리입니다. 몸으로 길을 막는 데는 그곳이 가장 잘 맞습니다.
+  - 아르곤: 푸딩은 앞줄이 제자리입니다. 몸으로 길을 막기엔 거기가 딱입니다.
+- `STORY_D01_PRECOMBAT_002` (ko)
+  - 원문: 푸딩, 잘 막아! 길도 막고, 바람도 막고, 급하면 대화도 막아!
+  - 아르곤: 푸딩, 잘 막아! 길도 막고, 바람도 막고, 급하면 대화도 막아!
+- `STORY_D01_PRECOMBAT_003` (ko)
+  - 원문: 핀은 뒤에서 쏩니다. 앞에 세우면 적보다 우리 뒤통수가 더 위험합니다.
+  - 아르곤: 핀은 뒤에서 쏩니다. 앞에 세우면 적보다 우리 뒤통수가 더 위험합니다.
+
+### STORY_D01_RESULT_LOSS
+
+- `STORY_D01_RESULT_LOSS_001` (ko)
+  - 원문: 왕좌가 부서졌습니다. 첫날부터 부동산 소유권이 흔들리고 있습니다.
+  - 아르곤: 왕좌가 부서졌습니다. 첫날부터 부동산 소유권이 흔들리고 있습니다.
+- `STORY_D01_RESULT_LOSS_002` (ko)
+  - 원문: 왕좌 할부도 아직 안 끝났는데!
+  - 아르곤: 왕좌 할부도 아직 안 끝났는데!
+- `STORY_D01_RESULT_LOSS_001` (en)
+  - 원문: The throne is broken. Our claim to the property is already shaky on day one.
+  - 아르곤: The throne is broken. Our claim to the property is already shaky on day one.
+
+### STORY_D01_RESULT_WIN
+
+- `STORY_D01_RESULT_WIN_001` (ko)
+  - 원문: 이겼다! 첫날부터 승리라니, 역시 나는 타고난 마왕이군!
+  - 아르곤: 이겼다! 첫날부터 이기다니, 역시 난 타고난 마왕이군!
+- `STORY_D01_RESULT_WIN_002` (ko)
+  - 원문: 정확히는 부하 셋이 싸웠고 마왕님은 왕좌 옆에서 크게 응원하셨습니다.
+  - 아르곤: 정확히는 부하 셋이 싸웠고 마왕님은 왕좌 옆에서 크게 응원하셨습니다.
+- `STORY_D01_RESULT_WIN_003` (ko)
+  - 원문: 지휘관의 목소리도 전력이다. 내 목은 지금 아주 전투적으로 쉬었다.
+  - 아르곤: 지휘관 목소리도 전력이다! 내 목은 지금 아주 전투적으로 쉬었다.

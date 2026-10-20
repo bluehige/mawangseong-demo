@@ -6,6 +6,7 @@ and exact UTF-8 response provenance. Credentials are never serialized.
 from __future__ import annotations
 import argparse
 import collections
+import concurrent.futures
 import csv
 import datetime
 import hashlib
@@ -255,14 +256,16 @@ def errors(row, text, glossary):
     if not isinstance(text,str):return issues
     if any(ord(c)<32 and c not in '\n\t\r' for c in text): issues.append('control character')
     if text!=row['text']:
-        if any(s in text for s in frozen_template()[0]['bad_examples_0160c_editorial_do_not_imitate'].values()): issues.append('rejected editorial phrase')
+        rejected=frozen_template()[0]['bad_examples_0160c_editorial_do_not_imitate']
+        rejected_strings=[v for v in rejected.values() if isinstance(v,str)]
+        if any(s in text for s in rejected_strings): issues.append('rejected editorial phrase')
         before=widths(row['text'],row['locale']);after=widths(text,row['locale'])
         over=[n for n in before if after[n]>before[n]+.001]
         if over:issues.append('font width exceeds own original at sizes '+','.join(map(str,over)))
     return issues
 
 
-def request(payload, ev, scene, attempt, deadline):
+def request(payload, ev, scene, attempt, deadline, journal_path=EVIDENCE):
     key=os.environ.get('GEMINI_API_KEY','')
     if not key:raise RuntimeError('Missing GEMINI_API_KEY; value never recorded')
     for retry in range(8):
@@ -275,11 +278,11 @@ def request(payload, ev, scene, attempt, deadline):
             return raw,round(time.monotonic()-started,3)
         except urllib.error.HTTPError as exc:
             record={'scene':scene,'attempt':attempt,'transport_retry':retry,'http_status':exc.code,'at':now()}
-            ev['transport_errors'].append(record);save(EVIDENCE,ev)
+            ev['transport_errors'].append(record);save(journal_path,ev)
             print('HTTP retry '+json.dumps(record),flush=True)
             if exc.code not in (408,429,500,502,503,504):raise RuntimeError('Nonretryable API HTTP '+str(exc.code)) from None
         except (urllib.error.URLError,TimeoutError,ConnectionError) as exc:
-            ev['transport_errors'].append({'scene':scene,'attempt':attempt,'transport_retry':retry,'type':type(exc).__name__,'at':now()});save(EVIDENCE,ev)
+            ev['transport_errors'].append({'scene':scene,'attempt':attempt,'transport_retry':retry,'type':type(exc).__name__,'at':now()});save(journal_path,ev)
         # Background worker waits in small increments; the controlling agent polls.
         delay=min(120,2**(retry+1))
         until=min(time.time()+delay,deadline)
@@ -326,7 +329,33 @@ def run():
         if not row.get('duplicate_of'):groups[(row['chapter'],row['scene'])].append(row)
     schema={'type':'object','properties':{'lines':{'type':'array','items':{'type':'object','properties':{'key':{'type':'string'},'text':{'type':'string'}},'required':['key','text'],'additionalProperties':False}}},'required':['lines'],'additionalProperties':False}
     template,good=frozen_template()
-    for (chapter,scene),rows in groups.items():
+    def build_payload(scene,rows,requested,feedback):
+        prompt={**template,'scene':scene,'full_scene_originals':rows,'good_examples_0160c_argon_draft':good,'requested':[dict(r,char_limit=len(r['text'])) for r in requested],'retry_feedback':feedback,'full_application_constraints':'Apply the same 0160d priorities. Display width in the bundled font at sizes 18..46 must also be <= the original. Preserve exact choices, actions, numbers and information. Keep originals if uncertain. Context rows, pointers and metadata are read-only.'}
+        return {'contents':[{'role':'user','parts':[{'text':json.dumps(prompt,ensure_ascii=False)}]}],'generationConfig':{'responseMimeType':'application/json','responseJsonSchema':schema,'maxOutputTokens':max(8192,min(32768,len(requested)*150+4096)),'thinkingConfig':{'thinkingLevel':'medium'}}}
+    def pilot_reused(row):
+        pk=row['id']+'::'+row['locale']
+        return pk in pilot and row['text']==pilot[pk]['original']
+    def first_request(chapter,scene,rows):
+        path=OUT/'pending'/(sha(scene)+'.json')
+        if path.exists():return d.read(path)
+        requested=[r for r in rows if r['output_key'] not in selected and not pilot_reused(r)]
+        payload=build_payload(scene,rows,requested,[])
+        scratch={'transport_errors':[]}
+        raw,seconds=request(payload,scratch,scene,0,deadline,path.with_suffix('.errors.json'))
+        saved={'raw':raw,'seconds':seconds,'payload':payload,'transport_errors':scratch['transport_errors']}
+        save(path,saved)
+        return saved
+    work=list(groups.items());pool=concurrent.futures.ThreadPoolExecutor(max_workers=4)
+    futures={};cursor=0
+    def queue_next():
+        nonlocal cursor
+        while cursor<len(work) and len(futures)<4:
+            (ch,sc),rs=work[cursor];cursor+=1
+            if any(c['scene']==sc for c in ev['calls']):continue
+            if not any(r['output_key'] not in selected and not pilot_reused(r) for r in rs):continue
+            futures[sc]=pool.submit(first_request,ch,sc,rs)
+    queue_next()
+    for (chapter,scene),rows in work:
         if all(r['output_key'] in selected for r in rows):continue
         if time.time()>deadline:break
         requested=[]
@@ -346,9 +375,12 @@ def run():
         first_attempt=len(prior)
         if requested and (not prior or feedback):
             for attempt in range(first_attempt,3):
-                prompt={**template,'scene':scene,'full_scene_originals':rows,'good_examples_0160c_argon_draft':good,'requested':[dict(r,char_limit=len(r['text'])) for r in requested],'retry_feedback':feedback,'full_application_constraints':'Apply the same 0160d priorities. Display width in the bundled font at sizes 18..46 must also be <= the original. Preserve exact choices, actions, numbers and information. Keep originals if uncertain. Context rows, pointers and metadata are read-only.'}
-                payload={'contents':[{'role':'user','parts':[{'text':json.dumps(prompt,ensure_ascii=False)}]}],'generationConfig':{'responseMimeType':'application/json','responseJsonSchema':schema,'maxOutputTokens':max(8192,min(32768,len(requested)*150+4096)),'thinkingConfig':{'thinkingLevel':'medium'}}}
-                raw,seconds=request(payload,ev,scene,attempt,deadline)
+                if attempt==0 and scene in futures:
+                    prefetched=futures.pop(scene).result();raw=prefetched['raw'];seconds=prefetched['seconds'];payload=prefetched['payload']
+                    ev['transport_errors'].extend(prefetched['transport_errors']);queue_next()
+                else:
+                    payload=build_payload(scene,rows,requested,feedback)
+                    raw,seconds=request(payload,ev,scene,attempt,deadline)
                 parsed=json.loads(raw)
                 call={'scene':scene,'chapter':chapter,'attempt':attempt,'request':payload,'raw_response_utf8':raw,'raw_response_sha256':sha(raw),'seconds':seconds,'modelVersion':parsed.get('modelVersion'),'usage':parsed.get('usageMetadata',{})}
                 ev['calls'].append(call);last_index=len(ev['calls'])-1
@@ -379,6 +411,7 @@ def run():
         chapter_rows=[r for r in manifest if r['chapter']==chapter]
         if all(r['output_key'] in selected for r in chapter_rows) and chapter not in ev['chapters']:
             apply_chapter(chapter,manifest,selected,ev)
+    pool.shutdown(wait=True)
     ev['selected']=list(selected.values());ev['updated_at']=now();save(EVIDENCE,ev)
     report()
 
