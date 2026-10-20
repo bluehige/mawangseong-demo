@@ -78,9 +78,11 @@ def is_target(row):
         return '/tutorial.' in ptr or '/guide.' in ptr
     if src.endswith('.gd'):
         return False  # Selected as aligned loc() triples in prepare().
+    if key in ('lines','dialogue','dialogues','dialogue_templates','barks','join_lines','result_lines','management_dialogue'):
+        return True
     if any(s in ptr for s in ('dialogue', '_lines/', '/barks/', '/bark', 'battle_bark', 'victory_bark', 'defeat_bark', 'join_dialogue', 'quote', 'ending_hint', 'tutorial', '/instruction')):
         return key not in ('speaker', 'speaker_id', 'speaker_name', 'speaker_label', 'emotion', 'id', 'trigger', 'stage', 'title', 'display_name')
-    if any(s in src for s in ('/events.json', '/region_events.json', '/bond_events.json', '/crown_events.json', '/endings.json', '/council_endings.json', '/ending_rules.json')):
+    if '/events/' in ptr or any(s in src for s in ('/events.json', '/duo_events_new.json', '/region_events.json', '/bond_events.json', '/crown_events.json', '/endings.json', '/council_endings.json', '/ending_rules.json')):
         return key in ('text', 'prompt', 'description', 'summary', 'quote', 'content', 'ending_hint') or key == 'label'
     return False
 
@@ -235,7 +237,8 @@ def prepare():
     source_files=sorted({r['source'] for r in manifest})
     save(OUT/'baseline_files.json',{p:sha((ROOT/p).read_bytes().decode('utf-8-sig')) for p in source_files})
     for source in source_files:
-        dest=OUT/'original_files'/source; dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes((ROOT/source).read_bytes())
+        dest=OUT/'original_files'/source; dest.parent.mkdir(parents=True,exist_ok=True)
+        if not dest.exists():dest.write_bytes((ROOT/source).read_bytes())
     save(OUT/'manifest.json',manifest)
     template, good = frozen_template()
     ev={'workstream_id':'V131-DIALOGUE-FULL-ARGON-ONLY','requested_model':MODEL,'started_at':now(),'base_sha':git('rev-parse','HEAD'),'branch':git('branch','--show-current'),'max_retries_per_scene':2,'integrity_method':'SHA-256 of exact decoded JSON string UTF-8 bytes; no trim or normalization','inventory_sha256':hashlib.sha256(INVENTORY.read_bytes()).hexdigest(),'pilot3_sha256':hashlib.sha256(PILOT.read_bytes()).hexdigest(),'frozen_manifest_sha256':hashlib.sha256((OUT/'manifest.json').read_bytes()).hexdigest(),'rules_0160d':template['instructions'],'character_comedy':template['character_comedy'],'glossary':template['glossary'],'good_examples_0160c_argon_draft':good,'bad_examples_0160c_editorial_do_not_imitate':template['bad_examples_0160c_editorial_do_not_imitate'],'pricing':{'source':'https://ai.google.dev/gemini-api/docs/latest-model?hl=en','verified_date':'2026-10-21','input_usd_per_million':2,'output_usd_per_million':10,'note':'Usage-based estimate, not invoice. Cache discount not assumed.'},'calls':[],'selected':[],'chapters':[],'transport_errors':[],'checks':{}}
@@ -244,6 +247,28 @@ def prepare():
         w=csv.DictWriter(f,fieldnames=['uid','source','pointer','locale','decision']);w.writeheader()
         for row in rows:w.writerow({**{k:row[k] for k in ('uid','source','pointer','locale')},'decision':classification[row['uid']]})
     print(json.dumps({'target_records':len(manifest),'unique_requests':sum(not r.get('duplicate_of') for r in manifest),'scenes':len({r['scene'] for r in manifest}),'chapters':collections.Counter(r['chapter'] for r in manifest),'languages':collections.Counter(r['locale'] for r in manifest)},ensure_ascii=False),flush=True)
+
+
+def supplement():
+    """Audit-discovered legacy lines/event prose; preserve all prior frozen rows."""
+    old_manifest=d.read(OUT/'manifest.json');old_ev=d.read(EVIDENCE)
+    (OUT/'manifest.json').rename(OUT/'manifest-v1.json')
+    try:
+        prepare()
+        newer=d.read(OUT/'manifest.json');uids={r['uid'] for r in old_manifest}
+        added=[r for r in newer if r['uid'] not in uids]
+        # A second pass uses explicit supplemental chapters so prior completed
+        # chapters are never silently reopened or mistaken for fully covered.
+        for row in added:
+            row['chapter']='SUPPLEMENT_'+row['chapter']
+            row['scene']+=' #scope-supplement'
+        merged=old_manifest+added
+        old_ev.setdefault('scope_supplements',[]).append({'at':now(),'reason':'Inventory audit: generic /lines/ arrays and legacy event prose were missing from initial selector','added':len(added),'initial_manifest_sha256':old_ev['frozen_manifest_sha256']})
+        save(OUT/'manifest.json',merged)
+        old_ev['frozen_manifest_sha256']=hashlib.sha256((OUT/'manifest.json').read_bytes()).hexdigest()
+    finally:save(EVIDENCE,old_ev)
+    report()
+    print('SCOPE_SUPPLEMENT '+str(len(added)),flush=True)
 
 
 @lru_cache(maxsize=65536)
@@ -455,6 +480,43 @@ def apply_chapter(chapter,manifest,selected,ev):
     print('CHAPTER_COMMITTED '+chapter+' '+git('rev-parse','HEAD'),flush=True)
 
 
+def sync_aliases():
+    """Copy exact Argon strings to new Korean lookup keys; retain compatibility."""
+    ev=d.read(EVIDENCE);manifest=d.read(OUT/'manifest.json');selected={r['key']:r for r in ev['selected']}
+    by_original=collections.defaultdict(set)
+    for row in manifest:
+        if row['locale']=='ko' and row['output_key'] in selected:
+            value=selected[row['output_key']]['text']
+            if value!=row['text']:by_original[row['text']].add(value)
+    additions=collections.defaultdict(dict);records=[]
+    for row in manifest:
+        if not row.get('alias_ko_uid') or row['output_key'] not in selected:continue
+        lookup=row['pointer'].split('/',2)[2].replace('~1','/').replace('~0','~')
+        parent=row['pointer'].rsplit('/',1)[0]
+        for ko in by_original.get(lookup,()):
+            value=selected[row['output_key']]['text']
+            additions[(row['source'],parent)][ko]=value
+            records.append({'source':row['source'],'parent':parent,'original_lookup':lookup,'lookup':ko,'text':value,'key':row['output_key'],'sha256_utf8':sha(value)})
+    changes=[]
+    for (source,parent),items in additions.items():
+        path=ROOT/source;raw=path.read_bytes().decode('utf-8-sig');doc=json.loads(raw);target=d.pointer_get(doc,parent)
+        missing={k:v for k,v in items.items() if k not in target}
+        conflicts=[k for k,v in items.items() if k in target and target[k]!=v]
+        if conflicts:raise RuntimeError('Lookup collision: '+source+' '+str(len(conflicts)))
+        if not missing:continue
+        locations=spans(raw)
+        endpoints=[b for p,(a,b,v) in locations.items() if p.startswith(parent+'/') and '/' not in p[len(parent)+1:]]
+        assert endpoints,'No lookup insertion point'
+        at=max(endpoints)
+        insertion=''.join(',\n    '+json.dumps(k,ensure_ascii=False)+': '+json.dumps(v,ensure_ascii=False) for k,v in sorted(missing.items()))
+        raw=raw[:at]+insertion+raw[at:];assert json.loads(raw)
+        path.write_bytes(raw.encode('utf-8'));changes.append(source)
+    ev['lookup_aliases']=records;ev['checks']['lookup_aliases']={'added':len(records),'collisions':0};save(EVIDENCE,ev);report()
+    if changes:
+        subprocess.run(['git','add','--',*changes,str(EVIDENCE.relative_to(ROOT)),str(COMPARISON.relative_to(ROOT)),str(REPORT.relative_to(ROOT)),'tools/dialogue_full.py'],cwd=ROOT,check=True)
+        subprocess.run(['git','commit','-m','Preserve translated lookups for Argon dialogue'],cwd=ROOT,check=True)
+
+
 def verify():
     ev=d.read(EVIDENCE);manifest=d.read(OUT/'manifest.json');selected={r['key']:r for r in ev['selected']}
     pilot={r['key']:r for r in d.read(PILOT)['selected']}
@@ -518,5 +580,5 @@ def report():
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('phase',choices=['prepare','run','verify','report']);args=parser.parse_args()
-    {'prepare':prepare,'run':run,'verify':verify,'report':report}[args.phase]()
+    parser=argparse.ArgumentParser();parser.add_argument('phase',choices=['prepare','run','verify','report','supplement','sync-aliases']);args=parser.parse_args()
+    {'prepare':prepare,'run':run,'verify':verify,'report':report,'supplement':supplement,'sync-aliases':sync_aliases}[args.phase]()

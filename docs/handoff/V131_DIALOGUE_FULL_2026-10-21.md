@@ -2,7 +2,7 @@
 
 **사용자 확인 대기.**
 
-처리 444/10508개, 장 묶음 적용 4개. Codex 대사 작성·수정 0자.
+처리 558/10508개, 장 묶음 적용 5개. Codex 대사 작성·수정 0자.
 0160d 지침·좋은 예/나쁜 예·캐릭터 성격표를 그대로 사용했다. 파일럿 동결 원문을 기준으로 아르곤 응답 문자열을 직접 적용한다.
 
 ## 1. 메타데이터
@@ -22,12 +22,12 @@
 
 | 언어 | 대상 | 처리 | 변경 | 원문 유지 | 변경률 |
 |---|---:|---:|---:|---:|---:|
-| ko | 3508 | 148 | 27 | 121 | 18.24% |
-| en | 3500 | 148 | 29 | 119 | 19.59% |
-| zh_CN | 3500 | 148 | 45 | 103 | 30.41% |
+| ko | 3508 | 186 | 36 | 150 | 19.35% |
+| en | 3500 | 186 | 41 | 145 | 22.04% |
+| zh_CN | 3500 | 186 | 54 | 132 | 29.03% |
 
-- 호출 46회 / 입력 1,050,464 / 출력 34,872 / thinking 0 토큰.
-- 추정 비용 $2.449648. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
+- 호출 60회 / 입력 1,355,381 / 출력 44,591 / thinking 0 토큰.
+- 추정 비용 $3.156672. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
 
 ## 4. 변경 파일
 
@@ -57,7 +57,7 @@
 
 ## 8. 다음 작업
 
-남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY05, DAY06, DAY07, DAY08, DAY09, DAY10, DAY11, DAY12, DAY13, DAY14, DAY15, DAY16, DAY17, DAY18, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
+남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY06, DAY07, DAY08, DAY09, DAY10, DAY11, DAY12, DAY13, DAY14, DAY15, DAY16, DAY17, DAY18, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
 전체 적용 후 0121b 3언어×해상도×배율, 대화 소유권·DAY1~30 headless, 실제 EXE 6장 확인.
 헤드의 별도 병합 지시 전까지 사용자 확인 대기.
 
@@ -403,3 +403,123 @@
 - `STORY_D04_RAID_ROSTER_011` (ko)
   - 원문: 돌리는 것까지만. 표지판 이사는 다음 원정이다.
   - 아르곤: 돌리는 것까지만. 표지판 이사는 다음 원정이다.
+
+### STORY_D05_COMBAT_TIME_01
+
+- `STORY_D05_COMBAT_TIME_01_001` (ko)
+  - 원문: 또 이 방이에요! 아까 있던 말랑한 벽까지 그대로잖아요!
+  - 아르곤: 또 이 방이에요! 아까 있던 말랑한 벽까지 그대로잖아요!
+- `STORY_D05_COMBAT_TIME_01_002` (ko)
+  - 원문: 푸딩 기억해? 오늘도 못 지나가!
+  - 아르곤: 벽 아니야, 푸딩이 오늘도 막아!
+- `STORY_D05_COMBAT_TIME_01_001` (en)
+  - 원문: This room again! Even the squishy wall is exactly where it was!
+  - 아르곤: This room again! Even that squishy wall is in the same spot!
+
+### STORY_D05_COMBAT_TIME_02
+
+- `STORY_D05_COMBAT_TIME_02_001` (ko)
+  - 원문: 기억은 하는데 반가운 상황은 아닌 것 같아요!
+  - 아르곤: 기억은 나는데 반가워할 분위기는 아닌데요!
+- `STORY_D05_COMBAT_TIME_02_002` (ko)
+  - 원문: 길 잃었으면 곱 따라와! 곱도 어디 가는지는 모른다!
+  - 아르곤: 길 잃었으면 곱 따라와! 곱도 어디 가는지는 모른다!
+- `STORY_D05_COMBAT_TIME_02_001` (en)
+  - 원문: I remember, but I wouldn't call this a happy reunion!
+  - 아르곤: I remember, but I wouldn't call this a happy reunion!
+
+### STORY_D05_COMBAT_TIME_03
+
+- `STORY_D05_COMBAT_TIME_03_001` (ko)
+  - 원문: 곱을 따라가지 마라! 특히 우리 편도!
+  - 아르곤: 곱을 따라가지 마라! 특히 우리 편도!
+- `STORY_D05_COMBAT_TIME_03_002` (ko)
+  - 원문: 저쪽 복도 끝에 출구 있어. 중간에 화염구가 좀 있을 뿐이야.
+  - 아르곤: 저쪽 복도 끝에 출구 있어. 중간에 화염구가 좀 있을 뿐이야.
+- `STORY_D05_COMBAT_TIME_03_001` (en)
+  - 원문: Don't follow Gob! That especially goes for our side!
+  - 아르곤: Don't follow Gob! That especially goes for our side!
+
+### STORY_D05_COMBAT_TIME_04
+
+- `STORY_D05_COMBAT_TIME_04_001` (ko)
+  - 원문: 그건 출구가 아니라 조리 과정이잖아요!
+  - 아르곤: 그건 출구가 아니라 조리 과정이잖아요!
+- `STORY_D05_COMBAT_TIME_04_002` (ko)
+  - 원문: 이제 알겠나. 이 성에서는 길 하나에도 이야기가 있다!
+  - 아르곤: 이제 알겠나? 이 성에선 길 하나에도 레시피가 있다!
+- `STORY_D05_COMBAT_TIME_04_001` (en)
+  - 원문: That's not an exit. That's a cooking process!
+  - 아르곤: That's not an exit. That's a cooking process!
+
+### STORY_D05_MANAGEMENT_ENTRY
+
+- `STORY_D05_MANAGEMENT_ENTRY_001` (ko)
+  - 원문: 표지판 효과가 나타났습니다. 길 잃은 탐험가들이 평소보다 늦고 띄엄띄엄 도착합니다.
+  - 아르곤: 표지판 효과가 나타났습니다. 길 잃은 탐험가들이 평소보다 늦고 띄엄띄엄 도착합니다.
+- `STORY_D05_MANAGEMENT_ENTRY_002` (ko)
+  - 원문: 보았느냐. 이것이 길 자체를 무기로 쓰는 고등 전술이다.
+  - 아르곤: 보았느냐. 이것이 길 자체를 무기로 쓰는 고등 전술이다.
+- `STORY_D05_MANAGEMENT_ENTRY_003` (ko)
+  - 원문: 사실 복도 지도도 조금 틀려서 우리 정찰대도 어제 두 번 길을 잃었습니다.
+  - 아르곤: 다만 복도 지도도 좀 틀려서 어제 우리 정찰대도 두 번이나 헤맸습니다.
+
+### STORY_D05_PRECOMBAT
+
+- `STORY_D05_PRECOMBAT_001` (ko)
+  - 원문: 저기요! 이 길 아까도 지나온 것 같은데 벽의 물자국 모양만 달라요!
+  - 아르곤: 저기요! 이 길 아까도 지나온 것 같은데 벽의 물자국 모양만 달라요!
+- `STORY_D05_PRECOMBAT_002` (ko)
+  - 원문: 우리 성의 길은 침입자의 마음을 비추는 미로다.
+  - 아르곤: 우리 성의 길은 침입자의 마음을 비추는 미로다.
+- `STORY_D05_PRECOMBAT_003` (ko)
+  - 원문: 공사 중 복도를 잘못 연결한 결과입니다.
+  - 아르곤: 공사 중 복도를 잘못 연결한 결과입니다.
+
+### STORY_D05_RAID_RESULT
+
+- `STORY_D05_RAID_RESULT_001` (ko)
+  - 원문: 보급 상자마다 마왕성 도장을 찍었습니다. 하나는 거꾸로 찍었지만 더 수상해 보여서 그냥 뒀습니다!
+  - 아르곤: 보급 상자마다 마왕성 도장을 찍었습니다. 하나는 거꾸로 찍었지만 더 수상해 보여서 그냥 뒀습니다!
+- `STORY_D05_RAID_RESULT_002` (ko)
+  - 원문: 왕국 측에서는 조직적 물류 공격으로 오해할 가능성이 높습니다.
+  - 아르곤: 왕국 측에서는 조직적 물류 공격으로 오해할 가능성이 높습니다.
+- `STORY_D05_RAID_RESULT_003` (ko)
+  - 원문: 도장 하나로 조직이 생겼군. 우리보다 왕국이 우리를 높게 평가한다.
+  - 아르곤: 도장 하나로 조직이 생겼군. 우리보다 왕국이 우리를 높게 평가한다.
+
+### STORY_D05_RESULT_WIN
+
+- `STORY_D05_RESULT_WIN_001` (ko)
+  - 원문: 인정할게요. 이곳은 작은데 이상하게 다시는 오기 싫을 만큼 길어요.
+  - 아르곤: 인정할게요. 이곳은 작은데 이상하게 다시는 오기 싫을 만큼 길어요.
+- `STORY_D05_RESULT_WIN_002` (ko)
+  - 원문: ‘작지만 길다.’ 오늘 받은 최고의 건축 평가군.
+  - 아르곤: ‘작지만 길다.’ 오늘 받은 최고의 건축 평가군.
+- `STORY_D05_RESULT_WIN_003` (ko)
+  - 원문: 보통은 불편하다는 뜻입니다.
+  - 아르곤: 보통은 불편하다는 뜻입니다.
+
+### data/campaign_days.json#/day_5/combat_start_lines
+
+- `9fdd572f0383b8caa8911ab6::ko` (ko)
+  - 원문: 밀로: 잠깐만요. 여기가 왕좌 앞이면 방금 지나온 왕좌는 뭔가요?
+  - 아르곤: 밀로: 잠깐만요. 여기가 왕좌 앞이면 방금 지나온 왕좌는 뭔가요?
+- `밀로: 잠깐만요. 여기가 왕좌 앞이면 방금 지나온 왕좌는 뭔가요?` (en)
+  - 원문: Milo: Wait. If we're in front of the Throne, what was that Throne we just passed?
+  - 아르곤: Milo: Wait. If we're in front of the Throne, what was that Throne we just passed?
+- `밀로: 잠깐만요. 여기가 왕좌 앞이면 방금 지나온 왕좌는 뭔가요?` (zh_CN)
+  - 원문: 米洛：等等。如果这里是王座前，那刚才路过的王座又是什么？
+  - 아르곤: 米洛：等等。如果这里是王座前，那刚才路过的王座又是什么？
+
+### data/campaign_days.json#/day_5/management_lines
+
+- `d1aa9d39636a2785b484ff3d::ko` (ko)
+  - 원문: 바티: 오늘은 길 잃은 탐험가 비중이 높습니다. 배치를 정비하고 다음 원정도 준비하십시오.
+  - 아르곤: 바티: 오늘은 길 잃은 탐험가가 많습니다. 배치를 손보고 다음 원정도 준비하십시오.
+- `bf9c719452e78b659bbd18ca::ko` (ko)
+  - 원문: 밀로: 이 지도에 왕좌가 세 군데나 표시되어 있는데요?
+  - 아르곤: 밀로: 이 지도에 왕좌가 세 군데나 표시되어 있는데요?
+- `밀로: 이 지도에 왕좌가 세 군데나 표시되어 있는데요?` (en)
+  - 원문: Milo: This map has three Thrones marked on it?
+  - 아르곤: Milo: This map has three Thrones marked on it?
