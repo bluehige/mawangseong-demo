@@ -32,6 +32,7 @@ EVIDENCE = DOC / 'V131_DIALOGUE_FULL_EVIDENCE_2026-10-21.json'
 COMPARISON = DOC / 'V131_DIALOGUE_FULL_COMPARISON_2026-10-21.csv'
 SCOPE = DOC / 'V131_DIALOGUE_FULL_SCOPE_2026-10-21.csv'
 REPORT = DOC / 'V131_DIALOGUE_FULL_2026-10-21.md'
+REMAINING = DOC / 'V131_DIALOGUE_FULL_REMAINING_2026-10-21.csv'
 MODEL = 'models/gemini-4-argon'
 sha = lambda s: hashlib.sha256(s.encode('utf-8')).hexdigest()
 now = lambda: datetime.datetime.now().astimezone().isoformat()
@@ -485,6 +486,8 @@ def run():
                     payload=build_payload(scene,rows,requested,feedback)
                     raw,seconds=request(payload,ev,scene,attempt,deadline)
                 parsed=json.loads(raw)
+                if ev.get('provider_block'):
+                    ev.setdefault('provider_recoveries',[]).append({'at':now(),'previous_block':ev.pop('provider_block')})
                 call={'scene':scene,'chapter':chapter,'attempt':attempt,'request':payload,'raw_response_utf8':raw,'raw_response_sha256':sha(raw),'seconds':seconds,'modelVersion':parsed.get('modelVersion'),'usage':parsed.get('usageMetadata',{})}
                 ev['calls'].append(call);last_index=len(ev['calls'])-1
                 feedback=[];values={}
@@ -845,8 +848,21 @@ def report():
         stats[locale]={'total':len(rs),'processed':len(done),'changed':changed,'unchanged':len(done)-changed,'changed_percent':round(100*changed/len(done),2) if done else 0,'unchanged_percent':round(100*(len(done)-changed)/len(done),2) if done else 0}
     ev['statistics']=stats;save(EVIDENCE,ev)
     pending=sorted({r['chapter'] for r in manifest if r['output_key'] not in selected})
+    pending_runtime={r['key'] for r in ev.get('pending_runtime_rewrites',[])}
+    with REMAINING.open('w',encoding='utf-8-sig',newline='') as remaining_file:
+        pending_writer=csv.DictWriter(remaining_file,fieldnames=['uid','key','id','scene','chapter','locale','source_file','pointer','reason','successful_scene_responses','remaining_content_retries']);pending_writer.writeheader()
+        scene_counts=collections.Counter(c['scene'] for c in ev['calls'])
+        for row in manifest:
+            if row['output_key'] in selected:continue
+            count=scene_counts[row['scene']]
+            pending_writer.writerow({'uid':row['uid'],'key':row['output_key'],'id':row['id'],'scene':row['scene'],'chapter':row['chapter'],'locale':row['locale'],'source_file':row['source'],'pointer':row['pointer'],'reason':'runtime_font_width_pending_credit' if row['output_key'] in pending_runtime else 'not_generated_or_waiting_retry','successful_scene_responses':count,'remaining_content_retries':min(2,max(0,3-count))})
     lines=['# V131 대사 전체 적용 — 2026-10-21','', '**사용자 확인 대기.**', '', f"처리 {len(selected)}/{len(manifest)}개, 장 묶음 적용 {len(ev['chapters'])}개. Codex 대사 작성·수정 0자.", '0160d 지침·좋은 예/나쁜 예·캐릭터 성격표를 그대로 사용했다. 파일럿 동결 원문을 기준으로 아르곤 응답 문자열을 직접 적용한다.', '', '## 1. 메타데이터','', '- WORKSTREAM_ID: V131-DIALOGUE-FULL-ARGON-ONLY', '- 목표 버전: v1.3.1, 공개 버전 메타데이터 유지.', f"- 브랜치: `{ev['branch']}` / 기준 SHA: `{ev['base_sha']}`.", '- main=origin/main=원격 main: d0e9436ff030ac2b3df330d0f4b9e6cdd0532b67 (시작 시 읽기 전용 ls-remote 대조).', '- 마지막 커밋: 이 문서를 포함한 `git log -1`로 확인. 로컬 커밋만, push·병합·태그·Steam 변경 없음.', '', '## 2. 목표와 범위','', '0160a 인벤토리의 스토리·캐릭터 대사·튜토리얼 문장을 장면 단위로 호출한다. 이름·화자·기술 필드·과거 원문 기록은 고정한다.', '[59,114행 범위 판정](V131_DIALOGUE_FULL_SCOPE_2026-10-21.csv), [전체 대조](V131_DIALOGUE_FULL_COMPARISON_2026-10-21.csv), [요청·응답·해시 증거](V131_DIALOGUE_FULL_EVIDENCE_2026-10-21.json).', '', '## 3. 완료한 작업·통계','', '| 언어 | 대상 | 처리 | 변경 | 원문 유지 | 변경률 |','|---|---:|---:|---:|---:|---:|']
+    if len(selected)<len(manifest):
+        lines[2]='**PARTIAL · 사용자 확인 대기.**'
+        lines.insert(6,f"남은 문장 {len(manifest)-len(selected):,}개. 현재 적용분은 전체 적용 완료로 판정하지 않는다.")
+        if ev.get('provider_block'):lines.insert(7,'추가 생성 차단: HTTP 402 / 선불 크레딧 소진. 지수 대기 재시도 후 동일 응답. 충전 확인 후 같은 모델로 재개한다.')
     for lang,s in stats.items():lines.append(f"| {lang} | {s['total']} | {s['processed']} | {s['changed']} | {s['unchanged']} | {s['changed_percent']}% |")
+    lines+=['','처리분 원문 유지율: '+', '.join(lang+' '+str(s['unchanged_percent'])+'%' for lang,s in stats.items())+'.']
     lines+=['',f"- 호출 {len(ev['calls'])}회 / 입력 {usage.get('promptTokenCount',0):,} / 출력 {usage.get('candidatesTokenCount',0):,} / thinking {usage.get('thoughtsTokenCount',0):,} 토큰.",f"- 추정 비용 ${ev['cost_estimate_usd']:.6f}. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.",'', '## 4. 변경 파일','', '변경 소스·JSON 포인터·응답 출처는 전체 대조 CSV에 기록한다. 대사 외 게임 규칙·밸런스·저장 형식·이미지·오디오 변경 없음.', '', '## 5. 그래픽 및 오디오','', '생성·수정 없음. SOURCE.md 해당 없음.', '', '## 6. 검증','', '기계 검사 실패는 이유와 함께 최대 2회 재요청하고, 최종 실패 줄은 동결 원문을 유지한다. 응답 문자열의 UTF-8 SHA-256을 직접 대조한다.', '']
     lines += ['```json',json.dumps(ev['checks'],ensure_ascii=False,indent=2),'```','','- Review task ID: NOT_REQUESTED','- Reviewed SHA: 검증 완료 뒤 기록','- Review range: 검증 완료 뒤 기록','- Remaining P1/P2: N/A','- Final review result: IN_PROGRESS','','## 7. 미해결 항목과 제한','', '자연스러움·위트는 아르곤 지침과 사용자 최종 확인에 따른다. 자동 검사는 문학적 품질을 보장하지 않는다.','', '## 8. 다음 작업','', '남은 장 묶음: '+(', '.join(pending) if pending else '없음')+'.', '전체 적용 후 0121b 3언어×해상도×배율, 대화 소유권·DAY1~30 headless, 실제 EXE 6장 확인.','헤드의 별도 병합 지시 전까지 사용자 확인 대기.','','## 9. 작업 트리','', '기존 import3개 보존·스테이징 제외. tmp/v131_text/full/ 산출물 커밋 제외. 키 값·키 해시·키 길이 기록 없음.','','## 10. 장면별 대표 비교','']
     for scene,rs in groups.items():
@@ -855,6 +871,9 @@ def report():
         # Copy exact evidence strings; never summarize or re-author dialogue.
         for row,r in (sorted(rs,key=lambda v:(v[0]['text']==v[1]['text'],v[0]['locale']!='ko',v[0]['pointer']))[:3]):
             lines.extend([f"- `{row['id'] or row['output_key']}` ({row['locale']})",'  - 원문: '+row['text'].replace('\n','<br>'),'  - 아르곤: '+r['text'].replace('\n','<br>')])
+    if ev.get('reviewed_sha'):
+        replacements={'- Reviewed SHA: 검증 완료 뒤 기록':'- Reviewed SHA: '+ev['reviewed_sha'],'- Review range: 검증 완료 뒤 기록':'- Review range: '+ev.get('review_base_sha',ev['base_sha'])+'..'+ev['reviewed_sha'],'- Final review result: IN_PROGRESS':'- Final review result: '+ev.get('final_review_result','IN_PROGRESS')}
+        lines=[replacements.get(line,line) for line in lines]
     REPORT.write_text('\n'.join(lines)+'\n',encoding='utf-8')
     print(json.dumps({'processed':len(selected),'total':len(manifest),'calls':len(ev['calls']),'estimated_usd':ev['cost_estimate_usd'],'pending_chapters':pending},ensure_ascii=False),flush=True)
 

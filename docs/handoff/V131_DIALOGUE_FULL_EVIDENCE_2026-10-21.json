@@ -1217,7 +1217,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY02.json",
-      "evidence_file_sha256": "d7b591c6a819bd4e9c468303ca4549b716bbbc6d574448109c7fc82010bdb548",
+      "evidence_file_sha256": "5fb8d270759c9f7694281d0f8b5d44a6ba421ae8bc8ee0a018f677a343022ebc",
       "index_in_file": 0
     },
     {
@@ -1254,7 +1254,7 @@
         }
       ],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY02.json",
-      "evidence_file_sha256": "d7b591c6a819bd4e9c468303ca4549b716bbbc6d574448109c7fc82010bdb548",
+      "evidence_file_sha256": "5fb8d270759c9f7694281d0f8b5d44a6ba421ae8bc8ee0a018f677a343022ebc",
       "index_in_file": 1
     },
     {
@@ -1283,7 +1283,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY02.json",
-      "evidence_file_sha256": "d7b591c6a819bd4e9c468303ca4549b716bbbc6d574448109c7fc82010bdb548",
+      "evidence_file_sha256": "5fb8d270759c9f7694281d0f8b5d44a6ba421ae8bc8ee0a018f677a343022ebc",
       "index_in_file": 2
     },
     {
@@ -1312,7 +1312,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY02.json",
-      "evidence_file_sha256": "d7b591c6a819bd4e9c468303ca4549b716bbbc6d574448109c7fc82010bdb548",
+      "evidence_file_sha256": "5fb8d270759c9f7694281d0f8b5d44a6ba421ae8bc8ee0a018f677a343022ebc",
       "index_in_file": 3
     },
     {
@@ -1349,7 +1349,7 @@
         }
       ],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY02.json",
-      "evidence_file_sha256": "d7b591c6a819bd4e9c468303ca4549b716bbbc6d574448109c7fc82010bdb548",
+      "evidence_file_sha256": "5fb8d270759c9f7694281d0f8b5d44a6ba421ae8bc8ee0a018f677a343022ebc",
       "index_in_file": 4
     },
     {
@@ -1401,7 +1401,7 @@
         }
       ],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY02.json",
-      "evidence_file_sha256": "d7b591c6a819bd4e9c468303ca4549b716bbbc6d574448109c7fc82010bdb548",
+      "evidence_file_sha256": "5fb8d270759c9f7694281d0f8b5d44a6ba421ae8bc8ee0a018f677a343022ebc",
       "index_in_file": 5
     },
     {
@@ -1430,7 +1430,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY02.json",
-      "evidence_file_sha256": "d7b591c6a819bd4e9c468303ca4549b716bbbc6d574448109c7fc82010bdb548",
+      "evidence_file_sha256": "5fb8d270759c9f7694281d0f8b5d44a6ba421ae8bc8ee0a018f677a343022ebc",
       "index_in_file": 6
     },
     {
@@ -1467,7 +1467,7 @@
         }
       ],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY02.json",
-      "evidence_file_sha256": "d7b591c6a819bd4e9c468303ca4549b716bbbc6d574448109c7fc82010bdb548",
+      "evidence_file_sha256": "5fb8d270759c9f7694281d0f8b5d44a6ba421ae8bc8ee0a018f677a343022ebc",
       "index_in_file": 7
     },
     {
@@ -1503,9 +1503,6 @@
           ]
         }
       ],
-      "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY02.json",
-      "evidence_file_sha256": "d7b591c6a819bd4e9c468303ca4549b716bbbc6d574448109c7fc82010bdb548",
-      "index_in_file": 8,
       "runtime_validation_failures": [
         {
           "key": "54ef2ece2568db07eec9da1b::zh_CN",
@@ -1514,7 +1511,10 @@
             "Godot shaped width exceeds own frozen original"
           ]
         }
-      ]
+      ],
+      "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY02.json",
+      "evidence_file_sha256": "5fb8d270759c9f7694281d0f8b5d44a6ba421ae8bc8ee0a018f677a343022ebc",
+      "index_in_file": 8
     },
     {
       "scene": "STORY_D02_PRECOMBAT",
@@ -1542,7 +1542,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY02.json",
-      "evidence_file_sha256": "d7b591c6a819bd4e9c468303ca4549b716bbbc6d574448109c7fc82010bdb548",
+      "evidence_file_sha256": "5fb8d270759c9f7694281d0f8b5d44a6ba421ae8bc8ee0a018f677a343022ebc",
       "index_in_file": 9
     },
     {
@@ -1571,7 +1571,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY02.json",
-      "evidence_file_sha256": "d7b591c6a819bd4e9c468303ca4549b716bbbc6d574448109c7fc82010bdb548",
+      "evidence_file_sha256": "5fb8d270759c9f7694281d0f8b5d44a6ba421ae8bc8ee0a018f677a343022ebc",
       "index_in_file": 10
     },
     {
@@ -1600,7 +1600,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY03.json",
-      "evidence_file_sha256": "3d32b8b0942cb8fe2fbe7d799eab3a830d35ff09bd1985df739efb50cce59687",
+      "evidence_file_sha256": "5ec76976ed1a413c4f1c7efcf25ce21c7fac8fd0d4d6091aa58f33b86b416e4e",
       "index_in_file": 0
     },
     {
@@ -1654,7 +1654,7 @@
         }
       ],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY03.json",
-      "evidence_file_sha256": "3d32b8b0942cb8fe2fbe7d799eab3a830d35ff09bd1985df739efb50cce59687",
+      "evidence_file_sha256": "5ec76976ed1a413c4f1c7efcf25ce21c7fac8fd0d4d6091aa58f33b86b416e4e",
       "index_in_file": 1
     },
     {
@@ -1683,7 +1683,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY03.json",
-      "evidence_file_sha256": "3d32b8b0942cb8fe2fbe7d799eab3a830d35ff09bd1985df739efb50cce59687",
+      "evidence_file_sha256": "5ec76976ed1a413c4f1c7efcf25ce21c7fac8fd0d4d6091aa58f33b86b416e4e",
       "index_in_file": 2
     },
     {
@@ -1712,7 +1712,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY03.json",
-      "evidence_file_sha256": "3d32b8b0942cb8fe2fbe7d799eab3a830d35ff09bd1985df739efb50cce59687",
+      "evidence_file_sha256": "5ec76976ed1a413c4f1c7efcf25ce21c7fac8fd0d4d6091aa58f33b86b416e4e",
       "index_in_file": 3
     },
     {
@@ -1749,7 +1749,7 @@
         }
       ],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY03.json",
-      "evidence_file_sha256": "3d32b8b0942cb8fe2fbe7d799eab3a830d35ff09bd1985df739efb50cce59687",
+      "evidence_file_sha256": "5ec76976ed1a413c4f1c7efcf25ce21c7fac8fd0d4d6091aa58f33b86b416e4e",
       "index_in_file": 4
     },
     {
@@ -1808,7 +1808,7 @@
         }
       ],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY03.json",
-      "evidence_file_sha256": "3d32b8b0942cb8fe2fbe7d799eab3a830d35ff09bd1985df739efb50cce59687",
+      "evidence_file_sha256": "5ec76976ed1a413c4f1c7efcf25ce21c7fac8fd0d4d6091aa58f33b86b416e4e",
       "index_in_file": 5
     },
     {
@@ -1866,9 +1866,6 @@
           ]
         }
       ],
-      "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY03.json",
-      "evidence_file_sha256": "3d32b8b0942cb8fe2fbe7d799eab3a830d35ff09bd1985df739efb50cce59687",
-      "index_in_file": 6,
       "runtime_validation_failures": [
         {
           "key": "87375354a29a09aaf88e9860::zh_CN",
@@ -1877,7 +1874,10 @@
             "Godot shaped width exceeds own frozen original"
           ]
         }
-      ]
+      ],
+      "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY03.json",
+      "evidence_file_sha256": "5ec76976ed1a413c4f1c7efcf25ce21c7fac8fd0d4d6091aa58f33b86b416e4e",
+      "index_in_file": 6
     },
     {
       "scene": "STORY_D03_PRECOMBAT",
@@ -1920,7 +1920,7 @@
         }
       ],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY03.json",
-      "evidence_file_sha256": "3d32b8b0942cb8fe2fbe7d799eab3a830d35ff09bd1985df739efb50cce59687",
+      "evidence_file_sha256": "5ec76976ed1a413c4f1c7efcf25ce21c7fac8fd0d4d6091aa58f33b86b416e4e",
       "index_in_file": 7
     },
     {
@@ -1949,7 +1949,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY03.json",
-      "evidence_file_sha256": "3d32b8b0942cb8fe2fbe7d799eab3a830d35ff09bd1985df739efb50cce59687",
+      "evidence_file_sha256": "5ec76976ed1a413c4f1c7efcf25ce21c7fac8fd0d4d6091aa58f33b86b416e4e",
       "index_in_file": 8
     },
     {
@@ -1978,7 +1978,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY03.json",
-      "evidence_file_sha256": "3d32b8b0942cb8fe2fbe7d799eab3a830d35ff09bd1985df739efb50cce59687",
+      "evidence_file_sha256": "5ec76976ed1a413c4f1c7efcf25ce21c7fac8fd0d4d6091aa58f33b86b416e4e",
       "index_in_file": 9
     },
     {
@@ -2007,7 +2007,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY03.json",
-      "evidence_file_sha256": "3d32b8b0942cb8fe2fbe7d799eab3a830d35ff09bd1985df739efb50cce59687",
+      "evidence_file_sha256": "5ec76976ed1a413c4f1c7efcf25ce21c7fac8fd0d4d6091aa58f33b86b416e4e",
       "index_in_file": 10
     },
     {
@@ -2036,7 +2036,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY04.json",
-      "evidence_file_sha256": "bdf090209742fae9c0de7c8e4498f227e9b3cf960fb75ff36656537d00e2c887",
+      "evidence_file_sha256": "dc56192fbd0af01ad6b099e94e92d578b78b2a8e3f0b39fb01435a0533352490",
       "index_in_file": 0
     },
     {
@@ -2073,7 +2073,7 @@
         }
       ],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY04.json",
-      "evidence_file_sha256": "bdf090209742fae9c0de7c8e4498f227e9b3cf960fb75ff36656537d00e2c887",
+      "evidence_file_sha256": "dc56192fbd0af01ad6b099e94e92d578b78b2a8e3f0b39fb01435a0533352490",
       "index_in_file": 1
     },
     {
@@ -2117,7 +2117,7 @@
         }
       ],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY04.json",
-      "evidence_file_sha256": "bdf090209742fae9c0de7c8e4498f227e9b3cf960fb75ff36656537d00e2c887",
+      "evidence_file_sha256": "dc56192fbd0af01ad6b099e94e92d578b78b2a8e3f0b39fb01435a0533352490",
       "index_in_file": 2
     },
     {
@@ -2161,9 +2161,6 @@
           ]
         }
       ],
-      "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY04.json",
-      "evidence_file_sha256": "bdf090209742fae9c0de7c8e4498f227e9b3cf960fb75ff36656537d00e2c887",
-      "index_in_file": 3,
       "runtime_validation_failures": [
         {
           "key": "56603f2580b274e58d4c080b::zh_CN",
@@ -2172,7 +2169,10 @@
             "Godot shaped width exceeds own frozen original"
           ]
         }
-      ]
+      ],
+      "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY04.json",
+      "evidence_file_sha256": "dc56192fbd0af01ad6b099e94e92d578b78b2a8e3f0b39fb01435a0533352490",
+      "index_in_file": 3
     },
     {
       "scene": "STORY_D04_RAID_RESOLUTION",
@@ -2200,7 +2200,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY04.json",
-      "evidence_file_sha256": "bdf090209742fae9c0de7c8e4498f227e9b3cf960fb75ff36656537d00e2c887",
+      "evidence_file_sha256": "dc56192fbd0af01ad6b099e94e92d578b78b2a8e3f0b39fb01435a0533352490",
       "index_in_file": 4
     },
     {
@@ -2229,7 +2229,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY04.json",
-      "evidence_file_sha256": "bdf090209742fae9c0de7c8e4498f227e9b3cf960fb75ff36656537d00e2c887",
+      "evidence_file_sha256": "dc56192fbd0af01ad6b099e94e92d578b78b2a8e3f0b39fb01435a0533352490",
       "index_in_file": 5
     },
     {
@@ -4463,7 +4463,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY11.json",
-      "evidence_file_sha256": "7343b269087c4e1d5c44f0ed42012feb921cb30a740fb2591a245927361f0b87",
+      "evidence_file_sha256": "8840432ebfb888e7896182fbf943c458b015e00ffe0a686da04f43dd5d1368c2",
       "index_in_file": 0
     },
     {
@@ -4492,7 +4492,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY11.json",
-      "evidence_file_sha256": "7343b269087c4e1d5c44f0ed42012feb921cb30a740fb2591a245927361f0b87",
+      "evidence_file_sha256": "8840432ebfb888e7896182fbf943c458b015e00ffe0a686da04f43dd5d1368c2",
       "index_in_file": 1
     },
     {
@@ -4529,7 +4529,7 @@
         }
       ],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY11.json",
-      "evidence_file_sha256": "7343b269087c4e1d5c44f0ed42012feb921cb30a740fb2591a245927361f0b87",
+      "evidence_file_sha256": "8840432ebfb888e7896182fbf943c458b015e00ffe0a686da04f43dd5d1368c2",
       "index_in_file": 2
     },
     {
@@ -4573,7 +4573,7 @@
         }
       ],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY11.json",
-      "evidence_file_sha256": "7343b269087c4e1d5c44f0ed42012feb921cb30a740fb2591a245927361f0b87",
+      "evidence_file_sha256": "8840432ebfb888e7896182fbf943c458b015e00ffe0a686da04f43dd5d1368c2",
       "index_in_file": 3
     },
     {
@@ -4610,7 +4610,7 @@
         }
       ],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY11.json",
-      "evidence_file_sha256": "7343b269087c4e1d5c44f0ed42012feb921cb30a740fb2591a245927361f0b87",
+      "evidence_file_sha256": "8840432ebfb888e7896182fbf943c458b015e00ffe0a686da04f43dd5d1368c2",
       "index_in_file": 4
     },
     {
@@ -4639,7 +4639,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY11.json",
-      "evidence_file_sha256": "7343b269087c4e1d5c44f0ed42012feb921cb30a740fb2591a245927361f0b87",
+      "evidence_file_sha256": "8840432ebfb888e7896182fbf943c458b015e00ffe0a686da04f43dd5d1368c2",
       "index_in_file": 5
     },
     {
@@ -4668,7 +4668,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY11.json",
-      "evidence_file_sha256": "7343b269087c4e1d5c44f0ed42012feb921cb30a740fb2591a245927361f0b87",
+      "evidence_file_sha256": "8840432ebfb888e7896182fbf943c458b015e00ffe0a686da04f43dd5d1368c2",
       "index_in_file": 6
     },
     {
@@ -4704,9 +4704,6 @@
           ]
         }
       ],
-      "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY11.json",
-      "evidence_file_sha256": "7343b269087c4e1d5c44f0ed42012feb921cb30a740fb2591a245927361f0b87",
-      "index_in_file": 7,
       "runtime_validation_failures": [
         {
           "key": "1ba11082e46b091dc13d6ccd::zh_CN",
@@ -4715,7 +4712,10 @@
             "Godot shaped width exceeds own frozen original"
           ]
         }
-      ]
+      ],
+      "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY11.json",
+      "evidence_file_sha256": "8840432ebfb888e7896182fbf943c458b015e00ffe0a686da04f43dd5d1368c2",
+      "index_in_file": 7
     },
     {
       "scene": "data/campaign_days.json#/day_11/combat_start_lines",
@@ -4743,7 +4743,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY11.json",
-      "evidence_file_sha256": "7343b269087c4e1d5c44f0ed42012feb921cb30a740fb2591a245927361f0b87",
+      "evidence_file_sha256": "8840432ebfb888e7896182fbf943c458b015e00ffe0a686da04f43dd5d1368c2",
       "index_in_file": 8
     },
     {
@@ -4780,7 +4780,7 @@
         }
       ],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY11.json",
-      "evidence_file_sha256": "7343b269087c4e1d5c44f0ed42012feb921cb30a740fb2591a245927361f0b87",
+      "evidence_file_sha256": "8840432ebfb888e7896182fbf943c458b015e00ffe0a686da04f43dd5d1368c2",
       "index_in_file": 9
     },
     {
@@ -4809,7 +4809,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY11.json",
-      "evidence_file_sha256": "7343b269087c4e1d5c44f0ed42012feb921cb30a740fb2591a245927361f0b87",
+      "evidence_file_sha256": "8840432ebfb888e7896182fbf943c458b015e00ffe0a686da04f43dd5d1368c2",
       "index_in_file": 10
     },
     {
@@ -4838,7 +4838,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY11.json",
-      "evidence_file_sha256": "7343b269087c4e1d5c44f0ed42012feb921cb30a740fb2591a245927361f0b87",
+      "evidence_file_sha256": "8840432ebfb888e7896182fbf943c458b015e00ffe0a686da04f43dd5d1368c2",
       "index_in_file": 11
     },
     {
@@ -5272,7 +5272,7 @@
         }
       ],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY13.json",
-      "evidence_file_sha256": "1b36c5f25bc2e37e7fcf58afa418c76c7810ec2bd943534c470cd08caf074e0c",
+      "evidence_file_sha256": "ffd8a2528423012caf7fadb7e6ae8df8d80c386ad02f19addb25dbcd3eb9a7ff",
       "index_in_file": 0
     },
     {
@@ -5310,7 +5310,7 @@
         }
       ],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY13.json",
-      "evidence_file_sha256": "1b36c5f25bc2e37e7fcf58afa418c76c7810ec2bd943534c470cd08caf074e0c",
+      "evidence_file_sha256": "ffd8a2528423012caf7fadb7e6ae8df8d80c386ad02f19addb25dbcd3eb9a7ff",
       "index_in_file": 1
     },
     {
@@ -5360,9 +5360,6 @@
           ]
         }
       ],
-      "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY13.json",
-      "evidence_file_sha256": "1b36c5f25bc2e37e7fcf58afa418c76c7810ec2bd943534c470cd08caf074e0c",
-      "index_in_file": 2,
       "runtime_validation_failures": [
         {
           "key": "278eb0ff7985dc093965db67::zh_CN",
@@ -5371,7 +5368,10 @@
             "Godot shaped width exceeds own frozen original"
           ]
         }
-      ]
+      ],
+      "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY13.json",
+      "evidence_file_sha256": "ffd8a2528423012caf7fadb7e6ae8df8d80c386ad02f19addb25dbcd3eb9a7ff",
+      "index_in_file": 2
     },
     {
       "scene": "STORY_D13_COMBAT_02",
@@ -5399,7 +5399,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY13.json",
-      "evidence_file_sha256": "1b36c5f25bc2e37e7fcf58afa418c76c7810ec2bd943534c470cd08caf074e0c",
+      "evidence_file_sha256": "ffd8a2528423012caf7fadb7e6ae8df8d80c386ad02f19addb25dbcd3eb9a7ff",
       "index_in_file": 3
     },
     {
@@ -5428,7 +5428,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY13.json",
-      "evidence_file_sha256": "1b36c5f25bc2e37e7fcf58afa418c76c7810ec2bd943534c470cd08caf074e0c",
+      "evidence_file_sha256": "ffd8a2528423012caf7fadb7e6ae8df8d80c386ad02f19addb25dbcd3eb9a7ff",
       "index_in_file": 4
     },
     {
@@ -5457,7 +5457,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY13.json",
-      "evidence_file_sha256": "1b36c5f25bc2e37e7fcf58afa418c76c7810ec2bd943534c470cd08caf074e0c",
+      "evidence_file_sha256": "ffd8a2528423012caf7fadb7e6ae8df8d80c386ad02f19addb25dbcd3eb9a7ff",
       "index_in_file": 5
     },
     {
@@ -5486,7 +5486,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY13.json",
-      "evidence_file_sha256": "1b36c5f25bc2e37e7fcf58afa418c76c7810ec2bd943534c470cd08caf074e0c",
+      "evidence_file_sha256": "ffd8a2528423012caf7fadb7e6ae8df8d80c386ad02f19addb25dbcd3eb9a7ff",
       "index_in_file": 6
     },
     {
@@ -5515,7 +5515,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY13.json",
-      "evidence_file_sha256": "1b36c5f25bc2e37e7fcf58afa418c76c7810ec2bd943534c470cd08caf074e0c",
+      "evidence_file_sha256": "ffd8a2528423012caf7fadb7e6ae8df8d80c386ad02f19addb25dbcd3eb9a7ff",
       "index_in_file": 7
     },
     {
@@ -5544,7 +5544,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY13.json",
-      "evidence_file_sha256": "1b36c5f25bc2e37e7fcf58afa418c76c7810ec2bd943534c470cd08caf074e0c",
+      "evidence_file_sha256": "ffd8a2528423012caf7fadb7e6ae8df8d80c386ad02f19addb25dbcd3eb9a7ff",
       "index_in_file": 8
     },
     {
@@ -5573,7 +5573,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY13.json",
-      "evidence_file_sha256": "1b36c5f25bc2e37e7fcf58afa418c76c7810ec2bd943534c470cd08caf074e0c",
+      "evidence_file_sha256": "ffd8a2528423012caf7fadb7e6ae8df8d80c386ad02f19addb25dbcd3eb9a7ff",
       "index_in_file": 9
     },
     {
@@ -5606,7 +5606,7 @@
         }
       ],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY13.json",
-      "evidence_file_sha256": "1b36c5f25bc2e37e7fcf58afa418c76c7810ec2bd943534c470cd08caf074e0c",
+      "evidence_file_sha256": "ffd8a2528423012caf7fadb7e6ae8df8d80c386ad02f19addb25dbcd3eb9a7ff",
       "index_in_file": 10
     },
     {
@@ -5635,7 +5635,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY13.json",
-      "evidence_file_sha256": "1b36c5f25bc2e37e7fcf58afa418c76c7810ec2bd943534c470cd08caf074e0c",
+      "evidence_file_sha256": "ffd8a2528423012caf7fadb7e6ae8df8d80c386ad02f19addb25dbcd3eb9a7ff",
       "index_in_file": 11
     },
     {
@@ -8852,9 +8852,6 @@
           ]
         }
       ],
-      "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY21.json",
-      "evidence_file_sha256": "cd1770aa46078742e1719e56fc152d61e3d232d8b80fd785929fd7f385e035b7",
-      "index_in_file": 0,
       "runtime_validation_failures": [
         {
           "key": "2e18b7de7aeb4463a272ddbf::zh_CN",
@@ -8863,7 +8860,10 @@
             "Godot shaped width exceeds own frozen original"
           ]
         }
-      ]
+      ],
+      "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY21.json",
+      "evidence_file_sha256": "715b8e9e7db0d71d549fe7f8160aef6e7124bd66cc44e4747218f427a84d5906",
+      "index_in_file": 0
     },
     {
       "scene": "STORY_D21_COMBAT_02",
@@ -8891,7 +8891,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY21.json",
-      "evidence_file_sha256": "cd1770aa46078742e1719e56fc152d61e3d232d8b80fd785929fd7f385e035b7",
+      "evidence_file_sha256": "715b8e9e7db0d71d549fe7f8160aef6e7124bd66cc44e4747218f427a84d5906",
       "index_in_file": 1
     },
     {
@@ -8920,7 +8920,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY21.json",
-      "evidence_file_sha256": "cd1770aa46078742e1719e56fc152d61e3d232d8b80fd785929fd7f385e035b7",
+      "evidence_file_sha256": "715b8e9e7db0d71d549fe7f8160aef6e7124bd66cc44e4747218f427a84d5906",
       "index_in_file": 2
     },
     {
@@ -8949,7 +8949,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY21.json",
-      "evidence_file_sha256": "cd1770aa46078742e1719e56fc152d61e3d232d8b80fd785929fd7f385e035b7",
+      "evidence_file_sha256": "715b8e9e7db0d71d549fe7f8160aef6e7124bd66cc44e4747218f427a84d5906",
       "index_in_file": 3
     },
     {
@@ -8978,7 +8978,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY21.json",
-      "evidence_file_sha256": "cd1770aa46078742e1719e56fc152d61e3d232d8b80fd785929fd7f385e035b7",
+      "evidence_file_sha256": "715b8e9e7db0d71d549fe7f8160aef6e7124bd66cc44e4747218f427a84d5906",
       "index_in_file": 4
     },
     {
@@ -9007,7 +9007,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY21.json",
-      "evidence_file_sha256": "cd1770aa46078742e1719e56fc152d61e3d232d8b80fd785929fd7f385e035b7",
+      "evidence_file_sha256": "715b8e9e7db0d71d549fe7f8160aef6e7124bd66cc44e4747218f427a84d5906",
       "index_in_file": 5
     },
     {
@@ -9036,7 +9036,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY21.json",
-      "evidence_file_sha256": "cd1770aa46078742e1719e56fc152d61e3d232d8b80fd785929fd7f385e035b7",
+      "evidence_file_sha256": "715b8e9e7db0d71d549fe7f8160aef6e7124bd66cc44e4747218f427a84d5906",
       "index_in_file": 6
     },
     {
@@ -9065,7 +9065,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY21.json",
-      "evidence_file_sha256": "cd1770aa46078742e1719e56fc152d61e3d232d8b80fd785929fd7f385e035b7",
+      "evidence_file_sha256": "715b8e9e7db0d71d549fe7f8160aef6e7124bd66cc44e4747218f427a84d5906",
       "index_in_file": 7
     },
     {
@@ -9094,7 +9094,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY21.json",
-      "evidence_file_sha256": "cd1770aa46078742e1719e56fc152d61e3d232d8b80fd785929fd7f385e035b7",
+      "evidence_file_sha256": "715b8e9e7db0d71d549fe7f8160aef6e7124bd66cc44e4747218f427a84d5906",
       "index_in_file": 8
     },
     {
@@ -9123,7 +9123,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY21.json",
-      "evidence_file_sha256": "cd1770aa46078742e1719e56fc152d61e3d232d8b80fd785929fd7f385e035b7",
+      "evidence_file_sha256": "715b8e9e7db0d71d549fe7f8160aef6e7124bd66cc44e4747218f427a84d5906",
       "index_in_file": 9
     },
     {
@@ -9152,7 +9152,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY21.json",
-      "evidence_file_sha256": "cd1770aa46078742e1719e56fc152d61e3d232d8b80fd785929fd7f385e035b7",
+      "evidence_file_sha256": "715b8e9e7db0d71d549fe7f8160aef6e7124bd66cc44e4747218f427a84d5906",
       "index_in_file": 10
     },
     {
@@ -9181,7 +9181,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY21.json",
-      "evidence_file_sha256": "cd1770aa46078742e1719e56fc152d61e3d232d8b80fd785929fd7f385e035b7",
+      "evidence_file_sha256": "715b8e9e7db0d71d549fe7f8160aef6e7124bd66cc44e4747218f427a84d5906",
       "index_in_file": 11
     },
     {
@@ -9210,7 +9210,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY21.json",
-      "evidence_file_sha256": "cd1770aa46078742e1719e56fc152d61e3d232d8b80fd785929fd7f385e035b7",
+      "evidence_file_sha256": "715b8e9e7db0d71d549fe7f8160aef6e7124bd66cc44e4747218f427a84d5906",
       "index_in_file": 12
     },
     {
@@ -9239,7 +9239,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY21.json",
-      "evidence_file_sha256": "cd1770aa46078742e1719e56fc152d61e3d232d8b80fd785929fd7f385e035b7",
+      "evidence_file_sha256": "715b8e9e7db0d71d549fe7f8160aef6e7124bd66cc44e4747218f427a84d5906",
       "index_in_file": 13
     },
     {
@@ -9268,7 +9268,7 @@
       },
       "validation_failures": [],
       "evidence_path": "docs/handoff/v131_dialogue_full_evidence/DAY21.json",
-      "evidence_file_sha256": "cd1770aa46078742e1719e56fc152d61e3d232d8b80fd785929fd7f385e035b7",
+      "evidence_file_sha256": "715b8e9e7db0d71d549fe7f8160aef6e7124bd66cc44e4747218f427a84d5906",
       "index_in_file": 14
     },
     {
@@ -15539,7 +15539,16 @@
       "sha256_utf8": "35c784db12f862d12f732511360ecae87a7bce38eb0c109566fafc49909d1884",
       "issues": [
         "Godot shaped width exceeds own frozen original"
-      ]
+      ],
+      "uid": "data/localization/story_zh_cn.json|/cues/STORY_D03_MANAGEMENT_ENTRY_005|zh_CN",
+      "id": "STORY_D03_MANAGEMENT_ENTRY_005",
+      "locale": "zh_CN",
+      "scene": "STORY_D03_MANAGEMENT_ENTRY",
+      "speaker": "CHR_PYNN",
+      "chapter": "DAY03",
+      "pointer": "/cues/STORY_D03_MANAGEMENT_ENTRY_005",
+      "source_file": "data/localization/story_zh_cn.json",
+      "original": "我给火球贴好标签了。写着“致正义，热烈奉上”。"
     },
     {
       "key": "540efaef4a31dd2c95d52929::zh_CN",
@@ -16912,7 +16921,16 @@
       "sha256_utf8": "434352f6d4dbf3e83292f9f0521dae0d5972ef73f785fbede878de755bfcc841",
       "issues": [
         "Godot shaped width exceeds own frozen original"
-      ]
+      ],
+      "uid": "data/localization/story_zh_cn.json|/cues/STORY_D04_MANAGEMENT_ENTRY_002|zh_CN",
+      "id": "STORY_D04_MANAGEMENT_ENTRY_002",
+      "locale": "zh_CN",
+      "scene": "STORY_D04_MANAGEMENT_ENTRY",
+      "speaker": "CHR_DARKLORD_PLAYER",
+      "chapter": "DAY04",
+      "pointer": "/cues/STORY_D04_MANAGEMENT_ENTRY_002",
+      "source_file": "data/localization/story_zh_cn.json",
+      "original": "那就我们找上门？终于该用“侵攻”这个词了。"
     },
     {
       "key": "28ac6b8075ef8b9aaa8dd696::zh_CN",
@@ -36872,7 +36890,16 @@
       "sha256_utf8": "e503b0df5fb0bb077217a66c07c1f0d697172690b1a3811a9e052d7f73a39481",
       "issues": [
         "Godot shaped width exceeds own frozen original"
-      ]
+      ],
+      "uid": "data/localization/story_zh_cn.json|/cues/STORY_D13_COMBAT_01_003|zh_CN",
+      "id": "STORY_D13_COMBAT_01_003",
+      "locale": "zh_CN",
+      "scene": "STORY_D13_COMBAT_01",
+      "speaker": "CHR_PYNN",
+      "chapter": "DAY13",
+      "pointer": "/cues/STORY_D13_COMBAT_01_003",
+      "source_file": "data/localization/story_zh_cn.json",
+      "original": "布丁拖住了。我来烧侧面。"
     },
     {
       "key": "a9c2f8fb8e7d3743262e5b91::zh_CN",
@@ -77000,9 +77027,9 @@
       "collisions": 0
     },
     "exact_provenance": {
-      "verified_records": 3868,
+      "verified_records": 3865,
       "failures": 0,
-      "at": "2026-10-21T01:21:40.584003+09:00"
+      "at": "2026-10-21T01:27:56.316409+09:00"
     },
     "structure": {
       "sources_checked": 72,
@@ -77010,7 +77037,7 @@
       "non_dialogue_changes": 0,
       "preexisting_imports_preserved": 3,
       "includes_pending_originals": true,
-      "at": "2026-10-21T01:21:55.104718+09:00"
+      "at": "2026-10-21T01:28:04.072068+09:00"
     },
     "runtime_deferred": {
       "restored_originals": 6,
@@ -271627,17 +271654,17 @@
     },
     {
       "path": "docs/handoff/v131_dialogue_full_evidence/DAY02.json",
-      "sha256": "d7b591c6a819bd4e9c468303ca4549b716bbbc6d574448109c7fc82010bdb548",
+      "sha256": "5fb8d270759c9f7694281d0f8b5d44a6ba421ae8bc8ee0a018f677a343022ebc",
       "calls": 11
     },
     {
       "path": "docs/handoff/v131_dialogue_full_evidence/DAY03.json",
-      "sha256": "3d32b8b0942cb8fe2fbe7d799eab3a830d35ff09bd1985df739efb50cce59687",
+      "sha256": "5ec76976ed1a413c4f1c7efcf25ce21c7fac8fd0d4d6091aa58f33b86b416e4e",
       "calls": 11
     },
     {
       "path": "docs/handoff/v131_dialogue_full_evidence/DAY04.json",
-      "sha256": "bdf090209742fae9c0de7c8e4498f227e9b3cf960fb75ff36656537d00e2c887",
+      "sha256": "dc56192fbd0af01ad6b099e94e92d578b78b2a8e3f0b39fb01435a0533352490",
       "calls": 6
     },
     {
@@ -271672,7 +271699,7 @@
     },
     {
       "path": "docs/handoff/v131_dialogue_full_evidence/DAY11.json",
-      "sha256": "7343b269087c4e1d5c44f0ed42012feb921cb30a740fb2591a245927361f0b87",
+      "sha256": "8840432ebfb888e7896182fbf943c458b015e00ffe0a686da04f43dd5d1368c2",
       "calls": 12
     },
     {
@@ -271682,7 +271709,7 @@
     },
     {
       "path": "docs/handoff/v131_dialogue_full_evidence/DAY13.json",
-      "sha256": "1b36c5f25bc2e37e7fcf58afa418c76c7810ec2bd943534c470cd08caf074e0c",
+      "sha256": "ffd8a2528423012caf7fadb7e6ae8df8d80c386ad02f19addb25dbcd3eb9a7ff",
       "calls": 12
     },
     {
@@ -271722,7 +271749,7 @@
     },
     {
       "path": "docs/handoff/v131_dialogue_full_evidence/DAY21.json",
-      "sha256": "cd1770aa46078742e1719e56fc152d61e3d232d8b80fd785929fd7f385e035b7",
+      "sha256": "715b8e9e7db0d71d549fe7f8160aef6e7124bd66cc44e4747218f427a84d5906",
       "calls": 15
     },
     {
