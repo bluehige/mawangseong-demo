@@ -1,0 +1,1 @@
+No generation. Existing game sheet preserved byte-for-byte for rollback. Original runtime path: res://assets/sprites/v130r/quarter_final/imp/imp_sheet.png

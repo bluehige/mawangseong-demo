@@ -1,0 +1,51 @@
+extends Node
+const Actor = preload("res://scripts/units/ApprovedBattleUnit.gd")
+const Profiles = preload("res://scripts/units/UnitVisualProfiles.gd")
+const Feel = preload("res://scripts/combat/V131CombatFeel.gd")
+var checks:=0
+var failures: Array=[]
+func check(ok:bool,message:String)->void:
+	checks+=1
+	if not ok: failures.append(message)
+func _ready()->void: call_deferred("run")
+func run()->void:
+	var document: Dictionary=JSON.parse_string(FileAccess.get_file_as_string(Profiles.PATH))
+	check(document.units.size()==57,"57 legacy profiles retained")
+	check(document.redraw_profiles.size()==3,"three explicit redraw overrides")
+	for id in document.redraw_profiles:
+		var actor:=Actor.new();add_child(actor)
+		actor.setup(id,DataRegistry.monsters[id],"monster","throne");actor.set_physics_process(false)
+		check(not actor.unit_visual_profile.has("legacy_pose"),id+" redraw selected")
+		var simulation: Array=[actor.hp,actor.atk,actor.def,actor.attack_interval,actor.attack_range,actor.position]
+		for direction in ["SE","NE"]:
+			var suffix: String="" if direction=="SE" else "_ne"
+			for slot in {"idle":4,"move":6,"attack":6,"skill":6,"hit":2,"death":4}:
+				var animation: String=Profiles.SLOT_NAMES[slot]+suffix
+				var expected: int={"idle":4,"move":6,"attack":6,"skill":6,"hit":2,"death":4}[slot]
+				check(actor.sprite.sprite_frames.has_animation(animation),id+animation+" exists")
+				check(actor.sprite.sprite_frames.get_frame_count(animation)==expected,id+animation+" count")
+				actor.face_direction(Vector2(1,1 if direction=="SE" else -1))
+				actor.sprite.animation=animation;actor.sprite.pause()
+				for frame in expected:
+					actor.sprite.frame=frame;actor._apply_visual_pose()
+					check(not actor.sprite.flip_h,id+animation+" right-facing")
+					check(actor.sprite.sprite_frames.get_frame_texture(animation,frame).get_size()==Vector2(256,256),id+animation+" cell")
+					check([actor.hp,actor.atk,actor.def,actor.attack_interval,actor.attack_range,actor.position]==simulation,id+animation+" simulation unchanged")
+		var feel:=Feel.new();feel.setup(actor);var calls: Array=[0]
+		check(is_equal_approx(feel.contact_seconds(),.16),id+" unchanged contact")
+		check(is_equal_approx(feel.attack_seconds(),.42),id+" unchanged action window")
+		feel.begin_attack(func():calls[0]+=1)
+		feel.tick(.159);check(calls[0]==0,id+" no early contact")
+		feel.tick(.001);check(calls[0]==1 and actor.sprite.frame==2,id+" F3 contact once")
+		feel.tick(.26);check(calls[0]==1 and feel.attack_elapsed<0,id+" recovery completes")
+		feel.dispose();actor.free()
+		# Exercise the one-line rollback without touching the product file.
+		Profiles.units.clear();Profiles.path_index.clear()
+		var disabled: Dictionary=document.units[id]
+		Profiles.load_profiles();Profiles.units[id]=disabled
+		check(Profiles.for_unit(id,disabled.source_path).has("legacy_pose"),id+" legacy rollback")
+		Profiles.units.clear();Profiles.path_index.clear()
+	var f:=FileAccess.open("user://redraw-test.json",FileAccess.WRITE)
+	f.store_string(JSON.stringify({"checks":checks,"failures":failures},"\t"));f.close()
+	print("FEEL_REDRAW_TEST checks=",checks," failures=",failures)
+	get_tree().quit(0 if failures.is_empty() else 1)
