@@ -1,0 +1,126 @@
+{
+  "artifact_integrity": "PASS",
+  "native_alpha": "PASS",
+  "source_mapping": "PASS (10 images, one actual source owner each)",
+  "raw_copy_hashes": "PASS (7 outputs unchanged)",
+  "required_previews": [
+    "tmp/v131_redraw/pilot/goblin-bible.png",
+    "tmp/v131_redraw/pilot/goblin-attack.png",
+    "tmp/v131_redraw/pilot/imp-bible.png",
+    "tmp/v131_redraw/pilot/imp-attack.png",
+    "tmp/v131_redraw/pilot/bridge_troll-bible.png",
+    "tmp/v131_redraw/pilot/bridge_troll-attack.png",
+    "tmp/v131_redraw/pilot/original-vs-pilot.png"
+  ],
+  "alpha": [
+    {
+      "path": "assets/source/imagegen/v131_redraw/bridge_troll/attack-assembled.png",
+      "size": [
+        1536,
+        256
+      ],
+      "min_alpha": 0,
+      "max_alpha": 255,
+      "transparent_pct": 61.475
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw/bridge_troll/attack-original.png",
+      "size": [
+        2172,
+        724
+      ],
+      "min_alpha": 0,
+      "max_alpha": 255,
+      "transparent_pct": 59.474
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw/bridge_troll/bible-original.png",
+      "size": [
+        1672,
+        941
+      ],
+      "min_alpha": 0,
+      "max_alpha": 255,
+      "transparent_pct": 41.857
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw/goblin/attack-assembled.png",
+      "size": [
+        1536,
+        256
+      ],
+      "min_alpha": 0,
+      "max_alpha": 255,
+      "transparent_pct": 82.529
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw/goblin/attack-original.png",
+      "size": [
+        2172,
+        724
+      ],
+      "min_alpha": 0,
+      "max_alpha": 255,
+      "transparent_pct": 66.106
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw/goblin/bible-original.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "min_alpha": 0,
+      "max_alpha": 254,
+      "transparent_pct": 55.782
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw/imp/attack-assembled.png",
+      "size": [
+        1536,
+        256
+      ],
+      "min_alpha": 0,
+      "max_alpha": 255,
+      "transparent_pct": 81.017
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw/imp/attack-original.png",
+      "size": [
+        2172,
+        724
+      ],
+      "min_alpha": 0,
+      "max_alpha": 255,
+      "transparent_pct": 68.239
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw/imp/bible-first.png",
+      "size": [
+        1672,
+        941
+      ],
+      "min_alpha": 0,
+      "max_alpha": 255,
+      "transparent_pct": 53.938
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw/imp/bible-original.png",
+      "size": [
+        1672,
+        941
+      ],
+      "min_alpha": 0,
+      "max_alpha": 255,
+      "transparent_pct": 51.443
+    }
+  ],
+  "fixed_grid_readiness": "FAIL (all three generated strips cross equal source split lines)",
+  "repository_policy_compatibility": "FAIL (source-only Runtime image path N/A is unsupported)",
+  "runtime_policy_failure_documents": [
+    "assets/source/imagegen/v131_redraw/bridge_troll/SOURCE.md",
+    "assets/source/imagegen/v131_redraw/goblin/SOURCE.md",
+    "assets/source/imagegen/v131_redraw/imp/SOURCE.md"
+  ],
+  "godot": "NOT_RUN (prohibited)",
+  "push": "NOT_RUN (prohibited)"
+}

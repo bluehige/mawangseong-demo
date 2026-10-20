@@ -126,7 +126,12 @@ func _apply_visual_pose() -> void:
 		if combat_feel.hit_left > 0.0: hit_anim_timer = 0.0
 	super._apply_visual_pose()
 	attack_anim_timer = saved_attack; hit_anim_timer = saved_hit
-	if quarter_art: sprite.flip_h = facing.x>0 if facing.y>=0 else facing.x<0
+	if quarter_art:
+		if not unit_visual_profile.is_empty() and not unit_visual_profile.has("legacy_pose"):
+			var direction: Dictionary = unit_visual_profile.directions.get("NE" if facing.y<0 else "SE",{})
+			sprite.flip_h = facing.x<0 if direction.get("native_facing_right",true) else facing.x>0
+		else:
+			sprite.flip_h = facing.x>0 if facing.y>=0 else facing.x<0
 	if sprite==null or idle_frame==null: return
 	# Preserve motion/squash/recoil from Unit, but normalize the visible idle body.
 	var ratio := body_factor/legacy_factor

@@ -1,3 +1,10 @@
+## 2026-10-20 V131 캐릭터 바이블 파일럿(0147a) / PARTIAL · 사용자 확인 대기
+
+[바이블·공격 줄·측정·미해결 인계](V131_REDRAW_BIBLE_PILOT_2026-10-20.md), [원작 비교](../../tmp/v131_redraw/pilot/original-vs-pilot.png), [공격 원본3줄](../../tmp/v131_redraw/pilot/attack-original-review.png). 별도 `codex/v131-art` / `mawangseong-v131-art`, 기준 `5e3906d9`, 아트·검증 `76990108fd6c38f4f6d406368ee01ee8d9944b8a`. 고브·핀·다리 트롤의 원작 외형 기반 정면/SE/NE 바이블3종·7색·특징·크기, 256칸 가이드, SE 공격6프레임 한 줄3종을 GPT 내부 image_gen으로 만들었다. 바이블3+핀 방향/채도 수정1+공격3=7호출, 전부 native transparent alpha. 공격은 종당1회만 생성했다.
+
+필수 검토본7장·직접 열람13회/최대960px, 원본7해시·알파10PNG·단일 출처10이미지·18칸 측정 무결성PASS. 높이 편차8.955/5.442/5.509%, 발 대리값 범위3/2/3px. 그러나 원본 등분선 점유396/648/759px로 **고정6칸 분할3종 모두FAIL**이며 조립 시험에는 이웃 프레임 조각이 보인다. 해당 시험 시트는 미채택·연결 금지. SOURCE.md는 실제 런타임이 없어N/A를 기록했고 현행 정책은 source-only를 지원하지 않는다. 전체 상태partial, 보관 무결성만TARGETED_PASS. Godot·게임·런타임/scripts/data·push/fetch/PR/태그/Steam0. **사용자 확인 대기.** 바이블 승인 뒤 헤드가0147b를 투입하며 분할 실패·정책 제약을 먼저 해결한다. 다른 진행 작업은 자동 재개하지 않는다.
+
+---
 ## 2026-10-20 V131 타격감 단계4 / TARGETED_PASS · 사용자 확인 대기
 
 [스킬·결정타 연출과 검증 인계](V131_COMBAT_FEEL_STAGE4_2026-10-20.md), [실제 EXE 대표 GIF](../../tmp/v131_feel/stage4/after-showcase.gif), [DAY30 GIF](../../tmp/v131_feel/stage4/after-day30.gif). `codex/v131`, 시작 `2d46f32d`, 최종 제품·출처 `d4406f8b612dc4fdac9d7d39ce3ae7ece01dbc46`(기능·검증 `c89e4e5a`). 스킬50ID·바닥/140ms 차징·추가 표시 히트스톱·3%/120ms 지도 줌·400ms 표시 슬로모션·옥좌 붉은 경고/기존 경보음/1.25초 제한·650ms 특수 적 표시와 reduce를 연결했다. 새 GPT 투명 아틀라스1장과 원본/정확한 프롬프트/SOURCE.md/알파1~8 정리 전후 감사를 보존했다.
