@@ -73,6 +73,48 @@ class DialogueRewriteGuards(unittest.TestCase):
                 with self.assertRaises(SystemExit) as caught:MODULE.api("models/test:generateContent",{})
                 self.assertEqual("키 재등록 필요" in str(caught.exception),status in (401,403))
 
+    def test_gag_rejects_unchanged_and_identical_alternatives(self):
+        row = {"text": "바티, 왕좌를 지켜 주세요!", "first_pass": "바티, 왕좌를 지켜요!", "locale": "ko"}
+        entry = {"A": row["first_pass"], "B": row["first_pass"], "beat_A": "반전", "beat_B": "반전"}
+        with patch.object(MODULE, "gag_widths", return_value={40: 100}):
+            issues = MODULE.gag_issues(row, entry, self.glossary)
+        self.assertTrue(any("unchanged" in str(issue) for issue in issues))
+        self.assertTrue(any("A/B must differ" in str(issue) for issue in issues))
+
+    def test_gag_shorter_string_can_still_fail_font_width(self):
+        row = {"text": "iiii", "first_pass": "iiii", "locale": "en"}
+        with patch.object(MODULE, "gag_widths", side_effect=[{40: 20}, {40: 40}]):
+            issues = MODULE.gag_issues(row, {"B": "WW", "beat_B": "반전"}, {"immutable_terms": {"en": []}})
+        self.assertTrue(any("font width" in str(issue) for issue in issues))
+
+    def test_gag_missing_glyph_cannot_pass_as_narrow_replacement(self):
+        row = {"text": "wide", "first_pass": "wide", "locale": "en"}
+        with patch.object(MODULE, "gag_widths", return_value={40: 20}):
+            issues = MODULE.gag_issues(row, {"B": "\U0010ffff", "beat_B": "반전"}, {"immutable_terms": {"en": []}})
+        self.assertTrue(any("unsupported glyph" in str(issue) for issue in issues))
+
+    def test_gag_check_does_not_launch_engine_or_apply_game_data(self):
+        row = {"output_key": "fixture::en", "text": "A long line", "first_pass": "A long line", "locale": "en"}
+        entry = dict(row, B="A joke", beat_B="반전")
+        def offline_width(text, locale):
+            return {size: len(text)*size for size in range(18, 47)}
+        with tempfile.TemporaryDirectory() as folder, \
+                patch.object(MODULE, "gag_rows", return_value=[row]), \
+                patch.object(MODULE, "GAG_PATH", Path(folder)/"candidates.json"), \
+                patch.object(MODULE, "GAG_CHECKS", Path(folder)/"checks.json"), \
+                patch.object(MODULE, "GLOSSARY", Path(folder)/"glossary.json"), \
+                patch.object(MODULE, "gag_widths", side_effect=offline_width), \
+                patch.object(MODULE, "measure", side_effect=AssertionError("engine prohibited")), \
+                patch.object(MODULE, "apply", side_effect=AssertionError("game apply prohibited")), \
+                patch.object(MODULE.subprocess, "run", side_effect=AssertionError("engine prohibited")), \
+                patch("sys.stdout", new_callable=io.StringIO):
+            MODULE.write(MODULE.GAG_PATH, {"model": MODULE.MODEL, "lines": [entry]})
+            MODULE.write(MODULE.GLOSSARY, {"immutable_terms": {"en": []}})
+            MODULE.gag_check()
+            result = MODULE.read(MODULE.GAG_CHECKS)
+            self.assertEqual(result["errors"], [])
+            self.assertEqual(result["font_width_comparisons"], 29)
+
 
 if __name__ == "__main__":
     unittest.main()

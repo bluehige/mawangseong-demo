@@ -26,6 +26,20 @@ MODEL = "models/gemini-4-argon"
 LANGS = ("ko", "en", "zh_CN")
 GLOSSARY = ROOT / "docs/design/v131/dialogue_glossary.json"
 SNAPSHOT = DOC / "V131_DIALOGUE_PILOT_ORIGINALS_2026-10-20.json"
+GAG_PATH = DOC / "V131_DIALOGUE_GAG_CANDIDATES_2026-10-20.json"
+GAG_CHECKS = DOC / "V131_DIALOGUE_GAG_CHECKS_2026-10-20.json"
+COMEDY = ROOT / "docs/design/v131/character_comedy.md"
+FIRST_PASS = "82364ab461d4ef2129da323fd7de1a454c711518"
+GAG_SELECTION = {
+    "STORY_D01_MANAGEMENT_ENTRY": tuple(range(1, 9)),
+    "STORY_D02_MANAGEMENT_ENTRY": tuple(range(3, 9)),
+    "V130R_JOIN_RIVER_FROG": (1, 4, 5, 6, 7, 8),
+}
+GAG_LOCALIZED = {
+    "STORY_D01_MANAGEMENT_ENTRY_002", "STORY_D01_MANAGEMENT_ENTRY_005",
+    "STORY_D02_MANAGEMENT_ENTRY_006", "V130R_JOIN_RIVER_FROG_004",
+    "V130R_JOIN_RIVER_FROG_008",
+}
 TOKENS = re.compile(r"\{\{[^{}]+\}\}|\{[^{}]+\}|%(?:\d+\$)?[-+0 #]*(?:\d+|\*)?(?:\.(?:\d+|\*))?[hlL]?[diuoxXfFeEgGcs%]|\[[^\]\n]+\]|<[^>\n]+>|\\[ntr]")
 PILOT_SCENES = {
     "STORY_D01_MANAGEMENT_ENTRY", "STORY_D01_PRECOMBAT",
@@ -521,9 +535,240 @@ def verify():
     measure("final")
 
 
+def gag_rows():
+    """Read the committed originals and first pass; never re-inventory applied text."""
+    rows = []
+    sources = {}
+    for row in read(SNAPSHOT):
+        numbers = GAG_SELECTION.get(row["scene"], ())
+        if int(row["id"].rsplit("_", 1)[-1]) not in numbers:
+            continue
+        if row["locale"] != "ko" and row["id"] not in GAG_LOCALIZED:
+            continue
+        source = row["source"]
+        if source not in sources:
+            sources[source] = json.loads(subprocess.check_output(
+                ["git", "show", FIRST_PASS+":"+source], cwd=ROOT).decode("utf-8-sig"))
+        rows.append(dict(row, first_pass=pointer_get(sources[source], row["pointer"])))
+    assert Counter(r["locale"] for r in rows) == {"ko": 20, "en": 5, "zh_CN": 5}
+    return rows
+
+
+def gag_widths(text, locale):
+    """Offline font comparison, deliberately separate from Godot/UI measurement.
+
+    BASIC FreeType layout is available without RAQM. Test both its string width
+    and the sum of individual hinted advances, at every integer size 18..46.
+    Neither is claimed to reproduce Godot shaping or wrapping.
+    """
+    from functools import lru_cache
+    from PIL import ImageFont
+
+    # Keep the font cache between calls without making Pillow a legacy dependency.
+    if not hasattr(gag_widths, "fonts"):
+        gag_widths.fonts = lru_cache(maxsize=58)(
+            lambda filename, size: ImageFont.truetype(str(ROOT/"assets/fonts"/filename), size,
+                layout_engine=ImageFont.Layout.BASIC))
+    filename = "NotoSansCJKkr-Regular.otf" if locale == "zh_CN" else "NEXON_Maplestory_Light.otf"
+    values = {}
+    for size in range(18, 47):
+        font = gag_widths.fonts(filename, size)
+        lines = text.split("\n")
+        values[size] = max(max(font.getlength(line), sum(font.getlength(c) for c in line)) for line in lines)
+    return values
+
+
+def gag_issues(row, entry, glossary):
+    from fontTools.ttLib import TTFont
+
+    # BASIC layout has no runtime fallback chain. Never accept a missing-glyph
+    # box as a deceptively narrow new punctuation mark or character.
+    if not hasattr(gag_issues, "coverage"):
+        gag_issues.coverage = {}
+    locale = row["locale"]
+    if locale not in gag_issues.coverage:
+        filename = "NotoSansCJKkr-Regular.otf" if locale == "zh_CN" else "NEXON_Maplestory_Light.otf"
+        with TTFont(ROOT/"assets/fonts"/filename) as font:
+            gag_issues.coverage[locale] = set(font.getBestCmap())
+    issues = []
+    variants = ("A", "B") if row["locale"] == "ko" else ("B",)
+    before = gag_widths(row["text"], row["locale"])
+    for variant in variants:
+        text = entry.get(variant)
+        errors = static_errors(row, text, glossary)
+        if isinstance(text, str) and text.strip():
+            if any(ord(c) not in gag_issues.coverage[locale] for c in text if c != "\n"):
+                errors.append("unsupported glyph in offline font; runtime fallback not measured")
+            if text in (row["text"], row["first_pass"]):
+                errors.append("unchanged original/first pass is not a comedy rewrite")
+            after = gag_widths(text, row["locale"])
+            failures = [size for size in before if after[size] > before[size]+0.001]
+            if failures:
+                errors.append("offline font width exceeds original at sizes "+str(failures))
+        if not isinstance(entry.get("beat_"+variant), str) or not entry["beat_"+variant].strip():
+            errors.append("missing intentional comic beat")
+        if errors:
+            issues.append({"variant": variant, "errors": errors})
+    if row["locale"] == "ko" and entry.get("A") == entry.get("B"):
+        issues.append({"variant": "B", "errors": ["A/B must differ"]})
+    return issues
+
+
+def gag_generate():
+    """Generate only a review artifact. No measure(), apply() or engine launch."""
+    rows = gag_rows()
+    glossary = read(GLOSSARY)
+    by_scene = defaultdict(list)
+    for row in rows:
+        by_scene[row["scene"]].append(row)
+    entries = {}
+    usage = []
+    item = {"type": "object", "properties": {name: {"type": "string"} for name in
+        ("key", "A", "B", "beat_A", "beat_B")},
+        "required": ["key", "A", "B", "beat_A", "beat_B"], "additionalProperties": False}
+    schema = {"type": "object", "properties": {"lines": {"type": "array", "items": item}},
+        "required": ["lines"], "additionalProperties": False}
+    for scene, requested in by_scene.items():
+        pending = requested
+        feedback = []
+        for attempt in range(4):
+            if not pending:
+                break
+            prompt = {
+                "task": "Write visibly funnier game dialogue, not a synonym polish. Return lines in requested key order. For Korean give A (moderate comedy) AND B (strong comedy), each with a short Korean description of its intentional NEW or substantially rebuilt comic beat. B must audibly land harder than A. Every scene must build a setup, a deadpan response and a payoff using at least two of: boast/reality, literal misreading, callback, last-word reversal. Preserve all story facts, speaker intent, relationships, quantities, names, choice meanings and honorific levels. Compress setup to make room for a punchline; each line must carry BOTH information and the comic turn. No report-like exposition, padding, font tricks, memes, or newly asserted lore/obligations. Mere punctuation, ending or synonym changes are unacceptable. For en/zh_CN give only B and beat_B (A/beat_A empty), using native English comic understatement/short reversals and natural Chinese conversational parallelism/retorts. Do not translate Korean puns. Keep meaning aligned. Each variant's codepoint count AND bundled-font width must not exceed ITS OWN original. Aim for 10-15 percent spare width where possible, but never delete facts. Existing originals are already comic; raise the surprise, do not recycle them unchanged.",
+                "model": MODEL,
+                "character_comedy": COMEDY.read_text(encoding="utf-8"),
+                "glossary": glossary,
+                "full_scene_originals": [r for r in read(SNAPSHOT) if r["scene"] == scene],
+                "requested": [dict(r, char_limit=len(r["text"])) for r in pending],
+                "accepted_scene_lines": list(entries.values()),
+                "retry_feedback": feedback,
+            }
+            started = time.monotonic()
+            response = api(MODEL+":generateContent", {
+                "contents": [{"role": "user", "parts": [{"text": json.dumps(prompt, ensure_ascii=False)}]}],
+                "generationConfig": {"responseMimeType": "application/json", "responseJsonSchema": schema,
+                    "maxOutputTokens": 16384, "thinkingConfig": {"thinkingLevel": "medium"}}})
+            usage.append({"scene": scene, "attempt": attempt, "modelVersion": response.get("modelVersion"),
+                "seconds": round(time.monotonic()-started, 3), "usage": response.get("usageMetadata", {})})
+            write(OUT/"gag_usage.json", usage)
+            parts = response.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+            result = json.loads("".join(p.get("text", "") for p in parts if not p.get("thought", False)))
+            values = result["lines"]
+            returned = {v["key"]: v for v in values}
+            assert len(values) == len(pending) and set(returned) == {r["output_key"] for r in pending}, "Gag keys differ"
+            feedback = []
+            remaining = []
+            for row in pending:
+                entry = returned[row["output_key"]]
+                issues = gag_issues(row, entry, glossary)
+                if issues:
+                    remaining.append(row)
+                    feedback.append({"key": row["output_key"], "rejected": entry, "issues": issues})
+                else:
+                    entries[row["output_key"]] = entry
+            write(OUT/"gag_rejected.json", feedback)
+            write(OUT/"gag_generated.json", entries)
+            print(f"GAG {scene} attempt={attempt} requested={len(pending)} rejected={len(remaining)}", flush=True)
+            pending = remaining
+        if pending:
+            raise SystemExit("Unresolved gag constraints; inspect tmp/v131_text/gag_rejected.json. No original fallback and no game apply.")
+    write(GAG_PATH, {"model": MODEL, "first_pass_commit": FIRST_PASS,
+        "originals": SNAPSHOT.relative_to(ROOT).as_posix(), "game_applied": False,
+        "lines": [dict(row, **{k: v for k, v in entries[row["output_key"]].items() if k != "key"}) for row in rows]})
+    gag_check()
+
+
+def gag_check():
+    rows = gag_rows()
+    doc = read(GAG_PATH)
+    entries = {r["output_key"]: r for r in doc["lines"]}
+    assert len(doc["lines"]) == len(rows) and set(entries) == {r["output_key"] for r in rows}, "Gag key set differs"
+    glossary = read(GLOSSARY)
+    errors = []
+    measurements = []
+    for row in rows:
+        entry = entries[row["output_key"]]
+        assert all(entry[k] == v for k, v in row.items()), "Gag original/first-pass metadata altered"
+        issues = gag_issues(row, entry, glossary)
+        if issues:
+            errors.append({"key": row["output_key"], "issues": issues})
+        before = gag_widths(row["text"], row["locale"])
+        for variant in (("A", "B") if row["locale"] == "ko" else ("B",)):
+            after = gag_widths(entry[variant], row["locale"])
+            measurements.append({"key": row["output_key"], "variant": variant,
+                "chars": [len(row["text"]), len(entry[variant])],
+                "width_px_40": [before[40], after[40]],
+                "max_width_ratio_18_to_46": round(max(after[s]/before[s] for s in before), 6)})
+    result = {"model": doc["model"], "first_pass_commit": FIRST_PASS, "korean_lines": 20,
+        "english_B": 5, "chinese_B": 5, "variants": len(measurements),
+        "font_sizes": list(range(18, 47)), "font_width_comparisons": len(measurements)*29,
+        "measurement": "Offline Pillow/FreeType BASIC, max(string advance, sum glyph advances). Bundled UIFont fonts. Godot shaping/wrapping and UI NOT_RUN.",
+        "errors": errors, "measurements": measurements}
+    write(GAG_CHECKS, result)
+    print(json.dumps({k: v for k, v in result.items() if k != "measurements"}, ensure_ascii=False))
+    if errors:
+        raise SystemExit(1)
+
+
+def gag_localize():
+    """Adapt the edited B beats to native-language jokes, with original limits."""
+    doc = read(GAG_PATH)
+    pending = [r for r in doc["lines"] if r["locale"] != "ko"]
+    ko = {r["id"]: r for r in doc["lines"] if r["locale"] == "ko"}
+    glossary = read(GLOSSARY)
+    feedback = []
+    accepted = {}
+    item = {"type": "object", "properties": {k: {"type": "string"} for k in ("key", "B", "beat_B")},
+        "required": ["key", "B", "beat_B"], "additionalProperties": False}
+    schema = {"type": "object", "properties": {"lines": {"type": "array", "items": item}},
+        "required": ["lines"], "additionalProperties": False}
+    usage = read(OUT/"gag_usage.json")
+    for attempt in range(4):
+        if not pending:
+            break
+        prompt = {"task": "The previous draft was too conservative: it merely rephrased existing jokes. Create a genuinely NEW punchline on EACH requested B line. Use the edited Korean as a comic concept reference, but independently write natural native English or Simplified Chinese from its OWN original. Preserve EVERY actual story fact, name, quantity, intent and polite register, and keep codepoint count AND font width <= original. No new lore, charges or obligations. Build a short setup and surprising ending in the same line. For first meeting, expose the lord's own trembling versus the kingdom; for buckets, ration cold sweat; for Nia, assign the lord the victim role; for bridge rent, make his labor/body the bank account; for cloak, finish with royal mop/service (self-contained, no missing waterproof setup). These are concepts, not required literal translations. Chinese must sound like spoken Chinese, not translated Korean. Return each key, B, and a brief Korean beat_B description. Do not fall back to the original or a synonym edit.",
+            "characters": COMEDY.read_text(encoding="utf-8"), "glossary": glossary,
+            "requested": [dict(r, korean_B=ko[r["id"]]["B"], char_limit=len(r["text"])) for r in pending],
+            "feedback": feedback}
+        started = time.monotonic()
+        response = api(MODEL+":generateContent", {"contents": [{"role": "user", "parts": [{"text": json.dumps(prompt, ensure_ascii=False)}]}],
+            "generationConfig": {"responseMimeType": "application/json", "responseJsonSchema": schema,
+                "maxOutputTokens": 8192, "thinkingConfig": {"thinkingLevel": "medium"}}})
+        usage.append({"scene": "GAG_NATIVE_B", "attempt": attempt, "modelVersion": response.get("modelVersion"),
+            "seconds": round(time.monotonic()-started, 3), "usage": response.get("usageMetadata", {})})
+        write(OUT/"gag_usage.json", usage)
+        parts = response.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+        values = json.loads("".join(p.get("text", "") for p in parts if not p.get("thought", False)))["lines"]
+        returned = {v["key"]: v for v in values}
+        assert len(values) == len(pending) and set(returned) == {r["output_key"] for r in pending}, "Native B keys differ"
+        feedback = []
+        remaining = []
+        for row in pending:
+            entry = returned[row["output_key"]]
+            issues = gag_issues(row, entry, glossary)
+            if issues:
+                remaining.append(row)
+                feedback.append({"key": row["output_key"], "rejected": entry, "issues": issues})
+            else:
+                accepted[row["output_key"]] = entry
+        write(OUT/"gag_native_draft.json", accepted)
+        print(f"GAG_NATIVE attempt={attempt} requested={len(pending)} rejected={len(remaining)}", flush=True)
+        pending = remaining
+    if pending:
+        write(OUT/"gag_native_rejected.json", feedback)
+        raise SystemExit("Native B constraints unresolved; committed candidate artifact not overwritten")
+    for row in doc["lines"]:
+        if row["locale"] != "ko":
+            row.update({k: v for k, v in accepted[row["output_key"]].items() if k != "key"})
+            row["editorial_pass"] = "Gemini native B from edited comic concept; Codex review"
+    write(GAG_PATH, doc)
+    gag_check()
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("phase",choices=["inventory","measure","verify","rewrite","review","validate","apply","restore","export-inventory","models"])
+    parser.add_argument("phase",choices=["inventory","measure","verify","rewrite","review","validate","apply","restore","export-inventory","models","gag-generate","gag-check","gag-localize"])
     phase=parser.parse_args().phase
     if phase=="measure":measure()
     elif phase=="verify":verify()
@@ -531,6 +776,9 @@ def main():
     elif phase=="apply":apply()
     elif phase=="restore":apply(True)
     elif phase=="export-inventory":export_inventory()
+    elif phase=="gag-generate":gag_generate()
+    elif phase=="gag-check":gag_check()
+    elif phase=="gag-localize":gag_localize()
     else:globals()[phase]()
 
 
