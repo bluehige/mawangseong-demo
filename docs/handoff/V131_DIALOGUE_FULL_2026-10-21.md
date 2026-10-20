@@ -2,7 +2,7 @@
 
 **사용자 확인 대기.**
 
-처리 3390/10508개, 장 묶음 적용 22개. Codex 대사 작성·수정 0자.
+처리 3612/10508개, 장 묶음 적용 23개. Codex 대사 작성·수정 0자.
 0160d 지침·좋은 예/나쁜 예·캐릭터 성격표를 그대로 사용했다. 파일럿 동결 원문을 기준으로 아르곤 응답 문자열을 직접 적용한다.
 
 ## 1. 메타데이터
@@ -22,12 +22,12 @@
 
 | 언어 | 대상 | 처리 | 변경 | 원문 유지 | 변경률 |
 |---|---:|---:|---:|---:|---:|
-| ko | 3508 | 1130 | 136 | 994 | 12.04% |
-| en | 3500 | 1130 | 161 | 969 | 14.25% |
-| zh_CN | 3500 | 1130 | 175 | 955 | 15.49% |
+| ko | 3508 | 1204 | 143 | 1061 | 11.88% |
+| en | 3500 | 1204 | 171 | 1033 | 14.2% |
+| zh_CN | 3500 | 1204 | 183 | 1021 | 15.2% |
 
-- 호출 278회 / 입력 6,603,294 / 출력 229,935 / thinking 0 토큰.
-- 추정 비용 $15.505938. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
+- 호출 294회 / 입력 6,969,083 / 출력 241,380 / thinking 0 토큰.
+- 추정 비용 $16.351966. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
 
 ## 4. 변경 파일
 
@@ -57,7 +57,7 @@
 
 ## 8. 다음 작업
 
-남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
+남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
 전체 적용 후 0121b 3언어×해상도×배율, 대화 소유권·DAY1~30 headless, 실제 EXE 6장 확인.
 헤드의 별도 병합 지시 전까지 사용자 확인 대기.
 
@@ -2599,3 +2599,159 @@
 - `감시탑 정보전 승리: 왕국 정찰대가 마왕성의 교대 시간을 기록하지 못했다. (day22_watchtower_intel_secured)` (en)
   - 원문: Watchtower Intelligence Victory: Prevented Kingdom scouts from recording the Demon Castle's troop rotation times. (day22_watchtower_intel_secured)
   - 아르곤: Watchtower Intelligence Victory: Prevented Kingdom scouts from recording the Demon Castle's troop rotation times. (day22_watchtower_intel_secured)
+
+### STORY_D23_COMBAT_01
+
+- `STORY_D23_COMBAT_01_001` (ko)
+  - 원문: 탐험대 뒤로 방패병과 조사관, 공병이 이어지고, 늦은 탐험가와 도둑까지 따라옵니다. 새 조합을 한곳에 몰지 마십시오.
+  - 아르곤: 탐험대 뒤로 방패병과 조사관, 공병이 이어지고, 늦은 탐험가와 도둑까지 따라옵니다. 새 조합을 한곳에 몰지 마십시오.
+- `STORY_D23_COMBAT_01_002` (ko)
+  - 원문: 첫 승급자는 전열, 두 번째 승급자는 갈림길. 나머지는 둘 사이를 메워.
+  - 아르곤: 첫 승급자는 전열, 두 번째 승급자는 갈림길. 나머지는 둘 사이를 메워.
+- `STORY_D23_COMBAT_01_003` (ko)
+  - 원문: 첫 시험부터 손님이 너무 많아!
+  - 아르곤: 첫 시험부터 손님이 너무 많아!
+
+### STORY_D23_COMBAT_02
+
+- `STORY_D23_COMBAT_02_001` (ko)
+  - 원문: 선물 대신 무기 들었어.
+  - 아르곤: 선물 대신 무기 들었어.
+- `STORY_D23_COMBAT_02_002` (ko)
+  - 원문: 전열 고정!
+  - 아르곤: 전열 고정!
+- `STORY_D23_COMBAT_02_003` (ko)
+  - 원문: 방패에 전부 붙지 마. 뒤의 조사관 길을 봐.
+  - 아르곤: 방패에 전부 붙지 마. 뒤의 조사관 길을 봐.
+
+### STORY_D23_COMBAT_03
+
+- `STORY_D23_COMBAT_03_001` (ko)
+  - 원문: 기록 제목은 ‘오늘도 실패’로 해 둬.
+  - 아르곤: 기록 제목은 ‘오늘도 실패’로 해 둬.
+- `STORY_D23_COMBAT_03_002` (ko)
+  - 원문: 결론은 마지막에 씁니다.
+  - 아르곤: 결론은 마지막에 씁니다.
+- `STORY_D23_COMBAT_03_003` (ko)
+  - 원문: 공병이 곧 진입합니다. 시설 수비를 분리하십시오.
+  - 아르곤: 공병이 곧 진입합니다. 시설 수비를 분리하십시오.
+
+### STORY_D23_COMBAT_04
+
+- `STORY_D23_COMBAT_04_001` (ko)
+  - 원문: 뒤는 걱정하지 마. 네 자리까지 버틸게.
+  - 아르곤: 뒤는 걱정하지 마. 네 자리까지 버틸게.
+- `STORY_D23_COMBAT_04_002` (ko)
+  - 원문: 도둑도 뒤따라옵니다. 성장 축하금은 보물실 안에 있습니다.
+  - 아르곤: 도둑도 뒤따라옵니다. 성장 축하금은 보물실에 모셨습니다.
+- `STORY_D23_COMBAT_04_003` (ko)
+  - 원문: 왜 거기다 뒀어!
+  - 아르곤: 왜 거기다 뒀어!
+
+### STORY_D23_COMBAT_05
+
+- `STORY_D23_COMBAT_05_001` (ko)
+  - 원문: 저 사람, 가끔 나보다 도둑을 잘 다뤄.
+  - 아르곤: 저 사람, 가끔 나보다 도둑을 잘 다뤄.
+- `STORY_D23_COMBAT_05_002` (ko)
+  - 원문: 전열 유지. 도둑은 돌아오는 길목에서 잡는다.
+  - 아르곤: 전열 유지. 도둑은 돌아오는 길목에서 잡는다.
+- `STORY_D23_COMBAT_05_003` (ko)
+  - 원문: 길목 조준 완료.
+  - 아르곤: 길목 조준 완료.
+
+### STORY_D23_MANAGEMENT
+
+- `STORY_D23_MANAGEMENT_001` (ko)
+  - 원문: 전투 기록이 기준을 넘었습니다. 오늘부터 승급 몬스터를 총 두 명까지 운용할 수 있습니다.
+  - 아르곤: 전투 기록이 기준을 넘었습니다. 오늘부터 승급 몬스터를 총 두 명까지 운용할 수 있습니다.
+- `STORY_D23_MANAGEMENT_002` (ko)
+  - 원문: 내가 승급하면 더 넓게 막을 수 있어. 간식도 더 넓게 먹을 수 있고.
+  - 아르곤: 내가 승급하면 더 넓게 막을 수 있어. 간식도 더 넓게 먹을 수 있고.
+- `STORY_D23_MANAGEMENT_011` (ko)
+  - 원문: 난 아무것도 안 가져왔어.
+  - 아르곤: 난 아무것도 안 가져왔어.
+
+### STORY_D23_PRECOMBAT
+
+- `STORY_D23_PRECOMBAT_001` (ko)
+  - 원문: 먼저 승급한 녀석과 겹치지 않는 역할을 고를 수도 있고, 같은 역할을 더 강하게 만들 수도 있다.
+  - 아르곤: 먼저 승급한 녀석과 다른 역할을 고를 수도 있고, 같은 역할을 더 강하게 만들 수도 있지.
+- `STORY_D23_PRECOMBAT_002` (ko)
+  - 원문: 내가 안 뽑혀도 앞은 지킬게.
+  - 아르곤: 내가 안 뽑혀도 앞은 지킬게.
+- `STORY_D23_PRECOMBAT_011` (ko)
+  - 원문: 우린 그대로 따라간다. 승급했다고 혼자 멋있어지면 안 돼.
+  - 아르곤: 우린 그대로 따라간다. 승급했다고 혼자 멋있어지면 안 돼.
+
+### STORY_D23_RESULT_WIN
+
+- `STORY_D23_RESULT_WIN_001` (ko)
+  - 원문: 왕좌, 시설, 보물실 모두 방어했습니다. 두 번째 승급 운용을 정식 승인합니다.
+  - 아르곤: 왕좌, 시설, 보물실 모두 방어했습니다. 두 번째 승급 운용을 정식 승인합니다.
+- `STORY_D23_RESULT_WIN_002` (ko)
+  - 원문: 해냈다!
+  - 아르곤: 해냈다!
+- `STORY_D23_RESULT_WIN_011` (ko)
+  - 원문: 여기 ‘다음에는 여기서 안 헤맬 것’이라고 써 있어.
+  - 아르곤: 여기 ‘다음에는 여기서 안 헤맬 것’이라고 써 있어.
+
+### data/campaign_days.json#/day_23/combat_start_lines
+
+- `3da17c7fe2730505862984c8::ko` (ko)
+  - 원문: 바티: 두 번째 승급 결과를 확인하겠습니다. 첫 전열 뒤에 추격 병력을 남겨두십시오.
+  - 아르곤: 바티: 두 번째 승급 결과를 확인하겠습니다. 첫 전열 뒤에 추격 병력을 남겨두십시오.
+- `바티: 두 번째 승급 결과를 확인하겠습니다. 첫 전열 뒤에 추격 병력을 남겨두십시오.` (en)
+  - 원문: Bati: Let us see the second promotion in action. Keep pursuers behind the initial front line.
+  - 아르곤: Bati: Let us see the second promotion in action. Keep pursuers behind the initial front line.
+- `바티: 두 번째 승급 결과를 확인하겠습니다. 첫 전열 뒤에 추격 병력을 남겨두십시오.` (zh_CN)
+  - 원문: 巴蒂：来确认第二次晋升的效果吧。请在首道前线后留好追击兵力。
+  - 아르곤: 巴蒂：来确认第二次晋升的效果吧。请在首道前线后留好追击兵力。
+
+### data/campaign_days.json#/day_23/combat_timed_lines/0
+
+- `10a18fc7d8e09182aca66a69::ko` (ko)
+  - 원문: 바티: 공병이 5초 뒤 진입합니다. 시설을 지킬 병력을 전열에서 분리하십시오.
+  - 아르곤: 바티: 공병이 5초 뒤 진입합니다. 시설을 지킬 병력을 전열에서 분리하십시오.
+- `바티: 공병이 5초 뒤 진입합니다. 시설을 지킬 병력을 전열에서 분리하십시오.` (en)
+  - 원문: Bati: A Sapper enters in 5s. Detach troops from the front line to guard your facilities.
+  - 아르곤: Bati: A Sapper enters in 5s. Detach troops from the front line to guard your facilities.
+- `바티: 공병이 5초 뒤 진입합니다. 시설을 지킬 병력을 전열에서 분리하십시오.` (zh_CN)
+  - 원문: 巴蒂：工兵5秒后进入。请从前线分出兵力保护设施。
+  - 아르곤: 巴蒂：工兵5秒后进入。请从前线分出兵力保护设施。
+
+### data/campaign_days.json#/day_23/combat_timed_lines/1
+
+- `75eb33fc7140b39019cfe4f5::ko` (ko)
+  - 원문: 골딘: 도둑이 5초 뒤 도착합니다. 성장 축하금은 보물실 안에 있습니다.
+  - 아르곤: 골딘: 도둑이 5초 뒤 도착합니다. 성장 축하금은 보물실 안에 있습니다.
+- `골딘: 도둑이 5초 뒤 도착합니다. 성장 축하금은 보물실 안에 있습니다.` (en)
+  - 원문: Goldin: A Thief arrives in 5s. Your promotion bonus is in the Treasury.
+  - 아르곤: Goldin: A Thief arrives in 5s. Your promotion bonus is in the Treasury.
+- `골딘: 도둑이 5초 뒤 도착합니다. 성장 축하금은 보물실 안에 있습니다.` (zh_CN)
+  - 원문: 戈尔丁：盗贼5秒后到达。成长贺金可都在宝库里。
+  - 아르곤: 戈尔丁：盗贼5秒后到达。成长贺金可都在宝库里。
+
+### data/campaign_days.json#/day_23/management_lines
+
+- `adf6401b27a3c1c37e6a90f9::ko` (ko)
+  - 원문: 바티: 전투 기록이 기준을 넘었습니다. 오늘부터 승급 몬스터를 총 두 명까지 운용할 수 있습니다.
+  - 아르곤: 바티: 전투 기록이 기준을 넘었습니다. 오늘부터 승급 몬스터를 총 두 명까지 운용할 수 있습니다.
+- `97bf155b7d8d0b1ba1993e4c::ko` (ko)
+  - 원문: 푸딩: 한 명 더 커져도 돼? 그럼 누가 앞에 서고 누가 달려갈지 먼저 정하자.
+  - 아르곤: 푸딩: 한 명 더 커져도 돼? 그럼 누가 앞을 막고 누가 달려갈지 먼저 정하자.
+- `885dde811295ababe8bf2edd::ko` (ko)
+  - 원문: 바티: 같은 역할을 겹쳐도 되지만, 오늘 침입은 왕좌·시설·보물실을 차례로 시험합니다.
+  - 아르곤: 바티: 같은 역할을 겹쳐도 되지만, 오늘 침입은 왕좌·시설·보물실을 차례로 노립니다.
+
+### data/campaign_days.json#/day_23/result_lines
+
+- `47e4ead60f1e4a2d1e89b39e::ko` (ko)
+  - 원문: 두 번째 승급 운용 개시: 승급 몬스터를 총 2명까지 배치할 수 있게 됐다. (day23_second_promotion_unlocked)
+  - 아르곤: 두 번째 승급 운용 개시: 승급 몬스터를 총 2명까지 배치할 수 있게 됐다. (day23_second_promotion_unlocked)
+- `8a8ec020e52d7df8d3702d0c::ko` (ko)
+  - 원문: 역할 조합 검증: 왕좌·시설·보물실의 세 갈래 압박을 막았다. (day23_growth_pair_proven)
+  - 아르곤: 역할 조합 검증: 왕좌·시설·보물실의 세 갈래 압박을 막았다. (day23_growth_pair_proven)
+- `두 번째 승급 운용 개시: 승급 몬스터를 총 2명까지 배치할 수 있게 됐다. (day23_second_promotion_unlocked)` (en)
+  - 원문: Second Promotion Deployed: You can now field up to 2 promoted monsters. (day23_second_promotion_unlocked)
+  - 아르곤: Second Promotion Deployed: You can now field up to 2 promoted monsters. (day23_second_promotion_unlocked)

@@ -388,6 +388,10 @@ def run():
     manifest=d.read(OUT/'manifest.json');ev=d.read(EVIDENCE)
     deadline=datetime.datetime.fromisoformat(ev['started_at']).timestamp()+6*3600-300
     selected={r['key']:r for r in ev['selected']}
+    for row in manifest:
+        if row.get('duplicate_of') in selected and row['output_key'] not in selected:
+            origin=selected[row['duplicate_of']]
+            selected[row['output_key']]={**origin,'key':row['output_key'],'duplicate_of':row['duplicate_of']}
     if not ev.get('pilot_first_pass_restored'):
         restored=collections.defaultdict(dict)
         docs={r['source']:d.read(ROOT/r['source']) for r in d.read(d.SNAPSHOT)}
@@ -497,6 +501,10 @@ def run():
         # Chapter application is performed only once all its scenes are durable.
         chapter_rows=[r for r in manifest if r['chapter']==chapter]
         if all(r['output_key'] in selected for r in chapter_rows) and chapter not in ev['chapters']:
+            apply_chapter(chapter,manifest,selected,ev)
+    for chapter in dict.fromkeys(r['chapter'] for r in manifest):
+        chapter_rows=[r for r in manifest if r['chapter']==chapter]
+        if chapter not in ev['chapters'] and all(r['output_key'] in selected for r in chapter_rows):
             apply_chapter(chapter,manifest,selected,ev)
     pool.shutdown(wait=True)
     ev['selected']=list(selected.values());ev['updated_at']=now();save(EVIDENCE,ev)
