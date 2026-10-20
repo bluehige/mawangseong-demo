@@ -2,7 +2,7 @@
 
 **사용자 확인 대기.**
 
-처리 3612/10508개, 장 묶음 적용 23개. Codex 대사 작성·수정 0자.
+처리 3810/10508개, 장 묶음 적용 24개. Codex 대사 작성·수정 0자.
 0160d 지침·좋은 예/나쁜 예·캐릭터 성격표를 그대로 사용했다. 파일럿 동결 원문을 기준으로 아르곤 응답 문자열을 직접 적용한다.
 
 ## 1. 메타데이터
@@ -22,12 +22,12 @@
 
 | 언어 | 대상 | 처리 | 변경 | 원문 유지 | 변경률 |
 |---|---:|---:|---:|---:|---:|
-| ko | 3508 | 1204 | 143 | 1061 | 11.88% |
-| en | 3500 | 1204 | 171 | 1033 | 14.2% |
-| zh_CN | 3500 | 1204 | 183 | 1021 | 15.2% |
+| ko | 3508 | 1270 | 148 | 1122 | 11.65% |
+| en | 3500 | 1270 | 179 | 1091 | 14.09% |
+| zh_CN | 3500 | 1270 | 190 | 1080 | 14.96% |
 
-- 호출 294회 / 입력 6,969,083 / 출력 241,380 / thinking 0 토큰.
-- 추정 비용 $16.351966. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
+- 호출 311회 / 입력 7,397,067 / 출력 257,178 / thinking 0 토큰.
+- 추정 비용 $17.365914. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
 
 ## 4. 변경 파일
 
@@ -57,7 +57,7 @@
 
 ## 8. 다음 작업
 
-남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
+남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
 전체 적용 후 0121b 3언어×해상도×배율, 대화 소유권·DAY1~30 headless, 실제 EXE 6장 확인.
 헤드의 별도 병합 지시 전까지 사용자 확인 대기.
 
@@ -2755,3 +2755,159 @@
 - `두 번째 승급 운용 개시: 승급 몬스터를 총 2명까지 배치할 수 있게 됐다. (day23_second_promotion_unlocked)` (en)
   - 원문: Second Promotion Deployed: You can now field up to 2 promoted monsters. (day23_second_promotion_unlocked)
   - 아르곤: Second Promotion Deployed: You can now field up to 2 promoted monsters. (day23_second_promotion_unlocked)
+
+### STORY_D24_COMBAT_01
+
+- `STORY_D24_COMBAT_01_001` (ko)
+  - 원문: 전초대가 지도에 표시된 첫 경로로 들어옵니다.
+  - 아르곤: 전초대가 지도에 표시된 첫 경로로 들어옵니다.
+- `STORY_D24_COMBAT_01_002` (ko)
+  - 원문: 지도대로 오게 둬. 우리가 기다리는 곳까지는.
+  - 아르곤: 지도대로 오게 둬. 우리가 기다리는 곳까지는.
+- `STORY_D24_COMBAT_01_003` (ko)
+  - 원문: 최단 경로 확보!
+  - 아르곤: 최단 경로 확보!
+
+### STORY_D24_COMBAT_02
+
+- `STORY_D24_COMBAT_02_001` (ko)
+  - 원문: 공병 움직였다. 지도 오른쪽 표시로 가!
+  - 아르곤: 공병 움직였다. 지도 오른쪽 표시로 가!
+- `STORY_D24_COMBAT_02_002` (ko)
+  - 원문: 곱, 바로 추격. 핀은 방패 뒤 조사관을 봐.
+  - 아르곤: 곱, 바로 추격. 핀은 방패 뒤 조사관을 봐.
+- `STORY_D24_COMBAT_02_003` (ko)
+  - 원문: 아직 각 없어. 푸딩, 반 걸음만 왼쪽.
+  - 아르곤: 아직 각 없어. 푸딩, 반 걸음만 왼쪽.
+
+### STORY_D24_COMBAT_03
+
+- `STORY_D24_COMBAT_03_001` (ko)
+  - 원문: 반쯤 출렁여.
+  - 아르곤: 반쯤 출렁여.
+- `STORY_D24_COMBAT_03_002` (ko)
+  - 원문: 그건 할 수 있어.
+  - 아르곤: 그건 할 수 있어.
+- `STORY_D24_COMBAT_03_003` (ko)
+  - 원문: 공병이 곧 핵심 시설에 접근합니다.
+  - 아르곤: 공병이 곧 핵심 시설에 접근합니다.
+
+### STORY_D24_COMBAT_04
+
+- `STORY_D24_COMBAT_04_001` (ko)
+  - 원문: 두 번째 방패대 진입. 조사관은 마지막 경로를 기록하라.
+  - 아르곤: 두 번째 방패대 진입. 조사관은 마지막 경로를 기록하라.
+- `STORY_D24_COMBAT_04_002` (ko)
+  - 원문: 기존 지도와 실제 대응 불일치. 마왕군이 의도적으로 전열 위치를 변경했습니다.
+  - 아르곤: 지도랑 실제 대응이 다릅니다. 마왕군이 일부러 전열 위치를 바꿨습니다.
+- `STORY_D24_COMBAT_04_003` (ko)
+  - 원문: 지도는 벽을 그리지, 거기 서 있는 우리까지 그리진 못해.
+  - 아르곤: 지도는 벽을 그리지, 거기 서 있는 우리까지 그리진 못해.
+
+### STORY_D24_COMBAT_05
+
+- `STORY_D24_COMBAT_05_001` (ko)
+  - 원문: 읽어 와. 우리는 또 바뀔 테니까.
+  - 아르곤: 읽어 와. 우리는 또 바뀔 테니까.
+- `STORY_D24_COMBAT_05_001` (en)
+  - 원문: Come prepared. We'll change again.
+  - 아르곤: Come prepared. We'll change again.
+- `STORY_D24_COMBAT_05_001` (zh_CN)
+  - 원문: 研究好了再来吧。我们还会再变。
+  - 아르곤: 研究好了再来吧。我们还会再变。
+
+### STORY_D24_MANAGEMENT
+
+- `STORY_D24_MANAGEMENT_001` (ko)
+  - 원문: 레온의 지도는 예상보다 정확합니다. 방 열한 곳은 아니지만 현재 요새의 핵심 경로는 전부 표시돼 있습니다.
+  - 아르곤: 레온의 지도는 예상보다 정확합니다. 방 열한 곳은 아니지만 현재 요새의 핵심 경로는 전부 표시돼 있습니다.
+- `STORY_D24_MANAGEMENT_002` (ko)
+  - 원문: 여기 왕좌 옆에 그린 동그라미는 뭐지?
+  - 아르곤: 여기 왕좌 옆에 그린 동그라미는 뭐지?
+- `STORY_D24_MANAGEMENT_011` (ko)
+  - 원문: 왼쪽 아래 얼룩 때문에 보물실 경로가 호수처럼 보입니다.
+  - 아르곤: 왼쪽 아래 얼룩 때문에 보물실 경로가 호수처럼 보입니다.
+
+### STORY_D24_PRECOMBAT
+
+- `STORY_D24_PRECOMBAT_001` (ko)
+  - 원문: 처음 왔을 때는 문부터 찾았습니다. 내일은 당신이 만든 길을 정면으로 통과하겠습니다.
+  - 아르곤: 처음 왔을 때는 문부터 찾았습니다. 내일은 당신이 만든 길을 정면으로 통과하겠습니다.
+- `STORY_D24_PRECOMBAT_002` (ko)
+  - 원문: 최단 경로만 외우면 성을 안다고 생각하나?
+  - 아르곤: 최단 경로만 외우면 성을 안다고 생각하나?
+- `STORY_D24_PRECOMBAT_011` (ko)
+  - 원문: 비슷한 사람끼리 만나서 그래.
+  - 아르곤: 비슷한 사람끼리 만나서 그래.
+
+### STORY_D24_RESULT_WIN
+
+- `STORY_D24_RESULT_WIN_001` (ko)
+  - 원문: 전초대 격퇴. 레온의 최단 경로 표시는 전부 무효화됐습니다.
+  - 아르곤: 전초대 격퇴. 레온의 최단 경로 표시는 전부 무효화됐습니다.
+- `STORY_D24_RESULT_WIN_002` (ko)
+  - 원문: 지도에 빨간 줄 쳐도 돼요? ‘여기서 맞음’, ‘저기서 또 맞음.’
+  - 아르곤: 지도에 빨간 줄 쳐도 돼요? ‘여기서 맞음’, ‘저기서 또 맞음.’
+- `STORY_D24_RESULT_WIN_011` (ko)
+  - 원문: 마왕님이 먼저 라이벌이라고 불렀다.
+  - 아르곤: 마왕님이 먼저 라이벌이라고 불렀다.
+
+### data/campaign_days.json#/day_24/combat_start_lines
+
+- `88fed31bfd933ced082e677d::ko` (ko)
+  - 원문: 바티: 레온의 지도에 표시된 경로로 전초대가 진입합니다. 내일도 같은 약점을 노릴 겁니다.
+  - 아르곤: 바티: 레온의 지도에 표시된 경로로 전초대가 진입합니다. 내일도 같은 약점을 노릴 겁니다.
+- `바티: 레온의 지도에 표시된 경로로 전초대가 진입합니다. 내일도 같은 약점을 노릴 겁니다.` (en)
+  - 원문: Bati: The advance force is entering along the route marked on Leon's map. They will target the same weakness tomorrow.
+  - 아르곤: Bati: The advance force is entering along the route marked on Leon's map. They will target the same weakness tomorrow.
+- `바티: 레온의 지도에 표시된 경로로 전초대가 진입합니다. 내일도 같은 약점을 노릴 겁니다.` (zh_CN)
+  - 원문: 巴蒂：前哨队正沿里昂地图上标出的路线进入。明天也会瞄准同样的弱点。
+  - 아르곤: 巴蒂：前哨队正沿里昂地图上标出的路线进入。明天也会瞄准同样的弱点。
+
+### data/campaign_days.json#/day_24/combat_timed_lines/0
+
+- `e3a697a71712dfc1dfc2943f::ko` (ko)
+  - 원문: 바티: 공병이 5초 뒤 진입합니다. 레온이 표시한 핵심 시설을 지키십시오.
+  - 아르곤: 바티: 공병이 5초 뒤 진입합니다. 레온이 표시한 핵심 시설을 지키십시오.
+- `바티: 공병이 5초 뒤 진입합니다. 레온이 표시한 핵심 시설을 지키십시오.` (en)
+  - 원문: Bati: A Sapper enters in 5s. Protect the key facility Leon marked.
+  - 아르곤: Bati: A Sapper enters in 5s. Protect the key facility Leon marked.
+- `바티: 공병이 5초 뒤 진입합니다. 레온이 표시한 핵심 시설을 지키십시오.` (zh_CN)
+  - 원문: 巴蒂：工兵5秒后进入。请保护里昂标出的核心设施。
+  - 아르곤: 巴蒂：工兵5秒后进入。请保护里昂标出的核心设施。
+
+### data/campaign_days.json#/day_24/combat_timed_lines/1
+
+- `25510b5caae0895fe1097e9e::ko` (ko)
+  - 원문: 셀렌: 조사관은 5초 뒤 기록을 회수한다. 마지막 경로를 확인한다.
+  - 아르곤: 셀렌: 조사관은 5초 뒤 기록을 회수한다. 마지막 경로를 확인한다.
+- `셀렌: 조사관은 5초 뒤 기록을 회수한다. 마지막 경로를 확인한다.` (en)
+  - 원문: Selen: The Investigator recovers the records in 5s. Confirm the final route.
+  - 아르곤: Selen: The Investigator recovers the records in 5s. Confirm the final route.
+- `셀렌: 조사관은 5초 뒤 기록을 회수한다. 마지막 경로를 확인한다.` (zh_CN)
+  - 원문: 瑟伦：调查官5秒后回收记录。确认最终路线。
+  - 아르곤: 瑟伦：调查官5秒后回收记录。确认最终路线。
+
+### data/campaign_days.json#/day_24/management_lines
+
+- `f6d47d7886379a9c0fb745ee::ko` (ko)
+  - 원문: 셀렌: 레온이 재도전서를 냈습니다. 이번에는 지도를 거꾸로 들지 않았고, 마왕성 방 배치를 전부 외웠습니다.
+  - 아르곤: 셀렌: 레온이 재도전서를 냈습니다. 이번에는 지도를 거꾸로 들지 않았고, 마왕성 방 배치를 전부 외웠습니다.
+- `eed151c638c0a5a7a7be40ff::ko` (ko)
+  - 원문: 레온: DAY 03에는 문부터 찾았지만, 내일은 당신이 만든 길을 정면으로 통과하겠습니다.
+  - 아르곤: 레온: DAY 03에는 문부터 찾았지만, 내일은 당신이 만든 길을 정면으로 통과하겠습니다.
+- `bba1fe9b2afd84df3e098bd6::ko` (ko)
+  - 원문: 바티: 조롱할 단계는 지났습니다. 오늘 전초대를 상대로 짧은 경로와 후방 시설을 모두 점검하십시오.
+  - 아르곤: 바티: 조롱할 단계는 지났습니다. 오늘 전초대를 상대로 짧은 경로와 후방 시설을 모두 점검하십시오.
+
+### data/campaign_days.json#/day_24/result_lines
+
+- `2f3815431fefae82758425fe::ko` (ko)
+  - 원문: 레온의 전초 지도 무효화: 기록된 짧은 경로를 방어 배치로 막아냈다. (day24_leon_route_countered)
+  - 아르곤: 레온의 전초 지도 무효화: 기록된 짧은 경로를 방어 배치로 막아냈다. (day24_leon_route_countered)
+- `d0389e6bccf64847084e8b9c::ko` (ko)
+  - 원문: 라이벌전 예고: 레온의 정식 재도전이 DAY 25로 확정됐다. (day25_leon_rematch_ready)
+  - 아르곤: 라이벌전 예고: 레온의 정식 재도전이 DAY 25로 확정됐다. (day25_leon_rematch_ready)
+- `라이벌전 예고: 레온의 정식 재도전이 DAY 25로 확정됐다. (day25_leon_rematch_ready)` (en)
+  - 원문: Rival Battle Announced: Leon's formal rematch is set for DAY 25. (day25_leon_rematch_ready)
+  - 아르곤: Rival Battle Announced: Leon's formal rematch is set for DAY 25. (day25_leon_rematch_ready)

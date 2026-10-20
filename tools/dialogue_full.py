@@ -141,6 +141,15 @@ def write_values(source, values):
     return bool(edits)
 
 
+def loc_span(raw,row):
+    literal=r'"(?:[^"\\]|\\.)*"'
+    pattern=re.compile(r'\b(?:localized|loc)\(\s*('+literal+r')\s*,\s*('+literal+r')\s*,\s*('+literal+r')\s*\)',re.S)
+    calls=[m for m in pattern.finditer(raw) if raw.count('\n',0,m.start())+1==int(row['pointer'].split(':')[1])]
+    assert len(calls)==1,'Ambiguous inline localization call'
+    match=calls[0];ordinal=d.LANGS.index(row['locale'])+1
+    return match.start(ordinal),match.end(ordinal)
+
+
 def prepare():
     if (OUT/'manifest.json').exists():
         print('Existing frozen manifest; resume instead of overwriting.', flush=True); return
@@ -392,6 +401,7 @@ def run():
         if row.get('duplicate_of') in selected and row['output_key'] not in selected:
             origin=selected[row['duplicate_of']]
             selected[row['output_key']]={**origin,'key':row['output_key'],'duplicate_of':row['duplicate_of']}
+    ev['selected']=list(selected.values())
     if not ev.get('pilot_first_pass_restored'):
         restored=collections.defaultdict(dict)
         docs={r['source']:d.read(ROOT/r['source']) for r in d.read(d.SNAPSHOT)}
@@ -539,11 +549,7 @@ def apply_chapter(chapter,manifest,selected,ev):
         # replace arbitrary repeated text or alter surrounding executable code.
         path=ROOT/source;raw=path.read_bytes().decode('utf-8-sig');edits=[]
         for row,value in entries:
-            literal=r'"(?:[^"\\]|\\.)*"'
-            pattern=re.compile(r'\b(?:localized|loc)\(\s*('+literal+r')\s*,\s*('+literal+r')\s*,\s*('+literal+r')\s*\)',re.S)
-            calls=[m for m in pattern.finditer(raw) if raw.count('\n',0,m.start())+1==int(row['pointer'].split(':')[1])]
-            assert len(calls)==1,'Ambiguous inline localization call'
-            match=calls[0];ordinal=d.LANGS.index(row['locale'])+1;a,b=match.start(ordinal),match.end(ordinal)
+            a,b=loc_span(raw,row)
             old=json.loads(raw[a:b]);approved=[r['text'] for r in ev.get('runtime_replaced_selections',[]) if r['key']==row['output_key']]
             assert old in (row['text'],value,*approved)
             if old!=value:edits.append((a,b,json.dumps(value,ensure_ascii=False)))
@@ -632,6 +638,10 @@ def repair_runtime():
 def verify():
     ev=d.read(EVIDENCE);manifest=d.read(OUT/'manifest.json');selected={r['key']:r for r in ev['selected']}
     pilot={r['key']:r for r in d.read(PILOT)['selected']}
+    assert hashlib.sha256(INVENTORY.read_bytes()).hexdigest()==ev['inventory_sha256']
+    assert hashlib.sha256(PILOT.read_bytes()).hexdigest()==ev['pilot3_sha256']
+    assert ev['rules_0160d']==frozen_template()[0]['instructions']
+    assert all(n<=3 for n in collections.Counter(c['scene'] for c in ev['calls']).values()),'Scene retry cap exceeded'
     decoded={}
     documents={s:d.read(ROOT/s) for s in {r['source'] for r in manifest} if not s.endswith('.gd')}
     for i,call in enumerate(ev['calls']):
@@ -693,8 +703,14 @@ def verify_structure():
         frozen=(OUT/'original_files'/source).read_bytes().decode('utf-8-sig')
         current=(ROOT/source).read_bytes().decode('utf-8-sig')
         if source.endswith('.gd'):
-            quoted=re.compile(r'"(?:[^"\\]|\\.)*"',re.S)
-            assert quoted.sub('""',frozen)==quoted.sub('""',current),(source,'executable structure changed')
+            replacements=[]
+            for row in rows:
+                a,b=loc_span(current,row);old_a,old_b=loc_span(frozen,row)
+                assert json.loads(current[a:b])==selected[row['output_key']]['text'],(source,row['pointer'],'inline output is not exact response')
+                replacements.append((a,b,frozen[old_a:old_b]))
+            normalized=current
+            for a,b,text in sorted(replacements,reverse=True):normalized=normalized[:a]+text+normalized[b:]
+            assert normalized==frozen,(source,'unselected literals or executable structure changed')
             checked+=1;continue
         before=json.loads(frozen);after=json.loads(current);actual=json.loads(current)
         for row in rows:
