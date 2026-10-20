@@ -424,7 +424,7 @@
           "id": "STORY_D11_RESULT_WIN_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "이겼는데 왜 등급이 올라갈수록 기분이 나쁘지?",
+          "text_ko": "이겼는데 왜 등급이 오를수록 기분이 나쁘지?",
           "emotion_direction": "미묘함",
           "portrait_emotion": "serious",
           "source_line": 796
@@ -433,7 +433,7 @@
           "id": "STORY_D11_RESULT_WIN_003",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "적이 더 강해진다는 뜻까지 정확히 이해하셨기 때문입니다.",
+          "text_ko": "그만큼 더 센 놈들이 온다는 뜻이라 그렇습니다.",
           "emotion_direction": "건조함",
           "portrait_emotion": "dry",
           "source_line": 797
@@ -442,7 +442,7 @@
           "id": "STORY_D11_RESULT_WIN_004",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "금화 손실도 크지 않습니다. 오늘만큼은 경고문을 액자에 넣어도 되겠습니다.",
+          "text_ko": "금화 손실도 적습니다. 오늘만큼은 경고문을 액자에 끼울 예산이 남습니다.",
           "emotion_direction": "안도",
           "portrait_emotion": "relieved",
           "source_line": 798

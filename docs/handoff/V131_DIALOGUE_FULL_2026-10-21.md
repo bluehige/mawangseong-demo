@@ -2,7 +2,7 @@
 
 **사용자 확인 대기.**
 
-처리 1155/10508개, 장 묶음 적용 10개. Codex 대사 작성·수정 0자.
+처리 1317/10508개, 장 묶음 적용 11개. Codex 대사 작성·수정 0자.
 0160d 지침·좋은 예/나쁜 예·캐릭터 성격표를 그대로 사용했다. 파일럿 동결 원문을 기준으로 아르곤 응답 문자열을 직접 적용한다.
 
 ## 1. 메타데이터
@@ -22,12 +22,12 @@
 
 | 언어 | 대상 | 처리 | 변경 | 원문 유지 | 변경률 |
 |---|---:|---:|---:|---:|---:|
-| ko | 3508 | 385 | 67 | 318 | 17.4% |
-| en | 3500 | 385 | 81 | 304 | 21.04% |
-| zh_CN | 3500 | 385 | 89 | 296 | 23.12% |
+| ko | 3508 | 439 | 70 | 369 | 15.95% |
+| en | 3500 | 439 | 82 | 357 | 18.68% |
+| zh_CN | 3500 | 439 | 91 | 348 | 20.73% |
 
-- 호출 112회 / 입력 2,585,187 / 출력 87,679 / thinking 0 토큰.
-- 추정 비용 $6.047164. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
+- 호출 124회 / 입력 2,866,125 / 출력 97,283 / thinking 0 토큰.
+- 추정 비용 $6.705080. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
 
 ## 4. 변경 파일
 
@@ -57,7 +57,7 @@
 
 ## 8. 다음 작업
 
-남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY11, DAY12, DAY13, DAY14, DAY15, DAY16, DAY17, DAY18, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
+남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY12, DAY13, DAY14, DAY15, DAY16, DAY17, DAY18, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
 전체 적용 후 0121b 3언어×해상도×배율, 대화 소유권·DAY1~30 headless, 실제 EXE 6장 확인.
 헤드의 별도 병합 지시 전까지 사용자 확인 대기.
 
@@ -979,3 +979,111 @@
 - `1장 클리어: 마왕성의 이름이 길드 게시판에 올랐다. (chapter_one_clear)` (en)
   - 원문: Chapter 1 cleared: The Demon Castle's name appeared on the guild board. (chapter_one_clear)
   - 아르곤: Chapter 1 cleared: The Demon Castle's name appeared on the guild board. (chapter_one_clear)
+
+### STORY_D11_COMBAT_01
+
+- `STORY_D11_COMBAT_01_001` (ko)
+  - 원문: 입구는 협소함. 슬라임 한 마리가 통로 대부분을 차지함.
+  - 아르곤: 입구는 협소함. 슬라임 한 마리가 통로 대부분을 차지함.
+- `STORY_D11_COMBAT_01_002` (ko)
+  - 원문: 대부분이라뇨. 저 요즘 조금 빠졌거든요.
+  - 아르곤: 대부분이라뇨. 저 요즘 조금 빠졌거든요.
+- `STORY_D11_COMBAT_01_003` (ko)
+  - 원문: 어디가?
+  - 아르곤: 어디가?
+
+### STORY_D11_COMBAT_02
+
+- `STORY_D11_COMBAT_02_001` (ko)
+  - 원문: 잡담 그만! 보라색 후드 둘이 금고 쪽으로 빠진다!
+  - 아르곤: 잡담 그만! 보라색 후드 둘이 금고 쪽으로 빠진다!
+- `STORY_D11_COMBAT_02_002` (ko)
+  - 원문: 경고문에는 가시 복도 얘기 없었잖아!
+  - 아르곤: 경고문에는 가시 복도 얘기 없었잖아!
+- `STORY_D11_COMBAT_02_003` (ko)
+  - 원문: 경고문은 왕국이 썼는데 왜 나한테 따져?
+  - 아르곤: 경고문은 왕국이 썼는데 왜 나한테 따져?
+
+### STORY_D11_COMBAT_03
+
+- `STORY_D11_COMBAT_03_001` (ko)
+  - 원문: ‘즉시’가 아닙니다. 조금 더 즉시 움직여 주십시오!
+  - 아르곤: ‘즉시’가 아닙니다. 조금 더 즉시 움직여 주십시오!
+- `STORY_D11_COMBAT_03_002` (ko)
+  - 원문: 걱정 마! 저 후드가 자기 집 문처럼 느껴질 때까지 따라간다!
+  - 아르곤: 걱정 마! 저 후드가 자기 집 문처럼 느껴질 때까지 따라간다!
+- `STORY_D11_COMBAT_03_003` (ko)
+  - 원문: 다음 무리는 없어. 지금 들어온 도둑만 막으면 돼.
+  - 아르곤: 다음 무리는 없어. 지금 들어온 도둑만 막으면 돼.
+
+### STORY_D11_MANAGEMENT
+
+- `STORY_D11_MANAGEMENT_001` (ko)
+  - 원문: 마왕님, 축하드립니다. 왕국에서 편지가 왔습니다.
+  - 아르곤: 마왕님, 축하드립니다. 왕국에서 편지가 왔습니다.
+- `STORY_D11_MANAGEMENT_002` (ko)
+  - 원문: 드디어 조공인가?
+  - 아르곤: 드디어 조공인가?
+- `STORY_D11_MANAGEMENT_011` (ko)
+  - 원문: 아무튼 왕국이 직접 경고할 정도면 이제 우리도 꽤 유명해졌다는 뜻이지.
+  - 아르곤: 아무튼 왕국이 직접 경고할 정도면 이제 우리도 꽤 유명해졌다는 뜻이지.
+
+### STORY_D11_PRECOMBAT
+
+- `STORY_D11_PRECOMBAT_001` (ko)
+  - 원문: 경고문 사본이 길드 게시판 세 군데에 더 붙었어. 이번에는 탐험가만 오는 게 아니야.
+  - 아르곤: 경고문 사본이 길드 게시판 세 군데에 더 붙었어. 이번에는 탐험가만 오는 게 아니야.
+- `STORY_D11_PRECOMBAT_002` (ko)
+  - 원문: 조사관이 입구, 병영, 보물 방을 차례로 확인할 겁니다. 뒤에는 도둑도 따라옵니다.
+  - 아르곤: 조사관이 입구, 병영, 보물 방을 차례로 확인할 겁니다. 뒤에는 도둑도 따라옵니다.
+- `STORY_D11_PRECOMBAT_011` (ko)
+  - 원문: 그 말, 오늘은 꽤 믿음직스럽다.
+  - 아르곤: 그 말, 오늘은 꽤 믿음직스럽다.
+
+### STORY_D11_RESULT_WIN
+
+- `STORY_D11_RESULT_WIN_001` (ko)
+  - 원문: 확인 종료. 해당 장소를 ‘단순 동굴’에서 ‘공식 위협 후보’로 재분류합니다.
+  - 아르곤: 확인 종료. 해당 장소를 ‘단순 동굴’에서 ‘공식 위협 후보’로 재분류합니다.
+- `STORY_D11_RESULT_WIN_002` (ko)
+  - 원문: 이겼는데 왜 등급이 올라갈수록 기분이 나쁘지?
+  - 아르곤: 이겼는데 왜 등급이 오를수록 기분이 나쁘지?
+- `STORY_D11_RESULT_WIN_011` (ko)
+  - 원문: 너는 글자를 먼저 배워.
+  - 아르곤: 너는 글자를 먼저 배워.
+
+### data/campaign_days.json#/day_11/combat_start_lines
+
+- `775630e8c7d95150bf01482d::ko` (ko)
+  - 원문: 아이리스: 경고문 이후 첫 확인입니다. 입구, 병영, 보물 방 순서로 기록하겠습니다.
+  - 아르곤: 아이리스: 경고문 이후 첫 확인입니다. 입구, 병영, 보물 방 순서로 기록하겠습니다.
+- `아이리스: 경고문 이후 첫 확인입니다. 입구, 병영, 보물 방 순서로 기록하겠습니다.` (en)
+  - 원문: Iris: First inspection after the warning. I'll document the entrance, Barracks, and Treasury, in that order.
+  - 아르곤: Iris: First inspection after the warning. I'll document the entrance, Barracks, and Treasury, in that order.
+- `아이리스: 경고문 이후 첫 확인입니다. 입구, 병영, 보물 방 순서로 기록하겠습니다.` (zh_CN)
+  - 원문: 艾莉丝：警告书发出后的首次检查。我会依次记录入口、兵营和宝库。
+  - 아르곤: 艾莉丝：警告书发出后的首次检查。我会依次记录入口、兵营和宝库。
+
+### data/campaign_days.json#/day_11/management_lines
+
+- `b2c4224c9fb0a2fe1016afa3::ko` (ko)
+  - 원문: 바티: 왕국 경고문입니다. 표현은 점잖지만, 내용은 토벌 준비가 시작됐다는 뜻입니다.
+  - 아르곤: 바티: 왕국 경고문입니다. 표현은 점잖지만, 내용은 토벌 준비가 시작됐다는 뜻입니다.
+- `b4fadf83bfdc3ec9b3952c17::ko` (ko)
+  - 원문: 로로: 게시판 뒤쪽에 경고문 사본이 붙었어. 정찰은 내가 계속 돌게. 방어전은 아직 무리야.
+  - 아르곤: 로로: 게시판 뒤쪽에 경고문 사본이 붙었어. 정찰은 내가 계속 돌게. 방어전은 아직 무리야.
+- `1ac42295d945df02b8e926ca::ko` (ko)
+  - 원문: 바티: 성의 모양을 바꾸는 건 아직 이릅니다. 오늘은 기존 구조로 공식 대응을 받아냅니다.
+  - 아르곤: 바티: 성의 모양을 바꾸는 건 아직 이릅니다. 오늘은 기존 구조로 공식 대응을 받아냅니다.
+
+### data/campaign_days.json#/day_11/result_lines
+
+- `5f8a740a7b9ead5e2a839bac::ko` (ko)
+  - 원문: 2장 시작: 왕국은 마왕성을 공식 위협 후보로 기록했다. (chapter_two_started)
+  - 아르곤: 2장 시작: 왕국은 마왕성을 공식 위협 후보로 기록했다. (chapter_two_started)
+- `9b87170d241c5b149599ef35::ko` (ko)
+  - 원문: 자산 결정: DAY 11은 기존 성/적/초상 자산을 재사용하고 Stage 02 비주얼 전환은 보류한다.
+  - 아르곤: 자산 결정: DAY 11은 기존 성/적/초상 자산을 재사용하고 Stage 02 비주얼 전환은 보류한다.
+- `2장 시작: 왕국은 마왕성을 공식 위협 후보로 기록했다. (chapter_two_started)` (en)
+  - 원문: Chapter 2 begins: The kingdom has listed the Demon Castle as a potential official threat. (chapter_two_started)
+  - 아르곤: Chapter 2 begins: The kingdom has listed the Demon Castle as a potential official threat. (chapter_two_started)
