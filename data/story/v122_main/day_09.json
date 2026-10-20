@@ -35,7 +35,7 @@
           "id": "STORY_D09_MANAGEMENT_003",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "그 경우에는 제가 먼저 도망가겠습니다.",
+          "text_ko": "세금이면 장부 안고 제가 먼저 뜁니다.",
           "emotion_direction": "즉답",
           "portrait_emotion": "accounting",
           "source_line": 621
@@ -62,7 +62,7 @@
           "id": "STORY_D09_MANAGEMENT_006",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "저런 유형은 지도보다 머릿속 기록이 더 정확합니다.",
+          "text_ko": "저런 쪽은 지도보다 머릿속 기록이 더 정확합니다.",
           "emotion_direction": "담담",
           "portrait_emotion": "dry",
           "source_line": 624
@@ -80,7 +80,7 @@
           "id": "STORY_D09_MANAGEMENT_008",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "오늘도 문제 해결이 너무 직접적이구나.",
+          "text_ko": "오늘도 해결법이 참 주먹구구구나.",
           "emotion_direction": "말림",
           "portrait_emotion": "serious",
           "source_line": 626
@@ -129,7 +129,7 @@
           "id": "STORY_D09_PRECOMBAT_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "당연하다. 모든 돌 하나가 내 천재적인 설계 아래 놓였다.",
+          "text_ko": "당연하다! 돌멩이 하나까지 내 천재적인 설계로 놓였지.",
           "emotion_direction": "허세",
           "portrait_emotion": "proud",
           "source_line": 631
@@ -287,7 +287,7 @@
           "id": "STORY_D09_COMBAT_02_004",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "조사관 뒤로 도둑 둘이 움직입니다. 기록에 신경 쓰다 금고를 놓치지 마십시오.",
+          "text_ko": "조사관 뒤로 도둑 둘이 움직입니다. 기록 챙기다 금고는 털리지 마십시오.",
           "emotion_direction": "집중",
           "portrait_emotion": "stern",
           "source_line": 648

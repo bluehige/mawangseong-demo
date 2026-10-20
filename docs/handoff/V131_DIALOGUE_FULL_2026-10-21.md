@@ -2,7 +2,7 @@
 
 **사용자 확인 대기.**
 
-처리 924/10508개, 장 묶음 적용 8개. Codex 대사 작성·수정 0자.
+처리 1041/10508개, 장 묶음 적용 9개. Codex 대사 작성·수정 0자.
 0160d 지침·좋은 예/나쁜 예·캐릭터 성격표를 그대로 사용했다. 파일럿 동결 원문을 기준으로 아르곤 응답 문자열을 직접 적용한다.
 
 ## 1. 메타데이터
@@ -22,12 +22,12 @@
 
 | 언어 | 대상 | 처리 | 변경 | 원문 유지 | 변경률 |
 |---|---:|---:|---:|---:|---:|
-| ko | 3508 | 308 | 50 | 258 | 16.23% |
-| en | 3500 | 308 | 56 | 252 | 18.18% |
-| zh_CN | 3500 | 308 | 70 | 238 | 22.73% |
+| ko | 3508 | 347 | 55 | 292 | 15.85% |
+| en | 3500 | 347 | 65 | 282 | 18.73% |
+| zh_CN | 3500 | 347 | 74 | 273 | 21.33% |
 
-- 호출 87회 / 입력 2,017,506 / 출력 68,778 / thinking 0 토큰.
-- 추정 비용 $4.722792. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
+- 호출 97회 / 입력 2,247,582 / 출력 76,612 / thinking 0 토큰.
+- 추정 비용 $5.261284. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
 
 ## 4. 변경 파일
 
@@ -57,7 +57,7 @@
 
 ## 8. 다음 작업
 
-남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY09, DAY10, DAY11, DAY12, DAY13, DAY14, DAY15, DAY16, DAY17, DAY18, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
+남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY10, DAY11, DAY12, DAY13, DAY14, DAY15, DAY16, DAY17, DAY18, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
 전체 적용 후 0121b 3언어×해상도×배율, 대화 소유권·DAY1~30 headless, 실제 EXE 6장 확인.
 헤드의 별도 병합 지시 전까지 사용자 확인 대기.
 
@@ -787,3 +787,99 @@
 - `몬스터 운용: 로로는 방어전 배치 전까지 원정~1정찰 지원으로 유지한다.` (en)
   - 원문: Monster roles: Rolo remains on expedition/scouting support until ready for defense placement.
   - 아르곤: Monster roles: Rolo remains on expedition/scouting support until ready for defense placement.
+
+### STORY_D09_COMBAT_01
+
+- `STORY_D09_COMBAT_01_001` (ko)
+  - 원문: 전열은 푸딩이 고정하고, 후열의 핀이 화력을 보충합니다. 곱은 빈틈을 메우는군요.
+  - 아르곤: 전열은 푸딩이 고정하고, 후열의 핀이 화력을 보충합니다. 곱은 빈틈을 메우는군요.
+- `STORY_D09_COMBAT_01_002` (ko)
+  - 원문: 전투 중에 우리 부하를 멋대로 평가하지 마라.
+  - 아르곤: 전투 중에 우리 부하를 멋대로 평가하지 마라.
+- `STORY_D09_COMBAT_01_003` (ko)
+  - 원문: 멋대로가 아니라 관찰한 대로입니다. 세 사람의 호흡은 예상보다 좋습니다.
+  - 아르곤: 멋대로가 아니라 관찰한 대로입니다. 세 사람의 호흡은 예상보다 좋습니다.
+
+### STORY_D09_COMBAT_02
+
+- `STORY_D09_COMBAT_02_001` (ko)
+  - 원문: 적한테 칭찬받고 힘내지 마. 그래도 기록은 정확하네.
+  - 아르곤: 적한테 칭찬받고 힘내지 마. 그래도 기록은 정확하네.
+- `STORY_D09_COMBAT_02_002` (ko)
+  - 원문: 곱 기록도 해! ‘엄청 세고 더 엄청 셈’이라고!
+  - 아르곤: 곱 기록도 해! ‘엄청 세고 더 엄청 셈’이라고!
+- `STORY_D09_COMBAT_02_003` (ko)
+  - 원문: ‘자기평가가 과도함.’ 그렇게 적겠습니다.
+  - 아르곤: ‘자기평가가 과도함.’ 그렇게 적겠습니다.
+
+### STORY_D09_MANAGEMENT
+
+- `STORY_D09_MANAGEMENT_001` (ko)
+  - 원문: 오늘은 단순 탐험가가 아닙니다. 왕국 조사관 아이리스가 직접 옵니다.
+  - 아르곤: 오늘은 단순 탐험가가 아닙니다. 왕국 조사관 아이리스가 직접 옵니다.
+- `STORY_D09_MANAGEMENT_002` (ko)
+  - 원문: 조사관? 세금 문제인가?
+  - 아르곤: 조사관? 세금 문제인가?
+- `STORY_D09_MANAGEMENT_003` (ko)
+  - 원문: 그 경우에는 제가 먼저 도망가겠습니다.
+  - 아르곤: 세금이면 장부 안고 제가 먼저 뜁니다.
+
+### STORY_D09_PRECOMBAT
+
+- `STORY_D09_PRECOMBAT_001` (ko)
+  - 원문: 입구 폭, 복도 길이, 경비 교대. 예상보다 의도가 분명한 구조군요.
+  - 아르곤: 입구 폭, 복도 길이, 경비 교대. 예상보다 의도가 분명한 구조군요.
+- `STORY_D09_PRECOMBAT_002` (ko)
+  - 원문: 당연하다. 모든 돌 하나가 내 천재적인 설계 아래 놓였다.
+  - 아르곤: 당연하다! 돌멩이 하나까지 내 천재적인 설계로 놓였지.
+- `STORY_D09_PRECOMBAT_003` (ko)
+  - 원문: 절반은 원래 있던 동굴이고 절반은 공사 실수입니다.
+  - 아르곤: 절반은 원래 있던 동굴이고 절반은 공사 실수입니다.
+
+### STORY_D09_RESULT_WIN
+
+- `STORY_D09_RESULT_WIN_001` (ko)
+  - 원문: 단순한 우연으로 버틴 성은 아니군요. 보고서의 위험 등급을 올리겠습니다.
+  - 아르곤: 단순한 우연으로 버틴 성은 아니군요. 보고서의 위험 등급을 올리겠습니다.
+- `STORY_D09_RESULT_WIN_002` (ko)
+  - 원문: 드디어 왕국 공문서가 내 위엄을 인정하는군.
+  - 아르곤: 드디어 왕국 공문서가 내 위엄을 인정하는군.
+- `STORY_D09_RESULT_WIN_003` (ko)
+  - 원문: 위험 등급 상승은 축하장이 아니라 병력이 늘어난다는 뜻입니다.
+  - 아르곤: 위험 등급 상승은 축하장이 아니라 병력이 늘어난다는 뜻입니다.
+
+### data/campaign_days.json#/day_9/combat_start_lines
+
+- `435f0a47edb7f00730e3ce95::ko` (ko)
+  - 원문: 아이리스: 입구, 병영, 왕좌. 방어선의 의도가 보입니다.
+  - 아르곤: 아이리스: 입구, 병영, 왕좌. 방어선의 의도가 보입니다.
+- `a7fd806e09ba606c9d7249f4::ko` (ko)
+  - 원문: 바티: 조사관 1명, 도둑 2명입니다. 오늘은 배치가 흐트러지면 바로 티가 납니다.
+  - 아르곤: 바티: 조사관 1명, 도둑 2명입니다. 오늘은 배치가 흐트러지면 바로 티가 납니다.
+- `바티: 조사관 1명, 도둑 2명입니다. 오늘은 배치가 흐트러지면 바로 티가 납니다.` (en)
+  - 원문: Bati: 1 investigator and 2 thieves. Any gaps in our placements will show immediately today.
+  - 아르곤: Bati: 1 investigator and 2 thieves. Any gaps in our placements will show right away today.
+
+### data/campaign_days.json#/day_9/management_lines
+
+- `abb03be5a514d9ac377dab0e::ko` (ko)
+  - 원문: 아이리스: 이 성의 방 배치는 우연이 아니군요. 전열과 보물 방 사이의 흐름을 기록하겠습니다.
+  - 아르곤: 아이리스: 이 성의 방 배치는 우연이 아니군요. 전열과 보물 방 사이의 흐름을 기록하겠습니다.
+- `5502a6674e65378fbef0c67d::ko` (ko)
+  - 원문: 바티: 조사관은 탐험가보다 오래 버팁니다. 주 경로에서 붙잡고 후방 도둑을 따로 처리하세요.
+  - 아르곤: 바티: 조사관은 탐험가보다 오래 버팁니다. 주 경로에서 붙잡고 후방 도둑을 따로 처리하세요.
+- `바티: 조사관은 탐험가보다 오래 버팁니다. 주 경로에서 붙잡고 후방 도둑을 따로 처리하세요.` (en)
+  - 원문: Bati: Investigators last longer than explorers. Hold them on the main route and deal with thieves in the rear separately.
+  - 아르곤: Bati: Investigators last longer than explorers. Hold them on the main route and deal with thieves in the rear separately.
+
+### data/campaign_days.json#/day_9/result_lines
+
+- `e91a368425c128df1c8a5f9b::ko` (ko)
+  - 원문: 신규 적 확인: 왕국 조사관은 왕좌를 목표로 움직이며 탐험가보다 오래 버틴다. (investigator_class)
+  - 아르곤: 신규 적 확인: 왕국 조사관은 왕좌를 목표로 움직이며 탐험가보다 오래 버틴다. (investigator_class)
+- `신규 적 확인: 왕국 조사관은 왕좌를 목표로 움직이며 탐험가보다 오래 버틴다. (investigator_class)` (en)
+  - 원문: New enemy identified: Kingdom Investigators move toward the Throne and last longer than explorers. (investigator_class)
+  - 아르곤: New enemy identified: Kingdom Investigators move toward the Throne and last longer than explorers. (investigator_class)
+- `신규 적 확인: 왕국 조사관은 왕좌를 목표로 움직이며 탐험가보다 오래 버틴다. (investigator_class)` (zh_CN)
+  - 원문: 新敌人确认：王国调查官以王座为目标移动，比探险者更耐打。(investigator_class)
+  - 아르곤: 新敌人确认：王国调查官以王座为目标移动，比探险者更耐打。(investigator_class)
