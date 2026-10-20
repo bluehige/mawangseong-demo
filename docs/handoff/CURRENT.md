@@ -1,6 +1,6 @@
-## 2026-10-21 V131 sprite redraw batch3 / TARGETED_PASS
+## 2026-10-21 V131 스프라이트 재제작 배치3 / TARGETED_PASS
 
-[V131 batch3 handoff](V131_REDRAW_BATCH3_2026-10-21.md): 17 new enemies/bosses/specials + 5 prior incomplete species recovered. 22 disabled candidates, 44 sheets, 264 selected rows, 1232 frames; no remaining production rows. All 54 non-pilot species / 108 candidate sheets are indexed in assets/source/imagegen/v131_redraw_batch3/completion-index.json. Godot/runtime wiring/other worktree writes/push were not performed. Direct views 15, max edge 960. Spore skill replacements passed numeric cap-scale QA but need head visual review because the view limit was reached. Next: head review, then 0147d connection and game validation. Art SHA 7a08a4c704bfd9bf698ccaebe6641b8a6297d4a5.
+[배치3 인계](V131_REDRAW_BATCH3_2026-10-21.md): 신규 적 후반부·보스·특수17종과 앞 배치 미완료5종을 제작했다. 비활성 후보22종·44시트·264줄·1,232프레임, 제작 미달0줄이다. 비파일럿54종·108시트의 최신 채택 위치는 `assets/source/imagegen/v131_redraw_batch3/completion-index.json`에 모았다. Godot·런타임 연결·다른 worktree 수정·push 없음. 직접 열람15장, 최대변960px. 포자 인형 교체 스킬2줄은 수치 크기 검사에 통과했으며 열람 한도로 헤드의 최종 시각 확인이 필요하다. 다음은 헤드 검토 후0147d 연결·게임 검증이다. 아트 SHA `7a08a4c704bfd9bf698ccaebe6641b8a6297d4a5`.
 
 ---
 
