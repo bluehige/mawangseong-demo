@@ -33,7 +33,8 @@ func run() -> void:
 		load_candidate(unit)
 	view.set_camera(center+Vector2(-80,-20),1.22*view.ui_unit)
 	view.battle_ui.layout_vitals()
-	check(not battle.color_harmony.enabled,"product prototype defaults off")
+	check(battle.color_harmony.enabled,"product color harmony defaults on")
+	battle.color_harmony.set_enabled(false)
 	check(battle.BODY_BLOCK_RADIUS==32 and battle.INTERCEPT_RADIUS==48,"collision contract unchanged")
 	for surface in battle.color_harmony.surfaces:
 		check(surface.node.material==surface.material,"original map material")
@@ -72,6 +73,7 @@ func load_candidate(unit: Node) -> void:
 
 func set_mode(value: String) -> void:
 	mode = value
+	battle.color_harmony.set_profile("weak")
 	battle.color_harmony.set_enabled(value in ["A","C"])
 	for unit in game.monster_units+game.enemy_units:
 		unit.sprite.sprite_frames = candidates[unit.unit_id] if value in ["B","C"] else originals[unit.unit_id]

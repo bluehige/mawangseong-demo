@@ -5415,9 +5415,10 @@ func _build_settings_display_category(parent: Control) -> void:
 	_build_layout_setting_row(parent, 284.0)
 	if UISettings.supports_window_mode():
 		_build_window_mode_setting_row(parent, 420.0)
-
-
-	for entry in [[148,"info"],[284,"settings"],[420,"encyclopedia"]]: settings_workspace.field_card(parent,entry[0],124,entry[1])
+	hud.label(parent,continuity.localized("그래픽: 색 조화","Graphics: Color harmony","图形：色彩协调"),Vector2(40,556),Vector2(450,36),22,Color("#f3eadc"))
+	hud.option_button(parent,Rect2(520,550,362,54),[{"label":continuity.localized("켜기","On","开启"),"value":"on"},{"label":continuity.localized("끄기","Off","关闭"),"value":"off"}],"on" if UISettings.color_harmony_enabled else "off",func(value): UISettings.set_color_harmony_enabled(value=="on",false),20,"ColorHarmonyOption")
+	hud.label(parent,continuity.localized("캐릭터 색과 그림자를 배경에 맞춥니다.","Blends character colors and shadows with the environment.","让角色色彩与阴影融入环境。"),Vector2(40,610),Vector2(842,54),20,Color("#bdb3c6"),HORIZONTAL_ALIGNMENT_LEFT,"",UIFontScript.ROLE_BODY,VERTICAL_ALIGNMENT_TOP,TextServer.AUTOWRAP_WORD_SMART,2)
+	for entry in [[148,"info"],[284,"settings"],[420,"encyclopedia"],[556,"settings"]]: settings_workspace.field_card(parent,entry[0],124,entry[1])
 
 func _build_settings_combat_category(parent: Control) -> void:
 	hud.label(parent, continuity.localized("전투 연출", "Combat effects", "战斗演出"), Vector2(40, 28), Vector2(850, 44), 26, Color("#f3eadc"), HORIZONTAL_ALIGNMENT_LEFT, "", UIFontScript.ROLE_EMPHASIS)
@@ -5738,6 +5739,7 @@ func _reset_settings_category() -> void:
 			AudioSettings.reset_defaults(false)
 			settings_accessibility_draft.objective_alert_volume = CouncilChronicleScript.default_accessibility().objective_alert_volume
 		"display":
+			UISettings.set_color_harmony_enabled(true,false)
 			UISettings.set_text_scale(UISettings.DEFAULT_TEXT_SCALE, false)
 			UISettings.set_layout_mode(UISettings.DEFAULT_LAYOUT_MODE, false)
 			UISettings.set_window_mode(UISettings.DEFAULT_WINDOW_MODE, false)

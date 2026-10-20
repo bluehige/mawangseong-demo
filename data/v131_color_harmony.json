@@ -1,0 +1,38 @@
+{
+  "strong": {
+    "saturation": 0.63,
+    "contrast": 1.08,
+    "ambient": [0.92, 0.95, 0.96],
+    "brightness": 1.06,
+    "tone_gamma": 1.06,
+    "highlight_compression": 0.28,
+    "palette_tint": [0.46, 0.42, 0.35],
+    "palette_bias": 0.10,
+    "shadow_opacity": 0.42,
+    "torch_strength": 0.25
+  },
+  "weak": {
+    "saturation": 0.84,
+    "contrast": 0.96,
+    "ambient": [0.96, 0.97, 0.99],
+    "brightness": 1.0,
+    "tone_gamma": 1.0,
+    "highlight_compression": 0.0,
+    "palette_tint": [0.34, 0.42, 0.44],
+    "palette_bias": 0.0,
+    "shadow_opacity": 0.26,
+    "torch_strength": 0.18
+  },
+  "species": {
+    "crumpled_map": {"saturation": 0.86, "brightness": 0.92, "palette_bias": 0.12},
+    "spore_healer": {"saturation": 0.90, "brightness": 0.96, "palette_bias": 0.08},
+    "trainee_hero": {"saturation": 0.93, "brightness": 0.95, "palette_bias": 0.08},
+    "candle_wisp": {"saturation": 0.97, "brightness": 0.88, "palette_bias": 0.06},
+    "coal_spark": {"saturation": 0.90, "brightness": 0.98, "palette_bias": 0.06},
+    "mole_digger": {"saturation": 0.94, "brightness": 0.96, "palette_bias": 0.08},
+    "slime": {"saturation": 0.82, "brightness": 0.93, "palette_bias": 0.14},
+    "war_drummer": {"saturation": 0.92, "brightness": 0.98, "palette_bias": 0.08},
+    "glue_snail": {"saturation": 0.95, "brightness": 0.95, "palette_bias": 0.08},
+    "ledger_binder": {"saturation": 0.90, "brightness": 0.98, "palette_bias": 0.08}
+  }
+}

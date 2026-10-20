@@ -1,6 +1,7 @@
 extends Node
-## Opt-in A prototype. The QA EXE alone connects B candidates.
+## Body-only color harmony. No global canvas modulation, UI or hit effects.
 const ShaderSource = preload("res://scripts/combat/v131_color_harmony.gdshader")
+static var tuning: Dictionary = {}
 # Strong yellow clusters in the existing painted lamps (source pixel coordinates).
 # Gold vault/treasure reflections are deliberately excluded.
 const FLAME_PIXELS := {"interiors/throne.png":[Vector2(219.53,357.50),Vector2(497.61,268.04)],"interiors/watchtower.png":[Vector2(225.16,255.14)],"interiors/barracks.png":[Vector2(206.65,240.44),Vector2(318.40,208.78)]}
@@ -9,15 +10,18 @@ var surfaces: Array = []
 var actors: Array = []
 var flames: Array[Vector2] = []
 var map_material: ShaderMaterial
+var profile := "strong"
 
 func setup(view: Control) -> void:
+	if tuning.is_empty(): tuning = JSON.parse_string(FileAccess.get_file_as_string("res://data/v131_color_harmony.json"))
 	for item in view.world.get_children():
 		if not item is Sprite2D or item.has_meta("defense_site"): continue
 		surfaces.append({"node":item,"material":item.material})
 		# Coordinates refer to the original painted flame, not a new light graphic.
 		var asset := str(item.get_meta("map_asset",""))
 		for pixel in FLAME_PIXELS.get(asset,[]): flames.append(item.transform*pixel)
-	set_enabled(bool(ProjectSettings.get_setting("debug/v131_color_harmony_prototype",false)))
+	UISettings.color_harmony_changed.connect(set_enabled)
+	set_enabled(UISettings.color_harmony_enabled)
 
 func material_for(actor: bool, chroma: bool = false, ground: bool = false) -> ShaderMaterial:
 	var result := ShaderMaterial.new(); result.shader = ShaderSource
@@ -26,12 +30,32 @@ func material_for(actor: bool, chroma: bool = false, ground: bool = false) -> Sh
 	result.set_shader_parameter("ground_projection",ground)
 	return result
 
+func configure(row: Dictionary) -> void:
+	var values: Dictionary = tuning[profile].duplicate(true)
+	var species: Dictionary = tuning.species.get(row.unit.unit_id,{}) if profile=="strong" else {}
+	for key in ["saturation","brightness"]: values[key] *= float(species.get(key,1.0))
+	values.palette_bias += float(species.get("palette_bias",0.0))
+	for key in values:
+		if key=="torch_strength": continue
+		var value = values[key]
+		if value is Array: value = Vector3(value[0],value[1],value[2])
+		row.material.set_shader_parameter(key,value)
+	row.shadow.material.set_shader_parameter("shadow_opacity",values.shadow_opacity)
+	row.species = row.unit.unit_id
+
+# Retain the exact previous A for reproducible comparison, not a user setting.
+func set_profile(value: String) -> void:
+	profile = value if value in ["strong","weak"] else "strong"
+	for row in actors:
+		if is_instance_valid(row.unit): configure(row)
+
 func bind(unit: Node) -> void:
 	var shadow := Sprite2D.new(); shadow.name = "HarmonyRasterContactShadow"
 	shadow.z_index = -1; shadow.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	shadow.material = material_for(true,unit.requires_sprite_chroma,true)
 	unit.map_visual.add_child(shadow)
 	actors.append({"unit":unit,"original":unit.sprite.material,"material":material_for(true,unit.requires_sprite_chroma),"shadow":shadow})
+	configure(actors[-1])
 	unit.sprite.material = actors[-1].material if enabled else actors[-1].original
 	shadow.visible = enabled
 
@@ -54,6 +78,7 @@ func _process(_delta: float) -> void:
 		var row: Dictionary = actors[index]
 		if not is_instance_valid(row.unit): actors.remove_at(index); continue
 		var unit: Node = row.unit
+		if row.species!=unit.unit_id: configure(row)
 		# Live body changes rebuild native materials; retain the new one for rollback.
 		if unit.sprite.material!=row.material:
 			row.original = unit.sprite.material; unit.sprite.material = row.material
@@ -71,6 +96,8 @@ func _process(_delta: float) -> void:
 		row.shadow.material.set_shader_parameter("chroma_key",unit.requires_sprite_chroma)
 		row.shadow.texture = frame
 		row.shadow.flip_h = unit.sprite.flip_h
+		row.shadow.flip_v = unit.sprite.flip_v
+		row.shadow.centered = unit.sprite.centered; row.shadow.offset = unit.sprite.offset
 		row.shadow.scale = Vector2(unit.sprite.scale.x,absf(unit.sprite.scale.y)*0.16)
 		row.shadow.position = Vector2(-unit.visual_body.position.x*0.1,5)
 		row.shadow.visible = unit.is_alive() and unit.sprite.visible
@@ -80,7 +107,7 @@ func _process(_delta: float) -> void:
 			if d<distance: distance = d; nearest = flame-unit.position
 		if unit.sprite.flip_h: nearest.x *= -1
 		row.material.set_shader_parameter("torch_direction",nearest.normalized())
-		row.material.set_shader_parameter("torch_strength",0.18*clampf(1.0-sqrt(distance)/700.0,0.0,1.0))
+		row.material.set_shader_parameter("torch_strength",float(tuning[profile].torch_strength)*clampf(1.0-sqrt(distance)/700.0,0.0,1.0))
 
 func _exit_tree() -> void:
 	for row in surfaces:

@@ -3,6 +3,7 @@ extends Node
 signal text_scale_changed(value: float)
 signal layout_mode_changed(requested_mode: String, effective_mode: String)
 signal tutorial_guidance_level_changed(value: String)
+signal color_harmony_changed(value: bool)
 
 const SETTINGS_PATH = "user://settings.cfg"
 const SETTINGS_SECTION = "interface"
@@ -44,6 +45,7 @@ const DEFAULT_SKILL_CUTSCENE_POLICY := "once"
 var skill_cutscene_policy := DEFAULT_SKILL_CUTSCENE_POLICY
 var skill_cutscene_seen: Dictionary = {}
 var reduce_combat_effects := false
+var color_harmony_enabled := true
 var spectator_auto_camera := true
 var hide_noncombat_hp_bars := false
 var remember_combat_speed := DEFAULT_REMEMBER_COMBAT_SPEED
@@ -144,6 +146,7 @@ func set_preferred_combat_speed(value: float, persist: bool = true) -> void:
 		_save_settings()
 
 func reset_defaults(persist: bool = true) -> void:
+	set_color_harmony_enabled(true,false)
 	combat_cutin_mode = DEFAULT_COMBAT_CUTIN_MODE
 	skill_cutscene_policy = DEFAULT_SKILL_CUTSCENE_POLICY
 	reduce_combat_effects = false
@@ -173,6 +176,7 @@ func snapshot() -> Dictionary:
 		"skill_cutscene_policy": skill_cutscene_policy,
 		"skill_cutscene_seen": skill_cutscene_seen.duplicate(true),
 		"reduce_combat_effects": reduce_combat_effects,
+		"color_harmony_enabled": color_harmony_enabled,
 		"spectator_auto_camera": spectator_auto_camera,
 		"hide_noncombat_hp_bars": hide_noncombat_hp_bars,
 		"tutorial_guidance_level": tutorial_guidance_level
@@ -196,6 +200,7 @@ func apply_snapshot(value: Dictionary, persist: bool = false) -> void:
 	set_skill_cutscene_policy(str(value.get("skill_cutscene_policy", DEFAULT_SKILL_CUTSCENE_POLICY)), false)
 	skill_cutscene_seen = Dictionary(value.get("skill_cutscene_seen", {})).duplicate(true)
 	set_reduce_combat_effects(bool(value.get("reduce_combat_effects", false)), false)
+	set_color_harmony_enabled(bool(value.get("color_harmony_enabled",true)),false)
 	set_spectator_auto_camera(bool(value.get("spectator_auto_camera",true)),false)
 	set_hide_noncombat_hp_bars(bool(value.get("hide_noncombat_hp_bars",false)),false)
 	tutorial_guidance_level = normalize_tutorial_guidance_level(str(value.get(
@@ -226,6 +231,12 @@ func set_spectator_auto_camera(value: bool, persist: bool = true) -> void:
 func set_reduce_combat_effects(value: bool, persist: bool = true) -> void:
 	reduce_combat_effects = value
 	if persist: _save_settings()
+
+func set_color_harmony_enabled(value: bool, persist: bool = true) -> void:
+	var changed := color_harmony_enabled!=value
+	color_harmony_enabled = value
+	if persist: _save_settings()
+	if changed: color_harmony_changed.emit(value)
 
 func set_skill_cutscene_policy(value: String, persist: bool = true) -> void:
 	skill_cutscene_policy = value if value in SKILL_CUTSCENE_POLICIES else DEFAULT_SKILL_CUTSCENE_POLICY
@@ -294,6 +305,7 @@ func _load_settings() -> void:
 	var stored_seen = config.get_value(SETTINGS_SECTION, "skill_cutscene_seen", {})
 	skill_cutscene_seen = stored_seen.duplicate(true) if stored_seen is Dictionary else {}
 	set_reduce_combat_effects(bool(config.get_value(SETTINGS_SECTION, "reduce_combat_effects", false)), false)
+	set_color_harmony_enabled(bool(config.get_value(SETTINGS_SECTION,"color_harmony_enabled",true)),false)
 	set_spectator_auto_camera(bool(config.get_value(SETTINGS_SECTION,"spectator_auto_camera",true)),false)
 	set_hide_noncombat_hp_bars(bool(config.get_value(SETTINGS_SECTION,"hide_noncombat_hp_bars",false)),false)
 	tutorial_guidance_level = normalize_tutorial_guidance_level(str(config.get_value(
@@ -314,6 +326,7 @@ func _save_settings() -> bool:
 	config.set_value(SETTINGS_SECTION, "skill_cutscene_policy", skill_cutscene_policy)
 	config.set_value(SETTINGS_SECTION, "skill_cutscene_seen", skill_cutscene_seen)
 	config.set_value(SETTINGS_SECTION, "reduce_combat_effects", reduce_combat_effects)
+	config.set_value(SETTINGS_SECTION, "color_harmony_enabled", color_harmony_enabled)
 	config.set_value(SETTINGS_SECTION,"spectator_auto_camera",spectator_auto_camera)
 	config.set_value(SETTINGS_SECTION,"hide_noncombat_hp_bars",hide_noncombat_hp_bars)
 	config.set_value(SETTINGS_SECTION, "tutorial_guidance_level", tutorial_guidance_level)
