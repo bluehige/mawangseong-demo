@@ -30,8 +30,10 @@
 
 처리분 원문 유지율: ko 87.93%, en 85.64%, zh_CN 85.45%.
 
-- 호출 316회 / 입력 7,499,334 / 출력 259,958 / thinking 0 토큰.
-- 추정 비용 $17.598248. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
+- 호출 316회 / 입력 7,499,334 / 출력 259,958 / thinking: 별도 필드 미보고. 암묵 캐시(자동 재사용 입력) 48,735토큰.
+- 추정 비용 $17.505651. [공식 단가](https://ai.google.dev/gemini-api/docs/pricing) 2026-10-21 확인, 보고된 캐시 할인 반영·실제 청구액 아님.
+
+본문 레코드는 번역 별칭을 포함한다. 화자·감정 표시를 붙인 전사 사본 2,790개는 통계 분모와 별도로 대조 CSV에 기록했다.
 
 ## 4. 변경 파일
 
@@ -45,6 +47,9 @@
 
 기계 검사 실패는 이유와 함께 최대 2회 재요청하고, 최종 실패 줄은 동결 원문을 유지한다. 응답 문자열의 UTF-8 SHA-256을 직접 대조한다.
 
+<details>
+<summary>기계 검사 세부 증거</summary>
+
 ```json
 {
   "lookup_aliases": {
@@ -54,7 +59,7 @@
   "exact_provenance": {
     "verified_records": 3865,
     "failures": 0,
-    "at": "2026-10-21T01:27:56.316409+09:00"
+    "at": "2026-10-21T01:57:36.672100+09:00"
   },
   "structure": {
     "sources_checked": 72,
@@ -62,21 +67,248 @@
     "non_dialogue_changes": 0,
     "preexisting_imports_preserved": 3,
     "includes_pending_originals": true,
-    "at": "2026-10-21T01:28:04.072068+09:00"
+    "at": "2026-10-21T01:57:37.843412+09:00"
   },
   "runtime_deferred": {
     "restored_originals": 6,
     "pending": 3,
     "at": "2026-10-21T01:24:55.399805+09:00"
+  },
+  "layout": {
+    "tested_head": "6a4ab18b2bec6ec472b8f6e75d9737453a26df32",
+    "locales": [
+      "ko",
+      "en",
+      "zh_CN"
+    ],
+    "resolutions": [
+      [
+        1280,
+        720
+      ],
+      [
+        1920,
+        1080
+      ]
+    ],
+    "scales": [
+      1,
+      1.15
+    ],
+    "width_comparisons": 188848,
+    "placements": 188848,
+    "width_excesses": 0,
+    "overflows": 0,
+    "assertions": 73696,
+    "includes_unprocessed_originals": true
+  },
+  "python_tests": {
+    "new_tests": 7,
+    "existing_tests": 13,
+    "total": 20,
+    "result": "PASS",
+    "tested_head": "6a4ab18b2bec6ec472b8f6e75d9737453a26df32"
+  },
+  "story_branches": {
+    "assertions": 19469,
+    "failures": [],
+    "cases": 768,
+    "unique_scenes": 216,
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ],
+    "locales": [
+      "ko",
+      "en",
+      "zh_CN"
+    ],
+    "kind": "Production director traversal of all cue conditions; not a natural campaign win.",
+    "tested_head": "6a4ab18b2bec6ec472b8f6e75d9737453a26df32"
+  },
+  "dialogue_ownership": {
+    "checks": 172,
+    "failures": [],
+    "case": "unit",
+    "tested_head": "6a4ab18b2bec6ec472b8f6e75d9737453a26df32"
+  },
+  "windows_export": {
+    "exit": 0,
+    "errors": [],
+    "error_count": 0,
+    "tail": [
+      "[  98% ] \u001b[90m\u001b[1msavepack\u001b[22m | 파일 저장 중: res://.godot/extension_list.cfg\u001b[39m\u001b[0m",
+      "[  98% ] \u001b[90m\u001b[1msavepack\u001b[22m | 파일 저장 중: res://project.binary\u001b[39m\u001b[0m",
+      "\u001b[92m[ DONE ]\u001b[39m \u001b[1msavepack\u001b[22m",
+      "\u001b[0m"
+    ]
+  },
+  "exe_capture": {
+    "checks": 25,
+    "failures": [],
+    "captures": 6,
+    "size": [
+      960,
+      540
+    ],
+    "tested_head": "6a4ab18b2bec6ec472b8f6e75d9737453a26df32"
+  },
+  "asset_metadata_preservation": {
+    "imports": 2246,
+    "existing_uids": 0,
+    "new_generated_uids_removed": [
+      "assets/ui/kit/surface.gdshader.uid"
+    ]
+  },
+  "natural_campaign_diagnostic": {
+    "before": [
+      {
+        "day": 1,
+        "win": true,
+        "hp": 1500,
+        "hp_start": 1500,
+        "retry_win": null,
+        "retry_hp": null
+      },
+      {
+        "day": 2,
+        "win": true,
+        "hp": 1500,
+        "hp_start": 1500,
+        "retry_win": null,
+        "retry_hp": null
+      },
+      {
+        "day": 3,
+        "win": true,
+        "hp": 1020,
+        "hp_start": 1500,
+        "retry_win": null,
+        "retry_hp": null
+      },
+      {
+        "day": 4,
+        "win": true,
+        "hp": 604,
+        "hp_start": 1020,
+        "retry_win": null,
+        "retry_hp": null
+      },
+      {
+        "day": 5,
+        "win": false,
+        "hp": 0,
+        "hp_start": 604,
+        "retry_win": false,
+        "retry_hp": 0
+      }
+    ],
+    "after": [
+      {
+        "day": 1,
+        "win": true,
+        "hp": 1500,
+        "hp_start": 1500,
+        "retry_win": null,
+        "retry_hp": null
+      },
+      {
+        "day": 2,
+        "win": true,
+        "hp": 1500,
+        "hp_start": 1500,
+        "retry_win": null,
+        "retry_hp": null
+      },
+      {
+        "day": 3,
+        "win": true,
+        "hp": 1020,
+        "hp_start": 1500,
+        "retry_win": null,
+        "retry_hp": null
+      },
+      {
+        "day": 4,
+        "win": true,
+        "hp": 604,
+        "hp_start": 1020,
+        "retry_win": null,
+        "retry_hp": null
+      },
+      {
+        "day": 5,
+        "win": false,
+        "hp": 0,
+        "hp_start": 604,
+        "retry_win": false,
+        "retry_hp": 0
+      }
+    ],
+    "same_projection": true,
+    "base_sha": "4d8dd2176b1fcdc5975f2e65597161dbaaaea0b3",
+    "limitation": "Natural campaign did not reach DAY30 in either dataset under this automatic strategy.",
+    "result": "NOT_COMPLETED",
+    "stopped_day": 5,
+    "automatic_strategy": "recommended / seed 130401 / one normal retry",
+    "scope_note": "Both starting data and current data lose DAY5; DAY30 natural completion is not verified."
+  },
+  "legacy_integration_diagnostic": {
+    "assertions": 58,
+    "assertion_result": "PASS",
+    "test_process_exit": 0,
+    "shutdown_resource_errors": 1,
+    "same_shutdown_warning_on_starting_data": true,
+    "result": "BASELINE_WARNING_REMAINS"
+  },
+  "applied_strings": {
+    "count": 3865,
+    "length_excesses": 0,
+    "placeholder_errors": 0,
+    "glossary_errors": 0,
+    "exact_response_provenance_failures": 0,
+    "codex_authored_or_edited_dialogue_characters": 0,
+    "approved_0160d_reused": 30,
+    "frozen_original_fallbacks": 20
   }
 }
 ```
 
+</details>
+
 - Review task ID: NOT_REQUESTED
-- Reviewed SHA: 검증 완료 뒤 기록
-- Review range: 검증 완료 뒤 기록
+- Reviewed SHA: 6a4ab18b2bec6ec472b8f6e75d9737453a26df32
+- Review range: f048a2b2c870b30c878d56ffab7061e1bb0cd9e5..6a4ab18b2bec6ec472b8f6e75d9737453a26df32
 - Remaining P1/P2: N/A
-- Final review result: IN_PROGRESS
+- Final review result: TARGETED_PASS
 
 ## 7. 미해결 항목과 제한
 
@@ -85,14 +317,87 @@
 ## 8. 다음 작업
 
 남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY02, DAY11, DAY21, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, SUPPLEMENT_DAY05, SUPPLEMENT_DAY06, SUPPLEMENT_DAY07, SUPPLEMENT_DAY08, SUPPLEMENT_DAY09, SUPPLEMENT_DAY10, SUPPLEMENT_DAY11, SUPPLEMENT_DAY12, SUPPLEMENT_DAY13, SUPPLEMENT_DAY14, SUPPLEMENT_DAY15, SUPPLEMENT_DAY16, SUPPLEMENT_DAY17, SUPPLEMENT_DAY18, SUPPLEMENT_DAY19, SUPPLEMENT_DAY20, SUPPLEMENT_DAY21, SUPPLEMENT_DAY22, SUPPLEMENT_DAY23, SUPPLEMENT_DAY24, SUPPLEMENT_DAY25, SUPPLEMENT_DAY26, SUPPLEMENT_DAY27, SUPPLEMENT_DAY28, SUPPLEMENT_DAY29, SUPPLEMENT_DAY30, SUPPLEMENT_EXTRA_ApprovedPlacementView, SUPPLEMENT_EXTRA_MonsterWorkspaceUI, SUPPLEMENT_EXTRA_ResultWorkspaceUI, SUPPLEMENT_EXTRA_council_endings, SUPPLEMENT_EXTRA_duo_events_new, SUPPLEMENT_EXTRA_ending_rules, SUPPLEMENT_EXTRA_endings, SUPPLEMENT_EXTRA_front_operations, SUPPLEMENT_EXTRA_fronts, SUPPLEMENT_EXTRA_join_scenes, SUPPLEMENT_EXTRA_raid_missions, SUPPLEMENT_EXTRA_update2_seeded_campaign, SUPPLEMENT_EXTRA_v122_stage10_ui, SUPPLEMENT_EXTRA_v130r_map_ui, SUPPLEMENT_TUTORIAL, TUTORIAL.
-전체 적용 후 0121b 3언어×해상도×배율, 대화 소유권·DAY1~30 headless, 실제 EXE 6장 확인.
+현재 적용분 검증은 아래 최종 체크포인트에 기록했다. 추가 적용 후 관련 검증을 다시 실행한다.
 헤드의 별도 병합 지시 전까지 사용자 확인 대기.
 
 ## 9. 작업 트리
 
 기존 import3개 보존·스테이징 제외. tmp/v131_text/full/ 산출물 커밋 제외. 키 값·키 해시·키 길이 기록 없음.
 
-## 10. 장면별 대표 비교
+
+### 최종 체크포인트 판정
+
+**처리·적용분만 TARGETED_PASS, 전체 목표는 PARTIAL이다.** 미처리 원문은 처리 완료로 세지 않았다.
+모든 적용 대사 본문은 아르곤 응답을 그대로 복사하거나, 허용된 실패 원문 유지다. Codex 문장 편집은 0자다.
+0160a2의 1차 적용분 156개를 동결 원문으로 복원한 뒤 진행했고, 승인된 0160d 30개를 모두 재사용·적용했다.
+
+| 확인 | 결과 |
+|---|---|
+| 적용분 원문 응답 SHA-256 | 3,865개 일치, 변조 0 |
+| 글자 수·자리표시자·용어집 | 최종 적용분 오류 0 |
+| 0121b 공통 컨트롤/실제 글꼴 | 3언어×1280/1920×100/115%, 188,848배치·폭 초과/넘침 0 |
+| 실제 DAY1~30 대사 경로 | 216장면·768조건 경로·19,469확인 PASS |
+| 실제 대화 소유권 | 172확인 PASS |
+| Python 도구 직접 검사 | 7개+기존13개=20개 PASS |
+| Windows release QA export / EXE | export0, EXE25확인·오류0, 960×540 6장 |
+| 자연 캠페인 자동 진행 | 변경 전·후 모두 DAY5 본전투/재도전 패배. DAY30 자연 완주 미확인 |
+| 기존 통합 검사 | 전·후 58단언 PASS·종료코드0. 양쪽 모두 종료 시 리소스1개 경고/오류 잔존 |
+
+추가 자연 캠페인 진단은 전투 승패를 바꾸지 않았다. 시험 도구에 실제 ‘성장 확인’ 버튼 입력을 보완한 뒤 동일한 시드·자동 배치·정상 재도전 1회로 비교했다. DAY1~5 승패·왕좌 HP 투영은 변경 전·후 동일하다. 대사 분기 순회와 자연 완주를 구분한다.
+
+실제 글꼴 실측에서 발견한 중국어 후보 6개는 모두 동결 원문으로 복원했다. 3개는 장면별 재요청 상한 소진으로 원문 유지, 3개는 크레딧 충전 후 재요청 대기다. 이 대기 3개는 미처리 7,211개에 포함된다.
+
+### 실제 EXE 대표 캡처
+
+QA 사본에만 넣은 자동화가 실제 StoryDirector/legacy 표시 API를 호출했다. 출시용 프로젝트에는 QA autoload를 추가하지 않았다. 아래 여섯 장을 직접 열람했고 본문 잘림은 없었다. 새 그림·초상 수정은 없다.
+
+| 언어 | DAY1 | 합류 대사 |
+|---|---|---|
+| 한국어 | [캡처1](../../tmp/v131_text/full/ko-01-day1.png) | [캡처2](../../tmp/v131_text/full/ko-02-frog.png) |
+| 영어 | [캡처1](../../tmp/v131_text/full/en-01-day1.png) | [캡처2](../../tmp/v131_text/full/en-02-frog.png) |
+| 간체 | [캡처1](../../tmp/v131_text/full/zh_CN-01-day1.png) | [캡처2](../../tmp/v131_text/full/zh_CN-02-frog.png) |
+
+### 남은 범위·재개
+
+[남은 7,211개 포인터와 재요청 잔여 횟수](V131_DIALOGUE_FULL_REMAINING_2026-10-21.csv).
+DAY25~30 잔여, DAY2/11/21 간체 실측 재요청3개, 동료/유대/합동/전투 반응, 튜토리얼, 기억·후일담·요약 보충 등이 남아 있다.
+
+API 응답 `HTTP 402 / RESOURCE_EXHAUSTED / prepayment credits depleted`로 중단됐다. 2/4/8/16/32/64/120초 지수 대기와 8회 전송 재시도 후에도 같았다. 결제·자동 충전·키·프로젝트·권한은 변경하지 않았다. [공식 선불 안내](https://ai.google.dev/gemini-api/docs/billing#prepay).
+
+충전 확인 후 현재 작업트리에서 키는 환경 변수로만 읽고 아래 순서로 재개한다. 다른 모델·외부 작성자로 대체하지 않는다.
+
+```powershell
+if ([string]::IsNullOrWhiteSpace($env:GEMINI_API_KEY)) { . 'C:\Users\blueh\Desktop\진행중인프로젝트\_orchestra\gemini_key.ps1' }
+python tools/dialogue_full.py run
+python tools/run_dialogue_full_qa.py layout
+# 실측 실패가 있으면: python tools/dialogue_full.py repair-runtime
+python tools/dialogue_full.py sync-aliases
+python tools/dialogue_full.py shard-evidence
+python tools/dialogue_full.py verify
+python tools/dialogue_full.py verify-structure
+```
+
+추가 적용 후 관련 검증·실제 EXE 캡처와 최종 검증 SHA를 갱신한다. 이 검증은 위 Reviewed SHA의 적용분에만 유효하다. 6시간 상한은 처음 요청의 작업 세션 기준이며 이번 체크포인트는 크레딧 소진 때문에 일찍 남겼다. 이후 새 재개 세션에서는 시작 시각과 시간 상한을 다시 기록한다.
+
+로컬 `tmp/v131_text/full/manifest.json`·원본 파일 캐시는 유지했다. 캐시가 없는 작업트리는 증거 JSON의 `frozen_manifest`를 같은 UTF-8 JSON 형식으로 복구하고, `base_sha`의 소스 파일을 `git show <base_sha>:<source>`로 `tmp/v131_text/full/original_files/` 아래 복구한 뒤 재개한다. 각 원본 문자열은 대조 CSV와 응답 shard에도 보존돼 있다.
+
+장별 로컬 커밋과 재개 체크포인트만 만들었다. push·브랜치 병합·태그·Release·Steam·개인 세이브 변경은 없다. 마지막 제품/도구 커밋은 위 Reviewed SHA이며, 최종 문서 커밋은 이 파일을 포함한 `git log -1`로 확인한다. 기존 미커밋 import 3개는 동일 바이트로 보존했다.
+
+**사용자 확인 대기.** 크레딧 충전 후 남은 범위를 진행하며 `codex/v131` 병합은 헤드의 별도 지시를 따른다.
+
+
+## 10. 종료 체크리스트
+
+- [x] 0160d 프롬프트·성격표·예시·요청 모델 확인.
+- [x] 승인 파일럿 30개와 적용분 3,865개의 무편집 출처 대조.
+- [x] 길이·용어·치환자·실제 글꼴 폭·넘침·소유권·스토리 분기 확인.
+- [x] 실제 EXE 6장 열람과 자연 완주 미확인 진단 기록.
+- [x] 세션 보고·CURRENT·대조 CSV·증거·남은 범위·파일 목록 작성.
+- [x] 기존 import 3개 보존, 로컬 커밋만 수행.
+- [ ] 크레딧 충전 후 남은 7,211개 적용 및 재검증.
+- [ ] 사용자 확인. `codex/v131` 병합은 헤드 별도 지시.
+
+## 11. 장면별 대표 비교
 
 
 ### STORY_D01_COMBAT_TIME_01 · 변경 0/6
@@ -114,7 +419,7 @@
   - 아르곤: 入侵者是探险者米洛。好奇心挺足，就是不太会看脸色。
 - `STORY_D01_COMBAT_TIME_02_001` (ko)
   - 원문: 침입자는 탐험가 밀로입니다. 호기심이 많고 눈치가 조금 부족합니다.
-  - 아르곤: 침입자는 탐험가 밀로입니다. 호기심이 많고 눈치가 조금 부족합니다.
+  - 적용(검사 실패 후 원문 유지): 침입자는 탐험가 밀로입니다. 호기심이 많고 눈치가 조금 부족합니다.
 - `STORY_D01_COMBAT_TIME_02_002` (ko)
   - 원문: 오, 앞에는 말랑한 벽이 있고 뒤에서는 불이 날아오네요. 독특한 환영식이군요.
   - 아르곤: 오, 앞에는 말랑한 벽이 있고 뒤에서는 불이 날아오네요. 독특한 환영식이군요.
