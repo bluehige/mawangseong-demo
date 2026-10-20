@@ -1,0 +1,636 @@
+{
+  "status": "partial",
+  "no_dialogue_edits_performed": true,
+  "offline_width_issues": 7,
+  "actual_godot_unique_issues": 5,
+  "actual_godot_failed_placements": 68,
+  "overflow_count": 0,
+  "issues": [
+    {
+      "uid": "data/story/v122_main/day_25.json|/scenes/0/cues/8/text_ko|ko",
+      "issues": [
+        "offline_font_width_exceeds_original:21,22,23"
+      ],
+      "original": "그때가 가장 확실한 집중 공격 기회입니다.",
+      "selected": "그때가 집중 공격하기 제일 좋은 때입니다.",
+      "status": "reviewed_changed",
+      "provenance": "claude_direct",
+      "actual_godot": []
+    },
+    {
+      "uid": "data/story/v122_main/day_25.json|/scenes/8/cues/1/text_ko|ko",
+      "issues": [
+        "offline_font_width_exceeds_original:21,22,23,24,30,31"
+      ],
+      "original": "첫날엔 입구에서 길을 잃었지. 많이 왔어.",
+      "selected": "첫날엔 입구에서 길을 잃더니. 많이 컸네.",
+      "status": "reviewed_changed",
+      "provenance": "claude_direct",
+      "actual_godot": []
+    },
+    {
+      "uid": "data/story/v122_main/day_25.json|/scenes/8/cues/8/text_ko|ko",
+      "issues": [
+        "offline_font_width_exceeds_original:18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46"
+      ],
+      "original": "시설 피해는 지금 계산하겠습니다. 레온, 문짝 수리비는 결과와 별도로 청구합니다.",
+      "selected": "시설 피해는 바로 계산하겠습니다. 레온, 문짝 수리비는 승패와 별개로 청구합니다.",
+      "status": "reviewed_changed",
+      "provenance": "claude_direct",
+      "actual_godot": [
+        {
+          "after": 1258.0,
+          "before": 1256.0,
+          "key": "60da766e695492fe96689009::ko",
+          "resolution": "(1280, 720)",
+          "route": "dialogue",
+          "scale": 1.0
+        },
+        {
+          "after": 1258.0,
+          "before": 1256.0,
+          "key": "60da766e695492fe96689009::ko",
+          "resolution": "(1280, 720)",
+          "route": "cutscene_combat",
+          "scale": 1.0
+        },
+        {
+          "after": 723.0,
+          "before": 721.0,
+          "key": "60da766e695492fe96689009::ko",
+          "resolution": "(1280, 720)",
+          "route": "combat_feed",
+          "scale": 1.0
+        },
+        {
+          "after": 753.0,
+          "before": 752.0,
+          "key": "60da766e695492fe96689009::ko",
+          "resolution": "(1280, 720)",
+          "route": "result_daily",
+          "scale": 1.0
+        },
+        {
+          "after": 785.0,
+          "before": 784.0,
+          "key": "60da766e695492fe96689009::ko",
+          "resolution": "(1280, 720)",
+          "route": "log",
+          "scale": 1.0
+        },
+        {
+          "after": 1447.0,
+          "before": 1444.0,
+          "key": "60da766e695492fe96689009::ko",
+          "resolution": "(1280, 720)",
+          "route": "dialogue",
+          "scale": 1.15
+        },
+        {
+          "after": 1447.0,
+          "before": 1444.0,
+          "key": "60da766e695492fe96689009::ko",
+          "resolution": "(1280, 720)",
+          "route": "cutscene_combat",
+          "scale": 1.15
+        },
+        {
+          "after": 819.0,
+          "before": 817.0,
+          "key": "60da766e695492fe96689009::ko",
+          "resolution": "(1280, 720)",
+          "route": "combat_feed",
+          "scale": 1.15
+        },
+        {
+          "after": 880.0,
+          "before": 878.0,
+          "key": "60da766e695492fe96689009::ko",
+          "resolution": "(1280, 720)",
+          "route": "result_daily",
+          "scale": 1.15
+        },
+        {
+          "after": 912.0,
+          "before": 910.0,
+          "key": "60da766e695492fe96689009::ko",
+          "resolution": "(1280, 720)",
+          "route": "log",
+          "scale": 1.15
+        },
+        {
+          "after": 1258.0,
+          "before": 1256.0,
+          "key": "60da766e695492fe96689009::ko",
+          "resolution": "(1920, 1080)",
+          "route": "dialogue",
+          "scale": 1.0
+        },
+        {
+          "after": 1258.0,
+          "before": 1256.0,
+          "key": "60da766e695492fe96689009::ko",
+          "resolution": "(1920, 1080)",
+          "route": "cutscene_combat",
+          "scale": 1.0
+        },
+        {
+          "after": 723.0,
+          "before": 721.0,
+          "key": "60da766e695492fe96689009::ko",
+          "resolution": "(1920, 1080)",
+          "route": "combat_feed",
+          "scale": 1.0
+        },
+        {
+          "after": 753.0,
+          "before": 752.0,
+          "key": "60da766e695492fe96689009::ko",
+          "resolution": "(1920, 1080)",
+          "route": "result_daily",
+          "scale": 1.0
+        },
+        {
+          "after": 785.0,
+          "before": 784.0,
+          "key": "60da766e695492fe96689009::ko",
+          "resolution": "(1920, 1080)",
+          "route": "log",
+          "scale": 1.0
+        },
+        {
+          "after": 1447.0,
+          "before": 1444.0,
+          "key": "60da766e695492fe96689009::ko",
+          "resolution": "(1920, 1080)",
+          "route": "dialogue",
+          "scale": 1.15
+        },
+        {
+          "after": 1447.0,
+          "before": 1444.0,
+          "key": "60da766e695492fe96689009::ko",
+          "resolution": "(1920, 1080)",
+          "route": "cutscene_combat",
+          "scale": 1.15
+        },
+        {
+          "after": 819.0,
+          "before": 817.0,
+          "key": "60da766e695492fe96689009::ko",
+          "resolution": "(1920, 1080)",
+          "route": "combat_feed",
+          "scale": 1.15
+        },
+        {
+          "after": 880.0,
+          "before": 878.0,
+          "key": "60da766e695492fe96689009::ko",
+          "resolution": "(1920, 1080)",
+          "route": "result_daily",
+          "scale": 1.15
+        },
+        {
+          "after": 912.0,
+          "before": 910.0,
+          "key": "60da766e695492fe96689009::ko",
+          "resolution": "(1920, 1080)",
+          "route": "log",
+          "scale": 1.15
+        }
+      ]
+    },
+    {
+      "uid": "data/v130r/story/bond_scenes.json|/scenes/69/cues/2/text|ko",
+      "issues": [
+        "offline_font_width_exceeds_original:18,19,20,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46"
+      ],
+      "original": "의회 초청장이 나보다 예의가 빠르군.",
+      "selected": "초청장이 나보다 먼저 자리에 앉았군.",
+      "status": "reviewed_changed",
+      "provenance": "claude_direct",
+      "actual_godot": [
+        {
+          "after": 572.0,
+          "before": 568.0,
+          "key": "80384bebb0500b47bd4eb735::ko",
+          "resolution": "(1280, 720)",
+          "route": "bond_memory_duo_join",
+          "scale": 1.0
+        },
+        {
+          "after": 357.0,
+          "before": 355.0,
+          "key": "80384bebb0500b47bd4eb735::ko",
+          "resolution": "(1280, 720)",
+          "route": "log",
+          "scale": 1.0
+        },
+        {
+          "after": 658.0,
+          "before": 653.0,
+          "key": "80384bebb0500b47bd4eb735::ko",
+          "resolution": "(1280, 720)",
+          "route": "bond_memory_duo_join",
+          "scale": 1.15
+        },
+        {
+          "after": 415.0,
+          "before": 412.0,
+          "key": "80384bebb0500b47bd4eb735::ko",
+          "resolution": "(1280, 720)",
+          "route": "log",
+          "scale": 1.15
+        },
+        {
+          "after": 572.0,
+          "before": 568.0,
+          "key": "80384bebb0500b47bd4eb735::ko",
+          "resolution": "(1920, 1080)",
+          "route": "bond_memory_duo_join",
+          "scale": 1.0
+        },
+        {
+          "after": 357.0,
+          "before": 355.0,
+          "key": "80384bebb0500b47bd4eb735::ko",
+          "resolution": "(1920, 1080)",
+          "route": "log",
+          "scale": 1.0
+        },
+        {
+          "after": 658.0,
+          "before": 653.0,
+          "key": "80384bebb0500b47bd4eb735::ko",
+          "resolution": "(1920, 1080)",
+          "route": "bond_memory_duo_join",
+          "scale": 1.15
+        },
+        {
+          "after": 415.0,
+          "before": 412.0,
+          "key": "80384bebb0500b47bd4eb735::ko",
+          "resolution": "(1920, 1080)",
+          "route": "log",
+          "scale": 1.15
+        }
+      ]
+    },
+    {
+      "uid": "data/v130r/story/localization_story_en.json|/documents/bond_scenes.json/scenes/10/cues/2/text|en",
+      "issues": [
+        "offline_font_width_exceeds_original:18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46"
+      ],
+      "original": "Your returning voice is better than a false report. Keep telling the truth.",
+      "selected": "You coming back to tell me beats any false report. Keep telling the truth.",
+      "status": "reviewed_changed",
+      "provenance": "claude_direct",
+      "actual_godot": [
+        {
+          "after": 1429.0,
+          "before": 1418.0,
+          "key": "1a85bd5ce5cb852473a79fcf::en",
+          "resolution": "(1280, 720)",
+          "route": "bond_memory_duo_join",
+          "scale": 1.0
+        },
+        {
+          "after": 893.0,
+          "before": 887.0,
+          "key": "1a85bd5ce5cb852473a79fcf::en",
+          "resolution": "(1280, 720)",
+          "route": "log",
+          "scale": 1.0
+        },
+        {
+          "after": 1640.0,
+          "before": 1629.0,
+          "key": "1a85bd5ce5cb852473a79fcf::en",
+          "resolution": "(1280, 720)",
+          "route": "bond_memory_duo_join",
+          "scale": 1.15
+        },
+        {
+          "after": 1035.0,
+          "before": 1027.0,
+          "key": "1a85bd5ce5cb852473a79fcf::en",
+          "resolution": "(1280, 720)",
+          "route": "log",
+          "scale": 1.15
+        },
+        {
+          "after": 1429.0,
+          "before": 1418.0,
+          "key": "1a85bd5ce5cb852473a79fcf::en",
+          "resolution": "(1920, 1080)",
+          "route": "bond_memory_duo_join",
+          "scale": 1.0
+        },
+        {
+          "after": 893.0,
+          "before": 887.0,
+          "key": "1a85bd5ce5cb852473a79fcf::en",
+          "resolution": "(1920, 1080)",
+          "route": "log",
+          "scale": 1.0
+        },
+        {
+          "after": 1640.0,
+          "before": 1629.0,
+          "key": "1a85bd5ce5cb852473a79fcf::en",
+          "resolution": "(1920, 1080)",
+          "route": "bond_memory_duo_join",
+          "scale": 1.15
+        },
+        {
+          "after": 1035.0,
+          "before": 1027.0,
+          "key": "1a85bd5ce5cb852473a79fcf::en",
+          "resolution": "(1920, 1080)",
+          "route": "log",
+          "scale": 1.15
+        }
+      ]
+    },
+    {
+      "uid": "data/v130r/story/localization_story_en.json|/documents/day_overlays.json/scenes/3/segments/1/cues/1/text|en",
+      "issues": [
+        "offline_font_width_exceeds_original:18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46"
+      ],
+      "original": "Confirm his person even if his rumors return first.",
+      "selected": "Rumors may return first. Make sure it's really him.",
+      "status": "reviewed_changed",
+      "provenance": "claude_direct",
+      "actual_godot": [
+        {
+          "after": 976.0,
+          "before": 970.0,
+          "key": "bbbad26e6fc20058a4ace1db::en",
+          "resolution": "(1280, 720)",
+          "route": "dialogue",
+          "scale": 1.0
+        },
+        {
+          "after": 976.0,
+          "before": 970.0,
+          "key": "bbbad26e6fc20058a4ace1db::en",
+          "resolution": "(1280, 720)",
+          "route": "cutscene_combat",
+          "scale": 1.0
+        },
+        {
+          "after": 561.0,
+          "before": 559.0,
+          "key": "bbbad26e6fc20058a4ace1db::en",
+          "resolution": "(1280, 720)",
+          "route": "combat_feed",
+          "scale": 1.0
+        },
+        {
+          "after": 586.0,
+          "before": 583.0,
+          "key": "bbbad26e6fc20058a4ace1db::en",
+          "resolution": "(1280, 720)",
+          "route": "result_daily",
+          "scale": 1.0
+        },
+        {
+          "after": 610.0,
+          "before": 606.0,
+          "key": "bbbad26e6fc20058a4ace1db::en",
+          "resolution": "(1280, 720)",
+          "route": "log",
+          "scale": 1.0
+        },
+        {
+          "after": 1123.0,
+          "before": 1117.0,
+          "key": "bbbad26e6fc20058a4ace1db::en",
+          "resolution": "(1280, 720)",
+          "route": "dialogue",
+          "scale": 1.15
+        },
+        {
+          "after": 1123.0,
+          "before": 1117.0,
+          "key": "bbbad26e6fc20058a4ace1db::en",
+          "resolution": "(1280, 720)",
+          "route": "cutscene_combat",
+          "scale": 1.15
+        },
+        {
+          "after": 635.0,
+          "before": 632.0,
+          "key": "bbbad26e6fc20058a4ace1db::en",
+          "resolution": "(1280, 720)",
+          "route": "combat_feed",
+          "scale": 1.15
+        },
+        {
+          "after": 682.0,
+          "before": 680.0,
+          "key": "bbbad26e6fc20058a4ace1db::en",
+          "resolution": "(1280, 720)",
+          "route": "result_daily",
+          "scale": 1.15
+        },
+        {
+          "after": 707.0,
+          "before": 704.0,
+          "key": "bbbad26e6fc20058a4ace1db::en",
+          "resolution": "(1280, 720)",
+          "route": "log",
+          "scale": 1.15
+        },
+        {
+          "after": 976.0,
+          "before": 970.0,
+          "key": "bbbad26e6fc20058a4ace1db::en",
+          "resolution": "(1920, 1080)",
+          "route": "dialogue",
+          "scale": 1.0
+        },
+        {
+          "after": 976.0,
+          "before": 970.0,
+          "key": "bbbad26e6fc20058a4ace1db::en",
+          "resolution": "(1920, 1080)",
+          "route": "cutscene_combat",
+          "scale": 1.0
+        },
+        {
+          "after": 561.0,
+          "before": 559.0,
+          "key": "bbbad26e6fc20058a4ace1db::en",
+          "resolution": "(1920, 1080)",
+          "route": "combat_feed",
+          "scale": 1.0
+        },
+        {
+          "after": 586.0,
+          "before": 583.0,
+          "key": "bbbad26e6fc20058a4ace1db::en",
+          "resolution": "(1920, 1080)",
+          "route": "result_daily",
+          "scale": 1.0
+        },
+        {
+          "after": 610.0,
+          "before": 606.0,
+          "key": "bbbad26e6fc20058a4ace1db::en",
+          "resolution": "(1920, 1080)",
+          "route": "log",
+          "scale": 1.0
+        },
+        {
+          "after": 1123.0,
+          "before": 1117.0,
+          "key": "bbbad26e6fc20058a4ace1db::en",
+          "resolution": "(1920, 1080)",
+          "route": "dialogue",
+          "scale": 1.15
+        },
+        {
+          "after": 1123.0,
+          "before": 1117.0,
+          "key": "bbbad26e6fc20058a4ace1db::en",
+          "resolution": "(1920, 1080)",
+          "route": "cutscene_combat",
+          "scale": 1.15
+        },
+        {
+          "after": 635.0,
+          "before": 632.0,
+          "key": "bbbad26e6fc20058a4ace1db::en",
+          "resolution": "(1920, 1080)",
+          "route": "combat_feed",
+          "scale": 1.15
+        },
+        {
+          "after": 682.0,
+          "before": 680.0,
+          "key": "bbbad26e6fc20058a4ace1db::en",
+          "resolution": "(1920, 1080)",
+          "route": "result_daily",
+          "scale": 1.15
+        },
+        {
+          "after": 707.0,
+          "before": 704.0,
+          "key": "bbbad26e6fc20058a4ace1db::en",
+          "resolution": "(1920, 1080)",
+          "route": "log",
+          "scale": 1.15
+        }
+      ]
+    },
+    {
+      "uid": "data/v130r/story/localization_story_en.json|/documents/day_overlays.json/scenes/7/segments/1/cues/0/text|en",
+      "issues": [
+        "offline_font_width_exceeds_original:18,19,20,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46"
+      ],
+      "original": "I will check who hit the wall. Stronger still hurts.",
+      "selected": "I'll check whoever hit the wall. Strong still hurts.",
+      "status": "reviewed_changed",
+      "provenance": "claude_direct",
+      "actual_godot": [
+        {
+          "after": 952.0,
+          "before": 950.0,
+          "key": "6dfa3f76d3a2ea31ea861fe1::en",
+          "resolution": "(1280, 720)",
+          "route": "dialogue",
+          "scale": 1.0
+        },
+        {
+          "after": 952.0,
+          "before": 950.0,
+          "key": "6dfa3f76d3a2ea31ea861fe1::en",
+          "resolution": "(1280, 720)",
+          "route": "cutscene_combat",
+          "scale": 1.0
+        },
+        {
+          "after": 573.0,
+          "before": 570.0,
+          "key": "6dfa3f76d3a2ea31ea861fe1::en",
+          "resolution": "(1280, 720)",
+          "route": "result_daily",
+          "scale": 1.0
+        },
+        {
+          "after": 1093.0,
+          "before": 1091.0,
+          "key": "6dfa3f76d3a2ea31ea861fe1::en",
+          "resolution": "(1280, 720)",
+          "route": "dialogue",
+          "scale": 1.15
+        },
+        {
+          "after": 1093.0,
+          "before": 1091.0,
+          "key": "6dfa3f76d3a2ea31ea861fe1::en",
+          "resolution": "(1280, 720)",
+          "route": "cutscene_combat",
+          "scale": 1.15
+        },
+        {
+          "after": 619.0,
+          "before": 618.0,
+          "key": "6dfa3f76d3a2ea31ea861fe1::en",
+          "resolution": "(1280, 720)",
+          "route": "combat_feed",
+          "scale": 1.15
+        },
+        {
+          "after": 952.0,
+          "before": 950.0,
+          "key": "6dfa3f76d3a2ea31ea861fe1::en",
+          "resolution": "(1920, 1080)",
+          "route": "dialogue",
+          "scale": 1.0
+        },
+        {
+          "after": 952.0,
+          "before": 950.0,
+          "key": "6dfa3f76d3a2ea31ea861fe1::en",
+          "resolution": "(1920, 1080)",
+          "route": "cutscene_combat",
+          "scale": 1.0
+        },
+        {
+          "after": 573.0,
+          "before": 570.0,
+          "key": "6dfa3f76d3a2ea31ea861fe1::en",
+          "resolution": "(1920, 1080)",
+          "route": "result_daily",
+          "scale": 1.0
+        },
+        {
+          "after": 1093.0,
+          "before": 1091.0,
+          "key": "6dfa3f76d3a2ea31ea861fe1::en",
+          "resolution": "(1920, 1080)",
+          "route": "dialogue",
+          "scale": 1.15
+        },
+        {
+          "after": 1093.0,
+          "before": 1091.0,
+          "key": "6dfa3f76d3a2ea31ea861fe1::en",
+          "resolution": "(1920, 1080)",
+          "route": "cutscene_combat",
+          "scale": 1.15
+        },
+        {
+          "after": 619.0,
+          "before": 618.0,
+          "key": "6dfa3f76d3a2ea31ea861fe1::en",
+          "resolution": "(1920, 1080)",
+          "route": "combat_feed",
+          "scale": 1.15
+        }
+      ]
+    }
+  ]
+}
