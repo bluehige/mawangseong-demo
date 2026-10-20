@@ -2,7 +2,7 @@
 
 **사용자 확인 대기.**
 
-처리 2562/10508개, 장 묶음 적용 18개. Codex 대사 작성·수정 0자.
+처리 2757/10508개, 장 묶음 적용 19개. Codex 대사 작성·수정 0자.
 0160d 지침·좋은 예/나쁜 예·캐릭터 성격표를 그대로 사용했다. 파일럿 동결 원문을 기준으로 아르곤 응답 문자열을 직접 적용한다.
 
 ## 1. 메타데이터
@@ -22,12 +22,12 @@
 
 | 언어 | 대상 | 처리 | 변경 | 원문 유지 | 변경률 |
 |---|---:|---:|---:|---:|---:|
-| ko | 3508 | 854 | 119 | 735 | 13.93% |
-| en | 3500 | 854 | 131 | 723 | 15.34% |
-| zh_CN | 3500 | 854 | 147 | 707 | 17.21% |
+| ko | 3508 | 919 | 121 | 798 | 13.17% |
+| en | 3500 | 919 | 136 | 783 | 14.8% |
+| zh_CN | 3500 | 919 | 150 | 769 | 16.32% |
 
-- 호출 211회 / 입력 5,042,292 / 출력 176,413 / thinking 0 토큰.
-- 추정 비용 $11.848714. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
+- 호출 229회 / 입력 5,417,342 / 출력 186,880 / thinking 0 토큰.
+- 추정 비용 $12.703484. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
 
 ## 4. 변경 파일
 
@@ -57,7 +57,7 @@
 
 ## 8. 다음 작업
 
-남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
+남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
 전체 적용 후 0121b 3언어×해상도×배율, 대화 소유권·DAY1~30 headless, 실제 EXE 6장 확인.
 헤드의 별도 병합 지시 전까지 사용자 확인 대기.
 
@@ -1915,3 +1915,195 @@
 - `1878cc7f8bf703026dd94fa9::ko` (ko)
   - 원문: 지난 보안 평가 D: 밀수 갱도를 막아 도둑부터 줄이는 편이 안전하다.
   - 아르곤: 지난 보안 평가 D: 밀수 갱도를 막아 도둑부터 줄이는 편이 안전하다.
+
+### STORY_D19_COMBAT_01
+
+- `STORY_D19_COMBAT_01_001` (ko)
+  - 원문: 초반 선발대 진입! 어제 남긴 흔적대로 구성이 달라졌어!
+  - 아르곤: 선발대 진입! 어제 흘린 미끼를 물고 구성을 바꿔 왔어!
+- `STORY_D19_COMBAT_01_002` (ko)
+  - 원문: 예상한 쪽부터 끊어. 후방 병력은 남겨!
+  - 아르곤: 예상한 쪽부터 끊어. 후방 병력은 남겨!
+- `STORY_D19_COMBAT_01_003` (ko)
+  - 원문: 앞은 아직 괜찮아요! 곱은 금고 길목으로 돌아가요!
+  - 아르곤: 앞은 아직 괜찮아요! 곱은 금고 길목으로 돌아가요!
+
+### STORY_D19_COMBAT_02
+
+- `STORY_D19_COMBAT_02_001` (ko)
+  - 원문: 안 돼. 다음 발소리는 전열이 아니야. 숨 한번 고르면 회수 도둑이 들어와.
+  - 아르곤: 안 돼. 다음 발소리는 전열이 아니야. 숨 한번 고르면 회수 도둑이 들어와.
+- `STORY_D19_COMBAT_02_002` (ko)
+  - 원문: 알았어. 보라색 후드 확인!
+  - 아르곤: 알았어. 보라색 후드 확인!
+- `STORY_D19_COMBAT_02_003` (ko)
+  - 원문: 금화는 건드리지 않는다! 명령서만 회수해!
+  - 아르곤: 금화는 건드리지 않는다! 명령서만 회수해!
+
+### STORY_D19_COMBAT_03
+
+- `STORY_D19_COMBAT_03_001` (ko)
+  - 원문: 모욕은 나중에 받아. 회수대장도 따라온다.
+  - 아르곤: 모욕은 나중에 받아. 회수대장도 따라온다.
+- `STORY_D19_COMBAT_03_002` (ko)
+  - 원문: 회수대장 접근. 추격을 끝낸 병력부터 입구 전열로 복귀시키십시오.
+  - 아르곤: 회수대장 접근. 추격을 끝낸 병력부터 입구 전열로 복귀시키십시오.
+- `STORY_D19_COMBAT_03_003` (ko)
+  - 원문: 곱은 돌아오고, 푸딩은 한 걸음만 더 버텨! 핀은 대장에게 화력을 모아!
+  - 아르곤: 곱은 돌아오고, 푸딩은 한 걸음만 더 버텨! 핀은 대장에게 화력을 모아!
+
+### STORY_D19_MANAGEMENT
+
+- `STORY_D19_MANAGEMENT_001` (ko)
+  - 원문: 어제 주운 봉쇄 명령서 원본, 지금 보물 보관실에 있어.
+  - 아르곤: 어제 주운 봉쇄 명령서 원본, 지금 보물 보관실에 있어.
+- `STORY_D19_MANAGEMENT_002` (ko)
+  - 원문: 종이 한 장을 왜 금고에 넣었지?
+  - 아르곤: 종이 한 장을 왜 금고에 넣었지?
+- `STORY_D19_MANAGEMENT_011` (ko)
+  - 원문: 하지만 뒤에 오는 회수 도둑과 대장은 똑같죠?
+  - 아르곤: 하지만 뒤에 오는 회수 도둑과 대장은 똑같죠?
+
+### STORY_D19_PRECOMBAT
+
+- `STORY_D19_PRECOMBAT_001` (ko)
+  - 원문: 처음 오는 병력은 어제 선택에 맞춰 막는다. 곱은 후반 추격할 힘을 남겨.
+  - 아르곤: 처음 오는 병력은 어제 선택에 맞춰 막는다. 곱은 후반 추격할 힘을 남겨.
+- `STORY_D19_PRECOMBAT_002` (ko)
+  - 원문: 종이 훔치는 도둑도 도둑은 도둑이지.
+  - 아르곤: 종이 훔치는 도둑도 도둑은 도둑이지.
+- `STORY_D19_PRECOMBAT_011` (ko)
+  - 원문: 오늘은 저희가 종이도 골딘도 같이 지킬게요.
+  - 아르곤: 오늘은 저희가 종이도 골딘도 같이 지킬게요.
+
+### STORY_D19_RESULT_WIN
+
+- `STORY_D19_RESULT_WIN_001` (ko)
+  - 원문: 봉쇄 명령서 수호 완료. 왕국의 추적 경로도 끊겼습니다.
+  - 아르곤: 봉쇄 명령서 수호 완료. 왕국의 추적 경로도 끊겼습니다.
+- `STORY_D19_RESULT_WIN_002` (ko)
+  - 원문: 구겨진 모서리 외 손실은 없습니다.
+  - 아르곤: 구겨진 모서리 외 손실은 없습니다.
+- `STORY_D19_RESULT_WIN_011` (ko)
+  - 원문: 명령서 뒷면에서 보급 책임자 서명을 찾았습니다. 로만이라는 이름입니다.
+  - 아르곤: 명령서 뒷면에서 보급 책임자 서명을 찾았습니다. 로만이라는 이름입니다.
+
+### data/campaign_days.json#/day_19/combat_start_lines
+
+- `ddccca457d84d5d16a9cdc66::ko` (ko)
+  - 원문: 바티: 선발대, 회수 도둑, 회수대장 순서입니다. 첫 교전 뒤 고블린의 위치를 다시 확인하십시오.
+  - 아르곤: 바티: 선발대, 회수 도둑, 회수대장 순서입니다. 첫 교전 뒤 고블린의 위치를 다시 확인하십시오.
+- `바티: 선발대, 회수 도둑, 회수대장 순서입니다. 첫 교전 뒤 고블린의 위치를 다시 확인하십시오.` (en)
+  - 원문: Bati: Vanguard, retrieval thief, retrieval captain—in that order. Check the goblins' positions again after the first engagement.
+  - 아르곤: Bati: Vanguard, retrieval thief, retrieval captain—in that order. Check the goblins' positions again after the first engagement.
+- `바티: 선발대, 회수 도둑, 회수대장 순서입니다. 첫 교전 뒤 고블린의 위치를 다시 확인하십시오.` (zh_CN)
+  - 원문: 巴蒂：顺序是先遣队、回收盗贼、回收队长。首次交战后，请重新确认哥布林的位置。
+  - 아르곤: 巴蒂：顺序是先遣队、回收盗贼、回收队长。首次交战后，请重新确认哥布林的位置。
+
+### data/campaign_days.json#/day_19/combat_timed_lines/0
+
+- `d555bca33d5e5ed54532b107::ko` (ko)
+  - 원문: 니아: 다음 발소리는 전열이 아니야. 명령서를 노리는 회수 도둑이 6초 뒤 들어와.
+  - 아르곤: 니아: 다음 발소리는 전열이 아니야. 명령서를 노리는 회수 도둑이 6초 뒤 들어와.
+- `니아: 다음 발소리는 전열이 아니야. 명령서를 노리는 회수 도둑이 6초 뒤 들어와.` (en)
+  - 원문: Nia: Those next footsteps aren't frontline troops. A retrieval thief after the orders arrives in 6 seconds.
+  - 아르곤: Nia: Those next footsteps aren't frontline troops. A retrieval thief after the orders arrives in 6 seconds.
+- `니아: 다음 발소리는 전열이 아니야. 명령서를 노리는 회수 도둑이 6초 뒤 들어와.` (zh_CN)
+  - 원문: 妮娅：下一阵脚步声不是前线部队。瞄准命令书的回收盗贼，6秒后就会进来。
+  - 아르곤: 妮娅：下一阵脚步声不是前线部队。瞄准命令书的回收盗贼，6秒后就会进来。
+
+### data/campaign_days.json#/day_19/combat_timed_lines/1
+
+- `6dbcd627cf9a7f35481c20c0::ko` (ko)
+  - 원문: 바티: 회수대장 접근. 도둑 추격을 끝낸 병력부터 입구 전열로 복귀시키십시오.
+  - 아르곤: 바티: 회수대장 접근. 도둑 추격을 끝낸 병력부터 입구 전열로 복귀시키십시오.
+- `바티: 회수대장 접근. 도둑 추격을 끝낸 병력부터 입구 전열로 복귀시키십시오.` (en)
+  - 원문: Bati: Retrieval captain approaching. Return troops to the entrance front line as soon as they finish chasing the thief.
+  - 아르곤: Bati: Retrieval captain approaching. Return troops to the entrance front line as soon as they finish chasing the thief.
+- `바티: 회수대장 접근. 도둑 추격을 끝낸 병력부터 입구 전열로 복귀시키십시오.` (zh_CN)
+  - 원문: 巴蒂：回收队长正在接近。请让完成盗贼追击的兵力先返回入口前线。
+  - 아르곤: 巴蒂：回收队长正在接近。请让完成盗贼追击的兵力先返回入口前线。
+
+### data/campaign_days.json#/day_19/completed_raid_combat_start_lines
+
+- `38d13eb3b5e25982f532f90f::ko` (ko)
+  - 원문: 아이리스: 가짜 좌표는 끝입니다. 조사관 둘이 길을 확인하며 들어갑니다.
+  - 아르곤: 아이리스: 가짜 좌표는 끝입니다. 조사관 둘이 길을 확인하며 들어갑니다.
+- `0e91af1ca90fe1d8fa64f21e::ko` (ko)
+  - 원문: 바티: 예상대로 정문 방패병이 둘입니다. 한곳에 묶인 사이 후발대를 놓치지 마십시오.
+  - 아르곤: 바티: 예상대로 정문 방패병이 둘입니다. 한곳에 묶인 사이 후발대를 놓치지 마십시오.
+- `바티: 예상대로 정문 방패병이 둘입니다. 한곳에 묶인 사이 후발대를 놓치지 마십시오.` (en)
+  - 원문: Bati: As expected, two shieldbearers at the front gate. Don't miss the reinforcements while you're tied down there.
+  - 아르곤: Bati: As expected, two shieldbearers at the front gate. Don't miss the reinforcements while you're tied down there.
+
+### data/campaign_days.json#/day_19/completed_raid_enemy_notice_lines
+
+- `863d96b3e1ca60916fd93e7d::ko` (ko)
+  - 원문: 출현: 조사관 2 + 회수 도둑 + 회수대장
+  - 아르곤: 출현: 조사관 2 + 회수 도둑 + 회수대장
+- `bfb289f8ff38ddf7c4f31e92::ko` (ko)
+  - 원문: 출현: 방패병 2 + 회수 도둑 + 회수대장
+  - 아르곤: 출현: 방패병 2 + 회수 도둑 + 회수대장
+- `출현: 방패병 2 + 회수 도둑 + 회수대장` (en)
+  - 원문: Enemies: 2 Shieldbearers + Retrieval Thief + Retrieval Captain
+  - 아르곤: Enemies: 2 Shieldbearers + Retrieval Thief + Retrieval Captain
+
+### data/campaign_days.json#/day_19/completed_raid_management_lines
+
+- `70cff31f42a3a974ec5abf9f::ko` (ko)
+  - 원문: 아이리스: 세관 기록이 전부 가짜였군요. 이번에는 조사관 둘이 직접 명령서를 회수하겠습니다.
+  - 아르곤: 아이리스: 세관 기록이 전부 가짜였군요. 이번에는 조사관 둘이 직접 명령서를 회수하겠습니다.
+- `70ad642a5ed4485d1d06ab6c::ko` (ko)
+  - 원문: 바티: 무너뜨린 갱도 대신 왕국 방패병이 정문을 굳혔습니다. 회수대가 그 벽 뒤에서 접근합니다.
+  - 아르곤: 바티: 무너뜨린 갱도 대신 왕국 방패병이 정문을 굳혔습니다. 회수대가 그 벽 뒤에서 접근합니다.
+- `바티: 무너뜨린 갱도 대신 왕국 방패병이 정문을 굳혔습니다. 회수대가 그 벽 뒤에서 접근합니다.` (en)
+  - 원문: Bati: With the tunnel collapsed, Kingdom Shieldbearers have fortified the front gate approach. The retrieval squad advances behind that wall.
+  - 아르곤: Bati: With the tunnel collapsed, Kingdom Shieldbearers have fortified the front gate approach. The retrieval squad advances behind that wall.
+
+### data/campaign_days.json#/day_19/completed_raid_result_lines
+
+- `343e471be6f9ecd9822761aa::ko` (ko)
+  - 원문: 가짜 장부 후속전: 역추적 조사관과 명령서 회수대를 모두 격퇴했다. (day19_manifest_aftermath)
+  - 아르곤: 가짜 장부 후속전: 역추적 조사관과 명령서 회수대를 모두 격퇴했다. (day19_manifest_aftermath)
+- `d293cfacea9a73dfa9cb42f4::ko` (ko)
+  - 원문: 갱도 봉쇄 후속전: 정문 방패대와 명령서 회수대를 모두 격퇴했다. (day19_tunnel_aftermath)
+  - 아르곤: 갱도 봉쇄 후속전: 정문 방패대와 명령서 회수대를 모두 격퇴했다. (day19_tunnel_aftermath)
+- `가짜 장부 후속전: 역추적 조사관과 명령서 회수대를 모두 격퇴했다. (day19_manifest_aftermath)` (en)
+  - 원문: False ledger aftermath: Repelled both the backtracking investigators and the orders retrieval squad. (day19_manifest_aftermath)
+  - 아르곤: False ledger aftermath: Repelled both the backtracking investigators and the orders retrieval squad. (day19_manifest_aftermath)
+
+### data/campaign_days.json#/day_19/completed_raid_summary_lines
+
+- `bffdad5304756fa8a297c9fb::ko` (ko)
+  - 원문: 가짜 장부에 속았던 조사관 둘이 선발대로 온다.
+  - 아르곤: 가짜 장부에 속았던 조사관 둘이 선발대로 온다.
+- `408a3077882b6bb3dc62c56a::ko` (ko)
+  - 원문: 막힌 갱도를 포기한 방패병 둘이 정문으로 온다.
+  - 아르곤: 막힌 갱도를 포기한 방패병 둘이 정문으로 온다.
+- `가짜 장부에 속았던 조사관 둘이 선발대로 온다.` (en)
+  - 원문: The two investigators fooled by the false ledger arrive as the vanguard.
+  - 아르곤: The two investigators fooled by the false ledger arrive as the vanguard.
+
+### data/campaign_days.json#/day_19/management_lines
+
+- `e15d96b757f2c4c54d5c29a0::ko` (ko)
+  - 원문: 니아: 왕국 봉쇄 명령서 원본이 보물 보관실에 있어. 오늘 보라색 후드는 금화보다 그 종이를 먼저 노릴 거야.
+  - 아르곤: 니아: 왕국 봉쇄 명령서 원본이 보물 보관실에 있어. 오늘 보라색 후드는 금화보다 그 종이를 먼저 노릴 거야.
+- `c8878465acad6bf6ad24cbde::ko` (ko)
+  - 원문: 바티: 전날 선택 때문에 초반 선발대만 달라집니다. 후반 회수 도둑과 대장의 도착 순서는 같습니다.
+  - 아르곤: 바티: 전날 선택 때문에 초반 선발대만 달라집니다. 후반 회수 도둑과 대장의 도착 순서는 같습니다.
+- `24996610ba575c7706c99887::ko` (ko)
+  - 원문: 바티: 전열을 모두 입구에 묶지 마십시오. 36초부터 보물 방 추격 병력이 필요합니다.
+  - 아르곤: 바티: 전열을 모두 입구에 묶지 마십시오. 36초부터 보물 방 추격 병력이 필요합니다.
+
+### data/campaign_days.json#/day_19/result_lines
+
+- `2ab50252c4c0fc71feb04d5a::ko` (ko)
+  - 원문: 봉쇄 명령서 수호: 전날 작전의 후속대를 막고 왕국의 추적 경로를 끊었다. (day19_recovery_team_defeated)
+  - 아르곤: 봉쇄 명령서 수호: 전날 작전의 후속대를 막고 왕국의 추적 경로를 끊었다. (day19_recovery_team_defeated)
+- `봉쇄 명령서 수호: 전날 작전의 후속대를 막고 왕국의 추적 경로를 끊었다. (day19_recovery_team_defeated)` (en)
+  - 원문: Blockade orders protected: Repelled the follow-up force from yesterday's operation and cut off the kingdom's pursuit route. (day19_recovery_team_defeated)
+  - 아르곤: Blockade orders protected: Repelled the follow-up force from yesterday's operation and cut off the kingdom's pursuit route. (day19_recovery_team_defeated)
+- `봉쇄 명령서 수호: 전날 작전의 후속대를 막고 왕국의 추적 경로를 끊었다. (day19_recovery_team_defeated)` (zh_CN)
+  - 원문: 守护封锁命令：拦住前一天作战引来的后续部队，切断了王国的追踪路线。(day19_recovery_team_defeated)
+  - 아르곤: 守护封锁命令：拦住前一天作战引来的后续部队，切断了王国的追踪路线。(day19_recovery_team_defeated)

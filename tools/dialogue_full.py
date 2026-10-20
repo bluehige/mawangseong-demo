@@ -713,9 +713,10 @@ def report():
     lines+=['',f"- 호출 {len(ev['calls'])}회 / 입력 {usage.get('promptTokenCount',0):,} / 출력 {usage.get('candidatesTokenCount',0):,} / thinking {usage.get('thoughtsTokenCount',0):,} 토큰.",f"- 추정 비용 ${ev['cost_estimate_usd']:.6f}. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.",'', '## 4. 변경 파일','', '변경 소스·JSON 포인터·응답 출처는 전체 대조 CSV에 기록한다. 대사 외 게임 규칙·밸런스·저장 형식·이미지·오디오 변경 없음.', '', '## 5. 그래픽 및 오디오','', '생성·수정 없음. SOURCE.md 해당 없음.', '', '## 6. 검증','', '기계 검사 실패는 이유와 함께 최대 2회 재요청하고, 최종 실패 줄은 동결 원문을 유지한다. 응답 문자열의 UTF-8 SHA-256을 직접 대조한다.', '']
     lines += ['```json',json.dumps(ev['checks'],ensure_ascii=False,indent=2),'```','','- Review task ID: NOT_REQUESTED','- Reviewed SHA: 검증 완료 뒤 기록','- Review range: 검증 완료 뒤 기록','- Remaining P1/P2: N/A','- Final review result: IN_PROGRESS','','## 7. 미해결 항목과 제한','', '자연스러움·위트는 아르곤 지침과 사용자 최종 확인에 따른다. 자동 검사는 문학적 품질을 보장하지 않는다.','', '## 8. 다음 작업','', '남은 장 묶음: '+(', '.join(pending) if pending else '없음')+'.', '전체 적용 후 0121b 3언어×해상도×배율, 대화 소유권·DAY1~30 headless, 실제 EXE 6장 확인.','헤드의 별도 병합 지시 전까지 사용자 확인 대기.','','## 9. 작업 트리','', '기존 import3개 보존·스테이징 제외. tmp/v131_text/full/ 산출물 커밋 제외. 키 값·키 해시·키 길이 기록 없음.','','## 10. 장면별 대표 비교','']
     for scene,rs in groups.items():
-        lines.extend(['',f'### {scene}',''])
+        changed_count=sum(row['text']!=r['text'] for row,r in rs)
+        lines.extend(['',f'### {scene} · 변경 {changed_count}/{len(rs)}',''])
         # Copy exact evidence strings; never summarize or re-author dialogue.
-        for row,r in (sorted(rs,key=lambda v:(v[0]['locale']!='ko',v[0]['pointer']))[:3]):
+        for row,r in (sorted(rs,key=lambda v:(v[0]['text']==v[1]['text'],v[0]['locale']!='ko',v[0]['pointer']))[:3]):
             lines.extend([f"- `{row['id'] or row['output_key']}` ({row['locale']})",'  - 원문: '+row['text'].replace('\n','<br>'),'  - 아르곤: '+r['text'].replace('\n','<br>')])
     REPORT.write_text('\n'.join(lines)+'\n',encoding='utf-8')
     print(json.dumps({'processed':len(selected),'total':len(manifest),'calls':len(ev['calls']),'estimated_usd':ev['cost_estimate_usd'],'pending_chapters':pending},ensure_ascii=False),flush=True)
