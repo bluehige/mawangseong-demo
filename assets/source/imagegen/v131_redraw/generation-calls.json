@@ -1,0 +1,69 @@
+{
+  "date": "2026-10-20",
+  "target_version": "v1.3.1",
+  "calls": [
+    {
+      "species": "goblin",
+      "kind": "bible",
+      "prompt": "assets/source/imagegen/v131_redraw/goblin/bible-prompt.txt",
+      "output_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1580f-db7d-71f3-a4a5-84c69b3cb8ea\\exec-d2602ae0-cb4a-4d41-adf3-f763750dfd4a.png",
+      "archived_as": "assets/source/imagegen/v131_redraw/goblin/bible-original.png",
+      "transparent_background": true,
+      "tool": "GPT internal image_gen"
+    },
+    {
+      "species": "goblin",
+      "kind": "attack six-frame whole row",
+      "prompt": "assets/source/imagegen/v131_redraw/goblin/attack-prompt.txt",
+      "output_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1580f-db7d-71f3-a4a5-84c69b3cb8ea\\exec-eee7ac86-134c-4914-9645-ee18f16a5e12.png",
+      "archived_as": "assets/source/imagegen/v131_redraw/goblin/attack-original.png",
+      "transparent_background": true,
+      "tool": "GPT internal image_gen"
+    },
+    {
+      "species": "imp",
+      "kind": "bible",
+      "prompt": "assets/source/imagegen/v131_redraw/imp/bible-prompt.txt",
+      "output_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1580f-db7d-71f3-a4a5-84c69b3cb8ea\\exec-2a4efc5d-1469-4b56-8ee3-95ff66f8c011.png",
+      "archived_as": "assets/source/imagegen/v131_redraw/imp/bible-first.png",
+      "transparent_background": true,
+      "tool": "GPT internal image_gen"
+    },
+    {
+      "species": "imp",
+      "kind": "bible revision",
+      "prompt": "assets/source/imagegen/v131_redraw/imp/bible-revision-prompt.txt",
+      "output_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1580f-db7d-71f3-a4a5-84c69b3cb8ea\\exec-53cff647-a183-4ff1-ac83-2bb7ba69621d.png",
+      "archived_as": "assets/source/imagegen/v131_redraw/imp/bible-original.png",
+      "transparent_background": true,
+      "tool": "GPT internal image_gen"
+    },
+    {
+      "species": "imp",
+      "kind": "attack six-frame whole row",
+      "prompt": "assets/source/imagegen/v131_redraw/imp/attack-prompt.txt",
+      "output_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1580f-db7d-71f3-a4a5-84c69b3cb8ea\\exec-8198fe1c-bf5e-475e-853b-c10ab059f51b.png",
+      "archived_as": "assets/source/imagegen/v131_redraw/imp/attack-original.png",
+      "transparent_background": true,
+      "tool": "GPT internal image_gen"
+    },
+    {
+      "species": "bridge_troll",
+      "kind": "bible",
+      "prompt": "assets/source/imagegen/v131_redraw/bridge_troll/bible-prompt.txt",
+      "output_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1580f-db7d-71f3-a4a5-84c69b3cb8ea\\exec-6d5c8aa5-b3e1-4477-b7be-a1ce282f5121.png",
+      "archived_as": "assets/source/imagegen/v131_redraw/bridge_troll/bible-original.png",
+      "transparent_background": true,
+      "tool": "GPT internal image_gen"
+    },
+    {
+      "species": "bridge_troll",
+      "kind": "attack six-frame whole row",
+      "prompt": "assets/source/imagegen/v131_redraw/bridge_troll/attack-prompt.txt",
+      "output_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1580f-db7d-71f3-a4a5-84c69b3cb8ea\\exec-5a4ce665-4e6b-4a1a-98ed-d71af40193dd.png",
+      "archived_as": "assets/source/imagegen/v131_redraw/bridge_troll/attack-original.png",
+      "transparent_background": true,
+      "tool": "GPT internal image_gen"
+    }
+  ]
+}
