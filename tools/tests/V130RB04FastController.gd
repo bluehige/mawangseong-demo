@@ -71,5 +71,6 @@ func make_unit(id: String, stats: Dictionary, faction: String, room_id: String) 
 	unit.battle_map=map; unit.battle_runtime=self
 	actors.add_child(unit); unit.setup(id,stats,faction,room_id)
 	unit.attach_map_visuals(visuals)
+	_configure_combat_feel(unit)
 	root._connect_combat_unit(unit)
 	return unit

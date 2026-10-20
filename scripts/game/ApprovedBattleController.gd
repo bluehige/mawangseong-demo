@@ -44,20 +44,27 @@ var monster_skills = preload("res://scripts/combat/V130RMonsterSkills.gd").new()
 const Ach = preload("res://scripts/achievements/AchievementGameplay.gd")
 var achievement_state := {}
 var duos = preload("res://scripts/combat/V130RDuoRuntime.gd").new()
-## Stage 0: no settings/save schema change. Only this exact pair opts in.
-var combat_feel_prototype := true
+## Shared presentation setting; independent of campaign save data.
+var combat_feel_enabled := true
 var _feel_contact_target: Node
+const MAX_LOCAL_STOPS := 8
+var number_slots: Array[Dictionary] = []
+var contact_number_kind := "normal"
+var camera_shake_left := 0.0
+var camera_shake_offset := Vector2.ZERO
+var camera_shake_amount := 0.0
 
-func set_combat_feel_prototype(enabled: bool) -> void:
-	combat_feel_prototype = enabled
-	for unit in root.monster_units+root.enemy_units: _configure_combat_feel(unit)
+func set_combat_feel_enabled(enabled: bool) -> void:
+	combat_feel_enabled = enabled
+	for unit in root.monster_units+root.enemy_units:
+		if not enabled and crown_command.owned(unit): crown_command.cancel(unit)
+		_configure_combat_feel(unit)
 
 func _configure_combat_feel(unit: Node) -> void:
-	var allowed: bool = unit.unit_id=="explorer" and unit.faction==Constants.FACTION_ENEMY or unit.unit_id=="goblin" and str(unit.get_meta("instance_id",""))=="mon_core_gob"
-	unit.enable_combat_feel(combat_feel_prototype and allowed)
+	unit.enable_combat_feel(combat_feel_enabled)
 
 func _feel_pair(attacker: Node, target: Node) -> bool:
-	return combat_feel_prototype and is_instance_valid(attacker) and is_instance_valid(target) and attacker.get("combat_feel")!=null and target.get("combat_feel")!=null
+	return combat_feel_enabled and is_instance_valid(attacker) and is_instance_valid(target) and attacker.get("combat_feel")!=null and target.get("combat_feel")!=null
 
 func activate_v130r_duo(id: String) -> bool:
 	return duos.activate(id)
@@ -214,6 +221,7 @@ func route_path(unit: Node, desired: Vector2) -> Array:
 
 func physics_process(delta: float) -> void:
 	if not running or root.current_screen!=Constants.SCREEN_COMBAT or root.combat_paused: return
+	_tick_map_shake(delta)
 	Ach.tick(self)
 	var sim_delta: float = delta*root.combat_speed
 	root.combat_time += sim_delta
@@ -472,9 +480,14 @@ func update_room_effects(delta: float) -> void:
 		if enemy_engagement_target(enemy)!=null: continue
 		var throne_open := true
 		if enemy.goal_room=="throne" and enemy.attack_cooldown<=0 and throne_open:
+			if enemy.combat_feel!=null and enemy.combat_feel.locked(): continue
 			var damage: int = maxi(8,enemy.effective_atk())
 			if not root.monster_units.any(func(u): return u.is_alive()): damage *= 3
-			GameState.damage_throne(damage); enemy.attack_cooldown = enemy.effective_attack_interval()
+			enemy.attack_cooldown = enemy.effective_attack_interval()
+			if enemy.combat_feel!=null:
+				enemy.play_attack(goal_point(enemy))
+				enemy.combat_feel.begin_attack(_finish_throne_hit.bind(enemy,damage))
+			else: _finish_throne_hit(enemy,damage)
 		elif enemy.unit_id=="thief": tick_theft(enemy,delta)
 		elif str(enemy.get_meta("goal_type",""))=="facility" and (map.layout.get("grade","") not in ["D","C"] or enemy.goal_room not in ["entrance","throne","vault"]) and enemy.attack_cooldown<=0 and enemy.action_interrupt_timer<=0:
 			achievement_state.facility_disabled = int(achievement_state.facility_disabled)+1
@@ -482,6 +495,11 @@ func update_room_effects(delta: float) -> void:
 			enemy.attack_cooldown = enemy.effective_attack_interval()
 			enemy.goal_room = "throne"
 			move_unit_to_room(enemy,"throne")
+
+func _finish_throne_hit(enemy: Node, damage: int) -> void:
+	if not running or not is_instance_valid(enemy) or not enemy.is_alive(): return
+	GameState.damage_throne(damage)
+	camera_kick(4.0)
 
 func tick_theft(enemy: Node, delta: float) -> void:
 	if enemy.goal_room=="entrance":
@@ -643,10 +661,10 @@ func spawn_slash(point: Vector2, delay: float = 0.0) -> void:
 	if delay>0:
 		_create_combat_tween().tween_interval(_visual_seconds(delay)).finished.connect(spawn_slash.bind(point))
 		return
-	spawn_contact_effect("slash",point,.10,1.25)
+	spawn_contact_effect("slash",point,4.0/18.0,1.25)
 
 func spawn_impact(point: Vector2) -> void:
-	spawn_contact_effect("impact",point,.16,1.333333)
+	spawn_contact_effect("impact",point,4.0/16.0,1.333333)
 
 func spawn_contact_effect(id: String, point: Vector2, seconds: float, growth: float) -> void:
 	var sprite = _make_effect_sprite(id,false,0)
@@ -655,6 +673,11 @@ func spawn_contact_effect(id: String, point: Vector2, seconds: float, growth: fl
 	sprite.position = point+Vector2(0,-presentation_height(point)/2)
 	_apply_vfx_profile(sprite,id,Vector2(.72,.72),false)
 	root.effect_root.add_child(sprite)
+	# Include every frame duration; never retire a sheet on a shorter caller TTL.
+	var duration := 0.0
+	for i in sprite.sprite_frames.get_frame_count(sprite.animation): duration += sprite.sprite_frames.get_frame_duration(sprite.animation,i)/sprite.sprite_frames.get_animation_speed(sprite.animation)
+	seconds = maxf(seconds,duration)
+	sprite.set_meta("sheet_lifetime",seconds)
 	var tween = _create_combat_tween().bind_node(sprite)
 	tween.tween_property(sprite,"scale",sprite.scale*growth,_visual_seconds(seconds))
 	tween.tween_callback(_finish_cosmetic_vfx.bind(sprite))
@@ -663,60 +686,121 @@ func presentation_height(point: Vector2) -> float:
 	var closest := nearest_visible_unit(point)
 	return closest.idle_bounds.size.y*closest.body_factor if closest!=null else Presentation.BODY_HEIGHT
 
-func spawn_damage_number(point: Vector2, damage: int, faction: String, _anchor_target = null) -> void:
-	if damage<=0 or not running: return
-	var number := Label.new(); number.text = "−%d" % damage
-	number.add_theme_font_override("font",preload("res://assets/fonts/NEXON_Maplestory_Bold.otf"))
-	number.add_theme_font_size_override("font_size",22)
-	var closest := nearest_visible_unit(point)
-	number.scale = Vector2.ONE*Presentation.ui_scale(closest.unit_id if closest!=null else "")
-	number.add_theme_color_override("font_color",Color("ff9c9c") if faction=="monster" else Color("ffe795"))
-	number.position = point+Vector2(-12,-presentation_height(point)); number.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.effect_root.add_child(number)
-	var tween := _create_combat_tween()
-	tween.tween_property(number,"position:y",number.position.y-30,.6)
-	tween.parallel().tween_property(number,"modulate:a",0,.6)
-	tween.tween_callback(number.queue_free)
+func spawn_damage_number(point: Vector2, damage: int, faction: String, anchor_target = null) -> void:
+	if not running: return
+	var target: Node = anchor_target if is_instance_valid(anchor_target) else nearest_visible_unit(point)
+	_spawn_feel_damage_number(target,damage,"blocked" if damage==0 else "heal" if damage<0 else "strong" if damage>=30 else "normal",point,faction)
 
 func _spawn_contact_damage_number(target: Node, damage: int, _attacker, _attacker_id: String, _contact_kind: String) -> void:
-	if _feel_pair(_attacker,target) and _contact_kind=="melee":
-		_spawn_feel_damage_number(target,damage)
-		return
-	spawn_damage_number(target.position,damage,target.faction,target)
+	_spawn_feel_damage_number(target,damage,contact_number_kind,target.position,target.faction)
 
-func _spawn_feel_damage_number(target: Node, damage: int) -> void:
-	if damage<=0 or not running: return
+func _spawn_feel_damage_number(target: Node, damage: int, kind: String = "normal", point: Vector2 = Vector2.ZERO, faction: String = "enemy") -> void:
+	if not running: return
 	var number := Label.new()
-	number.name = "V131DamagePop"; number.text = "−%d" % damage
-	number.add_theme_font_override("font",preload("res://assets/fonts/NEXON_Maplestory_Bold.otf"))
-	number.add_theme_font_size_override("font_size",26)
-	number.add_theme_color_override("font_color",Color("ffb9ad") if target.faction=="monster" else Color("fff0b1"))
+	number.name = "V131DamagePop"
+	number.text = root.continuity.localized("막힘","Block","格挡") if kind=="blocked" else "+%d" % absi(damage) if kind=="heal" else root.continuity.localized("강타 −%d","Heavy −%d","重击 −%d") % damage if kind=="strong" else "−%d" % damage
+	number.set_meta("damage_kind",kind)
+	number.add_theme_font_override("font",UIFontScript.font_for_role(UIFontScript.ROLE_DAMAGE))
+	number.add_theme_font_size_override("font_size",30 if kind=="strong" else 24)
+	var color := Color("8bffc0") if kind=="heal" else Color("bdc8df") if kind=="blocked" else Color("ffcf65") if kind=="strong" else Color("ffb9ad") if faction=="monster" else Color("fff0b1")
+	number.add_theme_color_override("font_color",color)
 	number.add_theme_color_override("font_outline_color",Color("241823"))
 	number.add_theme_constant_override("outline_size",5)
-	var side := -1.0 if contact_feedback_sequence%2==0 else 1.0
-	number.position = target.position+target.combat_anchor_local("head")+Vector2(side*14-18,-24)
+	var anchor: Vector2 = target.position+target.combat_anchor_local("head") if is_instance_valid(target) else point
+	var scale := Vector2.ONE*Presentation.ui_scale(target.unit_id if is_instance_valid(target) else "")
+	# Place against the actual current rectangles, including the peak pop scale.
+	number_slots = number_slots.filter(func(slot): return is_instance_valid(slot.label))
+	if number_slots.size()>=48:
+		number_slots[0].label.queue_free(); number_slots.remove_at(0)
+	var lane := 0
+	var side := -1.0
+	var extent := number.get_minimum_size()*scale*1.42
+	while lane<48:
+		side = -1.0 if lane%2==0 else 1.0
+		var offset := Vector2(side*42.0,-28.0)/maxf(.1,view.camera_scale)-Vector2(extent.x/2,float(lane/2)*(extent.y+8.0))
+		number.position = anchor+offset
+		var bounds := Rect2(number.position,extent).grow(5.0/maxf(.1,view.camera_scale))
+		var occupied := false
+		for slot in number_slots:
+			var other: Label = slot.label
+			if bounds.intersects(Rect2(other.position,other.get_minimum_size()*other.scale*1.42)): occupied=true; break
+		if not occupied: break
+		lane += 1
 	number.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.effect_root.add_child(number)
+	number_slots.append({"label":number,"lane":lane,"anchor":anchor})
 	number.pivot_offset = number.get_minimum_size()/2
-	var scale := Vector2.ONE*Presentation.ui_scale(target.unit_id)
 	number.scale = scale*.72
 	var tween := _create_combat_tween().bind_node(number)
-	tween.tween_property(number,"scale",scale*1.28,_visual_seconds(.065)).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(number,"scale",scale*(1.42 if kind=="strong" else 1.28),_visual_seconds(.065)).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tween.parallel().tween_property(number,"position",number.position+Vector2(side*8,-14),_visual_seconds(.10))
 	tween.tween_property(number,"scale",scale,_visual_seconds(.085))
 	tween.tween_property(number,"position",number.position+Vector2(side*12,-32),_visual_seconds(.34))
 	tween.parallel().tween_property(number,"modulate:a",0.0,_visual_seconds(.34)).set_delay(_visual_seconds(.08))
 	tween.tween_callback(number.queue_free)
 
+func _admit_local_stop(attacker: Node, target: Node, strong: bool) -> void:
+	var stopped := 0
+	for actor in root.monster_units+root.enemy_units:
+		if is_instance_valid(actor) and actor.is_alive() and actor.combat_feel!=null and actor.combat_feel.stop_left>0: stopped += 1
+	for actor in [target,attacker]:
+		if not is_instance_valid(actor) or not actor.is_alive() or actor.get("combat_feel")==null or actor.combat_feel.stop_left>0: continue
+		if stopped>=MAX_LOCAL_STOPS: break
+		actor.combat_feel.stop(.11 if strong else .07); stopped += 1
+
 func _show_combat_hit_feedback(source_position: Vector2, attacker_id: String, target, damage: int, force_camera_kick: bool, contact_kind: String = "melee", attacker = null, contact_token: String = "") -> void:
-	var prototype: bool = _feel_pair(attacker,target) and contact_kind=="melee" and damage>0
-	if prototype:
-		attacker.combat_feel.stop()
-		target.combat_feel.hit()
-		_feel_contact_target = target
+	if not is_instance_valid(target) or (contact_token!="" and contact_feedback_tokens.has(contact_token)): return
+	contact_number_kind = "strong" if force_camera_kick or damage>=30 else "blocked" if damage<=0 else "normal"
+	if combat_feel_enabled and target.get("combat_feel")!=null:
+		if damage>0:
+			_admit_local_stop(attacker,target,contact_number_kind=="strong")
+			target.combat_feel.hit()
+			_feel_contact_target = target
+		else:
+			if contact_token!="": contact_feedback_tokens[contact_token]=true
+			_admit_local_stop(attacker,target,false)
+			target.combat_feel.hit()
+			_spawn_contact_damage_number(target,0,attacker,attacker_id,contact_kind)
+			_play_contact_attack_sfx(attacker,attacker_id,contact_kind)
+			var material_id := CombatAudioProfileScript.impact_material(target.unit_id)
+			_play_profile_event(CombatAudioProfileScript.impact_event(material_id),SFX_SHIELD_BASH,"impact_"+material_id,-10.5,.045,.94,1.07)
+			spawn_impact(target.position)
 	super._show_combat_hit_feedback(source_position,attacker_id,target,damage,force_camera_kick,contact_kind,attacker,contact_token)
-	if prototype and is_instance_valid(target): target._apply_visual_pose()
+	if is_instance_valid(target): target._apply_visual_pose()
 	_feel_contact_target = null
+	contact_number_kind = "normal"
+
+func camera_kick(amount: float) -> void:
+	if UISettings.reduce_combat_effects or view==null or camera_shake_left>0.0: return
+	camera_shake_left = .11; camera_shake_amount = amount
+
+func _tick_map_shake(delta: float) -> void:
+	if camera_shake_left<=0.0: return
+	# Remove only our last offset, preserving user pan/zoom. No gameplay RNG.
+	var center: Vector2 = view.camera_center-camera_shake_offset
+	camera_shake_left = maxf(0,camera_shake_left-delta)
+	var weight := camera_shake_left/.11 if not UISettings.reduce_combat_effects else 0.0
+	var phase := (.11-camera_shake_left)*180.0
+	camera_shake_offset = Vector2(sin(phase),cos(phase*1.3))*camera_shake_amount*weight/maxf(.1,view.camera_scale)
+	view.set_camera(center+camera_shake_offset,view.camera_scale)
+	camera_shake_offset = view.camera_center-center # Preserve clamped edge cameras too.
+
+func _launch_damage_projectile(attacker: Node, target: Node, damage: int, kick: bool, kind: String) -> void:
+	if kind=="basic" and _feel_pair(attacker,target):
+		attacker.combat_feel.begin_attack(_finish_feel_projectile.bind(attacker,target,damage,kick,kind))
+	else:
+		if combat_feel_enabled: _play_contact_attack_sfx(attacker,attacker.unit_id,"launch")
+		super._launch_damage_projectile(attacker,target,damage,kick,kind)
+
+func _finish_feel_projectile(attacker: Node, target: Node, damage: int, kick: bool, kind: String) -> void:
+	if not running or not is_instance_valid(attacker) or not is_instance_valid(target) or not attacker.is_alive() or not target.is_alive(): return
+	_play_contact_attack_sfx(attacker,attacker.unit_id,"launch")
+	super._launch_damage_projectile(attacker,target,damage,kick,kind)
+
+func _play_contact_attack_sfx(attacker, attacker_id: String, contact_kind: String) -> void:
+	# Launch owns the weapon layer; arrival retains the material/outcome layer.
+	if combat_feel_enabled and contact_kind=="projectile": return
+	super._play_contact_attack_sfx(attacker,attacker_id,contact_kind)
 
 func issue_command(id: String, point: Vector2 = Vector2.INF, target: Node = null) -> bool:
 	if id not in ["rally","focus_attack","emergency_retreat","hold_ground","lure_retreat"] or not running: return false
@@ -760,6 +844,9 @@ func finish_combat(win: bool, reason: String) -> void:
 		for unit in root.monster_units: root.v130r_story.bark(root,unit,"victory")
 	Ach.finish(self,win)
 	reset_command()
+	if camera_shake_left>0:
+		view.set_camera(view.camera_center-camera_shake_offset,view.camera_scale)
+		camera_shake_left = 0; camera_shake_offset = Vector2.ZERO
 	running = false
 	set_pause_state(true,false)
 	spec_effects.refund_tolls()
@@ -795,9 +882,12 @@ func try_auto_monster_skill(unit: Node) -> bool:
 
 func _perform_standard_attack(attacker: Node, target: Node, fighting_retreat: bool = false, contact_callback: Callable = Callable()) -> Dictionary:
 	var stealth_attack: bool = attacker.unit_id=="under_bed_shadow" and attacker.stealthed()
+	attacker.set_meta("feel_basic_stealth",stealth_attack and combat_feel_enabled)
 	if stealth_attack and monster_skills.cast(attacker,"peekaboo",true):
+		attacker.remove_meta("feel_basic_stealth")
 		attacker.attack_cooldown = attacker.effective_attack_interval()
 		return {"applied":true}
+	attacker.remove_meta("feel_basic_stealth")
 	var result := super._perform_standard_attack(attacker,target,fighting_retreat,contact_callback)
 	if result.get("queued",false): return result
 	if result.get("applied",false): monster_skills.on_hit(attacker,target)
@@ -812,6 +902,7 @@ func _defer_standard_melee_contact(attacker: Node, target: Node, damage: int, im
 func _finish_feel_contact(attacker: Node, target: Node, damage: int, impact: Dictionary, callback: Callable) -> void:
 	if not running or not is_instance_valid(attacker) or not is_instance_valid(target) or not attacker.is_alive() or not target.is_alive() or not target.is_targetable_by(attacker):
 		impact["applied"] = false
+		if callback.is_valid(): callback.call(impact)
 		return
 	# Keep the committed target and original damage computation/cooldown values.
 	_resolve_standard_melee_contact(attacker,target,damage,impact,callback)

@@ -269,6 +269,7 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector2.ZERO
 		refresh_depth_slot()
 		return
+	if combat_feel!=null: delta = combat_feel.remaining_delta
 	root_timer = maxf(0,root_timer-delta*simulation_speed)
 	var previous := position
 	if faction==Constants.FACTION_ENEMY and battle_runtime!=null: battle_runtime.hold_enemy_contact(self)
@@ -383,3 +384,9 @@ func _heart_control_duration(seconds: float) -> float:
 func _hostile_status_duration(seconds: float) -> float:
 	if new_skill_clock<float(get_meta("spec_immunity_until",0)): return 0.0
 	return super._hostile_status_duration(seconds)
+
+func heal(amount: int, heart_event_token: String = "", ignore_healing_fatigue: bool = false) -> int:
+	var healed := super.heal(amount,heart_event_token,ignore_healing_fatigue)
+	if healed>0 and battle_runtime!=null and battle_runtime.combat_feel_enabled:
+		battle_runtime.spawn_damage_number(position,-healed,faction,self)
+	return healed

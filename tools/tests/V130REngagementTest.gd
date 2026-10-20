@@ -45,6 +45,8 @@ func run() -> void:
 		enemy.attack_cooldown=0.0
 		var hp_before: int=defender.hp
 		b.try_attack(enemy,game.monster_units)
+		# Basic contact now belongs to F3, advanced on the actor clock.
+		if enemy.combat_feel!=null: enemy.combat_feel.tick(.16)
 		for tween in b.active_combat_tweens.duplicate():
 			if tween!=null and tween.is_valid(): tween.pause(); tween.custom_step(2.0)
 		expect(defender.hp<hp_before,id+" actually deals damage to the blocking monster")

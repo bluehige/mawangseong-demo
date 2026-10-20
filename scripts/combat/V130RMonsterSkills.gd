@@ -197,11 +197,17 @@ func cast(unit: Node, id: String, automatic: bool = false) -> bool:
 		"peekaboo":
 			if enemy==null or not unit.stealthed() or unit.position.distance_to(enemy.position)>unit.attack_range: return false
 			var fear := v(unit,id,"fear_radius_cells",0)
-			deal(unit,enemy,1.8); affected = nearby(enemy,battle.root.enemy_units,fear) if fear>0 else [enemy]
-			for opponent in affected:
-				if opponent.is_alive():
-					false_goal(opponent,"entrance",v(unit,id,"duration",2.5))
-					AchievementService.count("STAT_SHADOW_FEAR")
+			if bool(unit.get_meta("feel_basic_stealth",false)) and unit.combat_feel!=null:
+				unit.remove_meta("feel_basic_stealth")
+				unit.play_attack(enemy.global_position)
+				var committed := nearby(enemy,battle.root.enemy_units,fear) if fear>0 else [enemy]
+				unit.combat_feel.begin_attack(_peekaboo_contact.bind(unit,enemy,damage_amount(unit,enemy,1.8),committed,v(unit,id,"duration",2.5)))
+			else:
+				deal(unit,enemy,1.8); affected = nearby(enemy,battle.root.enemy_units,fear) if fear>0 else [enemy]
+				for opponent in affected:
+					if opponent.is_alive():
+						false_goal(opponent,"entrance",v(unit,id,"duration",2.5))
+						AchievementService.count("STAT_SHADOW_FEAR")
 		"blanket_hide":
 			if automatic and unit.stealthed(): return false
 			unit.hidden_until = unit.new_skill_clock+3; unit.quiet_seconds = 0
@@ -275,11 +281,27 @@ func cast(unit: Node, id: String, automatic: bool = false) -> bool:
 func is_boss(unit: Node) -> bool:
 	return bool(DataRegistry.enemies.get(unit.unit_id,{}).get("boss",false)) or "hero" in str(unit.unit_id) or "leon" in str(unit.unit_id) or "selen" in str(unit.unit_id)
 
-func deal(caster: Node, victim: Node, multiplier: float, magic: bool = false) -> int:
+func damage_amount(caster: Node, victim: Node, multiplier: float) -> int:
 	var amount := DamageService.compute(caster,victim,multiplier)
 	amount = roundi(amount*victim.damage_taken_multiplier_from(caster)*battle._facility_attack_multiplier(caster,victim))
 	amount = battle._apply_facility_damage_taken_modifier(caster,victim,amount)
+	return amount
+
+func _peekaboo_contact(caster: Node, victim: Node, amount: int, affected: Array, seconds: float) -> void:
+	if not battle.running or not is_instance_valid(caster) or not is_instance_valid(victim) or not caster.is_alive() or not victim.is_alive(): return
+	victim.incoming_source = caster
+	var lost: int = victim.receive_damage(amount)
+	battle._apply_combat_hit_feedback(caster,victim,lost,false,"melee")
+	for opponent in affected:
+		if not is_instance_valid(opponent): continue
+		if opponent.is_alive():
+			false_goal(opponent,"entrance",seconds)
+			AchievementService.count("STAT_SHADOW_FEAR")
+		battle.spawn_effect_burst("hit_slash",opponent.position)
+
+func deal(caster: Node, victim: Node, multiplier: float, magic: bool = false) -> int:
+	var amount := damage_amount(caster,victim,multiplier)
 	victim.incoming_source = caster
 	var lost: int = victim.receive_magic_damage(amount) if magic else victim.receive_damage(amount)
-	battle.spawn_damage_number(victim.position,lost,victim.faction,victim)
+	battle._apply_combat_hit_feedback(caster,victim,lost,false,"skill_melee")
 	return lost

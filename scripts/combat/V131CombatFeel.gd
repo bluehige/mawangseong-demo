@@ -1,14 +1,15 @@
 extends RefCounted
-## Stage 0: opt-in pair only. Raster art is generated, never drawn or filtered.
+## Shared local timing and visual transforms. No collision displacement.
 const ATTACK_SECONDS := 0.42
 const CONTACT_SECONDS := 0.16
 const HITSTOP_SECONDS := 0.07
+const STRONG_HITSTOP_SECONDS := 0.11
 const HIT_SECONDS := 0.18
 const FLASH_SECONDS := 0.045
 const ATLAS_PATH := "res://assets/sprites/effects/v131_combat_feel_atlas.png"
-const Art = preload("res://scripts/map_builder/ApprovedActorPresentation.gd")
 static var atlas: Texture2D
 static var atlas_info: Dictionary = {}
+static var timing_info: Dictionary = {}
 var unit: Node
 var attack_elapsed := -1.0
 var hit_left := 0.0
@@ -16,14 +17,22 @@ var stop_left := 0.0
 var contact := Callable()
 var flash: Sprite2D
 var contact_count := 0
+var timing: Dictionary
+var remaining_delta := 0.0
 
 func setup(actor: Node) -> void:
 	unit = actor
+	if timing_info.is_empty(): timing_info = JSON.parse_string(FileAccess.get_file_as_string("res://data/v131_combat_timing.json")).units
+	timing = timing_info.get(unit.unit_id,{"strike_frame":3,"frame_seconds":[.08,.08,.10,.16]})
 	if atlas == null:
 		atlas = load(ATLAS_PATH)
 		atlas_info = JSON.parse_string(FileAccess.get_file_as_string("res://data/v131_combat_feel_atlas.json"))
 	flash = Sprite2D.new()
-	flash.name = "V131RasterWhiteFlash"
+	flash.name = "V131AlphaWhiteFlash"
+	var material := ShaderMaterial.new()
+	material.shader = preload("res://scripts/combat/v131_hit_flash.gdshader")
+	material.set_shader_parameter("chroma_key",unit.requires_sprite_chroma)
+	flash.material = material
 	flash.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	flash.hide()
 	unit.visual_body.add_child(flash)
@@ -42,32 +51,41 @@ func begin_attack(callback: Callable) -> void:
 	sync_attack_frame()
 	unit._apply_visual_pose()
 
-func stop() -> void:
-	stop_left = maxf(stop_left, HITSTOP_SECONDS)
+func stop(seconds: float = HITSTOP_SECONDS) -> void:
+	# Repeated contacts cannot extend a freeze indefinitely.
+	if stop_left>0.0: return
+	stop_left = seconds
 	unit.sprite.pause()
 
 func hit() -> void:
 	if not unit.is_alive(): return
 	hit_left = HIT_SECONDS
-	stop()
 	unit._apply_visual_pose()
 
+func contact_seconds() -> float:
+	var seconds := 0.0
+	for i in int(timing.strike_frame)-1: seconds += float(timing.frame_seconds[i])
+	return seconds
+
 func tick(delta: float) -> bool:
+	remaining_delta = delta
 	if not unit.is_alive():
-		contact = Callable(); attack_elapsed = -1.0; hit_left = 0.0
+		contact = Callable(); attack_elapsed = -1.0; hit_left = 0.0; stop_left = 0.0
 		flash.hide()
 		return false
 	if stop_left > 0.0:
-		stop_left = maxf(0.0, stop_left-delta)
+		var frozen := minf(delta,stop_left)
+		stop_left = maxf(0.0, stop_left-frozen)
+		delta -= frozen; remaining_delta = delta
 		if stop_left < .000001: stop_left = 0.0
 		unit.sprite.pause()
 		if stop_left <= 0.0 and attack_elapsed < 0.0: unit.sprite.play()
-		return stop_left > 0.0
+		if stop_left>0.0 or delta<.000001: return true
 	hit_left = maxf(0.0, hit_left-delta*unit.simulation_speed)
 	if attack_elapsed >= 0.0:
 		attack_elapsed += delta*unit.simulation_speed
 		sync_attack_frame()
-		if attack_elapsed+0.00001 >= CONTACT_SECONDS and contact.is_valid():
+		if attack_elapsed+0.00001 >= contact_seconds() and contact.is_valid():
 			var pending := contact
 			contact = Callable() # Clear before callbacks, including lethal/reentrant hits.
 			contact_count += 1
@@ -83,7 +101,12 @@ func sync_attack_frame() -> void:
 	if attack_elapsed < 0.0: return
 	unit._play_animation("attack_down_ne" if unit.quarter_art and unit.facing.y<0 else "attack_down")
 	unit.sprite.pause()
-	unit.sprite.frame = 0 if attack_elapsed < .08 else 1 if attack_elapsed < CONTACT_SECONDS else 2 if attack_elapsed < .26 else 3
+	var elapsed := attack_elapsed
+	var index := 0
+	for seconds in timing.frame_seconds:
+		if elapsed+0.000001 < float(seconds): break
+		elapsed -= float(seconds); index += 1
+	unit.sprite.frame = mini(index,unit.sprite.sprite_frames.get_frame_count(unit.sprite.animation)-1)
 	unit.sprite.frame_progress = 0.0
 	unit.attack_anim_timer = maxf(.001, ATTACK_SECONDS-attack_elapsed)
 
@@ -94,10 +117,11 @@ func apply_pose() -> void:
 		var step: float
 		if attack_elapsed < .10:
 			step = lerpf(0.0,-3.0,smoothstep(0,.10,attack_elapsed))
-		elif attack_elapsed < CONTACT_SECONDS:
-			step = lerpf(-3.0,10.0,smoothstep(.10,CONTACT_SECONDS,attack_elapsed))
+		elif attack_elapsed < contact_seconds():
+			step = lerpf(-3.0,10.0,smoothstep(.10,contact_seconds(),attack_elapsed))
 		else:
-			step = lerpf(10.0,0.0,smoothstep(CONTACT_SECONDS,ATTACK_SECONDS,attack_elapsed))
+			step = lerpf(10.0,0.0,smoothstep(contact_seconds(),ATTACK_SECONDS,attack_elapsed))
+		if unit.unit_id=="imp": step *= -.45 # Recoil on the existing projectile species.
 		unit.visual_body.position += unit.action_direction*step
 	if hit_left > 0.0:
 		var strength := hit_left/HIT_SECONDS
@@ -107,20 +131,12 @@ func apply_pose() -> void:
 		unit.sprite.scale *= Vector2(1.0+squash*strength,1.0-squash*strength)
 	flash.visible = hit_left > HIT_SECONDS-FLASH_SECONDS and not UISettings.reduce_combat_effects
 	if flash.visible:
-		var index := (4 if unit.unit_id=="goblin" else 6)+(1 if attack_elapsed>=CONTACT_SECONDS else 0)
-		flash.texture = frame(index)
-		var bounds: Array = atlas_info.bounds[index]
-		var frame_texture: Texture2D = unit.sprite.sprite_frames.get_frame_texture(unit.sprite.animation,unit.sprite.frame)
-		var live := Art.visible_bounds(frame_texture)
-		var factor: float = live.size.y*unit.sprite.scale.y/maxf(1,float(bounds[3])-float(bounds[1]))
-		flash.scale = Vector2.ONE*factor
+		flash.texture = unit.sprite.sprite_frames.get_frame_texture(unit.sprite.animation,unit.sprite.frame)
+		flash.transform = unit.sprite.transform
+		flash.offset = unit.sprite.offset
+		flash.centered = unit.sprite.centered
 		flash.flip_h = unit.sprite.flip_h
-		flash.rotation = unit.sprite.rotation
-		var center: Vector2 = (live.get_center()-frame_texture.get_size()/2.0)*unit.sprite.scale
-		if unit.sprite.flip_h: center.x *= -1
-		var overlay_center := (Vector2(float(bounds[0])+float(bounds[2]),float(bounds[1])+float(bounds[3]))/2.0-flash.texture.get_size()/2.0)*factor
-		if flash.flip_h: overlay_center.x *= -1
-		flash.position = (center-overlay_center).rotated(unit.sprite.rotation)
+		flash.flip_v = unit.sprite.flip_v
 
 static func frame(index: int) -> AtlasTexture:
 	var result := AtlasTexture.new()

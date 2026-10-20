@@ -207,8 +207,9 @@ func test_commands(b) -> void:
 		expect(not unit.path_points.is_empty() and unit.path_points.back().distance_to(b.home(unit))<80,id+" expired movement returns to defense post")
 		for enemy in game.enemy_units: enemy.down=false
 		unit_rows.append({"id":id,"active_attack":atk,"active_taken_per_1000":taken,"expired_attack":b._directive_attack_multiplier(unit),"expired_taken_per_1000":b._apply_directive_damage_taken_modifier(unit,1000)})
-	target._physics_process(4.1)
-	expect(target.forced_attack_target(game.monster_units,260)==null,"lure forced target expires with the original four-second status")
+	# Local hitstop pauses the actor clock; advance normal 60 Hz ticks.
+	for i in 258: target._physics_process(1.0/60.0)
+	expect(target.forced_attack_target(game.monster_units,260)==null,"lure expires after four simulation seconds plus bounded local hitstop")
 	b.issue_command("focus_attack",target.position,target)
 	var deadline: float=b.command_until
 	expect(not b.issue_command("focus_attack") and b.command_until==deadline,"invalid focus preserves existing command")
