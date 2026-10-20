@@ -308299,6 +308299,14 @@
       "failure": "QA requested a combat-overlay scene without a live combat context; the displayed label belonged to the prior scene.",
       "resolution": "QA plan restricted to management dialogue; production refresh API invoked. No game code or dialogue changes.",
       "raw_evidence": "tmp/v131_text/claude/apply/exe-first-attempt.json"
+    },
+    "repository_policy": {
+      "result": "FAIL",
+      "exit": 1,
+      "tested_head": "bc79c92213a5dd7798a69416f6ef6dc34f964b71",
+      "command": "./tools/ci/ValidateRepositoryPolicy.ps1 -BaseRef main -HeadRef codex/v131-text",
+      "reason": "No coherent PASS/TARGETED_PASS handoff; requested width verification failed and final review remains PARTIAL. No validation result or policy rule was weakened.",
+      "log": "tmp/v131_text/claude/apply/repository-policy.log"
     }
   }
 }
