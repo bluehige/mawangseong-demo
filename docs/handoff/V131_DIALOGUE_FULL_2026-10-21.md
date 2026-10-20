@@ -2,7 +2,7 @@
 
 **사용자 확인 대기.**
 
-처리 2199/10508개, 장 묶음 적용 16개. Codex 대사 작성·수정 0자.
+처리 2379/10508개, 장 묶음 적용 17개. Codex 대사 작성·수정 0자.
 0160d 지침·좋은 예/나쁜 예·캐릭터 성격표를 그대로 사용했다. 파일럿 동결 원문을 기준으로 아르곤 응답 문자열을 직접 적용한다.
 
 ## 1. 메타데이터
@@ -22,12 +22,12 @@
 
 | 언어 | 대상 | 처리 | 변경 | 원문 유지 | 변경률 |
 |---|---:|---:|---:|---:|---:|
-| ko | 3508 | 733 | 110 | 623 | 15.01% |
-| en | 3500 | 733 | 123 | 610 | 16.78% |
-| zh_CN | 3500 | 733 | 138 | 595 | 18.83% |
+| ko | 3508 | 793 | 111 | 682 | 14.0% |
+| en | 3500 | 793 | 124 | 669 | 15.64% |
+| zh_CN | 3500 | 793 | 139 | 654 | 17.53% |
 
-- 호출 188회 / 입력 4,489,769 / 출력 156,903 / thinking 0 토큰.
-- 추정 비용 $10.548568. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
+- 호출 200회 / 입력 4,781,598 / 출력 167,338 / thinking 0 토큰.
+- 추정 비용 $11.236576. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
 
 ## 4. 변경 파일
 
@@ -57,7 +57,7 @@
 
 ## 8. 다음 작업
 
-남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY17, DAY18, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
+남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY18, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
 전체 적용 후 0121b 3언어×해상도×배율, 대화 소유권·DAY1~30 headless, 실제 EXE 6장 확인.
 헤드의 별도 병합 지시 전까지 사용자 확인 대기.
 
@@ -1651,3 +1651,135 @@
 - `3장 시작: 보급로 원정 선택이 실제 방어 구성에 반영됐다. (chapter_three_supply_route)` (en)
   - 원문: Chapter 3 begins: The supply route expedition choice changed the actual defense lineup. (chapter_three_supply_route)
   - 아르곤: Chapter 3 begins: The supply route expedition choice changed the actual defense lineup. (chapter_three_supply_route)
+
+### STORY_D17_COMBAT_01
+
+- `STORY_D17_COMBAT_01_001` (ko)
+  - 원문: 첫 번째, 간다. 이건 예고편이야!
+  - 아르곤: 첫 번째, 간다. 이건 예고편이야!
+- `STORY_D17_COMBAT_01_002` (ko)
+  - 원문: 예고편부터 상영 중지다!
+  - 아르곤: 예고편부터 상영 중지다!
+- `STORY_D17_COMBAT_01_003` (ko)
+  - 원문: 잠깐, 왜 고블린이 입구가 아니라 여기서 기다려?
+  - 아르곤: 잠깐, 왜 고블린이 입구가 아니라 여기서 기다려?
+
+### STORY_D17_COMBAT_02
+
+- `STORY_D17_COMBAT_02_001` (ko)
+  - 원문: 첫 침입 막았다. 아직 자리를 풀지 마!
+  - 아르곤: 첫 침입 막았다. 아직 자리를 풀지 마!
+- `STORY_D17_COMBAT_02_002` (ko)
+  - 원문: 방어 병력 재배치 확인. 두 번째 침투 가능 경로를 기록합니다.
+  - 아르곤: 방어 병력 재배치 확인. 두 번째 침투 가능 경로를 기록합니다.
+- `STORY_D17_COMBAT_02_003` (ko)
+  - 원문: 남의 시험 중에 답안 훔쳐보지 마.
+  - 아르곤: 남의 시험 중에 답안 훔쳐보지 마.
+
+### STORY_D17_COMBAT_03
+
+- `STORY_D17_COMBAT_03_001` (ko)
+  - 원문: 두 번째 발소리, 들리나?
+  - 아르곤: 두 번째 발소리, 들리나?
+- `STORY_D17_COMBAT_03_002` (ko)
+  - 원문: 들려. 첫 번째보다 발이 무겁네!
+  - 아르곤: 들려. 첫 번째보다 발이 무겁네!
+- `STORY_D17_COMBAT_03_003` (ko)
+  - 원문: 발소리만 듣고 어떻게 알아?
+  - 아르곤: 발소리만 듣고 어떻게 알아?
+
+### STORY_D17_MANAGEMENT
+
+- `STORY_D17_MANAGEMENT_001` (ko)
+  - 원문: 좋은 아침, 마왕성 보안 담당 여러분.
+  - 아르곤: 좋은 아침, 마왕성 보안 담당 여러분.
+- `STORY_D17_MANAGEMENT_002` (ko)
+  - 원문: 보안 담당은 저희고, 당신은 보안 사고입니다.
+  - 아르곤: 보안 담당은 저희고, 당신은 보안 사고입니다.
+- `STORY_D17_MANAGEMENT_011` (ko)
+  - 원문: 한 번 막았다고 축하하지 마십시오. 오늘 금고는 두 번 살아남아야 합니다.
+  - 아르곤: 한 번 막았다고 축하하지 마십시오. 오늘 금고는 두 번 살아남아야 합니다.
+
+### STORY_D17_PRECOMBAT
+
+- `STORY_D17_PRECOMBAT_001` (ko)
+  - 원문: 도둑이 남의 금고에 등급을 매기는 게 정상인가?
+  - 아르곤: 도둑이 남의 금고에 등급을 매기는 게 정상인가?
+- `STORY_D17_PRECOMBAT_002` (ko)
+  - 원문: 맛집 평가는 요리사가 아니라 손님이 하잖아.
+  - 아르곤: 맛집 평가는 요리사가 아니라 손님이 하잖아.
+- `STORY_D17_PRECOMBAT_011` (ko)
+  - 원문: 첫 번째를 잡은 곱이 입구에서 싸움 구경을 시작하면 두 번째는 놓칩니다.
+  - 아르곤: 첫 번째를 잡은 곱이 입구에서 싸움 구경을 시작하면 두 번째는 놓칩니다.
+
+### STORY_D17_RESULT_WIN
+
+- `STORY_D17_RESULT_WIN_001` (ko)
+  - 원문: 두 차례가 다 끝날 때까지 긴장을 놓지 않은 건 제법이야.
+  - 아르곤: 두 차례가 다 끝날 때까지 긴장을 놓지 않은 건 제법이야.
+- `STORY_D17_RESULT_WIN_002` (ko)
+  - 원문: 그래서 등급은 무엇입니까?
+  - 아르곤: 그래서 등급은 무엇입니까?
+- `STORY_D17_RESULT_WIN_011` (ko)
+  - 원문: 보호자까진 모르겠고… 너희가 다치면 제일 먼저 화나는 사람은 맞아.
+  - 아르곤: 보호자까진 모르겠고… 너희가 다치면 제일 먼저 화나는 사람은 맞아.
+
+### data/campaign_days.json#/day_17/combat_start_lines
+
+- `a850a8f939181f99e55ea5a1::ko` (ko)
+  - 원문: 니아: 첫 번째는 예고편이야. 두 번째까지 막으면 S를 줄게.
+  - 아르곤: 니아: 첫 번째는 예고편이야. 두 번째까지 막으면 S를 줄게.
+- `4b0c211909b51a3ca4c53097::ko` (ko)
+  - 원문: 바티: 도둑 둘은 함께 오지 않습니다. 첫 침투를 막은 뒤 추격 병력을 다시 확인하십시오.
+  - 아르곤: 바티: 도둑 둘은 따로 옵니다. 첫 예고편부터 막고 추격 병력을 다시 보십시오.
+- `니아: 첫 번째는 예고편이야. 두 번째까지 막으면 S를 줄게.` (en)
+  - 원문: Nia: The first one's a preview. Stop the second too, and I'll give you an S.
+  - 아르곤: Nia: The first one's a preview. Stop the second too, and I'll give you an S.
+
+### data/campaign_days.json#/day_17/completed_raid_management_lines
+
+- `933620f78db6d9912b1f40dc::ko` (ko)
+  - 원문: 니아: 능선에서 발자국을 숨겼더라. 조용한 길이 어디로 이어지는지 확인하러 왔어.
+  - 아르곤: 니아: 능선에서 발자국을 숨겼더라. 조용한 길이 어디로 이어지는지 확인하러 왔어.
+- `e8c01407af4a59a3708c23f6::ko` (ko)
+  - 원문: 니아: 보급창고를 그렇게 시끄럽게 털었으니, 가져간 물건이 어디에 쌓였는지 확인하러 왔어.
+  - 아르곤: 니아: 보급창고를 그렇게 시끄럽게 털었으니, 가져간 물건이 어디에 쌓였는지 확인하러 왔어.
+- `니아: 능선에서 발자국을 숨겼더라. 조용한 길이 어디로 이어지는지 확인하러 왔어.` (en)
+  - 원문: Nia: You hid your tracks on the ridge. I came to see where that quiet path leads.
+  - 아르곤: Nia: You hid your tracks on the ridge. I came to see where that quiet path leads.
+
+### data/campaign_days.json#/day_17/completed_raid_summary_lines
+
+- `79dc85aef3814605e000110a::ko` (ko)
+  - 원문: 니아가 숨겨 둔 능선 정찰 흔적을 따라왔다.
+  - 아르곤: 니아가 숨겨 둔 능선 정찰 흔적을 따라왔다.
+- `2fb9745a54ca0a05b1a4d73b::ko` (ko)
+  - 원문: 니아가 털린 보급창고의 운반 흔적을 따라왔다.
+  - 아르곤: 니아가 털린 보급창고의 운반 흔적을 따라왔다.
+- `니아가 숨겨 둔 능선 정찰 흔적을 따라왔다.` (en)
+  - 원문: Nia followed the hidden traces of the ridge scouting mission.
+  - 아르곤: Nia followed the hidden traces of the ridge scouting mission.
+
+### data/campaign_days.json#/day_17/management_lines
+
+- `4a33db70ce06776d53d528bb::ko` (ko)
+  - 원문: 니아: 오늘은 한 번으로 끝내지 않을게. 두 번째 발소리까지 들을 수 있는지 보자.
+  - 아르곤: 니아: 오늘은 한 번으로 끝내지 않을게. 두 번째 발소리까지 들을 수 있는지 보자.
+- `16b23bf42e4503e6b54b591f::ko` (ko)
+  - 원문: 골딘: 한 번 막았다고 장부를 덮지 마십시오. 오늘은 도둑이 서로 다른 시간에 들어옵니다.
+  - 아르곤: 골딘: 한 번 막았다고 장부를 덮지 마십시오. 오늘은 도둑이 서로 다른 시간에 들어옵니다.
+- `97eb5a78294f7138700a49c0::ko` (ko)
+  - 원문: 고브: 입구 싸움은 푸딩에게 맡겨. 보라색 후드가 보이면 내가 끝까지 쫓는다.
+  - 아르곤: 고브: 입구 싸움은 푸딩에게 맡겨. 보라색 후드가 보이면 내가 끝까지 쫓는다.
+
+### data/campaign_days.json#/day_17/result_lines
+
+- `defbad5c18d0386f3ba1093a::ko` (ko)
+  - 원문: 니아의 재평가 완료: 실제 침투와 약탈 기록으로 등급을 판정했다. (day17_security_review_complete)
+  - 아르곤: 니아의 재평가 완료: 실제 침투와 약탈 기록으로 등급을 판정했다. (day17_security_review_complete)
+- `니아의 재평가 완료: 실제 침투와 약탈 기록으로 등급을 판정했다. (day17_security_review_complete)` (en)
+  - 원문: Nia's reassessment complete: Grade determined by actual infiltration and looting records. (day17_security_review_complete)
+  - 아르곤: Nia's reassessment complete: Grade determined by actual infiltration and looting records. (day17_security_review_complete)
+- `니아의 재평가 완료: 실제 침투와 약탈 기록으로 등급을 판정했다. (day17_security_review_complete)` (zh_CN)
+  - 원문: 妮娅复评完成：根据实际渗透与掠夺记录判定评级。(day17_security_review_complete)
+  - 아르곤: 妮娅复评完成：根据实际渗透与掠夺记录判定评级。(day17_security_review_complete)
