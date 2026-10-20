@@ -1,0 +1,12 @@
+{
+  "species": "moon_tracker",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 769680,
+  "sha256": "766d0752a6401d06bc782fe6187087ed0f24c555643ba1aced2e1d315313698f",
+  "pass_all": true
+}

@@ -1,0 +1,191 @@
+{
+  "targetSpecies": "stone_sentinel",
+  "speciesIndex": 1,
+  "phase": "bible",
+  "directionIndex": 0,
+  "slotIndex": 0,
+  "attempt": 1,
+  "done": true,
+  "history": [
+    {
+      "species": "stone_sentinel",
+      "phase": "bible",
+      "dir": "SE",
+      "slot": "idle",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/stone_sentinel/bible-original.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-73a327f3-35b1-45c4-81d7-6d3a786d288a.png"
+    },
+    {
+      "species": "stone_sentinel",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "idle",
+      "attempt": 1,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "height spread 4.37%, must be <= 4%; palette distance 17.57 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/stone_sentinel/SE/idle/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-5ac607a6-8e79-4b0f-9cdc-a46a754a05d0.png"
+    },
+    {
+      "species": "stone_sentinel",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "idle",
+      "attempt": 2,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "height spread 4.92%, must be <= 4%; palette distance 17.53 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/stone_sentinel/SE/idle/attempt2.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-8779963f-e9c1-4534-b955-5712b3b52639.png"
+    },
+    {
+      "species": "stone_sentinel",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "idle",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/stone_sentinel/SE/idle/attempt3.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-dd320765-daf5-439e-a1f1-093ca5a808ba.png"
+    },
+    {
+      "species": "stone_sentinel",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "move",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/stone_sentinel/SE/move/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-1a26ae0a-b36e-43ae-9f6b-92ec679ef84d.png"
+    },
+    {
+      "species": "stone_sentinel",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "attack",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/stone_sentinel/SE/attack/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-696e49bc-947b-47d3-8411-0cdcba929f7c.png"
+    },
+    {
+      "species": "stone_sentinel",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "skill",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/stone_sentinel/SE/skill/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-84fbeb2f-c218-4c97-9d0f-01feb3b49492.png"
+    },
+    {
+      "species": "stone_sentinel",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "hit",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/stone_sentinel/SE/hit/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-99a70072-35ba-4588-bd07-8cf36648dd9a.png"
+    },
+    {
+      "species": "stone_sentinel",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "death",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/stone_sentinel/SE/death/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-97428a8e-fe34-490a-a67e-4e0f1a0893a6.png"
+    },
+    {
+      "species": "stone_sentinel",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "idle",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/stone_sentinel/NE/idle/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-7874d9a9-fdc8-45d3-8b2e-110869542577.png"
+    },
+    {
+      "species": "stone_sentinel",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "move",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/stone_sentinel/NE/move/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-c57d7d6e-7ab6-4da1-9b14-3b032174232c.png"
+    },
+    {
+      "species": "stone_sentinel",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "attack",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/stone_sentinel/NE/attack/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-3ae1973d-7446-4eb2-a048-a6d32f7f3b19.png"
+    },
+    {
+      "species": "stone_sentinel",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "skill",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/stone_sentinel/NE/skill/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-10c10e93-4f38-4cbf-86d4-73c1caead236.png"
+    },
+    {
+      "species": "stone_sentinel",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "hit",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/stone_sentinel/NE/hit/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-d1b26214-7668-4df5-97af-ea02b273657c.png"
+    },
+    {
+      "species": "stone_sentinel",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "death",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/stone_sentinel/NE/death/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-dad4125c-c96b-4560-9177-60f9d22c04ab.png"
+    }
+  ],
+  "calls": 15,
+  "idleAttempt": {},
+  "lastFailure": ""
+}

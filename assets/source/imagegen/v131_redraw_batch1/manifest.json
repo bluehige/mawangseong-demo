@@ -1,0 +1,3638 @@
+{
+  "batch": "batch1",
+  "target": "1.3.1",
+  "base": "7623ad8385035f8b88f7662981c6fb57b986706f",
+  "runtime_connection": false,
+  "counts": {
+    "idle": 4,
+    "move": 6,
+    "attack": 6,
+    "skill": 6,
+    "hit": 2,
+    "death": 4
+  },
+  "units": {
+    "armored_beetle": {
+      "legacy": {
+        "source_path": "res://assets/sprites/v130r/quarter_final/armored_beetle/armored_beetle_sheet.png",
+        "faction": "monster",
+        "display_height": 154.55999999999997,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/armored_beetle/armored_beetle_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          },
+          "NE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/armored_beetle/armored_beetle_sheet_ne.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "LARGE",
+      "body_height": 184,
+      "status": "complete",
+      "identity": "Low squat armored beetle, oval segmented dark bronze domed shell, brass trim and rivets, purple gem details and purple eyes, six short dark legs, original small armored horn. No humanoid limbs or new giant horns.",
+      "palette": [
+        "55473D",
+        "806442",
+        "B08A51",
+        "36323A",
+        "685075",
+        "A79579",
+        "27292D"
+      ],
+      "attack": "ram with armored head",
+      "skill": "brace shell defensively",
+      "missing": []
+    },
+    "bat_courier": {
+      "legacy": {
+        "source_path": "res://assets/sprites/v130r/quarter_final/bat_courier/bat_courier_sheet.png",
+        "faction": "monster",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/bat_courier/bat_courier_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          },
+          "NE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/bat_courier/bat_courier_sheet_ne.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Small navy-purple bat courier, enormous triangular ears, purple moon-pinned cap and purple cloak, purple eyes, compact bat wings, crescent charm, brown leather mail satchel, letter held near chest. Preserve messenger outfit.",
+      "palette": [
+        "613587",
+        "151022",
+        "252147",
+        "5C3423",
+        "E1C29D",
+        "B47270",
+        "3C3065"
+      ],
+      "attack": "swipe with wing and satchel",
+      "skill": "present a delivery letter close to body",
+      "missing": []
+    },
+    "candle_wisp": {
+      "legacy": {
+        "source_path": "res://assets/sprites/v130r/quarter_final/candle_wisp/candle_wisp_sheet.png",
+        "faction": "monster",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/candle_wisp/candle_wisp_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          },
+          "NE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/candle_wisp/candle_wisp_sheet_ne.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Cream-white anthropomorphic melted wax candle with a drooping friendly face, orange wick flame on top, melted wax puddle feet. No arms carrying weapons, no extra props.",
+      "palette": [
+        "826C62",
+        "EFD6BC",
+        "FBCC71",
+        "C3A390",
+        "3F1106",
+        "F98714",
+        "803B1D"
+      ],
+      "attack": "lean forward with connected wick flame",
+      "skill": "raise its connected wick flame",
+      "missing": []
+    },
+    "crumpled_map": {
+      "legacy": {
+        "source_path": "res://assets/sprites/v130r/quarter_final/crumpled_map/crumpled_map_sheet.png",
+        "faction": "monster",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/crumpled_map/crumpled_map_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          },
+          "NE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/crumpled_map/crumpled_map_sheet_ne.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Living folded golden parchment map, curled scroll ends, jagged folded corners, red map marks, tiny face in parchment. No humanoid body, no legs added, no weapons.",
+      "palette": [
+        "FACC7F",
+        "803D08",
+        "4B2209",
+        "E49B42",
+        "A85D1D",
+        "F4B65E",
+        "C87E2F"
+      ],
+      "attack": "thrust curled front parchment edge",
+      "skill": "unfold and refold parchment edges",
+      "missing": []
+    },
+    "curse_doll": {
+      "legacy": {
+        "source_path": "res://assets/sprites/v130r/quarter_final/curse_doll/curse_doll_sheet.png",
+        "faction": "monster",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/curse_doll/curse_doll_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          },
+          "NE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/curse_doll/curse_doll_sheet_ne.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Small worn beige cloth rag doll with large plum-purple patchwork hood and stitched hair, mismatched stitched face, buttons and tied cloth limbs. Preserve soft plush shape.",
+      "palette": [
+        "401D28",
+        "C19A8B",
+        "8E5563",
+        "5F333E",
+        "DEBCA8",
+        "794452",
+        "9F7373"
+      ],
+      "attack": "swing its cloth arms",
+      "skill": "press stitched hands together in a curse gesture",
+      "missing": []
+    },
+    "ghost_housemaid": {
+      "legacy": {
+        "source_path": "res://assets/sprites/v130r/quarter_final/ghost_housemaid/ghost_housemaid_sheet.png",
+        "faction": "monster",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/ghost_housemaid/ghost_housemaid_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          },
+          "NE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/ghost_housemaid/ghost_housemaid_sheet_ne.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Small lavender ghost maid with pale lavender face, flowing purple hair and skirt, white frilled maid headband and apron, brown cleaning broom held in hands. Preserve spectral maid identity.",
+      "palette": [
+        "604780",
+        "B597E6",
+        "7E5337",
+        "9175CD",
+        "372139",
+        "E4D0D6",
+        "B49183"
+      ],
+      "attack": "sweep forward with broom",
+      "skill": "lift broom in cleaning magic gesture",
+      "missing": []
+    },
+    "glue_snail": {
+      "legacy": {
+        "source_path": "res://assets/sprites/v130r/quarter_final/glue_snail/glue_snail_sheet.png",
+        "faction": "monster",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/glue_snail/glue_snail_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          },
+          "NE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/glue_snail/glue_snail_sheet_ne.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Small pastel lavender snail with drooping stalk eyes, rounded face, large bronze-gold spiral house shell with tiny window and chimney, purple trim and small gold fittings. No humanoid torso or limbs, no additional weapons.",
+      "palette": [
+        "C3A2E1",
+        "84552B",
+        "492C18",
+        "744A77",
+        "936AC3",
+        "E5CAAB",
+        "C09260"
+      ],
+      "attack": "thrust head forward while keeping shell level",
+      "skill": "draw into shell then stretch head out",
+      "missing": []
+    },
+    "graveyard_hound": {
+      "legacy": {
+        "source_path": "res://assets/sprites/v130r/quarter_final/graveyard_hound/graveyard_hound_sheet.png",
+        "faction": "monster",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/graveyard_hound/graveyard_hound_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          },
+          "NE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/graveyard_hound/graveyard_hound_sheet_ne.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Small stocky purple-black charcoal ghost hound, large pointed ears, bright icy blue eyes and blue markings, bone collar and attached curled tail carrying a blue ghost-flame lantern. Quadruped, no rider.",
+      "palette": [
+        "1E1B27",
+        "C3DDDB",
+        "5BC3EE",
+        "6E6786",
+        "2D2839",
+        "403A54",
+        "1D87E5"
+      ],
+      "attack": "bite forward",
+      "skill": "howl while the connected blue tail lantern brightens",
+      "missing": []
+    },
+    "hollow_armor": {
+      "legacy": {
+        "source_path": "res://assets/sprites/v130r/quarter_final/hollow_armor/hollow_armor_sheet.png",
+        "faction": "monster",
+        "display_height": 154.55999999999997,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/hollow_armor/hollow_armor_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          },
+          "NE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/hollow_armor/hollow_armor_sheet_ne.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "LARGE",
+      "body_height": 184,
+      "status": "complete",
+      "identity": "Empty squat silver dark steel knight armor, slit helmet, large sweeping red plume and ragged red scarf/cape, brown leather accents, short dark metal weapon. Face stays hidden in helmet.",
+      "palette": [
+        "5D3E41",
+        "7A6571",
+        "B29287",
+        "9A6C5C",
+        "8E242E",
+        "3B171C",
+        "E0CBB9"
+      ],
+      "attack": "swing its short metal weapon",
+      "skill": "brace armored forearms in a guard pose",
+      "missing": []
+    },
+    "kobold_scout": {
+      "legacy": {
+        "source_path": "res://assets/sprites/v130r/quarter_final/kobold_scout/kobold_scout_sheet.png",
+        "faction": "monster",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/kobold_scout/kobold_scout_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          },
+          "NE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/kobold_scout/kobold_scout_sheet_ne.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Small green-brown reptilian kobold scout, long snout, tan horns and ochre spines, pointed ears, green hood/cloak and leather scout straps, upright torch held by hand. Preserve reptile anatomy.",
+      "palette": [
+        "755930",
+        "2E241B",
+        "B79651",
+        "EBD08E",
+        "EC9F1D",
+        "514027",
+        "987039"
+      ],
+      "attack": "jab forward with hand-held torch",
+      "skill": "lift the same connected torch to scout",
+      "missing": []
+    },
+    "mimic_porter": {
+      "legacy": {
+        "source_path": "res://assets/sprites/v130r/quarter_final/mimic_porter/mimic_porter_sheet.png",
+        "faction": "monster",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/mimic_porter/mimic_porter_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          },
+          "NE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/mimic_porter/mimic_porter_sheet_ne.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "partial",
+      "identity": "Living squat golden-brown wooden treasure chest, hinged lid with jagged white teeth and red tongue inside, gold metal corners, short clawed feet and small carrying straps. No humanoid face.",
+      "palette": [
+        "69371D",
+        "33160D",
+        "CC812C",
+        "9B5723",
+        "F1D395",
+        "EEB54B",
+        "C11A1C"
+      ],
+      "attack": "snap toothed chest lid forward",
+      "skill": "open chest lid revealing teeth and tongue",
+      "missing": [
+        "SE/idle"
+      ]
+    },
+    "mole_digger": {
+      "legacy": {
+        "source_path": "res://assets/sprites/v130r/quarter_final/mole_digger/mole_digger_sheet.png",
+        "faction": "monster",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/mole_digger/mole_digger_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          },
+          "NE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/mole_digger/mole_digger_sheet_ne.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Squat brown anthropomorphic mole miner, bright golden yellow hardhat with lamp, dark goggles, huge silver digging claws, brown work clothes and round snout. No new pickaxe.",
+      "palette": [
+        "988378",
+        "3B2319",
+        "7D543C",
+        "ECB01E",
+        "BA751C",
+        "E1CB9F",
+        "5B3A29"
+      ],
+      "attack": "rake forward with its large digging claws",
+      "skill": "brace and dig with connected claws",
+      "missing": []
+    },
+    "moon_tracker": {
+      "legacy": {
+        "source_path": "res://assets/sprites/v130r/quarter_final/moon_tracker/moon_tracker_sheet.png",
+        "faction": "monster",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/moon_tracker/moon_tracker_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          },
+          "NE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/moon_tracker/moon_tracker_sheet_ne.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Small dark violet wolf/cat hunter with very large pointed ears and purple eyes, navy blue hood and cape with white crescent ornament, curved bow and quiver held close. Preserve original hooded animal archer silhouette, do not replace bow with a blade.",
+      "palette": [
+        "3E316D",
+        "1E1228",
+        "8D6699",
+        "2B214F",
+        "CCBACD",
+        "67447A",
+        "4E3138"
+      ],
+      "attack": "draw curved bow F1/F2, release F3 without detached projectile, lower F4/F5/F6",
+      "skill": "raise curved bow in a tracking stance",
+      "missing": []
+    },
+    "rat_union": {
+      "legacy": {
+        "source_path": "res://assets/sprites/v130r/quarter_final/rat_union/rat_union_sheet.png",
+        "faction": "monster",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/rat_union/rat_union_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          },
+          "NE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/rat_union/rat_union_sheet_ne.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "partial",
+      "identity": "A single tightly clustered trio of THREE small gray rats per animation pose, pink ears and red-pink tails, all wearing matching red headbands, holding one cheese-shaped yellow protest placard. Preserve three-rat group, not a single rat. Three rats overlap into ONE connected compact silhouette.",
+      "palette": [
+        "966764",
+        "C98A84",
+        "614641",
+        "CC1E1B",
+        "8E0C0E",
+        "F6B221",
+        "3D1E16"
+      ],
+      "attack": "jab forward as a tightly connected three-rat group holding placard",
+      "skill": "raise the cheese placard while all three rats rally in a compact connected cluster",
+      "missing": [
+        "SE/attack",
+        "NE/attack"
+      ]
+    },
+    "river_frog": {
+      "legacy": {
+        "source_path": "res://assets/sprites/v130r/quarter_final/river_frog/river_frog_sheet.png",
+        "faction": "monster",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/river_frog/river_frog_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          },
+          "NE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/river_frog/river_frog_sheet_ne.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Plump teal-green river frog, very broad sleepy smiling face and half-closed eyes, pale cream-yellow belly, tiny water-lily leaf cap, wet folded petition sheet held close, tiny golden ornament and short squat frog limbs. No new humanoid costume.",
+      "palette": [
+        "2E2C1B",
+        "8E8747",
+        "274E3F",
+        "C9BF9A",
+        "38735E",
+        "619C80",
+        "56612B"
+      ],
+      "attack": "thrust its front forelimbs",
+      "skill": "spread front forelimbs holding its petition sheet",
+      "missing": []
+    },
+    "slime": {
+      "legacy": {
+        "source_path": "res://assets/sprites/v130r/quarter_final/slime/slime_sheet.png",
+        "faction": "monster",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/slime/slime_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          },
+          "NE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/slime/slime_sheet_ne.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "partial",
+      "identity": "Bright but dungeon-muted translucent blue low domed slime with simple happy dark eyes, shiny soft jelly body, small gold-and-copper circular SHIELD attached on its right side. No limbs or face additions.",
+      "palette": [
+        "0180F8",
+        "DFA270",
+        "371E1A",
+        "1ABDFB",
+        "DDF3F4",
+        "9C4B1F",
+        "10438A"
+      ],
+      "attack": "lean and bash forward as one jelly body with attached shield",
+      "skill": "ripple and compress jelly body around its attached round shield",
+      "missing": [
+        "SE/idle"
+      ]
+    },
+    "spider_tailor": {
+      "legacy": {
+        "source_path": "res://assets/sprites/v130r/quarter_final/spider_tailor/spider_tailor_sheet.png",
+        "faction": "monster",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/spider_tailor/spider_tailor_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          },
+          "NE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/spider_tailor/spider_tailor_sheet_ne.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Small lavender-purple spider tailor, rounded segmented abdomen, many short purple legs, purple eyes and white-silver forelock, tiny purple work cap, silver sewing needle held by a front leg, purple thread spool and thimble accessories. Preserve spider anatomy.",
+      "palette": [
+        "7B589C",
+        "432342",
+        "BCA1D1",
+        "836971",
+        "7A3370",
+        "9C7ABA",
+        "583C73"
+      ],
+      "attack": "thrust held sewing needle",
+      "skill": "move front legs and needle in a sewing gesture with attached thread only",
+      "missing": []
+    },
+    "spore_healer": {
+      "legacy": {
+        "source_path": "res://assets/sprites/v130r/quarter_final/spore_healer/spore_healer_sheet.png",
+        "faction": "monster",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/spore_healer/spore_healer_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          },
+          "NE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/spore_healer/spore_healer_sheet_ne.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Small friendly mushroom healer, large scarlet red mushroom cap with white dots, beige face and stalk body, olive green robe and cape, brown pouch, gold staff with connected orange lamp-like head. Preserve original mushroom and healer outfit.",
+      "palette": [
+        "F7D5B8",
+        "8B6A23",
+        "AA0C0A",
+        "644113",
+        "3B1B06",
+        "F01521",
+        "DD9443"
+      ],
+      "attack": "tap forward with its staff",
+      "skill": "lift its staff in a healing gesture",
+      "missing": []
+    },
+    "stone_sentinel": {
+      "legacy": {
+        "source_path": "res://assets/sprites/v130r/quarter_final/stone_sentinel/stone_sentinel_sheet.png",
+        "faction": "monster",
+        "display_height": 154.55999999999997,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/stone_sentinel/stone_sentinel_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          },
+          "NE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/stone_sentinel/stone_sentinel_sheet_ne.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "LARGE",
+      "body_height": 184,
+      "status": "complete",
+      "identity": "Stocky charcoal gray basalt gargoyle golem, squat chunky cracked rock body, small deep-set amber eyes, TWO short stone horns, folded stone wings, broad stony shoulders and fists, thick rocky legs, iron gate motif. No weapon or clothing.",
+      "palette": [
+        "4C4742",
+        "141313",
+        "817972",
+        "252424",
+        "373433",
+        "655F59",
+        "A59C8F"
+      ],
+      "attack": "punch forward with stone fist",
+      "skill": "brace both rock fists against chest",
+      "missing": []
+    },
+    "under_bed_shadow": {
+      "legacy": {
+        "source_path": "res://assets/sprites/v130r/quarter_final/under_bed_shadow/under_bed_shadow_sheet.png",
+        "faction": "monster",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/under_bed_shadow/under_bed_shadow_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          },
+          "NE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/under_bed_shadow/under_bed_shadow_sheet_ne.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Small dark purple shadow creature concealed under a draped off-white ragged bedsheet, bright violet eyes in a dark hollow face, trailing pale cloth hem and small dark shadow hands. No human face, no skeleton.",
+      "palette": [
+        "3A2743",
+        "B09991",
+        "E0D0C7",
+        "C9B5AB",
+        "927C78",
+        "1B0E25",
+        "6C565B"
+      ],
+      "attack": "reach forward with connected shadow hand",
+      "skill": "lift connected shadow hands under draped sheet",
+      "missing": []
+    },
+    "war_drummer": {
+      "legacy": {
+        "source_path": "res://assets/sprites/v130r/quarter_final/war_drummer/war_drummer_sheet.png",
+        "faction": "monster",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/war_drummer/war_drummer_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          },
+          "NE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/war_drummer/war_drummer_sheet_ne.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Small tan skeletal goblin drummer, grinning skull face with dark sockets, red wrapped turban with dark feather and long red scarf, bronze-gold round drum strapped to belly, two short gold drumsticks held in hands. Keep drum and turban.",
+      "palette": [
+        "74271B",
+        "EED4AF",
+        "C7252B",
+        "3B1E15",
+        "7F5337",
+        "BE6D3A",
+        "C5956B"
+      ],
+      "attack": "strike the strapped drum with drumstick",
+      "skill": "raise both sticks then rally with drumbeat",
+      "missing": []
+    }
+  },
+  "input_visual_views": [
+    {
+      "path": "originals-review.png",
+      "size": [
+        960,
+        924
+      ]
+    },
+    {
+      "path": "approved-style-reference.png",
+      "size": [
+        960,
+        320
+      ]
+    },
+    {
+      "path": "gutter-guide.png",
+      "size": [
+        1536,
+        512
+      ],
+      "limit_exception": "accidental oversized initial guide view; use 960px previews thereafter"
+    }
+  ]
+}

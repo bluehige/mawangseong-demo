@@ -1,0 +1,12 @@
+{
+  "species": "spore_healer",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 773294,
+  "sha256": "8c3380f2282820723c2c6b953102317aebb9c2d19b1af3da08400a8c5bb499a5",
+  "pass_all": true
+}

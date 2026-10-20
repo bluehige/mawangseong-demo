@@ -1,0 +1,12 @@
+{
+  "species": "armored_beetle",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 909864,
+  "sha256": "5981b5db5f5a401cab0ad7d6318d3010478f36d1016abea0840bb2721e2fc07b",
+  "pass_all": true
+}
