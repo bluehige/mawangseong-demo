@@ -48,7 +48,15 @@ func run() -> void:
 		warm_steps+=1
 		if warm_steps%300==0: await frames(1)
 	v.battle.set_pause_state(true)
-	v.set_camera(v.battle.map.center("throne")+Vector2(-250,0),.75*v.ui_unit)
+	# Observe an actual mixed engagement rather than an empty throne corner.
+	var focus: Vector2=v.battle.map.center("entrance").lerp(v.battle.map.center("throne"),.5)
+	var density := 0
+	for enemy in game.enemy_units:
+		if not enemy.is_alive(): continue
+		var near: Array=game.monster_units.filter(func(u): return u.is_alive() and u.position.distance_to(enemy.position)<250)
+		if near.size()>density:
+			density=near.size(); focus=enemy.position.lerp(near[0].position,.5)
+	v.set_camera(focus-Vector2(0,45),1.05*v.ui_unit)
 	DisplayServer.window_set_title("V131 Stage1 "+("BEFORE" if before else "AFTER")+" - DAY30 F6 replay / Escape exit")
 	ready_for_replay=true
 	print("FEEL_READY DAY30 time=",game.combat_time," enemies=",game.enemy_units.filter(func(u):return u.is_alive()).size())
@@ -95,7 +103,7 @@ func replay() -> void:
 	for i in images.size(): images[i].save_png("user://frame_%02d.png" % i)
 	samples.sort(); var total := 0.0
 	for value in samples: total+=value
-	write_json("exe-result",{"fps":1000.0/(total/maxi(1,samples.size())),"frames":samples.size(),"p95_ms":samples[clampi(ceili(samples.size()*.95)-1,0,samples.size()-1)],"peak_enemies":peak_enemies,"species":seen_species.keys(),"captures":captures,"failures":failures,"day":30,"speed":1,"seed":130401,"viewport":str(get_viewport().get_visible_rect().size),"window":str(get_window().size)})
+	write_json("exe-result",{"fps":1000.0/(total/maxi(1,samples.size())),"frames":samples.size(),"p95_ms":samples[clampi(ceili(samples.size()*.95)-1,0,samples.size()-1)],"peak_enemies":peak_enemies,"species":seen_species.keys(),"captures":captures,"failures":failures,"day":30,"speed":1,"seed":130401,"viewport":str(get_viewport().get_visible_rect().size),"window":str(get_window().size),"camera_center":str(v.camera_center),"camera_scale":v.camera_scale})
 	print("FEEL_EXE_RESULT frames=",samples.size()," peak_enemies=",peak_enemies," species=",seen_species.size())
 	finish()
 
