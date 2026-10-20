@@ -11,6 +11,7 @@ var vitals: Node2D
 var idle_bounds := Rect2()
 var idle_frame: Texture2D
 var body_factor := 1.0
+var display_offset := Vector2.ZERO
 var legacy_factor := 1.0
 var silhouette: Sprite2D
 var vitals_link: Line2D
@@ -105,7 +106,7 @@ func _configure_combat_sprite(source_sprite_path: String) -> void:
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	idle_frame = sprite.sprite_frames.get_frame_texture("idle_down",0)
 	idle_bounds = Presentation.visible_bounds(idle_frame)
-	body_factor = Presentation.body_scale(idle_bounds,unit_id)
+	body_factor = Presentation.battle_body_scale(idle_bounds,unit_id)
 	legacy_factor = float(combat_visual_profile.get("render_scale",0))
 	if legacy_factor<=0: legacy_factor = FLYING_VISUAL_SCALE if _is_flying_unit() else GROUNDED_VISUAL_SCALE
 
@@ -142,12 +143,13 @@ func _apply_visual_pose() -> void:
 		# Different source frames and squash/rotation must not turn a readable
 		# actor back into a tiny attack pose (or overshoot during a skill pulse).
 		var extent := absf(sin(sprite.rotation))*bounds.size.x*sprite.scale.x+absf(cos(sprite.rotation))*bounds.size.y*sprite.scale.y
-		var target := Presentation.BODY_HEIGHT*Presentation.multiplier(unit_id)
+		var target := Presentation.battle_height(unit_id)
 		sprite.scale *= clampf(extent,target,target*1.06)/maxf(1,extent)
 	var anchor := (Vector2(bounds.get_center().x,bounds.end.y)-frame.get_size()/2)*sprite.scale
 	if sprite.flip_h: anchor.x *= -1
 	visual_body.position = -anchor.rotated(sprite.rotation)+motion_offset*ratio
 	if combat_feel != null: combat_feel.apply_pose()
+	visual_body.position += display_offset
 	update_silhouette()
 	_refresh_combat_ui_anchors()
 

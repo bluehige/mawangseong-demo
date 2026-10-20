@@ -19,6 +19,7 @@ const COMMAND_SECONDS := 6.0
 const OBJECTIVE_ROLES := ["thief","engineer"]
 const BODY_BLOCK_RADIUS := 32.0
 const INTERCEPT_RADIUS := 48.0
+const BATTLE_START_ZOOM := .86
 var command := ""
 var command_point := Vector2.ZERO
 var command_target: Node
@@ -135,6 +136,26 @@ func begin(map_view: Control) -> void:
 	root.wave_manager.schedule.sort_custom(func(a,b): return float(a.time)<float(b.time))
 	achievement_state = Ach.begin(self)
 	running = true
+	focus_opening_engagement()
+
+func focus_opening_engagement() -> void:
+	# A one-time opening view; subsequent user zoom/pan and overview stay manual.
+	if root.monster_units.is_empty(): return
+	var entrance: Vector2 = map.center("entrance")
+	var defenders: Array = root.monster_units.duplicate()
+	defenders.sort_custom(func(a,b): return a.position.distance_squared_to(entrance)<b.position.distance_squared_to(entrance))
+	var focus := Vector2.ZERO
+	var first_distance: float = defenders[0].position.distance_to(entrance)
+	var count := 0
+	for defender in defenders:
+		if count>=3 or defender.position.distance_to(entrance)>first_distance+200.0: break
+		focus += defender.position; count += 1
+	focus /= count
+	focus.y -= Presentation.battle_height(defenders[0].unit_id)*.5
+	# Leave space for the roster on the left and battle commands below.
+	var zoom := maxf(view.camera_scale,BATTLE_START_ZOOM*view.ui_unit)
+	var workspace: Vector2 = Vector2(1120,530)*view.ui_unit
+	view.set_camera(focus+(view.size/2-workspace)/zoom,zoom)
 
 func make_unit(id: String, stats: Dictionary, faction: String, room_id: String) -> Node:
 	var unit = BattleUnit.new(); unit.battle_map = map; unit.battle_runtime = self

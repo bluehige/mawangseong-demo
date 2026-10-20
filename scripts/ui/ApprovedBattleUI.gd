@@ -115,19 +115,29 @@ func map_input(event: InputEvent) -> bool:
 	if pending_command!="":
 		var target: Node
 		if pending_command=="focus_attack":
-			var distance := 80.0
-			for enemy in battle.root.enemy_units:
-				var d: float = enemy.position.distance_to(point)
-				if enemy.is_alive() and d<distance: distance = d; target = enemy
+			target = pick_display_unit(battle.root.enemy_units,point,true)
 			if target==null: return true
 		elif not battle.map.is_walkable(point): return true
 		battle.issue_command(pending_command,point,target); pending_command = ""; return true
-	var unit: Node; var distance := 80.0
-	for candidate in battle.root.monster_units:
-		var d: float = candidate.visible_body_rect().get_center().distance_to(point)
-		if candidate.is_alive() and d<distance: distance = d; unit = candidate
+	var unit: Node = pick_display_unit(battle.root.monster_units,point)
 	if unit!=null: select_unit(unit); return true
 	return false
+
+func pick_display_unit(candidates: Array, point: Vector2, feet_fallback: bool = false) -> Node:
+	var result: Node
+	var nearest := 80.0
+	var on_body := false
+	for candidate in candidates:
+		if not candidate.is_alive(): continue
+		var rect: Rect2 = candidate.visible_body_rect()
+		var inside := rect.has_point(point)
+		if inside:
+			if not on_body or candidate.map_visual.z_index>result.map_visual.z_index:
+				result = candidate; on_body = true
+		elif not on_body:
+			var distance: float = (candidate.position if feet_fallback else rect.get_center()).distance_to(point)
+			if distance<nearest: nearest = distance; result = candidate
+	return result
 
 func refresh() -> void:
 	if not battle.running: return
@@ -170,25 +180,55 @@ func layout_vitals() -> void:
 		if a.selected!=b.selected: return a.selected
 		return a.position.y<b.position.y if a.position.y!=b.position.y else a.get_instance_id()<b.get_instance_id())
 	var occupied: Array[Rect2] = []
+	if is_instance_valid(view.mini_clip): occupied.append(view.world.global_transform.affine_inverse()*view.mini_clip.get_global_rect())
+	var screen_bounds := Rect2(Vector2.ZERO,view.size)
+	var safe: Rect2 = view.world.global_transform.affine_inverse()*Rect2(Vector2(12,220)*view.ui_unit,view.size-Vector2(24,360)*view.ui_unit)
+	var bodies: Array[Rect2] = []
+	for actor in units:
+		if actor.is_alive(): bodies.append(actor.visible_body_rect())
 	if skills.visible and is_instance_valid(selected):
 		occupied.append(Rect2(view.world.to_local(skills.global_position),Vector2(252,148 if bool(selected.get_meta("food_hungry",false)) else 98)*skills.scale*view.ui_unit/view.camera_scale).grow(8))
 	for unit in units:
+		# Separate nearly coincident feet only in presentation space. Never feed
+		# this offset into navigation, body blocking, ranges or combat timers.
+		var offset := Vector2.ZERO
+		if unit.is_alive():
+			for other in units:
+				if other==unit or not other.is_alive(): continue
+				var separation: Vector2 = unit.position-other.position
+				if separation.length_squared()>=24.0*24.0: continue
+				var side := -1.0 if unit.get_instance_id()<other.get_instance_id() else 1.0
+				offset += Vector2(side*8,side*3)*(1.0-separation.length()/24.0)
+			offset = offset.clamp(Vector2(-10,-4),Vector2(10,4))
+		if not unit.display_offset.is_equal_approx(offset):
+			unit.display_offset = offset; unit._apply_visual_pose()
 		unit.health.set_crowded(alive_count>=10)
-		unit.vitals.visible = unit.health.should_show()
+		unit.vitals.visible = unit.health.should_show() and screen_bounds.intersects(view.world.global_transform*unit.visible_body_rect())
 		unit.update_silhouette()
 		if not unit.vitals.visible: unit.vitals_link.hide(); continue
 		var desired: Vector2 = unit.desired_vitals_position(view.camera_scale)
 		var chosen := desired
 		var extent: Vector2 = unit.vitals_rect().size+Vector2(8,8)
-		for row in range(units.size()*2+1):
-			# Alternate above/below while keeping the label on its own body's X.
-			var level := ceili(row/2.0)*(1 if row%2==0 else -1)
-			var point: Vector2 = desired+Vector2(0,level*extent.y)
+		var placed := false
+		for slot in range(25):
+			# Keep connectors local: five nearby rows and columns, never a bar
+			# on the far side of the map. Overflow is available through selection.
+			var column := ceili(float(slot/5)/2)*(1 if (slot/5)%2==0 else -1)
+			var row := ceili(float(slot%5)/2)*(1 if slot%2==0 else -1)
+			var point: Vector2 = desired+Vector2(column*extent.x,row*extent.y)
+			var local: Rect2 = unit.vitals_rect_at(Vector2.ZERO)
+			point = point.clamp(safe.position-local.position,safe.end-local.end)
 			var rect: Rect2 = unit.vitals_rect_at(point).grow(3)
 			var blocked := false
+			for body in bodies:
+				if rect.intersects(body): blocked = true; break
+			if blocked: continue
 			for other in occupied:
 				if rect.intersects(other): blocked = true; break
-			if not blocked: chosen = point; occupied.append(rect); break
+			if not blocked: chosen = point; occupied.append(rect); placed = true; break
+		# Extremely crowded off-camera edges keep their body visible without a
+		# misleading bar outside the view. Selecting still exposes exact HP.
+		if not placed: unit.vitals.hide(); unit.vitals_link.hide(); continue
 		unit.set_vitals_position(chosen)
 
 static func prepare_result_controls(node: Node) -> void:
