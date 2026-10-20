@@ -2,7 +2,7 @@
 
 **사용자 확인 대기.**
 
-처리 810/10508개, 장 묶음 적용 7개. Codex 대사 작성·수정 0자.
+처리 924/10508개, 장 묶음 적용 8개. Codex 대사 작성·수정 0자.
 0160d 지침·좋은 예/나쁜 예·캐릭터 성격표를 그대로 사용했다. 파일럿 동결 원문을 기준으로 아르곤 응답 문자열을 직접 적용한다.
 
 ## 1. 메타데이터
@@ -22,12 +22,12 @@
 
 | 언어 | 대상 | 처리 | 변경 | 원문 유지 | 변경률 |
 |---|---:|---:|---:|---:|---:|
-| ko | 3508 | 270 | 48 | 222 | 17.78% |
-| en | 3500 | 270 | 51 | 219 | 18.89% |
-| zh_CN | 3500 | 270 | 63 | 207 | 23.33% |
+| ko | 3508 | 308 | 50 | 258 | 16.23% |
+| en | 3500 | 308 | 56 | 252 | 18.18% |
+| zh_CN | 3500 | 308 | 70 | 238 | 22.73% |
 
-- 호출 79회 / 입력 1,841,599 / 출력 63,206 / thinking 0 토큰.
-- 추정 비용 $4.315258. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
+- 호출 87회 / 입력 2,017,506 / 출력 68,778 / thinking 0 토큰.
+- 추정 비용 $4.722792. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
 
 ## 4. 변경 파일
 
@@ -57,7 +57,7 @@
 
 ## 8. 다음 작업
 
-남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY08, DAY09, DAY10, DAY11, DAY12, DAY13, DAY14, DAY15, DAY16, DAY17, DAY18, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
+남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY09, DAY10, DAY11, DAY12, DAY13, DAY14, DAY15, DAY16, DAY17, DAY18, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
 전체 적용 후 0121b 3언어×해상도×배율, 대화 소유권·DAY1~30 headless, 실제 EXE 6장 확인.
 헤드의 별도 병합 지시 전까지 사용자 확인 대기.
 
@@ -691,3 +691,99 @@
 - `골딘: 금화 90, 마력 30이면 시설 하나를 당장 강화할 수 있습니다.` (en)
   - 원문: Goldin: With 90 gold and 30 mana, we can upgrade one facility right away.
   - 아르곤: Goldin: With 90 gold and 30 mana, our budget covers just one upgrade.
+
+### STORY_D08_COMBAT_01
+
+- `STORY_D08_COMBAT_01_001` (ko)
+  - 원문: 오늘은 성장을 확인하는 전투입니다. 후반의 도둑 하나를 놓치지 마십시오.
+  - 아르곤: 오늘은 성장을 확인하는 전투입니다. 후반의 도둑 하나를 놓치지 마십시오.
+- `STORY_D08_COMBAT_01_002` (ko)
+  - 원문: 푸딩, 어제보다 오래 막을게!
+  - 아르곤: 푸딩, 어제보다 오래 막을게!
+- `STORY_D08_COMBAT_01_003` (ko)
+  - 원문: 곱도 어제보다 빨리 때릴게!
+  - 아르곤: 곱도 어제보다 빨리 때릴게!
+
+### STORY_D08_COMBAT_02
+
+- `STORY_D08_COMBAT_02_001` (ko)
+  - 원문: 성장 확인이지 성을 태우는 대회가 아니다!
+  - 아르곤: 성장 확인이지 성을 태우는 대회가 아니다!
+- `STORY_D08_COMBAT_02_002` (ko)
+  - 원문: 후방 도둑 진입! 복도 모퉁이에서 신발 끈 묶는 중입니다!
+  - 아르곤: 후방 도둑 진입! 복도 모퉁이에서 신발 끈 묶는 중입니다!
+- `STORY_D08_COMBAT_02_003` (ko)
+  - 원문: 기다려 줬다! 착한 도둑이다!
+  - 아르곤: 기다려 줬다! 착한 도둑이다!
+
+### STORY_D08_MANAGEMENT
+
+- `STORY_D08_MANAGEMENT_001` (ko)
+  - 원문: 마왕님, 푸딩 몸이 전보다 단단해졌어. 어제 벽에 부딪혔는데 벽이 먼저 미안하대.
+  - 아르곤: 마왕님, 푸딩 몸이 전보다 단단해졌어. 어제 벽에 부딪혔는데 벽이 먼저 미안하대.
+- `STORY_D08_MANAGEMENT_002` (ko)
+  - 원문: 벽이 말을 했다고?
+  - 아르곤: 벽이 말을 했다고?
+- `STORY_D08_MANAGEMENT_003` (ko)
+  - 원문: 아니. 금이 쫙 가서 그렇게 보였어.
+  - 아르곤: 아니. 금이 쫙 가서 그렇게 보였어.
+
+### STORY_D08_PRECOMBAT
+
+- `STORY_D08_PRECOMBAT_001` (ko)
+  - 원문: 내 화염구도 커졌어. 어제 시험했더니 촛불 세 개가 동시에 꺼졌지.
+  - 아르곤: 내 화염구도 커졌어. 어제 시험했더니 촛불 세 개가 동시에 꺼졌지.
+- `STORY_D08_PRECOMBAT_002` (ko)
+  - 원문: 불을 쐈는데 촛불이 왜 꺼지지?
+  - 아르곤: 불을 쐈는데 촛불이 왜 꺼지지?
+- `STORY_D08_PRECOMBAT_003` (ko)
+  - 원문: 폭발 바람이 좀 셌어. 천장 그을음은 원래 있던 거야.
+  - 아르곤: 폭발 바람이 좀 셌어. 천장 그을음은 원래 있던 거야.
+
+### STORY_D08_RESULT_WIN
+
+- `STORY_D08_RESULT_WIN_001` (ko)
+  - 원문: 진짜 더 오래 버텼어! 푸딩, 나중엔 입구를 혼자 꽉 막을 수 있을까?
+  - 아르곤: 진짜 더 오래 버텼어! 푸딩, 나중엔 입구를 혼자 꽉 막을 수 있을까?
+- `STORY_D08_RESULT_WIN_002` (ko)
+  - 원문: 혼자 막을 필요는 없다. 그래도 네가 원한다면 누구보다 든든해질 거다.
+  - 아르곤: 혼자 막을 필요는 없다. 그래도 네가 원한다면 누구보다 든든해질 거다.
+- `STORY_D08_RESULT_WIN_003` (ko)
+  - 원문: 곱은 도망가는 적 전부 잡는 곱 된다!
+  - 아르곤: 곱은 도망가는 적 전부 잡는 곱 된다!
+
+### data/campaign_days.json#/day_8/combat_start_lines
+
+- `39aef6d0d937cabdcf026f27::ko` (ko)
+  - 원문: 바티: 오늘은 성장 확인이 우선입니다. 후반 도둑 하나만 놓치지 않으면 됩니다.
+  - 아르곤: 바티: 오늘은 성장 확인이 우선입니다. 후반 도둑 하나만 놓치지 않으면 됩니다.
+- `바티: 오늘은 성장 확인이 우선입니다. 후반 도둑 하나만 놓치지 않으면 됩니다.` (en)
+  - 원문: Bati: Today, checking growth comes first. Just don't let that one late thief slip away.
+  - 아르곤: Bati: Today, checking growth comes first. Just don't let that one late thief slip away.
+- `바티: 오늘은 성장 확인이 우선입니다. 후반 도둑 하나만 놓치지 않으면 됩니다.` (zh_CN)
+  - 원문: 巴蒂：今天优先确认成长情况。只要别放跑后期的那名盗贼即可。
+  - 아르곤: 巴蒂：今天优先确认成长情况。只要别放跑后期的那名盗贼即可。
+
+### data/campaign_days.json#/day_8/management_lines
+
+- `052754aef888583821d0f73b::ko` (ko)
+  - 원문: 푸딩: 몸이 조금 단단해진 것 같아요. 다음엔 입구를 더 오래 막을 수 있을지도요.
+  - 아르곤: 푸딩: 몸이 조금 단단해진 것 같아요. 다음엔 입구를 더 오래 막을 수 있을지도요.
+- `23ea6eea9195ed866186011e::ko` (ko)
+  - 원문: 고브: 그럼 난 더 빨리 따라붙으면 되지? 성장하면 도망가는 녀석부터 잡는다!
+  - 아르곤: 고브: 그럼 난 더 빨리 따라붙으면 되지? 성장하면 도망가는 녀석부터 잡는다!
+- `548f9710685345e64b63b3ee::ko` (ko)
+  - 원문: 로로: 나는 아직 정규 방어전 투입보다 정찰이 맞아. 지도와 소문은 맡겨 둬.
+  - 아르곤: 로로: 나는 아직 정규 방어전 투입보다 정찰이 맞아. 지도와 소문은 맡겨 둬.
+
+### data/campaign_days.json#/day_8/result_lines
+
+- `4cd7f0dcbe35c19012a6910d::ko` (ko)
+  - 원문: 성장 예고: 푸딩, 고브, 핀의 다음 역할을 확인했다. (growth_preview)
+  - 아르곤: 성장 예고: 푸딩, 고브, 핀의 다음 역할을 확인했다. (growth_preview)
+- `4edb2e158b2198d4f682c786::ko` (ko)
+  - 원문: 몬스터 운용: 로로는 방어전 배치 전까지 원정/정찰 지원으로 유지한다.
+  - 아르곤: 몬스터 운용: 로로는 방어전 배치 전까지 원정/정찰 지원으로 유지한다.
+- `몬스터 운용: 로로는 방어전 배치 전까지 원정~1정찰 지원으로 유지한다.` (en)
+  - 원문: Monster roles: Rolo remains on expedition/scouting support until ready for defense placement.
+  - 아르곤: Monster roles: Rolo remains on expedition/scouting support until ready for defense placement.

@@ -287,6 +287,10 @@ def errors(row, text, glossary):
         before=widths(row['text'],row['locale']);after=widths(text,row['locale'])
         over=[n for n in before if after[n]>before[n]+.001]
         if over:issues.append('font width exceeds own original at sizes '+','.join(map(str,over)))
+        rejected_path=OUT/'runtime_rejections.json'
+        if rejected_path.exists():
+            for rejection in d.read(rejected_path).get(row.get('output_key',''),[]):
+                if rejection['text']==text:issues.append(rejection['reason'])
     return issues
 
 
@@ -452,7 +456,8 @@ def apply_chapter(chapter,manifest,selected,ev):
         if source.endswith('.gd'):
             scripts[source].append((row,value));continue
         current=d.pointer_get(documents[source],pointer)
-        assert current in (row['baseline_current'],row['text'],value),(source,pointer,'unrelated modification')
+        approved=[r['text'] for r in ev.get('runtime_replaced_selections',[]) if r['key']==row['output_key']]
+        assert current in (row['baseline_current'],row['text'],value,*approved),(source,pointer,'unrelated modification')
         files[source][pointer]=(current,value)
         if '/story/' in source and pointer.endswith('/text'):
             parent=d.pointer_get(documents[source],pointer.rsplit('/',1)[0])
@@ -468,7 +473,13 @@ def apply_chapter(chapter,manifest,selected,ev):
         # replace arbitrary repeated text or alter surrounding executable code.
         path=ROOT/source;raw=path.read_bytes().decode('utf-8-sig');edits=[]
         for row,value in entries:
-            a,b=row['script_span'];old=json.loads(raw[a:b]);assert old==row['text']
+            literal=r'"(?:[^"\\]|\\.)*"'
+            pattern=re.compile(r'\b(?:localized|loc)\(\s*('+literal+r')\s*,\s*('+literal+r')\s*,\s*('+literal+r')\s*\)',re.S)
+            calls=[m for m in pattern.finditer(raw) if raw.count('\n',0,m.start())+1==int(row['pointer'].split(':')[1])]
+            assert len(calls)==1,'Ambiguous inline localization call'
+            match=calls[0];ordinal=d.LANGS.index(row['locale'])+1;a,b=match.start(ordinal),match.end(ordinal)
+            old=json.loads(raw[a:b]);approved=[r['text'] for r in ev.get('runtime_replaced_selections',[]) if r['key']==row['output_key']]
+            assert old in (row['text'],value,*approved)
             if old!=value:edits.append((a,b,json.dumps(value,ensure_ascii=False)))
         for a,b,v in sorted(edits,reverse=True):raw=raw[:a]+v+raw[b:]
         if edits:path.write_bytes(raw.encode('utf-8'));changed.append(source)
@@ -517,6 +528,35 @@ def sync_aliases():
         subprocess.run(['git','commit','-m','Preserve translated lookups for Argon dialogue'],cwd=ROOT,check=True)
 
 
+def repair_runtime():
+    """Return actual layout failure reasons to Argon within the same retry cap."""
+    metrics=d.read(OUT/'final_metrics.json');ev=d.read(EVIDENCE);manifest=d.read(OUT/'manifest.json')
+    selected={r['key']:r for r in ev['selected']};by_uid={r['source']+'|'+r['pointer']+'|'+r['locale']:r for r in manifest}
+    reject=d.read(OUT/'runtime_rejections.json') if (OUT/'runtime_rejections.json').exists() else {}
+    keys={v['key']:'Godot shaped width exceeds own frozen original' for v in metrics['width_failures']}
+    for v in metrics['violations']:
+        locale=v['case'].split('|')[1];row=by_uid.get(v['source']+'|'+v['pointer']+'|'+locale)
+        if row:keys[row['output_key']]='0121b rendered overflow: '+v['reason']
+    affected=[]
+    for row in manifest:
+        if row['output_key'] not in keys:continue
+        prior=selected[row['output_key']]
+        if prior['text']==row['text']:continue
+        reject.setdefault(row['output_key'],[]).append({'text':prior['text'],'reason':keys[row['output_key']]})
+        ev.setdefault('runtime_replaced_selections',[]).append(prior)
+        affected.append(row)
+        del selected[row['output_key']]
+        for call in reversed(ev['calls']):
+            if call['scene']==row['scene']:
+                call.setdefault('runtime_validation_failures',[]).append({'key':row['output_key'],'rejected_text':prior['text'],'issues':[keys[row['output_key']]]})
+                call.setdefault('validation_failures',[]).append(call['runtime_validation_failures'][-1]);break
+    ev['selected']=list(selected.values())
+    ev['chapters']=[c for c in ev['chapters'] if c not in {r['chapter'] for r in affected}]
+    save(OUT/'runtime_rejections.json',reject);save(EVIDENCE,ev)
+    print('RUNTIME_REPAIR '+str(len(affected)),flush=True)
+    if affected:run()
+
+
 def verify():
     ev=d.read(EVIDENCE);manifest=d.read(OUT/'manifest.json');selected={r['key']:r for r in ev['selected']}
     pilot={r['key']:r for r in d.read(PILOT)['selected']}
@@ -545,6 +585,45 @@ def verify():
     print('EXACT_PROVENANCE_PASS '+str(count),flush=True)
 
 
+def verify_structure():
+    """All non-prose JSON and all executable GD structure must stay identical."""
+    ev=d.read(EVIDENCE);manifest=d.read(OUT/'manifest.json');selected={r['key']:r for r in ev['selected']}
+    rows_by_file=collections.defaultdict(list)
+    for row in manifest:rows_by_file[row['source']].append(row)
+    checked=0;mirror_checks=0
+    for source,rows in rows_by_file.items():
+        frozen=(OUT/'original_files'/source).read_bytes().decode('utf-8-sig')
+        current=(ROOT/source).read_bytes().decode('utf-8-sig')
+        if source.endswith('.gd'):
+            quoted=re.compile(r'"(?:[^"\\]|\\.)*"',re.S)
+            assert quoted.sub('""',frozen)==quoted.sub('""',current),(source,'executable structure changed')
+            checked+=1;continue
+        before=json.loads(frozen);after=json.loads(current);actual=json.loads(current)
+        for row in rows:
+            pointer=row['pointer'];base=d.pointer_get(before,pointer)
+            expected=selected[row['output_key']]['text']
+            assert d.pointer_get(after,pointer)==expected,(source,pointer,'not selected exact output')
+            d.pointer_set(after,pointer,base)
+            if '/story/' in source and pointer.endswith('/text'):
+                parent_pointer=pointer.rsplit('/',1)[0]
+                prior=d.pointer_get(before,parent_pointer);new=d.pointer_get(after,parent_pointer)
+                if 'line' in prior:
+                    prefix,sep,body=prior['line'].partition(': ')
+                    assert new['line']==prefix+sep+expected,(source,pointer,'mirror')
+                    new['line']=prior['line'];mirror_checks+=1
+        for alias in ev.get('lookup_aliases',[]):
+            if alias['source']!=source:continue
+            old_parent=d.pointer_get(before,alias['parent']);new_parent=d.pointer_get(after,alias['parent'])
+            assert d.pointer_get(actual,alias['parent'])[alias['lookup']]==alias['text'] and sha(alias['text'])==alias['sha256_utf8']
+            if alias['lookup'] not in old_parent:new_parent.pop(alias['lookup'],None)
+        assert before==after,(source,'non-dialogue JSON data changed')
+        checked+=1
+    preexisting=d.read(OUT/'preexisting_import_hashes.json')
+    assert all(hashlib.sha256((ROOT/p).read_bytes()).hexdigest()==h for p,h in preexisting.items()),'Preexisting imports changed'
+    ev['checks']['structure']={'sources_checked':checked,'transcript_mirrors':mirror_checks,'non_dialogue_changes':0,'preexisting_imports_preserved':len(preexisting),'at':now()};save(EVIDENCE,ev)
+    print('STRUCTURE_PASS '+str(checked)+' sources, '+str(mirror_checks)+' mirrors',flush=True)
+
+
 def report():
     ev=d.read(EVIDENCE);manifest=d.read(OUT/'manifest.json');selected={r['key']:r for r in ev['selected']}
     usage=collections.Counter()
@@ -563,7 +642,7 @@ def report():
     for locale in d.LANGS:
         rs=[r for r in manifest if r['locale']==locale];done=[r for r in rs if r['output_key'] in selected]
         changed=sum(selected[r['output_key']]['text']!=r['text'] for r in done)
-        stats[locale]={'total':len(rs),'processed':len(done),'changed':changed,'unchanged':len(done)-changed,'changed_percent':round(100*changed/len(done),2) if done else 0}
+        stats[locale]={'total':len(rs),'processed':len(done),'changed':changed,'unchanged':len(done)-changed,'changed_percent':round(100*changed/len(done),2) if done else 0,'unchanged_percent':round(100*(len(done)-changed)/len(done),2) if done else 0}
     ev['statistics']=stats;save(EVIDENCE,ev)
     pending=sorted({r['chapter'] for r in manifest if r['output_key'] not in selected})
     lines=['# V131 대사 전체 적용 — 2026-10-21','', '**사용자 확인 대기.**', '', f"처리 {len(selected)}/{len(manifest)}개, 장 묶음 적용 {len(ev['chapters'])}개. Codex 대사 작성·수정 0자.", '0160d 지침·좋은 예/나쁜 예·캐릭터 성격표를 그대로 사용했다. 파일럿 동결 원문을 기준으로 아르곤 응답 문자열을 직접 적용한다.', '', '## 1. 메타데이터','', '- WORKSTREAM_ID: V131-DIALOGUE-FULL-ARGON-ONLY', '- 목표 버전: v1.3.1, 공개 버전 메타데이터 유지.', f"- 브랜치: `{ev['branch']}` / 기준 SHA: `{ev['base_sha']}`.", '- main=origin/main=원격 main: d0e9436ff030ac2b3df330d0f4b9e6cdd0532b67 (시작 시 읽기 전용 ls-remote 대조).', '- 마지막 커밋: 이 문서를 포함한 `git log -1`로 확인. 로컬 커밋만, push·병합·태그·Steam 변경 없음.', '', '## 2. 목표와 범위','', '0160a 인벤토리의 스토리·캐릭터 대사·튜토리얼 문장을 장면 단위로 호출한다. 이름·화자·기술 필드·과거 원문 기록은 고정한다.', '[59,114행 범위 판정](V131_DIALOGUE_FULL_SCOPE_2026-10-21.csv), [전체 대조](V131_DIALOGUE_FULL_COMPARISON_2026-10-21.csv), [요청·응답·해시 증거](V131_DIALOGUE_FULL_EVIDENCE_2026-10-21.json).', '', '## 3. 완료한 작업·통계','', '| 언어 | 대상 | 처리 | 변경 | 원문 유지 | 변경률 |','|---|---:|---:|---:|---:|---:|']
@@ -580,5 +659,5 @@ def report():
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('phase',choices=['prepare','run','verify','report','supplement','sync-aliases']);args=parser.parse_args()
-    {'prepare':prepare,'run':run,'verify':verify,'report':report,'supplement':supplement,'sync-aliases':sync_aliases}[args.phase]()
+    parser=argparse.ArgumentParser();parser.add_argument('phase',choices=['prepare','run','verify','report','supplement','sync-aliases','repair-runtime','verify-structure']);args=parser.parse_args()
+    {'prepare':prepare,'run':run,'verify':verify,'report':report,'supplement':supplement,'sync-aliases':sync_aliases,'repair-runtime':repair_runtime,'verify-structure':verify_structure}[args.phase]()
