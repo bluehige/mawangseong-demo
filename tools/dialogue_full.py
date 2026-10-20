@@ -71,15 +71,18 @@ def is_target(row):
     if 'onboarding_flow_dialogue' in src:
         return key in ('text', 'instruction', 'content', 'prompt', 'description')
     if 'start_flow' in src:
-        return key in ('prologue', 'name_talk', 'name_confirm', 'name_prompt', 'name_rules', 'commands', 'guide_do', 'advance_hint', 'overwrite_body', 'no_save', 'old_time') or key.startswith('guide_') and key != 'guide_title'
+        return key in ('prologue', 'name_talk', 'name_confirm', 'name_prompt', 'name_rules', 'name_keys', 'commands', 'guide_do', 'advance_hint', 'overwrite_body', 'no_save', 'old_time') or key.startswith('guide_') and key != 'guide_title'
     if 'memory_entries' in src:
         return key in ('summary', 'quote', 'memory_text', 'text')
     if src.startswith('data/localization/'):
-        return '/tutorial.' in ptr or '/guide.' in ptr
+        return '/tutorial.' in ptr or '/guide.' in ptr or key in ('feedback.specialization_required','name.placeholder') or src.endswith('/v130r_map_ui.json') and any(key.startswith('map.'+x) for x in ('anyone_hurt_','leave_the_entrance_','food_first_','i_ll_watch_','don_t_put_real_','supplies_and_defense_'))
     if src.endswith('.gd'):
         return False  # Selected as aligned loc() triples in prepare().
     if key in ('lines','dialogue','dialogues','dialogue_templates','barks','join_lines','result_lines','management_dialogue'):
         return True
+    if src in ('data/campaign_days.json','data/raid_missions.json','data/regular_version/update3/fronts.json') and key=='summary':return True
+    if src=='data/regular_version/update3/fronts.json' and ptr.endswith('/epilogue_card/text'):return True
+    if src=='data/regular_version/update3/front_operations.json' and key=='description' and ptr.split('/')[1] in ('d28_holy_relic_registry_swap','d28_holy_pilgrim_detour','d28_guild_ledger_forgery','d28_guild_payroll_cut'):return True
     if any(s in ptr for s in ('dialogue', '_lines/', '/barks/', '/bark', 'battle_bark', 'victory_bark', 'defeat_bark', 'join_dialogue', 'quote', 'ending_hint', 'tutorial', '/instruction')):
         return key not in ('speaker', 'speaker_id', 'speaker_name', 'speaker_label', 'emotion', 'id', 'trigger', 'stage', 'title', 'display_name')
     if '/events/' in ptr or any(s in src for s in ('/events.json', '/duo_events_new.json', '/region_events.json', '/bond_events.json', '/crown_events.json', '/endings.json', '/council_endings.json', '/ending_rules.json')):
@@ -164,8 +167,9 @@ def prepare():
         for m in matches:
             ko = json.loads(m.group(1))
             context = raw[max(0, m.start()-900):m.end()+200].lower()
-            if not any(t in context for t in ('tutorial', 'guide', 'onboarding', 'dialogue', 'prologue', 'name_talk')): continue
-            if len(ko) < 10 or not any(c in ko for c in '.!?。！？\n'): continue
+            explicit_help=(source,line) in {('scripts/ui/MonsterWorkspaceUI.gd',92),('scripts/map_builder/ApprovedPlacementView.gd',845),('scripts/ui/MonsterWorkspaceUI.gd',292),('scripts/ui/MonsterWorkspaceUI.gd',298),('scripts/ui/ResultWorkspaceUI.gd',222)}
+            if not explicit_help and not any(t in context for t in ('tutorial', 'guide', 'onboarding', 'dialogue', 'prologue', 'name_talk')): continue
+            if not explicit_help and (len(ko) < 10 or not any(c in ko for c in '.!?。！？\n')): continue
             for lang, literal in zip(d.LANGS, m.groups()):
                 text = json.loads(literal)
                 row = next((dict(r) for r in triplet if r['locale']==lang and r['text']==text), None)

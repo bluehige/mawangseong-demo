@@ -2,7 +2,7 @@
 
 **사용자 확인 대기.**
 
-처리 1506/10508개, 장 묶음 적용 12개. Codex 대사 작성·수정 0자.
+처리 1668/10508개, 장 묶음 적용 13개. Codex 대사 작성·수정 0자.
 0160d 지침·좋은 예/나쁜 예·캐릭터 성격표를 그대로 사용했다. 파일럿 동결 원문을 기준으로 아르곤 응답 문자열을 직접 적용한다.
 
 ## 1. 메타데이터
@@ -22,12 +22,12 @@
 
 | 언어 | 대상 | 처리 | 변경 | 원문 유지 | 변경률 |
 |---|---:|---:|---:|---:|---:|
-| ko | 3508 | 502 | 74 | 428 | 14.74% |
-| en | 3500 | 502 | 88 | 414 | 17.53% |
-| zh_CN | 3500 | 502 | 98 | 404 | 19.52% |
+| ko | 3508 | 556 | 88 | 468 | 15.83% |
+| en | 3500 | 556 | 97 | 459 | 17.45% |
+| zh_CN | 3500 | 556 | 112 | 444 | 20.14% |
 
-- 호출 136회 / 입력 3,215,278 / 출력 111,824 / thinking 0 토큰.
-- 추정 비용 $7.548796. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
+- 호출 148회 / 입력 3,493,429 / 출력 120,836 / thinking 0 토큰.
+- 추정 비용 $8.195218. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
 
 ## 4. 변경 파일
 
@@ -57,7 +57,7 @@
 
 ## 8. 다음 작업
 
-남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY13, DAY14, DAY15, DAY16, DAY17, DAY18, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
+남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY14, DAY15, DAY16, DAY17, DAY18, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
 전체 적용 후 0121b 3언어×해상도×배율, 대화 소유권·DAY1~30 headless, 실제 EXE 6장 확인.
 헤드의 별도 병합 지시 전까지 사용자 확인 대기.
 
@@ -1195,3 +1195,111 @@
 - `밸런스 기준: 2장 초반은 승급 1명, 3장은 승급 2~03명을 기대하도록 조정한다.` (en)
   - 원문: Balance baseline: Early Chapter 2 is tuned for 1 promoted monster, and Chapter 3 for 2–3.
   - 아르곤: Balance baseline: Early Chapter 2 is tuned for 1 promoted monster, and Chapter 3 for 2–3.
+
+### STORY_D13_COMBAT_01
+
+- `STORY_D13_COMBAT_01_001` (ko)
+  - 원문: 진짜 단단해요! 밀어도 계속 와요!
+  - 아르곤: 진짜 단단해요! 밀어도 계속 와요!
+- `STORY_D13_COMBAT_01_002` (ko)
+  - 원문: 붙잡는 것만으로 충분합니다. 혼자 쓰러뜨리려 하지 마십시오.
+  - 아르곤: 붙잡기만 하면 됩니다. 혼자 쓰러뜨릴 필요는 없습니다.
+- `STORY_D13_COMBAT_01_003` (ko)
+  - 원문: 푸딩이 묶었어. 옆면을 태울게.
+  - 아르곤: 푸딩이 묶었어. 옆구리 구울게.
+
+### STORY_D13_COMBAT_02
+
+- `STORY_D13_COMBAT_02_001` (ko)
+  - 원문: 방패 우회 확인. 고블린 이동 경로 수정 필요.
+  - 아르곤: 방패 우회 확인. 고블린 이동 경로 수정 필요.
+- `STORY_D13_COMBAT_02_002` (ko)
+  - 원문: 기록하는 동안 한 바퀴 더 돌아줄까?
+  - 아르곤: 기록하는 동안 한 바퀴 더 돌아줄까?
+- `STORY_D13_COMBAT_02_003` (ko)
+  - 원문: 한 바퀴 말고 보물 방으로 가십시오! 도둑이 들어왔습니다!
+  - 아르곤: 한 바퀴 말고 보물 방으로 가십시오! 도둑이 들어왔습니다!
+
+### STORY_D13_COMBAT_03
+
+- `STORY_D13_COMBAT_03_001` (ko)
+  - 원문: 너희끼리 작전 회의라도 했냐?
+  - 아르곤: 너희끼리 작전 회의라도 했냐?
+- `STORY_D13_COMBAT_03_002` (ko)
+  - 원문: 왕국은 부서가 달라서 회의를 잘 안 해.
+  - 아르곤: 왕국은 부서가 달라서 회의를 잘 안 해.
+- `STORY_D13_COMBAT_03_003` (ko)
+  - 원문: 그건 조금 현실적이라 웃기지도 않네.
+  - 아르곤: 그건 조금 현실적이라 웃기지도 않네.
+
+### STORY_D13_MANAGEMENT
+
+- `STORY_D13_MANAGEMENT_001` (ko)
+  - 원문: 새로 오는 병사, 진짜 방패가 몸보다 커. 걸어오는 문짝 같아.
+  - 아르곤: 새로 오는 병사, 진짜 방패가 몸보다 커. 걸어오는 문짝 같아.
+- `STORY_D13_MANAGEMENT_002` (ko)
+  - 원문: 문짝이 문으로 들어온다고?
+  - 아르곤: 문짝이 문으로 들어온다고?
+- `STORY_D13_MANAGEMENT_011` (ko)
+  - 원문: 그리고 저 방패, 생각보다 불 잘 받을 것 같은데.
+  - 아르곤: 게다가 저 큰 문짝, 불은 아주 잘 붙겠는데?
+
+### STORY_D13_PRECOMBAT
+
+- `STORY_D13_PRECOMBAT_001` (ko)
+  - 원문: 방패병 하나가 전열을 오래 묶고 조사관이 뒤를 읽습니다. 후반 도둑까지 시선을 남겨두십시오.
+  - 아르곤: 방패병 하나가 앞을 오래 묶고 조사관이 뒤를 읽습니다. 후반 도둑까지 눈을 남겨 두십시오.
+- `STORY_D13_PRECOMBAT_002` (ko)
+  - 원문: 방패를 못 뚫으면 옆으로 가면 되지?
+  - 아르곤: 방패를 못 뚫으면 옆으로 가면 되지?
+- `STORY_D13_PRECOMBAT_011` (ko)
+  - 원문: 왕국 조사대! 방패 뒤를 유지하라!
+  - 아르곤: 왕국 조사대! 방패 뒤를 유지하라!
+
+### STORY_D13_RESULT_WIN
+
+- `STORY_D13_RESULT_WIN_001` (ko)
+  - 원문: 방패병 대응 완료. 속도보다 버티는 시간을 우선하는 병과입니다.
+  - 아르곤: 방패병 대응 완료. 속도보다 버티는 게 우선인 병과입니다.
+- `STORY_D13_RESULT_WIN_002` (ko)
+  - 원문: 느리게 오는데 왜 더 바빴지?
+  - 아르곤: 느리게 오는데 왜 더 바빴지?
+- `STORY_D13_RESULT_WIN_011` (ko)
+  - 원문: 두 번째 승급은 아직 보류하겠습니다. 대신 성 자체를 키울 준비가 필요합니다.
+  - 아르곤: 두 번째 승급은 잠시 미루죠. 다음엔 성 자체를 넓힐 준비부터 해야 합니다.
+
+### data/campaign_days.json#/day_13/combat_start_lines
+
+- `85dd8c0eb4e28933dc2d0f3e::ko` (ko)
+  - 원문: 아이리스: 신규 대응 병과 투입. 방패병은 진입 속도보다 버티는 시간을 우선 기록하겠습니다.
+  - 아르곤: 아이리스: 신규 대응 병과 투입. 방패병은 진입 속도보다 버티는 시간을 우선 기록하겠습니다.
+- `아이리스: 신규 대응 병과 투입. 방패병은 진입 속도보다 버티는 시간을 우선 기록하겠습니다.` (en)
+  - 원문: Iris: Deploying a new counter unit. For shieldbearers, I'll prioritize recording endurance over entry speed.
+  - 아르곤: Iris: Deploying a new counter unit. For shieldbearers, I'll prioritize recording endurance over entry speed.
+- `아이리스: 신규 대응 병과 투입. 방패병은 진입 속도보다 버티는 시간을 우선 기록하겠습니다.` (zh_CN)
+  - 원문: 艾莉丝：投入新的应对兵种。盾兵的记录以坚守时长为主，而非进入速度。
+  - 아르곤: 艾莉丝：投入新的应对兵种。盾兵的记录以坚守时长为主，而非进入速度。
+
+### data/campaign_days.json#/day_13/management_lines
+
+- `6c337e945dde61eeb48812fb::ko` (ko)
+  - 원문: 바티: 왕국이 어제 승급 기록을 봤습니다. 오늘은 느리고 단단한 방패병을 붙여 전열을 오래 묶어둘 겁니다.
+  - 아르곤: 바티: 왕국이 어제 승급 기록을 봤습니다. 오늘은 느리고 단단한 방패병으로 전열을 오래 묶어 둘 겁니다.
+- `6c00a7525ac07ae032ab6c0d::ko` (ko)
+  - 원문: 바티: 두 번째 승급은 아직 보류합니다. 자료가 부족한 상태에서 문어발 승급을 열면 전선 판단이 흐려집니다.
+  - 아르곤: 바티: 두 번째 승급은 아직 보류입니다. 자료도 없이 문어발 승급을 열면 전선부터 꼬입니다.
+- `ee16ecf93a45f0ca1f1eaa0b::ko` (ko)
+  - 원문: 골딘: 느린 적이라고 방치하면 수리비가 길게 늘어납니다. 감시초소와 가시복도 사용을 권합니다.
+  - 아르곤: 골딘: 느린 적이라고 방치하면 수리비는 빠르게 불어납니다. 감시초소와 가시복도를 권합니다.
+
+### data/campaign_days.json#/day_13/result_lines
+
+- `ddaf0097c4b2d5047a744b9e::ko` (ko)
+  - 원문: 신규 적 확인: 왕국 방패병은 느리고 단단한 전열 카운터다. (shieldbearer_class)
+  - 아르곤: 신규 적 확인: 왕국 방패병은 느리고 단단한 전열 카운터다. (shieldbearer_class)
+- `ce182f892d4099cab023181f::ko` (ko)
+  - 원문: 승급 기록: 두 번째 승급은 DAY23 계획까지 보류하고, 2장 초반은 승급 1명 기준으로 조정한다. (second_promotion_deferred)
+  - 아르곤: 승급 기록: 두 번째 승급은 DAY23 계획까지 보류하고, 2장 초반은 승급 1명 기준으로 조정한다. (second_promotion_deferred)
+- `승급 기록: 두 번째 승급은 DAY23 계획까지 보류하고, 2장 초반은 승급 1명 기준으로 조정한다. (second_promotion_deferred)` (en)
+  - 원문: Promotion record: The second promotion is deferred until the DAY23 plan; early Chapter 2 is tuned for 1 promoted monster. (second_promotion_deferred)
+  - 아르곤: Promotion record: The second promotion is deferred until the DAY23 plan; early Chapter 2 is tuned for 1 promoted monster. (second_promotion_deferred)
