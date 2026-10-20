@@ -2,7 +2,7 @@
 
 **사용자 확인 대기.**
 
-처리 3810/10508개, 장 묶음 적용 24개. Codex 대사 작성·수정 0자.
+처리 3868/10508개, 장 묶음 적용 25개. Codex 대사 작성·수정 0자.
 0160d 지침·좋은 예/나쁜 예·캐릭터 성격표를 그대로 사용했다. 파일럿 동결 원문을 기준으로 아르곤 응답 문자열을 직접 적용한다.
 
 ## 1. 메타데이터
@@ -22,12 +22,12 @@
 
 | 언어 | 대상 | 처리 | 변경 | 원문 유지 | 변경률 |
 |---|---:|---:|---:|---:|---:|
-| ko | 3508 | 1270 | 148 | 1122 | 11.65% |
-| en | 3500 | 1270 | 179 | 1091 | 14.09% |
-| zh_CN | 3500 | 1270 | 190 | 1080 | 14.96% |
+| ko | 3508 | 1292 | 156 | 1136 | 12.07% |
+| en | 3500 | 1288 | 185 | 1103 | 14.36% |
+| zh_CN | 3500 | 1288 | 193 | 1095 | 14.98% |
 
-- 호출 311회 / 입력 7,397,067 / 출력 257,178 / thinking 0 토큰.
-- 추정 비용 $17.365914. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
+- 호출 316회 / 입력 7,499,334 / 출력 259,958 / thinking 0 토큰.
+- 추정 비용 $17.598248. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
 
 ## 4. 변경 파일
 
@@ -68,7 +68,7 @@
 ## 10. 장면별 대표 비교
 
 
-### STORY_D01_COMBAT_TIME_01
+### STORY_D01_COMBAT_TIME_01 · 변경 0/6
 
 - `STORY_D01_COMBAT_TIME_01_001` (ko)
   - 원문: 여기가 소문난 수상한 구멍인가요? 안녕하세요. 혹시 오늘 무너지실 예정인가요?
@@ -80,31 +80,31 @@
   - 원문: Is this the suspicious hole I've heard about? Hello! Are you scheduled to collapse today?
   - 아르곤: Is this the suspicious hole I've heard about? Hello! Are you scheduled to collapse today?
 
-### STORY_D01_COMBAT_TIME_02
+### STORY_D01_COMBAT_TIME_02 · 변경 1/6
 
+- `STORY_D01_COMBAT_TIME_02_001` (zh_CN)
+  - 원문: 入侵者是探险者米洛。好奇心很旺盛，察言观色的能力稍显不足。
+  - 아르곤: 入侵者是探险者米洛。好奇心挺足，就是不太会看脸色。
 - `STORY_D01_COMBAT_TIME_02_001` (ko)
   - 원문: 침입자는 탐험가 밀로입니다. 호기심이 많고 눈치가 조금 부족합니다.
   - 아르곤: 침입자는 탐험가 밀로입니다. 호기심이 많고 눈치가 조금 부족합니다.
 - `STORY_D01_COMBAT_TIME_02_002` (ko)
   - 원문: 오, 앞에는 말랑한 벽이 있고 뒤에서는 불이 날아오네요. 독특한 환영식이군요.
   - 아르곤: 오, 앞에는 말랑한 벽이 있고 뒤에서는 불이 날아오네요. 독특한 환영식이군요.
-- `STORY_D01_COMBAT_TIME_02_001` (en)
-  - 원문: The intruder is Milo, an explorer. Plenty of curiosity. Rather less common sense.
-  - 아르곤: The intruder is Milo, an explorer. Plenty of curiosity. Rather less common sense.
 
-### STORY_D01_COMBAT_TIME_03
+### STORY_D01_COMBAT_TIME_03 · 변경 1/6
 
+- `STORY_D01_COMBAT_TIME_03_002` (en)
+  - 원문: It is a welcome party. Your gift is a fireball. No exchanges or refunds.
+  - 아르곤: It's a welcome party! Your gift is a fireball. No exchanges or refunds.
 - `STORY_D01_COMBAT_TIME_03_001` (ko)
   - 원문: 푸딩은 벽 아니야! 벽보다 귀엽고, 벽보다 잘 튕겨!
   - 아르곤: 푸딩은 벽 아니야! 벽보다 귀엽고, 벽보다 잘 튕겨!
 - `STORY_D01_COMBAT_TIME_03_002` (ko)
   - 원문: 환영식 맞아. 선물은 화염구고, 교환과 환불은 안 돼.
   - 아르곤: 환영식 맞아. 선물은 화염구고, 교환과 환불은 안 돼.
-- `STORY_D01_COMBAT_TIME_03_001` (en)
-  - 원문: Pudding's not a wall! Pudding's cuter and bouncier!
-  - 아르곤: Pudding's not a wall! Pudding's cuter and bouncier!
 
-### STORY_D01_COMBAT_TIME_04
+### STORY_D01_COMBAT_TIME_04 · 변경 0/6
 
 - `STORY_D01_COMBAT_TIME_04_001` (ko)
   - 원문: 잠깐만요. 조사서 제목을 ‘별일 없는 동굴’에서 ‘별일이 너무 많은 동굴’로 고칠게요!
@@ -116,19 +116,19 @@
   - 원문: One moment! I'm changing my report from 'Uneventful Cave' to 'Far Too Eventful Cave'!
   - 아르곤: One moment! I'm changing my report from 'Uneventful Cave' to 'Far Too Eventful Cave'!
 
-### STORY_D01_MANAGEMENT_ENTRY
+### STORY_D01_MANAGEMENT_ENTRY · 변경 16/24
 
-- `STORY_D01_MANAGEMENT_ENTRY_001` (ko)
-  - 원문: 마왕성의 첫 회의가 열렸다. 첫 안건은 뜻밖에도 천장에서 떨어졌다.
-  - 아르곤: 마왕성의 첫 회의가 열렸다. 첫 안건은 뜻밖에도 천장에서 떨어졌다.
 - `STORY_D01_MANAGEMENT_ENTRY_002` (ko)
   - 원문: 크흠. 첫 회의를 시작한다. 왕국을 두려움에 떨게 할 계획부터 듣겠다!
   - 아르곤: 크흠! 첫 회의다. 왕국을 벌벌 떨게 할 계획부터 보고하라!
 - `STORY_D01_MANAGEMENT_ENTRY_003` (ko)
   - 원문: 왕국보다 먼저 천장에서 물방울이 떨고 있습니다.
   - 아르곤: 왕국보다 천장 물방울이 먼저 떨고 있습니다.
+- `STORY_D01_MANAGEMENT_ENTRY_004` (ko)
+  - 원문: 저건 공포 연출이다. 동굴 전체가 긴장해서 식은땀을 흘리는 거지.
+  - 아르곤: 저건 공포 연출이다! 동굴도 내 위엄에 식은땀을 흘리는 거지.
 
-### STORY_D01_PLACEMENT_FRONT
+### STORY_D01_PLACEMENT_FRONT · 변경 0/6
 
 - `STORY_D01_PLACEMENT_FRONT_001` (ko)
   - 원문: 푸딩 옆이다! 곱, 말랑한 벽 옆의 안 말랑한 주먹 한다!
@@ -140,7 +140,7 @@
   - 원문: Next to Pudding! Gob be the not-squishy fist beside the squishy wall!
   - 아르곤: Next to Pudding! Gob be the not-squishy fist beside the squishy wall!
 
-### STORY_D01_PLACEMENT_REAR
+### STORY_D01_PLACEMENT_REAR · 변경 0/6
 
 - `STORY_D01_PLACEMENT_REAR_001` (ko)
   - 원문: 핀 옆이다! 불 피한 녀석은 곱이 때린다!
@@ -152,19 +152,19 @@
   - 원문: Next to Pynn! Gob hit anyone who dodges the fire!
   - 아르곤: Next to Pynn! Gob hit anyone who dodges the fire!
 
-### STORY_D01_PRECOMBAT
+### STORY_D01_PRECOMBAT · 변경 5/24
 
 - `STORY_D01_PRECOMBAT_001` (ko)
   - 원문: 푸딩은 앞이 제자리입니다. 몸으로 길을 막는 데는 그곳이 가장 잘 맞습니다.
   - 아르곤: 푸딩은 앞줄이 제자리입니다. 몸으로 길을 막기엔 거기가 딱입니다.
-- `STORY_D01_PRECOMBAT_002` (ko)
-  - 원문: 푸딩, 잘 막아! 길도 막고, 바람도 막고, 급하면 대화도 막아!
-  - 아르곤: 푸딩, 잘 막아! 길도 막고, 바람도 막고, 급하면 대화도 막아!
-- `STORY_D01_PRECOMBAT_003` (ko)
-  - 원문: 핀은 뒤에서 쏩니다. 앞에 세우면 적보다 우리 뒤통수가 더 위험합니다.
-  - 아르곤: 핀은 뒤에서 쏩니다. 앞에 세우면 적보다 우리 뒤통수가 더 위험합니다.
+- `STORY_D01_PRECOMBAT_007` (ko)
+  - 원문: 그리고 모두에게 내릴 지침은 ‘사수’입니다. 오늘은 제자리를 지키는 것부터 배우십시오.
+  - 아르곤: 그리고 전원 지침은 ‘사수’입니다. 오늘은 제자리 지키는 것부터 배우십시오.
+- `STORY_D01_PRECOMBAT_001` (en)
+  - 원문: Pudding belongs at the front. That's the best place to block the path with that body.
+  - 아르곤: Pudding belongs up front. With a body like that, it's the best spot to block the way.
 
-### STORY_D01_RESULT_LOSS
+### STORY_D01_RESULT_LOSS · 변경 0/6
 
 - `STORY_D01_RESULT_LOSS_001` (ko)
   - 원문: 왕좌가 부서졌습니다. 첫날부터 부동산 소유권이 흔들리고 있습니다.
@@ -176,31 +176,31 @@
   - 원문: The throne is broken. Our claim to the property is already shaky on day one.
   - 아르곤: The throne is broken. Our claim to the property is already shaky on day one.
 
-### STORY_D01_RESULT_WIN
+### STORY_D01_RESULT_WIN · 변경 19/24
 
 - `STORY_D01_RESULT_WIN_001` (ko)
   - 원문: 이겼다! 첫날부터 승리라니, 역시 나는 타고난 마왕이군!
   - 아르곤: 이겼다! 첫날부터 이기다니, 역시 난 타고난 마왕이군!
-- `STORY_D01_RESULT_WIN_002` (ko)
-  - 원문: 정확히는 부하 셋이 싸웠고 마왕님은 왕좌 옆에서 크게 응원하셨습니다.
-  - 아르곤: 정확히는 부하 셋이 싸웠고 마왕님은 왕좌 옆에서 크게 응원하셨습니다.
 - `STORY_D01_RESULT_WIN_003` (ko)
   - 원문: 지휘관의 목소리도 전력이다. 내 목은 지금 아주 전투적으로 쉬었다.
   - 아르곤: 지휘관 목소리도 전력이다! 내 목은 지금 아주 전투적으로 쉬었다.
+- `STORY_D01_RESULT_WIN_004` (ko)
+  - 원문: 정산 끝났습니다. 악명과 금화가 조금 늘었고, 목캔디 비용이 조금 줄었습니다.
+  - 아르곤: 정산 끝났습니다. 악명과 금화가 좀 늘었고, 목캔디 예산이 좀 줄었습니다.
 
-### STORY_D02_COMBAT_TIME_01
+### STORY_D02_COMBAT_TIME_01 · 변경 2/6
 
+- `STORY_D02_COMBAT_TIME_01_002` (en)
+  - 원문: The throne is valuable too! That wasn't an invitation!
+  - 아르곤: The throne is valuable too! Wait—don't take that!
+- `STORY_D02_COMBAT_TIME_01_002` (zh_CN)
+  - 원문: 王座也很值钱！不是让你搬走的意思！
+  - 아르곤: 王座也很值钱！等等，不是叫你搬走！
 - `STORY_D02_COMBAT_TIME_01_001` (ko)
   - 원문: 목표는 보물 보관실. 왕좌는 무겁고 보물은 가볍거든.
   - 아르곤: 목표는 보물 보관실. 왕좌는 무겁고 보물은 가볍거든.
-- `STORY_D02_COMBAT_TIME_01_002` (ko)
-  - 원문: 왕좌도 값나간다! 아니, 가져가라는 뜻은 아니다!
-  - 아르곤: 왕좌도 값나간다! 아니, 가져가라는 뜻은 아니다!
-- `STORY_D02_COMBAT_TIME_01_001` (en)
-  - 원문: The Treasury's my target. Thrones are heavy. Treasure is light.
-  - 아르곤: The Treasury's my target. Thrones are heavy. Treasure is light.
 
-### STORY_D02_COMBAT_TIME_02
+### STORY_D02_COMBAT_TIME_02 · 변경 6/6
 
 - `STORY_D02_COMBAT_TIME_02_001` (ko)
   - 원문: 마왕님, 적에게 자산 목록을 설명하지 마십시오.
@@ -212,7 +212,7 @@
   - 원문: My lord, please stop explaining our asset inventory to the enemy.
   - 아르곤: My lord, please stop reading our asset list to the enemy.
 
-### STORY_D02_COMBAT_TIME_03
+### STORY_D02_COMBAT_TIME_03 · 변경 0/6
 
 - `STORY_D02_COMBAT_TIME_03_001` (ko)
   - 원문: 멈춰! 곱이 아직 안 때렸다!
@@ -224,7 +224,7 @@
   - 원문: Stop! Gob hasn't hit you yet!
   - 아르곤: Stop! Gob hasn't hit you yet!
 
-### STORY_D02_COMBAT_TIME_04
+### STORY_D02_COMBAT_TIME_04 · 변경 0/6
 
 - `STORY_D02_COMBAT_TIME_04_001` (ko)
   - 원문: 그럼 불로 줄을 그어줄게. 저기부터 차례대로 맞아.
@@ -236,19 +236,19 @@
   - 원문: Then I'll draw a line with fire. Take your hits in order, starting there.
   - 아르곤: Then I'll draw a line with fire. Take your hits in order, starting there.
 
-### STORY_D02_MANAGEMENT_ENTRY
+### STORY_D02_MANAGEMENT_ENTRY · 변경 21/24
 
 - `STORY_D02_MANAGEMENT_ENTRY_001` (ko)
   - 원문: 보물 보관실 개방이 끝났습니다. 내용물보다 명패가 더 비싸 보이는 게 장점입니다.
   - 아르곤: 보물 보관실을 열었습니다. 알맹이보다 명패가 더 비싸 보이는 게 장점입니다.
-- `STORY_D02_MANAGEMENT_ENTRY_002` (ko)
-  - 원문: 보물 보관실이라니. 드디어 마왕성다운 방이 생겼군.
-  - 아르곤: 보물 보관실이라니. 드디어 마왕성다운 방이 생겼군.
-- `STORY_D02_MANAGEMENT_ENTRY_003` (ko)
-  - 원문: 현재 보물은 금화 몇 닢, 영수증 한 묶음, 마왕님의 미납 관리비 고지서입니다.
-  - 아르곤: 현재 보물은 금화 몇 닢, 영수증 한 묶음, 마왕님의 미납 관리비 고지서입니다.
+- `STORY_D02_MANAGEMENT_ENTRY_004` (ko)
+  - 원문: 마지막 것은 보물이 아니다. 아무도 발견해선 안 되는 기밀문서다.
+  - 아르곤: 마지막 건 보물이 아니다! 누구도 봐선 안 될 기밀문서다.
+- `STORY_D02_MANAGEMENT_ENTRY_005` (ko)
+  - 원문: 그래서 금고 가장 안쪽에 넣었습니다. 언젠가는 반드시 발견돼야 합니다.
+  - 아르곤: 그래서 금고 맨 안쪽에 모셨습니다. 납부일 전엔 꼭 발견돼야 하거든요.
 
-### STORY_D02_PRECOMBAT
+### STORY_D02_PRECOMBAT · 변경 0/24
 
 - `STORY_D02_PRECOMBAT_001` (ko)
   - 원문: 니아는 왕좌보다 보물 보관실을 먼저 노립니다. 주 경로만 지키면 놓칠 수 있습니다.
@@ -260,7 +260,7 @@
   - 원문: 정확히는 전 재산과 제 존재 이유의 상당 부분입니다.
   - 아르곤: 정확히는 전 재산과 제 존재 이유의 상당 부분입니다.
 
-### STORY_D02_RESULT_WIN
+### STORY_D02_RESULT_WIN · 변경 0/30
 
 - `STORY_D02_RESULT_WIN_001` (ko)
   - 원문: 보물 손실 0. 제 심장도 놀라서 멈출 뻔했습니다.
@@ -272,7 +272,7 @@
   - 원문: 너 원래 심장 없잖아.
   - 아르곤: 너 원래 심장 없잖아.
 
-### STORY_D03_COMBAT_BOSS_HP_25
+### STORY_D03_COMBAT_BOSS_HP_25 · 변경 0/6
 
 - `STORY_D03_COMBAT_BOSS_HP_25_001` (ko)
   - 원문: 레온, 네가 견습이라도 용사라면 나도 신입이라도 마왕이다. 여기서 물러서진 않는다.
@@ -284,7 +284,7 @@
   - 원문: Leon, if an apprentice can be a hero, a newcomer can be a demon lord. I'm not backing down.
   - 아르곤: Leon, if an apprentice can be a hero, a newcomer can be a demon lord. I'm not backing down.
 
-### STORY_D03_COMBAT_BOSS_HP_50
+### STORY_D03_COMBAT_BOSS_HP_50 · 변경 0/6
 
 - `STORY_D03_COMBAT_BOSS_HP_50_001` (ko)
   - 원문: 밖에서 보니까 둘 다 직함부터 키우고 실력은 따라가는 중이네.
@@ -296,7 +296,7 @@
   - 원문: From out here, it looks like both of you grew your titles first. Your skills are still catching up.
   - 아르곤: From out here, it looks like both of you grew your titles first. Your skills are still catching up.
 
-### STORY_D03_COMBAT_BOSS_HP_75
+### STORY_D03_COMBAT_BOSS_HP_75 · 변경 0/12
 
 - `STORY_D03_COMBAT_BOSS_HP_75_001` (ko)
   - 원문: 마왕 {{player_name}}! 나는 견습 용사 레온! 이 어둠의 소굴을 해방하겠다!
@@ -308,19 +308,19 @@
   - 원문: 용사 매뉴얼에는 소굴, 동굴, 성채 등 악의 거점이라고 적혀 있다!
   - 아르곤: 용사 매뉴얼에는 소굴, 동굴, 성채 등 악의 거점이라고 적혀 있다!
 
-### STORY_D03_MANAGEMENT_ENTRY
+### STORY_D03_MANAGEMENT_ENTRY · 변경 10/24
 
-- `STORY_D03_MANAGEMENT_ENTRY_001` (ko)
-  - 원문: 견습 용사 레온이 접근 중입니다. 초반 수련의 마지막 방어전이 될 겁니다.
-  - 아르곤: 견습 용사 레온이 접근 중입니다. 초반 수련의 마지막 방어전이 될 겁니다.
-- `STORY_D03_MANAGEMENT_ENTRY_002` (ko)
-  - 원문: 드디어 용사인가. 바티, 내 등장 대사는 준비됐나?
-  - 아르곤: 드디어 용사인가. 바티, 내 등장 대사는 준비됐나?
-- `STORY_D03_MANAGEMENT_ENTRY_003` (ko)
-  - 원문: 세 줄 준비했습니다. 전투 중 두 줄 반쯤 끊길 가능성도 계산했습니다.
-  - 아르곤: 세 줄 준비했습니다. 전투 중 두 줄 반쯤 끊길 가능성도 계산했습니다.
+- `STORY_D03_MANAGEMENT_ENTRY_004` (ko)
+  - 원문: 회복 둥지도 열었습니다. 치료비라는 단어가 무서워서 둥지라고 부르기로 했습니다.
+  - 아르곤: 회복 둥지도 열었습니다. 치료비라는 말이 더 무서워서 둥지라 부르기로 했습니다.
+- `STORY_D03_MANAGEMENT_ENTRY_002` (zh_CN)
+  - 원문: 终于来勇者了吗。巴蒂，我的登场台词准备好了吗？
+  - 아르곤: 终于来勇者了！巴蒂，我的登场台词准备好了吗？
+- `STORY_D03_MANAGEMENT_ENTRY_003` (en)
+  - 원문: Three lines prepared. I've also allowed for two and a half to be interrupted by combat.
+  - 아르곤: Three lines prepared. I also factored in two and a half getting cut off mid-battle.
 
-### STORY_D03_PRECOMBAT
+### STORY_D03_PRECOMBAT · 변경 0/24
 
 - `STORY_D03_PRECOMBAT_001` (ko)
   - 원문: 생존 우선 지침을 쓰면 위험한 부하가 회복 둥지 쪽으로 물러납니다.
@@ -332,31 +332,31 @@
   - 원문: 마왕님 허세는 회복 둥지 두 개로도 부족할 것 같은데.
   - 아르곤: 마왕님 허세는 회복 둥지 두 개로도 부족할 것 같은데.
 
-### STORY_D03_RESULT_LOSS
+### STORY_D03_RESULT_LOSS · 변경 2/6
 
-- `STORY_D03_RESULT_LOSS_001` (ko)
-  - 원문: 해냈다! 그런데 이 왕좌, 생각보다 쉽게 부서져서 조금 미안하다.
-  - 아르곤: 해냈다! 그런데 이 왕좌, 생각보다 쉽게 부서져서 조금 미안하다.
 - `STORY_D03_RESULT_LOSS_002` (ko)
   - 원문: 그건 내 권위와 허리 지지대를 동시에 담당하던 왕좌다!
   - 아르곤: 그건 내 권위와 허리까지 함께 받쳐 주던 왕좌다!
-- `STORY_D03_RESULT_LOSS_001` (en)
-  - 원문: I did it! Though I feel a bit bad. That throne broke more easily than I expected.
-  - 아르곤: I did it! Though I feel a bit bad. That throne broke more easily than I expected.
+- `STORY_D03_RESULT_LOSS_002` (zh_CN)
+  - 원문: 那可是同时支撑着我的威严和腰椎的王座！
+  - 아르곤: 那可是同时支撑着我的威严和老腰的王座！
+- `STORY_D03_RESULT_LOSS_001` (ko)
+  - 원문: 해냈다! 그런데 이 왕좌, 생각보다 쉽게 부서져서 조금 미안하다.
+  - 아르곤: 해냈다! 그런데 이 왕좌, 생각보다 쉽게 부서져서 조금 미안하다.
 
-### STORY_D03_RESULT_WIN
+### STORY_D03_RESULT_WIN · 변경 5/24
 
-- `STORY_D03_RESULT_WIN_001` (ko)
-  - 원문: 졌다. 다음엔 매뉴얼에 너희 마왕성 항목을 새로 만들어서 오겠다.
-  - 아르곤: 졌다. 다음엔 매뉴얼에 너희 마왕성 항목을 새로 만들어서 오겠다.
-- `STORY_D03_RESULT_WIN_002` (ko)
-  - 원문: 항목명은 ‘초보 마왕이라고 방심하지 말 것’으로 해라.
-  - 아르곤: 항목명은 ‘초보 마왕이라고 방심하지 말 것’으로 해라.
-- `STORY_D03_RESULT_WIN_003` (ko)
-  - 원문: 싫어. ‘작지만 유난히 시끄러운 마왕성’으로 할 거다.
-  - 아르곤: 싫어. ‘작지만 유난히 시끄러운 마왕성’으로 할 거다.
+- `STORY_D03_RESULT_WIN_001` (zh_CN)
+  - 원문: 我输了。下次我会在手册里给你们的魔王城另开一个条目。
+  - 아르곤: 我输了。下次我会在手册里给你们的魔王城单开一条。
+- `STORY_D03_RESULT_WIN_006` (en)
+  - 원문: Day three: apprentice hero repelled. We now have one piece of evidence for calling this cave a castle.
+  - 아르곤: Day three: apprentice hero repelled. We finally have one excuse to call this cave a castle.
+- `STORY_D03_RESULT_WIN_006` (zh_CN)
+  - 원문: 第三天，击退见习勇者。现在我们总算有一个理由，硬说这个洞穴是一座城了。
+  - 아르곤: 第三天，击退见习勇者。我们总算有一条理由，硬说这山洞是座城了。
 
-### STORY_D04_DEFENSE_ARRIVAL
+### STORY_D04_DEFENSE_ARRIVAL · 변경 0/6
 
 - `STORY_D04_DEFENSE_ARRIVAL_001` (ko)
   - 원문: 표지판대로 왔는데 마을이 왜 가시 복도부터 시작하죠?
@@ -368,7 +368,7 @@
   - 원문: I followed the sign. Why does the village start with a Spike Corridor?
   - 아르곤: I followed the sign. Why does the village start with a Spike Corridor?
 
-### STORY_D04_MANAGEMENT_ENTRY
+### STORY_D04_MANAGEMENT_ENTRY · 변경 13/24
 
 - `STORY_D04_MANAGEMENT_ENTRY_001` (ko)
   - 원문: 레온을 물리친 소문이 퍼지고 있습니다. 이제 기다리기만 해서는 악명이 천천히 오릅니다.
@@ -376,11 +376,11 @@
 - `STORY_D04_MANAGEMENT_ENTRY_002` (ko)
   - 원문: 그럼 우리가 찾아가는 건가? 드디어 침공이라는 단어를 쓸 때군.
   - 아르곤: 그럼 우리가 쳐들어가는 건가? 드디어 침공이란 말을 써 보는군!
-- `STORY_D04_MANAGEMENT_ENTRY_003` (ko)
-  - 원문: 첫 목표는 마을 외곽 표지판입니다.
-  - 아르곤: 첫 목표는 마을 외곽 표지판입니다.
+- `STORY_D04_MANAGEMENT_ENTRY_007` (ko)
+  - 원문: 마지막 것은 정식 기술인가?
+  - 아르곤: 마지막 건 정식 기술이냐?
 
-### STORY_D04_RAID_RESOLUTION
+### STORY_D04_RAID_RESOLUTION · 변경 0/57
 
 - `STORY_D04_RAID_RESOLUTION_001` (ko)
   - 원문: 주변에 마을 사람은 없습니다. 지금 돌리면 아무도 모릅니다.
@@ -392,7 +392,7 @@
   - 원문: 훌륭하다. 오늘부터 우리 성의 편의시설은 인구 0명, 왕좌 1개다!
   - 아르곤: 훌륭하다. 오늘부터 우리 성의 편의시설은 인구 0명, 왕좌 1개다!
 
-### STORY_D04_RAID_ROSTER
+### STORY_D04_RAID_ROSTER · 변경 0/39
 
 - `STORY_D04_RAID_ROSTER_001` (ko)
   - 원문: 목표는 파괴가 아니라 방향을 살짝 돌리는 겁니다. 탐험가가 우리 성 쪽으로 길을 잘못 들게 만드십시오.
@@ -404,19 +404,19 @@
   - 원문: 돌리는 것까지만. 표지판 이사는 다음 원정이다.
   - 아르곤: 돌리는 것까지만. 표지판 이사는 다음 원정이다.
 
-### STORY_D05_COMBAT_TIME_01
+### STORY_D05_COMBAT_TIME_01 · 변경 4/6
 
-- `STORY_D05_COMBAT_TIME_01_001` (ko)
-  - 원문: 또 이 방이에요! 아까 있던 말랑한 벽까지 그대로잖아요!
-  - 아르곤: 또 이 방이에요! 아까 있던 말랑한 벽까지 그대로잖아요!
 - `STORY_D05_COMBAT_TIME_01_002` (ko)
   - 원문: 푸딩 기억해? 오늘도 못 지나가!
   - 아르곤: 벽 아니야, 푸딩이 오늘도 막아!
 - `STORY_D05_COMBAT_TIME_01_001` (en)
   - 원문: This room again! Even the squishy wall is exactly where it was!
   - 아르곤: This room again! Even that squishy wall is in the same spot!
+- `STORY_D05_COMBAT_TIME_01_002` (en)
+  - 원문: You remember Pudding? Still not getting through!
+  - 아르곤: Wall? I'm Pudding! Still not getting through!
 
-### STORY_D05_COMBAT_TIME_02
+### STORY_D05_COMBAT_TIME_02 · 변경 1/6
 
 - `STORY_D05_COMBAT_TIME_02_001` (ko)
   - 원문: 기억은 하는데 반가운 상황은 아닌 것 같아요!
@@ -428,7 +428,7 @@
   - 원문: I remember, but I wouldn't call this a happy reunion!
   - 아르곤: I remember, but I wouldn't call this a happy reunion!
 
-### STORY_D05_COMBAT_TIME_03
+### STORY_D05_COMBAT_TIME_03 · 변경 0/6
 
 - `STORY_D05_COMBAT_TIME_03_001` (ko)
   - 원문: 곱을 따라가지 마라! 특히 우리 편도!
@@ -440,31 +440,31 @@
   - 원문: Don't follow Gob! That especially goes for our side!
   - 아르곤: Don't follow Gob! That especially goes for our side!
 
-### STORY_D05_COMBAT_TIME_04
+### STORY_D05_COMBAT_TIME_04 · 변경 3/6
 
-- `STORY_D05_COMBAT_TIME_04_001` (ko)
-  - 원문: 그건 출구가 아니라 조리 과정이잖아요!
-  - 아르곤: 그건 출구가 아니라 조리 과정이잖아요!
 - `STORY_D05_COMBAT_TIME_04_002` (ko)
   - 원문: 이제 알겠나. 이 성에서는 길 하나에도 이야기가 있다!
   - 아르곤: 이제 알겠나? 이 성에선 길 하나에도 레시피가 있다!
-- `STORY_D05_COMBAT_TIME_04_001` (en)
-  - 원문: That's not an exit. That's a cooking process!
-  - 아르곤: That's not an exit. That's a cooking process!
+- `STORY_D05_COMBAT_TIME_04_002` (en)
+  - 원문: Now do you understand? Every path in this castle has a story!
+  - 아르곤: See? Every path in this castle has a story, and a recipe!
+- `STORY_D05_COMBAT_TIME_04_002` (zh_CN)
+  - 원문: 这下明白了吗？这座城里，每条路都有故事！
+  - 아르곤: 这下懂了吧？本城每条路有故事，也有火候！
 
-### STORY_D05_MANAGEMENT_ENTRY
+### STORY_D05_MANAGEMENT_ENTRY · 변경 20/24
 
-- `STORY_D05_MANAGEMENT_ENTRY_001` (ko)
-  - 원문: 표지판 효과가 나타났습니다. 길 잃은 탐험가들이 평소보다 늦고 띄엄띄엄 도착합니다.
-  - 아르곤: 표지판 효과가 나타났습니다. 길 잃은 탐험가들이 평소보다 늦고 띄엄띄엄 도착합니다.
-- `STORY_D05_MANAGEMENT_ENTRY_002` (ko)
-  - 원문: 보았느냐. 이것이 길 자체를 무기로 쓰는 고등 전술이다.
-  - 아르곤: 보았느냐. 이것이 길 자체를 무기로 쓰는 고등 전술이다.
 - `STORY_D05_MANAGEMENT_ENTRY_003` (ko)
   - 원문: 사실 복도 지도도 조금 틀려서 우리 정찰대도 어제 두 번 길을 잃었습니다.
   - 아르곤: 다만 복도 지도도 좀 틀려서 어제 우리 정찰대도 두 번이나 헤맸습니다.
+- `STORY_D05_MANAGEMENT_ENTRY_004` (ko)
+  - 원문: 그건 적에게 말하지 마라. 고등 전술의 신비가 사라진다.
+  - 아르곤: 적에겐 절대 말 마라! 고등 전술의 신비가 다 깨진다.
+- `STORY_D05_MANAGEMENT_ENTRY_005` (ko)
+  - 원문: 오늘 보급 상자에 마왕성 도장을 찍는 원정도 선택할 수 있습니다.
+  - 아르곤: 오늘은 보급 상자에 마왕성 도장만 찍고 오는 원정도 있습니다.
 
-### STORY_D05_PRECOMBAT
+### STORY_D05_PRECOMBAT · 변경 0/24
 
 - `STORY_D05_PRECOMBAT_001` (ko)
   - 원문: 저기요! 이 길 아까도 지나온 것 같은데 벽의 물자국 모양만 달라요!
@@ -476,7 +476,7 @@
   - 원문: 공사 중 복도를 잘못 연결한 결과입니다.
   - 아르곤: 공사 중 복도를 잘못 연결한 결과입니다.
 
-### STORY_D05_RAID_RESULT
+### STORY_D05_RAID_RESULT · 변경 0/9
 
 - `STORY_D05_RAID_RESULT_001` (ko)
   - 원문: 보급 상자마다 마왕성 도장을 찍었습니다. 하나는 거꾸로 찍었지만 더 수상해 보여서 그냥 뒀습니다!
@@ -488,7 +488,7 @@
   - 원문: 도장 하나로 조직이 생겼군. 우리보다 왕국이 우리를 높게 평가한다.
   - 아르곤: 도장 하나로 조직이 생겼군. 우리보다 왕국이 우리를 높게 평가한다.
 
-### STORY_D05_RESULT_WIN
+### STORY_D05_RESULT_WIN · 변경 0/24
 
 - `STORY_D05_RESULT_WIN_001` (ko)
   - 원문: 인정할게요. 이곳은 작은데 이상하게 다시는 오기 싫을 만큼 길어요.
@@ -500,7 +500,7 @@
   - 원문: 보통은 불편하다는 뜻입니다.
   - 아르곤: 보통은 불편하다는 뜻입니다.
 
-### data/campaign_days.json#/day_5/combat_start_lines
+### data/campaign_days.json#/day_5/combat_start_lines · 변경 0/3
 
 - `9fdd572f0383b8caa8911ab6::ko` (ko)
   - 원문: 밀로: 잠깐만요. 여기가 왕좌 앞이면 방금 지나온 왕좌는 뭔가요?
@@ -512,19 +512,19 @@
   - 원문: 米洛：等等。如果这里是王座前，那刚才路过的王座又是什么？
   - 아르곤: 米洛：等等。如果这里是王座前，那刚才路过的王座又是什么？
 
-### data/campaign_days.json#/day_5/management_lines
+### data/campaign_days.json#/day_5/management_lines · 변경 2/6
 
 - `d1aa9d39636a2785b484ff3d::ko` (ko)
   - 원문: 바티: 오늘은 길 잃은 탐험가 비중이 높습니다. 배치를 정비하고 다음 원정도 준비하십시오.
   - 아르곤: 바티: 오늘은 길 잃은 탐험가가 많습니다. 배치를 손보고 다음 원정도 준비하십시오.
+- `바티: 오늘은 길 잃은 탐험가 비중이 높습니다. 배치를 정비하고 다음 원정도 준비하십시오.` (en)
+  - 원문: Bati: Many of today's intruders are lost explorers. Refine your placements and prepare the next expedition.
+  - 아르곤: Bati: Today's intruders are mostly lost explorers. Adjust your placements and prepare the next expedition.
 - `bf9c719452e78b659bbd18ca::ko` (ko)
   - 원문: 밀로: 이 지도에 왕좌가 세 군데나 표시되어 있는데요?
   - 아르곤: 밀로: 이 지도에 왕좌가 세 군데나 표시되어 있는데요?
-- `밀로: 이 지도에 왕좌가 세 군데나 표시되어 있는데요?` (en)
-  - 원문: Milo: This map has three Thrones marked on it?
-  - 아르곤: Milo: This map has three Thrones marked on it?
 
-### STORY_D06_COMBAT_01
+### STORY_D06_COMBAT_01 · 변경 0/12
 
 - `STORY_D06_COMBAT_01_001` (ko)
   - 원문: 탐험가들이 앞을 열었네. 그럼 난 늘 하던 대로 비싼 쪽으로 갈게.
@@ -536,31 +536,31 @@
   - 원문: 단골 할인은 없습니다! 오히려 재침입 할증이 붙습니다!
   - 아르곤: 단골 할인은 없습니다! 오히려 재침입 할증이 붙습니다!
 
-### STORY_D06_COMBAT_02
+### STORY_D06_COMBAT_02 · 변경 4/12
 
-- `STORY_D06_COMBAT_02_001` (ko)
-  - 원문: 잡았다! 아니, 거의 잡았다! 아니, 지금부터 잡는다!
-  - 아르곤: 잡았다! 아니, 거의 잡았다! 아니, 지금부터 잡는다!
 - `STORY_D06_COMBAT_02_002` (ko)
   - 원문: 진행 상황을 실시간으로 보고하지 말고 발부터 움직여.
   - 아르곤: 입으로 생중계하지 말고 발부터 움직여.
-- `STORY_D06_COMBAT_02_003` (ko)
-  - 원문: 전보다 동선이 좋아졌네. 너희, 정말 배우고 있구나.
-  - 아르곤: 전보다 동선이 좋아졌네. 너희, 정말 배우고 있구나.
+- `STORY_D06_COMBAT_02_004` (ko)
+  - 원문: 네가 자꾸 시험하러 오니까 말이지. 다음엔 만점 받을 준비를 해라.
+  - 아르곤: 네가 자꾸 시험하러 오니까 말이지. 다음엔 만점 줄 준비나 해라.
+- `STORY_D06_COMBAT_02_002` (zh_CN)
+  - 원문: 别实时播报进度了，先动腿。
+  - 아르곤: 少现场解说了，先动腿。
 
-### STORY_D06_MANAGEMENT
+### STORY_D06_MANAGEMENT · 변경 2/33
 
+- `STORY_D06_MANAGEMENT_005` (ko)
+  - 원문: 마왕님, 숨긴 위치까지 설명하실 필요는 없었습니다.
+  - 아르곤: 마왕님, 숨긴 곳까지 알려 주실 필요는 없었습니다.
+- `STORY_D06_MANAGEMENT_005` (en)
+  - 원문: My lord, you did not need to disclose the hiding place.
+  - 아르곤: My lord, you didn't have to tell her the hiding spot.
 - `STORY_D06_MANAGEMENT_001` (ko)
   - 원문: 안녕. 예고한 대로 보안 재평가하러 왔어. 예약 손님은 문 열어 주는 거지?
   - 아르곤: 안녕. 예고한 대로 보안 재평가하러 왔어. 예약 손님은 문 열어 주는 거지?
-- `STORY_D06_MANAGEMENT_002` (ko)
-  - 원문: 침입 예약은 예약이 아니다. 범행 예고다.
-  - 아르곤: 침입 예약은 예약이 아니다. 범행 예고다.
-- `STORY_D06_MANAGEMENT_011` (ko)
-  - 원문: 마케팅 부서를 없애고 싶지만 아직 만든 적도 없습니다.
-  - 아르곤: 마케팅 부서를 없애고 싶지만 아직 만든 적도 없습니다.
 
-### STORY_D06_PRECOMBAT
+### STORY_D06_PRECOMBAT · 변경 0/24
 
 - `STORY_D06_PRECOMBAT_001` (ko)
   - 원문: 탐험가가 주 경로를 열고, 니아와 도둑들이 보물 보관실로 파고듭니다.
@@ -572,19 +572,19 @@
   - 원문: 빈틈도 타? 그럼 다 타기 전에 곱이 때린다!
   - 아르곤: 빈틈도 타? 그럼 다 타기 전에 곱이 때린다!
 
-### STORY_D06_RESULT_WIN
+### STORY_D06_RESULT_WIN · 변경 1/36
 
+- `STORY_D06_RESULT_WIN_001` (en)
+  - 원문: I'll grade your movements more than your doors. And what you actually managed to protect.
+  - 아르곤: I'll grade your footwork over your doors. And what you actually managed to protect.
 - `STORY_D06_RESULT_WIN_001` (ko)
   - 원문: 점수는 문보다 움직임을 더 많이 볼 거야. 실제로 뭘 지켰는지도 포함해서.
   - 아르곤: 점수는 문보다 움직임을 더 많이 볼 거야. 실제로 뭘 지켰는지도 포함해서.
 - `STORY_D06_RESULT_WIN_002` (ko)
   - 원문: 드디어 내 마왕성이 도둑에게 교육 기관으로 인정받았군.
   - 아르곤: 드디어 내 마왕성이 도둑에게 교육 기관으로 인정받았군.
-- `STORY_D06_RESULT_WIN_011` (ko)
-  - 원문: 시설은 좀 손봐. 다음번엔 나 말고 더 무식하게 밀고 들어오는 애들이 올 테니까.
-  - 아르곤: 시설은 좀 손봐. 다음번엔 나 말고 더 무식하게 밀고 들어오는 애들이 올 테니까.
 
-### data/campaign_days.json#/day_6/combat_start_lines
+### data/campaign_days.json#/day_6/combat_start_lines · 변경 0/3
 
 - `7095649b741ef88c180155d7::ko` (ko)
   - 원문: 니아: 자, 보물 방 문이 잠겨 있는지부터 확인해볼까?
@@ -596,7 +596,7 @@
   - 원문: 妮娅：来，先看看宝库的门有没有锁吧？
   - 아르곤: 妮娅：来，先看看宝库的门有没有锁吧？
 
-### data/campaign_days.json#/day_6/management_lines
+### data/campaign_days.json#/day_6/management_lines · 변경 0/9
 
 - `9df444191366fb04615cce34::ko` (ko)
   - 원문: 니아: 오늘의 보안 평점은 보물 방이 얼마나 빨리 비는지로 매길게.
@@ -608,7 +608,7 @@
   - 원문: 바티: 보물 방 주변에 병력이나 감시 초소를 붙여두는 편이 좋습니다.
   - 아르곤: 바티: 보물 방 주변에 병력이나 감시 초소를 붙여두는 편이 좋습니다.
 
-### STORY_D07_COMBAT_01
+### STORY_D07_COMBAT_01 · 변경 0/12
 
 - `STORY_D07_COMBAT_01_001` (ko)
   - 원문: 탐험가가 주 경로로 들어옵니다. 도둑은 뒤늦게 보물 방으로 향합니다.
@@ -620,19 +620,19 @@
   - 원문: 훌륭한 비용 회수 정신입니다.
   - 아르곤: 훌륭한 비용 회수 정신입니다.
 
-### STORY_D07_COMBAT_02
+### STORY_D07_COMBAT_02 · 변경 1/12
 
+- `STORY_D07_COMBAT_02_004` (ko)
+  - 원문: 방어선 안정. 선택한 시설이 제대로 기능하고 있습니다.
+  - 아르곤: 방어선은 안정적입니다. 강화한 시설도 제 몫을 하네요.
 - `STORY_D07_COMBAT_02_001` (ko)
   - 원문: 강화한 방 튼튼하다! 곱이 벽 한 번 쳐 봐도 돼?
   - 아르곤: 강화한 방 튼튼하다! 곱이 벽 한 번 쳐 봐도 돼?
 - `STORY_D07_COMBAT_02_002` (ko)
   - 원문: 적을 쳐라! 우리 시설 내구도 시험은 오늘 항목에 없다!
   - 아르곤: 적을 쳐라! 우리 시설 내구도 시험은 오늘 항목에 없다!
-- `STORY_D07_COMBAT_02_003` (ko)
-  - 원문: 푸딩이 앞에서 막을게. 새 방은 뒤에서 우리를 도와줘!
-  - 아르곤: 푸딩이 앞에서 막을게. 새 방은 뒤에서 우리를 도와줘!
 
-### STORY_D07_MANAGEMENT
+### STORY_D07_MANAGEMENT · 변경 0/42
 
 - `STORY_D07_MANAGEMENT_001` (ko)
   - 원문: 금화 90, 마력 30이면 시설 하나를 한 단계 강화할 수 있습니다.
@@ -644,31 +644,31 @@
   - 원문: 도둑의 우회 동선을 더 빨리 확인할 수 있겠습니다.
   - 아르곤: 도둑의 우회 동선을 더 빨리 확인할 수 있겠습니다.
 
-### STORY_D07_PRECOMBAT
+### STORY_D07_PRECOMBAT · 변경 11/24
 
-- `STORY_D07_PRECOMBAT_001` (ko)
-  - 원문: 하나만 고른다는 게 이렇게 어렵군. 다 고치면 안 되나?
-  - 아르곤: 하나만 고른다는 게 이렇게 어렵군. 다 고치면 안 되나?
 - `STORY_D07_PRECOMBAT_002` (ko)
   - 원문: 가능은 합니다. 미래의 마왕님께서 현재의 마왕님에게 돈을 보내 주시면 됩니다.
   - 아르곤: 되긴 합니다. 미래의 마왕님께서 지금의 마왕님께 돈을 보내 주시면요.
-- `STORY_D07_PRECOMBAT_003` (ko)
-  - 원문: 곱은 큰 방 좋아! 주먹 휘둘러도 벽 안 때린다!
-  - 아르곤: 곱은 큰 방 좋아! 주먹 휘둘러도 벽 안 때린다!
+- `STORY_D07_PRECOMBAT_006` (ko)
+  - 원문: 정답은 없습니다. 오늘 배치와 앞으로의 운영에 맞는 시설을 고르십시오.
+  - 아르곤: 정답은 없습니다. 오늘 배치와 앞으로의 운영에 맞는 걸 고르십시오.
+- `STORY_D07_PRECOMBAT_007` (ko)
+  - 원문: 좋아. 완벽한 성은 나중에 만들고, 오늘 필요한 성부터 만든다.
+  - 아르곤: 좋아. 완벽한 성은 나중에 짓고, 오늘 필요한 성부터 짓는다.
 
-### STORY_D07_RESULT_WIN
+### STORY_D07_RESULT_WIN · 변경 6/24
 
-- `STORY_D07_RESULT_WIN_001` (ko)
-  - 원문: 벽 하나 고쳤을 뿐인데 성 전체가 조금 당당해 보이는군.
-  - 아르곤: 벽 하나 고쳤을 뿐인데 성 전체가 조금 당당해 보이는군.
-- `STORY_D07_RESULT_WIN_002` (ko)
-  - 원문: 벽이 당당한 게 아니라 무너지지 않는 겁니다. 큰 발전입니다.
-  - 아르곤: 벽이 당당한 게 아니라 무너지지 않는 겁니다. 큰 발전입니다.
 - `STORY_D07_RESULT_WIN_003` (ko)
   - 원문: 투자 비용은 컸지만 수리비 예상치가 내려갔습니다. 장기적으로는 이익입니다.
   - 아르곤: 목돈은 들었지만 앞으론 수리비가 줄어듭니다. 길게 보면 남는 장사죠.
+- `STORY_D07_RESULT_WIN_008` (ko)
+  - 원문: 내일은 푸딩·곱·핀의 성장 징후를 점검하겠습니다. 로로의 정찰 보고도 도착할 예정입니다.
+  - 아르곤: 내일은 푸딩·곱·핀이 얼마나 컸는지 살피겠습니다. 로로의 정찰 보고도 들어올 겁니다.
+- `STORY_D07_RESULT_WIN_003` (en)
+  - 원문: The investment was substantial, but projected repairs are down. A profit in the long run.
+  - 아르곤: It cost plenty up front, but future repair bills dropped. We'll come out ahead.
 
-### data/campaign_days.json#/day_7/combat_start_lines
+### data/campaign_days.json#/day_7/combat_start_lines · 변경 0/3
 
 - `840af88af578781497b30c4f::ko` (ko)
   - 원문: 바티: 강화한 시설의 위치가 오늘 방어 결과를 가를 겁니다.
@@ -680,7 +680,7 @@
   - 원문: 巴蒂：强化设施的位置，将决定今天的防御结果。
   - 아르곤: 巴蒂：强化设施的位置，将决定今天的防御结果。
 
-### data/campaign_days.json#/day_7/management_lines
+### data/campaign_days.json#/day_7/management_lines · 변경 6/6
 
 - `b02708382638a25a2b567cb9::ko` (ko)
   - 원문: 골딘: 금화 90, 마력 30이면 시설 하나를 당장 강화할 수 있습니다.
@@ -692,7 +692,7 @@
   - 원문: Goldin: With 90 gold and 30 mana, we can upgrade one facility right away.
   - 아르곤: Goldin: With 90 gold and 30 mana, our budget covers just one upgrade.
 
-### STORY_D08_COMBAT_01
+### STORY_D08_COMBAT_01 · 변경 0/12
 
 - `STORY_D08_COMBAT_01_001` (ko)
   - 원문: 오늘은 성장을 확인하는 전투입니다. 후반의 도둑 하나를 놓치지 마십시오.
@@ -704,55 +704,55 @@
   - 원문: 곱도 어제보다 빨리 때릴게!
   - 아르곤: 곱도 어제보다 빨리 때릴게!
 
-### STORY_D08_COMBAT_02
+### STORY_D08_COMBAT_02 · 변경 3/12
 
-- `STORY_D08_COMBAT_02_001` (ko)
-  - 원문: 성장 확인이지 성을 태우는 대회가 아니다!
-  - 아르곤: 성장 확인이지 성을 태우는 대회가 아니다!
-- `STORY_D08_COMBAT_02_002` (ko)
-  - 원문: 후방 도둑 진입! 복도 모퉁이에서 신발 끈 묶는 중입니다!
-  - 아르곤: 후방 도둑 진입! 복도 모퉁이에서 신발 끈 묶는 중입니다!
-- `STORY_D08_COMBAT_02_003` (ko)
-  - 원문: 기다려 줬다! 착한 도둑이다!
-  - 아르곤: 기다려 줬다! 착한 도둑이다!
+- `STORY_D08_COMBAT_02_002` (zh_CN)
+  - 원문: 后方盗贼进入！目前正在走廊拐角系鞋带！
+  - 아르곤: 后方盗贼进入！正蹲在走廊拐角系鞋带呢！
+- `STORY_D08_COMBAT_02_003` (zh_CN)
+  - 원문: 他等我们！好盗贼！
+  - 아르곤: 在等我们！好盗贼！
+- `STORY_D08_COMBAT_02_004` (zh_CN)
+  - 원문: 不是善良，是大意。现在抓住他。
+  - 아르곤: 那叫大意，不叫好。快去抓他。
 
-### STORY_D08_MANAGEMENT
+### STORY_D08_MANAGEMENT · 변경 3/24
 
-- `STORY_D08_MANAGEMENT_001` (ko)
-  - 원문: 마왕님, 푸딩 몸이 전보다 단단해졌어. 어제 벽에 부딪혔는데 벽이 먼저 미안하대.
-  - 아르곤: 마왕님, 푸딩 몸이 전보다 단단해졌어. 어제 벽에 부딪혔는데 벽이 먼저 미안하대.
-- `STORY_D08_MANAGEMENT_002` (ko)
-  - 원문: 벽이 말을 했다고?
-  - 아르곤: 벽이 말을 했다고?
-- `STORY_D08_MANAGEMENT_003` (ko)
-  - 원문: 아니. 금이 쫙 가서 그렇게 보였어.
-  - 아르곤: 아니. 금이 쫙 가서 그렇게 보였어.
+- `STORY_D08_MANAGEMENT_008` (ko)
+  - 원문: 농담처럼 보여도 실제 성장 징후가 맞습니다. 셋 모두 다음 역할로 넘어갈 준비를 시작했습니다.
+  - 아르곤: 장난 같아도 확실히 자랐다는 뜻입니다. 셋 다 다음 역할을 맡을 준비를 시작했습니다.
+- `STORY_D08_MANAGEMENT_008` (en)
+  - 원문: It may sound like a joke, but these are real signs of growth. All three are preparing for their next roles.
+  - 아르곤: It sounds like a joke, but it proves they've grown. All three are getting ready for their next roles.
+- `STORY_D08_MANAGEMENT_008` (zh_CN)
+  - 원문: 听着像玩笑，却确实是成长迹象。三位都开始为下一个职责做好准备了。
+  - 아르곤: 听着像玩笑，但确实是长本事了。三个都在准备接手下一份职责了。
 
-### STORY_D08_PRECOMBAT
+### STORY_D08_PRECOMBAT · 변경 2/24
 
+- `STORY_D08_PRECOMBAT_002` (en)
+  - 원문: You fired fire, and the candles went out?
+  - 아르곤: You shot fire, and the candles went out?
+- `STORY_D08_PRECOMBAT_002` (zh_CN)
+  - 원문: 发射了火，为什么蜡烛反而灭了？
+  - 아르곤: 明明放了火，蜡烛怎么反而灭了？
 - `STORY_D08_PRECOMBAT_001` (ko)
   - 원문: 내 화염구도 커졌어. 어제 시험했더니 촛불 세 개가 동시에 꺼졌지.
   - 아르곤: 내 화염구도 커졌어. 어제 시험했더니 촛불 세 개가 동시에 꺼졌지.
-- `STORY_D08_PRECOMBAT_002` (ko)
-  - 원문: 불을 쐈는데 촛불이 왜 꺼지지?
-  - 아르곤: 불을 쐈는데 촛불이 왜 꺼지지?
-- `STORY_D08_PRECOMBAT_003` (ko)
-  - 원문: 폭발 바람이 좀 셌어. 천장 그을음은 원래 있던 거야.
-  - 아르곤: 폭발 바람이 좀 셌어. 천장 그을음은 원래 있던 거야.
 
-### STORY_D08_RESULT_WIN
+### STORY_D08_RESULT_WIN · 변경 6/24
 
-- `STORY_D08_RESULT_WIN_001` (ko)
-  - 원문: 진짜 더 오래 버텼어! 푸딩, 나중엔 입구를 혼자 꽉 막을 수 있을까?
-  - 아르곤: 진짜 더 오래 버텼어! 푸딩, 나중엔 입구를 혼자 꽉 막을 수 있을까?
-- `STORY_D08_RESULT_WIN_002` (ko)
-  - 원문: 혼자 막을 필요는 없다. 그래도 네가 원한다면 누구보다 든든해질 거다.
-  - 아르곤: 혼자 막을 필요는 없다. 그래도 네가 원한다면 누구보다 든든해질 거다.
-- `STORY_D08_RESULT_WIN_003` (ko)
-  - 원문: 곱은 도망가는 적 전부 잡는 곱 된다!
-  - 아르곤: 곱은 도망가는 적 전부 잡는 곱 된다!
+- `STORY_D08_RESULT_WIN_008` (ko)
+  - 원문: 과장할 필요가 없을지도 모릅니다. 왕국이 정식 조사관 아이리스를 보내고 있습니다.
+  - 아르곤: 부풀릴 필요도 없겠습니다. 왕국이 정식 조사관 아이리스를 보내고 있거든요.
+- `STORY_D08_RESULT_WIN_002` (en)
+  - 원문: You don't have to do it alone. But if that's what you want, you'll become our strongest shield.
+  - 아르곤: You don't have to do it alone. Still, if you want to, you'll be our sturdiest wall.
+- `STORY_D08_RESULT_WIN_005` (en)
+  - 원문: I'll spread that story through the village. With three times the excitement.
+  - 아르곤: I'll spread that story through the village, hyped up three times over.
 
-### data/campaign_days.json#/day_8/combat_start_lines
+### data/campaign_days.json#/day_8/combat_start_lines · 변경 0/3
 
 - `39aef6d0d937cabdcf026f27::ko` (ko)
   - 원문: 바티: 오늘은 성장 확인이 우선입니다. 후반 도둑 하나만 놓치지 않으면 됩니다.
@@ -764,7 +764,7 @@
   - 원문: 巴蒂：今天优先确认成长情况。只要别放跑后期的那名盗贼即可。
   - 아르곤: 巴蒂：今天优先确认成长情况。只要别放跑后期的那名盗贼即可。
 
-### data/campaign_days.json#/day_8/management_lines
+### data/campaign_days.json#/day_8/management_lines · 변경 0/9
 
 - `052754aef888583821d0f73b::ko` (ko)
   - 원문: 푸딩: 몸이 조금 단단해진 것 같아요. 다음엔 입구를 더 오래 막을 수 있을지도요.
@@ -776,7 +776,7 @@
   - 원문: 로로: 나는 아직 정규 방어전 투입보다 정찰이 맞아. 지도와 소문은 맡겨 둬.
   - 아르곤: 로로: 나는 아직 정규 방어전 투입보다 정찰이 맞아. 지도와 소문은 맡겨 둬.
 
-### data/campaign_days.json#/day_8/result_lines
+### data/campaign_days.json#/day_8/result_lines · 변경 0/6
 
 - `4cd7f0dcbe35c19012a6910d::ko` (ko)
   - 원문: 성장 예고: 푸딩, 고브, 핀의 다음 역할을 확인했다. (growth_preview)
@@ -788,55 +788,55 @@
   - 원문: Monster roles: Rolo remains on expedition/scouting support until ready for defense placement.
   - 아르곤: Monster roles: Rolo remains on expedition/scouting support until ready for defense placement.
 
-### STORY_D09_COMBAT_01
+### STORY_D09_COMBAT_01 · 변경 2/12
 
+- `STORY_D09_COMBAT_01_002` (en)
+  - 원문: Don't pass arbitrary judgment on my minions in the middle of battle.
+  - 아르곤: Don't grade my minions on a whim in the middle of battle!
+- `STORY_D09_COMBAT_01_003` (en)
+  - 원문: It isn't arbitrary. It's observation. The three work together better than expected.
+  - 아르곤: It isn't a whim. It's observation. The three work together better than expected.
 - `STORY_D09_COMBAT_01_001` (ko)
   - 원문: 전열은 푸딩이 고정하고, 후열의 핀이 화력을 보충합니다. 곱은 빈틈을 메우는군요.
   - 아르곤: 전열은 푸딩이 고정하고, 후열의 핀이 화력을 보충합니다. 곱은 빈틈을 메우는군요.
-- `STORY_D09_COMBAT_01_002` (ko)
-  - 원문: 전투 중에 우리 부하를 멋대로 평가하지 마라.
-  - 아르곤: 전투 중에 우리 부하를 멋대로 평가하지 마라.
-- `STORY_D09_COMBAT_01_003` (ko)
-  - 원문: 멋대로가 아니라 관찰한 대로입니다. 세 사람의 호흡은 예상보다 좋습니다.
-  - 아르곤: 멋대로가 아니라 관찰한 대로입니다. 세 사람의 호흡은 예상보다 좋습니다.
 
-### STORY_D09_COMBAT_02
+### STORY_D09_COMBAT_02 · 변경 1/12
 
+- `STORY_D09_COMBAT_02_004` (ko)
+  - 원문: 조사관 뒤로 도둑 둘이 움직입니다. 기록에 신경 쓰다 금고를 놓치지 마십시오.
+  - 아르곤: 조사관 뒤로 도둑 둘이 움직입니다. 기록 챙기다 금고는 털리지 마십시오.
 - `STORY_D09_COMBAT_02_001` (ko)
   - 원문: 적한테 칭찬받고 힘내지 마. 그래도 기록은 정확하네.
   - 아르곤: 적한테 칭찬받고 힘내지 마. 그래도 기록은 정확하네.
 - `STORY_D09_COMBAT_02_002` (ko)
   - 원문: 곱 기록도 해! ‘엄청 세고 더 엄청 셈’이라고!
   - 아르곤: 곱 기록도 해! ‘엄청 세고 더 엄청 셈’이라고!
-- `STORY_D09_COMBAT_02_003` (ko)
-  - 원문: ‘자기평가가 과도함.’ 그렇게 적겠습니다.
-  - 아르곤: ‘자기평가가 과도함.’ 그렇게 적겠습니다.
 
-### STORY_D09_MANAGEMENT
+### STORY_D09_MANAGEMENT · 변경 9/30
 
-- `STORY_D09_MANAGEMENT_001` (ko)
-  - 원문: 오늘은 단순 탐험가가 아닙니다. 왕국 조사관 아이리스가 직접 옵니다.
-  - 아르곤: 오늘은 단순 탐험가가 아닙니다. 왕국 조사관 아이리스가 직접 옵니다.
-- `STORY_D09_MANAGEMENT_002` (ko)
-  - 원문: 조사관? 세금 문제인가?
-  - 아르곤: 조사관? 세금 문제인가?
 - `STORY_D09_MANAGEMENT_003` (ko)
   - 원문: 그 경우에는 제가 먼저 도망가겠습니다.
   - 아르곤: 세금이면 장부 안고 제가 먼저 뜁니다.
+- `STORY_D09_MANAGEMENT_006` (ko)
+  - 원문: 저런 유형은 지도보다 머릿속 기록이 더 정확합니다.
+  - 아르곤: 저런 쪽은 지도보다 머릿속 기록이 더 정확합니다.
+- `STORY_D09_MANAGEMENT_008` (ko)
+  - 원문: 오늘도 문제 해결이 너무 직접적이구나.
+  - 아르곤: 오늘도 해결법이 참 주먹구구구나.
 
-### STORY_D09_PRECOMBAT
+### STORY_D09_PRECOMBAT · 변경 4/24
 
-- `STORY_D09_PRECOMBAT_001` (ko)
-  - 원문: 입구 폭, 복도 길이, 경비 교대. 예상보다 의도가 분명한 구조군요.
-  - 아르곤: 입구 폭, 복도 길이, 경비 교대. 예상보다 의도가 분명한 구조군요.
 - `STORY_D09_PRECOMBAT_002` (ko)
   - 원문: 당연하다. 모든 돌 하나가 내 천재적인 설계 아래 놓였다.
   - 아르곤: 당연하다! 돌멩이 하나까지 내 천재적인 설계로 놓였지.
-- `STORY_D09_PRECOMBAT_003` (ko)
-  - 원문: 절반은 원래 있던 동굴이고 절반은 공사 실수입니다.
-  - 아르곤: 절반은 원래 있던 동굴이고 절반은 공사 실수입니다.
+- `STORY_D09_PRECOMBAT_002` (en)
+  - 원문: Naturally. Every stone was placed according to my brilliant design.
+  - 아르곤: Naturally. Every single stone was placed by my brilliant design.
+- `STORY_D09_PRECOMBAT_002` (zh_CN)
+  - 원문: 当然。每一块石头，都是按照我的天才设计放下的。
+  - 아르곤: 当然！每一块石头，都是按我的天才设计放下的。
 
-### STORY_D09_RESULT_WIN
+### STORY_D09_RESULT_WIN · 변경 0/24
 
 - `STORY_D09_RESULT_WIN_001` (ko)
   - 원문: 단순한 우연으로 버틴 성은 아니군요. 보고서의 위험 등급을 올리겠습니다.
@@ -848,19 +848,19 @@
   - 원문: 위험 등급 상승은 축하장이 아니라 병력이 늘어난다는 뜻입니다.
   - 아르곤: 위험 등급 상승은 축하장이 아니라 병력이 늘어난다는 뜻입니다.
 
-### data/campaign_days.json#/day_9/combat_start_lines
+### data/campaign_days.json#/day_9/combat_start_lines · 변경 2/6
 
-- `435f0a47edb7f00730e3ce95::ko` (ko)
-  - 원문: 아이리스: 입구, 병영, 왕좌. 방어선의 의도가 보입니다.
-  - 아르곤: 아이리스: 입구, 병영, 왕좌. 방어선의 의도가 보입니다.
-- `a7fd806e09ba606c9d7249f4::ko` (ko)
-  - 원문: 바티: 조사관 1명, 도둑 2명입니다. 오늘은 배치가 흐트러지면 바로 티가 납니다.
-  - 아르곤: 바티: 조사관 1명, 도둑 2명입니다. 오늘은 배치가 흐트러지면 바로 티가 납니다.
 - `바티: 조사관 1명, 도둑 2명입니다. 오늘은 배치가 흐트러지면 바로 티가 납니다.` (en)
   - 원문: Bati: 1 investigator and 2 thieves. Any gaps in our placements will show immediately today.
   - 아르곤: Bati: 1 investigator and 2 thieves. Any gaps in our placements will show right away today.
+- `바티: 조사관 1명, 도둑 2명입니다. 오늘은 배치가 흐트러지면 바로 티가 납니다.` (zh_CN)
+  - 원문: 巴蒂：调查官1名，盗贼2名。今天只要部署有缺口，就会立刻显露出来。
+  - 아르곤: 巴蒂：调查官1名，盗贼2名。今天只要部署有缺口，就会立刻暴露出来。
+- `435f0a47edb7f00730e3ce95::ko` (ko)
+  - 원문: 아이리스: 입구, 병영, 왕좌. 방어선의 의도가 보입니다.
+  - 아르곤: 아이리스: 입구, 병영, 왕좌. 방어선의 의도가 보입니다.
 
-### data/campaign_days.json#/day_9/management_lines
+### data/campaign_days.json#/day_9/management_lines · 변경 0/6
 
 - `abb03be5a514d9ac377dab0e::ko` (ko)
   - 원문: 아이리스: 이 성의 방 배치는 우연이 아니군요. 전열과 보물 방 사이의 흐름을 기록하겠습니다.
@@ -872,7 +872,7 @@
   - 원문: Bati: Investigators last longer than explorers. Hold them on the main route and deal with thieves in the rear separately.
   - 아르곤: Bati: Investigators last longer than explorers. Hold them on the main route and deal with thieves in the rear separately.
 
-### data/campaign_days.json#/day_9/result_lines
+### data/campaign_days.json#/day_9/result_lines · 변경 0/3
 
 - `e91a368425c128df1c8a5f9b::ko` (ko)
   - 원문: 신규 적 확인: 왕국 조사관은 왕좌를 목표로 움직이며 탐험가보다 오래 버틴다. (investigator_class)
@@ -884,7 +884,7 @@
   - 원문: 新敌人确认：王国调查官以王座为目标移动，比探险者更耐打。(investigator_class)
   - 아르곤: 新敌人确认：王国调查官以王座为目标移动，比探险者更耐打。(investigator_class)
 
-### STORY_D10_COMBAT_01
+### STORY_D10_COMBAT_01 · 변경 0/12
 
 - `STORY_D10_COMBAT_01_001` (ko)
   - 원문: 전열 유지 확인. 보물 방 대응도 전보다 빨라졌군요.
@@ -896,43 +896,43 @@
   - 원문: 지난번과 같은 길, 같은 함정이라고 생각하지 마! 전부 공부하고 왔다!
   - 아르곤: 지난번과 같은 길, 같은 함정이라고 생각하지 마! 전부 공부하고 왔다!
 
-### STORY_D10_COMBAT_02
+### STORY_D10_COMBAT_02 · 변경 8/12
 
-- `STORY_D10_COMBAT_02_001` (ko)
-  - 원문: 방패를 들고 왼쪽으로—아니, 오른쪽인가?
-  - 아르곤: 방패를 들고 왼쪽으로—아니, 오른쪽인가?
 - `STORY_D10_COMBAT_02_002` (ko)
   - 원문: 정답은 애초에 남의 성에 안 들어가는 거야.
   - 아르곤: 정답은 애초에 남의 성에 안 들어오는 거야.
 - `STORY_D10_COMBAT_02_003` (ko)
   - 원문: 놀려도 소용없다! 이번엔 마왕의 왕좌 앞까지 반드시 간다!
   - 아르곤: 놀려도 소용없다! 이번엔 마왕의 왕좌 앞까지 꼭 간다!
+- `STORY_D10_COMBAT_02_004` (ko)
+  - 원문: 와라, 레온. 네가 공부한 만큼 우리도 자랐다. 오늘은 누가 더 많이 배웠는지 확인하자!
+  - 아르곤: 와라, 레온. 네가 외우는 동안 우리도 자랐다. 누가 더 배웠나 시험해 보자!
 
-### STORY_D10_MANAGEMENT
+### STORY_D10_MANAGEMENT · 변경 15/24
 
-- `STORY_D10_MANAGEMENT_001` (ko)
-  - 원문: 큰일입니다! 아니, 좋은 일일 수도 있습니다! 길드 게시판에 우리 성 이름이 올라갔습니다!
-  - 아르곤: 큰일입니다! 아니, 좋은 일일 수도 있습니다! 길드 게시판에 우리 성 이름이 올라갔습니다!
-- `STORY_D10_MANAGEMENT_002` (ko)
-  - 원문: 드디어! 철자는 제대로 적혔나?
-  - 아르곤: 드디어! 철자는 제대로 적혔나?
 - `STORY_D10_MANAGEMENT_003` (ko)
   - 원문: 처음엔 한 글자 틀렸는데 제가 몰래 고쳤습니다. 글씨체가 좀 다르긴 합니다.
   - 아르곤: 한 글자가 틀려서 제가 몰래 고쳤습니다. 그 한 글자만 제 필체긴 합니다.
+- `STORY_D10_MANAGEMENT_004` (ko)
+  - 원문: 현상금 액수는 아직 작습니다. 이름 칸이 현상금 칸보다 긴 상태입니다.
+  - 아르곤: 현상금 액수는 아직 작습니다. 이름 칸이 현상금 칸보다 더 깁니다.
+- `STORY_D10_MANAGEMENT_007` (ko)
+  - 원문: 보고 내용은 정확했습니다. 오늘은 실제 방어력을 최종 확인하겠습니다.
+  - 아르곤: 제 보고는 정확했습니다. 오늘은 실제 방어력을 최종 확인하겠습니다.
 
-### STORY_D10_PRECOMBAT
+### STORY_D10_PRECOMBAT · 변경 2/24
 
+- `STORY_D10_PRECOMBAT_003` (en)
+  - 원문: I already dislike the title.
+  - 아르곤: I already hate that title.
+- `STORY_D10_PRECOMBAT_003` (zh_CN)
+  - 원문: 光标题就让人不喜欢。
+  - 아르곤: 光看标题就不讨喜。
 - `STORY_D10_PRECOMBAT_001` (ko)
   - 원문: 레온, 새 매뉴얼은 준비했나?
   - 아르곤: 레온, 새 매뉴얼은 준비했나?
-- `STORY_D10_PRECOMBAT_002` (ko)
-  - 원문: 물론이다. ‘작은 마왕성 공략법’에 책갈피까지 붙였다.
-  - 아르곤: 물론이다. ‘작은 마왕성 공략법’에 책갈피까지 붙였다.
-- `STORY_D10_PRECOMBAT_003` (ko)
-  - 원문: 제목부터 마음에 안 든다.
-  - 아르곤: 제목부터 마음에 안 든다.
 
-### STORY_D10_RESULT_WIN
+### STORY_D10_RESULT_WIN · 변경 15/24
 
 - `STORY_D10_RESULT_WIN_001` (ko)
   - 원문: 또 졌네. 분명 지도를 외웠는데, 너희 움직임은 지도에 없었어.
@@ -940,11 +940,11 @@
 - `STORY_D10_RESULT_WIN_002` (ko)
   - 원문: 성은 방으로만 서 있는 게 아니다. 안에서 움직이는 녀석들이 성을 만드는 거다.
   - 아르곤: 성은 방으로만 서는 게 아니다. 안에서 뛰는 녀석들이 성을 만드는 거지.
-- `STORY_D10_RESULT_WIN_003` (ko)
-  - 원문: 우리 얘기지?
-  - 아르곤: 우리 얘기지?
+- `STORY_D10_RESULT_WIN_005` (ko)
+  - 원문: 길드 보고를 수정하겠습니다. 이곳은 임시 소굴이 아니라 성장 중인 마왕성입니다.
+  - 아르곤: 길드 보고서를 고치겠습니다. 여긴 임시 소굴이 아닌 자라나는 마왕성입니다.
 
-### data/campaign_days.json#/day_10/combat_start_lines
+### data/campaign_days.json#/day_10/combat_start_lines · 변경 3/3
 
 - `9190d9caa3ed88bbc1e9abbb::ko` (ko)
   - 원문: 바티: 오늘을 넘기면 1장은 정리됩니다. 단, 전쟁은 이제 막 알려졌을 뿐입니다.
@@ -956,7 +956,7 @@
   - 원문: 巴蒂：撑过今天，第1章就告一段落。不过，这场战争的消息才刚开始传开。
   - 아르곤: 巴蒂：撑过今天，第1章就算完了。不过开战的消息才刚传出去。
 
-### data/campaign_days.json#/day_10/management_lines
+### data/campaign_days.json#/day_10/management_lines · 변경 0/9
 
 - `a938dca6a532ec6bcd8472a2::ko` (ko)
   - 원문: 바티: 길드 게시판에 우리 성 이름이 올라갔습니다. 이제 우연히 찾아오는 손님이 아닙니다.
@@ -968,7 +968,7 @@
   - 원문: 레온: 이번엔 길을 보고 들어가겠습니다. 지난번처럼 헤매지는 않아요.
   - 아르곤: 레온: 이번엔 길을 보고 들어가겠습니다. 지난번처럼 헤매지는 않아요.
 
-### data/campaign_days.json#/day_10/result_lines
+### data/campaign_days.json#/day_10/result_lines · 변경 0/6
 
 - `d39a014713f8fde9a9fa73a0::ko` (ko)
   - 원문: 1장 클리어: 마왕성의 이름이 길드 게시판에 올랐다. (chapter_one_clear)
@@ -980,7 +980,7 @@
   - 원문: Chapter 1 cleared: The Demon Castle's name appeared on the guild board. (chapter_one_clear)
   - 아르곤: Chapter 1 cleared: The Demon Castle's name appeared on the guild board. (chapter_one_clear)
 
-### STORY_D11_COMBAT_01
+### STORY_D11_COMBAT_01 · 변경 0/12
 
 - `STORY_D11_COMBAT_01_001` (ko)
   - 원문: 입구는 협소함. 슬라임 한 마리가 통로 대부분을 차지함.
@@ -992,7 +992,7 @@
   - 원문: 어디가?
   - 아르곤: 어디가?
 
-### STORY_D11_COMBAT_02
+### STORY_D11_COMBAT_02 · 변경 0/12
 
 - `STORY_D11_COMBAT_02_001` (ko)
   - 원문: 잡담 그만! 보라색 후드 둘이 금고 쪽으로 빠진다!
@@ -1004,7 +1004,7 @@
   - 원문: 경고문은 왕국이 썼는데 왜 나한테 따져?
   - 아르곤: 경고문은 왕국이 썼는데 왜 나한테 따져?
 
-### STORY_D11_COMBAT_03
+### STORY_D11_COMBAT_03 · 변경 0/12
 
 - `STORY_D11_COMBAT_03_001` (ko)
   - 원문: ‘즉시’가 아닙니다. 조금 더 즉시 움직여 주십시오!
@@ -1016,7 +1016,7 @@
   - 원문: 다음 무리는 없어. 지금 들어온 도둑만 막으면 돼.
   - 아르곤: 다음 무리는 없어. 지금 들어온 도둑만 막으면 돼.
 
-### STORY_D11_MANAGEMENT
+### STORY_D11_MANAGEMENT · 변경 0/36
 
 - `STORY_D11_MANAGEMENT_001` (ko)
   - 원문: 마왕님, 축하드립니다. 왕국에서 편지가 왔습니다.
@@ -1028,7 +1028,7 @@
   - 원문: 아무튼 왕국이 직접 경고할 정도면 이제 우리도 꽤 유명해졌다는 뜻이지.
   - 아르곤: 아무튼 왕국이 직접 경고할 정도면 이제 우리도 꽤 유명해졌다는 뜻이지.
 
-### STORY_D11_PRECOMBAT
+### STORY_D11_PRECOMBAT · 변경 0/36
 
 - `STORY_D11_PRECOMBAT_001` (ko)
   - 원문: 경고문 사본이 길드 게시판 세 군데에 더 붙었어. 이번에는 탐험가만 오는 게 아니야.
@@ -1040,19 +1040,19 @@
   - 원문: 그 말, 오늘은 꽤 믿음직스럽다.
   - 아르곤: 그 말, 오늘은 꽤 믿음직스럽다.
 
-### STORY_D11_RESULT_WIN
+### STORY_D11_RESULT_WIN · 변경 6/36
 
-- `STORY_D11_RESULT_WIN_001` (ko)
-  - 원문: 확인 종료. 해당 장소를 ‘단순 동굴’에서 ‘공식 위협 후보’로 재분류합니다.
-  - 아르곤: 확인 종료. 해당 장소를 ‘단순 동굴’에서 ‘공식 위협 후보’로 재분류합니다.
 - `STORY_D11_RESULT_WIN_002` (ko)
   - 원문: 이겼는데 왜 등급이 올라갈수록 기분이 나쁘지?
   - 아르곤: 이겼는데 왜 등급이 오를수록 기분이 나쁘지?
-- `STORY_D11_RESULT_WIN_011` (ko)
-  - 원문: 너는 글자를 먼저 배워.
-  - 아르곤: 너는 글자를 먼저 배워.
+- `STORY_D11_RESULT_WIN_003` (ko)
+  - 원문: 적이 더 강해진다는 뜻까지 정확히 이해하셨기 때문입니다.
+  - 아르곤: 그만큼 더 센 놈들이 온다는 뜻이라 그렇습니다.
+- `STORY_D11_RESULT_WIN_004` (ko)
+  - 원문: 금화 손실도 크지 않습니다. 오늘만큼은 경고문을 액자에 넣어도 되겠습니다.
+  - 아르곤: 금화 손실도 적습니다. 오늘만큼은 경고문을 액자에 끼울 예산이 남습니다.
 
-### data/campaign_days.json#/day_11/combat_start_lines
+### data/campaign_days.json#/day_11/combat_start_lines · 변경 0/3
 
 - `775630e8c7d95150bf01482d::ko` (ko)
   - 원문: 아이리스: 경고문 이후 첫 확인입니다. 입구, 병영, 보물 방 순서로 기록하겠습니다.
@@ -1064,7 +1064,7 @@
   - 원문: 艾莉丝：警告书发出后的首次检查。我会依次记录入口、兵营和宝库。
   - 아르곤: 艾莉丝：警告书发出后的首次检查。我会依次记录入口、兵营和宝库。
 
-### data/campaign_days.json#/day_11/management_lines
+### data/campaign_days.json#/day_11/management_lines · 변경 0/9
 
 - `b2c4224c9fb0a2fe1016afa3::ko` (ko)
   - 원문: 바티: 왕국 경고문입니다. 표현은 점잖지만, 내용은 토벌 준비가 시작됐다는 뜻입니다.
@@ -1076,7 +1076,7 @@
   - 원문: 바티: 성의 모양을 바꾸는 건 아직 이릅니다. 오늘은 기존 구조로 공식 대응을 받아냅니다.
   - 아르곤: 바티: 성의 모양을 바꾸는 건 아직 이릅니다. 오늘은 기존 구조로 공식 대응을 받아냅니다.
 
-### data/campaign_days.json#/day_11/result_lines
+### data/campaign_days.json#/day_11/result_lines · 변경 0/6
 
 - `5f8a740a7b9ead5e2a839bac::ko` (ko)
   - 원문: 2장 시작: 왕국은 마왕성을 공식 위협 후보로 기록했다. (chapter_two_started)
@@ -1088,7 +1088,7 @@
   - 원문: Chapter 2 begins: The kingdom has listed the Demon Castle as a potential official threat. (chapter_two_started)
   - 아르곤: Chapter 2 begins: The kingdom has listed the Demon Castle as a potential official threat. (chapter_two_started)
 
-### STORY_D12_COMBAT_01
+### STORY_D12_COMBAT_01 · 변경 0/12
 
 - `STORY_D12_COMBAT_01_001` (ko)
   - 원문: 승급 개체 확인. 외형 변화 없음. 행동 효율 상승 여부를 측정합니다.
@@ -1100,7 +1100,7 @@
   - 원문: 저희도 숫자로 봅니다. 다만 이름도 같이 부릅니다.
   - 아르곤: 저희도 숫자로 봅니다. 다만 이름도 같이 부릅니다.
 
-### STORY_D12_COMBAT_02
+### STORY_D12_COMBAT_02 · 변경 0/12
 
 - `STORY_D12_COMBAT_02_001` (ko)
   - 원문: 도둑 둘, 늦게 들어온다! 축하 파티인 척 금고 털 생각이야!
@@ -1112,7 +1112,7 @@
   - 원문: 그런 파티는 제 장례식뿐입니다!
   - 아르곤: 그런 파티는 제 장례식뿐입니다!
 
-### STORY_D12_COMBAT_03
+### STORY_D12_COMBAT_03 · 변경 0/12
 
 - `STORY_D12_COMBAT_03_001` (ko)
   - 원문: 한 명만 강해졌는데도 전선이 달라졌군요.
@@ -1124,7 +1124,7 @@
   - 원문: 그렇다면 저도 다음에는 오늘 기록보다 강해져서 오겠습니다.
   - 아르곤: 그렇다면 저도 다음에는 오늘 기록보다 강해져서 오겠습니다.
 
-### STORY_D12_MANAGEMENT
+### STORY_D12_MANAGEMENT · 변경 0/36
 
 - `STORY_D12_MANAGEMENT_001` (ko)
   - 원문: 어제 전투 자료를 확인했습니다. 오늘부터 몬스터 한 명을 먼저 승급시킬 수 있습니다.
@@ -1136,7 +1136,7 @@
   - 원문: 금고 냄새 말고 분위기 냄새도 맡을 줄 알아?
   - 아르곤: 금고 냄새 말고 분위기 냄새도 맡을 줄 알아?
 
-### STORY_D12_PRECOMBAT
+### STORY_D12_PRECOMBAT · 변경 0/42
 
 - `STORY_D12_PRECOMBAT_001` (ko)
   - 원문: 그래. 먼저 필요한 자리를 고르는 거지, 누가 더 소중한지 고르는 게 아니야.
@@ -1148,7 +1148,7 @@
   - 원문: 공식 경고문에 오른 상대에게는 예의를 갖추라고 매뉴얼이 개정됐습니다.
   - 아르곤: 공식 경고문에 오른 상대에게는 예의를 갖추라고 매뉴얼이 개정됐습니다.
 
-### STORY_D12_RESULT_WIN
+### STORY_D12_RESULT_WIN · 변경 17/54
 
 - `STORY_D12_RESULT_WIN_001` (ko)
   - 원문: 첫 승급 운용은 성공입니다. 선택한 역할이 전투 안에서 분명히 작동했습니다.
@@ -1160,7 +1160,7 @@
   - 원문: 간식 한 개와 훈련 두 배라면 비용 대비 효율은 좋습니다.
   - 아르곤: 간식 하나로 훈련 두 배라니, 남는 장사군요.
 
-### data/campaign_days.json#/day_12/combat_start_lines
+### data/campaign_days.json#/day_12/combat_start_lines · 변경 0/3
 
 - `1bef02278b70b597224dc34c::ko` (ko)
   - 원문: 바티: 오늘은 승급 1명을 기준으로 압박이 들어옵니다. 전열, 추격, 화력 중 무엇을 골랐는지 결과가 갈릴 겁니다.
@@ -1172,7 +1172,7 @@
   - 원문: 巴蒂：今天的压力以1名晋升魔物为基准。选择前线、追击还是火力，会带来不同结果。
   - 아르곤: 巴蒂：今天的压力以1名晋升魔物为基准。选择前线、追击还是火力，会带来不同结果。
 
-### data/campaign_days.json#/day_12/management_lines
+### data/campaign_days.json#/day_12/management_lines · 변경 0/12
 
 - `11fc471f5ae937b86b31bb9c::ko` (ko)
   - 원문: 바티: 2장부터는 몬스터 하나를 먼저 승급시킬 수 있습니다. 아직 형태 변화는 보류하고, 역할과 수치만 올립니다.
@@ -1184,7 +1184,7 @@
   - 원문: 고브: 도둑 잡는 일이라면 내가 빠질 수 없지.
   - 아르곤: 고브: 도둑 잡는 일이라면 내가 빠질 수 없지.
 
-### data/campaign_days.json#/day_12/result_lines
+### data/campaign_days.json#/day_12/result_lines · 변경 0/6
 
 - `43f42eccb18dbd09e2f141d8::ko` (ko)
   - 원문: 첫 승급 해금: 몬스터 승급은 1단계 역할 강화로 시작한다. (first_promotion)
@@ -1196,19 +1196,19 @@
   - 원문: Balance baseline: Early Chapter 2 is tuned for 1 promoted monster, and Chapter 3 for 2–3.
   - 아르곤: Balance baseline: Early Chapter 2 is tuned for 1 promoted monster, and Chapter 3 for 2–3.
 
-### STORY_D13_COMBAT_01
+### STORY_D13_COMBAT_01 · 변경 10/12
 
-- `STORY_D13_COMBAT_01_001` (ko)
-  - 원문: 진짜 단단해요! 밀어도 계속 와요!
-  - 아르곤: 진짜 단단해요! 밀어도 계속 와요!
 - `STORY_D13_COMBAT_01_002` (ko)
   - 원문: 붙잡는 것만으로 충분합니다. 혼자 쓰러뜨리려 하지 마십시오.
   - 아르곤: 붙잡기만 하면 됩니다. 혼자 쓰러뜨릴 필요는 없습니다.
 - `STORY_D13_COMBAT_01_003` (ko)
   - 원문: 푸딩이 묶었어. 옆면을 태울게.
   - 아르곤: 푸딩이 묶었어. 옆구리 구울게.
+- `STORY_D13_COMBAT_01_004` (ko)
+  - 원문: 그리고 뒤에 숨은 조사관은 내가 맡는다!
+  - 아르곤: 그럼 뒤에 숨은 조사관은 내 차지다!
 
-### STORY_D13_COMBAT_02
+### STORY_D13_COMBAT_02 · 변경 0/12
 
 - `STORY_D13_COMBAT_02_001` (ko)
   - 원문: 방패 우회 확인. 고블린 이동 경로 수정 필요.
@@ -1220,7 +1220,7 @@
   - 원문: 한 바퀴 말고 보물 방으로 가십시오! 도둑이 들어왔습니다!
   - 아르곤: 한 바퀴 말고 보물 방으로 가십시오! 도둑이 들어왔습니다!
 
-### STORY_D13_COMBAT_03
+### STORY_D13_COMBAT_03 · 변경 0/12
 
 - `STORY_D13_COMBAT_03_001` (ko)
   - 원문: 너희끼리 작전 회의라도 했냐?
@@ -1232,19 +1232,19 @@
   - 원문: 그건 조금 현실적이라 웃기지도 않네.
   - 아르곤: 그건 조금 현실적이라 웃기지도 않네.
 
-### STORY_D13_MANAGEMENT
+### STORY_D13_MANAGEMENT · 변경 6/36
 
-- `STORY_D13_MANAGEMENT_001` (ko)
-  - 원문: 새로 오는 병사, 진짜 방패가 몸보다 커. 걸어오는 문짝 같아.
-  - 아르곤: 새로 오는 병사, 진짜 방패가 몸보다 커. 걸어오는 문짝 같아.
-- `STORY_D13_MANAGEMENT_002` (ko)
-  - 원문: 문짝이 문으로 들어온다고?
-  - 아르곤: 문짝이 문으로 들어온다고?
 - `STORY_D13_MANAGEMENT_011` (ko)
   - 원문: 그리고 저 방패, 생각보다 불 잘 받을 것 같은데.
   - 아르곤: 게다가 저 큰 문짝, 불은 아주 잘 붙겠는데?
+- `STORY_D13_MANAGEMENT_003` (ko)
+  - 원문: 안 들어오면 밖에서 기다리라고 하지 뭐.
+  - 아르곤: 문틀에 끼면 밖에서 기다리라 하지 뭐.
+- `STORY_D13_MANAGEMENT_003` (en)
+  - 원문: If it won't fit, tell him to wait outside.
+  - 아르곤: If he gets stuck, he waits outside.
 
-### STORY_D13_PRECOMBAT
+### STORY_D13_PRECOMBAT · 변경 1/36
 
 - `STORY_D13_PRECOMBAT_001` (ko)
   - 원문: 방패병 하나가 전열을 오래 묶고 조사관이 뒤를 읽습니다. 후반 도둑까지 시선을 남겨두십시오.
@@ -1256,19 +1256,19 @@
   - 원문: 왕국 조사대! 방패 뒤를 유지하라!
   - 아르곤: 왕국 조사대! 방패 뒤를 유지하라!
 
-### STORY_D13_RESULT_WIN
+### STORY_D13_RESULT_WIN · 변경 12/36
 
 - `STORY_D13_RESULT_WIN_001` (ko)
   - 원문: 방패병 대응 완료. 속도보다 버티는 시간을 우선하는 병과입니다.
   - 아르곤: 방패병 대응 완료. 속도보다 버티는 게 우선인 병과입니다.
-- `STORY_D13_RESULT_WIN_002` (ko)
-  - 원문: 느리게 오는데 왜 더 바빴지?
-  - 아르곤: 느리게 오는데 왜 더 바빴지?
 - `STORY_D13_RESULT_WIN_011` (ko)
   - 원문: 두 번째 승급은 아직 보류하겠습니다. 대신 성 자체를 키울 준비가 필요합니다.
   - 아르곤: 두 번째 승급은 잠시 미루죠. 다음엔 성 자체를 넓힐 준비부터 해야 합니다.
+- `STORY_D13_RESULT_WIN_012` (ko)
+  - 원문: 내일부터는 무서운 이야기를 하겠습니다. 성 업그레이드 비용 이야기입니다.
+  - 아르곤: 내일은 정말 무서운 이야기를 하겠습니다. 성 업그레이드 비용입니다.
 
-### data/campaign_days.json#/day_13/combat_start_lines
+### data/campaign_days.json#/day_13/combat_start_lines · 변경 0/3
 
 - `85dd8c0eb4e28933dc2d0f3e::ko` (ko)
   - 원문: 아이리스: 신규 대응 병과 투입. 방패병은 진입 속도보다 버티는 시간을 우선 기록하겠습니다.
@@ -1280,7 +1280,7 @@
   - 원문: 艾莉丝：投入新的应对兵种。盾兵的记录以坚守时长为主，而非进入速度。
   - 아르곤: 艾莉丝：投入新的应对兵种。盾兵的记录以坚守时长为主，而非进入速度。
 
-### data/campaign_days.json#/day_13/management_lines
+### data/campaign_days.json#/day_13/management_lines · 변경 8/9
 
 - `6c337e945dde61eeb48812fb::ko` (ko)
   - 원문: 바티: 왕국이 어제 승급 기록을 봤습니다. 오늘은 느리고 단단한 방패병을 붙여 전열을 오래 묶어둘 겁니다.
@@ -1292,7 +1292,7 @@
   - 원문: 골딘: 느린 적이라고 방치하면 수리비가 길게 늘어납니다. 감시초소와 가시복도 사용을 권합니다.
   - 아르곤: 골딘: 느린 적이라고 방치하면 수리비는 빠르게 불어납니다. 감시초소와 가시복도를 권합니다.
 
-### data/campaign_days.json#/day_13/result_lines
+### data/campaign_days.json#/day_13/result_lines · 변경 0/6
 
 - `ddaf0097c4b2d5047a744b9e::ko` (ko)
   - 원문: 신규 적 확인: 왕국 방패병은 느리고 단단한 전열 카운터다. (shieldbearer_class)
@@ -1304,7 +1304,7 @@
   - 원문: Promotion record: The second promotion is deferred until the DAY23 plan; early Chapter 2 is tuned for 1 promoted monster. (second_promotion_deferred)
   - 아르곤: Promotion record: The second promotion is deferred until the DAY23 plan; early Chapter 2 is tuned for 1 promoted monster. (second_promotion_deferred)
 
-### STORY_D14_COMBAT_01
+### STORY_D14_COMBAT_01 · 변경 0/12
 
 - `STORY_D14_COMBAT_01_001` (ko)
   - 원문: 전열 고정! 조사관의 기록 시간을 확보한다!
@@ -1316,7 +1316,7 @@
   - 원문: 밀리진 않아요! 조금… 납작해질 뿐이에요!
   - 아르곤: 밀리진 않아요! 조금… 납작해질 뿐이에요!
 
-### STORY_D14_COMBAT_02
+### STORY_D14_COMBAT_02 · 변경 0/12
 
 - `STORY_D14_COMBAT_02_001` (ko)
   - 원문: 네! 원래도 둥글어서 티 안 나요!
@@ -1328,7 +1328,7 @@
   - 원문: 금화 몇 개 훔치는데 왜 이렇게 거창해?
   - 아르곤: 금화 몇 개 훔치는데 왜 이렇게 거창해?
 
-### STORY_D14_COMBAT_03
+### STORY_D14_COMBAT_03 · 변경 0/12
 
 - `STORY_D14_COMBAT_03_001` (ko)
   - 원문: 그럼 너무 무겁잖아!
@@ -1340,7 +1340,7 @@
   - 원문: 방어 병력의 금고 집착도, 매우 높음.
   - 아르곤: 방어 병력의 금고 집착도, 매우 높음.
 
-### STORY_D14_MANAGEMENT
+### STORY_D14_MANAGEMENT · 변경 0/36
 
 - `STORY_D14_MANAGEMENT_001` (ko)
   - 원문: 소마왕성 승격 심사는 금화 720, 악명 720의 보유 자격을 확인합니다. 지출은 없습니다.
@@ -1352,7 +1352,7 @@
   - 원문: 오늘 돈을 잃지 않아야 내일 벽이 바뀝니다.
   - 아르곤: 오늘 돈을 잃지 않아야 내일 벽이 바뀝니다.
 
-### STORY_D14_PRECOMBAT
+### STORY_D14_PRECOMBAT · 변경 0/45
 
 - `STORY_D14_PRECOMBAT_001` (ko)
   - 원문: 가짜 간판으로 성장하는 마왕은 되지 않겠다.
@@ -1364,19 +1364,19 @@
   - 원문: 내일 심사관이 왕좌까지 도달하면 후보에서 탈락합니다.
   - 아르곤: 내일 심사관이 왕좌까지 도달하면 후보에서 탈락합니다.
 
-### STORY_D14_RESULT_WIN
+### STORY_D14_RESULT_WIN · 변경 2/48
 
+- `STORY_D14_RESULT_WIN_004` (ko)
+  - 원문: 내일 실제 보스가 옵니다. 기분을 너무 일찍 사용하지 마십시오.
+  - 아르곤: 내일 진짜 보스가 옵니다. 그 기분은 아껴 두십시오.
+- `STORY_D14_RESULT_WIN_004` (zh_CN)
+  - 원문: 明天才有真正的首领。请不要提前用完这种心情。
+  - 아르곤: 明天才有真正的首领。这心情请先省着点用。
 - `STORY_D14_RESULT_WIN_001` (ko)
   - 원문: 전투는 끝났습니다. 이제 남은 금화와 악명부터 다시 세겠습니다.
   - 아르곤: 전투는 끝났습니다. 이제 남은 금화와 악명부터 다시 세겠습니다.
-- `STORY_D14_RESULT_WIN_002` (ko)
-  - 원문: 둘 다 기준을 지켰습니다. 내일 심사를 시작할 수 있습니다.
-  - 아르곤: 둘 다 기준을 지켰습니다. 내일 심사를 시작할 수 있습니다.
-- `STORY_D14_RESULT_WIN_011` (ko)
-  - 원문: 내 방도 생겨?
-  - 아르곤: 내 방도 생겨?
 
-### data/campaign_days.json#/day_14/combat_start_lines
+### data/campaign_days.json#/day_14/combat_start_lines · 변경 0/3
 
 - `824574e29d49607f9caa273c::ko` (ko)
   - 원문: 바티: 심사 전날의 침입은 늘 장부를 노립니다. 오늘 목표는 승리와 비용 보전입니다.
@@ -1388,7 +1388,7 @@
   - 원문: 巴蒂：审查前夜的入侵总是瞄准账本。今天的目标是获胜并保住资金。
   - 아르곤: 巴蒂：审查前夜的入侵总是瞄准账本。今天的目标是获胜并保住资金。
 
-### data/campaign_days.json#/day_14/management_lines
+### data/campaign_days.json#/day_14/management_lines · 변경 6/9
 
 - `2c6bb2868117a5d0488cefd3::ko` (ko)
   - 원문: 골딘: Stage 02 성 심사에는 금화 720, 악명 720을 보유해야 합니다. 지출은 없지만 보물 손실로 자격이 흔들릴 수 있습니다.
@@ -1396,11 +1396,11 @@
 - `98fff2d6f4d20fe53ef35479::ko` (ko)
   - 원문: 바티: 오늘은 성을 바꾸는 날이 아니라 심사 필요 보유 자원을 맞추는 날입니다. 실제 전환은 내일 셀렌의 점검을 통과한 직후입니다.
   - 아르곤: 바티: 오늘은 성을 고치는 날이 아니라 심사 자원을 모으는 날입니다. 진짜 전환은 내일 셀렌의 점검을 통과한 직후고요.
-- `620a43e9eeb154989545c01d::ko` (ko)
-  - 원문: 골딘: 도둑을 놓치면 회계 장부가 먼저 쓰러집니다. 보물 방 주변 방어를 확인하십시오.
-  - 아르곤: 골딘: 도둑을 놓치면 회계 장부가 먼저 쓰러집니다. 보물 방 주변 방어를 확인하십시오.
+- `골딘: Stage 02 성 심사에는 금화 720, 악명 720을 보유해야 합니다. 지출은 없지만 보물 손실로 자격이 흔들릴 수 있습니다.` (en)
+  - 원문: Goldin: The Stage 02 review requires holding 720 gold and 720 Infamy. Neither is spent, but treasure losses can affect eligibility.
+  - 아르곤: Goldin: Stage 02 review needs 720 gold and 720 Infamy on hand. Nothing is spent, but lost treasure can still sink our eligibility.
 
-### data/campaign_days.json#/day_14/result_lines
+### data/campaign_days.json#/day_14/result_lines · 변경 0/6
 
 - `9ddeb97715cf59c574515ff2::ko` (ko)
   - 원문: Stage 02 준비: 심사 필요 보유 자원을 지켰다. DAY 15 셀렌 점검을 통과하면 성 외형이 실제로 전환된다. (stage_two_transition_armed)
@@ -1412,7 +1412,7 @@
   - 원문: Stage 02 preparation: Protected the required resource holdings. Passing Selen's DAY 15 inspection will change the castle's appearance. (stage_two_transition_armed)
   - 아르곤: Stage 02 preparation: Protected the required resource holdings. Passing Selen's DAY 15 inspection will change the castle's appearance. (stage_two_transition_armed)
 
-### STORY_D15_COMBAT_01
+### STORY_D15_COMBAT_01 · 변경 6/12
 
 - `STORY_D15_COMBAT_01_001` (ko)
   - 원문: 방패병 막았어요! 하지만 셀렌이 뒤에서 들어와요!
@@ -1420,35 +1420,35 @@
 - `STORY_D15_COMBAT_01_002` (ko)
   - 원문: 중간 도둑을 먼저 확인하십시오. 보스만 보면 금고가 빕니다.
   - 아르곤: 중간 도둑부터 잡으십시오. 보스만 보면 금고가 먼저 빕니다.
-- `STORY_D15_COMBAT_01_003` (ko)
-  - 원문: 심사 날에는 다들 손님맞이하느라 바쁘거든.
-  - 아르곤: 심사 날에는 다들 손님맞이하느라 바쁘거든.
+- `STORY_D15_COMBAT_01_001` (en)
+  - 원문: I've stopped the shieldbearer! But Selen is coming in behind him!
+  - 아르곤: I stopped the shieldbearer! Wait, Selen's coming in behind him!
 
-### STORY_D15_COMBAT_02
+### STORY_D15_COMBAT_02 · 변경 3/12
 
-- `STORY_D15_COMBAT_02_001` (ko)
-  - 원문: 점검 항목 23번. 전투 중 후방 보안 상태.
-  - 아르곤: 점검 항목 23번. 전투 중 후방 보안 상태.
-- `STORY_D15_COMBAT_02_002` (ko)
-  - 원문: 그 항목은 통과 중입니다! 곱, 더 빨리!
-  - 아르곤: 그 항목은 통과 중입니다! 곱, 더 빨리!
-- `STORY_D15_COMBAT_02_003` (ko)
-  - 원문: 셀렌 갑옷 틈이 보여. 푸딩, 세 걸음만 더 붙잡아.
-  - 아르곤: 셀렌 갑옷 틈이 보여. 푸딩, 세 걸음만 더 붙잡아.
+- `STORY_D15_COMBAT_02_002` (en)
+  - 원문: We are currently passing that item! Gob, faster!
+  - 아르곤: We're passing that item right now! Gob, faster!
+- `STORY_D15_COMBAT_02_002` (zh_CN)
+  - 원문: 这一项正在合格！戈布，再快点！
+  - 아르곤: 这一项马上合格！戈布，再快点！
+- `STORY_D15_COMBAT_02_003` (en)
+  - 원문: I can see a gap in Selen's armor. Pudding, hold her for three more steps.
+  - 아르곤: I see a gap in Selen's armor. Pudding, hold her for three more steps.
 
-### STORY_D15_COMBAT_03
+### STORY_D15_COMBAT_03 · 변경 1/12
 
+- `STORY_D15_COMBAT_03_001` (zh_CN)
+  - 원문: 史莱姆的黏着力高于报告记载。
+  - 아르곤: 史莱姆比报告写的还要黏。
 - `STORY_D15_COMBAT_03_001` (ko)
   - 원문: 슬라임 점착력이 보고서보다 높습니다.
   - 아르곤: 슬라임 점착력이 보고서보다 높습니다.
 - `STORY_D15_COMBAT_03_002` (ko)
   - 원문: 레온 보고서는 늘 핵심이 빠져.
   - 아르곤: 레온 보고서는 늘 핵심이 빠져.
-- `STORY_D15_COMBAT_03_003` (ko)
-  - 원문: 방패대, 쓰러진 병사를 밟지 말고 우회하십시오!
-  - 아르곤: 방패대, 쓰러진 병사를 밟지 말고 우회하십시오!
 
-### STORY_D15_COMBAT_04
+### STORY_D15_COMBAT_04 · 변경 0/9
 
 - `STORY_D15_COMBAT_04_001` (ko)
   - 원문: 점검표는 살아 돌아가서 고치면 됩니다. 부상자를 길로 쓰진 않습니다.
@@ -1460,7 +1460,7 @@
   - 원문: 마음대로 적어. 대신 이 성에서 배운 건 빠짐없이 가져가!
   - 아르곤: 마음대로 적어. 대신 이 성에서 배운 건 빠짐없이 가져가!
 
-### STORY_D15_MANAGEMENT
+### STORY_D15_MANAGEMENT · 변경 0/36
 
 - `STORY_D15_MANAGEMENT_001` (ko)
   - 원문: 소마왕성 임시 심사관, 성기사 견습 셀렌입니다. 점검표에 따라 진행하겠습니다.
@@ -1472,7 +1472,7 @@
   - 원문: 제가 자주 지나가서 조금 미끄러울 수도 있어요.
   - 아르곤: 제가 자주 지나가서 조금 미끄러울 수도 있어요.
 
-### STORY_D15_PRECOMBAT
+### STORY_D15_PRECOMBAT · 변경 0/36
 
 - `STORY_D15_PRECOMBAT_001` (ko)
   - 원문: 셀렌은 후반에 들어옵니다. 먼저 조사관, 방패병, 도둑을 정리하십시오.
@@ -1484,7 +1484,7 @@
   - 원문: 사전 확인 완료. 이제 왕좌 도달 가능성을 실전으로 점검하겠습니다.
   - 아르곤: 사전 확인 완료. 이제 왕좌 도달 가능성을 실전으로 점검하겠습니다.
 
-### STORY_D15_RESULT_WIN
+### STORY_D15_RESULT_WIN · 변경 0/42
 
 - `STORY_D15_RESULT_WIN_001` (ko)
   - 원문: 실전 점검 종료. 왕좌 도달 실패, 방어 연계 유지 확인.
@@ -1496,7 +1496,7 @@
   - 원문: 보완 권고입니다. 탈락 사유는 아닙니다.
   - 아르곤: 보완 권고입니다. 탈락 사유는 아닙니다.
 
-### data/campaign_days.json#/day_15/combat_start_lines
+### data/campaign_days.json#/day_15/combat_start_lines · 변경 0/6
 
 - `b3890da07e833af62e4697a7::ko` (ko)
   - 원문: 셀렌: 레온 선배의 보고서에는 '마왕성은 작지만 의외로 절차가 많음'이라고 적혀 있었습니다.
@@ -1508,7 +1508,7 @@
   - 원문: Bati: The boss arrives late. Don't miss the mid-battle thief, and steady the front line before Selen arrives.
   - 아르곤: Bati: The boss arrives late. Don't miss the mid-battle thief, and steady the front line before Selen arrives.
 
-### data/campaign_days.json#/day_15/management_lines
+### data/campaign_days.json#/day_15/management_lines · 변경 0/9
 
 - `2c3bfe861ea04c5701791807::ko` (ko)
   - 원문: 셀렌: Stage 02 임시 심사관 성기사 견습 셀렌입니다. 점검표 17번, 왕좌 앞 미끄럼 방지 항목부터 확인하겠습니다.
@@ -1520,7 +1520,7 @@
   - 원문: 바티: 두 번째 승급은 아직 열지 않습니다. 오늘은 첫 승급 1명과 시설 배치로 보스 심사를 통과하는 날입니다.
   - 아르곤: 바티: 두 번째 승급은 아직 열지 않습니다. 오늘은 첫 승급 1명과 시설 배치로 보스 심사를 통과하는 날입니다.
 
-### data/campaign_days.json#/day_15/result_lines
+### data/campaign_days.json#/day_15/result_lines · 변경 0/6
 
 - `7bc40d02998281b0bd610859::ko` (ko)
   - 원문: 2장 보스 격퇴: 성기사 견습 셀렌의 Stage 02 점검을 통과했다. (selen_boss_clear)
@@ -1532,31 +1532,31 @@
   - 원문: Chapter 2 boss defeated: Passed Apprentice Paladin Selen's Stage 02 inspection. (selen_boss_clear)
   - 아르곤: Chapter 2 boss defeated: Passed Apprentice Paladin Selen's Stage 02 inspection. (selen_boss_clear)
 
-### STORY_D16_COMBAT_01
+### STORY_D16_COMBAT_01 · 변경 5/12
 
 - `STORY_D16_COMBAT_01_001` (ko)
   - 원문: 성이 커지니까 통로가 넓어졌는데, 적도 더 당당하게 들어오네요!
   - 아르곤: 성이 커져서 통로가 넓어지니까 적들도 당당히 들어오네요!
-- `STORY_D16_COMBAT_01_002` (ko)
-  - 원문: 성이 커졌으니 손님도 격식 있게 쫓아내야지.
-  - 아르곤: 성이 커졌으니 손님도 격식 있게 쫓아내야지.
-- `STORY_D16_COMBAT_01_003` (ko)
-  - 원문: 불에 격식이 필요한가?
-  - 아르곤: 불에 격식이 필요한가?
+- `STORY_D16_COMBAT_01_001` (en)
+  - 원문: The bigger castle has wider corridors, but the enemies seem more confident too!
+  - 아르곤: The bigger castle has wider halls, so the enemies are marching right on in!
+- `STORY_D16_COMBAT_01_001` (zh_CN)
+  - 원문: 城变大了，走廊也宽了，可敌人进来的时候也更理直气壮了！
+  - 아르곤: 城变大了，走廊也宽了，敌人闯进来都更理直气壮了！
 
-### STORY_D16_COMBAT_02
+### STORY_D16_COMBAT_02 · 변경 6/12
 
-- `STORY_D16_COMBAT_02_001` (ko)
-  - 원문: 보급로 경계대, 전열 유지!
-  - 아르곤: 보급로 경계대, 전열 유지!
 - `STORY_D16_COMBAT_02_002` (ko)
   - 원문: 오늘은 네 뒤에 뭐가 오는지 이미 다 알아!
   - 아르곤: 네 뒤에 누가 오는지도 다 알고 기다렸지!
 - `STORY_D16_COMBAT_02_003` (ko)
   - 원문: 예상보다도 늦어. 우리가 먼저 길을 읽으니까 전투가 이렇게 달라지는구나.
   - 아르곤: 적어 둔 시간보다도 늦네. 길을 먼저 읽으니까 싸움이 훨씬 편하잖아.
+- `STORY_D16_COMBAT_02_003` (en)
+  - 원문: They're even later than expected. Reading the route first really changes a battle.
+  - 아르곤: Even later than I wrote down. Reading the route first really changes a fight.
 
-### STORY_D16_COMBAT_03
+### STORY_D16_COMBAT_03 · 변경 0/12
 
 - `STORY_D16_COMBAT_03_001` (ko)
   - 원문: 조사관이 없는 동안 기록할 흔적도 태워둘게.
@@ -1568,7 +1568,7 @@
   - 원문: 수레를 그렇게 요란하게 몰고 가면 누가 못 따라가!
   - 아르곤: 수레를 그렇게 요란하게 몰고 가면 누가 못 따라가!
 
-### STORY_D16_COMBAT_04
+### STORY_D16_COMBAT_04 · 변경 0/6
 
 - `STORY_D16_COMBAT_04_001` (ko)
   - 원문: 내가 여기 직원이야?
@@ -1580,7 +1580,7 @@
   - 원문: Do I work here now?
   - 아르곤: Do I work here now?
 
-### STORY_D16_MANAGEMENT
+### STORY_D16_MANAGEMENT · 변경 0/36
 
 - `STORY_D16_MANAGEMENT_001` (ko)
   - 원문: 셀렌 점검표 사이에서 보급로 지도를 찾았어. 왕국 수레가 두 갈래로 움직여.
@@ -1592,7 +1592,7 @@
   - 원문: 네가 지도를 찾았으니 네 생각부터 듣고 싶어.
   - 아르곤: 네가 지도를 찾았으니 네 생각부터 듣고 싶어.
 
-### STORY_D16_PRECOMBAT
+### STORY_D16_PRECOMBAT · 변경 30/36
 
 - `STORY_D16_PRECOMBAT_001` (ko)
   - 원문: 원정대는 돌아왔습니다. 이제 저들이 바꿔 놓은 길을 우리 방어선으로 이어야 합니다.
@@ -1604,7 +1604,7 @@
   - 원문: 잘됐네. 뛰고 싶어서 발이 간지러웠거든.
   - 아르곤: 잘됐다! 안 그래도 발이 근질거렸는데.
 
-### STORY_D16_RESULT_WIN
+### STORY_D16_RESULT_WIN · 변경 6/36
 
 - `STORY_D16_RESULT_WIN_001` (ko)
   - 원문: 우리가 먼저 길을 건드리니, 놈들도 우리가 고른 모양으로 왔군요.
@@ -1612,11 +1612,11 @@
 - `STORY_D16_RESULT_WIN_002` (ko)
   - 원문: 이제 기다렸다가 막기만 하는 성은 아니네.
   - 아르곤: 이제 앉아서 막기만 하는 성은 아니네.
-- `STORY_D16_RESULT_WIN_011` (ko)
-  - 원문: 성도 커지고 원정도 시작했네. 그럼 금고 보안도 다시 시험해 봐야겠지?
-  - 아르곤: 성도 커지고 원정도 시작했네. 그럼 금고 보안도 다시 시험해 봐야겠지?
+- `STORY_D16_RESULT_WIN_001` (en)
+  - 원문: By acting on the routes first, we made them approach on our terms.
+  - 아르곤: By taking the routes first, we made them come in on our terms.
 
-### data/campaign_days.json#/day_16/combat_start_lines
+### data/campaign_days.json#/day_16/combat_start_lines · 변경 0/3
 
 - `197d372fcded82694e6ee5cf::ko` (ko)
   - 원문: 바티: 선택한 보급로 계획이 적용됐습니다. 원정 보고와 적 도착 순서를 확인하십시오.
@@ -1628,7 +1628,7 @@
   - 원문: 巴蒂：选定的补给线计划已生效。请确认远征报告与敌人到达顺序。
   - 아르곤: 巴蒂：选定的补给线计划已生效。请确认远征报告与敌人到达顺序。
 
-### data/campaign_days.json#/day_16/management_lines
+### data/campaign_days.json#/day_16/management_lines · 변경 9/9
 
 - `c5e46fcfe61b28a386281332::ko` (ko)
   - 원문: 로로: 셀렌이 떨어뜨린 지도에 왕국 보급로가 두 갈래로 표시돼 있습니다. 한쪽만 건드려도 오늘 밤 바로 반응이 올 겁니다.
@@ -1640,7 +1640,7 @@
   - 원문: 골딘: 정찰은 장부를 지키고, 급습은 장부를 채웁니다. 어느 쪽이든 결과는 오늘 방어에 남습니다.
   - 아르곤: 골딘: 정찰은 장부를 지키고, 급습은 장부를 채우죠. 대신 계산서는 오늘 방어전으로 날아옵니다.
 
-### data/campaign_days.json#/day_16/result_lines
+### data/campaign_days.json#/day_16/result_lines · 변경 0/6
 
 - `b8f62c1667c2a5288ecbf458::ko` (ko)
   - 원문: 3장 시작: 보급로 원정 선택이 실제 방어 구성에 반영됐다. (chapter_three_supply_route)
@@ -1652,7 +1652,7 @@
   - 원문: Chapter 3 begins: The supply route expedition choice changed the actual defense lineup. (chapter_three_supply_route)
   - 아르곤: Chapter 3 begins: The supply route expedition choice changed the actual defense lineup. (chapter_three_supply_route)
 
-### STORY_D17_COMBAT_01
+### STORY_D17_COMBAT_01 · 변경 0/12
 
 - `STORY_D17_COMBAT_01_001` (ko)
   - 원문: 첫 번째, 간다. 이건 예고편이야!
@@ -1664,7 +1664,7 @@
   - 원문: 잠깐, 왜 고블린이 입구가 아니라 여기서 기다려?
   - 아르곤: 잠깐, 왜 고블린이 입구가 아니라 여기서 기다려?
 
-### STORY_D17_COMBAT_02
+### STORY_D17_COMBAT_02 · 변경 0/12
 
 - `STORY_D17_COMBAT_02_001` (ko)
   - 원문: 첫 침입 막았다. 아직 자리를 풀지 마!
@@ -1676,7 +1676,7 @@
   - 원문: 남의 시험 중에 답안 훔쳐보지 마.
   - 아르곤: 남의 시험 중에 답안 훔쳐보지 마.
 
-### STORY_D17_COMBAT_03
+### STORY_D17_COMBAT_03 · 변경 0/12
 
 - `STORY_D17_COMBAT_03_001` (ko)
   - 원문: 두 번째 발소리, 들리나?
@@ -1688,7 +1688,7 @@
   - 원문: 발소리만 듣고 어떻게 알아?
   - 아르곤: 발소리만 듣고 어떻게 알아?
 
-### STORY_D17_MANAGEMENT
+### STORY_D17_MANAGEMENT · 변경 0/36
 
 - `STORY_D17_MANAGEMENT_001` (ko)
   - 원문: 좋은 아침, 마왕성 보안 담당 여러분.
@@ -1700,7 +1700,7 @@
   - 원문: 한 번 막았다고 축하하지 마십시오. 오늘 금고는 두 번 살아남아야 합니다.
   - 아르곤: 한 번 막았다고 축하하지 마십시오. 오늘 금고는 두 번 살아남아야 합니다.
 
-### STORY_D17_PRECOMBAT
+### STORY_D17_PRECOMBAT · 변경 0/36
 
 - `STORY_D17_PRECOMBAT_001` (ko)
   - 원문: 도둑이 남의 금고에 등급을 매기는 게 정상인가?
@@ -1712,7 +1712,7 @@
   - 원문: 첫 번째를 잡은 곱이 입구에서 싸움 구경을 시작하면 두 번째는 놓칩니다.
   - 아르곤: 첫 번째를 잡은 곱이 입구에서 싸움 구경을 시작하면 두 번째는 놓칩니다.
 
-### STORY_D17_RESULT_WIN
+### STORY_D17_RESULT_WIN · 변경 0/42
 
 - `STORY_D17_RESULT_WIN_001` (ko)
   - 원문: 두 차례가 다 끝날 때까지 긴장을 놓지 않은 건 제법이야.
@@ -1724,19 +1724,19 @@
   - 원문: 보호자까진 모르겠고… 너희가 다치면 제일 먼저 화나는 사람은 맞아.
   - 아르곤: 보호자까진 모르겠고… 너희가 다치면 제일 먼저 화나는 사람은 맞아.
 
-### data/campaign_days.json#/day_17/combat_start_lines
+### data/campaign_days.json#/day_17/combat_start_lines · 변경 3/6
 
-- `a850a8f939181f99e55ea5a1::ko` (ko)
-  - 원문: 니아: 첫 번째는 예고편이야. 두 번째까지 막으면 S를 줄게.
-  - 아르곤: 니아: 첫 번째는 예고편이야. 두 번째까지 막으면 S를 줄게.
 - `4b0c211909b51a3ca4c53097::ko` (ko)
   - 원문: 바티: 도둑 둘은 함께 오지 않습니다. 첫 침투를 막은 뒤 추격 병력을 다시 확인하십시오.
   - 아르곤: 바티: 도둑 둘은 따로 옵니다. 첫 예고편부터 막고 추격 병력을 다시 보십시오.
-- `니아: 첫 번째는 예고편이야. 두 번째까지 막으면 S를 줄게.` (en)
-  - 원문: Nia: The first one's a preview. Stop the second too, and I'll give you an S.
-  - 아르곤: Nia: The first one's a preview. Stop the second too, and I'll give you an S.
+- `바티: 도둑 둘은 함께 오지 않습니다. 첫 침투를 막은 뒤 추격 병력을 다시 확인하십시오.` (en)
+  - 원문: Bati: The two thieves won't arrive together. Recheck your pursuit troops after stopping the first infiltration.
+  - 아르곤: Bati: The two thieves won't arrive together. Stop the first preview, then recheck your pursuit troops.
+- `바티: 도둑 둘은 함께 오지 않습니다. 첫 침투를 막은 뒤 추격 병력을 다시 확인하십시오.` (zh_CN)
+  - 원문: 巴蒂：两名盗贼不会一起到来。挡住第一次渗透后，请重新确认追击兵力。
+  - 아르곤: 巴蒂：两名盗贼不会一起来。先挡住第一场预告，再确认追击兵力。
 
-### data/campaign_days.json#/day_17/completed_raid_management_lines
+### data/campaign_days.json#/day_17/completed_raid_management_lines · 변경 0/6
 
 - `933620f78db6d9912b1f40dc::ko` (ko)
   - 원문: 니아: 능선에서 발자국을 숨겼더라. 조용한 길이 어디로 이어지는지 확인하러 왔어.
@@ -1748,7 +1748,7 @@
   - 원문: Nia: You hid your tracks on the ridge. I came to see where that quiet path leads.
   - 아르곤: Nia: You hid your tracks on the ridge. I came to see where that quiet path leads.
 
-### data/campaign_days.json#/day_17/completed_raid_summary_lines
+### data/campaign_days.json#/day_17/completed_raid_summary_lines · 변경 0/6
 
 - `79dc85aef3814605e000110a::ko` (ko)
   - 원문: 니아가 숨겨 둔 능선 정찰 흔적을 따라왔다.
@@ -1760,7 +1760,7 @@
   - 원문: Nia followed the hidden traces of the ridge scouting mission.
   - 아르곤: Nia followed the hidden traces of the ridge scouting mission.
 
-### data/campaign_days.json#/day_17/management_lines
+### data/campaign_days.json#/day_17/management_lines · 변경 0/9
 
 - `4a33db70ce06776d53d528bb::ko` (ko)
   - 원문: 니아: 오늘은 한 번으로 끝내지 않을게. 두 번째 발소리까지 들을 수 있는지 보자.
@@ -1772,7 +1772,7 @@
   - 원문: 고브: 입구 싸움은 푸딩에게 맡겨. 보라색 후드가 보이면 내가 끝까지 쫓는다.
   - 아르곤: 고브: 입구 싸움은 푸딩에게 맡겨. 보라색 후드가 보이면 내가 끝까지 쫓는다.
 
-### data/campaign_days.json#/day_17/result_lines
+### data/campaign_days.json#/day_17/result_lines · 변경 0/3
 
 - `defbad5c18d0386f3ba1093a::ko` (ko)
   - 원문: 니아의 재평가 완료: 실제 침투와 약탈 기록으로 등급을 판정했다. (day17_security_review_complete)
@@ -1784,7 +1784,7 @@
   - 원문: 妮娅复评完成：根据实际渗透与掠夺记录判定评级。(day17_security_review_complete)
   - 아르곤: 妮娅复评完成：根据实际渗透与掠夺记录判定评级。(day17_security_review_complete)
 
-### STORY_D18_COMBAT_01
+### STORY_D18_COMBAT_01 · 변경 0/12
 
 - `STORY_D18_COMBAT_01_001` (ko)
   - 원문: 어느 쪽을 골라도 앞은 막을게요!
@@ -1796,7 +1796,7 @@
   - 원문: 그리고 보물 방도 기억해 주십시오!
   - 아르곤: 그리고 보물 방도 기억해 주십시오!
 
-### STORY_D18_COMBAT_02
+### STORY_D18_COMBAT_02 · 변경 0/12
 
 - `STORY_D18_COMBAT_02_001` (ko)
   - 원문: 가짜 장부가 먹혔어! 조사관은 빈 창고로 빠졌어!
@@ -1808,19 +1808,19 @@
   - 원문: 알아. 그래서 코보다 먼저 네 발목을 보고 있었어!
   - 아르곤: 알아. 그래서 코보다 먼저 네 발목을 보고 있었어!
 
-### STORY_D18_COMBAT_03
+### STORY_D18_COMBAT_03 · 변경 3/12
 
-- `STORY_D18_COMBAT_03_001` (ko)
-  - 원문: 갱도 병력 공백을 정문 전열로 보충한다!
-  - 아르곤: 갱도 병력 공백을 정문 전열로 보충한다!
-- `STORY_D18_COMBAT_03_002` (ko)
-  - 원문: 저 방패, 문틀에 걸렸어!
-  - 아르곤: 저 방패, 문틀에 걸렸어!
 - `STORY_D18_COMBAT_03_003` (ko)
   - 원문: 밀어주지 마. 저 상태가 제일 방어하기 편해.
   - 아르곤: 밀어 주지 마! 걸려 있어야 굽기 제일 편해.
+- `STORY_D18_COMBAT_03_003` (en)
+  - 원문: Don't help push it through. It's easiest to defend against right there.
+  - 아르곤: Don't help push it through. A stuck shield practically roasts itself.
+- `STORY_D18_COMBAT_03_003` (zh_CN)
+  - 원문: 别帮他推。卡在那里最好守。
+  - 아르곤: 别帮他推，卡着正好烤他。
 
-### STORY_D18_MANAGEMENT
+### STORY_D18_MANAGEMENT · 변경 0/36
 
 - `STORY_D18_MANAGEMENT_001` (ko)
   - 원문: 왕국 봉쇄대가 세관 장부 길과 밀수 갱도를 동시에 조이고 있습니다.
@@ -1832,7 +1832,7 @@
   - 원문: 네가 쓰던 갱도를 우리가 막아도 괜찮겠어?
   - 아르곤: 네가 쓰던 갱도를 우리가 막아도 괜찮겠어?
 
-### STORY_D18_PRECOMBAT
+### STORY_D18_PRECOMBAT · 변경 0/36
 
 - `STORY_D18_PRECOMBAT_001` (ko)
   - 원문: 좋아. 완벽하게 안전한 답은 없다. 우리가 감당할 수 있는 위협을 남긴다.
@@ -1844,7 +1844,7 @@
   - 원문: 로로가 썼지.
   - 아르곤: 로로가 썼지.
 
-### STORY_D18_RESULT_WIN
+### STORY_D18_RESULT_WIN · 변경 20/36
 
 - `STORY_D18_RESULT_WIN_001` (ko)
   - 원문: 선택한 적 역할에 맞춰 수비 조합을 바꾸며 봉쇄선을 돌파했습니다.
@@ -1856,7 +1856,7 @@
   - 원문: 봉쇄대가 후퇴하면서 명령서 하나를 잃어버렸어. 문제는 원본을 우리가 주웠다는 거야.
   - 아르곤: 봉쇄대가 물러나면서 명령서 하나를 흘렸어. 문제는 우리가 주운 게 원본이야.
 
-### data/campaign_days.json#/day_18/combat_start_lines
+### data/campaign_days.json#/day_18/combat_start_lines · 변경 0/3
 
 - `e4db8aad5fff152982109a2a::ko` (ko)
   - 원문: 바티: 선택한 봉쇄 대응이 적용됐습니다. 적 숫자가 아니라 남긴 적의 역할을 확인하십시오.
@@ -1868,7 +1868,7 @@
   - 원문: 巴蒂：选定的封锁应对已生效。请关注留下敌人的职责，而不只是数量。
   - 아르곤: 巴蒂：选定的封锁应对已生效。请关注留下敌人的职责，而不只是数量。
 
-### data/campaign_days.json#/day_18/management_lines
+### data/campaign_days.json#/day_18/management_lines · 변경 0/9
 
 - `c95b869ffaa96b610c5023dc::ko` (ko)
   - 원문: 바티: 왕국 봉쇄대가 장부 길과 밀수 갱도를 동시에 막고 있습니다. 한쪽을 속이면 다른 쪽 병력은 그대로 옵니다.
@@ -1880,7 +1880,7 @@
   - 원문: 바티: 어제 등급과 현재 몬스터 조합을 보고, 우리가 상대하기 편한 위협을 남기십시오.
   - 아르곤: 바티: 어제 등급과 현재 몬스터 조합을 보고, 우리가 상대하기 편한 위협을 남기십시오.
 
-### data/campaign_days.json#/day_18/result_lines
+### data/campaign_days.json#/day_18/result_lines · 변경 0/3
 
 - `92c1f8f33fe2a7e63d629ce9::ko` (ko)
   - 원문: 봉쇄선 돌파: 선택한 적 역할에 맞춰 수비 조합을 바꾸며 왕국 보급 추적을 끊었다. (day18_blockade_broken)
@@ -1892,7 +1892,7 @@
   - 원문: 突破封锁线：按所选敌人的职责调整防守组合，切断了王国的补给追踪。(day18_blockade_broken)
   - 아르곤: 突破封锁线：按所选敌人的职责调整防守组合，切断了王国的补给追踪。(day18_blockade_broken)
 
-### data/campaign_days.json#/day_18/security_grade_management_lines
+### data/campaign_days.json#/day_18/security_grade_management_lines · 변경 0/12
 
 - `c65b12c983332d7b7c27b1aa::ko` (ko)
   - 원문: 니아: A면 추격은 됐지만 문 앞까지 내줬어. 오늘 도둑을 남길지는 신중히 골라.
@@ -1904,7 +1904,7 @@
   - 원문: 니아: D를 받고도 도둑 둘을 남기면 장부가 아니라 보물창고가 비게 될걸.
   - 아르곤: 니아: D를 받고도 도둑 둘을 남기면 장부가 아니라 보물창고가 비게 될걸.
 
-### data/campaign_days.json#/day_18/security_grade_summary_lines
+### data/campaign_days.json#/day_18/security_grade_summary_lines · 변경 0/12
 
 - `020d17911486746a7b9c0fc7::ko` (ko)
   - 원문: 지난 보안 평가 A: 도둑 대응은 가능하지만 보물 방 길목을 다시 확인해야 한다.
@@ -1916,31 +1916,31 @@
   - 원문: 지난 보안 평가 D: 밀수 갱도를 막아 도둑부터 줄이는 편이 안전하다.
   - 아르곤: 지난 보안 평가 D: 밀수 갱도를 막아 도둑부터 줄이는 편이 안전하다.
 
-### STORY_D19_COMBAT_01
+### STORY_D19_COMBAT_01 · 변경 3/12
 
 - `STORY_D19_COMBAT_01_001` (ko)
   - 원문: 초반 선발대 진입! 어제 남긴 흔적대로 구성이 달라졌어!
   - 아르곤: 선발대 진입! 어제 흘린 미끼를 물고 구성을 바꿔 왔어!
-- `STORY_D19_COMBAT_01_002` (ko)
-  - 원문: 예상한 쪽부터 끊어. 후방 병력은 남겨!
-  - 아르곤: 예상한 쪽부터 끊어. 후방 병력은 남겨!
-- `STORY_D19_COMBAT_01_003` (ko)
-  - 원문: 앞은 아직 괜찮아요! 곱은 금고 길목으로 돌아가요!
-  - 아르곤: 앞은 아직 괜찮아요! 곱은 금고 길목으로 돌아가요!
+- `STORY_D19_COMBAT_01_001` (en)
+  - 원문: Opening vanguard entering! Their formation reflects the traces we left yesterday!
+  - 아르곤: Vanguard's in! They took the bait we left yesterday and changed their lineup!
+- `STORY_D19_COMBAT_01_001` (zh_CN)
+  - 원문: 开场先锋进来了！他们的组合根据我们昨天留下的痕迹变了！
+  - 아르곤: 先锋进来了！他们咬了我们昨天留下的饵，换阵容了！
 
-### STORY_D19_COMBAT_02
+### STORY_D19_COMBAT_02 · 변경 1/12
 
+- `STORY_D19_COMBAT_02_002` (en)
+  - 원문: Understood. Purple hood spotted!
+  - 아르곤: Got it. Purple hood spotted!
 - `STORY_D19_COMBAT_02_001` (ko)
   - 원문: 안 돼. 다음 발소리는 전열이 아니야. 숨 한번 고르면 회수 도둑이 들어와.
   - 아르곤: 안 돼. 다음 발소리는 전열이 아니야. 숨 한번 고르면 회수 도둑이 들어와.
 - `STORY_D19_COMBAT_02_002` (ko)
   - 원문: 알았어. 보라색 후드 확인!
   - 아르곤: 알았어. 보라색 후드 확인!
-- `STORY_D19_COMBAT_02_003` (ko)
-  - 원문: 금화는 건드리지 않는다! 명령서만 회수해!
-  - 아르곤: 금화는 건드리지 않는다! 명령서만 회수해!
 
-### STORY_D19_COMBAT_03
+### STORY_D19_COMBAT_03 · 변경 0/12
 
 - `STORY_D19_COMBAT_03_001` (ko)
   - 원문: 모욕은 나중에 받아. 회수대장도 따라온다.
@@ -1952,19 +1952,19 @@
   - 원문: 곱은 돌아오고, 푸딩은 한 걸음만 더 버텨! 핀은 대장에게 화력을 모아!
   - 아르곤: 곱은 돌아오고, 푸딩은 한 걸음만 더 버텨! 핀은 대장에게 화력을 모아!
 
-### STORY_D19_MANAGEMENT
+### STORY_D19_MANAGEMENT · 변경 2/36
 
+- `STORY_D19_MANAGEMENT_012` (ko)
+  - 원문: 맞습니다. 초반 전열에 힘을 다 쓰지 않는 것이 중요합니다.
+  - 아르곤: 맞습니다. 초반 전열에 힘을 다 빼지 마십시오.
+- `STORY_D19_MANAGEMENT_012` (zh_CN)
+  - 원문: 没错。重要的是，不要在开场的阵线上耗尽力量。
+  - 아르곤: 没错。别在开场的阵线上把力气全耗光。
 - `STORY_D19_MANAGEMENT_001` (ko)
   - 원문: 어제 주운 봉쇄 명령서 원본, 지금 보물 보관실에 있어.
   - 아르곤: 어제 주운 봉쇄 명령서 원본, 지금 보물 보관실에 있어.
-- `STORY_D19_MANAGEMENT_002` (ko)
-  - 원문: 종이 한 장을 왜 금고에 넣었지?
-  - 아르곤: 종이 한 장을 왜 금고에 넣었지?
-- `STORY_D19_MANAGEMENT_011` (ko)
-  - 원문: 하지만 뒤에 오는 회수 도둑과 대장은 똑같죠?
-  - 아르곤: 하지만 뒤에 오는 회수 도둑과 대장은 똑같죠?
 
-### STORY_D19_PRECOMBAT
+### STORY_D19_PRECOMBAT · 변경 0/36
 
 - `STORY_D19_PRECOMBAT_001` (ko)
   - 원문: 처음 오는 병력은 어제 선택에 맞춰 막는다. 곱은 후반 추격할 힘을 남겨.
@@ -1976,19 +1976,19 @@
   - 원문: 오늘은 저희가 종이도 골딘도 같이 지킬게요.
   - 아르곤: 오늘은 저희가 종이도 골딘도 같이 지킬게요.
 
-### STORY_D19_RESULT_WIN
+### STORY_D19_RESULT_WIN · 변경 4/36
 
-- `STORY_D19_RESULT_WIN_001` (ko)
-  - 원문: 봉쇄 명령서 수호 완료. 왕국의 추적 경로도 끊겼습니다.
-  - 아르곤: 봉쇄 명령서 수호 완료. 왕국의 추적 경로도 끊겼습니다.
-- `STORY_D19_RESULT_WIN_002` (ko)
-  - 원문: 구겨진 모서리 외 손실은 없습니다.
-  - 아르곤: 구겨진 모서리 외 손실은 없습니다.
-- `STORY_D19_RESULT_WIN_011` (ko)
-  - 원문: 명령서 뒷면에서 보급 책임자 서명을 찾았습니다. 로만이라는 이름입니다.
-  - 아르곤: 명령서 뒷면에서 보급 책임자 서명을 찾았습니다. 로만이라는 이름입니다.
+- `STORY_D19_RESULT_WIN_001` (en)
+  - 원문: Blockade order secured. The kingdom's tracking route has also been cut off.
+  - 아르곤: Blockade order secured. The kingdom's tracking route is cut off too.
+- `STORY_D19_RESULT_WIN_010` (en)
+  - 원문: You came back at exactly the right time today, though.
+  - 아르곤: You came back at the exact right time today, though.
+- `STORY_D19_RESULT_WIN_012` (en)
+  - 원문: Field report forms are being damaged repeatedly. I will conduct the next inspection myself.
+  - 아르곤: Field report forms keep getting damaged. I will conduct the next inspection myself.
 
-### data/campaign_days.json#/day_19/combat_start_lines
+### data/campaign_days.json#/day_19/combat_start_lines · 변경 0/3
 
 - `ddccca457d84d5d16a9cdc66::ko` (ko)
   - 원문: 바티: 선발대, 회수 도둑, 회수대장 순서입니다. 첫 교전 뒤 고블린의 위치를 다시 확인하십시오.
@@ -2000,7 +2000,7 @@
   - 원문: 巴蒂：顺序是先遣队、回收盗贼、回收队长。首次交战后，请重新确认哥布林的位置。
   - 아르곤: 巴蒂：顺序是先遣队、回收盗贼、回收队长。首次交战后，请重新确认哥布林的位置。
 
-### data/campaign_days.json#/day_19/combat_timed_lines/0
+### data/campaign_days.json#/day_19/combat_timed_lines/0 · 변경 0/3
 
 - `d555bca33d5e5ed54532b107::ko` (ko)
   - 원문: 니아: 다음 발소리는 전열이 아니야. 명령서를 노리는 회수 도둑이 6초 뒤 들어와.
@@ -2012,7 +2012,7 @@
   - 원문: 妮娅：下一阵脚步声不是前线部队。瞄准命令书的回收盗贼，6秒后就会进来。
   - 아르곤: 妮娅：下一阵脚步声不是前线部队。瞄准命令书的回收盗贼，6秒后就会进来。
 
-### data/campaign_days.json#/day_19/combat_timed_lines/1
+### data/campaign_days.json#/day_19/combat_timed_lines/1 · 변경 0/3
 
 - `6dbcd627cf9a7f35481c20c0::ko` (ko)
   - 원문: 바티: 회수대장 접근. 도둑 추격을 끝낸 병력부터 입구 전열로 복귀시키십시오.
@@ -2024,7 +2024,7 @@
   - 원문: 巴蒂：回收队长正在接近。请让完成盗贼追击的兵力先返回入口前线。
   - 아르곤: 巴蒂：回收队长正在接近。请让完成盗贼追击的兵力先返回入口前线。
 
-### data/campaign_days.json#/day_19/completed_raid_combat_start_lines
+### data/campaign_days.json#/day_19/completed_raid_combat_start_lines · 변경 0/6
 
 - `38d13eb3b5e25982f532f90f::ko` (ko)
   - 원문: 아이리스: 가짜 좌표는 끝입니다. 조사관 둘이 길을 확인하며 들어갑니다.
@@ -2036,7 +2036,7 @@
   - 원문: Bati: As expected, two shieldbearers at the front gate. Don't miss the reinforcements while you're tied down there.
   - 아르곤: Bati: As expected, two shieldbearers at the front gate. Don't miss the reinforcements while you're tied down there.
 
-### data/campaign_days.json#/day_19/completed_raid_enemy_notice_lines
+### data/campaign_days.json#/day_19/completed_raid_enemy_notice_lines · 변경 0/6
 
 - `863d96b3e1ca60916fd93e7d::ko` (ko)
   - 원문: 출현: 조사관 2 + 회수 도둑 + 회수대장
@@ -2048,7 +2048,7 @@
   - 원문: Enemies: 2 Shieldbearers + Retrieval Thief + Retrieval Captain
   - 아르곤: Enemies: 2 Shieldbearers + Retrieval Thief + Retrieval Captain
 
-### data/campaign_days.json#/day_19/completed_raid_management_lines
+### data/campaign_days.json#/day_19/completed_raid_management_lines · 변경 0/6
 
 - `70cff31f42a3a974ec5abf9f::ko` (ko)
   - 원문: 아이리스: 세관 기록이 전부 가짜였군요. 이번에는 조사관 둘이 직접 명령서를 회수하겠습니다.
@@ -2060,7 +2060,7 @@
   - 원문: Bati: With the tunnel collapsed, Kingdom Shieldbearers have fortified the front gate approach. The retrieval squad advances behind that wall.
   - 아르곤: Bati: With the tunnel collapsed, Kingdom Shieldbearers have fortified the front gate approach. The retrieval squad advances behind that wall.
 
-### data/campaign_days.json#/day_19/completed_raid_result_lines
+### data/campaign_days.json#/day_19/completed_raid_result_lines · 변경 0/6
 
 - `343e471be6f9ecd9822761aa::ko` (ko)
   - 원문: 가짜 장부 후속전: 역추적 조사관과 명령서 회수대를 모두 격퇴했다. (day19_manifest_aftermath)
@@ -2072,7 +2072,7 @@
   - 원문: False ledger aftermath: Repelled both the backtracking investigators and the orders retrieval squad. (day19_manifest_aftermath)
   - 아르곤: False ledger aftermath: Repelled both the backtracking investigators and the orders retrieval squad. (day19_manifest_aftermath)
 
-### data/campaign_days.json#/day_19/completed_raid_summary_lines
+### data/campaign_days.json#/day_19/completed_raid_summary_lines · 변경 0/6
 
 - `bffdad5304756fa8a297c9fb::ko` (ko)
   - 원문: 가짜 장부에 속았던 조사관 둘이 선발대로 온다.
@@ -2084,7 +2084,7 @@
   - 원문: The two investigators fooled by the false ledger arrive as the vanguard.
   - 아르곤: The two investigators fooled by the false ledger arrive as the vanguard.
 
-### data/campaign_days.json#/day_19/management_lines
+### data/campaign_days.json#/day_19/management_lines · 변경 0/9
 
 - `e15d96b757f2c4c54d5c29a0::ko` (ko)
   - 원문: 니아: 왕국 봉쇄 명령서 원본이 보물 보관실에 있어. 오늘 보라색 후드는 금화보다 그 종이를 먼저 노릴 거야.
@@ -2096,7 +2096,7 @@
   - 원문: 바티: 전열을 모두 입구에 묶지 마십시오. 36초부터 보물 방 추격 병력이 필요합니다.
   - 아르곤: 바티: 전열을 모두 입구에 묶지 마십시오. 36초부터 보물 방 추격 병력이 필요합니다.
 
-### data/campaign_days.json#/day_19/result_lines
+### data/campaign_days.json#/day_19/result_lines · 변경 0/3
 
 - `2ab50252c4c0fc71feb04d5a::ko` (ko)
   - 원문: 봉쇄 명령서 수호: 전날 작전의 후속대를 막고 왕국의 추적 경로를 끊었다. (day19_recovery_team_defeated)
@@ -2108,7 +2108,7 @@
   - 원문: 守护封锁命令：拦住前一天作战引来的后续部队，切断了王国的追踪路线。(day19_recovery_team_defeated)
   - 아르곤: 守护封锁命令：拦住前一天作战引来的后续部队，切断了王国的追踪路线。(day19_recovery_team_defeated)
 
-### STORY_D20_COMBAT_01
+### STORY_D20_COMBAT_01 · 변경 0/12
 
 - `STORY_D20_COMBAT_01_001` (ko)
   - 원문: 첫 공병이 전선에서 빠졌습니다. 어느 방으로 향하는지 보십시오.
@@ -2120,19 +2120,19 @@
   - 원문: 남의 시설 만지기 전에 사용 신청서부터 써!
   - 아르곤: 남의 시설 만지기 전에 사용 신청서부터 써!
 
-### STORY_D20_COMBAT_02
+### STORY_D20_COMBAT_02 · 변경 4/12
 
-- `STORY_D20_COMBAT_02_001` (ko)
-  - 원문: 방패병이 붙었어요! 곱이 돌아올 때까지 제가 잡고 있을게요!
-  - 아르곤: 방패병이 붙었어요! 곱이 돌아올 때까지 제가 잡고 있을게요!
-- `STORY_D20_COMBAT_02_002` (ko)
-  - 원문: 저쪽은 이미 멈췄다! 다른 방으로 간다!
-  - 아르곤: 저쪽은 이미 멈췄다! 다른 방으로 간다!
-- `STORY_D20_COMBAT_02_003` (ko)
-  - 원문: 둘이 다른 곳으로 갈라져. 마왕님, 어느 쪽부터?
-  - 아르곤: 둘이 다른 곳으로 갈라져. 마왕님, 어느 쪽부터?
+- `STORY_D20_COMBAT_02_004` (ko)
+  - 원문: 지금 전열을 살리는 시설부터 지켜! 놓친 쪽은 작동이 돌아올 때까지 버틴다!
+  - 아르곤: 전열 살리는 시설부터 지켜! 놓친 쪽은 다시 돌아갈 때까지 몸으로 버텨라!
+- `STORY_D20_COMBAT_02_003` (zh_CN)
+  - 원문: 两个往不同地方去了。魔王大人，先打哪边？
+  - 아르곤: 两个分头走了。魔王大人，先烤哪边？
+- `STORY_D20_COMBAT_02_004` (en)
+  - 원문: Protect the facility keeping our front alive! Hold out until the one we missed comes back online!
+  - 아르곤: Save the room keeping our front alive! If we miss the other, hold out till it's back online!
 
-### STORY_D20_COMBAT_03
+### STORY_D20_COMBAT_03 · 변경 0/12
 
 - `STORY_D20_COMBAT_03_001` (ko)
   - 원문: 곧 지휘선에 합류합니다. 부상 보고서와 방어 물자는 제 양식대로 다시 배부합니다.
@@ -2144,7 +2144,7 @@
   - 원문: 미작성자는 지급 대상에서 제외됩니다.
   - 아르곤: 미작성자는 지급 대상에서 제외됩니다.
 
-### STORY_D20_MANAGEMENT
+### STORY_D20_MANAGEMENT · 변경 27/36
 
 - `STORY_D20_MANAGEMENT_001` (ko)
   - 원문: 왕좌 공격 기록보다 병영과 감시초소 작동 시간을 먼저 조사했습니다.
@@ -2152,11 +2152,11 @@
 - `STORY_D20_MANAGEMENT_002` (ko)
   - 원문: 남의 집 시설 사용 시간까지 적어갔어?
   - 아르곤: 남의 성 시설 쓰는 시간까지 적어갔어?
-- `STORY_D20_MANAGEMENT_011` (ko)
-  - 원문: 무서운 사람이네.
-  - 아르곤: 무서운 사람이네.
+- `STORY_D20_MANAGEMENT_012` (ko)
+  - 원문: 글자로 공격하는 보스면 나는 어떡하지?
+  - 아르곤: 글자로 때리는 보스면 난 뭘로 막지?
 
-### STORY_D20_PRECOMBAT
+### STORY_D20_PRECOMBAT · 변경 0/36
 
 - `STORY_D20_PRECOMBAT_001` (ko)
   - 원문: 첫 공병이 시설로 빠지고, 전열이 흔들릴 때쯤 두 번째가 다른 방을 노릴 겁니다. 움직이는 방향을 놓치지 마십시오.
@@ -2168,7 +2168,7 @@
   - 원문: 개별 적이 아니라 전투 순서를 보고 계시는군요.
   - 아르곤: 개별 적이 아니라 전투 순서를 보고 계시는군요.
 
-### STORY_D20_RESULT_WIN
+### STORY_D20_RESULT_WIN · 변경 0/42
 
 - `STORY_D20_RESULT_WIN_001` (ko)
   - 원문: 공병 연락 두절, 방호 물자 소진, 지휘선 붕괴… 수치가 맞지 않는군요.
@@ -2180,7 +2180,7 @@
   - 원문: 마왕님, 성이 움직여요. 벽도, 시설도 전부 달라지고 있어요!
   - 아르곤: 마왕님, 성이 움직여요. 벽도, 시설도 전부 달라지고 있어요!
 
-### data/campaign_days.json#/day_20/combat_start_lines
+### data/campaign_days.json#/day_20/combat_start_lines · 변경 0/3
 
 - `82ce4882fd1dbd0ab1580aa2::ko` (ko)
   - 원문: 바티: 공병이 시설을 목표로 정했습니다. 목표 표시를 보고 추격할 부하를 돌리십시오.
@@ -2192,7 +2192,7 @@
   - 원문: 巴蒂：工兵已选定目标设施。请查看目标标记，调派部下追击。
   - 아르곤: 巴蒂：工兵已选定目标设施。请查看目标标记，调派部下追击。
 
-### data/campaign_days.json#/day_20/combat_timed_lines/0
+### data/campaign_days.json#/day_20/combat_timed_lines/0 · 변경 0/3
 
 - `dc9aae5f7c6d7b939a0b7248::ko` (ko)
   - 원문: 바티: 첫 공병이 5초 뒤 진입합니다. 지도에 표시된 목표 시설을 확인하십시오.
@@ -2204,7 +2204,7 @@
   - 원문: 巴蒂：首名工兵将在5秒后进入。请确认地图上标出的目标设施。
   - 아르곤: 巴蒂：首名工兵将在5秒后进入。请确认地图上标出的目标设施。
 
-### data/campaign_days.json#/day_20/combat_timed_lines/1
+### data/campaign_days.json#/day_20/combat_timed_lines/1 · 변경 0/3
 
 - `e4a9d675949a6e63f39e59d7::ko` (ko)
   - 원문: 아이리스: 두 번째 공병이 5초 뒤 진입합니다. 이미 멈춘 시설은 건너뛰고 다른 시설을 찾을 겁니다.
@@ -2216,7 +2216,7 @@
   - 원문: 艾莉丝：第二名工兵5秒后进入。他会跳过已停运的设施，寻找另一座。
   - 아르곤: 艾莉丝：第二名工兵5秒后进入。他会跳过已停运的设施，寻找另一座。
 
-### data/campaign_days.json#/day_20/combat_timed_lines/2
+### data/campaign_days.json#/day_20/combat_timed_lines/2 · 변경 0/3
 
 - `c7b782bafb08546332ac7b7f::ko` (ko)
   - 원문: 로만: 5초 뒤 지휘선에 합류합니다. 부상 보고서와 방어 물자는 제 양식대로 다시 배부합니다.
@@ -2228,7 +2228,7 @@
   - 원문: 罗曼：5秒后加入指挥线。伤情报告和防御物资将按我的表格重新发放。
   - 아르곤: 罗曼：5秒后加入指挥线。伤情报告和防御物资将按我的表格重新发放。
 
-### data/campaign_days.json#/day_20/management_lines
+### data/campaign_days.json#/day_20/management_lines · 변경 0/12
 
 - `422ea1152fc7e39c6b3fbd00::ko` (ko)
   - 원문: 아이리스: 왕좌 공격 기록보다 병영과 감시초소의 작동 시간을 먼저 조사했습니다. 오늘은 왕국 공병이 그 장치를 멈출 겁니다.
@@ -2240,7 +2240,7 @@
   - 원문: 바티: 첫 공병은 15초, 두 번째는 36초입니다. 한 명을 놓치더라도 무력화는 10초 뒤 자동으로 풀립니다.
   - 아르곤: 바티: 첫 공병은 15초, 두 번째는 36초입니다. 한 명을 놓치더라도 무력화는 10초 뒤 자동으로 풀립니다.
 
-### data/campaign_days.json#/day_20/result_lines
+### data/campaign_days.json#/day_20/result_lines · 변경 0/12
 
 - `60c7fb8fb63261bda7a23077::ko` (ko)
   - 원문: 왕국 공병 격퇴: 시설 교란 부대를 막고 방어 기능을 복구했다. (day20_engineers_repulsed)
@@ -2252,19 +2252,19 @@
   - 원문: 3장 클리어: 왕국은 마왕성을 전투 요새로 재분류했다. (chapter_three_clear)
   - 아르곤: 3장 클리어: 왕국은 마왕성을 전투 요새로 재분류했다. (chapter_three_clear)
 
-### STORY_D21_COMBAT_01
+### STORY_D21_COMBAT_01 · 변경 9/12
 
 - `STORY_D21_COMBAT_01_001` (ko)
   - 원문: 셀렌의 지휘 표식이 켜졌습니다. 왕국군 전체 속도가 상승합니다.
   - 아르곤: 셀렌의 지휘 표식이 켜져, 왕국군 전체가 빨라집니다.
-- `STORY_D21_COMBAT_01_002` (ko)
-  - 원문: 방패대는 전열 고정. 탐험대는 빈 갈래로 진군.
-  - 아르곤: 방패대는 전열 고정. 탐험대는 빈 갈래로 진군.
 - `STORY_D21_COMBAT_01_003` (ko)
   - 원문: 곱, 셀렌을 물어. 푸딩은 방패병을 붙잡고, 핀은 방패 뒤를 쏴.
   - 아르곤: 곱, 셀렌을 물어! 푸딩은 방패병을 잡고, 핀은 방패 뒤를 쏴!
+- `STORY_D21_COMBAT_01_004` (ko)
+  - 원문: 드디어 전부 신나도 되는 시간이네!
+  - 아르곤: 진짜 깨물어도 되는 거야?!
 
-### STORY_D21_COMBAT_02
+### STORY_D21_COMBAT_02 · 변경 0/12
 
 - `STORY_D21_COMBAT_02_001` (ko)
   - 원문: 방패가 무거운 건 알겠는데, 왜 나한테 기대는 거야!
@@ -2276,7 +2276,7 @@
   - 원문: 그건 네 사정이잖아!
   - 아르곤: 그건 네 사정이잖아!
 
-### STORY_D21_COMBAT_03
+### STORY_D21_COMBAT_03 · 변경 0/12
 
 - `STORY_D21_COMBAT_03_001` (ko)
   - 원문: 추격과 전열을 즉석에서 분리했군요. 로만의 보고보다 반응이 빠릅니다.
@@ -2288,7 +2288,7 @@
   - 원문: 방패병, 곧 합류한다. 곱의 진입로를 막아라.
   - 아르곤: 방패병, 곧 합류한다. 곱의 진입로를 막아라.
 
-### STORY_D21_COMBAT_04
+### STORY_D21_COMBAT_04 · 변경 0/12
 
 - `STORY_D21_COMBAT_04_001` (ko)
   - 원문: 쓰러뜨리면 특별 수당을 검토하겠습니다.
@@ -2300,19 +2300,19 @@
   - 원문: 검토만 합니다.
   - 아르곤: 검토만 합니다.
 
-### STORY_D21_COMBAT_05
+### STORY_D21_COMBAT_05 · 변경 4/12
 
 - `STORY_D21_COMBAT_05_001` (ko)
   - 원문: 셀렌의 지휘가 남아 있다면 기록 회수도 빨라집니다.
   - 아르곤: 셀렌의 지휘가 남아 있으면 기록 회수도 빨라집니다.
-- `STORY_D21_COMBAT_05_002` (ko)
-  - 원문: 길게 끌지 마. 셀렌부터 끝낸다.
-  - 아르곤: 길게 끌지 마. 셀렌부터 끝낸다.
-- `STORY_D21_COMBAT_05_003` (ko)
-  - 원문: 곱, 길 열렸어!
-  - 아르곤: 곱, 길 열렸어!
+- `STORY_D21_COMBAT_05_001` (en)
+  - 원문: If Selen's command remains active, record retrieval will be faster too.
+  - 아르곤: As long as Selen stays in command, they'll snatch the records faster.
+- `STORY_D21_COMBAT_05_001` (zh_CN)
+  - 원문: 若瑟伦的指挥还在，记录回收也会加快。
+  - 아르곤: 只要瑟伦还在指挥，记录回收也会更快。
 
-### STORY_D21_COMBAT_06
+### STORY_D21_COMBAT_06 · 변경 0/3
 
 - `STORY_D21_COMBAT_06_001` (ko)
   - 원문: 지휘 종료 배달 왔습니다!
@@ -2324,7 +2324,7 @@
   - 원문: 指挥终止，送货上门！
   - 아르곤: 指挥终止，送货上门！
 
-### STORY_D21_MANAGEMENT
+### STORY_D21_MANAGEMENT · 변경 0/42
 
 - `STORY_D21_MANAGEMENT_001` (ko)
   - 원문: 어젯밤 로만의 공병대는 물러났습니다. 다만 오늘 침입 명단 맨 위에 익숙한 이름이 있군요.
@@ -2336,7 +2336,7 @@
   - 원문: 전열을 지킬지, 셀렌부터 끊을지 정해야겠군.
   - 아르곤: 전열을 지킬지, 셀렌부터 끊을지 정해야겠군.
 
-### STORY_D21_PRECOMBAT
+### STORY_D21_PRECOMBAT · 변경 0/39
 
 - `STORY_D21_PRECOMBAT_001` (ko)
   - 원문: 선발 탐험가가 먼저 들어옵니다. 셀렌은 그 뒤를 따라 진입합니다.
@@ -2348,7 +2348,7 @@
   - 원문: 그건 딱 한 번이었거든!
   - 아르곤: 그건 딱 한 번이었거든!
 
-### STORY_D21_RESULT_WIN
+### STORY_D21_RESULT_WIN · 변경 0/48
 
 - `STORY_D21_RESULT_WIN_001` (ko)
   - 원문: 셀렌의 지휘 표식이 꺼졌습니다. 왕국군 강화가 해제됐습니다.
@@ -2360,7 +2360,7 @@
   - 원문: 북쪽 감시탑에 두 번째 봉화가 올랐습니다. 왕국 정찰대가 다음 단계로 넘어갑니다.
   - 아르곤: 북쪽 감시탑에 두 번째 봉화가 올랐습니다. 왕국 정찰대가 다음 단계로 넘어갑니다.
 
-### data/campaign_days.json#/day_21/combat_start_lines
+### data/campaign_days.json#/day_21/combat_start_lines · 변경 0/3
 
 - `5d10de852b849939ce80b592::ko` (ko)
   - 원문: 바티: 셀렌의 지휘 표식을 확인했습니다. 셀렌을 쓰러뜨리면 모든 진군 강화가 해제됩니다.
@@ -2372,7 +2372,7 @@
   - 원문: 巴蒂：已确认瑟伦的指挥标记。击倒瑟伦即可解除所有进军强化。
   - 아르곤: 巴蒂：已确认瑟伦的指挥标记。击倒瑟伦即可解除所有进军强化。
 
-### data/campaign_days.json#/day_21/combat_timed_lines/0
+### data/campaign_days.json#/day_21/combat_timed_lines/0 · 변경 0/3
 
 - `41e9638200ab6c82b20088e6::ko` (ko)
   - 원문: 바티: 5초 뒤 셀렌이 진입합니다. 지휘관을 끊을 추격 준비를 하십시오.
@@ -2384,7 +2384,7 @@
   - 원문: 巴蒂：瑟伦5秒后进入。请准备追击，截住指挥官。
   - 아르곤: 巴蒂：瑟伦5秒后进入。请准备追击，截住指挥官。
 
-### data/campaign_days.json#/day_21/combat_timed_lines/1
+### data/campaign_days.json#/day_21/combat_timed_lines/1 · 변경 0/3
 
 - `f1c77d697630dfc7bba7b1af::ko` (ko)
   - 원문: 셀렌: 방패병은 5초 뒤 합류한다. 전열을 고정하고 진군한다.
@@ -2396,7 +2396,7 @@
   - 원문: 瑟伦：盾兵5秒后加入。稳住阵形，继续进军。
   - 아르곤: 瑟伦：盾兵5秒后加入。稳住阵形，继续进军。
 
-### data/campaign_days.json#/day_21/combat_timed_lines/2
+### data/campaign_days.json#/day_21/combat_timed_lines/2 · 변경 0/3
 
 - `601b06f2850ea91346ec7303::ko` (ko)
   - 원문: 아이리스: 조사관이 5초 뒤 진입합니다. 지휘가 남아 있다면 속도가 더 빠릅니다.
@@ -2408,7 +2408,7 @@
   - 원문: 艾莉丝：调查官5秒后进入。若指挥仍在生效，速度会更快。
   - 아르곤: 艾莉丝：调查官5秒后进入。若指挥仍在生效，速度会更快。
 
-### data/campaign_days.json#/day_21/management_lines
+### data/campaign_days.json#/day_21/management_lines · 변경 0/9
 
 - `637f71b952ef7d056a0c11d0::ko` (ko)
   - 원문: 셀렌: 공병 장치가 멈춘 시간보다 마왕군이 목표를 바꾸는 시간을 기록했습니다. 이번에는 제가 그 틈을 지휘합니다.
@@ -2420,7 +2420,7 @@
   - 원문: 바티: 셀렌은 11초에 들어오고 방패병은 22초에 합류합니다. 추격과 전열 중 어느 쪽을 먼저 세울지 정하십시오.
   - 아르곤: 바티: 셀렌은 11초에 들어오고 방패병은 22초에 합류합니다. 추격과 전열 중 어느 쪽을 먼저 세울지 정하십시오.
 
-### data/campaign_days.json#/day_21/result_lines
+### data/campaign_days.json#/day_21/result_lines · 변경 0/3
 
 - `ebebdf2e198ee15dacd59452::ko` (ko)
   - 원문: 셀렌의 현장 지휘 저지: 공병 실패를 보완한 왕국 선발대의 진군 체계를 끊었다. (day21_selen_rally_stopped)
@@ -2432,7 +2432,7 @@
   - 원문: 阻止瑟伦现场指挥：切断了王国先遣队为弥补工兵失败而建立的进军体系。(day21_selen_rally_stopped)
   - 아르곤: 阻止瑟伦现场指挥：切断了王国先遣队为弥补工兵失败而建立的进军体系。(day21_selen_rally_stopped)
 
-### STORY_D22_COMBAT_01
+### STORY_D22_COMBAT_01 · 변경 0/12
 
 - `STORY_D22_COMBAT_01_001` (ko)
   - 원문: 조사관이 곧 들어옵니다. 기록을 완성하기 전에 끊으십시오.
@@ -2444,7 +2444,7 @@
   - 원문: 그 계산에 내가 갑자기 네 쪽으로 뛰는 건 들어 있어?
   - 아르곤: 그 계산에 내가 갑자기 네 쪽으로 뛰는 건 들어 있어?
 
-### STORY_D22_COMBAT_02
+### STORY_D22_COMBAT_02 · 변경 0/12
 
 - `STORY_D22_COMBAT_02_001` (ko)
   - 원문: 더 나빠졌는데.
@@ -2456,7 +2456,7 @@
   - 원문: 곱은 조사관. 핀은 공병 경로. 푸딩은 탐험대를 묶어.
   - 아르곤: 곱은 조사관. 핀은 공병 경로. 푸딩은 탐험대를 묶어.
 
-### STORY_D22_COMBAT_03
+### STORY_D22_COMBAT_03 · 변경 0/12
 
 - `STORY_D22_COMBAT_03_001` (ko)
   - 원문: 활성 시설 확인. 무력화 장치 설치 시작.
@@ -2468,31 +2468,31 @@
   - 원문: 시설을 멈추면 수익도 멈춥니다. 핀에게 오늘만큼은 탄약 제한을 해제하겠습니다.
   - 아르곤: 시설을 멈추면 수익도 멈춥니다. 핀에게 오늘만큼은 탄약 제한을 해제하겠습니다.
 
-### STORY_D22_COMBAT_04
+### STORY_D22_COMBAT_04 · 변경 6/12
 
-- `STORY_D22_COMBAT_04_001` (ko)
-  - 원문: 마음속에 있었습니다.
-  - 아르곤: 마음속에 있었습니다.
 - `STORY_D22_COMBAT_04_002` (ko)
   - 원문: 공병 뒤로 늦은 탐험가가 하나 더 합류합니다. 도둑은 그 다음에 보물실로 향합니다.
   - 아르곤: 공병 뒤로 늦은 탐험가가 하나 더 붙고, 도둑은 그 틈에 보물실로 갑니다.
-- `STORY_D22_COMBAT_04_003` (ko)
-  - 원문: 시설 쪽에 병력을 전부 빼지 마. 앞을 비우면 도둑 길까지 열린다.
-  - 아르곤: 시설 쪽에 병력을 전부 빼지 마. 앞을 비우면 도둑 길까지 열린다.
+- `STORY_D22_COMBAT_04_004` (ko)
+  - 원문: 발소리 가볍고 오른쪽으로 치우쳤어. 후배네. 금고까지 가기 전에 두 번 망설일 거야.
+  - 아르곤: 발소리 가볍고 오른쪽으로 쏠렸어. 내 후배네. 금고 가기 전에 두 번은 망설일걸.
+- `STORY_D22_COMBAT_04_002` (zh_CN)
+  - 원문: 工兵后面还会跟来一个迟到的探险者。之后，盗贼会前往宝库。
+  - 아르곤: 工兵后面又跟来个迟到的探险者，盗贼随后就奔宝库去了。
 
-### STORY_D22_COMBAT_05
+### STORY_D22_COMBAT_05 · 변경 2/12
 
+- `STORY_D22_COMBAT_05_001` (en)
+  - 원문: Pudding, hold the line. Gob, head rearward when you've dealt with the investigator.
+  - 아르곤: Pudding, hold the line. Gob, finish the investigator and head back to the rear.
+- `STORY_D22_COMBAT_05_004` (en)
+  - 원문: Thief's route is open. I'll pin them down first.
+  - 아르곤: Thief's path is open. I'll pin them down first.
 - `STORY_D22_COMBAT_05_001` (ko)
   - 원문: 푸딩은 전열 유지. 곱, 조사관 정리되면 후방으로 돌아.
   - 아르곤: 푸딩은 전열 유지. 곱, 조사관 정리되면 후방으로 돌아.
-- `STORY_D22_COMBAT_05_002` (ko)
-  - 원문: 이번엔 진짜 돌아올게!
-  - 아르곤: 이번엔 진짜 돌아올게!
-- `STORY_D22_COMBAT_05_003` (ko)
-  - 원문: 오늘 두 번째로 믿어 본다!
-  - 아르곤: 오늘 두 번째로 믿어 본다!
 
-### STORY_D22_COMBAT_06
+### STORY_D22_COMBAT_06 · 변경 0/3
 
 - `STORY_D22_COMBAT_06_001` (ko)
   - 원문: 후방 배송 갑니다!
@@ -2504,31 +2504,31 @@
   - 원문: 后方急送，来了！
   - 아르곤: 后方急送，来了！
 
-### STORY_D22_MANAGEMENT
+### STORY_D22_MANAGEMENT · 변경 12/45
 
-- `STORY_D22_MANAGEMENT_001` (ko)
-  - 원문: 큰일이에요! 왕국 쪽에서 우리 교대 시간을 적은 종이를 주웠어요.
-  - 아르곤: 큰일이에요! 왕국 쪽에서 우리 교대 시간을 적은 종이를 주웠어요.
-- `STORY_D22_MANAGEMENT_002` (ko)
-  - 원문: 어디 보자. ‘푸딩, 아침 순찰 뒤 간식.’ 이것까지 적었어?
-  - 아르곤: 어디 보자. ‘푸딩, 아침 순찰 뒤 간식.’ 이것까지 적었어?
-- `STORY_D22_MANAGEMENT_011` (ko)
-  - 원문: 침입자는 원래 초대장을 기다리지 않습니다.
-  - 아르곤: 침입자는 원래 초대장을 기다리지 않습니다.
+- `STORY_D22_MANAGEMENT_013` (ko)
+  - 원문: 조사관은 길을 읽고 공병은 시설을 멈춥니다. 둘을 붙게 두면 도둑이 보물실로 빠질 틈이 생깁니다.
+  - 아르곤: 조사관은 길을 읽고 공병은 시설을 멈춥니다. 둘이 붙으면 도둑이 보물실로 빠질 틈이 생깁니다.
+- `STORY_D22_MANAGEMENT_008` (ko)
+  - 원문: 조사관 아이리스는 감시초소의 사각과 병력 교대 시간을 함께 기록하고 있습니다.
+  - 아르곤: 조사관 아이리스는 감시초소의 사각과 병력 교대 시간을 함께 적고 있습니다.
+- `STORY_D22_MANAGEMENT_001` (en)
+  - 원문: Trouble! I found a royal document listing our rotation times!
+  - 아르곤: Trouble! I found a royal note with our shift schedule on it!
 
-### STORY_D22_PRECOMBAT
+### STORY_D22_PRECOMBAT · 변경 1/39
 
+- `STORY_D22_PRECOMBAT_005` (en)
+  - 원문: The ink consumption suggests complete domination.
+  - 아르곤: The ink bill does suggest complete domination.
 - `STORY_D22_PRECOMBAT_001` (ko)
   - 원문: 탐험대 뒤로 조사관이 들어오고, 곧 공병이 시설 쪽으로 빠집니다.
   - 아르곤: 탐험대 뒤로 조사관이 들어오고, 곧 공병이 시설 쪽으로 빠집니다.
 - `STORY_D22_PRECOMBAT_002` (ko)
   - 원문: 저도 저쪽 정찰표를 만들어 왔어요.
   - 아르곤: 저도 저쪽 정찰표를 만들어 왔어요.
-- `STORY_D22_PRECOMBAT_011` (ko)
-  - 원문: 저쪽도 우리를 읽고, 우리도 저쪽을 읽네.
-  - 아르곤: 저쪽도 우리를 읽고, 우리도 저쪽을 읽네.
 
-### STORY_D22_RESULT_WIN
+### STORY_D22_RESULT_WIN · 변경 0/60
 
 - `STORY_D22_RESULT_WIN_001` (ko)
   - 원문: 기록 회수 실패. 마왕군의 교대 방식이 전투 중 변경됐습니다.
@@ -2540,7 +2540,7 @@
   - 원문: 언제 들어갔습니까?
   - 아르곤: 언제 들어갔습니까?
 
-### data/campaign_days.json#/day_22/combat_start_lines
+### data/campaign_days.json#/day_22/combat_start_lines · 변경 0/3
 
 - `28d274cfd3488a61792a895d::ko` (ko)
   - 원문: 바티: 정찰대가 들어옵니다. 감시초소 예고를 확인하고 공병과 도둑의 갈림길을 지키십시오.
@@ -2552,7 +2552,7 @@
   - 원문: 巴蒂：侦察队正在进入。请确认瞭望哨预告，守住工兵与盗贼路线的岔口。
   - 아르곤: 巴蒂：侦察队正在进入。请确认瞭望哨预告，守住工兵与盗贼路线的岔口。
 
-### data/campaign_days.json#/day_22/combat_timed_lines/0
+### data/campaign_days.json#/day_22/combat_timed_lines/0 · 변경 0/3
 
 - `b5ca6fa3d42fe99cc7960970::ko` (ko)
   - 원문: 아이리스: 조사관이 5초 뒤 진입합니다. 기록을 완성하기 전에 끊어야 합니다.
@@ -2564,7 +2564,7 @@
   - 원문: 艾莉丝：调查官5秒后进入。必须在他完成记录前截住。
   - 아르곤: 艾莉丝：调查官5秒后进入。必须在他完成记录前截住。
 
-### data/campaign_days.json#/day_22/combat_timed_lines/1
+### data/campaign_days.json#/day_22/combat_timed_lines/1 · 변경 0/3
 
 - `391262f9409f0650ea4a64de::ko` (ko)
   - 원문: 바티: 도둑이 5초 뒤 보물실로 향합니다. 시설 방어 병력을 전부 빼지 마십시오.
@@ -2576,7 +2576,7 @@
   - 원문: 巴蒂：盗贼5秒后将前往宝库。请勿抽走所有设施守军。
   - 아르곤: 巴蒂：盗贼5秒后将前往宝库。请勿抽走所有设施守军。
 
-### data/campaign_days.json#/day_22/management_lines
+### data/campaign_days.json#/day_22/management_lines · 변경 0/9
 
 - `06340709f6310ae6beed6c60::ko` (ko)
   - 원문: 아이리스: 북쪽 감시탑의 두 번째 봉화는 발견 신호가 아닙니다. 교대 시간을 기록했다는 신호예요.
@@ -2588,7 +2588,7 @@
   - 원문: 바티: 오늘까지 승급 인원은 한 명입니다. 두 번째 승급 심사는 내일 열립니다.
   - 아르곤: 바티: 오늘까지 승급 인원은 한 명입니다. 두 번째 승급 심사는 내일 열립니다.
 
-### data/campaign_days.json#/day_22/result_lines
+### data/campaign_days.json#/day_22/result_lines · 변경 0/6
 
 - `1dc080cebbe4fec96e196753::ko` (ko)
   - 원문: 감시탑 정보전 승리: 왕국 정찰대가 마왕성의 교대 시간을 기록하지 못했다. (day22_watchtower_intel_secured)
@@ -2600,7 +2600,7 @@
   - 원문: Watchtower Intelligence Victory: Prevented Kingdom scouts from recording the Demon Castle's troop rotation times. (day22_watchtower_intel_secured)
   - 아르곤: Watchtower Intelligence Victory: Prevented Kingdom scouts from recording the Demon Castle's troop rotation times. (day22_watchtower_intel_secured)
 
-### STORY_D23_COMBAT_01
+### STORY_D23_COMBAT_01 · 변경 0/12
 
 - `STORY_D23_COMBAT_01_001` (ko)
   - 원문: 탐험대 뒤로 방패병과 조사관, 공병이 이어지고, 늦은 탐험가와 도둑까지 따라옵니다. 새 조합을 한곳에 몰지 마십시오.
@@ -2612,7 +2612,7 @@
   - 원문: 첫 시험부터 손님이 너무 많아!
   - 아르곤: 첫 시험부터 손님이 너무 많아!
 
-### STORY_D23_COMBAT_02
+### STORY_D23_COMBAT_02 · 변경 0/12
 
 - `STORY_D23_COMBAT_02_001` (ko)
   - 원문: 선물 대신 무기 들었어.
@@ -2624,7 +2624,7 @@
   - 원문: 방패에 전부 붙지 마. 뒤의 조사관 길을 봐.
   - 아르곤: 방패에 전부 붙지 마. 뒤의 조사관 길을 봐.
 
-### STORY_D23_COMBAT_03
+### STORY_D23_COMBAT_03 · 변경 0/12
 
 - `STORY_D23_COMBAT_03_001` (ko)
   - 원문: 기록 제목은 ‘오늘도 실패’로 해 둬.
@@ -2636,19 +2636,19 @@
   - 원문: 공병이 곧 진입합니다. 시설 수비를 분리하십시오.
   - 아르곤: 공병이 곧 진입합니다. 시설 수비를 분리하십시오.
 
-### STORY_D23_COMBAT_04
+### STORY_D23_COMBAT_04 · 변경 7/12
 
-- `STORY_D23_COMBAT_04_001` (ko)
-  - 원문: 뒤는 걱정하지 마. 네 자리까지 버틸게.
-  - 아르곤: 뒤는 걱정하지 마. 네 자리까지 버틸게.
 - `STORY_D23_COMBAT_04_002` (ko)
   - 원문: 도둑도 뒤따라옵니다. 성장 축하금은 보물실 안에 있습니다.
   - 아르곤: 도둑도 뒤따라옵니다. 성장 축하금은 보물실에 모셨습니다.
-- `STORY_D23_COMBAT_04_003` (ko)
-  - 원문: 왜 거기다 뒀어!
-  - 아르곤: 왜 거기다 뒀어!
+- `STORY_D23_COMBAT_04_004` (ko)
+  - 원문: 가장 빠른 동기 부여 방법이었습니다.
+  - 아르곤: 제일 빠른 동기 부여니까요.
+- `STORY_D23_COMBAT_04_001` (en)
+  - 원문: Don't worry about your back. I'll hold your position too.
+  - 아르곤: Don't worry about your back. I'll hold your spot too.
 
-### STORY_D23_COMBAT_05
+### STORY_D23_COMBAT_05 · 변경 0/12
 
 - `STORY_D23_COMBAT_05_001` (ko)
   - 원문: 저 사람, 가끔 나보다 도둑을 잘 다뤄.
@@ -2660,43 +2660,43 @@
   - 원문: 길목 조준 완료.
   - 아르곤: 길목 조준 완료.
 
-### STORY_D23_MANAGEMENT
+### STORY_D23_MANAGEMENT · 변경 4/48
 
-- `STORY_D23_MANAGEMENT_001` (ko)
-  - 원문: 전투 기록이 기준을 넘었습니다. 오늘부터 승급 몬스터를 총 두 명까지 운용할 수 있습니다.
-  - 아르곤: 전투 기록이 기준을 넘었습니다. 오늘부터 승급 몬스터를 총 두 명까지 운용할 수 있습니다.
-- `STORY_D23_MANAGEMENT_002` (ko)
-  - 원문: 내가 승급하면 더 넓게 막을 수 있어. 간식도 더 넓게 먹을 수 있고.
-  - 아르곤: 내가 승급하면 더 넓게 막을 수 있어. 간식도 더 넓게 먹을 수 있고.
-- `STORY_D23_MANAGEMENT_011` (ko)
-  - 원문: 난 아무것도 안 가져왔어.
-  - 아르곤: 난 아무것도 안 가져왔어.
+- `STORY_D23_MANAGEMENT_003` (ko)
+  - 원문: 두 번째 장점은 심사에서 제외하겠습니다.
+  - 아르곤: 간식 항목은 승급 심사에서 빼겠습니다.
+- `STORY_D23_MANAGEMENT_003` (en)
+  - 원문: The second advantage will be excluded from the review.
+  - 아르곤: The snack advantage will be excluded from the review.
+- `STORY_D23_MANAGEMENT_003` (zh_CN)
+  - 원문: 第二项优势不计入考核。
+  - 아르곤: 吃点心那条不计入考核。
 
-### STORY_D23_PRECOMBAT
+### STORY_D23_PRECOMBAT · 변경 5/42
 
 - `STORY_D23_PRECOMBAT_001` (ko)
   - 원문: 먼저 승급한 녀석과 겹치지 않는 역할을 고를 수도 있고, 같은 역할을 더 강하게 만들 수도 있다.
   - 아르곤: 먼저 승급한 녀석과 다른 역할을 고를 수도 있고, 같은 역할을 더 강하게 만들 수도 있지.
-- `STORY_D23_PRECOMBAT_002` (ko)
-  - 원문: 내가 안 뽑혀도 앞은 지킬게.
-  - 아르곤: 내가 안 뽑혀도 앞은 지킬게.
-- `STORY_D23_PRECOMBAT_011` (ko)
-  - 원문: 우린 그대로 따라간다. 승급했다고 혼자 멋있어지면 안 돼.
-  - 아르곤: 우린 그대로 따라간다. 승급했다고 혼자 멋있어지면 안 돼.
+- `STORY_D23_PRECOMBAT_003` (ko)
+  - 원문: 나도 안 뽑혀도 뛰긴 할 거야. 조금 크게 아쉬워할 뿐이지.
+  - 아르곤: 나도 안 뽑혀도 뛰긴 할 거야. 조금 크게 투덜댈 뿐이지.
+- `STORY_D23_PRECOMBAT_001` (zh_CN)
+  - 원문: 可以选与第一位晋升者不同的职责，也可以把同一种职责强化得更强。
+  - 아르곤: 可以选和第一位晋升者不同的职责，也可以把同一种职责强化得更强。
 
-### STORY_D23_RESULT_WIN
+### STORY_D23_RESULT_WIN · 변경 2/48
 
+- `STORY_D23_RESULT_WIN_003` (en)
+  - 원문: Congratulations. Now we can share the hard jobs too.
+  - 아르곤: Congrats. Now we can split the heavy lifting too.
+- `STORY_D23_RESULT_WIN_004` (en)
+  - 원문: Save the impressive expression. Help clean up first.
+  - 아르곤: Save the cool pose for later. Help clean up first.
 - `STORY_D23_RESULT_WIN_001` (ko)
   - 원문: 왕좌, 시설, 보물실 모두 방어했습니다. 두 번째 승급 운용을 정식 승인합니다.
   - 아르곤: 왕좌, 시설, 보물실 모두 방어했습니다. 두 번째 승급 운용을 정식 승인합니다.
-- `STORY_D23_RESULT_WIN_002` (ko)
-  - 원문: 해냈다!
-  - 아르곤: 해냈다!
-- `STORY_D23_RESULT_WIN_011` (ko)
-  - 원문: 여기 ‘다음에는 여기서 안 헤맬 것’이라고 써 있어.
-  - 아르곤: 여기 ‘다음에는 여기서 안 헤맬 것’이라고 써 있어.
 
-### data/campaign_days.json#/day_23/combat_start_lines
+### data/campaign_days.json#/day_23/combat_start_lines · 변경 0/3
 
 - `3da17c7fe2730505862984c8::ko` (ko)
   - 원문: 바티: 두 번째 승급 결과를 확인하겠습니다. 첫 전열 뒤에 추격 병력을 남겨두십시오.
@@ -2708,7 +2708,7 @@
   - 원문: 巴蒂：来确认第二次晋升的效果吧。请在首道前线后留好追击兵力。
   - 아르곤: 巴蒂：来确认第二次晋升的效果吧。请在首道前线后留好追击兵力。
 
-### data/campaign_days.json#/day_23/combat_timed_lines/0
+### data/campaign_days.json#/day_23/combat_timed_lines/0 · 변경 0/3
 
 - `10a18fc7d8e09182aca66a69::ko` (ko)
   - 원문: 바티: 공병이 5초 뒤 진입합니다. 시설을 지킬 병력을 전열에서 분리하십시오.
@@ -2720,7 +2720,7 @@
   - 원문: 巴蒂：工兵5秒后进入。请从前线分出兵力保护设施。
   - 아르곤: 巴蒂：工兵5秒后进入。请从前线分出兵力保护设施。
 
-### data/campaign_days.json#/day_23/combat_timed_lines/1
+### data/campaign_days.json#/day_23/combat_timed_lines/1 · 변경 0/3
 
 - `75eb33fc7140b39019cfe4f5::ko` (ko)
   - 원문: 골딘: 도둑이 5초 뒤 도착합니다. 성장 축하금은 보물실 안에 있습니다.
@@ -2732,19 +2732,19 @@
   - 원문: 戈尔丁：盗贼5秒后到达。成长贺金可都在宝库里。
   - 아르곤: 戈尔丁：盗贼5秒后到达。成长贺金可都在宝库里。
 
-### data/campaign_days.json#/day_23/management_lines
+### data/campaign_days.json#/day_23/management_lines · 변경 7/9
 
-- `adf6401b27a3c1c37e6a90f9::ko` (ko)
-  - 원문: 바티: 전투 기록이 기준을 넘었습니다. 오늘부터 승급 몬스터를 총 두 명까지 운용할 수 있습니다.
-  - 아르곤: 바티: 전투 기록이 기준을 넘었습니다. 오늘부터 승급 몬스터를 총 두 명까지 운용할 수 있습니다.
 - `97bf155b7d8d0b1ba1993e4c::ko` (ko)
   - 원문: 푸딩: 한 명 더 커져도 돼? 그럼 누가 앞에 서고 누가 달려갈지 먼저 정하자.
   - 아르곤: 푸딩: 한 명 더 커져도 돼? 그럼 누가 앞을 막고 누가 달려갈지 먼저 정하자.
 - `885dde811295ababe8bf2edd::ko` (ko)
   - 원문: 바티: 같은 역할을 겹쳐도 되지만, 오늘 침입은 왕좌·시설·보물실을 차례로 시험합니다.
   - 아르곤: 바티: 같은 역할을 겹쳐도 되지만, 오늘 침입은 왕좌·시설·보물실을 차례로 노립니다.
+- `바티: 같은 역할을 겹쳐도 되지만, 오늘 침입은 왕좌·시설·보물실을 차례로 시험합니다.` (en)
+  - 원문: Bati: You may double up on roles, but today's invasion tests the Throne, facilities, and Treasury in turn.
+  - 아르곤: Bati: You may double up on roles, but today's invasion hits the Throne, facilities, and Treasury in turn.
 
-### data/campaign_days.json#/day_23/result_lines
+### data/campaign_days.json#/day_23/result_lines · 변경 0/6
 
 - `47e4ead60f1e4a2d1e89b39e::ko` (ko)
   - 원문: 두 번째 승급 운용 개시: 승급 몬스터를 총 2명까지 배치할 수 있게 됐다. (day23_second_promotion_unlocked)
@@ -2756,7 +2756,7 @@
   - 원문: Second Promotion Deployed: You can now field up to 2 promoted monsters. (day23_second_promotion_unlocked)
   - 아르곤: Second Promotion Deployed: You can now field up to 2 promoted monsters. (day23_second_promotion_unlocked)
 
-### STORY_D24_COMBAT_01
+### STORY_D24_COMBAT_01 · 변경 0/12
 
 - `STORY_D24_COMBAT_01_001` (ko)
   - 원문: 전초대가 지도에 표시된 첫 경로로 들어옵니다.
@@ -2768,7 +2768,7 @@
   - 원문: 최단 경로 확보!
   - 아르곤: 최단 경로 확보!
 
-### STORY_D24_COMBAT_02
+### STORY_D24_COMBAT_02 · 변경 0/12
 
 - `STORY_D24_COMBAT_02_001` (ko)
   - 원문: 공병 움직였다. 지도 오른쪽 표시로 가!
@@ -2780,7 +2780,7 @@
   - 원문: 아직 각 없어. 푸딩, 반 걸음만 왼쪽.
   - 아르곤: 아직 각 없어. 푸딩, 반 걸음만 왼쪽.
 
-### STORY_D24_COMBAT_03
+### STORY_D24_COMBAT_03 · 변경 0/12
 
 - `STORY_D24_COMBAT_03_001` (ko)
   - 원문: 반쯤 출렁여.
@@ -2792,19 +2792,19 @@
   - 원문: 공병이 곧 핵심 시설에 접근합니다.
   - 아르곤: 공병이 곧 핵심 시설에 접근합니다.
 
-### STORY_D24_COMBAT_04
+### STORY_D24_COMBAT_04 · 변경 3/12
 
-- `STORY_D24_COMBAT_04_001` (ko)
-  - 원문: 두 번째 방패대 진입. 조사관은 마지막 경로를 기록하라.
-  - 아르곤: 두 번째 방패대 진입. 조사관은 마지막 경로를 기록하라.
 - `STORY_D24_COMBAT_04_002` (ko)
   - 원문: 기존 지도와 실제 대응 불일치. 마왕군이 의도적으로 전열 위치를 변경했습니다.
   - 아르곤: 지도랑 실제 대응이 다릅니다. 마왕군이 일부러 전열 위치를 바꿨습니다.
-- `STORY_D24_COMBAT_04_003` (ko)
-  - 원문: 지도는 벽을 그리지, 거기 서 있는 우리까지 그리진 못해.
-  - 아르곤: 지도는 벽을 그리지, 거기 서 있는 우리까지 그리진 못해.
+- `STORY_D24_COMBAT_04_002` (en)
+  - 원문: Actual responses differ from the existing map. Demon troops deliberately changed their front-line positions.
+  - 아르곤: Actual responses don't match our map. Demon troops moved their front-line spots on purpose.
+- `STORY_D24_COMBAT_04_002` (zh_CN)
+  - 원문: 现有地图与实际应对不符。魔王军有意改变了阵线位置。
+  - 아르곤: 实际应对跟旧地图对不上。魔王军故意换了阵线位置。
 
-### STORY_D24_COMBAT_05
+### STORY_D24_COMBAT_05 · 변경 0/3
 
 - `STORY_D24_COMBAT_05_001` (ko)
   - 원문: 읽어 와. 우리는 또 바뀔 테니까.
@@ -2816,7 +2816,7 @@
   - 원문: 研究好了再来吧。我们还会再变。
   - 아르곤: 研究好了再来吧。我们还会再变。
 
-### STORY_D24_MANAGEMENT
+### STORY_D24_MANAGEMENT · 변경 0/42
 
 - `STORY_D24_MANAGEMENT_001` (ko)
   - 원문: 레온의 지도는 예상보다 정확합니다. 방 열한 곳은 아니지만 현재 요새의 핵심 경로는 전부 표시돼 있습니다.
@@ -2828,7 +2828,7 @@
   - 원문: 왼쪽 아래 얼룩 때문에 보물실 경로가 호수처럼 보입니다.
   - 아르곤: 왼쪽 아래 얼룩 때문에 보물실 경로가 호수처럼 보입니다.
 
-### STORY_D24_PRECOMBAT
+### STORY_D24_PRECOMBAT · 변경 0/36
 
 - `STORY_D24_PRECOMBAT_001` (ko)
   - 원문: 처음 왔을 때는 문부터 찾았습니다. 내일은 당신이 만든 길을 정면으로 통과하겠습니다.
@@ -2840,19 +2840,19 @@
   - 원문: 비슷한 사람끼리 만나서 그래.
   - 아르곤: 비슷한 사람끼리 만나서 그래.
 
-### STORY_D24_RESULT_WIN
+### STORY_D24_RESULT_WIN · 변경 17/45
 
-- `STORY_D24_RESULT_WIN_001` (ko)
-  - 원문: 전초대 격퇴. 레온의 최단 경로 표시는 전부 무효화됐습니다.
-  - 아르곤: 전초대 격퇴. 레온의 최단 경로 표시는 전부 무효화됐습니다.
-- `STORY_D24_RESULT_WIN_002` (ko)
-  - 원문: 지도에 빨간 줄 쳐도 돼요? ‘여기서 맞음’, ‘저기서 또 맞음.’
-  - 아르곤: 지도에 빨간 줄 쳐도 돼요? ‘여기서 맞음’, ‘저기서 또 맞음.’
-- `STORY_D24_RESULT_WIN_011` (ko)
-  - 원문: 마왕님이 먼저 라이벌이라고 불렀다.
-  - 아르곤: 마왕님이 먼저 라이벌이라고 불렀다.
+- `STORY_D24_RESULT_WIN_003` (ko)
+  - 원문: 내 위치에는 별 세 개 그려 줘.
+  - 아르곤: 내 자리엔 별 세 개 그려 줘.
+- `STORY_D24_RESULT_WIN_005` (ko)
+  - 원문: 수정된 기록까지 받았습니다. 내일 정오, 정식으로 재도전하겠습니다.
+  - 아르곤: 고친 기록까지 다 받았습니다. 내일 정오, 정식으로 재도전합니다.
+- `STORY_D24_RESULT_WIN_007` (ko)
+  - 원문: 실제 돌진과 용기의 외침을 전술로 연결합니다. 기술 이름만 외치던 견습이 아닙니다.
+  - 아르곤: 실제 돌진과 용기의 외침을 전술로 엮습니다. 기술 이름만 외치던 견습이 아닙니다.
 
-### data/campaign_days.json#/day_24/combat_start_lines
+### data/campaign_days.json#/day_24/combat_start_lines · 변경 0/3
 
 - `88fed31bfd933ced082e677d::ko` (ko)
   - 원문: 바티: 레온의 지도에 표시된 경로로 전초대가 진입합니다. 내일도 같은 약점을 노릴 겁니다.
@@ -2864,7 +2864,7 @@
   - 원문: 巴蒂：前哨队正沿里昂地图上标出的路线进入。明天也会瞄准同样的弱点。
   - 아르곤: 巴蒂：前哨队正沿里昂地图上标出的路线进入。明天也会瞄准同样的弱点。
 
-### data/campaign_days.json#/day_24/combat_timed_lines/0
+### data/campaign_days.json#/day_24/combat_timed_lines/0 · 변경 0/3
 
 - `e3a697a71712dfc1dfc2943f::ko` (ko)
   - 원문: 바티: 공병이 5초 뒤 진입합니다. 레온이 표시한 핵심 시설을 지키십시오.
@@ -2876,7 +2876,7 @@
   - 원문: 巴蒂：工兵5秒后进入。请保护里昂标出的核心设施。
   - 아르곤: 巴蒂：工兵5秒后进入。请保护里昂标出的核心设施。
 
-### data/campaign_days.json#/day_24/combat_timed_lines/1
+### data/campaign_days.json#/day_24/combat_timed_lines/1 · 변경 0/3
 
 - `25510b5caae0895fe1097e9e::ko` (ko)
   - 원문: 셀렌: 조사관은 5초 뒤 기록을 회수한다. 마지막 경로를 확인한다.
@@ -2888,7 +2888,7 @@
   - 원문: 瑟伦：调查官5秒后回收记录。确认最终路线。
   - 아르곤: 瑟伦：调查官5秒后回收记录。确认最终路线。
 
-### data/campaign_days.json#/day_24/management_lines
+### data/campaign_days.json#/day_24/management_lines · 변경 0/9
 
 - `f6d47d7886379a9c0fb745ee::ko` (ko)
   - 원문: 셀렌: 레온이 재도전서를 냈습니다. 이번에는 지도를 거꾸로 들지 않았고, 마왕성 방 배치를 전부 외웠습니다.
@@ -2900,7 +2900,7 @@
   - 원문: 바티: 조롱할 단계는 지났습니다. 오늘 전초대를 상대로 짧은 경로와 후방 시설을 모두 점검하십시오.
   - 아르곤: 바티: 조롱할 단계는 지났습니다. 오늘 전초대를 상대로 짧은 경로와 후방 시설을 모두 점검하십시오.
 
-### data/campaign_days.json#/day_24/result_lines
+### data/campaign_days.json#/day_24/result_lines · 변경 0/6
 
 - `2f3815431fefae82758425fe::ko` (ko)
   - 원문: 레온의 전초 지도 무효화: 기록된 짧은 경로를 방어 배치로 막아냈다. (day24_leon_route_countered)
@@ -2911,3 +2911,63 @@
 - `라이벌전 예고: 레온의 정식 재도전이 DAY 25로 확정됐다. (day25_leon_rematch_ready)` (en)
   - 원문: Rival Battle Announced: Leon's formal rematch is set for DAY 25. (day25_leon_rematch_ready)
   - 아르곤: Rival Battle Announced: Leon's formal rematch is set for DAY 25. (day25_leon_rematch_ready)
+
+### STORY_D25_COMBAT_01 · 변경 1/12
+
+- `STORY_D25_COMBAT_01_004` (ko)
+  - 원문: 우리도 외치자! 다들… 더 세게 해!
+  - 아르곤: 우리도 외치자! 다들… 더 세게 쳐!
+- `STORY_D25_COMBAT_01_001` (ko)
+  - 원문: 두려워하지 마라! 우리가 길을 연다!
+  - 아르곤: 두려워하지 마라! 우리가 길을 연다!
+- `STORY_D25_COMBAT_01_002` (ko)
+  - 원문: 전진!
+  - 아르곤: 전진!
+
+### STORY_D25_COMBAT_03 · 변경 0/12
+
+- `STORY_D25_COMBAT_03_001` (ko)
+  - 원문: 공병은 시설로! 나는 왕좌로 간다!
+  - 아르곤: 공병은 시설로! 나는 왕좌로 간다!
+- `STORY_D25_COMBAT_03_002` (ko)
+  - 원문: 어제 지도에서 제일 크게 표시한 의자가 그거냐?
+  - 아르곤: 어제 지도에서 제일 크게 표시한 의자가 그거냐?
+- `STORY_D25_COMBAT_03_003` (ko)
+  - 원문: 의자가 아니라 당신이 지키려는 곳입니다.
+  - 아르곤: 의자가 아니라 당신이 지키려는 곳입니다.
+
+### STORY_D25_COMBAT_04 · 변경 0/12
+
+- `STORY_D25_COMBAT_04_001` (ko)
+  - 원문: 공병 내가 갈까, 레온 붙을까?
+  - 아르곤: 공병 내가 갈까, 레온 붙을까?
+- `STORY_D25_COMBAT_04_002` (ko)
+  - 원문: 시설은 곱. 레온은 푸딩과 핀이 맡아. 네가 돌아올 때까지 버틴다.
+  - 아르곤: 시설은 곱. 레온은 푸딩과 핀이 맡아. 네가 돌아올 때까지 버틴다.
+- `STORY_D25_COMBAT_04_003` (ko)
+  - 원문: 알았어. 이번엔 묻지도 않고 믿을게.
+  - 아르곤: 알았어. 이번엔 묻지도 않고 믿을게.
+
+### STORY_D25_COMBAT_05 · 변경 8/12
+
+- `STORY_D25_COMBAT_05_002` (ko)
+  - 원문: 공병 뒤로 조사관도 따라붙습니다. 레온에게 시선이 쏠려 기록을 내주지 마십시오.
+  - 아르곤: 공병 뒤에 조사관도 붙었습니다. 레온만 보다 기록까지 털리지 마십시오.
+- `STORY_D25_COMBAT_05_003` (ko)
+  - 원문: 핀은 레온을 묶으면서 조사관 길도 닫아. 마지막까지 셋을 따로 본다!
+  - 아르곤: 핀은 레온을 묶으면서 조사관 길도 닫아. 끝까지 셋 다 따로 본다!
+- `STORY_D25_COMBAT_05_001` (en)
+  - 원문: Leon is setting up a second charge.
+  - 아르곤: Leon's setting up a second charge!
+
+### V130R_JOIN_RIVER_FROG · 변경 8/10
+
+- `V130R_JOIN_RIVER_FROG_001` (ko)
+  - 원문: 마왕님, 오늘도 왕좌에 젖은 종이가 붙어 있습니다.
+  - 아르곤: 마왕님, 왕좌에 또 젖은 종이가 접수됐습니다.
+- `V130R_JOIN_RIVER_FROG_004` (ko)
+  - 원문: 그럼 세입자로 하죠. 월세는 다리 지키기로 내겠는데요.
+  - 아르곤: 그럼 세입자 하죠. 월세는 다리 지키기로 낼 건데요.
+- `V130R_JOIN_RIVER_FROG_005` (ko)
+  - 원문: 집세보다 먼저 확인할 것이 있습니다. 물길을 메우겠다는 왕국 공문입니다.
+  - 아르곤: 월세 전에 보실 게 있습니다. 물길을 메우겠다는 왕국 공문입니다.

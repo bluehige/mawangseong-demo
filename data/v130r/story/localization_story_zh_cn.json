@@ -61,9 +61,9 @@
               "speaker_label": "噗咚",
               "emotion_direction": "坚决",
               "portrait_emotion": "determined",
-              "text": "那就算租客吧。租金用守桥来付，就是这么回事呢。",
+              "text": "那我当租客吧，拿守桥抵房租呢。",
               "id": "V130R_JOIN_RIVER_FROG_004",
-              "line": "[噗咚|坚决]: 那就算租客吧。租金用守桥来付，就是这么回事呢。"
+              "line": "[噗咚|坚决]: 那我当租客吧，拿守桥抵房租呢。"
             },
             {
               "speaker_id": "CHR_BATI",

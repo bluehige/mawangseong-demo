@@ -145,8 +145,10 @@ def loc_span(raw,row):
     literal=r'"(?:[^"\\]|\\.)*"'
     pattern=re.compile(r'\b(?:localized|loc)\(\s*('+literal+r')\s*,\s*('+literal+r')\s*,\s*('+literal+r')\s*\)',re.S)
     calls=[m for m in pattern.finditer(raw) if raw.count('\n',0,m.start())+1==int(row['pointer'].split(':')[1])]
-    assert len(calls)==1,'Ambiguous inline localization call'
-    match=calls[0];ordinal=d.LANGS.index(row['locale'])+1
+    assert calls,'Inline localization call missing'
+    # 0160a deduplicates (source, physical line, locale) by retaining the last
+    # call on that line. Follow that frozen identity instead of picking the first.
+    match=calls[-1];ordinal=d.LANGS.index(row['locale'])+1
     return match.start(ordinal),match.end(ordinal)
 
 
@@ -299,7 +301,7 @@ def widths(text,locale):
 def rejected_fragments_0160d():
     path=ROOT/'tmp/v131_text/pilot3/run.py'
     if path.exists():
-        tree=ast.parse(path.read_text(encoding='utf-8'))
+        tree=ast.parse(path.read_text(encoding='utf-8-sig'))
         function=next(node for node in tree.body if isinstance(node,ast.FunctionDef) and node.name=='check_text')
         for node in ast.walk(function):
             if isinstance(node,ast.GeneratorExp):
@@ -357,7 +359,7 @@ def request(payload, ev, scene, attempt, deadline, journal_path=EVIDENCE):
             record={'scene':scene,'attempt':attempt,'transport_retry':retry,'http_status':exc.code,'at':now()}
             ev['transport_errors'].append(record);save(journal_path,ev)
             print('HTTP retry '+json.dumps(record),flush=True)
-            if exc.code not in (408,429,500,502,503,504):raise RuntimeError('Nonretryable API HTTP '+str(exc.code)) from None
+            if exc.code not in (402,408,429,500,502,503,504):raise RuntimeError('Nonretryable API HTTP '+str(exc.code)) from None
         except (urllib.error.URLError,TimeoutError,ConnectionError) as exc:
             ev['transport_errors'].append({'scene':scene,'attempt':attempt,'transport_retry':retry,'type':type(exc).__name__,'at':now()});save(journal_path,ev)
         # Background worker waits in small increments; the controlling agent polls.
@@ -555,12 +557,56 @@ def apply_chapter(chapter,manifest,selected,ev):
             if old!=value:edits.append((a,b,json.dumps(value,ensure_ascii=False)))
         for a,b,v in sorted(edits,reverse=True):raw=raw[:a]+v+raw[b:]
         if edits:path.write_bytes(raw.encode('utf-8'));changed.append(source)
+    ev['applied_keys']=sorted(set(ev.get('applied_keys',[]))|{r['output_key'] for r in manifest if r['chapter']==chapter})
     ev['chapters'].append(chapter);save(EVIDENCE,ev)
     report()
     paths=changed+['tools/dialogue_full.py',str(EVIDENCE.relative_to(ROOT)),str(COMPARISON.relative_to(ROOT)),str(SCOPE.relative_to(ROOT)),str(REPORT.relative_to(ROOT))]
     subprocess.run(['git','add','--',*paths],cwd=ROOT,check=True)
     subprocess.run(['git','commit','-m','Polish Argon dialogue: '+chapter],cwd=ROOT,check=True)
     print('CHAPTER_COMMITTED '+chapter+' '+git('rev-parse','HEAD'),flush=True)
+
+
+def checkpoint_selected():
+    """Apply durable passing responses and approved pilot rows without any API."""
+    ev=d.read(EVIDENCE);manifest=d.read(OUT/'manifest.json');selected={r['key']:r for r in ev['selected']}
+    by_key={r['output_key']:r for r in manifest};known={c['raw_response_sha256'] for c in ev['calls']}
+    for path in sorted((OUT/'pending').glob('*.json')):
+        saved=d.read(path)
+        if 'raw' not in saved and 'transport_errors' in saved:
+            existing={json.dumps(r,sort_keys=True) for r in ev['transport_errors']}
+            ev['transport_errors'].extend(r for r in saved['transport_errors'] if json.dumps(r,sort_keys=True) not in existing)
+        if 'raw' not in saved or sha(saved['raw']) in known:continue
+        parsed=json.loads(saved['raw']);prompt=json.loads(saved['payload']['contents'][0]['parts'][0]['text']);rows=prompt['requested']
+        call={'scene':prompt['scene'],'chapter':by_key[rows[0]['output_key']]['chapter'],'attempt':0,'request':saved['payload'],'raw_response_utf8':saved['raw'],'raw_response_sha256':sha(saved['raw']),'seconds':saved['seconds'],'modelVersion':parsed.get('modelVersion'),'usage':parsed.get('usageMetadata',{}),'recovered_from_completed_prefetch':True}
+        values,generated=extract(call);call['generated_json_text']=generated
+        feedback=[]
+        if set(values)!={r['output_key'] for r in rows}:feedback.append({'reason':'exact keys/count mismatch'})
+        else:
+            for row in rows:
+                issues=errors(row,values[row['output_key']],ev['glossary'])
+                if issues:feedback.append({'key':row['output_key'],'rejected_text':values[row['output_key']],'issues':issues})
+        call['validation_failures']=feedback;ev['calls'].append(call);known.add(call['raw_response_sha256'])
+        if not feedback:
+            for row in rows:
+                value=values[row['output_key']]
+                selected[row['output_key']]={'key':row['output_key'],'text':value,'source':'argon_raw_response','call_index':len(ev['calls'])-1,'sha256_utf8':sha(value),'issues':[]}
+    pilot={r['key']:r for r in d.read(PILOT)['selected']}
+    for row in manifest:
+        pk=row['id']+'::'+row['locale']
+        if row['output_key'] not in selected and pk in pilot and row['text']==pilot[pk]['original']:
+            p=pilot[pk];assert not errors(row,p['text'],ev['glossary'])
+            selected[row['output_key']]={'key':row['output_key'],'text':p['text'],'source':'0160d_raw_response','pilot_key':pk,'call_index':p['call_index'],'sha256_utf8':sha(p['text'])}
+    for row in manifest:
+        if row.get('duplicate_of') in selected:
+            origin=selected[row['duplicate_of']];selected[row['output_key']]={**origin,'key':row['output_key'],'duplicate_of':row['duplicate_of']}
+    applied=set(ev.get('applied_keys',[]))|{r['output_key'] for r in manifest if r['chapter'] in ev['chapters']}
+    ev['applied_keys']=sorted(applied);ev['selected']=list(selected.values())
+    rows=[dict(r,chapter='CHECKPOINT_PARTIAL') for r in manifest if r['output_key'] in selected and r['output_key'] not in applied]
+    ev['provider_block']=d.read(OUT/'provider-error-detail.json') if (OUT/'provider-error-detail.json').exists() else {'http_status':402}
+    save(EVIDENCE,ev)
+    if rows:apply_chapter('CHECKPOINT_PARTIAL',rows,selected,ev)
+    else:report()
+    print('CHECKPOINT_APPLIED '+str(len(rows)),flush=True)
 
 
 def sync_aliases():
@@ -661,7 +707,7 @@ def verify():
             p=pilot[r['pilot_key']];assert p['text']==r['text']
             call=d.read(PILOT)['calls'][p['call_index']];assert sha(call['raw_response_utf8'])==call['raw_response_sha256'];assert extract(call)[0][p['key']]==r['text']
         else:assert r['text']==row['text']
-        if row['chapter'] in ev['chapters'] and not row['source'].endswith('.gd'):
+        if (row['chapter'] in ev['chapters'] or row['output_key'] in ev.get('applied_keys',[])) and not row['source'].endswith('.gd'):
             assert d.pointer_get(documents[row['source']],row['pointer'])==r['text']
         count+=1
     ev['checks']['exact_provenance']={'verified_records':count,'failures':0,'at':now()};save(EVIDENCE,ev)
@@ -693,9 +739,10 @@ def shard_evidence():
     print('SHARDED_EVIDENCE '+str(len(files))+' chapters / '+str(len(summaries))+' calls',flush=True)
 
 
-def verify_structure():
+def verify_structure(allow_pending=False):
     """All non-prose JSON and all executable GD structure must stay identical."""
     ev=d.read(EVIDENCE);manifest=d.read(OUT/'manifest.json');selected={r['key']:r for r in ev['selected']}
+    if not allow_pending:assert len(selected)==len(manifest),'Unprocessed text remains'
     rows_by_file=collections.defaultdict(list)
     for row in manifest:rows_by_file[row['source']].append(row)
     checked=0;mirror_checks=0;mirrors=[]
@@ -706,7 +753,8 @@ def verify_structure():
             replacements=[]
             for row in rows:
                 a,b=loc_span(current,row);old_a,old_b=loc_span(frozen,row)
-                assert json.loads(current[a:b])==selected[row['output_key']]['text'],(source,row['pointer'],'inline output is not exact response')
+                expected=selected.get(row['output_key'],{'text':row['text']})['text']
+                assert json.loads(current[a:b])==expected,(source,row['pointer'],'inline output is not exact response')
                 replacements.append((a,b,frozen[old_a:old_b]))
             normalized=current
             for a,b,text in sorted(replacements,reverse=True):normalized=normalized[:a]+text+normalized[b:]
@@ -715,7 +763,7 @@ def verify_structure():
         before=json.loads(frozen);after=json.loads(current);actual=json.loads(current)
         for row in rows:
             pointer=row['pointer'];base=d.pointer_get(before,pointer)
-            expected=selected[row['output_key']]['text']
+            expected=selected.get(row['output_key'],{'text':row['text']})['text']
             assert d.pointer_get(after,pointer)==expected,(source,pointer,'not selected exact output')
             d.pointer_set(after,pointer,base)
             if '/story/' in source and pointer.endswith('/text'):
@@ -724,8 +772,8 @@ def verify_structure():
                 if 'line' in prior:
                     prefix,sep,body=prior['line'].partition(': ')
                     assert new['line']==prefix+sep+expected,(source,pointer,'mirror')
-                    chosen=selected[row['output_key']]
-                    mirrors.append({'uid':source+'|'+parent_pointer+'/line|'+row['locale'],'key':row['output_key']+'::mirror','body_key':row['output_key'],'id':row['id'],'speaker':row['speaker'],'scene':row['scene'],'chapter':row['chapter'],'locale':row['locale'],'source_file':source,'pointer':parent_pointer+'/line','original':prefix+sep+row['text'],'text':new['line'],'immutable_prefix':prefix+sep,'sha256_utf8':sha(new['line']),'body_sha256_utf8':sha(expected),'provenance':'transcript_mirror_of_'+chosen['source'],'call_index':chosen.get('call_index')})
+                    chosen=selected.get(row['output_key'],{'source':'pending_original','call_index':None})
+                    mirrors.append({'uid':source+'|'+parent_pointer+'/line|'+row['locale'],'key':row['output_key']+'::mirror','body_key':row['output_key'],'id':row['id'],'speaker':row['speaker'],'scene':row['scene'],'chapter':row['chapter'],'locale':row['locale'],'source_file':source,'pointer':parent_pointer+'/line','original':prefix+sep+row['text'],'text':new['line'],'immutable_prefix':prefix+sep,'sha256_utf8':sha(new['line']),'body_sha256_utf8':sha(expected),'provenance':'transcript_mirror_of_'+chosen['source'],'call_index':chosen.get('call_index'),'status':'pending_original' if chosen['source']=='pending_original' else 'applied'})
                     new['line']=prior['line'];mirror_checks+=1
         for alias in ev.get('lookup_aliases',[]):
             if alias['source']!=source:continue
@@ -737,7 +785,7 @@ def verify_structure():
     preexisting=d.read(OUT/'preexisting_import_hashes.json')
     assert all(hashlib.sha256((ROOT/p).read_bytes()).hexdigest()==h for p,h in preexisting.items()),'Preexisting imports changed'
     ev['transcript_mirrors']=mirrors
-    ev['checks']['structure']={'sources_checked':checked,'transcript_mirrors':mirror_checks,'non_dialogue_changes':0,'preexisting_imports_preserved':len(preexisting),'at':now()};save(EVIDENCE,ev)
+    ev['checks']['structure']={'sources_checked':checked,'transcript_mirrors':mirror_checks,'non_dialogue_changes':0,'preexisting_imports_preserved':len(preexisting),'includes_pending_originals':allow_pending,'at':now()};save(EVIDENCE,ev)
     print('STRUCTURE_PASS '+str(checked)+' sources, '+str(mirror_checks)+' mirrors',flush=True)
 
 
@@ -754,10 +802,10 @@ def report():
         w=csv.DictWriter(f,fieldnames=['uid','key','id','speaker','scene','chapter','locale','source_file','pointer','representation','original','selected','original_chars','selected_chars','changed','status','provenance','call_index','sha256_utf8','body_sha256_utf8']);w.writeheader()
         for row in manifest:
             r=selected.get(row['output_key']);value=row['text'] if r is None else r['text']
-            w.writerow({'uid':row['uid'],'key':row['output_key'],'id':row['id'],'speaker':row['speaker'],'scene':row['scene'],'chapter':row['chapter'],'locale':row['locale'],'source_file':row['source'],'pointer':row['pointer'],'representation':'body','original':row['text'],'selected':value,'original_chars':len(row['text']),'selected_chars':len(value),'changed':value!=row['text'],'status':'pending' if r is None else 'applied' if row['chapter'] in ev['chapters'] else 'generated','provenance':'' if r is None else r['source'],'call_index':'' if r is None else r.get('call_index'),'sha256_utf8':'' if r is None else r['sha256_utf8'],'body_sha256_utf8':'' if r is None else r['sha256_utf8']})
+            w.writerow({'uid':row['uid'],'key':row['output_key'],'id':row['id'],'speaker':row['speaker'],'scene':row['scene'],'chapter':row['chapter'],'locale':row['locale'],'source_file':row['source'],'pointer':row['pointer'],'representation':'body','original':row['text'],'selected':value,'original_chars':len(row['text']),'selected_chars':len(value),'changed':value!=row['text'],'status':'pending' if r is None else 'applied' if row['chapter'] in ev['chapters'] or row['output_key'] in ev.get('applied_keys',[]) else 'generated','provenance':'' if r is None else r['source'],'call_index':'' if r is None else r.get('call_index'),'sha256_utf8':'' if r is None else r['sha256_utf8'],'body_sha256_utf8':'' if r is None else r['sha256_utf8']})
             if r:groups[row['scene']].append((row,r))
         for mirror in ev.get('transcript_mirrors',[]):
-            w.writerow({**{k:mirror[k] for k in ('uid','key','id','speaker','scene','chapter','locale','source_file','pointer','original','provenance','call_index','sha256_utf8','body_sha256_utf8')},'representation':'transcript_mirror','selected':mirror['text'],'original_chars':len(mirror['original']),'selected_chars':len(mirror['text']),'changed':mirror['original']!=mirror['text'],'status':'applied'})
+            w.writerow({**{k:mirror[k] for k in ('uid','key','id','speaker','scene','chapter','locale','source_file','pointer','original','provenance','call_index','sha256_utf8','body_sha256_utf8')},'representation':'transcript_mirror','selected':mirror['text'],'original_chars':len(mirror['original']),'selected_chars':len(mirror['text']),'changed':mirror['original']!=mirror['text'],'status':mirror.get('status','applied')})
     for locale in d.LANGS:
         rs=[r for r in manifest if r['locale']==locale];done=[r for r in rs if r['output_key'] in selected]
         changed=sum(selected[r['output_key']]['text']!=r['text'] for r in done)
@@ -779,5 +827,5 @@ def report():
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('phase',choices=['prepare','run','verify','report','supplement','sync-aliases','repair-runtime','verify-structure','shard-evidence']);args=parser.parse_args()
-    {'prepare':prepare,'run':run,'verify':verify,'report':report,'supplement':supplement,'sync-aliases':sync_aliases,'repair-runtime':repair_runtime,'verify-structure':verify_structure,'shard-evidence':shard_evidence}[args.phase]()
+    parser=argparse.ArgumentParser();parser.add_argument('phase',choices=['prepare','run','verify','report','supplement','sync-aliases','repair-runtime','verify-structure','verify-structure-partial','shard-evidence','checkpoint-selected']);args=parser.parse_args()
+    {'prepare':prepare,'run':run,'verify':verify,'report':report,'supplement':supplement,'sync-aliases':sync_aliases,'repair-runtime':repair_runtime,'verify-structure':verify_structure,'verify-structure-partial':lambda:verify_structure(True),'shard-evidence':shard_evidence,'checkpoint-selected':checkpoint_selected}[args.phase]()

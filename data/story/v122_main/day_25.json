@@ -334,7 +334,7 @@
           "id": "STORY_D25_COMBAT_01_004",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "우리도 외치자! 다들… 더 세게 해!",
+          "text_ko": "우리도 외치자! 다들… 더 세게 쳐!",
           "emotion_direction": "아이디어",
           "portrait_emotion": "eager",
           "source_line": 1983
@@ -524,7 +524,7 @@
           "id": "STORY_D25_COMBAT_05_002",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "공병 뒤로 조사관도 따라붙습니다. 레온에게 시선이 쏠려 기록을 내주지 마십시오.",
+          "text_ko": "공병 뒤에 조사관도 붙었습니다. 레온만 보다 기록까지 털리지 마십시오.",
           "emotion_direction": "경고",
           "portrait_emotion": "stern",
           "source_line": 1997
@@ -533,7 +533,7 @@
           "id": "STORY_D25_COMBAT_05_003",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "핀은 레온을 묶으면서 조사관 길도 닫아. 마지막까지 셋을 따로 본다!",
+          "text_ko": "핀은 레온을 묶으면서 조사관 길도 닫아. 끝까지 셋 다 따로 본다!",
           "emotion_direction": "명령",
           "portrait_emotion": "command",
           "source_line": 1998

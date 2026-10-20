@@ -61,9 +61,9 @@
               "speaker_label": "Pongdang",
               "emotion_direction": "Firm",
               "portrait_emotion": "determined",
-              "text": "Then call me a tenant. I'll pay rent by guarding the bridge, you know.",
+              "text": "Then I'm a tenant. Bridge duty covers my rent, you know.",
               "id": "V130R_JOIN_RIVER_FROG_004",
-              "line": "[Pongdang|Firm]: Then call me a tenant. I'll pay rent by guarding the bridge, you know."
+              "line": "[Pongdang|Firm]: Then I'm a tenant. Bridge duty covers my rent, you know."
             },
             {
               "speaker_id": "CHR_BATI",
@@ -97,9 +97,9 @@
               "speaker_label": "Pongdang",
               "emotion_direction": "Deadpan",
               "portrait_emotion": "base",
-              "text": "Then lift your cloak, please. You are mopping my living room, you know.",
+              "text": "Then lift your cloak, please. You're mopping my living room, you know.",
               "id": "V130R_JOIN_RIVER_FROG_008",
-              "line": "[Pongdang|Deadpan]: Then lift your cloak, please. You are mopping my living room, you know."
+              "line": "[Pongdang|Deadpan]: Then lift your cloak, please. You're mopping my living room, you know."
             }
           ]
         },
