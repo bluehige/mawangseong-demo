@@ -94,7 +94,7 @@ func replay() -> void:
 	while Time.get_ticks_usec()<sample_start+10000000:
 		if game.current_screen=="dialogue": await drain()
 		if game.story_combat_overlay_open and game.story_director.is_active(): game._story_advance_dialogue()
-		var live := game.enemy_units.filter(func(u):return u.is_alive())
+		var live: Array = game.enemy_units.filter(func(u):return u.is_alive())
 		peak_enemies=maxi(peak_enemies,live.size())
 		for actor in game.monster_units+live:
 			if actor.is_alive(): seen_species[actor.unit_id]=true
