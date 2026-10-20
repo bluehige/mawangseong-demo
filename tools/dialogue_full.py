@@ -681,6 +681,39 @@ def repair_runtime():
     if affected:run()
 
 
+def defer_runtime_for_credit_block():
+    """Restore failed candidates verbatim; unexhausted retries remain pending."""
+    metrics=d.read(OUT/'final_metrics.json');ev=d.read(EVIDENCE);manifest=d.read(OUT/'manifest.json')
+    selected={r['key']:r for r in ev['selected']};by_key={r['output_key']:r for r in manifest}
+    rejected=d.read(OUT/'runtime_rejections.json') if (OUT/'runtime_rejections.json').exists() else {}
+    keys=set(v['key'] for v in metrics['width_failures']);files=collections.defaultdict(dict)
+    for key in keys:
+        row=by_key[key];prior=selected[key]
+        reason='Godot shaped width exceeds own frozen original'
+        rejected.setdefault(key,[]).append({'text':prior['text'],'reason':reason})
+        ev.setdefault('runtime_replaced_selections',[]).append(prior)
+        calls=[c for c in ev['calls'] if c['scene']==row['scene']]
+        feedback={'key':key,'rejected_text':prior['text'],'issues':[reason]}
+        calls[-1].setdefault('validation_failures',[]).append(feedback)
+        calls[-1].setdefault('runtime_validation_failures',[]).append(feedback)
+        current=d.pointer_get(d.read(ROOT/row['source']),row['pointer']);assert current==prior['text']
+        files[row['source']][row['pointer']]=(current,row['text'])
+        if len(calls)>=3:
+            selected[key]={'key':key,'text':row['text'],'source':'frozen_original_after_2_failed_retries','call_index':None,'sha256_utf8':sha(row['text']),'issues':[reason]}
+        else:
+            del selected[key]
+            ev['applied_keys']=[k for k in ev.get('applied_keys',[]) if k!=key]
+            ev['chapters']=[c for c in ev['chapters'] if c!=row['chapter']]
+            ev.setdefault('pending_runtime_rewrites',[]).append({'key':key,'scene':row['scene'],'reason':reason,'remaining_content_retries':3-len(calls),'provider_block':'HTTP 402 prepaid credits depleted'})
+    for source,values in files.items():write_values(source,values)
+    ev['selected']=list(selected.values());ev['checks']['runtime_deferred']={'restored_originals':len(keys),'pending':len(ev.get('pending_runtime_rewrites',[])),'at':now()}
+    save(OUT/'runtime_rejections.json',rejected);save(EVIDENCE,ev);report()
+    paths=list(files)+['tools/dialogue_full.py',str(EVIDENCE.relative_to(ROOT)),str(COMPARISON.relative_to(ROOT)),str(REPORT.relative_to(ROOT))]
+    subprocess.run(['git','add','--',*paths],cwd=ROOT,check=True)
+    subprocess.run(['git','commit','-m','Retain original dialogue after runtime width checks'],cwd=ROOT,check=True)
+    print('RUNTIME_DEFERRED '+str(len(keys)),flush=True)
+
+
 def verify():
     ev=d.read(EVIDENCE);manifest=d.read(OUT/'manifest.json');selected={r['key']:r for r in ev['selected']}
     pilot={r['key']:r for r in d.read(PILOT)['selected']}
@@ -827,5 +860,5 @@ def report():
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('phase',choices=['prepare','run','verify','report','supplement','sync-aliases','repair-runtime','verify-structure','verify-structure-partial','shard-evidence','checkpoint-selected']);args=parser.parse_args()
-    {'prepare':prepare,'run':run,'verify':verify,'report':report,'supplement':supplement,'sync-aliases':sync_aliases,'repair-runtime':repair_runtime,'verify-structure':verify_structure,'verify-structure-partial':lambda:verify_structure(True),'shard-evidence':shard_evidence,'checkpoint-selected':checkpoint_selected}[args.phase]()
+    parser=argparse.ArgumentParser();parser.add_argument('phase',choices=['prepare','run','verify','report','supplement','sync-aliases','repair-runtime','defer-runtime','verify-structure','verify-structure-partial','shard-evidence','checkpoint-selected']);args=parser.parse_args()
+    {'prepare':prepare,'run':run,'verify':verify,'report':report,'supplement':supplement,'sync-aliases':sync_aliases,'repair-runtime':repair_runtime,'defer-runtime':defer_runtime_for_credit_block,'verify-structure':verify_structure,'verify-structure-partial':lambda:verify_structure(True),'shard-evidence':shard_evidence,'checkpoint-selected':checkpoint_selected}[args.phase]()

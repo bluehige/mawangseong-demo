@@ -2,7 +2,7 @@
 
 **사용자 확인 대기.**
 
-처리 3868/11076개, 장 묶음 적용 25개. Codex 대사 작성·수정 0자.
+처리 3865/11076개, 장 묶음 적용 22개. Codex 대사 작성·수정 0자.
 0160d 지침·좋은 예/나쁜 예·캐릭터 성격표를 그대로 사용했다. 파일럿 동결 원문을 기준으로 아르곤 응답 문자열을 직접 적용한다.
 
 ## 1. 메타데이터
@@ -24,7 +24,7 @@
 |---|---:|---:|---:|---:|---:|
 | ko | 3710 | 1292 | 156 | 1136 | 12.07% |
 | en | 3683 | 1288 | 185 | 1103 | 14.36% |
-| zh_CN | 3683 | 1288 | 193 | 1095 | 14.98% |
+| zh_CN | 3683 | 1285 | 187 | 1098 | 14.55% |
 
 - 호출 316회 / 입력 7,499,334 / 출력 259,958 / thinking 0 토큰.
 - 추정 비용 $17.598248. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
@@ -46,6 +46,24 @@
   "lookup_aliases": {
     "added": 30,
     "collisions": 0
+  },
+  "exact_provenance": {
+    "verified_records": 3868,
+    "failures": 0,
+    "at": "2026-10-21T01:21:40.584003+09:00"
+  },
+  "structure": {
+    "sources_checked": 72,
+    "transcript_mirrors": 2790,
+    "non_dialogue_changes": 0,
+    "preexisting_imports_preserved": 3,
+    "includes_pending_originals": true,
+    "at": "2026-10-21T01:21:55.104718+09:00"
+  },
+  "runtime_deferred": {
+    "restored_originals": 6,
+    "pending": 3,
+    "at": "2026-10-21T01:24:55.399805+09:00"
   }
 }
 ```
@@ -62,7 +80,7 @@
 
 ## 8. 다음 작업
 
-남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, SUPPLEMENT_DAY05, SUPPLEMENT_DAY06, SUPPLEMENT_DAY07, SUPPLEMENT_DAY08, SUPPLEMENT_DAY09, SUPPLEMENT_DAY10, SUPPLEMENT_DAY11, SUPPLEMENT_DAY12, SUPPLEMENT_DAY13, SUPPLEMENT_DAY14, SUPPLEMENT_DAY15, SUPPLEMENT_DAY16, SUPPLEMENT_DAY17, SUPPLEMENT_DAY18, SUPPLEMENT_DAY19, SUPPLEMENT_DAY20, SUPPLEMENT_DAY21, SUPPLEMENT_DAY22, SUPPLEMENT_DAY23, SUPPLEMENT_DAY24, SUPPLEMENT_DAY25, SUPPLEMENT_DAY26, SUPPLEMENT_DAY27, SUPPLEMENT_DAY28, SUPPLEMENT_DAY29, SUPPLEMENT_DAY30, SUPPLEMENT_EXTRA_ApprovedPlacementView, SUPPLEMENT_EXTRA_MonsterWorkspaceUI, SUPPLEMENT_EXTRA_ResultWorkspaceUI, SUPPLEMENT_EXTRA_council_endings, SUPPLEMENT_EXTRA_duo_events_new, SUPPLEMENT_EXTRA_ending_rules, SUPPLEMENT_EXTRA_endings, SUPPLEMENT_EXTRA_front_operations, SUPPLEMENT_EXTRA_fronts, SUPPLEMENT_EXTRA_join_scenes, SUPPLEMENT_EXTRA_raid_missions, SUPPLEMENT_EXTRA_update2_seeded_campaign, SUPPLEMENT_EXTRA_v122_stage10_ui, SUPPLEMENT_EXTRA_v130r_map_ui, SUPPLEMENT_TUTORIAL, TUTORIAL.
+남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY02, DAY11, DAY21, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, SUPPLEMENT_DAY05, SUPPLEMENT_DAY06, SUPPLEMENT_DAY07, SUPPLEMENT_DAY08, SUPPLEMENT_DAY09, SUPPLEMENT_DAY10, SUPPLEMENT_DAY11, SUPPLEMENT_DAY12, SUPPLEMENT_DAY13, SUPPLEMENT_DAY14, SUPPLEMENT_DAY15, SUPPLEMENT_DAY16, SUPPLEMENT_DAY17, SUPPLEMENT_DAY18, SUPPLEMENT_DAY19, SUPPLEMENT_DAY20, SUPPLEMENT_DAY21, SUPPLEMENT_DAY22, SUPPLEMENT_DAY23, SUPPLEMENT_DAY24, SUPPLEMENT_DAY25, SUPPLEMENT_DAY26, SUPPLEMENT_DAY27, SUPPLEMENT_DAY28, SUPPLEMENT_DAY29, SUPPLEMENT_DAY30, SUPPLEMENT_EXTRA_ApprovedPlacementView, SUPPLEMENT_EXTRA_MonsterWorkspaceUI, SUPPLEMENT_EXTRA_ResultWorkspaceUI, SUPPLEMENT_EXTRA_council_endings, SUPPLEMENT_EXTRA_duo_events_new, SUPPLEMENT_EXTRA_ending_rules, SUPPLEMENT_EXTRA_endings, SUPPLEMENT_EXTRA_front_operations, SUPPLEMENT_EXTRA_fronts, SUPPLEMENT_EXTRA_join_scenes, SUPPLEMENT_EXTRA_raid_missions, SUPPLEMENT_EXTRA_update2_seeded_campaign, SUPPLEMENT_EXTRA_v122_stage10_ui, SUPPLEMENT_EXTRA_v130r_map_ui, SUPPLEMENT_TUTORIAL, TUTORIAL.
 전체 적용 후 0121b 3언어×해상도×배율, 대화 소유권·DAY1~30 headless, 실제 EXE 6장 확인.
 헤드의 별도 병합 지시 전까지 사용자 확인 대기.
 
@@ -241,7 +259,7 @@
   - 원문: Then I'll draw a line with fire. Take your hits in order, starting there.
   - 아르곤: Then I'll draw a line with fire. Take your hits in order, starting there.
 
-### STORY_D02_MANAGEMENT_ENTRY · 변경 21/24
+### STORY_D02_MANAGEMENT_ENTRY · 변경 20/23
 
 - `STORY_D02_MANAGEMENT_ENTRY_001` (ko)
   - 원문: 보물 보관실 개방이 끝났습니다. 내용물보다 명패가 더 비싸 보이는 게 장점입니다.
@@ -313,7 +331,7 @@
   - 원문: 용사 매뉴얼에는 소굴, 동굴, 성채 등 악의 거점이라고 적혀 있다!
   - 아르곤: 용사 매뉴얼에는 소굴, 동굴, 성채 등 악의 거점이라고 적혀 있다!
 
-### STORY_D03_MANAGEMENT_ENTRY · 변경 10/24
+### STORY_D03_MANAGEMENT_ENTRY · 변경 9/24
 
 - `STORY_D03_MANAGEMENT_ENTRY_004` (ko)
   - 원문: 회복 둥지도 열었습니다. 치료비라는 단어가 무서워서 둥지라고 부르기로 했습니다.
@@ -373,7 +391,7 @@
   - 원문: I followed the sign. Why does the village start with a Spike Corridor?
   - 아르곤: I followed the sign. Why does the village start with a Spike Corridor?
 
-### STORY_D04_MANAGEMENT_ENTRY · 변경 13/24
+### STORY_D04_MANAGEMENT_ENTRY · 변경 12/24
 
 - `STORY_D04_MANAGEMENT_ENTRY_001` (ko)
   - 원문: 레온을 물리친 소문이 퍼지고 있습니다. 이제 기다리기만 해서는 악명이 천천히 오릅니다.
@@ -1045,7 +1063,7 @@
   - 원문: 그 말, 오늘은 꽤 믿음직스럽다.
   - 아르곤: 그 말, 오늘은 꽤 믿음직스럽다.
 
-### STORY_D11_RESULT_WIN · 변경 6/36
+### STORY_D11_RESULT_WIN · 변경 5/35
 
 - `STORY_D11_RESULT_WIN_002` (ko)
   - 원문: 이겼는데 왜 등급이 올라갈수록 기분이 나쁘지?
@@ -1201,7 +1219,7 @@
   - 원문: Balance baseline: Early Chapter 2 is tuned for 1 promoted monster, and Chapter 3 for 2–3.
   - 아르곤: Balance baseline: Early Chapter 2 is tuned for 1 promoted monster, and Chapter 3 for 2–3.
 
-### STORY_D13_COMBAT_01 · 변경 10/12
+### STORY_D13_COMBAT_01 · 변경 9/12
 
 - `STORY_D13_COMBAT_01_002` (ko)
   - 원문: 붙잡는 것만으로 충분합니다. 혼자 쓰러뜨리려 하지 마십시오.
@@ -2257,7 +2275,7 @@
   - 원문: 3장 클리어: 왕국은 마왕성을 전투 요새로 재분류했다. (chapter_three_clear)
   - 아르곤: 3장 클리어: 왕국은 마왕성을 전투 요새로 재분류했다. (chapter_three_clear)
 
-### STORY_D21_COMBAT_01 · 변경 9/12
+### STORY_D21_COMBAT_01 · 변경 8/11
 
 - `STORY_D21_COMBAT_01_001` (ko)
   - 원문: 셀렌의 지휘 표식이 켜졌습니다. 왕국군 전체 속도가 상승합니다.
