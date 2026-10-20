@@ -100,8 +100,8 @@
 ### 정책 CI용 최종 승인 필드
 
 - Review task ID: NOT_REQUESTED
-- Reviewed SHA: d6c73e41b314692fce2854cddae289f0c9d41b0e
-- Review range: f048a2b2c870b30c878d56ffab7061e1bb0cd9e5..d6c73e41b314692fce2854cddae289f0c9d41b0e
+- Reviewed SHA: 17953073df59dd4d91e3153c4bd05d304b21ec15
+- Review range: f048a2b2c870b30c878d56ffab7061e1bb0cd9e5..17953073df59dd4d91e3153c4bd05d304b21ec15
 - Remaining P1/P2: N/A
 - Final review result: TARGETED_PASS
 
@@ -231,6 +231,7 @@ tools/tests/V131ColorBPilotProbe.gd.uid
 tools/tests/V131ColorBPilotTest.tscn
 tools/tests/test_v131_color_b_pipeline.py
 tools/v131_color_b_pipeline.py
+assets/source/imagegen/v131_combat_feel/SOURCE.md
 docs/handoff/V131_COLOR_B_PILOT_2026-10-20.md
 docs/handoff/CURRENT.md
 ```
