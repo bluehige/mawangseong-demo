@@ -1,0 +1,12 @@
+{
+  "species": "bronze_automaton",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 610306,
+  "sha256": "db5f30884d7fb9a56ec5d2614a07bd2a9c5e0c0386bb463f7ae0eeca397d4dc0",
+  "pass_all": true
+}

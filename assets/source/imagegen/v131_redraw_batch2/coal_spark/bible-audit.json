@@ -1,0 +1,12 @@
+{
+  "species": "coal_spark",
+  "size": [
+    1883,
+    835
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 781657,
+  "sha256": "ee72889a696f63065b6b77a19ec2c0781c5066c4ad96cdfc68eb38edcf003af4",
+  "pass_all": true
+}

@@ -1,0 +1,12 @@
+{
+  "species": "bounty_tracker",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 745473,
+  "sha256": "b71022dc65d59888b57bedfafdf218e2a8a4059d032ffc85ec44378ddc6cbd4b",
+  "pass_all": true
+}

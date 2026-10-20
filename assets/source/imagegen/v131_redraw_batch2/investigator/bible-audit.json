@@ -1,0 +1,12 @@
+{
+  "species": "investigator",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 783879,
+  "sha256": "f499879181be8f2651d7aab47987161494d971b4f7db78da2a2e5221b96d0a34",
+  "pass_all": true
+}

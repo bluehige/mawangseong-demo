@@ -1,0 +1,12 @@
+{
+  "species": "reliquary_guard",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 728955,
+  "sha256": "32a524f75ddaa9cf22997710649d78879c0e05e163c28c02b4aeeee09c9752cb",
+  "pass_all": true
+}

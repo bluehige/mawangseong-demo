@@ -1,0 +1,12 @@
+{
+  "species": "engineer",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 882087,
+  "sha256": "a2217e5fe67dde90d56ac4cc1738afff76c7dfc9bdcf0f000e2a3a86fa25e576",
+  "pass_all": true
+}

@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import sys
+import subprocess
 from PIL import Image, ImageDraw
 import numpy as np
 import run_v131_redraw_pilot as pilot
@@ -15,8 +16,27 @@ SOURCE = ROOT / 'assets/source/imagegen/v131_redraw_batch1'
 OUT = ROOT / 'tmp/v131_redraw/batch/batch1'
 SHEETS = ROOT / 'assets/sprites/v131_redraw_batch1'
 MANIFEST = SOURCE / 'manifest.json'
+BATCH = 'batch1'
+GENERATED_DATE = '2026-10-20'
+ENEMY_IDS = json.loads((ROOT/'assets/source/imagegen/v131_redraw_batch1/next-batches.json').read_text(encoding='utf-8'))['batch2_enemies']
 EXCLUDED = {'goblin', 'imp', 'bridge_troll'}
 TRAITS = {
+ 'anti_magic_archer': ('Silver-white haired female archer with teal blue hood and cape, silver armor, tan bow with gold fittings, brown boots and leather quiver. Preserve feminine face and original bow, no staff.', 'draw bow F1/F2 release F3 then recover F4/F5/F6, no detached arrow', 'raise held bow in an anti-magic aim'),
+ 'bounty_tracker': ('Rugged brown-haired male bounty hunter, dark leather and bronze armor, heavy fur shoulder mantle, tattered dark brown cape, compact crossbow and leather belts, sturdy brown boots.', 'aim held crossbow F1/F2 release F3 then recover, no detached bolt', 'inspect and raise held crossbow'),
+ 'bronze_automaton': ('Squat bulky bronze brass clockwork robot with round riveted boiler torso, orange glowing chest furnace, domed cylindrical head, two upright exhaust tubes, massive cylindrical brass fists and segmented short legs. No human face.', 'punch forward with heavy brass fist', 'brace both brass fists beside chest furnace'),
+ 'choir_exorcist': ('Young brown-haired male exorcist with white and gold long choir robe, navy mantle, golden sun-shaped staff in hand and an open dark prayer book held close. Preserve original human cleric.', 'thrust sun staff forward', 'raise sun staff while holding open prayer book'),
+ 'coal_spark': ('Small stocky black charcoal volcanic imp elemental, jagged coal head and shoulders, orange ember eyes and mouth, orange molten cracks, attached orange flame plume on head, clawed stone hands and short legs.', 'swipe forward with clawed coal fist', 'flare its connected head flame while bracing hands'),
+ 'combat_alchemist': ('Brown-haired male battlefield alchemist with dark goggles, brown brass armored vest and leather belts, olive green trousers, gloves and boots, green potion bottles and brass backpack apparatus. Preserve original human scientist and green bottles.', 'thrust held green bottle forward without throwing or detached liquid', 'hold green potion bottle up near chest'),
+ 'dusk_courier': ('Small purple-black bat demon courier, large purple bat wings, pointed dark ears and pale eyes, dark violet clothing and hood, silver armor accents, small golden brown mail satchel held near body. Preserve winged courier identity.', 'swipe forward with wing and satchel', 'raise the same attached mail satchel'),
+ 'engineer': ('Human male engineer in rounded dark steel hardhat with brass emblem, dark moustached face, rust-red scarf, brown leather work coat, brass tool belt, compact hammer and metal wrench held close. No new gun.', 'swing compact hammer forward', 'raise the same metal wrench to adjust gear'),
+ 'explorer': ('Young brown-haired human adventurer with green scarf and shoulder cape, brown leather vest and boots, short silver sword and small round wooden shield with metal rim. Preserve cheerful youthful face.', 'wind up sword F1/F2 slash F3 recover F4/F5/F6', 'brace small round shield in front'),
+ 'investigator': ('Young brown-haired human investigator in oversized brown peaked detective cap, long brown leather coat and belts, brown boots, round gold magnifying glass and small pouch. Preserve detective cap and magnifier.', 'thrust held magnifying glass forward', 'inspect through held gold magnifying glass'),
+ 'ledger_binder': ('Living golden brown book-shaped robed ledger construct with book cover head, parchment pages and cream ribbon scroll tendrils, gold trim and dark red markings, thick layered paper robe and small gold feet. No humanoid face or new weapons.', 'lash forward with connected parchment ribbon', 'lift connected scroll tendrils close to ledger body'),
+ 'monster_binder': ('Silver-haired female human beast binder with high ponytail, navy blue and white coat, silver armor, dark boots, held short chain ending in small metal anchor and golden brown woven capture cage. Preserve ponytail chain and cage.', 'swing connected short chain forward while cage stays held', 'lift woven capture cage near body'),
+ 'reliquary_guard': ('Squat heavy gold-armored reliquary knight with fully enclosed pointed white-silver helmet crest, dark face slit, navy blue cloth, huge golden lantern cage shield and short gold flanged mace. Preserve lantern shield.', 'wind up mace F1/F2 strike F3 recover F4/F5/F6', 'brace golden lantern cage shield'),
+ 'root_tender': ('Hunched large humanoid tree-root guardian, thick tangled brown bark limbs, moss-green foliage over back and head, small glowing amber eyes, root fingers, curved hooked wooden staff held close. Preserve living tree anatomy.', 'swing curved root staff forward', 'brace hooked wooden staff as attached leaves shift'),
+ 'royal_field_medic': ('Light brown-haired female royal medic with white cream nurse cap, white and gold long coat over green dress, brown boots, gold staff with green round medical orb and cream medical shoulder satchel. Preserve cap staff and satchel.', 'tap forward with green-orb staff', 'raise connected green staff orb in healing gesture'),
+ 'royal_scout': ('Young human royal scout with blue hood and long blue cape, brown leather armor, silver bracers, gold trimmed curved short bow and quiver, dark brown boots. Preserve hooded archer silhouette.', 'draw bow F1/F2 release F3 recover F4/F5/F6, no detached arrow', 'raise the same held bow in scouting aim'),
  'armored_beetle': ('Low squat armored beetle, oval segmented dark bronze domed shell, brass trim and rivets, purple gem details and purple eyes, six short dark legs, original small armored horn. No humanoid limbs or new giant horns.', 'ram with armored head', 'brace shell defensively'),
  'bat_courier': ('Small navy-purple bat courier, enormous triangular ears, purple moon-pinned cap and purple cloak, purple eyes, compact bat wings, crescent charm, brown leather mail satchel, letter held near chest. Preserve messenger outfit.', 'swipe with wing and satchel', 'present a delivery letter close to body'),
  'candle_wisp': ('Cream-white anthropomorphic melted wax candle with a drooping friendly face, orange wick flame on top, melted wax puddle feet. No arms carrying weapons, no extra props.', 'lean forward with connected wick flame', 'raise its connected wick flame'),
@@ -54,8 +74,9 @@ def legacy_frame(entry):
 
 def prepare():
     document = json.loads((ROOT/'data/unit_visual_profiles.json').read_text(encoding='utf-8'))
-    units = {k:v for k,v in document['units'].items() if v['faction']=='monster' and k not in EXCLUDED}
-    assert len(units)==21
+    units = ({k:v for k,v in document['units'].items() if v['faction']=='monster' and k not in EXCLUDED}
+             if BATCH=='batch1' else {k:document['units'][k] for k in ENEMY_IDS})
+    assert len(units)==(21 if BATCH=='batch1' else 16)
     OUT.mkdir(parents=True, exist_ok=True)
     records = {}
     board = Image.new('RGB', (960, 924), '#242a2d')
@@ -63,7 +84,7 @@ def prepare():
     for i, (species, entry) in enumerate(units.items()):
         reference = Image.new('RGBA', (768, 384))
         for j,direction in enumerate(('SE','NE')):
-            frame = legacy_frame(entry['directions'][direction])
+            frame = legacy_frame(entry['directions'].get(direction,entry['directions']['SE']))
             frame.thumbnail((360,330), Image.Resampling.LANCZOS)
             reference.alpha_composite(frame, (j*384+(384-frame.width)//2, 25))
         reference.save(OUT/f'{species}-original-reference.png')
@@ -73,7 +94,7 @@ def prepare():
         draw.text((x+6,y+4),species,fill='white')
         keep = ('source_path','faction','display_height','hp_offset','name_offset','base_name_offset')
         legacy = {key:entry[key] for key in keep}
-        legacy['directions']={direction:{key:entry['directions'][direction][key] for key in ('sheet','grid','animations')} for direction in ('SE','NE')}
+        legacy['directions']={direction:{key:profile[key] for key in ('sheet','grid','animations')} for direction,profile in entry['directions'].items()}
         records[species] = dict(legacy=legacy, size_class='LARGE' if entry['display_height']>150 else 'SMALL',
             body_height=184 if entry['display_height']>150 else 152,
             status='pending', identity='', palette=[])
@@ -92,7 +113,8 @@ def prepare():
         d.line((x,450,x+255,450),fill='#9D7C5B')
     guide.save(OUT/'gutter-guide.png')
     if MANIFEST.exists(): raise ValueError('Manifest already exists; preserve progress')
-    dump(MANIFEST,dict(batch='batch1',target='1.3.1',base='7623ad8385035f8b88f7662981c6fb57b986706f',
+    base='7623ad8385035f8b88f7662981c6fb57b986706f' if BATCH=='batch1' else subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
+    dump(MANIFEST,dict(batch=BATCH,target='1.3.1',base=base,
         runtime_connection=False,counts=pilot.COUNTS,units=records))
     print('Prepared',len(records),'original references; live profiles unchanged')
 
@@ -102,14 +124,16 @@ def setup():
     for species,record in manifest['units'].items():
         old=record['legacy']
         record['legacy']={key:old[key] for key in ('source_path','faction','display_height','hp_offset','name_offset','base_name_offset')}
-        record['legacy']['directions']={direction:{key:old['directions'][direction][key] for key in ('sheet','grid','animations')} for direction in ('SE','NE')}
+        record['legacy']['directions']={direction:{key:profile[key] for key in ('sheet','grid','animations')} for direction,profile in old['directions'].items()}
         record['identity'],record['attack'],record['skill']=TRAITS[species]
         pixels=np.array(Image.open(OUT/f'{species}-original-reference.png').convert('RGBA'))
         colors=pixels[:,:,:3][pixels[:,:,3]>=200].astype(float)
         centers,_=kmeans2(colors[::max(1,len(colors)//12000)],7,minit='++',seed=131)
         record['palette']=[''.join(f'{int(c):02X}' for c in rgb) for rgb in np.clip(np.round(centers),0,255).astype(int)]
-    manifest['units']['armored_beetle']['palette']=['55473D','806442','B08A51','36323A','685075','A79579','27292D']
-    manifest['input_visual_views']=[dict(path='originals-review.png',size=[960,924]),dict(path='approved-style-reference.png',size=[960,320]),dict(path='gutter-guide.png',size=[1536,512],limit_exception='accidental oversized initial guide view; use 960px previews thereafter')]
+    if 'armored_beetle' in manifest['units']:
+        manifest['units']['armored_beetle']['palette']=['55473D','806442','B08A51','36323A','685075','A79579','27292D']
+    manifest['input_visual_views']=[dict(path='originals-review.png',size=[960,924]),dict(path='approved-style-reference.png',size=[960,320])]
+    manifest['input_visual_views'].append(dict(path='gutter-guide.png',size=[1536,512],limit_exception='accidental oversized initial guide view; use 960px previews thereafter') if BATCH=='batch1' else dict(path='gutter-guide-preview.png',size=[960,320]))
     dump(MANIFEST,manifest)
     print('Configured identities and seven-color original palettes for',len(manifest['units']),'species')
 
@@ -286,14 +310,14 @@ def finish():
         if runtime:
             sources=sorted(folder.rglob('*.png'))
             prompts=[p.with_name(p.stem+'-prompt.txt') if p.stem.startswith(('attempt','bible-attempt')) else folder/'bible-prompt.txt' for p in sources]
-            dest,content,paths=provenance.render(sources,prompts,runtime,folder/'SOURCE.md','v1.3.1','2026-10-20',
-                'Batch1 candidate art only, not registered in live unit_visual_profiles.json. Native transparent GPT RGBA. '
+            dest,content,paths=provenance.render(sources,prompts,runtime,folder/'SOURCE.md','v1.3.1',GENERATED_DATE,
+                BATCH+' candidate art only, not registered in live unit_visual_profiles.json. Native transparent GPT RGBA. '
                 'Reuse pilot2 connected-alpha ownership, common row scale, 256 cells, solid contact baseline y=232, '
                 'Lanczos and authorized alpha1..8 cleanup only. No background extraction, repainting, Godot or runtime wiring. '
                 'Each attempt and chosen-row audit retained. Reference bibles have delegated batch identity review; final user approval is pending. '
                 'Exact generation prompt strings, including terminal spaces, are preserved in exact-prompt-text.json; text files normalize terminal whitespace for policy. '
                 'The runtime-path field names standalone runtime-ready candidate sheets, not a claim of live use. '
-                'Generated date uses UTC; local creation spans 2026-10-20/21 KST. '
+                'Generated date uses UTC; individual creation records are in generation-calls.jsonl. '
                 'See assembly-audit.json and manifest.json for uncompleted or rejected rows.')
             if dest.exists() and dest.read_text(encoding='utf-8')==content:
                 print('SOURCE_POLICY',species,'UNCHANGED (previously validated)',flush=True)
@@ -312,7 +336,12 @@ def finish():
     enemies=[k for k,v in units.items() if v['faction']=='enemy'];regular=[k for k in enemies if k not in special]
     batch2=regular[:16];batch3=regular[16:]+[k for k in enemies if k in special]
     assert len(batch2)==16 and len(batch3)==17 and set(batch2).isdisjoint(batch3)
-    dump(SOURCE/'next-batches.json',dict(carryover_batch1=issues,batch2_enemies=batch2,batch3_enemies=batch3,rule='All bosses and special characters reserved for batch3; 16/17 split.'))
+    if BATCH=='batch1':
+        dump(SOURCE/'next-batches.json',dict(carryover_batch1=issues,batch2_enemies=batch2,batch3_enemies=batch3,rule='All bosses and special characters reserved for batch3; 16/17 split.'))
+    else:
+        previous=json.loads((ROOT/'assets/source/imagegen/v131_redraw_batch1/next-batches.json').read_text(encoding='utf-8'))
+        dump(SOURCE/'next-batches.json',dict(carryover_batch1=previous['carryover_batch1'],carryover_batch2=issues,batch3_enemies=batch3,
+            rule='Batch1 retry budgets remain exhausted and untouched; batch2 carryover is additional to the 17 batch3 enemies.'))
     print('BATCH_SUMMARY',json.dumps(dict(complete=list(drafts),remaining=issues,attempts=len(summary))))
 
 def verify():
@@ -323,8 +352,8 @@ def verify():
     manifest=json.loads(MANIFEST.read_text(encoding='utf-8'))
     draft=json.loads((SOURCE/'profile-draft.json').read_text(encoding='utf-8'))
     summary=json.loads((SOURCE/'row-summary.json').read_text(encoding='utf-8'))
-    expected={k for k,v in document['units'].items() if v['faction']=='monster'}-EXCLUDED
-    assert set(manifest['units'])==expected and len(expected)==21
+    expected=({k for k,v in document['units'].items() if v['faction']=='monster'}-EXCLUDED) if BATCH=='batch1' else set(ENEMY_IDS)
+    assert set(manifest['units'])==expected
     assert draft['runtime_connection'] is False
     assert set(draft['redraw_profiles'])|set(draft['incomplete_profiles'])==expected
     raw=[]
@@ -373,7 +402,7 @@ def verify():
                 assert image.crop((index%6*256,index//6*256,index%6*256+256,index//6*256+256)).getbbox() is None
             sheets+=1;frames+=len(report['frames'])
     review=list(OUT.glob('*review.png'))+list(OUT.glob('*qa-*.png'))
-    assert len(list(OUT.glob('*-review.png')))==24  # 21 species, bible bundle, originals, shadow correction
+    assert all((OUT/f'{species}-review.png').exists() for species in expected)
     assert all(max(Image.open(p).size)<=960 for p in review)
     result=dict(batch_status='partial' if draft['incomplete_profiles'] else 'complete',live_profiles_unchanged=True,
         native_images=len(raw),raw_images=raw,row_attempts=len(summary),failed_row_attempts=sum(not r['pass_all'] for r in summary),
@@ -385,11 +414,18 @@ def verify():
     print('BATCH_VERIFICATION',json.dumps({k:v for k,v in result.items() if k!='raw_images'}))
 
 def main():
+    global BATCH, SOURCE, OUT, SHEETS, MANIFEST
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('mode',choices=['prepare','setup','bible','row','finish','verify'])
     parser.add_argument('--species');parser.add_argument('--direction',choices=['SE','NE'])
     parser.add_argument('--slot',choices=list(pilot.COUNTS));parser.add_argument('--attempt',type=int,default=1)
+    parser.add_argument('--batch',choices=['batch1','batch2'],default='batch1')
     args=parser.parse_args()
+    BATCH=args.batch
+    SOURCE=ROOT/('assets/source/imagegen/v131_redraw_'+BATCH)
+    OUT=ROOT/('tmp/v131_redraw/batch/'+BATCH)
+    SHEETS=ROOT/('assets/sprites/v131_redraw_'+BATCH)
+    MANIFEST=SOURCE/'manifest.json'
     if args.mode=='prepare':prepare()
     elif args.mode=='setup':setup()
     elif args.mode=='bible':bible(args.species)

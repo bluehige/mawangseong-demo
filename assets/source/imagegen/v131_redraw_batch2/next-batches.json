@@ -1,0 +1,57 @@
+{
+  "carryover_batch1": [
+    {
+      "species": "mimic_porter",
+      "missing": [
+        "SE/idle"
+      ]
+    },
+    {
+      "species": "rat_union",
+      "missing": [
+        "SE/attack",
+        "NE/attack"
+      ]
+    },
+    {
+      "species": "slime",
+      "missing": [
+        "SE/idle"
+      ]
+    }
+  ],
+  "carryover_batch2": [
+    {
+      "species": "explorer",
+      "missing": [
+        "SE/attack"
+      ]
+    },
+    {
+      "species": "royal_scout",
+      "missing": [
+        "SE/skill"
+      ]
+    }
+  ],
+  "batch3_enemies": [
+    "seal_chainbearer",
+    "shadow_duelist",
+    "shieldbearer",
+    "spore_doll",
+    "supply_raider",
+    "thief",
+    "ward_breaker",
+    "guild_commissioner_roman",
+    "official_hero_leon",
+    "official_paladin_selen",
+    "rival_brassa_council_champion",
+    "rival_mirella_council_champion",
+    "rival_vesper_council_champion",
+    "roman",
+    "royal_strategist_evelyn",
+    "selen_trainee_paladin",
+    "trainee_hero"
+  ],
+  "rule": "Batch1 retry budgets remain exhausted and untouched; batch2 carryover is additional to the 17 batch3 enemies."
+}

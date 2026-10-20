@@ -1,0 +1,1983 @@
+[
+  {
+    "species": "anti_magic_archer",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "anti_magic_archer",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "anti_magic_archer",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "anti_magic_archer",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "anti_magic_archer",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "anti_magic_archer",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "anti_magic_archer",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "anti_magic_archer",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "anti_magic_archer",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "Detached visible component more than 20px from a body"
+    ]
+  },
+  {
+    "species": "anti_magic_archer",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 2,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "anti_magic_archer",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "anti_magic_archer",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "anti_magic_archer",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "bounty_tracker",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "bounty_tracker",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "geometry/noise frame 0",
+      "geometry/noise frame 1",
+      "geometry/noise frame 2",
+      "geometry/noise frame 3",
+      "geometry/noise frame 4",
+      "geometry/noise frame 5"
+    ]
+  },
+  {
+    "species": "bounty_tracker",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 2,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "bounty_tracker",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "bounty_tracker",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "bounty_tracker",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "bounty_tracker",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "bounty_tracker",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "bounty_tracker",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "bounty_tracker",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "bounty_tracker",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "bounty_tracker",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "bounty_tracker",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "bronze_automaton",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "bronze_automaton",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "bronze_automaton",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "bronze_automaton",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "bronze_automaton",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "bronze_automaton",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "bronze_automaton",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "bronze_automaton",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "bronze_automaton",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "bronze_automaton",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "bronze_automaton",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "bronze_automaton",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "choir_exorcist",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "choir_exorcist",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "choir_exorcist",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "choir_exorcist",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "choir_exorcist",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "choir_exorcist",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "choir_exorcist",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "choir_exorcist",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "choir_exorcist",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "choir_exorcist",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "choir_exorcist",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "choir_exorcist",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "coal_spark",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "Detached visible component more than 20px from a body"
+    ]
+  },
+  {
+    "species": "coal_spark",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 2,
+    "pass_all": false,
+    "failures": [
+      "Detached visible component more than 20px from a body"
+    ]
+  },
+  {
+    "species": "coal_spark",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 3,
+    "pass_all": false,
+    "failures": [
+      "Detached visible component more than 20px from a body"
+    ]
+  },
+  {
+    "species": "coal_spark",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 4,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "coal_spark",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "coal_spark",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "coal_spark",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "coal_spark",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "coal_spark",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "coal_spark",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "geometry/noise frame 0",
+      "geometry/noise frame 1",
+      "geometry/noise frame 2",
+      "geometry/noise frame 3"
+    ]
+  },
+  {
+    "species": "coal_spark",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 2,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "coal_spark",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "coal_spark",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "coal_spark",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "coal_spark",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "coal_spark",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "combat_alchemist",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "combat_alchemist",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "combat_alchemist",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "combat_alchemist",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "combat_alchemist",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "combat_alchemist",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "combat_alchemist",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "combat_alchemist",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "combat_alchemist",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "combat_alchemist",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "combat_alchemist",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "combat_alchemist",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "dusk_courier",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "dusk_courier",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "geometry/noise frame 0",
+      "geometry/noise frame 1",
+      "geometry/noise frame 2",
+      "geometry/noise frame 3",
+      "geometry/noise frame 4",
+      "geometry/noise frame 5"
+    ]
+  },
+  {
+    "species": "dusk_courier",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 2,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "dusk_courier",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "geometry/noise frame 0",
+      "geometry/noise frame 1",
+      "geometry/noise frame 2",
+      "geometry/noise frame 3",
+      "geometry/noise frame 4",
+      "geometry/noise frame 5"
+    ]
+  },
+  {
+    "species": "dusk_courier",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 2,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "dusk_courier",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "dusk_courier",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "dusk_courier",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "dusk_courier",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "geometry/noise frame 0",
+      "geometry/noise frame 1",
+      "geometry/noise frame 2",
+      "geometry/noise frame 3"
+    ]
+  },
+  {
+    "species": "dusk_courier",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 2,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "dusk_courier",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "dusk_courier",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "dusk_courier",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "dusk_courier",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "dusk_courier",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "engineer",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "engineer",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "engineer",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "Source frame touches image border"
+    ]
+  },
+  {
+    "species": "engineer",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 2,
+    "pass_all": false,
+    "failures": [
+      "geometry/noise frame 0",
+      "geometry/noise frame 1",
+      "geometry/noise frame 2",
+      "geometry/noise frame 3",
+      "geometry/noise frame 4",
+      "geometry/noise frame 5"
+    ]
+  },
+  {
+    "species": "engineer",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 3,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "engineer",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "engineer",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "engineer",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "engineer",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "engineer",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "engineer",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "engineer",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "engineer",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "engineer",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "explorer",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "explorer",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "explorer",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "geometry/noise frame 0",
+      "geometry/noise frame 1",
+      "geometry/noise frame 2",
+      "geometry/noise frame 3",
+      "geometry/noise frame 4",
+      "geometry/noise frame 5"
+    ]
+  },
+  {
+    "species": "explorer",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 2,
+    "pass_all": false,
+    "failures": [
+      "geometry/noise frame 0",
+      "geometry/noise frame 1",
+      "geometry/noise frame 2",
+      "geometry/noise frame 3",
+      "geometry/noise frame 4",
+      "geometry/noise frame 5"
+    ]
+  },
+  {
+    "species": "explorer",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 3,
+    "pass_all": false,
+    "failures": [
+      "geometry/noise frame 0",
+      "geometry/noise frame 1",
+      "geometry/noise frame 2",
+      "geometry/noise frame 3",
+      "geometry/noise frame 4",
+      "geometry/noise frame 5"
+    ]
+  },
+  {
+    "species": "explorer",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 4,
+    "pass_all": false,
+    "failures": [
+      "geometry/noise frame 0",
+      "geometry/noise frame 1",
+      "geometry/noise frame 2",
+      "geometry/noise frame 3",
+      "geometry/noise frame 4",
+      "geometry/noise frame 5"
+    ]
+  },
+  {
+    "species": "explorer",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "explorer",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "explorer",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "explorer",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "explorer",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "explorer",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "geometry/noise frame 0",
+      "geometry/noise frame 1",
+      "geometry/noise frame 2",
+      "geometry/noise frame 3",
+      "geometry/noise frame 4",
+      "geometry/noise frame 5"
+    ]
+  },
+  {
+    "species": "explorer",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 2,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "explorer",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "explorer",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "explorer",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "investigator",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "investigator",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "investigator",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "investigator",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "investigator",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "investigator",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "investigator",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "investigator",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "investigator",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "investigator",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "investigator",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "investigator",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "ledger_binder",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "ledger_binder",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "ledger_binder",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "Visual QA: Attack book torso is visibly shrunk relative to accepted idle by the overly wide extended ribbon. Keep the same book torso scale as accepted idle; curl all parchment ribbons close to the body, extend ribbon no more than one torso width. Use compact horizontal lash, no giant ribbon."
+    ]
+  },
+  {
+    "species": "ledger_binder",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 2,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "ledger_binder",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "ledger_binder",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "ledger_binder",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "ledger_binder",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "ledger_binder",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "ledger_binder",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "geometry/noise frame 0",
+      "geometry/noise frame 1",
+      "geometry/noise frame 2",
+      "geometry/noise frame 3",
+      "geometry/noise frame 4",
+      "geometry/noise frame 5"
+    ]
+  },
+  {
+    "species": "ledger_binder",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 2,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "ledger_binder",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "ledger_binder",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "ledger_binder",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "monster_binder",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "monster_binder",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "monster_binder",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "Missing full-body components"
+    ]
+  },
+  {
+    "species": "monster_binder",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 2,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "monster_binder",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "monster_binder",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "monster_binder",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "monster_binder",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "monster_binder",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "monster_binder",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "Missing full-body components"
+    ]
+  },
+  {
+    "species": "monster_binder",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 2,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "monster_binder",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "monster_binder",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "monster_binder",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "reliquary_guard",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "reliquary_guard",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "reliquary_guard",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "geometry/noise frame 0",
+      "geometry/noise frame 1",
+      "geometry/noise frame 2",
+      "geometry/noise frame 3",
+      "geometry/noise frame 4",
+      "geometry/noise frame 5"
+    ]
+  },
+  {
+    "species": "reliquary_guard",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 2,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "reliquary_guard",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "reliquary_guard",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "reliquary_guard",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "reliquary_guard",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "reliquary_guard",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "reliquary_guard",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "geometry/noise frame 0",
+      "geometry/noise frame 1",
+      "geometry/noise frame 2",
+      "geometry/noise frame 3",
+      "geometry/noise frame 4",
+      "geometry/noise frame 5"
+    ]
+  },
+  {
+    "species": "reliquary_guard",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 2,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "reliquary_guard",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "reliquary_guard",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "reliquary_guard",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "root_tender",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "root_tender",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "root_tender",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "Missing full-body components"
+    ]
+  },
+  {
+    "species": "root_tender",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 2,
+    "pass_all": false,
+    "failures": [
+      "Missing full-body components"
+    ]
+  },
+  {
+    "species": "root_tender",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 3,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "root_tender",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "root_tender",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "root_tender",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "root_tender",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "root_tender",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "root_tender",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "Missing full-body components"
+    ]
+  },
+  {
+    "species": "root_tender",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 2,
+    "pass_all": false,
+    "failures": [
+      "Missing full-body components"
+    ]
+  },
+  {
+    "species": "root_tender",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 3,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "root_tender",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "root_tender",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "root_tender",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_field_medic",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_field_medic",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_field_medic",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "geometry/noise frame 0",
+      "geometry/noise frame 1",
+      "geometry/noise frame 2",
+      "geometry/noise frame 3",
+      "geometry/noise frame 4",
+      "geometry/noise frame 5"
+    ]
+  },
+  {
+    "species": "royal_field_medic",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 2,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_field_medic",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_field_medic",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_field_medic",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_field_medic",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_field_medic",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_field_medic",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "geometry/noise frame 0",
+      "geometry/noise frame 1",
+      "geometry/noise frame 2",
+      "geometry/noise frame 3",
+      "geometry/noise frame 4",
+      "geometry/noise frame 5"
+    ]
+  },
+  {
+    "species": "royal_field_medic",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 2,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_field_medic",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_field_medic",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_field_medic",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_scout",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_scout",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_scout",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "Detached visible component more than 20px from a body"
+    ]
+  },
+  {
+    "species": "royal_scout",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 2,
+    "pass_all": false,
+    "failures": [
+      "Detached visible component more than 20px from a body"
+    ]
+  },
+  {
+    "species": "royal_scout",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 3,
+    "pass_all": false,
+    "failures": [
+      "Detached visible component more than 20px from a body"
+    ]
+  },
+  {
+    "species": "royal_scout",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 4,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_scout",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "Detached visible component more than 20px from a body"
+    ]
+  },
+  {
+    "species": "royal_scout",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 2,
+    "pass_all": false,
+    "failures": [
+      "Detached visible component more than 20px from a body"
+    ]
+  },
+  {
+    "species": "royal_scout",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 3,
+    "pass_all": false,
+    "failures": [
+      "Detached visible component more than 20px from a body"
+    ]
+  },
+  {
+    "species": "royal_scout",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 4,
+    "pass_all": false,
+    "failures": [
+      "Detached visible component more than 20px from a body"
+    ]
+  },
+  {
+    "species": "royal_scout",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_scout",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_scout",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_scout",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "geometry/noise frame 0",
+      "geometry/noise frame 1",
+      "geometry/noise frame 2",
+      "geometry/noise frame 3",
+      "geometry/noise frame 4",
+      "geometry/noise frame 5"
+    ]
+  },
+  {
+    "species": "royal_scout",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 2,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_scout",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "Detached visible component more than 20px from a body"
+    ]
+  },
+  {
+    "species": "royal_scout",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 2,
+    "pass_all": false,
+    "failures": [
+      "Detached visible component more than 20px from a body"
+    ]
+  },
+  {
+    "species": "royal_scout",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 3,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_scout",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_scout",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_scout",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  }
+]

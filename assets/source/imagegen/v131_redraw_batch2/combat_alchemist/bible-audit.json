@@ -1,0 +1,12 @@
+{
+  "species": "combat_alchemist",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 821856,
+  "sha256": "c3ffffefeef4f6fe523ca35ca28e7a99095ba661edc2ec0610878a8c80716ee5",
+  "pass_all": true
+}

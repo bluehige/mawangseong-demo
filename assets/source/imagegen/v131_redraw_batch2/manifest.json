@@ -1,0 +1,1708 @@
+{
+  "batch": "batch2",
+  "target": "1.3.1",
+  "base": "482077d5e389e280cb0cab2bc11c9fc8f420f8fc",
+  "runtime_connection": false,
+  "counts": {
+    "idle": 4,
+    "move": 6,
+    "attack": 6,
+    "skill": 6,
+    "hit": 2,
+    "death": 4
+  },
+  "units": {
+    "anti_magic_archer": {
+      "legacy": {
+        "source_path": "res://assets/sprites/uiux3d/anti_magic_archer_sheet.png",
+        "faction": "enemy",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/uiux3d/anti_magic_archer_sheet.png",
+            "grid": {
+              "cell_size": [
+                317.0,
+                310.25
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Silver-white haired female archer with teal blue hood and cape, silver armor, tan bow with gold fittings, brown boots and leather quiver. Preserve feminine face and original bow, no staff.",
+      "palette": [
+        "23201D",
+        "988775",
+        "665748",
+        "EBDFD1",
+        "318294",
+        "C5B39F",
+        "224450"
+      ],
+      "attack": "draw bow F1/F2 release F3 then recover F4/F5/F6, no detached arrow",
+      "skill": "raise held bow in an anti-magic aim",
+      "missing": []
+    },
+    "bounty_tracker": {
+      "legacy": {
+        "source_path": "res://assets/sprites/uiux3d/bounty_tracker_sheet.png",
+        "faction": "enemy",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/uiux3d/bounty_tracker_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Rugged brown-haired male bounty hunter, dark leather and bronze armor, heavy fur shoulder mantle, tattered dark brown cape, compact crossbow and leather belts, sturdy brown boots.",
+      "palette": [
+        "503527",
+        "DAB892",
+        "A37654",
+        "221711",
+        "0E0806",
+        "734C36",
+        "37251C"
+      ],
+      "attack": "aim held crossbow F1/F2 release F3 then recover, no detached bolt",
+      "skill": "inspect and raise held crossbow",
+      "missing": []
+    },
+    "bronze_automaton": {
+      "legacy": {
+        "source_path": "res://assets/sprites/uiux3d/bronze_automaton_sheet.png",
+        "faction": "enemy",
+        "display_height": 154.55999999999997,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/uiux3d/bronze_automaton_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "LARGE",
+      "body_height": 184,
+      "status": "complete",
+      "identity": "Squat bulky bronze brass clockwork robot with round riveted boiler torso, orange glowing chest furnace, domed cylindrical head, two upright exhaust tubes, massive cylindrical brass fists and segmented short legs. No human face.",
+      "palette": [
+        "A2642E",
+        "1F1008",
+        "F8E7B8",
+        "E9BA6C",
+        "74441F",
+        "492A14",
+        "CE8D45"
+      ],
+      "attack": "punch forward with heavy brass fist",
+      "skill": "brace both brass fists beside chest furnace",
+      "missing": []
+    },
+    "choir_exorcist": {
+      "legacy": {
+        "source_path": "res://assets/sprites/uiux3d/choir_exorcist_sheet.png",
+        "faction": "enemy",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/uiux3d/choir_exorcist_sheet.png",
+            "grid": {
+              "cell_size": [
+                307.5,
+                319.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Young brown-haired male exorcist with white and gold long choir robe, navy mantle, golden sun-shaped staff in hand and an open dark prayer book held close. Preserve original human cleric.",
+      "palette": [
+        "2F262C",
+        "A67754",
+        "C5AFA4",
+        "ECDDD1",
+        "D3A16D",
+        "6F4737",
+        "F0C79E"
+      ],
+      "attack": "thrust sun staff forward",
+      "skill": "raise sun staff while holding open prayer book",
+      "missing": []
+    },
+    "coal_spark": {
+      "legacy": {
+        "source_path": "res://assets/sprites/uiux3d/coal_spark_sheet.png",
+        "faction": "enemy",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/uiux3d/coal_spark_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Small stocky black charcoal volcanic imp elemental, jagged coal head and shoulders, orange ember eyes and mouth, orange molten cracks, attached orange flame plume on head, clawed stone hands and short legs.",
+      "palette": [
+        "542211",
+        "28140C",
+        "FBEB67",
+        "F4670C",
+        "A83209",
+        "FCAD1C",
+        "5D4637"
+      ],
+      "attack": "swipe forward with clawed coal fist",
+      "skill": "flare its connected head flame while bracing hands",
+      "missing": []
+    },
+    "combat_alchemist": {
+      "legacy": {
+        "source_path": "res://assets/sprites/uiux3d/combat_alchemist_sheet.png",
+        "faction": "enemy",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/uiux3d/combat_alchemist_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Brown-haired male battlefield alchemist with dark goggles, brown brass armored vest and leather belts, olive green trousers, gloves and boots, green potion bottles and brass backpack apparatus. Preserve original human scientist and green bottles.",
+      "palette": [
+        "B4935E",
+        "191109",
+        "604124",
+        "4F5631",
+        "382B19",
+        "E3C591",
+        "876A3C"
+      ],
+      "attack": "thrust held green bottle forward without throwing or detached liquid",
+      "skill": "hold green potion bottle up near chest",
+      "missing": []
+    },
+    "dusk_courier": {
+      "legacy": {
+        "source_path": "res://assets/sprites/uiux3d/dusk_courier_sheet.png",
+        "faction": "enemy",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/uiux3d/dusk_courier_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Small purple-black bat demon courier, large purple bat wings, pointed dark ears and pale eyes, dark violet clothing and hood, silver armor accents, small golden brown mail satchel held near body. Preserve winged courier identity.",
+      "palette": [
+        "140A0E",
+        "EDD6AE",
+        "634435",
+        "80626E",
+        "36202B",
+        "503355",
+        "BA9476"
+      ],
+      "attack": "swipe forward with wing and satchel",
+      "skill": "raise the same attached mail satchel",
+      "missing": []
+    },
+    "engineer": {
+      "legacy": {
+        "source_path": "res://assets/sprites/uiux3d/engineer_sheet.png",
+        "faction": "enemy",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/uiux3d/engineer_sheet.png",
+            "grid": {
+              "cell_size": [
+                311.0,
+                316.0
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Human male engineer in rounded dark steel hardhat with brass emblem, dark moustached face, rust-red scarf, brown leather work coat, brass tool belt, compact hammer and metal wrench held close. No new gun.",
+      "palette": [
+        "21120D",
+        "462A20",
+        "EEC8A9",
+        "A3653C",
+        "7E6C63",
+        "6C4130",
+        "C59670"
+      ],
+      "attack": "swing compact hammer forward",
+      "skill": "raise the same metal wrench to adjust gear",
+      "missing": []
+    },
+    "explorer": {
+      "legacy": {
+        "source_path": "res://assets/sprites/uiux3d/explorer_sheet.png",
+        "faction": "enemy",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/uiux3d/explorer_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "partial",
+      "identity": "Young brown-haired human adventurer with green scarf and shoulder cape, brown leather vest and boots, short silver sword and small round wooden shield with metal rim. Preserve cheerful youthful face.",
+      "palette": [
+        "673314",
+        "F1D7B9",
+        "271708",
+        "706C55",
+        "49482B",
+        "A05A2E",
+        "CC9670"
+      ],
+      "attack": "wind up sword F1/F2 slash F3 recover F4/F5/F6",
+      "skill": "brace small round shield in front",
+      "missing": [
+        "SE/attack"
+      ]
+    },
+    "investigator": {
+      "legacy": {
+        "source_path": "res://assets/sprites/uiux3d/investigator_sheet.png",
+        "faction": "enemy",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/uiux3d/investigator_sheet.png",
+            "grid": {
+              "cell_size": [
+                307.5,
+                319.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Young brown-haired human investigator in oversized brown peaked detective cap, long brown leather coat and belts, brown boots, round gold magnifying glass and small pouch. Preserve detective cap and magnifier.",
+      "palette": [
+        "4B2F1D",
+        "684227",
+        "F3C699",
+        "1A0E08",
+        "B29067",
+        "8C5B34",
+        "311E12"
+      ],
+      "attack": "thrust held magnifying glass forward",
+      "skill": "inspect through held gold magnifying glass",
+      "missing": []
+    },
+    "ledger_binder": {
+      "legacy": {
+        "source_path": "res://assets/sprites/uiux3d/ledger_binder_sheet.png",
+        "faction": "enemy",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/uiux3d/ledger_binder_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Living golden brown book-shaped robed ledger construct with book cover head, parchment pages and cream ribbon scroll tendrils, gold trim and dark red markings, thick layered paper robe and small gold feet. No humanoid face or new weapons.",
+      "palette": [
+        "3E220E",
+        "633917",
+        "F8DDA1",
+        "8E5723",
+        "1A0B04",
+        "E1AC5F",
+        "B77D3B"
+      ],
+      "attack": "lash forward with connected parchment ribbon",
+      "skill": "lift connected scroll tendrils close to ledger body",
+      "missing": []
+    },
+    "monster_binder": {
+      "legacy": {
+        "source_path": "res://assets/sprites/uiux3d/monster_binder_sheet.png",
+        "faction": "enemy",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/uiux3d/monster_binder_sheet.png",
+            "grid": {
+              "cell_size": [
+                319.5,
+                307.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Silver-haired female human beast binder with high ponytail, navy blue and white coat, silver armor, dark boots, held short chain ending in small metal anchor and golden brown woven capture cage. Preserve ponytail chain and cage.",
+      "palette": [
+        "493931",
+        "251D1C",
+        "DDC3A8",
+        "F3ECE0",
+        "B99F82",
+        "6D584A",
+        "967A60"
+      ],
+      "attack": "swing connected short chain forward while cage stays held",
+      "skill": "lift woven capture cage near body",
+      "missing": []
+    },
+    "reliquary_guard": {
+      "legacy": {
+        "source_path": "res://assets/sprites/uiux3d/reliquary_guard_sheet.png",
+        "faction": "enemy",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/uiux3d/reliquary_guard_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Squat heavy gold-armored reliquary knight with fully enclosed pointed white-silver helmet crest, dark face slit, navy blue cloth, huge golden lantern cage shield and short gold flanged mace. Preserve lantern shield.",
+      "palette": [
+        "663F14",
+        "9D6D2A",
+        "F4EBCE",
+        "659AE5",
+        "363E52",
+        "2B1708",
+        "D7AF61"
+      ],
+      "attack": "wind up mace F1/F2 strike F3 recover F4/F5/F6",
+      "skill": "brace golden lantern cage shield",
+      "missing": []
+    },
+    "root_tender": {
+      "legacy": {
+        "source_path": "res://assets/sprites/uiux3d/root_tender_sheet.png",
+        "faction": "enemy",
+        "display_height": 154.55999999999997,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/uiux3d/root_tender_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "LARGE",
+      "body_height": 184,
+      "status": "complete",
+      "identity": "Hunched large humanoid tree-root guardian, thick tangled brown bark limbs, moss-green foliage over back and head, small glowing amber eyes, root fingers, curved hooked wooden staff held close. Preserve living tree anatomy.",
+      "palette": [
+        "150F05",
+        "5E491E",
+        "D0A964",
+        "3A2C11",
+        "A98446",
+        "EED7A4",
+        "83662D"
+      ],
+      "attack": "swing curved root staff forward",
+      "skill": "brace hooked wooden staff as attached leaves shift",
+      "missing": []
+    },
+    "royal_field_medic": {
+      "legacy": {
+        "source_path": "res://assets/sprites/uiux3d/royal_field_medic_sheet.png",
+        "faction": "enemy",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/uiux3d/royal_field_medic_sheet.png",
+            "grid": {
+              "cell_size": [
+                328.0,
+                299.75
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Light brown-haired female royal medic with white cream nurse cap, white and gold long coat over green dress, brown boots, gold staff with green round medical orb and cream medical shoulder satchel. Preserve cap staff and satchel.",
+      "palette": [
+        "302514",
+        "F2E2CD",
+        "534226",
+        "D1B89B",
+        "6E7F50",
+        "AA8D65",
+        "7A5E3D"
+      ],
+      "attack": "tap forward with green-orb staff",
+      "skill": "raise connected green staff orb in healing gesture",
+      "missing": []
+    },
+    "royal_scout": {
+      "legacy": {
+        "source_path": "res://assets/sprites/uiux3d/royal_scout_sheet.png",
+        "faction": "enemy",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/uiux3d/royal_scout_sheet.png",
+            "grid": {
+              "cell_size": [
+                307.5,
+                319.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "partial",
+      "identity": "Young human royal scout with blue hood and long blue cape, brown leather armor, silver bracers, gold trimmed curved short bow and quiver, dark brown boots. Preserve hooded archer silhouette.",
+      "palette": [
+        "16151B",
+        "6D543C",
+        "273558",
+        "E1CAAE",
+        "3D2F26",
+        "A68967",
+        "3A5994"
+      ],
+      "attack": "draw bow F1/F2 release F3 recover F4/F5/F6, no detached arrow",
+      "skill": "raise the same held bow in scouting aim",
+      "missing": [
+        "SE/skill"
+      ]
+    }
+  },
+  "input_visual_views": [
+    {
+      "path": "originals-review.png",
+      "size": [
+        960,
+        924
+      ]
+    },
+    {
+      "path": "approved-style-reference.png",
+      "size": [
+        960,
+        320
+      ]
+    },
+    {
+      "path": "gutter-guide-preview.png",
+      "size": [
+        960,
+        320
+      ]
+    }
+  ],
+  "merged_v131": "108b8c538b838c7605aecf2e4ca47369204d5008"
+}
