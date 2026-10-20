@@ -25,7 +25,7 @@
           "id": "STORY_D01_MANAGEMENT_ENTRY_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "크흠. 첫 회의를 시작한다. 왕국을 두려움에 떨게 할 계획부터 듣겠다!",
+          "text_ko": "크흠! 첫 회의를 시작한다. 왕국을 벌벌 떨게 할 계획부터 들어보지!",
           "emotion_direction": "비장",
           "portrait_emotion": "proud",
           "source_line": 69
@@ -43,7 +43,7 @@
           "id": "STORY_D01_MANAGEMENT_ENTRY_004",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "저건 공포 연출이다. 동굴 전체가 긴장해서 식은땀을 흘리는 거지.",
+          "text_ko": "저건 공포 연출이다! 동굴 전체가 긴장해 식은땀을 흘리는 거지.",
           "emotion_direction": "당황",
           "portrait_emotion": "flustered",
           "source_line": 71
@@ -52,7 +52,7 @@
           "id": "STORY_D01_MANAGEMENT_ENTRY_005",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "공포 연출 유지비로 양동이 두 개가 필요합니다. 현재 예산으로는 한 개만 가능합니다.",
+          "text_ko": "공포 연출 유지비로 양동이 두 개가 필요합니다. 지금 예산으론 한 개뿐입니다.",
           "emotion_direction": "계산",
           "portrait_emotion": "accounting",
           "source_line": 72
@@ -70,7 +70,7 @@
           "id": "STORY_D01_MANAGEMENT_ENTRY_007",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "왕좌가 젖으면 곰팡이가 생기고, 곰팡이가 생기면 권위도 미끄러집니다.",
+          "text_ko": "왕좌가 젖으면 곰팡이가 피고, 곰팡이가 피면 권위도 미끄러집니다.",
           "emotion_direction": "무심",
           "portrait_emotion": "dry",
           "source_line": 74
@@ -79,7 +79,7 @@
           "id": "STORY_D01_MANAGEMENT_ENTRY_008",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "좋아. 왕좌도 지키고, 부하도 지키고, 내 권위는 일단 안 미끄러지게 붙잡겠다.",
+          "text_ko": "좋아. 왕좌도 지키고, 부하도 지키고, 내 권위는 안 미끄러지게 꽉 붙잡겠다!",
           "emotion_direction": "결심",
           "portrait_emotion": "determined",
           "source_line": 75
@@ -184,7 +184,7 @@
           "id": "STORY_D01_PRECOMBAT_001",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "푸딩은 앞이 제자리입니다. 몸으로 길을 막는 데는 그곳이 가장 잘 맞습니다.",
+          "text_ko": "푸딩은 앞줄이 제자리입니다. 몸으로 길을 막기엔 거기가 딱입니다.",
           "emotion_direction": "설명",
           "portrait_emotion": "tutorial",
           "source_line": 79
@@ -193,7 +193,7 @@
           "id": "STORY_D01_PRECOMBAT_002",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "푸딩, 잘 막아! 길도 막고, 바람도 막고, 급하면 대화도 막아!",
+          "text_ko": "푸딩, 잘 막아! 길도 막고, 바람도 막고, 급하면 말도 막아!",
           "emotion_direction": "신남",
           "portrait_emotion": "happy",
           "source_line": 80
@@ -202,7 +202,7 @@
           "id": "STORY_D01_PRECOMBAT_003",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "핀은 뒤에서 쏩니다. 앞에 세우면 적보다 우리 뒤통수가 더 위험합니다.",
+          "text_ko": "핀은 뒤에서 쏩니다. 앞에 두면 적보다 우리 뒤통수가 위험합니다.",
           "emotion_direction": "설명",
           "portrait_emotion": "tutorial",
           "source_line": 81
@@ -211,7 +211,7 @@
           "id": "STORY_D01_PRECOMBAT_004",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "안전거리 확보 완료. 이제 저쪽만 안전하지 않게 만들면 되지?",
+          "text_ko": "안전거리 확보 끝. 이제 저쪽만 위험하게 만들면 되지?",
           "emotion_direction": "자신만만",
           "portrait_emotion": "proud",
           "source_line": 82
@@ -229,7 +229,7 @@
           "id": "STORY_D01_PRECOMBAT_006",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "곱은 내가 정한다. 푸딩 옆에서 길을 막을지, 핀 옆에서 화력을 보탤지.",
+          "text_ko": "곱은 내가 정한다. 푸딩 옆에서 길을 막을지, 핀 옆에서 힘을 보탤지.",
           "emotion_direction": "고민",
           "portrait_emotion": "serious",
           "source_line": 84
@@ -238,7 +238,7 @@
           "id": "STORY_D01_PRECOMBAT_007",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "그리고 모두에게 내릴 지침은 ‘사수’입니다. 오늘은 제자리를 지키는 것부터 배우십시오.",
+          "text_ko": "전원 지침은 ‘사수’입니다. 오늘은 제자리 지키는 법부터 배우십시오.",
           "emotion_direction": "단호",
           "portrait_emotion": "stern",
           "source_line": 85
@@ -247,7 +247,7 @@
           "id": "STORY_D01_PRECOMBAT_008",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "알았다. 곱, 자리 사수한다. 그런데 자리가 도망가면 잡아도 돼?",
+          "text_ko": "알았다. 곱, 자리 사수한다. 근데 자리가 도망가면 잡아도 돼?",
           "emotion_direction": "진지한 척",
           "portrait_emotion": "eager",
           "source_line": 86
@@ -396,7 +396,7 @@
           "id": "STORY_D01_RESULT_WIN_001",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "이겼다! 첫날부터 승리라니, 역시 나는 타고난 마왕이군!",
+          "text_ko": "이겼다! 첫날부터 이기다니, 역시 난 타고난 마왕이군!",
           "emotion_direction": "환희",
           "portrait_emotion": "proud",
           "source_line": 101
@@ -414,7 +414,7 @@
           "id": "STORY_D01_RESULT_WIN_003",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "지휘관의 목소리도 전력이다. 내 목은 지금 아주 전투적으로 쉬었다.",
+          "text_ko": "지휘관 목소리도 전력이다! 내 목은 지금 아주 전투적으로 쉬었다.",
           "emotion_direction": "태연",
           "portrait_emotion": "recover_pride",
           "source_line": 103
@@ -423,7 +423,7 @@
           "id": "STORY_D01_RESULT_WIN_004",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "정산 끝났습니다. 악명과 금화가 조금 늘었고, 목캔디 비용이 조금 줄었습니다.",
+          "text_ko": "정산 끝났습니다. 악명과 금화가 좀 늘었고, 목캔디 예산이 좀 줄었습니다.",
           "emotion_direction": "계산",
           "portrait_emotion": "accounting",
           "source_line": 104
@@ -441,7 +441,7 @@
           "id": "STORY_D01_RESULT_WIN_006",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "그래. 작고 축축해도 우리가 지킨 곳이면 우리 성이다.",
+          "text_ko": "그래. 작고 축축해도 우리가 지켰으니 우리 성이다.",
           "emotion_direction": "부드러움",
           "portrait_emotion": "soft",
           "source_line": 106
@@ -450,7 +450,7 @@
           "id": "STORY_D01_RESULT_WIN_007",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "그럼 내일도 누가 와? 곱, 오늘보다 더 지금 때릴 수 있어?",
+          "text_ko": "내일도 누가 와? 곱, 오늘보다 더 많이 때릴 수 있어?",
           "emotion_direction": "기대",
           "portrait_emotion": "eager",
           "source_line": 107
@@ -459,7 +459,7 @@
           "id": "STORY_D01_RESULT_WIN_008",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "금고가 있다는 소식이 새어 나갔습니다. 내일 손님은 문보다 금화에 관심이 많을 겁니다.",
+          "text_ko": "금고가 있다는 소문이 났습니다. 내일 손님은 문보다 금화를 노릴 겁니다.",
           "emotion_direction": "의심",
           "portrait_emotion": "dry",
           "source_line": 108

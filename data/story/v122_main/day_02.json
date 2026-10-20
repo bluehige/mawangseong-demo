@@ -16,7 +16,7 @@
           "id": "STORY_D02_MANAGEMENT_ENTRY_001",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "보물 보관실 개방이 끝났습니다. 내용물보다 명패가 더 비싸 보이는 게 장점입니다.",
+          "text_ko": "보물 보관실을 열었습니다. 알맹이보다 문패가 더 비싸 보이는 게 장점입니다.",
           "emotion_direction": "뿌듯",
           "portrait_emotion": "relieved",
           "source_line": 137
@@ -43,7 +43,7 @@
           "id": "STORY_D02_MANAGEMENT_ENTRY_004",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "마지막 것은 보물이 아니다. 아무도 발견해선 안 되는 기밀문서다.",
+          "text_ko": "마지막 건 보물이 아니다. 절대 들켜선 안 될 기밀문서다.",
           "emotion_direction": "시치미",
           "portrait_emotion": "recover_pride",
           "source_line": 140
@@ -52,7 +52,7 @@
           "id": "STORY_D02_MANAGEMENT_ENTRY_005",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "그래서 금고 가장 안쪽에 넣었습니다. 언젠가는 반드시 발견돼야 합니다.",
+          "text_ko": "그래서 금고 맨 안쪽에 넣었습니다. 언젠간 꼭 발견돼야 하니까요.",
           "emotion_direction": "단호",
           "portrait_emotion": "accounting",
           "source_line": 141
@@ -61,7 +61,7 @@
           "id": "STORY_D02_MANAGEMENT_ENTRY_006",
           "speaker_id": "CHR_THIEF_NIA",
           "speaker_label": "니아",
-          "text_ko": "안녕, 신입 마왕. 개업 축하해. 첫 도난은 내가 맡으려고 왔어.",
+          "text_ko": "안녕, 신입 마왕. 개업 축하해. 첫 털이는 내가 맡으러 왔어.",
           "emotion_direction": "장난",
           "portrait_emotion": "teasing",
           "source_line": 142
@@ -70,7 +70,7 @@
           "id": "STORY_D02_MANAGEMENT_ENTRY_007",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "축하는 받겠다. 리본도 잘라라. 대신 금고는 자르지 마라.",
+          "text_ko": "축하는 받겠다. 테이프도 잘라라. 단, 금고는 털지 마라.",
           "emotion_direction": "황당",
           "portrait_emotion": "flustered",
           "source_line": 143
