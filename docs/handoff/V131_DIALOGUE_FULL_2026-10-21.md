@@ -2,7 +2,7 @@
 
 **사용자 확인 대기.**
 
-처리 1851/10508개, 장 묶음 적용 14개. Codex 대사 작성·수정 0자.
+처리 2031/10508개, 장 묶음 적용 15개. Codex 대사 작성·수정 0자.
 0160d 지침·좋은 예/나쁜 예·캐릭터 성격표를 그대로 사용했다. 파일럿 동결 원문을 기준으로 아르곤 응답 문자열을 직접 적용한다.
 
 ## 1. 메타데이터
@@ -22,12 +22,12 @@
 
 | 언어 | 대상 | 처리 | 변경 | 원문 유지 | 변경률 |
 |---|---:|---:|---:|---:|---:|
-| ko | 3508 | 617 | 91 | 526 | 14.75% |
-| en | 3500 | 617 | 99 | 518 | 16.05% |
-| zh_CN | 3500 | 617 | 115 | 502 | 18.64% |
+| ko | 3508 | 677 | 93 | 584 | 13.74% |
+| en | 3500 | 677 | 103 | 574 | 15.21% |
+| zh_CN | 3500 | 677 | 119 | 558 | 17.58% |
 
-- 호출 160회 / 입력 3,787,951 / 출력 131,375 / thinking 0 토큰.
-- 추정 비용 $8.889652. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
+- 호출 172회 / 입력 4,087,119 / 출력 141,927 / thinking 0 토큰.
+- 추정 비용 $9.593508. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
 
 ## 4. 변경 파일
 
@@ -57,7 +57,7 @@
 
 ## 8. 다음 작업
 
-남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY15, DAY16, DAY17, DAY18, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
+남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY16, DAY17, DAY18, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
 전체 적용 후 0121b 3언어×해상도×배율, 대화 소유권·DAY1~30 headless, 실제 EXE 6장 확인.
 헤드의 별도 병합 지시 전까지 사용자 확인 대기.
 
@@ -1411,3 +1411,123 @@
 - `Stage 02 준비: 심사 필요 보유 자원을 지켰다. DAY 15 셀렌 점검을 통과하면 성 외형이 실제로 전환된다. (stage_two_transition_armed)` (en)
   - 원문: Stage 02 preparation: Protected the required resource holdings. Passing Selen's DAY 15 inspection will change the castle's appearance. (stage_two_transition_armed)
   - 아르곤: Stage 02 preparation: Protected the required resource holdings. Passing Selen's DAY 15 inspection will change the castle's appearance. (stage_two_transition_armed)
+
+### STORY_D15_COMBAT_01
+
+- `STORY_D15_COMBAT_01_001` (ko)
+  - 원문: 방패병 막았어요! 하지만 셀렌이 뒤에서 들어와요!
+  - 아르곤: 방패병 막았어요! 근데 뒤로 셀렌이 들어와요!
+- `STORY_D15_COMBAT_01_002` (ko)
+  - 원문: 중간 도둑을 먼저 확인하십시오. 보스만 보면 금고가 빕니다.
+  - 아르곤: 중간 도둑부터 잡으십시오. 보스만 보면 금고가 먼저 빕니다.
+- `STORY_D15_COMBAT_01_003` (ko)
+  - 원문: 심사 날에는 다들 손님맞이하느라 바쁘거든.
+  - 아르곤: 심사 날에는 다들 손님맞이하느라 바쁘거든.
+
+### STORY_D15_COMBAT_02
+
+- `STORY_D15_COMBAT_02_001` (ko)
+  - 원문: 점검 항목 23번. 전투 중 후방 보안 상태.
+  - 아르곤: 점검 항목 23번. 전투 중 후방 보안 상태.
+- `STORY_D15_COMBAT_02_002` (ko)
+  - 원문: 그 항목은 통과 중입니다! 곱, 더 빨리!
+  - 아르곤: 그 항목은 통과 중입니다! 곱, 더 빨리!
+- `STORY_D15_COMBAT_02_003` (ko)
+  - 원문: 셀렌 갑옷 틈이 보여. 푸딩, 세 걸음만 더 붙잡아.
+  - 아르곤: 셀렌 갑옷 틈이 보여. 푸딩, 세 걸음만 더 붙잡아.
+
+### STORY_D15_COMBAT_03
+
+- `STORY_D15_COMBAT_03_001` (ko)
+  - 원문: 슬라임 점착력이 보고서보다 높습니다.
+  - 아르곤: 슬라임 점착력이 보고서보다 높습니다.
+- `STORY_D15_COMBAT_03_002` (ko)
+  - 원문: 레온 보고서는 늘 핵심이 빠져.
+  - 아르곤: 레온 보고서는 늘 핵심이 빠져.
+- `STORY_D15_COMBAT_03_003` (ko)
+  - 원문: 방패대, 쓰러진 병사를 밟지 말고 우회하십시오!
+  - 아르곤: 방패대, 쓰러진 병사를 밟지 말고 우회하십시오!
+
+### STORY_D15_COMBAT_04
+
+- `STORY_D15_COMBAT_04_001` (ko)
+  - 원문: 점검표는 살아 돌아가서 고치면 됩니다. 부상자를 길로 쓰진 않습니다.
+  - 아르곤: 점검표는 살아 돌아가서 고치면 됩니다. 부상자를 길로 쓰진 않습니다.
+- `STORY_D15_COMBAT_04_002` (ko)
+  - 원문: 그렇다면 제가 직접 수정하겠습니다.
+  - 아르곤: 그렇다면 제가 직접 수정하겠습니다.
+- `STORY_D15_COMBAT_04_003` (ko)
+  - 원문: 마음대로 적어. 대신 이 성에서 배운 건 빠짐없이 가져가!
+  - 아르곤: 마음대로 적어. 대신 이 성에서 배운 건 빠짐없이 가져가!
+
+### STORY_D15_MANAGEMENT
+
+- `STORY_D15_MANAGEMENT_001` (ko)
+  - 원문: 소마왕성 임시 심사관, 성기사 견습 셀렌입니다. 점검표에 따라 진행하겠습니다.
+  - 아르곤: 소마왕성 임시 심사관, 성기사 견습 셀렌입니다. 점검표에 따라 진행하겠습니다.
+- `STORY_D15_MANAGEMENT_002` (ko)
+  - 원문: 보통 보스는 자기소개하면서 검부터 뽑지 않나?
+  - 아르곤: 보통 보스는 자기소개하면서 검부터 뽑지 않나?
+- `STORY_D15_MANAGEMENT_011` (ko)
+  - 원문: 제가 자주 지나가서 조금 미끄러울 수도 있어요.
+  - 아르곤: 제가 자주 지나가서 조금 미끄러울 수도 있어요.
+
+### STORY_D15_PRECOMBAT
+
+- `STORY_D15_PRECOMBAT_001` (ko)
+  - 원문: 셀렌은 후반에 들어옵니다. 먼저 조사관, 방패병, 도둑을 정리하십시오.
+  - 아르곤: 셀렌은 후반에 들어옵니다. 먼저 조사관, 방패병, 도둑을 정리하십시오.
+- `STORY_D15_PRECOMBAT_002` (ko)
+  - 원문: 레온 선배의 보고서에는 ‘작지만 절차가 의외로 많음’이라고 적혀 있었습니다.
+  - 아르곤: 레온 선배의 보고서에는 ‘작지만 절차가 의외로 많음’이라고 적혀 있었습니다.
+- `STORY_D15_PRECOMBAT_011` (ko)
+  - 원문: 사전 확인 완료. 이제 왕좌 도달 가능성을 실전으로 점검하겠습니다.
+  - 아르곤: 사전 확인 완료. 이제 왕좌 도달 가능성을 실전으로 점검하겠습니다.
+
+### STORY_D15_RESULT_WIN
+
+- `STORY_D15_RESULT_WIN_001` (ko)
+  - 원문: 실전 점검 종료. 왕좌 도달 실패, 방어 연계 유지 확인.
+  - 아르곤: 실전 점검 종료. 왕좌 도달 실패, 방어 연계 유지 확인.
+- `STORY_D15_RESULT_WIN_002` (ko)
+  - 원문: 보물 방까지 온전히 보존됐습니다. 후방 대응도 합격입니다.
+  - 아르곤: 보물 방까지 온전히 보존됐습니다. 후방 대응도 합격입니다.
+- `STORY_D15_RESULT_WIN_011` (ko)
+  - 원문: 보완 권고입니다. 탈락 사유는 아닙니다.
+  - 아르곤: 보완 권고입니다. 탈락 사유는 아닙니다.
+
+### data/campaign_days.json#/day_15/combat_start_lines
+
+- `b3890da07e833af62e4697a7::ko` (ko)
+  - 원문: 셀렌: 레온 선배의 보고서에는 '마왕성은 작지만 의외로 절차가 많음'이라고 적혀 있었습니다.
+  - 아르곤: 셀렌: 레온 선배의 보고서에는 '마왕성은 작지만 의외로 절차가 많음'이라고 적혀 있었습니다.
+- `5fd68b613254f9380c81f0be::ko` (ko)
+  - 원문: 바티: 보스는 후반에 들어옵니다. 중반 도둑을 놓치지 말고, 셀렌 전까지 전열을 정리하세요.
+  - 아르곤: 바티: 보스는 후반에 들어옵니다. 중반 도둑을 놓치지 말고, 셀렌 전까지 전열을 정리하세요.
+- `바티: 보스는 후반에 들어옵니다. 중반 도둑을 놓치지 말고, 셀렌 전까지 전열을 정리하세요.` (en)
+  - 원문: Bati: The boss arrives late. Don't miss the mid-battle thief, and steady the front line before Selen arrives.
+  - 아르곤: Bati: The boss arrives late. Don't miss the mid-battle thief, and steady the front line before Selen arrives.
+
+### data/campaign_days.json#/day_15/management_lines
+
+- `2c3bfe861ea04c5701791807::ko` (ko)
+  - 원문: 셀렌: Stage 02 임시 심사관 성기사 견습 셀렌입니다. 점검표 17번, 왕좌 앞 미끄럼 방지 항목부터 확인하겠습니다.
+  - 아르곤: 셀렌: Stage 02 임시 심사관 성기사 견습 셀렌입니다. 점검표 17번, 왕좌 앞 미끄럼 방지 항목부터 확인하겠습니다.
+- `d15dca1e0e0c9c75f201b3f2::ko` (ko)
+  - 원문: 바티: DAY 14 비용을 마련하지 못했다면 오늘 심사는 시작할 수 없습니다. 준비된 비용은 계속 보존됩니다.
+  - 아르곤: 바티: DAY 14 비용을 마련하지 못했다면 오늘 심사는 시작할 수 없습니다. 준비된 비용은 계속 보존됩니다.
+- `cb299df28cae665ee0f7ea8c::ko` (ko)
+  - 원문: 바티: 두 번째 승급은 아직 열지 않습니다. 오늘은 첫 승급 1명과 시설 배치로 보스 심사를 통과하는 날입니다.
+  - 아르곤: 바티: 두 번째 승급은 아직 열지 않습니다. 오늘은 첫 승급 1명과 시설 배치로 보스 심사를 통과하는 날입니다.
+
+### data/campaign_days.json#/day_15/result_lines
+
+- `7bc40d02998281b0bd610859::ko` (ko)
+  - 원문: 2장 보스 격퇴: 성기사 견습 셀렌의 Stage 02 점검을 통과했다. (selen_boss_clear)
+  - 아르곤: 2장 보스 격퇴: 성기사 견습 셀렌의 Stage 02 점검을 통과했다. (selen_boss_clear)
+- `395069065a776045d2d2bba7::ko` (ko)
+  - 원문: 성 진화 승인: 신생 마굴이 소마왕성으로 확장되며 모든 기본 방의 외형이 교체된다. (stage_two_visual_enabled)
+  - 아르곤: 성 진화 승인: 신생 마굴이 소마왕성으로 확장되며 모든 기본 방의 외형이 교체된다. (stage_two_visual_enabled)
+- `2장 보스 격퇴: 성기사 견습 셀렌의 Stage 02 점검을 통과했다. (selen_boss_clear)` (en)
+  - 원문: Chapter 2 boss defeated: Passed Apprentice Paladin Selen's Stage 02 inspection. (selen_boss_clear)
+  - 아르곤: Chapter 2 boss defeated: Passed Apprentice Paladin Selen's Stage 02 inspection. (selen_boss_clear)
