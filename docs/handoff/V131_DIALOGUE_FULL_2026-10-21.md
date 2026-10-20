@@ -2,7 +2,7 @@
 
 **사용자 확인 대기.**
 
-처리 1041/10508개, 장 묶음 적용 9개. Codex 대사 작성·수정 0자.
+처리 1155/10508개, 장 묶음 적용 10개. Codex 대사 작성·수정 0자.
 0160d 지침·좋은 예/나쁜 예·캐릭터 성격표를 그대로 사용했다. 파일럿 동결 원문을 기준으로 아르곤 응답 문자열을 직접 적용한다.
 
 ## 1. 메타데이터
@@ -22,12 +22,12 @@
 
 | 언어 | 대상 | 처리 | 변경 | 원문 유지 | 변경률 |
 |---|---:|---:|---:|---:|---:|
-| ko | 3508 | 347 | 55 | 292 | 15.85% |
-| en | 3500 | 347 | 65 | 282 | 18.73% |
-| zh_CN | 3500 | 347 | 74 | 273 | 21.33% |
+| ko | 3508 | 385 | 67 | 318 | 17.4% |
+| en | 3500 | 385 | 81 | 304 | 21.04% |
+| zh_CN | 3500 | 385 | 89 | 296 | 23.12% |
 
-- 호출 97회 / 입력 2,247,582 / 출력 76,612 / thinking 0 토큰.
-- 추정 비용 $5.261284. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
+- 호출 112회 / 입력 2,585,187 / 출력 87,679 / thinking 0 토큰.
+- 추정 비용 $6.047164. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
 
 ## 4. 변경 파일
 
@@ -57,7 +57,7 @@
 
 ## 8. 다음 작업
 
-남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY10, DAY11, DAY12, DAY13, DAY14, DAY15, DAY16, DAY17, DAY18, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
+남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY11, DAY12, DAY13, DAY14, DAY15, DAY16, DAY17, DAY18, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
 전체 적용 후 0121b 3언어×해상도×배율, 대화 소유권·DAY1~30 headless, 실제 EXE 6장 확인.
 헤드의 별도 병합 지시 전까지 사용자 확인 대기.
 
@@ -883,3 +883,99 @@
 - `신규 적 확인: 왕국 조사관은 왕좌를 목표로 움직이며 탐험가보다 오래 버틴다. (investigator_class)` (zh_CN)
   - 원문: 新敌人确认：王国调查官以王座为目标移动，比探险者更耐打。(investigator_class)
   - 아르곤: 新敌人确认：王国调查官以王座为目标移动，比探险者更耐打。(investigator_class)
+
+### STORY_D10_COMBAT_01
+
+- `STORY_D10_COMBAT_01_001` (ko)
+  - 원문: 전열 유지 확인. 보물 방 대응도 전보다 빨라졌군요.
+  - 아르곤: 전열 유지 확인. 보물 방 대응도 전보다 빨라졌군요.
+- `STORY_D10_COMBAT_01_002` (ko)
+  - 원문: 기록할 시간에 물러나라. 오늘 보고서 결론은 이미 정해졌다. ‘침입 실패’다!
+  - 아르곤: 기록할 시간에 물러나라. 오늘 보고서 결론은 이미 정해졌다. ‘침입 실패’다!
+- `STORY_D10_COMBAT_01_003` (ko)
+  - 원문: 지난번과 같은 길, 같은 함정이라고 생각하지 마! 전부 공부하고 왔다!
+  - 아르곤: 지난번과 같은 길, 같은 함정이라고 생각하지 마! 전부 공부하고 왔다!
+
+### STORY_D10_COMBAT_02
+
+- `STORY_D10_COMBAT_02_001` (ko)
+  - 원문: 방패를 들고 왼쪽으로—아니, 오른쪽인가?
+  - 아르곤: 방패를 들고 왼쪽으로—아니, 오른쪽인가?
+- `STORY_D10_COMBAT_02_002` (ko)
+  - 원문: 정답은 애초에 남의 성에 안 들어가는 거야.
+  - 아르곤: 정답은 애초에 남의 성에 안 들어오는 거야.
+- `STORY_D10_COMBAT_02_003` (ko)
+  - 원문: 놀려도 소용없다! 이번엔 마왕의 왕좌 앞까지 반드시 간다!
+  - 아르곤: 놀려도 소용없다! 이번엔 마왕의 왕좌 앞까지 꼭 간다!
+
+### STORY_D10_MANAGEMENT
+
+- `STORY_D10_MANAGEMENT_001` (ko)
+  - 원문: 큰일입니다! 아니, 좋은 일일 수도 있습니다! 길드 게시판에 우리 성 이름이 올라갔습니다!
+  - 아르곤: 큰일입니다! 아니, 좋은 일일 수도 있습니다! 길드 게시판에 우리 성 이름이 올라갔습니다!
+- `STORY_D10_MANAGEMENT_002` (ko)
+  - 원문: 드디어! 철자는 제대로 적혔나?
+  - 아르곤: 드디어! 철자는 제대로 적혔나?
+- `STORY_D10_MANAGEMENT_003` (ko)
+  - 원문: 처음엔 한 글자 틀렸는데 제가 몰래 고쳤습니다. 글씨체가 좀 다르긴 합니다.
+  - 아르곤: 한 글자가 틀려서 제가 몰래 고쳤습니다. 그 한 글자만 제 필체긴 합니다.
+
+### STORY_D10_PRECOMBAT
+
+- `STORY_D10_PRECOMBAT_001` (ko)
+  - 원문: 레온, 새 매뉴얼은 준비했나?
+  - 아르곤: 레온, 새 매뉴얼은 준비했나?
+- `STORY_D10_PRECOMBAT_002` (ko)
+  - 원문: 물론이다. ‘작은 마왕성 공략법’에 책갈피까지 붙였다.
+  - 아르곤: 물론이다. ‘작은 마왕성 공략법’에 책갈피까지 붙였다.
+- `STORY_D10_PRECOMBAT_003` (ko)
+  - 원문: 제목부터 마음에 안 든다.
+  - 아르곤: 제목부터 마음에 안 든다.
+
+### STORY_D10_RESULT_WIN
+
+- `STORY_D10_RESULT_WIN_001` (ko)
+  - 원문: 또 졌네. 분명 지도를 외웠는데, 너희 움직임은 지도에 없었어.
+  - 아르곤: 또 졌네. 지도는 다 외웠는데, 너희 움직임은 지도에 없었어.
+- `STORY_D10_RESULT_WIN_002` (ko)
+  - 원문: 성은 방으로만 서 있는 게 아니다. 안에서 움직이는 녀석들이 성을 만드는 거다.
+  - 아르곤: 성은 방으로만 서는 게 아니다. 안에서 뛰는 녀석들이 성을 만드는 거지.
+- `STORY_D10_RESULT_WIN_003` (ko)
+  - 원문: 우리 얘기지?
+  - 아르곤: 우리 얘기지?
+
+### data/campaign_days.json#/day_10/combat_start_lines
+
+- `9190d9caa3ed88bbc1e9abbb::ko` (ko)
+  - 원문: 바티: 오늘을 넘기면 1장은 정리됩니다. 단, 전쟁은 이제 막 알려졌을 뿐입니다.
+  - 아르곤: 바티: 오늘만 넘기면 1장은 끝납니다. 단, 전쟁 소문은 이제 막 퍼졌을 뿐이죠.
+- `바티: 오늘을 넘기면 1장은 정리됩니다. 단, 전쟁은 이제 막 알려졌을 뿐입니다.` (en)
+  - 원문: Bati: Get through today, and Chapter 1 is settled. But word of this war has only just begun to spread.
+  - 아르곤: Bati: Get through today, and Chapter 1 is settled. Though word of this war is only just getting out.
+- `바티: 오늘을 넘기면 1장은 정리됩니다. 단, 전쟁은 이제 막 알려졌을 뿐입니다.` (zh_CN)
+  - 원문: 巴蒂：撑过今天，第1章就告一段落。不过，这场战争的消息才刚开始传开。
+  - 아르곤: 巴蒂：撑过今天，第1章就算完了。不过开战的消息才刚传出去。
+
+### data/campaign_days.json#/day_10/management_lines
+
+- `a938dca6a532ec6bcd8472a2::ko` (ko)
+  - 원문: 바티: 길드 게시판에 우리 성 이름이 올라갔습니다. 이제 우연히 찾아오는 손님이 아닙니다.
+  - 아르곤: 바티: 길드 게시판에 우리 성 이름이 올라갔습니다. 이제 우연히 찾아오는 손님이 아닙니다.
+- `0098f9c14eca8cc2410db4c5::ko` (ko)
+  - 원문: 아이리스: 조사 보고는 제출했습니다. 다음은 공식 토벌 절차겠군요.
+  - 아르곤: 아이리스: 조사 보고는 제출했습니다. 다음은 공식 토벌 절차겠군요.
+- `c2ecc278ed1ed71863113123::ko` (ko)
+  - 원문: 레온: 이번엔 길을 보고 들어가겠습니다. 지난번처럼 헤매지는 않아요.
+  - 아르곤: 레온: 이번엔 길을 보고 들어가겠습니다. 지난번처럼 헤매지는 않아요.
+
+### data/campaign_days.json#/day_10/result_lines
+
+- `d39a014713f8fde9a9fa73a0::ko` (ko)
+  - 원문: 1장 클리어: 마왕성의 이름이 길드 게시판에 올랐다. (chapter_one_clear)
+  - 아르곤: 1장 클리어: 마왕성의 이름이 길드 게시판에 올랐다. (chapter_one_clear)
+- `ef4f12a73f3ce7ca86a52ce2::ko` (ko)
+  - 원문: 다음 장 준비: 왕국은 성의 구조와 몬스터 성장을 의식하기 시작했다.
+  - 아르곤: 다음 장 준비: 왕국은 성의 구조와 몬스터 성장을 의식하기 시작했다.
+- `1장 클리어: 마왕성의 이름이 길드 게시판에 올랐다. (chapter_one_clear)` (en)
+  - 원문: Chapter 1 cleared: The Demon Castle's name appeared on the guild board. (chapter_one_clear)
+  - 아르곤: Chapter 1 cleared: The Demon Castle's name appeared on the guild board. (chapter_one_clear)

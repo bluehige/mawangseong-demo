@@ -319,7 +319,22 @@ def request(payload, ev, scene, attempt, deadline, journal_path=EVIDENCE):
     raise RuntimeError('API transport retries exhausted; scene remains pending')
 
 
+@lru_cache(maxsize=128)
+def evidence_file(path):
+    return d.read(ROOT/path)
+
+
+def expand_call(call):
+    if 'evidence_path' not in call:return call
+    path=ROOT/call['evidence_path']
+    assert hashlib.sha256(path.read_bytes()).hexdigest()==call['evidence_file_sha256']
+    full=dict(evidence_file(call['evidence_path'])['calls'][call['index_in_file']])
+    full.update({k:v for k,v in call.items() if k not in ('evidence_path','evidence_file_sha256','index_in_file')})
+    return full
+
+
 def extract(call):
+    call=expand_call(call)
     parsed=json.loads(call['raw_response_utf8'])
     assert parsed.get('modelVersion')=='gemini-4-argon','Unexpected model'
     candidate=parsed['candidates'][0]
@@ -563,6 +578,7 @@ def verify():
     decoded={}
     documents={s:d.read(ROOT/s) for s in {r['source'] for r in manifest} if not s.endswith('.gd')}
     for i,call in enumerate(ev['calls']):
+        call=expand_call(call)
         assert sha(call['raw_response_utf8'])==call['raw_response_sha256']
         parsed=json.loads(call['raw_response_utf8']);assert parsed['modelVersion']=='gemini-4-argon'
         assert parsed.get('usageMetadata',{})==call['usage']
@@ -583,6 +599,24 @@ def verify():
         count+=1
     ev['checks']['exact_provenance']={'verified_records':count,'failures':0,'at':now()};save(EVIDENCE,ev)
     print('EXACT_PROVENANCE_PASS '+str(count),flush=True)
+
+
+def shard_evidence():
+    """Archive verbatim payloads by chapter, keeping the evidence index compact."""
+    ev=d.read(EVIDENCE);groups=collections.defaultdict(list)
+    for i,call in enumerate(ev['calls']):groups[call['chapter']].append((i,expand_call(call)))
+    summaries=list(ev['calls']);files=[]
+    for chapter,entries in groups.items():
+        path=DOC/'v131_dialogue_full_evidence'/(chapter+'.json')
+        save(path,{'workstream_id':ev['workstream_id'],'chapter':chapter,'calls':[c for i,c in entries]})
+        relative=path.relative_to(ROOT).as_posix();digest=hashlib.sha256(path.read_bytes()).hexdigest()
+        files.append({'path':relative,'sha256':digest,'calls':len(entries)})
+        for n,(i,call) in enumerate(entries):
+            summaries[i]={k:v for k,v in call.items() if k not in ('request','raw_response_utf8','generated_json_text')}
+            summaries[i].update(evidence_path=relative,evidence_file_sha256=digest,index_in_file=n)
+    ev['calls']=summaries;ev['evidence_files']=files;save(EVIDENCE,ev)
+    evidence_file.cache_clear()
+    print('SHARDED_EVIDENCE '+str(len(files))+' chapters / '+str(len(summaries))+' calls',flush=True)
 
 
 def verify_structure():
@@ -659,5 +693,5 @@ def report():
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('phase',choices=['prepare','run','verify','report','supplement','sync-aliases','repair-runtime','verify-structure']);args=parser.parse_args()
-    {'prepare':prepare,'run':run,'verify':verify,'report':report,'supplement':supplement,'sync-aliases':sync_aliases,'repair-runtime':repair_runtime,'verify-structure':verify_structure}[args.phase]()
+    parser=argparse.ArgumentParser();parser.add_argument('phase',choices=['prepare','run','verify','report','supplement','sync-aliases','repair-runtime','verify-structure','shard-evidence']);args=parser.parse_args()
+    {'prepare':prepare,'run':run,'verify':verify,'report':report,'supplement':supplement,'sync-aliases':sync_aliases,'repair-runtime':repair_runtime,'verify-structure':verify_structure,'shard-evidence':shard_evidence}[args.phase]()
