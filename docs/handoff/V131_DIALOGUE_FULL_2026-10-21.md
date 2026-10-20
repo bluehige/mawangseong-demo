@@ -2,7 +2,7 @@
 
 **사용자 확인 대기.**
 
-처리 1668/10508개, 장 묶음 적용 13개. Codex 대사 작성·수정 0자.
+처리 1851/10508개, 장 묶음 적용 14개. Codex 대사 작성·수정 0자.
 0160d 지침·좋은 예/나쁜 예·캐릭터 성격표를 그대로 사용했다. 파일럿 동결 원문을 기준으로 아르곤 응답 문자열을 직접 적용한다.
 
 ## 1. 메타데이터
@@ -22,12 +22,12 @@
 
 | 언어 | 대상 | 처리 | 변경 | 원문 유지 | 변경률 |
 |---|---:|---:|---:|---:|---:|
-| ko | 3508 | 556 | 88 | 468 | 15.83% |
-| en | 3500 | 556 | 97 | 459 | 17.45% |
-| zh_CN | 3500 | 556 | 112 | 444 | 20.14% |
+| ko | 3508 | 617 | 91 | 526 | 14.75% |
+| en | 3500 | 617 | 99 | 518 | 16.05% |
+| zh_CN | 3500 | 617 | 115 | 502 | 18.64% |
 
-- 호출 148회 / 입력 3,493,429 / 출력 120,836 / thinking 0 토큰.
-- 추정 비용 $8.195218. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
+- 호출 160회 / 입력 3,787,951 / 출력 131,375 / thinking 0 토큰.
+- 추정 비용 $8.889652. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
 
 ## 4. 변경 파일
 
@@ -57,7 +57,7 @@
 
 ## 8. 다음 작업
 
-남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY14, DAY15, DAY16, DAY17, DAY18, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
+남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY15, DAY16, DAY17, DAY18, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
 전체 적용 후 0121b 3언어×해상도×배율, 대화 소유권·DAY1~30 headless, 실제 EXE 6장 확인.
 헤드의 별도 병합 지시 전까지 사용자 확인 대기.
 
@@ -1303,3 +1303,111 @@
 - `승급 기록: 두 번째 승급은 DAY23 계획까지 보류하고, 2장 초반은 승급 1명 기준으로 조정한다. (second_promotion_deferred)` (en)
   - 원문: Promotion record: The second promotion is deferred until the DAY23 plan; early Chapter 2 is tuned for 1 promoted monster. (second_promotion_deferred)
   - 아르곤: Promotion record: The second promotion is deferred until the DAY23 plan; early Chapter 2 is tuned for 1 promoted monster. (second_promotion_deferred)
+
+### STORY_D14_COMBAT_01
+
+- `STORY_D14_COMBAT_01_001` (ko)
+  - 원문: 전열 고정! 조사관의 기록 시간을 확보한다!
+  - 아르곤: 전열 고정! 조사관의 기록 시간을 확보한다!
+- `STORY_D14_COMBAT_01_002` (ko)
+  - 원문: 기록할 내용 하나 추가해. 방패 옆은 잘 탄다고.
+  - 아르곤: 기록할 내용 하나 추가해. 방패 옆은 잘 탄다고.
+- `STORY_D14_COMBAT_01_003` (ko)
+  - 원문: 밀리진 않아요! 조금… 납작해질 뿐이에요!
+  - 아르곤: 밀리진 않아요! 조금… 납작해질 뿐이에요!
+
+### STORY_D14_COMBAT_02
+
+- `STORY_D14_COMBAT_02_001` (ko)
+  - 원문: 네! 원래도 둥글어서 티 안 나요!
+  - 아르곤: 네! 원래도 둥글어서 티 안 나요!
+- `STORY_D14_COMBAT_02_002` (ko)
+  - 원문: 후방 도둑 접근! 저들이 들고 가는 건 금화가 아니라 내일의 벽입니다!
+  - 아르곤: 후방 도둑 접근! 저들이 들고 가는 건 금화가 아니라 내일의 벽입니다!
+- `STORY_D14_COMBAT_02_003` (ko)
+  - 원문: 금화 몇 개 훔치는데 왜 이렇게 거창해?
+  - 아르곤: 금화 몇 개 훔치는데 왜 이렇게 거창해?
+
+### STORY_D14_COMBAT_03
+
+- `STORY_D14_COMBAT_03_001` (ko)
+  - 원문: 그럼 너무 무겁잖아!
+  - 아르곤: 그럼 너무 무겁잖아!
+- `STORY_D14_COMBAT_03_002` (ko)
+  - 원문: 그러니까 내려놓고 가!
+  - 아르곤: 그러니까 내려놓고 가!
+- `STORY_D14_COMBAT_03_003` (ko)
+  - 원문: 방어 병력의 금고 집착도, 매우 높음.
+  - 아르곤: 방어 병력의 금고 집착도, 매우 높음.
+
+### STORY_D14_MANAGEMENT
+
+- `STORY_D14_MANAGEMENT_001` (ko)
+  - 원문: 소마왕성 승격 심사는 금화 720, 악명 720의 보유 자격을 확인합니다. 지출은 없습니다.
+  - 아르곤: 소마왕성 승격 심사는 금화 720, 악명 720의 보유 자격을 확인합니다. 지출은 없습니다.
+- `STORY_D14_MANAGEMENT_002` (ko)
+  - 원문: 잠깐. 악명도 지불하는 거야? 악명은 어디에 보관하는데?
+  - 아르곤: 잠깐. 악명도 지불하는 거야? 악명은 어디에 보관하는데?
+- `STORY_D14_MANAGEMENT_011` (ko)
+  - 원문: 오늘 돈을 잃지 않아야 내일 벽이 바뀝니다.
+  - 아르곤: 오늘 돈을 잃지 않아야 내일 벽이 바뀝니다.
+
+### STORY_D14_PRECOMBAT
+
+- `STORY_D14_PRECOMBAT_001` (ko)
+  - 원문: 가짜 간판으로 성장하는 마왕은 되지 않겠다.
+  - 아르곤: 가짜 간판으로 성장하는 마왕은 되지 않겠다.
+- `STORY_D14_PRECOMBAT_002` (ko)
+  - 원문: 어제까지 왕좌를 화장실로 바꾸자고 하셨던 분의 선언이라 더 감동적입니다.
+  - 아르곤: 어제까지 왕좌를 화장실로 바꾸자고 하셨던 분의 선언이라 더 감동적입니다.
+- `STORY_D14_PRECOMBAT_011` (ko)
+  - 원문: 내일 심사관이 왕좌까지 도달하면 후보에서 탈락합니다.
+  - 아르곤: 내일 심사관이 왕좌까지 도달하면 후보에서 탈락합니다.
+
+### STORY_D14_RESULT_WIN
+
+- `STORY_D14_RESULT_WIN_001` (ko)
+  - 원문: 전투는 끝났습니다. 이제 남은 금화와 악명부터 다시 세겠습니다.
+  - 아르곤: 전투는 끝났습니다. 이제 남은 금화와 악명부터 다시 세겠습니다.
+- `STORY_D14_RESULT_WIN_002` (ko)
+  - 원문: 둘 다 기준을 지켰습니다. 내일 심사를 시작할 수 있습니다.
+  - 아르곤: 둘 다 기준을 지켰습니다. 내일 심사를 시작할 수 있습니다.
+- `STORY_D14_RESULT_WIN_011` (ko)
+  - 원문: 내 방도 생겨?
+  - 아르곤: 내 방도 생겨?
+
+### data/campaign_days.json#/day_14/combat_start_lines
+
+- `824574e29d49607f9caa273c::ko` (ko)
+  - 원문: 바티: 심사 전날의 침입은 늘 장부를 노립니다. 오늘 목표는 승리와 비용 보전입니다.
+  - 아르곤: 바티: 심사 전날의 침입은 늘 장부를 노립니다. 오늘 목표는 승리와 비용 보전입니다.
+- `바티: 심사 전날의 침입은 늘 장부를 노립니다. 오늘 목표는 승리와 비용 보전입니다.` (en)
+  - 원문: Bati: Invasions on the eve of inspection always target the ledger. Today, we need victory and our funds intact.
+  - 아르곤: Bati: Invasions on the eve of inspection always target the ledger. Today, we need victory and our funds intact.
+- `바티: 심사 전날의 침입은 늘 장부를 노립니다. 오늘 목표는 승리와 비용 보전입니다.` (zh_CN)
+  - 원문: 巴蒂：审查前夜的入侵总是瞄准账本。今天的目标是获胜并保住资金。
+  - 아르곤: 巴蒂：审查前夜的入侵总是瞄准账本。今天的目标是获胜并保住资金。
+
+### data/campaign_days.json#/day_14/management_lines
+
+- `2c6bb2868117a5d0488cefd3::ko` (ko)
+  - 원문: 골딘: Stage 02 성 심사에는 금화 720, 악명 720을 보유해야 합니다. 지출은 없지만 보물 손실로 자격이 흔들릴 수 있습니다.
+  - 아르곤: 골딘: Stage 02 성 심사엔 금화 720, 악명 720을 보유해야 합니다. 안 쓰지만 보물을 털리면 자격부터 흔들립니다.
+- `98fff2d6f4d20fe53ef35479::ko` (ko)
+  - 원문: 바티: 오늘은 성을 바꾸는 날이 아니라 심사 필요 보유 자원을 맞추는 날입니다. 실제 전환은 내일 셀렌의 점검을 통과한 직후입니다.
+  - 아르곤: 바티: 오늘은 성을 고치는 날이 아니라 심사 자원을 모으는 날입니다. 진짜 전환은 내일 셀렌의 점검을 통과한 직후고요.
+- `620a43e9eeb154989545c01d::ko` (ko)
+  - 원문: 골딘: 도둑을 놓치면 회계 장부가 먼저 쓰러집니다. 보물 방 주변 방어를 확인하십시오.
+  - 아르곤: 골딘: 도둑을 놓치면 회계 장부가 먼저 쓰러집니다. 보물 방 주변 방어를 확인하십시오.
+
+### data/campaign_days.json#/day_14/result_lines
+
+- `9ddeb97715cf59c574515ff2::ko` (ko)
+  - 원문: Stage 02 준비: 심사 필요 보유 자원을 지켰다. DAY 15 셀렌 점검을 통과하면 성 외형이 실제로 전환된다. (stage_two_transition_armed)
+  - 아르곤: Stage 02 준비: 심사 필요 보유 자원을 지켰다. DAY 15 셀렌 점검을 통과하면 성 외형이 실제로 전환된다. (stage_two_transition_armed)
+- `183eed2e96c45075abd2a223::ko` (ko)
+  - 원문: 운영 기준: DAY14는 두 번째 승급 없이 첫 승급 1명과 시설 배치로 비용을 지키는 날이다. (stage_two_review_day)
+  - 아르곤: 운영 기준: DAY14는 두 번째 승급 없이 첫 승급 1명과 시설 배치로 비용을 지키는 날이다. (stage_two_review_day)
+- `Stage 02 준비: 심사 필요 보유 자원을 지켰다. DAY 15 셀렌 점검을 통과하면 성 외형이 실제로 전환된다. (stage_two_transition_armed)` (en)
+  - 원문: Stage 02 preparation: Protected the required resource holdings. Passing Selen's DAY 15 inspection will change the castle's appearance. (stage_two_transition_armed)
+  - 아르곤: Stage 02 preparation: Protected the required resource holdings. Passing Selen's DAY 15 inspection will change the castle's appearance. (stage_two_transition_armed)
