@@ -2,7 +2,7 @@
 
 **사용자 확인 대기.**
 
-처리 2031/10508개, 장 묶음 적용 15개. Codex 대사 작성·수정 0자.
+처리 2199/10508개, 장 묶음 적용 16개. Codex 대사 작성·수정 0자.
 0160d 지침·좋은 예/나쁜 예·캐릭터 성격표를 그대로 사용했다. 파일럿 동결 원문을 기준으로 아르곤 응답 문자열을 직접 적용한다.
 
 ## 1. 메타데이터
@@ -22,12 +22,12 @@
 
 | 언어 | 대상 | 처리 | 변경 | 원문 유지 | 변경률 |
 |---|---:|---:|---:|---:|---:|
-| ko | 3508 | 677 | 93 | 584 | 13.74% |
-| en | 3500 | 677 | 103 | 574 | 15.21% |
-| zh_CN | 3500 | 677 | 119 | 558 | 17.58% |
+| ko | 3508 | 733 | 110 | 623 | 15.01% |
+| en | 3500 | 733 | 123 | 610 | 16.78% |
+| zh_CN | 3500 | 733 | 138 | 595 | 18.83% |
 
-- 호출 172회 / 입력 4,087,119 / 출력 141,927 / thinking 0 토큰.
-- 추정 비용 $9.593508. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
+- 호출 188회 / 입력 4,489,769 / 출력 156,903 / thinking 0 토큰.
+- 추정 비용 $10.548568. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
 
 ## 4. 변경 파일
 
@@ -57,7 +57,7 @@
 
 ## 8. 다음 작업
 
-남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY16, DAY17, DAY18, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
+남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY17, DAY18, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
 전체 적용 후 0121b 3언어×해상도×배율, 대화 소유권·DAY1~30 headless, 실제 EXE 6장 확인.
 헤드의 별도 병합 지시 전까지 사용자 확인 대기.
 
@@ -1531,3 +1531,123 @@
 - `2장 보스 격퇴: 성기사 견습 셀렌의 Stage 02 점검을 통과했다. (selen_boss_clear)` (en)
   - 원문: Chapter 2 boss defeated: Passed Apprentice Paladin Selen's Stage 02 inspection. (selen_boss_clear)
   - 아르곤: Chapter 2 boss defeated: Passed Apprentice Paladin Selen's Stage 02 inspection. (selen_boss_clear)
+
+### STORY_D16_COMBAT_01
+
+- `STORY_D16_COMBAT_01_001` (ko)
+  - 원문: 성이 커지니까 통로가 넓어졌는데, 적도 더 당당하게 들어오네요!
+  - 아르곤: 성이 커져서 통로가 넓어지니까 적들도 당당히 들어오네요!
+- `STORY_D16_COMBAT_01_002` (ko)
+  - 원문: 성이 커졌으니 손님도 격식 있게 쫓아내야지.
+  - 아르곤: 성이 커졌으니 손님도 격식 있게 쫓아내야지.
+- `STORY_D16_COMBAT_01_003` (ko)
+  - 원문: 불에 격식이 필요한가?
+  - 아르곤: 불에 격식이 필요한가?
+
+### STORY_D16_COMBAT_02
+
+- `STORY_D16_COMBAT_02_001` (ko)
+  - 원문: 보급로 경계대, 전열 유지!
+  - 아르곤: 보급로 경계대, 전열 유지!
+- `STORY_D16_COMBAT_02_002` (ko)
+  - 원문: 오늘은 네 뒤에 뭐가 오는지 이미 다 알아!
+  - 아르곤: 네 뒤에 누가 오는지도 다 알고 기다렸지!
+- `STORY_D16_COMBAT_02_003` (ko)
+  - 원문: 예상보다도 늦어. 우리가 먼저 길을 읽으니까 전투가 이렇게 달라지는구나.
+  - 아르곤: 적어 둔 시간보다도 늦네. 길을 먼저 읽으니까 싸움이 훨씬 편하잖아.
+
+### STORY_D16_COMBAT_03
+
+- `STORY_D16_COMBAT_03_001` (ko)
+  - 원문: 조사관이 없는 동안 기록할 흔적도 태워둘게.
+  - 아르곤: 조사관이 없는 동안 기록할 흔적도 태워둘게.
+- `STORY_D16_COMBAT_03_002` (ko)
+  - 원문: 로로의 지도대로군요. 빈길로 빠진 조사관은 잊고, 눈앞의 경계대만 밀어내십시오.
+  - 아르곤: 로로의 지도대로군요. 빈길로 빠진 조사관은 잊고, 눈앞의 경계대만 밀어내십시오.
+- `STORY_D16_COMBAT_03_003` (ko)
+  - 원문: 수레를 그렇게 요란하게 몰고 가면 누가 못 따라가!
+  - 아르곤: 수레를 그렇게 요란하게 몰고 가면 누가 못 따라가!
+
+### STORY_D16_COMBAT_04
+
+- `STORY_D16_COMBAT_04_001` (ko)
+  - 원문: 내가 여기 직원이야?
+  - 아르곤: 내가 여기 직원이야?
+- `STORY_D16_COMBAT_04_002` (ko)
+  - 원문: 지금부터 퇴사 처리해 줄게!
+  - 아르곤: 지금부터 퇴사 처리해 줄게!
+- `STORY_D16_COMBAT_04_001` (en)
+  - 원문: Do I work here now?
+  - 아르곤: Do I work here now?
+
+### STORY_D16_MANAGEMENT
+
+- `STORY_D16_MANAGEMENT_001` (ko)
+  - 원문: 셀렌 점검표 사이에서 보급로 지도를 찾았어. 왕국 수레가 두 갈래로 움직여.
+  - 아르곤: 셀렌 점검표 사이에서 보급로 지도를 찾았어. 왕국 수레가 두 갈래로 움직여.
+- `STORY_D16_MANAGEMENT_002` (ko)
+  - 원문: 일부러 흘린 함정 아닐까?
+  - 아르곤: 일부러 흘린 함정 아닐까?
+- `STORY_D16_MANAGEMENT_011` (ko)
+  - 원문: 네가 지도를 찾았으니 네 생각부터 듣고 싶어.
+  - 아르곤: 네가 지도를 찾았으니 네 생각부터 듣고 싶어.
+
+### STORY_D16_PRECOMBAT
+
+- `STORY_D16_PRECOMBAT_001` (ko)
+  - 원문: 원정대는 돌아왔습니다. 이제 저들이 바꿔 놓은 길을 우리 방어선으로 이어야 합니다.
+  - 아르곤: 원정대가 돌아왔습니다. 이제 저들이 바꾼 길을 우리 방어선에 이어야 합니다.
+- `STORY_D16_PRECOMBAT_002` (ko)
+  - 원문: 선택한 건 나지만, 성공시킨 건 원정대야. 돌아온 모두가 헛수고하지 않게 막자.
+  - 아르곤: 결정은 내 몫, 성공은 원정대 몫이지. 다들 헛걸음 안 되게 확실히 막자!
+- `STORY_D16_PRECOMBAT_011` (ko)
+  - 원문: 잘됐네. 뛰고 싶어서 발이 간지러웠거든.
+  - 아르곤: 잘됐다! 안 그래도 발이 근질거렸는데.
+
+### STORY_D16_RESULT_WIN
+
+- `STORY_D16_RESULT_WIN_001` (ko)
+  - 원문: 우리가 먼저 길을 건드리니, 놈들도 우리가 고른 모양으로 왔군요.
+  - 아르곤: 우리가 먼저 길을 손보니, 놈들도 딱 우리가 짠 대로 들어왔군요.
+- `STORY_D16_RESULT_WIN_002` (ko)
+  - 원문: 이제 기다렸다가 막기만 하는 성은 아니네.
+  - 아르곤: 이제 앉아서 막기만 하는 성은 아니네.
+- `STORY_D16_RESULT_WIN_011` (ko)
+  - 원문: 성도 커지고 원정도 시작했네. 그럼 금고 보안도 다시 시험해 봐야겠지?
+  - 아르곤: 성도 커지고 원정도 시작했네. 그럼 금고 보안도 다시 시험해 봐야겠지?
+
+### data/campaign_days.json#/day_16/combat_start_lines
+
+- `197d372fcded82694e6ee5cf::ko` (ko)
+  - 원문: 바티: 선택한 보급로 계획이 적용됐습니다. 원정 보고와 적 도착 순서를 확인하십시오.
+  - 아르곤: 바티: 선택한 보급로 계획이 적용됐습니다. 원정 보고와 적 도착 순서를 확인하십시오.
+- `바티: 선택한 보급로 계획이 적용됐습니다. 원정 보고와 적 도착 순서를 확인하십시오.` (en)
+  - 원문: Bati: Your supply route plan is in effect. Check the expedition report and enemy arrival order.
+  - 아르곤: Bati: Your supply route plan is in effect. Check the expedition report and enemy arrival order.
+- `바티: 선택한 보급로 계획이 적용됐습니다. 원정 보고와 적 도착 순서를 확인하십시오.` (zh_CN)
+  - 원문: 巴蒂：选定的补给线计划已生效。请确认远征报告与敌人到达顺序。
+  - 아르곤: 巴蒂：选定的补给线计划已生效。请确认远征报告与敌人到达顺序。
+
+### data/campaign_days.json#/day_16/management_lines
+
+- `c5e46fcfe61b28a386281332::ko` (ko)
+  - 원문: 로로: 셀렌이 떨어뜨린 지도에 왕국 보급로가 두 갈래로 표시돼 있습니다. 한쪽만 건드려도 오늘 밤 바로 반응이 올 겁니다.
+  - 아르곤: 로로: 셀렌이 흘린 지도에 왕국 보급로가 두 갈래로 나와 있습니다. 한쪽만 찔러도 오늘 밤 바로 답장이 올 겁니다.
+- `90e1fe36d933c8d7d3ed02e5::ko` (ko)
+  - 원문: 바티: 안전하게 정찰할지, 보상을 노리고 창고를 칠지 하나만 고르십시오. 둘 다 챙기려다간 원정대가 돌아오지 못합니다.
+  - 아르곤: 바티: 안전하게 정찰할지, 보상을 노리고 창고를 칠지 하나만 고르십시오. 둘 다 욕심내면 원정대만 못 돌아옵니다.
+- `ece39def64d02b4bdb79c764::ko` (ko)
+  - 원문: 골딘: 정찰은 장부를 지키고, 급습은 장부를 채웁니다. 어느 쪽이든 결과는 오늘 방어에 남습니다.
+  - 아르곤: 골딘: 정찰은 장부를 지키고, 급습은 장부를 채우죠. 대신 계산서는 오늘 방어전으로 날아옵니다.
+
+### data/campaign_days.json#/day_16/result_lines
+
+- `b8f62c1667c2a5288ecbf458::ko` (ko)
+  - 원문: 3장 시작: 보급로 원정 선택이 실제 방어 구성에 반영됐다. (chapter_three_supply_route)
+  - 아르곤: 3장 시작: 보급로 원정 선택이 실제 방어 구성에 반영됐다. (chapter_three_supply_route)
+- `7bff48c27acbd24a0ced8b64::ko` (ko)
+  - 원문: 소마왕성 가동: Stage 02 방 외형과 보급로 작전이 함께 적용됐다. (stage_two_visual_active)
+  - 아르곤: 소마왕성 가동: Stage 02 방 외형과 보급로 작전이 함께 적용됐다. (stage_two_visual_active)
+- `3장 시작: 보급로 원정 선택이 실제 방어 구성에 반영됐다. (chapter_three_supply_route)` (en)
+  - 원문: Chapter 3 begins: The supply route expedition choice changed the actual defense lineup. (chapter_three_supply_route)
+  - 아르곤: Chapter 3 begins: The supply route expedition choice changed the actual defense lineup. (chapter_three_supply_route)

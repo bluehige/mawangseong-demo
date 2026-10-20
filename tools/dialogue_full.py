@@ -375,6 +375,10 @@ def run():
     groups=collections.defaultdict(list)
     for row in manifest:
         if not row.get('duplicate_of'):groups[(row['chapter'],row['scene'])].append(row)
+    for chapter in dict.fromkeys(r['chapter'] for r in manifest):
+        chapter_rows=[r for r in manifest if r['chapter']==chapter]
+        if chapter not in ev['chapters'] and all(r['output_key'] in selected for r in chapter_rows):
+            apply_chapter(chapter,manifest,selected,ev)
     schema={'type':'object','properties':{'lines':{'type':'array','items':{'type':'object','properties':{'key':{'type':'string'},'text':{'type':'string'}},'required':['key','text'],'additionalProperties':False}}},'required':['lines'],'additionalProperties':False}
     template,good=frozen_template()
     def build_payload(scene,rows,requested,feedback):
@@ -556,6 +560,12 @@ def repair_runtime():
     for v in metrics['violations']:
         locale=v['case'].split('|')[1];row=by_uid.get(v['source']+'|'+v['pointer']+'|'+locale)
         if row:keys[row['output_key']]='0121b rendered overflow: '+v['reason']
+    for row in manifest:
+        if row['output_key'] in keys and row.get('duplicate_of'):
+            keys.setdefault(row['duplicate_of'],keys[row['output_key']])
+    for row in manifest:
+        if row.get('duplicate_of') in keys:
+            keys.setdefault(row['output_key'],keys[row['duplicate_of']])
     affected=[]
     for row in manifest:
         if row['output_key'] not in keys:continue
