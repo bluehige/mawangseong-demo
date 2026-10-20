@@ -31,7 +31,13 @@ func run()->void:
 			check(is_equal_approx(actor.sprite.material.get_shader_parameter("redraw_saturation"),.87 if id=="slime" else 1.0),id+" live harmony retains redraw saturation")
 			harmony.set_enabled(false)
 			check((actor.sprite.material is ShaderMaterial) if id=="slime" else actor.sprite.material==null,id+" harmony off restores native material")
+			if id=="slime":
+				harmony.set_enabled(true)
+				actor.unit_visual_profile={};actor.sprite.material=null
+				harmony._process(0)
+				check(is_equal_approx(actor.sprite.material.get_shader_parameter("redraw_saturation"),1.0),"same-species body change clears redraw saturation")
 			harmony.free()
+			actor._configure_combat_sprite(document.units[id].source_path)
 		var simulation: Array=[actor.hp,actor.atk,actor.def,actor.attack_interval,actor.attack_range,actor.position]
 		for direction in ["SE","NE"]:
 			var suffix: String="" if direction=="SE" else "_ne"

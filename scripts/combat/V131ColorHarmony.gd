@@ -84,6 +84,7 @@ func _process(_delta: float) -> void:
 		# Live body changes rebuild native materials; retain the new one for rollback.
 		if unit.sprite.material!=row.material:
 			row.original = unit.sprite.material; unit.sprite.material = row.material
+			row.material.set_shader_parameter("redraw_saturation",float(unit.unit_visual_profile.get("saturation",1.0)))
 		var frame: Texture2D = unit.sprite.sprite_frames.get_frame_texture(unit.sprite.animation,unit.sprite.frame)
 		var uv := Rect2(0,0,1,1)
 		var source: Texture2D = frame
