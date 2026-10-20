@@ -2,7 +2,7 @@
 
 **사용자 확인 대기.**
 
-처리 318/10508개, 장 묶음 적용 3개. Codex 대사 작성·수정 0자.
+처리 444/10508개, 장 묶음 적용 4개. Codex 대사 작성·수정 0자.
 0160d 지침·좋은 예/나쁜 예·캐릭터 성격표를 그대로 사용했다. 파일럿 동결 원문을 기준으로 아르곤 응답 문자열을 직접 적용한다.
 
 ## 1. 메타데이터
@@ -22,12 +22,12 @@
 
 | 언어 | 대상 | 처리 | 변경 | 원문 유지 | 변경률 |
 |---|---:|---:|---:|---:|---:|
-| ko | 3508 | 106 | 23 | 83 | 21.7% |
-| en | 3500 | 106 | 28 | 78 | 26.42% |
-| zh_CN | 3500 | 106 | 37 | 69 | 34.91% |
+| ko | 3508 | 148 | 27 | 121 | 18.24% |
+| en | 3500 | 148 | 29 | 119 | 19.59% |
+| zh_CN | 3500 | 148 | 45 | 103 | 30.41% |
 
-- 호출 40회 / 입력 864,190 / 출력 26,269 / thinking 0 토큰.
-- 추정 비용 $1.991070. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
+- 호출 46회 / 입력 1,050,464 / 출력 34,872 / thinking 0 토큰.
+- 추정 비용 $2.449648. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
 
 ## 4. 변경 파일
 
@@ -57,7 +57,7 @@
 
 ## 8. 다음 작업
 
-남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY04, DAY05, DAY06, DAY07, DAY08, DAY09, DAY10, DAY11, DAY12, DAY13, DAY14, DAY15, DAY16, DAY17, DAY18, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
+남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY05, DAY06, DAY07, DAY08, DAY09, DAY10, DAY11, DAY12, DAY13, DAY14, DAY15, DAY16, DAY17, DAY18, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
 전체 적용 후 0121b 3언어×해상도×배율, 대화 소유권·DAY1~30 headless, 실제 EXE 6장 확인.
 헤드의 별도 병합 지시 전까지 사용자 확인 대기.
 
@@ -355,3 +355,51 @@
 - `STORY_D03_RESULT_WIN_003` (ko)
   - 원문: 싫어. ‘작지만 유난히 시끄러운 마왕성’으로 할 거다.
   - 아르곤: 싫어. ‘작지만 유난히 시끄러운 마왕성’으로 할 거다.
+
+### STORY_D04_DEFENSE_ARRIVAL
+
+- `STORY_D04_DEFENSE_ARRIVAL_001` (ko)
+  - 원문: 표지판대로 왔는데 마을이 왜 가시 복도부터 시작하죠?
+  - 아르곤: 표지판대로 왔는데 마을이 왜 가시 복도부터 시작하죠?
+- `STORY_D04_DEFENSE_ARRIVAL_002` (ko)
+  - 원문: 우리 교통 정책의 첫 이용객이군. 만족도 조사는 전투 뒤에 받겠다!
+  - 아르곤: 우리 교통 정책의 첫 이용객이군. 만족도 조사는 전투 뒤에 받겠다!
+- `STORY_D04_DEFENSE_ARRIVAL_001` (en)
+  - 원문: I followed the sign. Why does the village start with a Spike Corridor?
+  - 아르곤: I followed the sign. Why does the village start with a Spike Corridor?
+
+### STORY_D04_MANAGEMENT_ENTRY
+
+- `STORY_D04_MANAGEMENT_ENTRY_001` (ko)
+  - 원문: 레온을 물리친 소문이 퍼지고 있습니다. 이제 기다리기만 해서는 악명이 천천히 오릅니다.
+  - 아르곤: 레온을 물리친 소문이 퍼지고 있습니다. 다만 가만히 기다려선 악명이 더디게 오릅니다.
+- `STORY_D04_MANAGEMENT_ENTRY_002` (ko)
+  - 원문: 그럼 우리가 찾아가는 건가? 드디어 침공이라는 단어를 쓸 때군.
+  - 아르곤: 그럼 우리가 쳐들어가는 건가? 드디어 침공이란 말을 써 보는군!
+- `STORY_D04_MANAGEMENT_ENTRY_003` (ko)
+  - 원문: 첫 목표는 마을 외곽 표지판입니다.
+  - 아르곤: 첫 목표는 마을 외곽 표지판입니다.
+
+### STORY_D04_RAID_RESOLUTION
+
+- `STORY_D04_RAID_RESOLUTION_001` (ko)
+  - 원문: 주변에 마을 사람은 없습니다. 지금 돌리면 아무도 모릅니다.
+  - 아르곤: 주변에 마을 사람은 없습니다. 지금 돌리면 아무도 모릅니다.
+- `STORY_D04_RAID_RESOLUTION_002` (ko)
+  - 원문: 왼쪽으로 조금만. 너무 돌리면 우리도 집에 못 돌아간다.
+  - 아르곤: 왼쪽으로 조금만. 너무 돌리면 우리도 집에 못 돌아간다.
+- `STORY_D04_RAID_RESOLUTION_011` (ko)
+  - 원문: 훌륭하다. 오늘부터 우리 성의 편의시설은 인구 0명, 왕좌 1개다!
+  - 아르곤: 훌륭하다. 오늘부터 우리 성의 편의시설은 인구 0명, 왕좌 1개다!
+
+### STORY_D04_RAID_ROSTER
+
+- `STORY_D04_RAID_ROSTER_001` (ko)
+  - 원문: 목표는 파괴가 아니라 방향을 살짝 돌리는 겁니다. 탐험가가 우리 성 쪽으로 길을 잘못 들게 만드십시오.
+  - 아르곤: 목표는 파괴가 아니라 방향을 살짝 돌리는 겁니다. 탐험가가 우리 성 쪽으로 길을 잘못 들게 만드십시오.
+- `STORY_D04_RAID_ROSTER_002` (ko)
+  - 원문: 내 첫 원정이 나무판자와의 싸움이라니.
+  - 아르곤: 내 첫 원정이 나무판자와의 싸움이라니.
+- `STORY_D04_RAID_ROSTER_011` (ko)
+  - 원문: 돌리는 것까지만. 표지판 이사는 다음 원정이다.
+  - 아르곤: 돌리는 것까지만. 표지판 이사는 다음 원정이다.
