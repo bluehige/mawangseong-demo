@@ -67,7 +67,7 @@
 | 실제 혼전 GIF | 각60프레임960×540, 실제 캡처 시각을 GIF 간격에 반영 | [전](../../tmp/v131_feel/stage2/before.gif) / [후](../../tmp/v131_feel/stage2/after.gif) |
 | 실제 EXE 추가 장면 | 48개 부하·크기/밝기 축소·down2프레임·적 페이드/아군 몸체 유지 PASS | [사망/다운](../../tmp/v131_feel/stage2/death-and-down.png), `effect-stress.json`, `visual-checks.json` |
 | Python 구문·`git diff --check` | PASS | `py_compile` 및 Git 검사 |
-| 정책 | `tools/ci/ValidateRepositoryPolicy.ps1 -BaseRef codex/v130-final -HeadRef codex/v131`로 최종 문서 커밋 후 확인 | `tmp/v131_feel/stage2/policy.log` |
+| 정책 | `tools/ci/ValidateRepositoryPolicy.ps1 -BaseRef codex/v130-final -HeadRef codex/v131` **PASS·출처 오류0**, 최초 종료 문서 커밋에서208 final files/20 commits 검사 | `tmp/v131_feel/stage2/policy.log` |
 | 전체 회귀/전체 플레이/별도 전체 검수 | **NOT_REQUESTED**, 미실행 | 관련 범위만 실행 |
 
 ### 실제 FPS
@@ -117,7 +117,7 @@ RTX3060Ti / Vulkan Forward+ / 내부1920×1080 / 창900×506, 카메라 중심 `
 ## 9. 작업 트리 상태
 
 - 시작 clean, 기존 변경 없음. 제품52경로는 영어 로컬 커밋 `8aeedd12`에 고정했다.
-- 본 인계와 CURRENT를 별도 영어 문서 커밋하고 최종 clean을 확인한다. push/fetch/PR/태그/main 조작 없음.
+- 본 인계/CURRENT 최초 문서 커밋 `dfbbe72e`, 정책 PASS 기록 후속 문서 커밋은 `git log -1`로 식별한다. 최초 문서 커밋 후 clean/Godot0 확인. 이후 제품 변경 없음. push/fetch/PR/태그/main 조작 없음.
 - 사용자 세이브를 읽거나 수정하지 않았고 모든 APPDATA/LOCALAPPDATA는 `tmp/v131_feel/stage2/profiles/` 하위다. `MAWANG_DISABLE_STEAM=1` 유지.
 - 산출물: `tmp/v131_feel/stage2/`의 두 GIF·접촉 시트·원시JSON·로그·QA EXE/복사본. 원본 생성 도구 경로는 `generated.json`에 보관하고 원본 자체/프롬프트는 저장소에 복사해 커밋했다.
 - 직접 이미지 열람6회(Computer Use4·접촉 시트1·사망 캡처1), 모두 최대960px. Godot/EXE는 직렬1개, 종료0개다.
