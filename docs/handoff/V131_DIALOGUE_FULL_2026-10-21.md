@@ -2,7 +2,7 @@
 
 **사용자 확인 대기.**
 
-처리 3868/10508개, 장 묶음 적용 25개. Codex 대사 작성·수정 0자.
+처리 3868/11076개, 장 묶음 적용 25개. Codex 대사 작성·수정 0자.
 0160d 지침·좋은 예/나쁜 예·캐릭터 성격표를 그대로 사용했다. 파일럿 동결 원문을 기준으로 아르곤 응답 문자열을 직접 적용한다.
 
 ## 1. 메타데이터
@@ -22,9 +22,9 @@
 
 | 언어 | 대상 | 처리 | 변경 | 원문 유지 | 변경률 |
 |---|---:|---:|---:|---:|---:|
-| ko | 3508 | 1292 | 156 | 1136 | 12.07% |
-| en | 3500 | 1288 | 185 | 1103 | 14.36% |
-| zh_CN | 3500 | 1288 | 193 | 1095 | 14.98% |
+| ko | 3710 | 1292 | 156 | 1136 | 12.07% |
+| en | 3683 | 1288 | 185 | 1103 | 14.36% |
+| zh_CN | 3683 | 1288 | 193 | 1095 | 14.98% |
 
 - 호출 316회 / 입력 7,499,334 / 출력 259,958 / thinking 0 토큰.
 - 추정 비용 $17.598248. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
@@ -42,7 +42,12 @@
 기계 검사 실패는 이유와 함께 최대 2회 재요청하고, 최종 실패 줄은 동결 원문을 유지한다. 응답 문자열의 UTF-8 SHA-256을 직접 대조한다.
 
 ```json
-{}
+{
+  "lookup_aliases": {
+    "added": 30,
+    "collisions": 0
+  }
+}
 ```
 
 - Review task ID: NOT_REQUESTED
@@ -57,7 +62,7 @@
 
 ## 8. 다음 작업
 
-남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
+남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, SUPPLEMENT_DAY05, SUPPLEMENT_DAY06, SUPPLEMENT_DAY07, SUPPLEMENT_DAY08, SUPPLEMENT_DAY09, SUPPLEMENT_DAY10, SUPPLEMENT_DAY11, SUPPLEMENT_DAY12, SUPPLEMENT_DAY13, SUPPLEMENT_DAY14, SUPPLEMENT_DAY15, SUPPLEMENT_DAY16, SUPPLEMENT_DAY17, SUPPLEMENT_DAY18, SUPPLEMENT_DAY19, SUPPLEMENT_DAY20, SUPPLEMENT_DAY21, SUPPLEMENT_DAY22, SUPPLEMENT_DAY23, SUPPLEMENT_DAY24, SUPPLEMENT_DAY25, SUPPLEMENT_DAY26, SUPPLEMENT_DAY27, SUPPLEMENT_DAY28, SUPPLEMENT_DAY29, SUPPLEMENT_DAY30, SUPPLEMENT_EXTRA_ApprovedPlacementView, SUPPLEMENT_EXTRA_MonsterWorkspaceUI, SUPPLEMENT_EXTRA_ResultWorkspaceUI, SUPPLEMENT_EXTRA_council_endings, SUPPLEMENT_EXTRA_duo_events_new, SUPPLEMENT_EXTRA_ending_rules, SUPPLEMENT_EXTRA_endings, SUPPLEMENT_EXTRA_front_operations, SUPPLEMENT_EXTRA_fronts, SUPPLEMENT_EXTRA_join_scenes, SUPPLEMENT_EXTRA_raid_missions, SUPPLEMENT_EXTRA_update2_seeded_campaign, SUPPLEMENT_EXTRA_v122_stage10_ui, SUPPLEMENT_EXTRA_v130r_map_ui, SUPPLEMENT_TUTORIAL, TUTORIAL.
 전체 적용 후 0121b 3언어×해상도×배율, 대화 소유권·DAY1~30 headless, 실제 EXE 6장 확인.
 헤드의 별도 병합 지시 전까지 사용자 확인 대기.
 

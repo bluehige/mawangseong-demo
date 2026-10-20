@@ -5376,7 +5376,22 @@
     "확장": "Expansion",
     "임시 배치": "Temporary placement",
     "확장 배치": "Expansion placement",
-    "이전 회차 기록": "Historical run record"
+    "이전 회차 기록": "Historical run record",
+    "골딘: Stage 02 성 심사엔 금화 720, 악명 720을 보유해야 합니다. 안 쓰지만 보물을 털리면 자격부터 흔들립니다.": "Goldin: Stage 02 review needs 720 gold and 720 Infamy on hand. Nothing is spent, but lost treasure can still sink our eligibility.",
+    "골딘: 금화 90, 마력 30이면 시설 딱 하나는 강화할 수 있습니다.": "Goldin: With 90 gold and 30 mana, our budget covers just one upgrade.",
+    "골딘: 느린 적이라고 방치하면 수리비는 빠르게 불어납니다. 감시초소와 가시복도를 권합니다.": "Goldin: Ignore a slow enemy, and your repair bill keeps growing. I recommend Watch Posts and Spike Corridors.",
+    "골딘: 정찰은 장부를 지키고, 급습은 장부를 채우죠. 대신 계산서는 오늘 방어전으로 날아옵니다.": "Goldin: Scouting protects the ledger. Raiding fills it. Either way, we settle the bill in tonight's defense.",
+    "로로: 셀렌이 흘린 지도에 왕국 보급로가 두 갈래로 나와 있습니다. 한쪽만 찔러도 오늘 밤 바로 답장이 올 겁니다.": "Rolo: Selen's dropped map shows two royal supply routes. Poke either one, and they'll answer tonight.",
+    "바티: 같은 역할을 겹쳐도 되지만, 오늘 침입은 왕좌·시설·보물실을 차례로 노립니다.": "Bati: You may double up on roles, but today's invasion hits the Throne, facilities, and Treasury in turn.",
+    "바티: 도둑 둘은 따로 옵니다. 첫 예고편부터 막고 추격 병력을 다시 보십시오.": "Bati: The two thieves won't arrive together. Stop the first preview, then recheck your pursuit troops.",
+    "바티: 두 번째 승급은 아직 보류입니다. 자료도 없이 문어발 승급을 열면 전선부터 꼬입니다.": "Bati: The second promotion stays on hold. Handing out promotions without data will only scramble our front line.",
+    "바티: 무난한 건 병영이고, 도둑 잡기엔 감시 초소, 오래 버티려면 회복 둥지가 딱입니다.": "Bati: Barracks are the safest bet, Watch Posts catch thieves fast, and Recovery Nests are built for long fights.",
+    "바티: 안전하게 정찰할지, 보상을 노리고 창고를 칠지 하나만 고르십시오. 둘 다 욕심내면 원정대만 못 돌아옵니다.": "Bati: Pick one: scout safely, or raid the warehouse for loot. Reach for both, and the expedition won't walk back.",
+    "바티: 오늘만 넘기면 1장은 끝납니다. 단, 전쟁 소문은 이제 막 퍼졌을 뿐이죠.": "Bati: Get through today, and Chapter 1 is settled. Though word of this war is only just getting out.",
+    "바티: 오늘은 길 잃은 탐험가가 많습니다. 배치를 손보고 다음 원정도 준비하십시오.": "Bati: Today's intruders are mostly lost explorers. Adjust your placements and prepare the next expedition.",
+    "바티: 오늘은 성을 고치는 날이 아니라 심사 자원을 모으는 날입니다. 진짜 전환은 내일 셀렌의 점검을 통과한 직후고요.": "Bati: Today is for meeting the required holdings, not rebuilding the castle. The real upgrade comes right after we pass Selen's inspection tomorrow.",
+    "바티: 왕국이 어제 승급 기록을 봤습니다. 오늘은 느리고 단단한 방패병으로 전열을 오래 묶어 둘 겁니다.": "Bati: The kingdom read yesterday's promotion records. Today, slow, sturdy shieldbearers will stall our front line.",
+    "푸딩: 한 명 더 커져도 돼? 그럼 누가 앞을 막고 누가 달려갈지 먼저 정하자.": "Pudding: One more of us can grow? Then let's decide who stands in front and who does the running."
   },
   "supplemental_messages": {
     "발견": "Discovered",

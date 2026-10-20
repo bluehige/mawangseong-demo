@@ -8,7 +8,7 @@
   "integrity_method": "SHA-256 of exact decoded JSON string UTF-8 bytes; no trim or normalization",
   "inventory_sha256": "b2027e354050aad5766ec3eec4224fc82b9db2a9135edfda4de1f213fe9a9b9a",
   "pilot3_sha256": "097dd2a5553c342056b8f9512ae4639970841fc715ec5fd2f1891558d0405f4a",
-  "frozen_manifest_sha256": "4cd717cb55927be0bb0adf2dd5618fa9af3d3c05989bd4478679db6a9a38e398",
+  "frozen_manifest_sha256": "efc7b53b94fc1b26107cfb2c59e5c7dc5c4f94e08a88af205d11ef7b7e6cce7a",
   "rules_0160d": "You alone author every dialogue string in this third pilot. Codex must copy your exact output without editing a single character.\nPriority 1 is naturalness: use what a native speaker would actually say aloud, with easy everyday vocabulary. Avoid translationese, report-like narration, unnatural abbreviations or compressed fragments merely to fit.\nPriority 2 is light wit arising from each character and the preceding reply: a natural retort or a small reversal that follows the conversation. No requirement to add a joke to every line. Do not maximize joke strength. Puns or homophones are allowed only when completely natural; prefer no pun when in doubt.\nThe supplied character_comedy file describes personalities; any old requirement in it for strong jokes, a new punchline in every line, or forced changes is superseded by the priorities above.\nThe old Argon draft is a GOOD tonal reference. The editorial examples are BAD because of forced wordplay. Do not imitate or repeat the rejected phrases. You may keep any original unchanged if it already reads naturally. An unchanged original is a successful answer, not a failure.\nRead the entire scene before writing and judge the whole exchange aloud, not isolated sentences. Preserve who says what, honorifics, facts, quantities, story logic, intended actions, relationships, and jokes that already work. Never invent lore or lose a fact to shorten a line.\nEnglish must sound like native spoken English; Simplified Chinese must sound like native spoken Chinese. Work from each language's own original and the full scene. Do not literally translate Korean puns. Preserve meaning alignment across languages.\nReturn exactly one version for every requested key, in requested order. No A/B, commentary, or reasoning. The only output is JSON {\"lines\":[{\"key\":...,\"text\":...}]}.\nHard constraints: each string's Unicode codepoint count, including spaces and punctuation, must be <= its OWN frozen original. Preserve all numbers, placeholders, tags, escape sequences, newlines, and immutable names exactly. No padding or manual line breaks. Use originals as a safe fallback. Self-check naturalness, meaning and lengths before returning.\nOn retries, the feedback lists mechanical failures only; write the whole requested scene again, keeping coherent replies. You may keep already passing strings unchanged. Never sacrifice naturalness to introduce stronger jokes.\n",
   "character_comedy": "# v1.3.1 캐릭터 개그 성격표 — 파일럿 2차\n\n2026-10-20 / WORKSTREAM_ID: V131-DIALOGUE-GAG-PILOT\n\n기존 대사에서 관찰한 반응 패턴이다. 새 설정을 추가하는 인물 기획서가 아니다.\n개그 비트는 기대를 세운 뒤 짧게 뒤집어 웃음을 만드는 한 박자를 뜻한다.\n이름 있는 화자 33명과 내레이션, 이름 없는 배역·집단·전언을 아래에 모두 정리했다.\n사용자가 부른 '고브'의 현재 한국어 표기는 **곱**이다. 게임 고유명은 바꾸지 않는다.\n\n근거: `data/story/v122_main/day_01.json`~`day_30.json`,\n`data/v130r/story/{join_scenes,bond_scenes,duo_scenes,barks,day_overlays}.json`,\n`data/v130r/story/speaker_registry.json`, `data/localization/story_en.json`의 화자 목록.\n아래 근거 ID는 해당 원문 또는 현재 1차 적용 대사를 가리킨다.\n\n## 주요 인물\n\n- 마왕 / CHR_DARKLORD_PLAYER\n  - 허세를 먼저 선언하고 누수·돈·망토 때문에 자기 말을 수습한다.\n  - 창피한 사실에 '연출', '기밀' 같은 거창한 이름을 붙인다.\n  - 세 번 힘주어 나열한 뒤 마지막을 생계·체면 걱정으로 낮춘다.\n  - 근거: STORY_D01_MANAGEMENT_ENTRY_004·008, STORY_D02_MANAGEMENT_ENTRY_004.\n\n- 바티 / CHR_BATI\n  - 마왕의 비유를 실제 누수·안전 문제로 받아 무표정하게 반박한다.\n  - 정중한 '마왕님'과 존댓말로 가장 아픈 사실만 짧게 말한다.\n  - 원인→결과를 쌓다가 끝에 권위·뒤통수 같은 신체적 현실을 붙인다.\n  - 근거: STORY_D01_MANAGEMENT_ENTRY_003·007, STORY_D01_PRECOMBAT_003.\n\n- 골딘 / CHR_GOLDIN\n  - 위엄·축하·공포까지 예산과 장부 항목으로 계산한다.\n  - 필요한 수량과 살 수 있는 수량의 차이로 허세를 꺾는다.\n  - 미납 고지서를 귀중품처럼 보관하며 정중하게 납부를 압박한다.\n  - 근거: STORY_D01_MANAGEMENT_ENTRY_005, STORY_D02_MANAGEMENT_ENTRY_001·005.\n\n- 곱(사용자 호칭: 고브) / CHR_GOB\n  - 명령의 비유를 글자 그대로 받아 '자리가 도망가면?' 하고 되묻는다.\n  - '앞? 뒤? 둘 다?' 식으로 짧은 질문을 쏟아낸다.\n  - 복잡한 전술을 주먹·손·말랑함 같은 감각으로 이해한다.\n  - 근거: STORY_D01_PRECOMBAT_005·008, STORY_D01_PLACEMENT_FRONT_001.\n\n- 핀 / CHR_PYNN\n  - 불과 위험을 요리·환영 선물·공연처럼 즐겁게 설명한다.\n  - '안전거리 확보' 뒤에 상대만 위험하면 된다는 낙천을 붙인다.\n  - 장난을 친 뒤 교환·환불·제한 같은 말로 능청스럽게 빠져나간다.\n  - 근거: STORY_D01_PLACEMENT_REAR_002, STORY_D01_PRECOMBAT_004, STORY_D01_COMBAT_TIME_03_002.\n\n- 푸딩 / CHR_PUDDING\n  - 자신을 '푸딩'이라 부르며 짧고 단순하게 자기 역할을 자랑한다.\n  - 길 막기→바람 막기→말 막기처럼 같은 동사를 엉뚱하게 늘린다.\n  - 말랑한 몸·튕김과 '우리 집' 애착을 연결한다. 먹거리 농담은 문맥이 있을 때만.\n  - 근거: STORY_D01_PRECOMBAT_002, STORY_D01_COMBAT_TIME_03_001, STORY_D01_RESULT_WIN_005.\n\n- 니아 / CHR_THIEF_NIA\n  - 도난을 개업 서비스·견적·방문 업무처럼 포장한다.\n  - 피해자의 대응에 점수를 매기며 당황한 표정까지 평가한다.\n  - 왕좌는 무겁고 보물은 가볍다는 식으로 범행을 실용적으로 설명한다.\n  - 근거: STORY_D02_MANAGEMENT_ENTRY_006·008, STORY_D02_COMBAT_TIME_01_001·02_002.\n\n- 밀로 / CHR_EXPLORER_MILO\n  - 위험한 동굴에도 예의 바른 방문 인사를 먼저 한다.\n  - 함정·화염을 독특한 환영식으로 해석했다가 조사서 제목부터 고친다.\n  - 표지판을 믿고 왔다는 억울함을 질문으로 터뜨린다.\n  - 근거: STORY_D01_COMBAT_TIME_01_001·02_002·04_001, STORY_D04_DEFENSE_ARRIVAL_001.\n\n- 레온 / CHR_HERO_LEON\n  - 정의·해방을 크게 외치다가 함정의 통증 앞에서 매뉴얼을 탓한다.\n  - 진지하게 외운 용사 문구와 실제 현장의 차이가 웃음이다.\n  - 후반 약속과 결전에서는 책임감이 성장한다. 그 장면을 허당으로 되돌리지 않는다.\n  - 근거: STORY_D03_PRECOMBAT_005, STORY_D03_COMBAT_BOSS_HP_75_003·50_002, STORY_D29_MANAGEMENT_131.\n\n- 로로 / CHR_ROLO\n  - 길 찾기와 길 잃게 하기를 같은 전문 업무처럼 자랑한다.\n  - 보고서에 적었으니 정식이라는 자기 인증을 한다.\n  - 하찮은 장비도 '못이 두 개나'처럼 수량을 붙여 과장한다.\n  - 근거: STORY_D04_MANAGEMENT_ENTRY_006·008, STORY_D04_RAID_ROSTER_003.\n\n- 아이리스 / CHR_INVESTIGATOR_IRIS\n  - 마왕의 허세를 관찰 기록 한 문장으로 확정한다.\n  - '길이 바뀐 게 아니라 당신이 틀렸다'처럼 변명의 주어를 바로잡는다.\n  - 분석은 정확하게, 놀림은 건조하게 한다. 바티의 생활 실무와 달리 조사·증거 중심.\n  - 근거: STORY_D09_PRECOMBAT_001·004·007.\n\n- 셀렌 / CHR_SELEN\n  - 악과 싸우기 전에 신원 확인·절차·비상구부터 확인한다.\n  - 마왕도 화재 때 대피해야 한다는 상식으로 장르의 위엄을 깬다.\n  - 목록을 읽다가 현실적인 한 항목을 마지막에 놓는다. 선택·전투 정보는 정확하게.\n  - 근거: STORY_D15_MANAGEMENT_001·003·005·007.\n\n- 로만 / CHR_ROMAN\n  - 칼보다 잘못된 양식의 피해를 심각하게 걱정한다.\n  - 불리한 행동을 '지휘 위치 유지' 같은 정확한 명칭으로 정정한다.\n  - 약속의 진정성도 장부를 들이밀며 확인한다. 골딘과 달리 보급·조직 책임 중심.\n  - 근거: STORY_D20_MANAGEMENT_010, STORY_D20_PRECOMBAT_007, STORY_D29_DECLARATION_ARMISTICE_005.\n\n## 동료 몬스터\n\n- 퐁당 / CHR_PONGDANG\n  - '~인데요'를 반복하며 연못 소유권을 양보하지 않는다.\n  - 전투·동맹을 반환 요구서·세입자·월세 협상으로 바꿔 말한다.\n  - 보호 선언을 들으면 망토로 자기 거실을 닦고 있다는 현실부터 지적한다.\n  - 근거: V130R_JOIN_RIVER_FROG_002·004·006·008.\n\n- 느릿 / CHR_NEURIT\n  - '저… 여기…'처럼 긴 간격을 두어 주변의 조급함과 대비한다.\n  - 느린 자신이 처음으로 빠르다고 말하는 작은 역전이 웃음이다.\n  - 집과 돌아갈 곳을 구분하는 외로움은 놀림거리로 삼지 않는다.\n  - 근거: V130R_JOIN_GLUE_SNAIL_002·005·008.\n\n- 벙벙 / CHR_BEONGBEONG\n  - 다리 지키기 40년 경력을 이력서처럼 힘주어 말한다.\n  - 금방 무너질 다리를 보고 오히려 자기 일자리를 발견한다.\n  - 눈물도 지정된 자리에서 흘리겠다는 과한 성실함을 보인다.\n  - 근거: V130R_JOIN_BRIDGE_TROLL_001·003·008.\n\n- 쉿 / CHR_SHH\n  - 남을 놀라게 한 뒤 자신이 더 조심스럽게 반응을 묻는다.\n  - 등 뒤 자리를 자기 자리로 삼는 수줍은 말장난을 한다.\n  - 컵 받아 주기 같은 생활 행동에도 '연습 뒤에'를 붙인다.\n  - 근거: V130R_JOIN_UNDER_BED_SHADOW_002·006·008.\n\n- 텅텅 / CHR_TEONGTEONG\n  - 정의의 용사처럼 등장했다가 곧 마왕에게 근무 시간을 묻는다.\n  - 배수 같은 허드렛일에도 '정의의'를 붙인다.\n  - 빈 갑옷이라는 몸의 특성과 거창한 자기소개를 대비한다.\n  - 근거: V130R_JOIN_HOLLOW_ARMOR_001·003·005·008.\n\n- 녹녹 / CHR_NOKNOK\n  - 양초 경력 200년을 내세우지만 물방울 하나에는 비명을 지른다.\n  - 선임 대우보다 지붕부터 달라는 현실적인 요구를 한다.\n  - 겁을 부인하다 '조금만요!' 하고 인정한다.\n  - 근거: V130R_JOIN_CANDLE_WISP_002·004·006, V130R_BOND_CANDLE_WISP_3_004.\n\n- 파파 / CHR_PAPA\n  - '주운 게 아니라 구조'라며 구조·안전 용어를 정확하게 고친다.\n  - 감사 인사보다 버팀목 설치부터 챙긴다.\n  - 남의 허세를 부실 공사 진단으로 받는다. 붕괴 경험 자체는 희화화하지 않는다.\n  - 근거: V130R_JOIN_MOLE_DIGGER_002·004·007.\n\n- 꼬깃 / CHR_KKOGIT\n  - 자신 있게 방향을 단정하고 끝에 '아마!'를 붙인다.\n  - 자기가 틀린 대신 동굴이 접힌다고 우긴다.\n  - 남의 길을 찾기 전에 자기 위치·오른쪽부터 헷갈린다.\n  - 근거: V130R_JOIN_CRUMPLED_MAP_002·005·008, V130R_FIRST_COMBAT_CRUMPLED_MAP_001.\n\n- 찍찍단 / CHR_JJIKJJIK\n  - '단결! 투쟁!' 뒤에 치즈·야근 수당 같은 요구를 붙인다.\n  - 셋이 한 칸에 살지만 대표와 발언권은 셋 몫이라 주장한다.\n  - 합의한 직후 별첨으로 소유권 주장을 남긴다.\n  - 근거: V130R_JOIN_RAT_UNION_001·004·006·008.\n\n- 누비 / CHR_NUBI\n  - 저주를 '다정하게' 하겠다는 다정함과 오싹함의 엇박자를 쓴다.\n  - 버려진 일을 새 가족을 만난 계기로 뒤집는다. 상처를 조롱하지 않는다.\n  - 현관에서 반 걸음 비키는 사소한 행동에도 진지하게 응한다.\n  - 근거: V130R_JOIN_CURSE_DOLL_002·005·008.\n\n- 실키 / CHR_SILKY\n  - 마왕의 망토와 위엄을 재단할 천처럼 현실적으로 다룬다.\n  - 다정한 말을 하면서 현관은 막지 말라고 생활 규칙을 붙인다.\n  - 실밥 수·치수·바닥에 끌리는 길이로 허세를 줄인다.\n  - 근거: V130R_JOIN_CURSE_DOLL_003·006, V130R_JOIN_SPIDER_TAILOR_001·003.\n\n- 모리 / CHR_MORI\n  - 누수 천장을 '아파서 물을 흘린다'고 돌봄의 언어로 이해한다.\n  - 위엄 옆의 습기를 버섯 심을 자리로 본다.\n  - 먹는 이야기보다 다친 동료 눕힐 자리부터 챙긴다.\n  - 근거: V130R_JOIN_SPORE_HEALER_002·004·006.\n\n- 돌콩 / CHR_DOLKONG\n  - 짧게 끊어 말하고 '콩'으로 마침표를 찍는다.\n  - 입장·전투·협상 모두 '선다/안 비킨다'로 일관한다.\n  - 막을 길과 식구가 다닐 길은 구분하는 의외의 세심함을 둔다.\n  - 근거: V130R_JOIN_STONE_SENTINEL_002·005·008.\n\n- 두둠 / CHR_DUDUM\n  - 등장·대답에 '둥!'을 넣고 생활 소음을 합주로 받는다.\n  - 양동이까지 단원으로 영입해 빈자리를 채운다.\n  - 웅장한 연주를 밥심·예산 사정으로 낮춘다.\n  - 근거: V130R_JOIN_WAR_DRUMMER_001·004·006, V130R_D12_MANAGEMENT_S1_001.\n\n- 루미 / CHR_LUMI\n  - 낭만적인 달 이야기를 길 찾기·귀가 방향으로 받는다.\n  - 과한 해결책에는 '지붕을 부수라는 뜻은 아니야' 하고 선을 긋는다.\n  - 장부의 숫자를 동전 대신 돌아온 식구의 발자국 수로 바꾼다.\n  - 근거: V130R_JOIN_MOON_TRACKER_001·004·008.\n\n- 미미 / CHR_MIMI\n  - 운반 물품으로 오해받으면 '물품 아니고 미미'라고 정정한다.\n  - '여기 놓으면 돼? 나를'처럼 목적어를 뒤늦게 밝힌다.\n  - 뚜껑·짐·보관이라는 몸의 성질로 소심한 거절을 한다.\n  - 근거: V130R_JOIN_MIMIC_PORTER_002·004, V130R_BARK_MIMIC_PORTER_DEPLOYED_001.\n\n- 베베 / CHR_BEBE\n  - 초대받기 전에 이미 들어와 문까지 닫았다고 말한다.\n  - 무서운 유령 행동을 청소·문단속 같은 집안일로 처리한다.\n  - 해골도 먼지로 버리지는 않겠다는 건조한 배려를 한다.\n  - 근거: V130R_JOIN_GHOST_HOUSEMAID_002·005·007.\n\n- 코코 / CHR_KOKO\n  - 집과 사람을 젖은 돌·불씨·걱정 같은 냄새로 기억한다.\n  - 뼈를 보면 먹거리로 여길 거라는 기대를 조용히 바로잡는다.\n  - 마왕까지 길을 잃을 수 있다고 보고 찾아오겠다고 한다.\n  - 근거: V130R_JOIN_GRAVEYARD_HOUND_001·005·007.\n\n- 톡톡 / CHR_TOKTOK\n  - 짧은 현장 진단 뒤에 '톡'을 찍는다.\n  - 예산 걱정을 들어도 흠집은 남는다고 현실만 지적한다.\n  - 자기 등과 식구 등을 받친다는 수리·보호의 중의성을 쓴다.\n  - 근거: V130R_JOIN_ARMORED_BEETLE_001·004·007.\n\n- 포포 / CHR_POPO\n  - 수령인·주소·직함을 빠르게 외쳐 일상을 우편 업무로 만든다.\n  - 격식이 올라가도 천장 물은 그대로라고 받아친다.\n  - 경고문은 접어도 내용은 작아지지 않는다고 글자 그대로 지적한다.\n  - 근거: V130R_JOIN_BAT_COURIER_001·003·008.\n\n- 내레이션 / NARRATOR\n  - 인물의 거창한 기대 바로 뒤에 천장 물방울 같은 물성을 놓는다.\n  - 요구서의 작은 글씨·봉투에 안 들어가는 직함처럼 사소한 뒷면을 보여 준다.\n  - 이름 없는 배역이 NARRATOR ID를 공유하므로 반드시 speaker_label도 확인한다.\n  - 근거: STORY_D01_MANAGEMENT_ENTRY_001, V130R_BOND_RIVER_FROG_1_001, V130R_BOND_BAT_COURIER_3_001.\n\n## 이름 없는 배역·집단·전언까지의 적용\n\n- 도둑 / 첫 도둑 / 두 번째 도둑 / 회수 도둑\n  - 범행도 경고문·동선 안내를 믿고 하다가 억울해한다.\n  - 금화가 아니라 명령서를 회수한다는 업무상의 우선순위를 끝에 밝힌다.\n  - 근거: STORY_D11_COMBAT_02_002, STORY_D17_COMBAT_01_003·03_003, STORY_D19_COMBAT_02_003.\n- 방패병 / 방패병A\n  - 짧은 구호와 전열 명령으로 주변의 수다와 대비한다.\n  - 방패 뒤의 '기록 시간'을 지킨다는 의외의 목적을 살린다. 새 실수는 발명하지 않는다.\n  - 근거: STORY_D13_PRECOMBAT_011, STORY_D14_COMBAT_01_001, STORY_D30_COMBAT_03_003.\n- 공병\n  - 시설 가동·정지 여부만 보고 다음 업무로 옮긴다.\n  - 적의 위엄보다 '이미 멈춘 방'에 관심 없다는 무심함을 쓴다. 파괴 목표는 바꾸지 않는다.\n  - 근거: STORY_D20_COMBAT_01_002·02_002.\n- 탐험가 / 탐험가A / 탐험가B\n  - 전진 구호 뒤에 지도와 현장의 불일치로 당황한다.\n  - '비어 있다더니' 같은 짧은 항의로 마왕성의 과장된 안내를 되받는다.\n  - 근거: STORY_D25_COMBAT_01_002, STORY_D30_COMBAT_02_002·004.\n- 첫 승급자 / 두번째승급자 / 먼저승급한몬스터\n  - 첫 호칭과 갑작스러운 힘에 '정말 나야?' 하고 놀란다.\n  - 선배가 된 뒤에는 허세보다 자리 나누기를 보여 준다. 성장의 자책·결심은 개그로 지우지 않는다.\n  - 근거: STORY_D13_MANAGEMENT_008, STORY_D23_PRECOMBAT_009·010.\n- 나머지몬스터 / 남은 몬스터들\n  - 주연의 멋있는 표정을 단체로 놀린다.\n  - 축하 뒤에 '정리부터 도와'라며 일상으로 끌어내린다.\n  - 근거: STORY_D23_PRECOMBAT_011, STORY_D23_RESULT_WIN_004. '남은 몬스터들'은 번역 화자 목록의 집단 별칭.\n- 성채심장\n  - '쿵—' 같은 소리로 수다를 끊는 반응 자리다.\n  - 같은 소리를 받아들이는 주변 인물의 해석 차이로만 웃긴다. 새 대사를 붙이지 않는다.\n  - 근거: STORY_D27_RESULT_WIN_005, STORY_D30_PRECOMBAT_055.\n- 시스템\n  - 선택·자격·결과를 알리는 기능 화자다. 자체 농담과 말버릇을 만들지 않는다.\n  - 정확한 안내 뒤 인물이 반응하는 방식으로만 비트를 배치한다.\n  - 근거: STORY_D28_PRECOMBAT_007, STORY_D29_MANAGEMENT_124.\n- 로만의전언 / 로만의 답신: 로만의 양식·보급·장부 패턴을 잇는다. 병력·휴전 약속은 고정.\n- 셀렌의전언 / 셀렌의 답신: 셀렌의 점검표·순서 패턴을 잇는다. 민간 통로·조건은 고정.\n- 레온의전언 / 레온의답신 / 레온의 답신: 레온의 정식 용사·약속 패턴을 잇는다. 후반 진심은 유지.\n  - 세 전언 계열 모두 본인의 말투를 계승하고, 전달자라는 새 인물을 만들지 않는다.\n  - 근거: STORY_D29_MANAGEMENT_111·114·118·131·138, STORY_D29_DECLARATION_ARMISTICE_003~005.\n- '나레이션'은 내레이션의 번역 목록 별칭이며 같은 규칙을 쓴다.\n\n## 2차 다시 쓰기 규칙\n\n1. 장면별로 허세→현실 반박, 엉뚱한 해석, 앞말 재등장, 말끝 반전 중 두 가지 이상을 설계한다.\n2. A는 한 번의 가벼운 반전, B는 앞사람의 단어를 다음 사람이 받아 더 크게 뒤집는다. 동의어·어미·느낌표 교체만으로 완료 처리하지 않는다.\n3. 한 대사 안에 필요한 정보와 웃음의 도착점을 함께 둔다. 원문 문장 수는 고정하지 않는다.\n4. 보고서식 요약·설명조를 피하고 실제 입으로 말할 수 있게 쓴다. 실무 캐릭터의 장부·공문 농담은 유지하되 서술형 설명으로 늘이지 않는다.\n5. 스토리 사실·인물 관계·금액·수량·선택지와 결과·존대·고유명·변수는 유지한다. 농담을 위해 새 비용·의무·사건을 확정하지 않는다.\n6. 각 언어의 원문을 한도로 글자 수와 표시 폭을 모두 줄이거나 유지한다. 정보를 지워서 줄이지 않는다. 폭이 안 맞으면 펀치라인을 다시 설계한다.\n7. 영어는 짧은 받아치기·업무 용어의 엇박자·말끝 반전, 중국어는 구어의 대구·반문·생활 표현으로 쓴다. 한국어 문장을 그대로 번역하지 않는다.\n8. 후반 성장·소속감·상처·휴전 선택의 진심은 보존한다. 파일럿 A/B 선택 전에는 0160b 전체 적용과 게임 데이터 수정을 하지 않는다.\n",
   "glossary": {
@@ -56694,7 +56694,12 @@
       "at": "2026-10-21T01:17:53.456892+09:00"
     }
   ],
-  "checks": {},
+  "checks": {
+    "lookup_aliases": {
+      "added": 30,
+      "collisions": 0
+    }
+  },
   "pilot_first_pass_restored": {
     "at": "2026-10-21T00:27:38.251791+09:00",
     "records": 156,
@@ -60589,7 +60594,7 @@
   "cost_estimate_usd": 17.598248,
   "statistics": {
     "ko": {
-      "total": 3508,
+      "total": 3710,
       "processed": 1292,
       "changed": 156,
       "unchanged": 1136,
@@ -60597,7 +60602,7 @@
       "unchanged_percent": 87.93
     },
     "en": {
-      "total": 3500,
+      "total": 3683,
       "processed": 1288,
       "changed": 185,
       "unchanged": 1103,
@@ -60605,12 +60610,292 @@
       "unchanged_percent": 85.64
     },
     "zh_CN": {
-      "total": 3500,
+      "total": 3683,
       "processed": 1288,
       "changed": 193,
       "unchanged": 1095,
       "changed_percent": 14.98,
       "unchanged_percent": 85.02
     }
-  }
+  },
+  "scope_supplements": [
+    {
+      "at": "2026-10-21T01:21:07.736572+09:00",
+      "reason": "Inventory audit: generic /lines/ arrays and legacy event prose were missing from initial selector",
+      "added": 568,
+      "initial_manifest_sha256": "4cd717cb55927be0bb0adf2dd5618fa9af3d3c05989bd4478679db6a9a38e398"
+    }
+  ],
+  "lookup_aliases": [
+    {
+      "source": "data/localization/ui_en.json",
+      "parent": "/messages",
+      "original_lookup": "바티: 오늘은 길 잃은 탐험가 비중이 높습니다. 배치를 정비하고 다음 원정도 준비하십시오.",
+      "lookup": "바티: 오늘은 길 잃은 탐험가가 많습니다. 배치를 손보고 다음 원정도 준비하십시오.",
+      "text": "Bati: Today's intruders are mostly lost explorers. Adjust your placements and prepare the next expedition.",
+      "key": "692599eb65873be5a858dc36::en",
+      "sha256_utf8": "6a8575a4f0bd3c7441b337c828b7b7f56757ae16c4b1d21603d6f8605bdacaaa"
+    },
+    {
+      "source": "data/localization/ui_zh_cn.json",
+      "parent": "/messages",
+      "original_lookup": "바티: 오늘은 길 잃은 탐험가 비중이 높습니다. 배치를 정비하고 다음 원정도 준비하십시오.",
+      "lookup": "바티: 오늘은 길 잃은 탐험가가 많습니다. 배치를 손보고 다음 원정도 준비하십시오.",
+      "text": "巴蒂：今天迷路的探险者较多。请调整部署，并准备下一次远征。",
+      "key": "7339f9aff61405dad5d6f078::zh_CN",
+      "sha256_utf8": "b7e42fa41e7b30d415de2828418e870b976e832a92288755fc3702ee8538e3f5"
+    },
+    {
+      "source": "data/localization/ui_en.json",
+      "parent": "/messages",
+      "original_lookup": "골딘: 금화 90, 마력 30이면 시설 하나를 당장 강화할 수 있습니다.",
+      "lookup": "골딘: 금화 90, 마력 30이면 시설 딱 하나는 강화할 수 있습니다.",
+      "text": "Goldin: With 90 gold and 30 mana, our budget covers just one upgrade.",
+      "key": "48dd87ea6cb07d5e26324fe9::en",
+      "sha256_utf8": "7d77fa3c68b553f74f1fb20fd6db0c9902526d9fa4fbbdc2603a428830a7d3e5"
+    },
+    {
+      "source": "data/localization/ui_en.json",
+      "parent": "/messages",
+      "original_lookup": "바티: 병영은 가장 안정적이고, 감시 초소는 도둑 대응이 빠릅니다. 회복 둥지는 긴 전투에 맞습니다.",
+      "lookup": "바티: 무난한 건 병영이고, 도둑 잡기엔 감시 초소, 오래 버티려면 회복 둥지가 딱입니다.",
+      "text": "Bati: Barracks are the safest bet, Watch Posts catch thieves fast, and Recovery Nests are built for long fights.",
+      "key": "948b728759835f75c3c4559b::en",
+      "sha256_utf8": "613662c028de21fea6f4c954f3b3a4cfaba5857f4b8b7004f50d5f70dee2329b"
+    },
+    {
+      "source": "data/localization/ui_zh_cn.json",
+      "parent": "/messages",
+      "original_lookup": "골딘: 금화 90, 마력 30이면 시설 하나를 당장 강화할 수 있습니다.",
+      "lookup": "골딘: 금화 90, 마력 30이면 시설 딱 하나는 강화할 수 있습니다.",
+      "text": "戈尔丁：90金币、30魔力，预算刚好够强化一座。",
+      "key": "c5e0f59e643389d08aba105e::zh_CN",
+      "sha256_utf8": "847600722d0174d3bab952af1c6761b29b40a9e5adb634703ad47a630c76ea25"
+    },
+    {
+      "source": "data/localization/ui_zh_cn.json",
+      "parent": "/messages",
+      "original_lookup": "바티: 병영은 가장 안정적이고, 감시 초소는 도둑 대응이 빠릅니다. 회복 둥지는 긴 전투에 맞습니다.",
+      "lookup": "바티: 무난한 건 병영이고, 도둑 잡기엔 감시 초소, 오래 버티려면 회복 둥지가 딱입니다.",
+      "text": "巴蒂：求稳选兵营，抓盗贼选瞭望哨，打持久战就用恢复巢穴。",
+      "key": "91c2c7386f6e88f7f3a94f68::zh_CN",
+      "sha256_utf8": "79c01566a81ca3f8f2723e32ac6481fd0099285b858888f4119d9a8782594e87"
+    },
+    {
+      "source": "data/localization/ui_en.json",
+      "parent": "/messages",
+      "original_lookup": "바티: 오늘을 넘기면 1장은 정리됩니다. 단, 전쟁은 이제 막 알려졌을 뿐입니다.",
+      "lookup": "바티: 오늘만 넘기면 1장은 끝납니다. 단, 전쟁 소문은 이제 막 퍼졌을 뿐이죠.",
+      "text": "Bati: Get through today, and Chapter 1 is settled. Though word of this war is only just getting out.",
+      "key": "30e04941401c0e7ac1bffbbf::en",
+      "sha256_utf8": "9dfedc6ec579a4e4b2ccfbbd57e702480e2553d9739874ea6425df475b444890"
+    },
+    {
+      "source": "data/localization/ui_zh_cn.json",
+      "parent": "/messages",
+      "original_lookup": "바티: 오늘을 넘기면 1장은 정리됩니다. 단, 전쟁은 이제 막 알려졌을 뿐입니다.",
+      "lookup": "바티: 오늘만 넘기면 1장은 끝납니다. 단, 전쟁 소문은 이제 막 퍼졌을 뿐이죠.",
+      "text": "巴蒂：撑过今天，第1章就算完了。不过开战的消息才刚传出去。",
+      "key": "c9a12c86cbde773a9c0a8622::zh_CN",
+      "sha256_utf8": "da2a29ddbfc879a912c77c594a7c545d852aff6c869c55e61b5981f21b1f8269"
+    },
+    {
+      "source": "data/localization/ui_en.json",
+      "parent": "/messages",
+      "original_lookup": "골딘: 느린 적이라고 방치하면 수리비가 길게 늘어납니다. 감시초소와 가시복도 사용을 권합니다.",
+      "lookup": "골딘: 느린 적이라고 방치하면 수리비는 빠르게 불어납니다. 감시초소와 가시복도를 권합니다.",
+      "text": "Goldin: Ignore a slow enemy, and your repair bill keeps growing. I recommend Watch Posts and Spike Corridors.",
+      "key": "853ffd84c9b6febc1c5acbc9::en",
+      "sha256_utf8": "9f752920b878b4fb6fd45b7c5de8c1b18bb2c803b42429b1f62e4425d2d640a7"
+    },
+    {
+      "source": "data/localization/ui_en.json",
+      "parent": "/messages",
+      "original_lookup": "바티: 두 번째 승급은 아직 보류합니다. 자료가 부족한 상태에서 문어발 승급을 열면 전선 판단이 흐려집니다.",
+      "lookup": "바티: 두 번째 승급은 아직 보류입니다. 자료도 없이 문어발 승급을 열면 전선부터 꼬입니다.",
+      "text": "Bati: The second promotion stays on hold. Handing out promotions without data will only scramble our front line.",
+      "key": "69e28b5ba707832e21f699e1::en",
+      "sha256_utf8": "483729f704a227e952acbda5fa5051988492d1d539946a7b2aa01a7a98c2dcfe"
+    },
+    {
+      "source": "data/localization/ui_en.json",
+      "parent": "/messages",
+      "original_lookup": "바티: 왕국이 어제 승급 기록을 봤습니다. 오늘은 느리고 단단한 방패병을 붙여 전열을 오래 묶어둘 겁니다.",
+      "lookup": "바티: 왕국이 어제 승급 기록을 봤습니다. 오늘은 느리고 단단한 방패병으로 전열을 오래 묶어 둘 겁니다.",
+      "text": "Bati: The kingdom read yesterday's promotion records. Today, slow, sturdy shieldbearers will stall our front line.",
+      "key": "2db6bbc882980a29543d2c77::en",
+      "sha256_utf8": "17b83a26d8a16a0a8c241af692765c1b901a66c25df9d1693cb6bf4f411a45df"
+    },
+    {
+      "source": "data/localization/ui_zh_cn.json",
+      "parent": "/messages",
+      "original_lookup": "골딘: 느린 적이라고 방치하면 수리비가 길게 늘어납니다. 감시초소와 가시복도 사용을 권합니다.",
+      "lookup": "골딘: 느린 적이라고 방치하면 수리비는 빠르게 불어납니다. 감시초소와 가시복도를 권합니다.",
+      "text": "戈尔丁：别看敌人走得慢，放任不管维修费可涨得快。建议用瞭望哨和尖刺走廊。",
+      "key": "82887d74455e553f355030d6::zh_CN",
+      "sha256_utf8": "68fc76584efc5b775c4ce97b3c8ab3f77f63e631d942d34af840df7854345929"
+    },
+    {
+      "source": "data/localization/ui_zh_cn.json",
+      "parent": "/messages",
+      "original_lookup": "바티: 두 번째 승급은 아직 보류합니다. 자료가 부족한 상태에서 문어발 승급을 열면 전선 판단이 흐려집니다.",
+      "lookup": "바티: 두 번째 승급은 아직 보류입니다. 자료도 없이 문어발 승급을 열면 전선부터 꼬입니다.",
+      "text": "巴蒂：第二次晋升暂缓。没资料就到处乱升，前线判断会先乱套。",
+      "key": "9a0210fd71fe75cf7f3d012d::zh_CN",
+      "sha256_utf8": "fa6ae3dcc1bdaa93b378a61ff723499c717dcd1c115196df18078bab92110712"
+    },
+    {
+      "source": "data/localization/ui_zh_cn.json",
+      "parent": "/messages",
+      "original_lookup": "바티: 왕국이 어제 승급 기록을 봤습니다. 오늘은 느리고 단단한 방패병을 붙여 전열을 오래 묶어둘 겁니다.",
+      "lookup": "바티: 왕국이 어제 승급 기록을 봤습니다. 오늘은 느리고 단단한 방패병으로 전열을 오래 묶어 둘 겁니다.",
+      "text": "巴蒂：王国看了昨天的晋升记录。今天会派慢而结实的盾兵，死死拖住我们的前线。",
+      "key": "616ad4fdcdd05a2678362126::zh_CN",
+      "sha256_utf8": "2b80d4114714e565b01f0014fabe8fd75e05b068d67f4548e5b6a25d160baf5b"
+    },
+    {
+      "source": "data/localization/ui_en.json",
+      "parent": "/messages",
+      "original_lookup": "골딘: Stage 02 성 심사에는 금화 720, 악명 720을 보유해야 합니다. 지출은 없지만 보물 손실로 자격이 흔들릴 수 있습니다.",
+      "lookup": "골딘: Stage 02 성 심사엔 금화 720, 악명 720을 보유해야 합니다. 안 쓰지만 보물을 털리면 자격부터 흔들립니다.",
+      "text": "Goldin: Stage 02 review needs 720 gold and 720 Infamy on hand. Nothing is spent, but lost treasure can still sink our eligibility.",
+      "key": "bf56572a8fed855bccf784a1::en",
+      "sha256_utf8": "2e84892f10f89955a95b2f987ccf4c7eeecb2d1da74873209d767f0b37924fd2"
+    },
+    {
+      "source": "data/localization/ui_en.json",
+      "parent": "/messages",
+      "original_lookup": "바티: 오늘은 성을 바꾸는 날이 아니라 심사 필요 보유 자원을 맞추는 날입니다. 실제 전환은 내일 셀렌의 점검을 통과한 직후입니다.",
+      "lookup": "바티: 오늘은 성을 고치는 날이 아니라 심사 자원을 모으는 날입니다. 진짜 전환은 내일 셀렌의 점검을 통과한 직후고요.",
+      "text": "Bati: Today is for meeting the required holdings, not rebuilding the castle. The real upgrade comes right after we pass Selen's inspection tomorrow.",
+      "key": "60ce18a2a7c3a8ae74739bbc::en",
+      "sha256_utf8": "ce3e736b38a8350b187e321ba67262daea0553ec1126a9c7fc241c3ce04b6d9c"
+    },
+    {
+      "source": "data/localization/ui_zh_cn.json",
+      "parent": "/messages",
+      "original_lookup": "골딘: Stage 02 성 심사에는 금화 720, 악명 720을 보유해야 합니다. 지출은 없지만 보물 손실로 자격이 흔들릴 수 있습니다.",
+      "lookup": "골딘: Stage 02 성 심사엔 금화 720, 악명 720을 보유해야 합니다. 안 쓰지만 보물을 털리면 자격부터 흔들립니다.",
+      "text": "戈尔丁：第02阶段城堡审查得攒够720金币和720恶名。虽然不消耗，但丢了宝物资格可就悬了。",
+      "key": "23f865c30bf6dbe4209f0eff::zh_CN",
+      "sha256_utf8": "fff6409041f40d08df77bf9b6f225422066cbafb9a1ba8e5b969e297a145c9eb"
+    },
+    {
+      "source": "data/localization/ui_zh_cn.json",
+      "parent": "/messages",
+      "original_lookup": "바티: 오늘은 성을 바꾸는 날이 아니라 심사 필요 보유 자원을 맞추는 날입니다. 실제 전환은 내일 셀렌의 점검을 통과한 직후입니다.",
+      "lookup": "바티: 오늘은 성을 고치는 날이 아니라 심사 자원을 모으는 날입니다. 진짜 전환은 내일 셀렌의 점검을 통과한 직후고요.",
+      "text": "巴蒂：今天不是改建城堡，而是凑齐审查资源的日子。真正的切换得等明天过了瑟伦的检查再说。",
+      "key": "5366d30dac10e42787cc12b2::zh_CN",
+      "sha256_utf8": "2b0babda0a5ec8195b6db5a31dcff2291fc136785bd74d94d25ee305057fc9b7"
+    },
+    {
+      "source": "data/localization/ui_en.json",
+      "parent": "/messages",
+      "original_lookup": "골딘: 정찰은 장부를 지키고, 급습은 장부를 채웁니다. 어느 쪽이든 결과는 오늘 방어에 남습니다.",
+      "lookup": "골딘: 정찰은 장부를 지키고, 급습은 장부를 채우죠. 대신 계산서는 오늘 방어전으로 날아옵니다.",
+      "text": "Goldin: Scouting protects the ledger. Raiding fills it. Either way, we settle the bill in tonight's defense.",
+      "key": "e14ca69c66b08122dc96d96f::en",
+      "sha256_utf8": "cbc1d3d72c265ea1aa0c234eb74d7b590734af9ed791a45098b316a9030c403b"
+    },
+    {
+      "source": "data/localization/ui_en.json",
+      "parent": "/messages",
+      "original_lookup": "로로: 셀렌이 떨어뜨린 지도에 왕국 보급로가 두 갈래로 표시돼 있습니다. 한쪽만 건드려도 오늘 밤 바로 반응이 올 겁니다.",
+      "lookup": "로로: 셀렌이 흘린 지도에 왕국 보급로가 두 갈래로 나와 있습니다. 한쪽만 찔러도 오늘 밤 바로 답장이 올 겁니다.",
+      "text": "Rolo: Selen's dropped map shows two royal supply routes. Poke either one, and they'll answer tonight.",
+      "key": "20c32be15e17717a3714be5a::en",
+      "sha256_utf8": "11850250cf3de9e9f09403b71935a1353c57e4b571071419c5fdc57579177a29"
+    },
+    {
+      "source": "data/localization/ui_en.json",
+      "parent": "/messages",
+      "original_lookup": "바티: 안전하게 정찰할지, 보상을 노리고 창고를 칠지 하나만 고르십시오. 둘 다 챙기려다간 원정대가 돌아오지 못합니다.",
+      "lookup": "바티: 안전하게 정찰할지, 보상을 노리고 창고를 칠지 하나만 고르십시오. 둘 다 욕심내면 원정대만 못 돌아옵니다.",
+      "text": "Bati: Pick one: scout safely, or raid the warehouse for loot. Reach for both, and the expedition won't walk back.",
+      "key": "29ef5f2fad4ca590217fc2fa::en",
+      "sha256_utf8": "67dafc331a93950cba6810d484a4830853c05cecf346b69782a37c3e8f01be2e"
+    },
+    {
+      "source": "data/localization/ui_zh_cn.json",
+      "parent": "/messages",
+      "original_lookup": "골딘: 정찰은 장부를 지키고, 급습은 장부를 채웁니다. 어느 쪽이든 결과는 오늘 방어에 남습니다.",
+      "lookup": "골딘: 정찰은 장부를 지키고, 급습은 장부를 채우죠. 대신 계산서는 오늘 방어전으로 날아옵니다.",
+      "text": "戈尔丁：侦察保账本，突袭填账本。选哪边都得在今天的防御战里结账。",
+      "key": "7ae12d44dd5f620307da2a2f::zh_CN",
+      "sha256_utf8": "362f1258933e74c24882cdcebd3611df3534922f1c6969406932491fecfaea40"
+    },
+    {
+      "source": "data/localization/ui_zh_cn.json",
+      "parent": "/messages",
+      "original_lookup": "로로: 셀렌이 떨어뜨린 지도에 왕국 보급로가 두 갈래로 표시돼 있습니다. 한쪽만 건드려도 오늘 밤 바로 반응이 올 겁니다.",
+      "lookup": "로로: 셀렌이 흘린 지도에 왕국 보급로가 두 갈래로 나와 있습니다. 한쪽만 찔러도 오늘 밤 바로 답장이 올 겁니다.",
+      "text": "罗罗：瑟伦掉的地图上标着两条王国补给线。随便戳一条，今晚准有回礼。",
+      "key": "65edccd6c5f3dc2d81ba0d88::zh_CN",
+      "sha256_utf8": "7467a27cee7d889901a5db8d240287344e2a24a68532d5af4992b7882e6c654f"
+    },
+    {
+      "source": "data/localization/ui_zh_cn.json",
+      "parent": "/messages",
+      "original_lookup": "바티: 안전하게 정찰할지, 보상을 노리고 창고를 칠지 하나만 고르십시오. 둘 다 챙기려다간 원정대가 돌아오지 못합니다.",
+      "lookup": "바티: 안전하게 정찰할지, 보상을 노리고 창고를 칠지 하나만 고르십시오. 둘 다 욕심내면 원정대만 못 돌아옵니다.",
+      "text": "巴蒂：安全侦察，还是抢仓库拿奖励，请只选一个。两头都贪，远征队就回不来了。",
+      "key": "1ef13ae66555aa92db48da35::zh_CN",
+      "sha256_utf8": "2f6474c69e79b9664c6f176028729720cdd25b84c8c61ceaede34ec85a35aa1c"
+    },
+    {
+      "source": "data/localization/ui_en.json",
+      "parent": "/messages",
+      "original_lookup": "바티: 도둑 둘은 함께 오지 않습니다. 첫 침투를 막은 뒤 추격 병력을 다시 확인하십시오.",
+      "lookup": "바티: 도둑 둘은 따로 옵니다. 첫 예고편부터 막고 추격 병력을 다시 보십시오.",
+      "text": "Bati: The two thieves won't arrive together. Stop the first preview, then recheck your pursuit troops.",
+      "key": "30488d33b554cb2171819a79::en",
+      "sha256_utf8": "65d4d0d89e477f17a2bbd8d6d0235430ebff6a0043ea2a656ab3056451a2f789"
+    },
+    {
+      "source": "data/localization/ui_zh_cn.json",
+      "parent": "/messages",
+      "original_lookup": "바티: 도둑 둘은 함께 오지 않습니다. 첫 침투를 막은 뒤 추격 병력을 다시 확인하십시오.",
+      "lookup": "바티: 도둑 둘은 따로 옵니다. 첫 예고편부터 막고 추격 병력을 다시 보십시오.",
+      "text": "巴蒂：两名盗贼不会一起来。先挡住第一场预告，再确认追击兵力。",
+      "key": "5f931d8f6ab8019057cac8ac::zh_CN",
+      "sha256_utf8": "63a5955f96718a55561fa7ae43cb95c739d94d48ddf3944e0c96c8e2d4728684"
+    },
+    {
+      "source": "data/localization/ui_en.json",
+      "parent": "/messages",
+      "original_lookup": "바티: 같은 역할을 겹쳐도 되지만, 오늘 침입은 왕좌·시설·보물실을 차례로 시험합니다.",
+      "lookup": "바티: 같은 역할을 겹쳐도 되지만, 오늘 침입은 왕좌·시설·보물실을 차례로 노립니다.",
+      "text": "Bati: You may double up on roles, but today's invasion hits the Throne, facilities, and Treasury in turn.",
+      "key": "fb60bd43637ca406a4fd1f3c::en",
+      "sha256_utf8": "3083a25bc8d40f34e32b907b664dcf008f114abd5543ef87293b843de3c07576"
+    },
+    {
+      "source": "data/localization/ui_en.json",
+      "parent": "/messages",
+      "original_lookup": "푸딩: 한 명 더 커져도 돼? 그럼 누가 앞에 서고 누가 달려갈지 먼저 정하자.",
+      "lookup": "푸딩: 한 명 더 커져도 돼? 그럼 누가 앞을 막고 누가 달려갈지 먼저 정하자.",
+      "text": "Pudding: One more of us can grow? Then let's decide who stands in front and who does the running.",
+      "key": "22d859c13d7fd6836c9c9fd3::en",
+      "sha256_utf8": "1cdba6158fc5a09711026f00f6fa280b8e6bc4b0f0bf77c41c7a3f8d2ed095bd"
+    },
+    {
+      "source": "data/localization/ui_zh_cn.json",
+      "parent": "/messages",
+      "original_lookup": "바티: 같은 역할을 겹쳐도 되지만, 오늘 침입은 왕좌·시설·보물실을 차례로 시험합니다.",
+      "lookup": "바티: 같은 역할을 겹쳐도 되지만, 오늘 침입은 왕좌·시설·보물실을 차례로 노립니다.",
+      "text": "巴蒂：职责可以重叠，但今天的入侵会依次考验王座、设施与宝库。",
+      "key": "3c368740cc8f52fdad41b148::zh_CN",
+      "sha256_utf8": "6b1503b68398ec714c8281d0c4fbc9a91fee21f00f26197c86666c0f6cd0520b"
+    },
+    {
+      "source": "data/localization/ui_zh_cn.json",
+      "parent": "/messages",
+      "original_lookup": "푸딩: 한 명 더 커져도 돼? 그럼 누가 앞에 서고 누가 달려갈지 먼저 정하자.",
+      "lookup": "푸딩: 한 명 더 커져도 돼? 그럼 누가 앞을 막고 누가 달려갈지 먼저 정하자.",
+      "text": "布丁：又能多一个伙伴长大？那先定好谁挡前面、谁跑腿吧。",
+      "key": "5cfe63392937f712c1785273::zh_CN",
+      "sha256_utf8": "581b39fc90d40598ae4a7eeefebb95632df90cfe0cdc30a4e8ef471de7ef2d8c"
+    }
+  ]
 }
