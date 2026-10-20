@@ -2,7 +2,7 @@
 
 **사용자 확인 대기.**
 
-처리 558/10508개, 장 묶음 적용 5개. Codex 대사 작성·수정 0자.
+처리 687/10508개, 장 묶음 적용 6개. Codex 대사 작성·수정 0자.
 0160d 지침·좋은 예/나쁜 예·캐릭터 성격표를 그대로 사용했다. 파일럿 동결 원문을 기준으로 아르곤 응답 문자열을 직접 적용한다.
 
 ## 1. 메타데이터
@@ -22,12 +22,12 @@
 
 | 언어 | 대상 | 처리 | 변경 | 원문 유지 | 변경률 |
 |---|---:|---:|---:|---:|---:|
-| ko | 3508 | 186 | 36 | 150 | 19.35% |
-| en | 3500 | 186 | 41 | 145 | 22.04% |
-| zh_CN | 3500 | 186 | 54 | 132 | 29.03% |
+| ko | 3508 | 229 | 39 | 190 | 17.03% |
+| en | 3500 | 229 | 44 | 185 | 19.21% |
+| zh_CN | 3500 | 229 | 55 | 174 | 24.02% |
 
-- 호출 60회 / 입력 1,355,381 / 출력 44,591 / thinking 0 토큰.
-- 추정 비용 $3.156672. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
+- 호출 70회 / 입력 1,628,230 / 출력 55,714 / thinking 0 토큰.
+- 추정 비용 $3.813600. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
 
 ## 4. 변경 파일
 
@@ -57,7 +57,7 @@
 
 ## 8. 다음 작업
 
-남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY06, DAY07, DAY08, DAY09, DAY10, DAY11, DAY12, DAY13, DAY14, DAY15, DAY16, DAY17, DAY18, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
+남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY07, DAY08, DAY09, DAY10, DAY11, DAY12, DAY13, DAY14, DAY15, DAY16, DAY17, DAY18, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
 전체 적용 후 0121b 3언어×해상도×배율, 대화 소유권·DAY1~30 headless, 실제 EXE 6장 확인.
 헤드의 별도 병합 지시 전까지 사용자 확인 대기.
 
@@ -523,3 +523,87 @@
 - `밀로: 이 지도에 왕좌가 세 군데나 표시되어 있는데요?` (en)
   - 원문: Milo: This map has three Thrones marked on it?
   - 아르곤: Milo: This map has three Thrones marked on it?
+
+### STORY_D06_COMBAT_01
+
+- `STORY_D06_COMBAT_01_001` (ko)
+  - 원문: 탐험가들이 앞을 열었네. 그럼 난 늘 하던 대로 비싼 쪽으로 갈게.
+  - 아르곤: 탐험가들이 앞을 열었네. 그럼 난 늘 하던 대로 비싼 쪽으로 갈게.
+- `STORY_D06_COMBAT_01_002` (ko)
+  - 원문: 늘 하던 대로라니! 두 번째 방문으로 단골인 척하지 마라!
+  - 아르곤: 늘 하던 대로라니! 두 번째 방문으로 단골인 척하지 마라!
+- `STORY_D06_COMBAT_01_003` (ko)
+  - 원문: 단골 할인은 없습니다! 오히려 재침입 할증이 붙습니다!
+  - 아르곤: 단골 할인은 없습니다! 오히려 재침입 할증이 붙습니다!
+
+### STORY_D06_COMBAT_02
+
+- `STORY_D06_COMBAT_02_001` (ko)
+  - 원문: 잡았다! 아니, 거의 잡았다! 아니, 지금부터 잡는다!
+  - 아르곤: 잡았다! 아니, 거의 잡았다! 아니, 지금부터 잡는다!
+- `STORY_D06_COMBAT_02_002` (ko)
+  - 원문: 진행 상황을 실시간으로 보고하지 말고 발부터 움직여.
+  - 아르곤: 입으로 생중계하지 말고 발부터 움직여.
+- `STORY_D06_COMBAT_02_003` (ko)
+  - 원문: 전보다 동선이 좋아졌네. 너희, 정말 배우고 있구나.
+  - 아르곤: 전보다 동선이 좋아졌네. 너희, 정말 배우고 있구나.
+
+### STORY_D06_MANAGEMENT
+
+- `STORY_D06_MANAGEMENT_001` (ko)
+  - 원문: 안녕. 예고한 대로 보안 재평가하러 왔어. 예약 손님은 문 열어 주는 거지?
+  - 아르곤: 안녕. 예고한 대로 보안 재평가하러 왔어. 예약 손님은 문 열어 주는 거지?
+- `STORY_D06_MANAGEMENT_002` (ko)
+  - 원문: 침입 예약은 예약이 아니다. 범행 예고다.
+  - 아르곤: 침입 예약은 예약이 아니다. 범행 예고다.
+- `STORY_D06_MANAGEMENT_011` (ko)
+  - 원문: 마케팅 부서를 없애고 싶지만 아직 만든 적도 없습니다.
+  - 아르곤: 마케팅 부서를 없애고 싶지만 아직 만든 적도 없습니다.
+
+### STORY_D06_PRECOMBAT
+
+- `STORY_D06_PRECOMBAT_001` (ko)
+  - 원문: 탐험가가 주 경로를 열고, 니아와 도둑들이 보물 보관실로 파고듭니다.
+  - 아르곤: 탐험가가 주 경로를 열고, 니아와 도둑들이 보물 보관실로 파고듭니다.
+- `STORY_D06_PRECOMBAT_002` (ko)
+  - 원문: 푸딩은 전선을 붙잡고, 곱은 빠지는 도둑을 쫓아라. 핀은 뒤에서 빈틈을 태워라.
+  - 아르곤: 푸딩은 전선을 붙잡고, 곱은 빠지는 도둑을 쫓아라. 핀은 뒤에서 빈틈을 태워라.
+- `STORY_D06_PRECOMBAT_003` (ko)
+  - 원문: 빈틈도 타? 그럼 다 타기 전에 곱이 때린다!
+  - 아르곤: 빈틈도 타? 그럼 다 타기 전에 곱이 때린다!
+
+### STORY_D06_RESULT_WIN
+
+- `STORY_D06_RESULT_WIN_001` (ko)
+  - 원문: 점수는 문보다 움직임을 더 많이 볼 거야. 실제로 뭘 지켰는지도 포함해서.
+  - 아르곤: 점수는 문보다 움직임을 더 많이 볼 거야. 실제로 뭘 지켰는지도 포함해서.
+- `STORY_D06_RESULT_WIN_002` (ko)
+  - 원문: 드디어 내 마왕성이 도둑에게 교육 기관으로 인정받았군.
+  - 아르곤: 드디어 내 마왕성이 도둑에게 교육 기관으로 인정받았군.
+- `STORY_D06_RESULT_WIN_011` (ko)
+  - 원문: 시설은 좀 손봐. 다음번엔 나 말고 더 무식하게 밀고 들어오는 애들이 올 테니까.
+  - 아르곤: 시설은 좀 손봐. 다음번엔 나 말고 더 무식하게 밀고 들어오는 애들이 올 테니까.
+
+### data/campaign_days.json#/day_6/combat_start_lines
+
+- `7095649b741ef88c180155d7::ko` (ko)
+  - 원문: 니아: 자, 보물 방 문이 잠겨 있는지부터 확인해볼까?
+  - 아르곤: 니아: 자, 보물 방 문이 잠겨 있는지부터 확인해볼까?
+- `니아: 자, 보물 방 문이 잠겨 있는지부터 확인해볼까?` (en)
+  - 원문: Nia: Now, shall we start by checking whether the Treasury door is locked?
+  - 아르곤: Nia: Now, shall we start by checking whether the Treasury door is locked?
+- `니아: 자, 보물 방 문이 잠겨 있는지부터 확인해볼까?` (zh_CN)
+  - 원문: 妮娅：来，先看看宝库的门有没有锁吧？
+  - 아르곤: 妮娅：来，先看看宝库的门有没有锁吧？
+
+### data/campaign_days.json#/day_6/management_lines
+
+- `9df444191366fb04615cce34::ko` (ko)
+  - 원문: 니아: 오늘의 보안 평점은 보물 방이 얼마나 빨리 비는지로 매길게.
+  - 아르곤: 니아: 오늘의 보안 평점은 보물 방이 얼마나 빨리 비는지로 매길게.
+- `d0c8315afdb182d9b1adf1d6::ko` (ko)
+  - 원문: 골딘: 평점보다 금화 잔액이 더 중요한 지표입니다.
+  - 아르곤: 골딘: 평점보다 금화 잔액이 더 중요한 지표입니다.
+- `612ffca5b691d2158a156680::ko` (ko)
+  - 원문: 바티: 보물 방 주변에 병력이나 감시 초소를 붙여두는 편이 좋습니다.
+  - 아르곤: 바티: 보물 방 주변에 병력이나 감시 초소를 붙여두는 편이 좋습니다.
