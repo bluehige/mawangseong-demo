@@ -1,0 +1,12 @@
+{
+  "species": "guild_commissioner_roman",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 797547,
+  "sha256": "cd4b19fe50e18dc4a6cf15fb09bdcdbb1617387f7d4183e2477594fbb91f223f",
+  "pass_all": true
+}

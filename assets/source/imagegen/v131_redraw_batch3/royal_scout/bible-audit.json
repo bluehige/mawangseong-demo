@@ -1,0 +1,12 @@
+{
+  "species": "royal_scout",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 794326,
+  "sha256": "b2d67bed9148465161f0e0c77c1232c27ad7f52381bfc788df3d5ec894574853",
+  "pass_all": true
+}

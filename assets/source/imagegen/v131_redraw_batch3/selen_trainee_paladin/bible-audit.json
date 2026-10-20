@@ -1,0 +1,12 @@
+{
+  "species": "selen_trainee_paladin",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 719779,
+  "sha256": "e22520c2fc83b816657b24f140d42ff074629a0ea5c03ee66a005a70232eb775",
+  "pass_all": true
+}

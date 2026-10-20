@@ -1,0 +1,11 @@
+{
+  "result": "PASS",
+  "new_internal_generations": 244,
+  "inherited_native_images": 59,
+  "original_and_generator_hashes_match": true,
+  "exact_prompts_verified": true,
+  "protected_existing_files": 51,
+  "protected_files_unchanged": true,
+  "godot_executed": false,
+  "runtime_connection": false
+}

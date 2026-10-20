@@ -1,0 +1,2430 @@
+{
+  "status": "complete",
+  "missing": [],
+  "selected_rows": [
+    {
+      "frames": [
+        {
+          "slot": "idle",
+          "frame": 0,
+          "cell": 0,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 17.495569021431944,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.3157894736842106,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 1,
+          "cell": 1,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 17.595636167010092,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.3157894736842106,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 2,
+          "cell": 2,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 17.44887002410042,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.3157894736842106,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 3,
+          "cell": 3,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 17.533572523050093,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.3157894736842106,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\rival_brassa_council_champion\\SE\\idle\\attempt1.png",
+      "source_sha256": "258630af3d4c57984353040d545978abd8263c4394c60260d648e4ba2604af49",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 45941,
+        "after_resize": 2434
+      },
+      "component_gutters": [
+        206.11889772653063,
+        206.11889772653063,
+        224.0,
+        252.0972034751675
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        5,
+        2,
+        2
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            185,
+            149,
+            477,
+            641
+          ],
+          "destination": [
+            83,
+            81
+          ],
+          "scale": 0.30707070707070705,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            680,
+            147,
+            970,
+            642
+          ],
+          "destination": [
+            83,
+            80
+          ],
+          "scale": 0.30707070707070705,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1191,
+            150,
+            1483,
+            642
+          ],
+          "destination": [
+            83,
+            81
+          ],
+          "scale": 0.30707070707070705,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1732,
+            149,
+            2022,
+            642
+          ],
+          "destination": [
+            83,
+            81
+          ],
+          "scale": 0.30707070707070705,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "rival_brassa_council_champion",
+      "direction": "SE",
+      "slot": "idle",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "move",
+          "frame": 0,
+          "cell": 0,
+          "height": 149,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.16576911763114,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.9867549668874172,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 1,
+          "cell": 1,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 17.77992781539159,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.9867549668874172,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 2,
+          "cell": 2,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.27223497948382,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.9867549668874172,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 3,
+          "cell": 3,
+          "height": 148,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 17.566008526039674,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.9867549668874172,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 4,
+          "cell": 4,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.155932361786224,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.9867549668874172,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 5,
+          "cell": 5,
+          "height": 149,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 17.564408852228638,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.9867549668874172,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\rival_brassa_council_champion\\SE\\move\\attempt1.png",
+      "source_sha256": "c69760c5ffabe374167cf1c1d76661e1f9462b15227560aa28cd50c03f94d7db",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 82726,
+        "after_resize": 3637
+      },
+      "component_gutters": [
+        133.0,
+        125.25573839150046,
+        125.25573839150046,
+        128.65846260545786,
+        128.65846260545786,
+        133.37541002748594
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        3
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            36,
+            180,
+            282,
+            591
+          ],
+          "destination": [
+            83,
+            83
+          ],
+          "scale": 0.3627684964200477,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            402,
+            174,
+            665,
+            593
+          ],
+          "destination": [
+            80,
+            80
+          ],
+          "scale": 0.3627684964200477,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            766,
+            174,
+            1016,
+            592
+          ],
+          "destination": [
+            82,
+            80
+          ],
+          "scale": 0.3627684964200477,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1129,
+            180,
+            1379,
+            588
+          ],
+          "destination": [
+            82,
+            84
+          ],
+          "scale": 0.3627684964200477,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1495,
+            174,
+            1737,
+            591
+          ],
+          "destination": [
+            84,
+            81
+          ],
+          "scale": 0.3627684964200477,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1864,
+            179,
+            2103,
+            589
+          ],
+          "destination": [
+            84,
+            83
+          ],
+          "scale": 0.3627684964200477,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "rival_brassa_council_champion",
+      "direction": "SE",
+      "slot": "move",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "attack",
+          "frame": 0,
+          "cell": 0,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.379494040920065,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 7.2368421052631575,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 1,
+          "cell": 1,
+          "height": 141,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 17.91009247831537,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 7.2368421052631575,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 2,
+          "cell": 2,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 17.967363475022125,
+          "strike_frame": true,
+          "empty": false,
+          "height_spread_percent": 7.2368421052631575,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 3,
+          "cell": 3,
+          "height": 148,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.06024321441885,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 7.2368421052631575,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 4,
+          "cell": 4,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.000584134648165,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 7.2368421052631575,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 5,
+          "cell": 5,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.58406253666416,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 7.2368421052631575,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": true,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\rival_brassa_council_champion\\SE\\attack\\attempt1.png",
+      "source_sha256": "b8af5ca821e3dc29e1e9346d2a4d7d73eb4dce08a892dfc0f0e6ad29ef4f9c7f",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 50566,
+        "after_resize": 3584
+      },
+      "component_gutters": [
+        142.1724305201258,
+        105.6882207249228,
+        102.23991392797629,
+        102.23991392797629,
+        133.5065541462291,
+        137.5245432641025
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            55,
+            236,
+            278,
+            630
+          ],
+          "destination": [
+            85,
+            80
+          ],
+          "scale": 0.3848101265822785,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            403,
+            260,
+            673,
+            629
+          ],
+          "destination": [
+            76,
+            90
+          ],
+          "scale": 0.3848101265822785,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            751,
+            237,
+            1108,
+            627
+          ],
+          "destination": [
+            59,
+            82
+          ],
+          "scale": 0.3848101265822785,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1165,
+            243,
+            1419,
+            627
+          ],
+          "destination": [
+            79,
+            84
+          ],
+          "scale": 0.3848101265822785,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1540,
+            236,
+            1775,
+            627
+          ],
+          "destination": [
+            83,
+            82
+          ],
+          "scale": 0.3848101265822785,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1909,
+            235,
+            2124,
+            630
+          ],
+          "destination": [
+            86,
+            81
+          ],
+          "scale": 0.3848101265822785,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "rival_brassa_council_champion",
+      "direction": "SE",
+      "slot": "attack",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "skill",
+          "frame": 0,
+          "cell": 0,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.697195189610692,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 5.921052631578948,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 1,
+          "cell": 1,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.747612102391113,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 5.921052631578948,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 2,
+          "cell": 2,
+          "height": 147,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.171610224191955,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 5.921052631578948,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 3,
+          "cell": 3,
+          "height": 143,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 17.804446549295808,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 5.921052631578948,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 4,
+          "cell": 4,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.85694246507477,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 5.921052631578948,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 5,
+          "cell": 5,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 19.10025884052289,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 5.921052631578948,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\rival_brassa_council_champion\\SE\\skill\\attempt1.png",
+      "source_sha256": "24b8585cf4320523ebbc6101061e03f663e2751378c5dd1bfb05a4c37e40ab8d",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 50292,
+        "after_resize": 3548
+      },
+      "component_gutters": [
+        79.37883848986453,
+        79.37883848986453,
+        106.25441167311595,
+        110.45361017187261,
+        60.63827174318213,
+        60.63827174318213
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            52,
+            161,
+            345,
+            583
+          ],
+          "destination": [
+            75,
+            80
+          ],
+          "scale": 0.36018957345971564,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            414,
+            165,
+            681,
+            584
+          ],
+          "destination": [
+            80,
+            81
+          ],
+          "scale": 0.36018957345971564,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            777,
+            177,
+            1044,
+            584
+          ],
+          "destination": [
+            80,
+            85
+          ],
+          "scale": 0.36018957345971564,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1145,
+            184,
+            1411,
+            584
+          ],
+          "destination": [
+            80,
+            88
+          ],
+          "scale": 0.36018957345971564,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1506,
+            164,
+            1799,
+            583
+          ],
+          "destination": [
+            75,
+            81
+          ],
+          "scale": 0.36018957345971564,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1855,
+            161,
+            2125,
+            583
+          ],
+          "destination": [
+            79,
+            80
+          ],
+          "scale": 0.36018957345971564,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "rival_brassa_council_champion",
+      "direction": "SE",
+      "slot": "skill",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "hit",
+          "frame": 0,
+          "cell": 0,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 16.178642896065615,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.289473684210526,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "hit",
+          "frame": 1,
+          "cell": 1,
+          "height": 147,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 16.319141062305157,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.289473684210526,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\rival_brassa_council_champion\\SE\\hit\\attempt1.png",
+      "source_sha256": "71d9df50756a5c4c28fd30326e3dc34c1faa57bf2e4f7883dea21ce4a353651f",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 17847,
+        "after_resize": 1239
+      },
+      "component_gutters": [
+        487.0503054100264,
+        487.0503054100264
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        1
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            433,
+            130,
+            819,
+            686
+          ],
+          "destination": [
+            75,
+            80
+          ],
+          "scale": 0.2733812949640288,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1303,
+            149,
+            1744,
+            686
+          ],
+          "destination": [
+            67,
+            85
+          ],
+          "scale": 0.2733812949640288,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "rival_brassa_council_champion",
+      "direction": "SE",
+      "slot": "hit",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "death",
+          "frame": 0,
+          "cell": 0,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.281381548722653,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 40.78947368421053,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 1,
+          "cell": 1,
+          "height": 143,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.7127193658015,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 40.78947368421053,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 2,
+          "cell": 2,
+          "height": 111,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 16.854146451326656,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 40.78947368421053,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 3,
+          "cell": 3,
+          "height": 90,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 17.81780822366691,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 40.78947368421053,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\rival_brassa_council_champion\\SE\\death\\attempt1.png",
+      "source_sha256": "3d9744a0d01626a869e1530757adce225b9989be6c2139b567bbf9a8475556cc",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 39558,
+        "after_resize": 2568
+      },
+      "component_gutters": [
+        187.8084130170957,
+        83.02409288875127,
+        79.22752047110903,
+        79.22752047110903
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            84,
+            175,
+            450,
+            583
+          ],
+          "destination": [
+            60,
+            80
+          ],
+          "scale": 0.37254901960784315,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            592,
+            211,
+            1033,
+            594
+          ],
+          "destination": [
+            46,
+            89
+          ],
+          "scale": 0.37254901960784315,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1112,
+            292,
+            1552,
+            590
+          ],
+          "destination": [
+            46,
+            121
+          ],
+          "scale": 0.37254901960784315,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1628,
+            356,
+            2123,
+            597
+          ],
+          "destination": [
+            36,
+            142
+          ],
+          "scale": 0.37254901960784315,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "rival_brassa_council_champion",
+      "direction": "SE",
+      "slot": "death",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "idle",
+          "frame": 0,
+          "cell": 0,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 15.508117555532099,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.6622516556291391,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 1,
+          "cell": 1,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 15.125509683549904,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.6622516556291391,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 2,
+          "cell": 2,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 15.280430003202003,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.6622516556291391,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 3,
+          "cell": 3,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 15.291837785383489,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.6622516556291391,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\rival_brassa_council_champion\\NE\\idle\\attempt1.png",
+      "source_sha256": "77997ae306d291274792bf96cc7028383906c9c8e507475ca2b6d5429387fea4",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 35158,
+        "after_resize": 2353
+      },
+      "component_gutters": [
+        194.0,
+        191.0,
+        184.04347312523745,
+        184.04347312523745
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            106,
+            102,
+            485,
+            644
+          ],
+          "destination": [
+            75,
+            81
+          ],
+          "scale": 0.27889908256880735,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            677,
+            105,
+            1035,
+            644
+          ],
+          "destination": [
+            78,
+            82
+          ],
+          "scale": 0.27889908256880735,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1207,
+            104,
+            1579,
+            644
+          ],
+          "destination": [
+            76,
+            81
+          ],
+          "scale": 0.27889908256880735,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1751,
+            99,
+            2113,
+            644
+          ],
+          "destination": [
+            77,
+            80
+          ],
+          "scale": 0.27889908256880735,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "rival_brassa_council_champion",
+      "direction": "NE",
+      "slot": "idle",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "move",
+          "frame": 0,
+          "cell": 0,
+          "height": 149,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 16.263106216086147,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.9736842105263157,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 1,
+          "cell": 1,
+          "height": 149,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 16.004716739333027,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.9736842105263157,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 2,
+          "cell": 2,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 16.377581626970482,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.9736842105263157,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 3,
+          "cell": 3,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 16.179383645613147,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.9736842105263157,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 4,
+          "cell": 4,
+          "height": 149,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 16.33821435480091,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.9736842105263157,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 5,
+          "cell": 5,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 16.13503042323367,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.9736842105263157,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\rival_brassa_council_champion\\NE\\move\\attempt1.png",
+      "source_sha256": "640784686d210a7183b4e22a63005db2f2cff7ed9149b51b653078b514d9888e",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 41337,
+        "after_resize": 3305
+      },
+      "component_gutters": [
+        107.0,
+        107.0,
+        122.58874336577564,
+        127.56566936288148,
+        117.00427342623003,
+        117.00427342623003
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        1,
+        1,
+        3,
+        1,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            64,
+            210,
+            335,
+            608
+          ],
+          "destination": [
+            77,
+            83
+          ],
+          "scale": 0.37623762376237624,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            434,
+            206,
+            693,
+            608
+          ],
+          "destination": [
+            79,
+            82
+          ],
+          "scale": 0.37623762376237624,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            793,
+            203,
+            1053,
+            607
+          ],
+          "destination": [
+            79,
+            80
+          ],
+          "scale": 0.37623762376237624,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1172,
+            206,
+            1432,
+            609
+          ],
+          "destination": [
+            79,
+            81
+          ],
+          "scale": 0.37623762376237624,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1553,
+            210,
+            1811,
+            608
+          ],
+          "destination": [
+            79,
+            82
+          ],
+          "scale": 0.37623762376237624,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1908,
+            204,
+            2162,
+            608
+          ],
+          "destination": [
+            80,
+            80
+          ],
+          "scale": 0.37623762376237624,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "rival_brassa_council_champion",
+      "direction": "NE",
+      "slot": "move",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "attack",
+          "frame": 0,
+          "cell": 0,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 17.788592279379415,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.3157894736842106,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 1,
+          "cell": 1,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 17.720993856674607,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.3157894736842106,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 2,
+          "cell": 2,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 17.22944894523373,
+          "strike_frame": true,
+          "empty": false,
+          "height_spread_percent": 1.3157894736842106,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 3,
+          "cell": 3,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 16.901475997604035,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.3157894736842106,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 4,
+          "cell": 4,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.023939923317144,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.3157894736842106,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 5,
+          "cell": 5,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 17.809489250604564,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.3157894736842106,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": true,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\rival_brassa_council_champion\\NE\\attack\\attempt1.png",
+      "source_sha256": "04e6fbb70f00451e4a47efa499aba86b2c47f40ed6c451b0193e8e9b13586c4c",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 41179,
+        "after_resize": 3581
+      },
+      "component_gutters": [
+        152.0526224699857,
+        112.29425630903836,
+        94.89467845985885,
+        76.15773105863909,
+        76.15773105863909,
+        139.26952286842948
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        1,
+        2,
+        1,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            51,
+            240,
+            284,
+            609
+          ],
+          "destination": [
+            80,
+            80
+          ],
+          "scale": 0.41192411924119243,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            423,
+            245,
+            678,
+            608
+          ],
+          "destination": [
+            75,
+            82
+          ],
+          "scale": 0.41192411924119243,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            782,
+            241,
+            1126,
+            608
+          ],
+          "destination": [
+            57,
+            81
+          ],
+          "scale": 0.41192411924119243,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1184,
+            241,
+            1474,
+            609
+          ],
+          "destination": [
+            68,
+            80
+          ],
+          "scale": 0.41192411924119243,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1534,
+            243,
+            1757,
+            609
+          ],
+          "destination": [
+            82,
+            81
+          ],
+          "scale": 0.41192411924119243,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1881,
+            241,
+            2090,
+            608
+          ],
+          "destination": [
+            85,
+            81
+          ],
+          "scale": 0.41192411924119243,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "rival_brassa_council_champion",
+      "direction": "NE",
+      "slot": "attack",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "skill",
+          "frame": 0,
+          "cell": 0,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 19.538034149305304,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.9735099337748343,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 1,
+          "cell": 1,
+          "height": 149,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.900229976501382,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.9735099337748343,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 2,
+          "cell": 2,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 19.237095968951678,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.9735099337748343,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 3,
+          "cell": 3,
+          "height": 145,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 19.250422984288093,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.9735099337748343,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 4,
+          "cell": 4,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.97526280459332,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.9735099337748343,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 5,
+          "cell": 5,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 19.61098001044153,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.9735099337748343,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\rival_brassa_council_champion\\NE\\skill\\attempt1.png",
+      "source_sha256": "4985f0ac92792662d9f41fdaa9aad4e07bc435dcc612aba995998d829510503f",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 57686,
+        "after_resize": 3513
+      },
+      "component_gutters": [
+        110.0,
+        110.0,
+        102.95630140987001,
+        85.38149682454625,
+        85.38149682454625,
+        100.4987562112089
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            68,
+            220,
+            322,
+            609
+          ],
+          "destination": [
+            79,
+            81
+          ],
+          "scale": 0.3877551020408163,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            429,
+            225,
+            663,
+            611
+          ],
+          "destination": [
+            82,
+            82
+          ],
+          "scale": 0.3877551020408163,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            789,
+            220,
+            1058,
+            612
+          ],
+          "destination": [
+            76,
+            81
+          ],
+          "scale": 0.3877551020408163,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1135,
+            232,
+            1448,
+            609
+          ],
+          "destination": [
+            67,
+            87
+          ],
+          "scale": 0.3877551020408163,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1522,
+            224,
+            1805,
+            610
+          ],
+          "destination": [
+            73,
+            82
+          ],
+          "scale": 0.3877551020408163,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1891,
+            221,
+            2141,
+            609
+          ],
+          "destination": [
+            79,
+            82
+          ],
+          "scale": 0.3877551020408163,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "rival_brassa_council_champion",
+      "direction": "NE",
+      "slot": "skill",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "hit",
+          "frame": 0,
+          "cell": 0,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 15.711475849073445,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 9.271523178807946,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "hit",
+          "frame": 1,
+          "cell": 1,
+          "height": 137,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 15.101812032839996,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 9.271523178807946,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\rival_brassa_council_champion\\NE\\hit\\attempt1.png",
+      "source_sha256": "2bea8bec349e9fc5d5f1e90013d00f562f07024196b80661ffd65d5237886402",
+      "source_size": [
+        2169,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 21018,
+        "after_resize": 1276
+      },
+      "component_gutters": [
+        423.5717176582969,
+        423.5717176582969
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            528,
+            118,
+            968,
+            646
+          ],
+          "destination": [
+            64,
+            80
+          ],
+          "scale": 0.2878787878787879,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1339,
+            167,
+            1812,
+            647
+          ],
+          "destination": [
+            60,
+            94
+          ],
+          "scale": 0.2878787878787879,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "rival_brassa_council_champion",
+      "direction": "NE",
+      "slot": "hit",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "death",
+          "frame": 0,
+          "cell": 0,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 14.529072985437349,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 51.973684210526315,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 1,
+          "cell": 1,
+          "height": 133,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 13.839558099296879,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 51.973684210526315,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 2,
+          "cell": 2,
+          "height": 98,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 14.451072393899016,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 51.973684210526315,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 3,
+          "cell": 3,
+          "height": 73,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 14.346439552871162,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 51.973684210526315,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\rival_brassa_council_champion\\NE\\death\\attempt1.png",
+      "source_sha256": "fcd42d9d752258dc60f7a3c55d9f2b962caed9af36e008902d9fe3e007f58fec",
+      "source_size": [
+        2169,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 31318,
+        "after_resize": 2268
+      },
+      "component_gutters": [
+        211.74749113035554,
+        198.04039991880444,
+        120.0,
+        120.0
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        2,
+        0,
+        1,
+        1
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            87,
+            238,
+            397,
+            627
+          ],
+          "destination": [
+            67,
+            80
+          ],
+          "scale": 0.390745501285347,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            603,
+            285,
+            942,
+            629
+          ],
+          "destination": [
+            62,
+            98
+          ],
+          "scale": 0.390745501285347,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1119,
+            374,
+            1515,
+            631
+          ],
+          "destination": [
+            50,
+            133
+          ],
+          "scale": 0.390745501285347,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1632,
+            444,
+            2122,
+            633
+          ],
+          "destination": [
+            32,
+            159
+          ],
+          "scale": 0.390745501285347,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "rival_brassa_council_champion",
+      "direction": "NE",
+      "slot": "death",
+      "attempt": 1
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "carryover_batch1": [
+    {
+      "species": "mimic_porter",
+      "missing": [
+        "SE/idle"
+      ]
+    },
+    {
+      "species": "rat_union",
+      "missing": [
+        "SE/attack",
+        "NE/attack"
+      ]
+    },
+    {
+      "species": "slime",
+      "missing": [
+        "SE/idle"
+      ]
+    }
+  ],
+  "carryover_batch2": [
+    {
+      "species": "explorer",
+      "missing": [
+        "SE/attack"
+      ]
+    },
+    {
+      "species": "royal_scout",
+      "missing": [
+        "SE/skill"
+      ]
+    }
+  ],
+  "policy": "Preserve previous candidates and exhausted retry budgets; new batch3 recovery is explicit and independently audited."
+}

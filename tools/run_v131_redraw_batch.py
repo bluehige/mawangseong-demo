@@ -76,7 +76,7 @@ def prepare():
     document = json.loads((ROOT/'data/unit_visual_profiles.json').read_text(encoding='utf-8'))
     units = ({k:v for k,v in document['units'].items() if v['faction']=='monster' and k not in EXCLUDED}
              if BATCH=='batch1' else {k:document['units'][k] for k in ENEMY_IDS})
-    assert len(units)==(21 if BATCH=='batch1' else 16)
+    assert len(units)==(21 if BATCH=='batch1' else len(ENEMY_IDS))
     OUT.mkdir(parents=True, exist_ok=True)
     records = {}
     board = Image.new('RGB', (960, 924), '#242a2d')
@@ -203,14 +203,15 @@ def review_direction(species, direction, chosen):
 def reviews(manifest):
     species_list=list(manifest['units'])
     bible_board=Image.new('RGB',(960,924),'#242a2d');draw=ImageDraw.Draw(bible_board)
+    tile_height=min(132,924//((len(species_list)+2)//3))
     for i,species in enumerate(species_list):
-        x=i%3*320;y=i//3*132
-        original=Image.open(OUT/f'{species}-original-reference.png').convert('RGBA');original.thumbnail((80,90))
-        bible_im=Image.open(SOURCE/species/'bible-original.png').convert('RGBA');bible_im.thumbnail((235,110))
+        x=i%3*320;y=i//3*tile_height
+        original=Image.open(OUT/f'{species}-original-reference.png').convert('RGBA');original.thumbnail((80,min(90,tile_height-32)))
+        bible_im=Image.open(SOURCE/species/'bible-original.png').convert('RGBA');bible_im.thumbnail((235,min(110,tile_height-20)))
         bible_board.paste(original,(x+2,y+30),original);bible_board.paste(bible_im,(x+83,y+20),bible_im)
         draw.text((x+4,y+3),species+' | OLD / NEW',fill='white')
     bible_board.save(OUT/'bibles-review.png')
-    for group in range(3):
+    for group in range((len(species_list)+6)//7):
         board=Image.new('RGB',(960,960),'#242a2d');draw=ImageDraw.Draw(board)
         for j,species in enumerate(species_list[group*7:(group+1)*7]):
             x=j%2*480;y=j//2*240
@@ -219,7 +220,7 @@ def reviews(manifest):
             board.paste(original,(x+2,y+35),original);board.paste(bible_im,(x+138,y+24),bible_im)
             draw.text((x+5,y+4),species+' | ORIGINAL / BIBLE',fill='white')
         board.save(OUT/f'bible-qa-{group+1}.png')
-    for group in range(7):
+    for group in range((len(species_list)+2)//3):
         board=Image.new('RGB',(960,960),'#242a2d');draw=ImageDraw.Draw(board)
         for j,species in enumerate(species_list[group*3:(group+1)*3]):
             x=j*320

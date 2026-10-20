@@ -1,0 +1,74 @@
+[
+  {
+    "path": "assets/source/imagegen/v131_redraw_batch3/royal_scout/bible-original.png",
+    "original": "assets/source/imagegen/v131_redraw_batch2/royal_scout/bible-original.png",
+    "sha256": "b2d67bed9148465161f0e0c77c1232c27ad7f52381bfc788df3d5ec894574853",
+    "kind": "bible"
+  },
+  {
+    "path": "assets/source/imagegen/v131_redraw_batch3/royal_scout/SE/idle/attempt1.png",
+    "original": "assets/source/imagegen/v131_redraw_batch2/royal_scout/SE/idle/attempt1.png",
+    "sha256": "2e071ba9c2ab9c348cb080e04e1b743b14cab82d1890b105fe01412c6980e9fa",
+    "kind": "accepted_row"
+  },
+  {
+    "path": "assets/source/imagegen/v131_redraw_batch3/royal_scout/SE/move/attempt1.png",
+    "original": "assets/source/imagegen/v131_redraw_batch2/royal_scout/SE/move/attempt1.png",
+    "sha256": "9a0b14146f24ab07ee68ce6f748bec7321b7816595ecf84c346e0a8681ae683f",
+    "kind": "accepted_row"
+  },
+  {
+    "path": "assets/source/imagegen/v131_redraw_batch3/royal_scout/SE/attack/attempt1.png",
+    "original": "assets/source/imagegen/v131_redraw_batch2/royal_scout/SE/attack/attempt4.png",
+    "sha256": "ab4ee7bb9d326c30c7fafe3255688cf0d7d118a77c408e2363118bd20e76c69e",
+    "kind": "accepted_row"
+  },
+  {
+    "path": "assets/source/imagegen/v131_redraw_batch3/royal_scout/SE/hit/attempt1.png",
+    "original": "assets/source/imagegen/v131_redraw_batch2/royal_scout/SE/hit/attempt1.png",
+    "sha256": "67e48ae9e0d636cd2e7ea18f7fc37ad9ddecb43b378e9cb8c127877d259259f1",
+    "kind": "accepted_row"
+  },
+  {
+    "path": "assets/source/imagegen/v131_redraw_batch3/royal_scout/SE/death/attempt1.png",
+    "original": "assets/source/imagegen/v131_redraw_batch2/royal_scout/SE/death/attempt1.png",
+    "sha256": "d8581b504dea9f8f9ae0b29218acb3444ef9b736d2bf06bced4c21d6b255df1a",
+    "kind": "accepted_row"
+  },
+  {
+    "path": "assets/source/imagegen/v131_redraw_batch3/royal_scout/NE/idle/attempt1.png",
+    "original": "assets/source/imagegen/v131_redraw_batch2/royal_scout/NE/idle/attempt1.png",
+    "sha256": "4d083a368bcfbec00b6526d490b673752d4b4c33d336d6e3be982ac62691e981",
+    "kind": "accepted_row"
+  },
+  {
+    "path": "assets/source/imagegen/v131_redraw_batch3/royal_scout/NE/move/attempt1.png",
+    "original": "assets/source/imagegen/v131_redraw_batch2/royal_scout/NE/move/attempt2.png",
+    "sha256": "d556e14af6041d904ead40f169c9f1d57b853fc612948959031e44eaca5e58b8",
+    "kind": "accepted_row"
+  },
+  {
+    "path": "assets/source/imagegen/v131_redraw_batch3/royal_scout/NE/attack/attempt1.png",
+    "original": "assets/source/imagegen/v131_redraw_batch2/royal_scout/NE/attack/attempt3.png",
+    "sha256": "154c159d83270a0d99f5f980afd1a223d9d28862e50a859696604c5d4f5f6e1d",
+    "kind": "accepted_row"
+  },
+  {
+    "path": "assets/source/imagegen/v131_redraw_batch3/royal_scout/NE/skill/attempt1.png",
+    "original": "assets/source/imagegen/v131_redraw_batch2/royal_scout/NE/skill/attempt1.png",
+    "sha256": "c212834845e377f5d84f2940bdb93e4fe35e5f8ae60af8d1be04f8a6e0677388",
+    "kind": "accepted_row"
+  },
+  {
+    "path": "assets/source/imagegen/v131_redraw_batch3/royal_scout/NE/hit/attempt1.png",
+    "original": "assets/source/imagegen/v131_redraw_batch2/royal_scout/NE/hit/attempt1.png",
+    "sha256": "d40b084f2c254501f81f4c7cb958cc1668ebd548b8329c061a02ba26c5c75ede",
+    "kind": "accepted_row"
+  },
+  {
+    "path": "assets/source/imagegen/v131_redraw_batch3/royal_scout/NE/death/attempt1.png",
+    "original": "assets/source/imagegen/v131_redraw_batch2/royal_scout/NE/death/attempt1.png",
+    "sha256": "58d98219eb75a6ae1091ac9c07217072ce797ce549e54c48ae43fe15d7e51d27",
+    "kind": "accepted_row"
+  }
+]
