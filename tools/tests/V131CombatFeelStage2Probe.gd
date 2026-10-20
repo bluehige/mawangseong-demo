@@ -30,7 +30,7 @@ func write_json(id: String, value) -> void:
 func run() -> void:
 	before=OS.get_cmdline_user_args().has("--feel-before")
 	RenderingServer.frame_post_draw.connect(drawn)
-	get_window().size=Vector2i(900,506)
+	get_window().size=Vector2i(1280,720)
 	await create_game(); base_controller=game.combat_scene
 	# Same DAY30 entry is embedded only in this disposable QA export.
 	var snapshot: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://data/v131_stage1_qa_entry.json"))
@@ -95,7 +95,7 @@ func replay() -> void:
 	for i in 60:
 		while Time.get_ticks_usec()<start+i*50000: await get_tree().process_frame
 		await RenderingServer.frame_post_draw
-		var im := get_viewport().get_texture().get_image(); im.resize(960,540)
+		var im := get_viewport().get_texture().get_image(); im = preload("res://scripts/qa/V131Capture.gd").fit(im)
 		images.append(im)
 		captures.append({"index":i,"wall_ms":(Time.get_ticks_usec()-start)/1000.0,"combat_time":game.combat_time})
 	# Measure a separate ten seconds, with no screenshot readback/compression.
@@ -157,7 +157,7 @@ func stress_and_reduce() -> void:
 	effects.tick(.1)
 	effects.tick(.12) # Capture the smoke peak, after the two down frames.
 	await RenderingServer.frame_post_draw
-	var im:=get_viewport().get_texture().get_image(); im.resize(960,540); im.save_png("user://death-and-down.png")
+	var im:=get_viewport().get_texture().get_image(); im = preload("res://scripts/qa/V131Capture.gd").fit(im); im.save_png("user://death-and-down.png")
 	effects.tick(.23)
 	check(is_zero_approx(enemy.map_visual.modulate.a) and ally.map_visual.modulate.a>=.8,"release EXE enemy fade / recoverable ally retained")
 	write_json("visual-checks",{"checks":checks,"failures":failures,"effects":effect_metrics()})

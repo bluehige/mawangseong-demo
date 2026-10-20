@@ -163,7 +163,7 @@ func comparison() -> void:
 	for value in ["original","weak","strong","B"]:
 		set_mode(value); await frames(15); verify_state()
 		await RenderingServer.frame_post_draw
-		var image := get_viewport().get_texture().get_image(); image.resize(960,540,Image.INTERPOLATE_LANCZOS)
+		var image := get_viewport().get_texture().get_image(); image = preload("res://scripts/qa/V131Capture.gd").fit(image)
 		image.save_png("user://color-"+value+".png")
 		frame_times.clear(); last_draw = 0; measuring = true
 		await get_tree().create_timer(3.0).timeout

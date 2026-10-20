@@ -37,8 +37,11 @@ func disable_saves() -> void:
 	game.campaign_save_v5_enabled = false; game.campaign_save_v6_enabled = false
 	game.campaign_autosave_pending = false
 
+func configure_capture_window() -> void:
+	get_window().size = Vector2i(1280,720)
+
 func prepare_pair() -> void:
-	get_window().size = Vector2i(900,506)
+	configure_capture_window()
 	for flag in ["1","2","5","6","7","10"]: ProjectSettings.set_setting("debug/approved_map_step"+flag,true)
 	ProjectSettings.set_setting("debug/start_flow14",true)
 	if not OS.get_user_data_dir().replace("\\","/").contains("v131_feel"):
@@ -133,7 +136,7 @@ func replay() -> void:
 		await RenderingServer.frame_post_draw
 		var captured_ms := (Time.get_ticks_usec()-start)/1000.0
 		var im := get_viewport().get_texture().get_image()
-		im.resize(960,540,Image.INTERPOLATE_LANCZOS)
+		im = preload("res://scripts/qa/V131Capture.gd").fit(im)
 		images.append(im)
 		captures.append({"index":i,"actual_ms":captured_ms,"gob_frame":gob.sprite.frame,"explorer_frame":explorer.sprite.frame,"gob_hp":gob.hp,"explorer_hp":explorer.hp})
 	# PNG compression must not stall or shift the requested 100ms cadence.

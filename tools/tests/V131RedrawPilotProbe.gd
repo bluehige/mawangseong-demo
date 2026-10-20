@@ -1,6 +1,23 @@
 extends "res://tools/tests/V131CombatFeelProbe.gd"
 ## Actual map renderer and product actors; only the disposable QA export uses this autoload.
 var pilot_actors: Array = []
+
+static func sample_attack_pose(actor: Node, elapsed: float) -> void:
+	# Use the live controller, as the real attack path does. A detached controller
+	# leaves actor.combat_feel inactive and re-enables Unit's legacy squash.
+	if actor.combat_feel == null: actor.enable_combat_feel(true)
+	actor.combat_feel.attack_elapsed = elapsed
+	actor.combat_feel.sync_attack_frame()
+	actor._apply_visual_pose()
+	actor.sprite.pause()
+
+func pose_actor(actor: Node, elapsed: float) -> void:
+	sample_attack_pose(actor,elapsed)
+
+func capture_frame(direction_index: int, frame: int) -> void:
+	var im := preload("res://scripts/qa/V131Capture.gd").fit(get_viewport().get_texture().get_image())
+	im.save_png("user://capture-"+str(direction_index)+"-"+str(frame).pad_zeros(2)+".png")
+
 func run() -> void:
 	label = "before" if OS.get_cmdline_user_args().has("--feel-before") else "after"
 	await prepare_pair()
@@ -40,14 +57,12 @@ func run() -> void:
 		for frame in 24:
 			var elapsed: float = .42*frame/24.0
 			for actor in pilot_actors:
-				var timing = preload("res://scripts/combat/V131CombatFeel.gd").new();timing.setup(actor)
-				timing.attack_elapsed=elapsed;timing.sync_attack_frame();actor._apply_visual_pose();timing.dispose();actor.sprite.pause()
+				pose_actor(actor,elapsed)
 			view.battle_ui.layout_vitals()
 			await frames(2)
 			if DisplayServer.get_name()!="headless":
 				await RenderingServer.frame_post_draw
-				var im := get_viewport().get_texture().get_image();im.resize(960,540)
-				im.save_png("user://capture-"+str(0 if direction.y>0 else 1)+"-"+str(frame).pad_zeros(2)+".png")
+				await capture_frame(0 if direction.y>0 else 1,frame)
 	var f := FileAccess.open("user://pilot-exe.json",FileAccess.WRITE)
 	f.store_string(JSON.stringify({"checks":checks,"failures":failures,"actors":evidence},"\t")); f.close()
 	game._shutdown_audio_for_exit();game.campaign_autosave_pending=false
