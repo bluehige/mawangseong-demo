@@ -2,7 +2,7 @@
 
 **사용자 확인 대기.**
 
-처리 2757/10508개, 장 묶음 적용 19개. Codex 대사 작성·수정 0자.
+처리 2943/10508개, 장 묶음 적용 20개. Codex 대사 작성·수정 0자.
 0160d 지침·좋은 예/나쁜 예·캐릭터 성격표를 그대로 사용했다. 파일럿 동결 원문을 기준으로 아르곤 응답 문자열을 직접 적용한다.
 
 ## 1. 메타데이터
@@ -22,12 +22,12 @@
 
 | 언어 | 대상 | 처리 | 변경 | 원문 유지 | 변경률 |
 |---|---:|---:|---:|---:|---:|
-| ko | 3508 | 919 | 121 | 798 | 13.17% |
-| en | 3500 | 919 | 136 | 783 | 14.8% |
-| zh_CN | 3500 | 919 | 150 | 769 | 16.32% |
+| ko | 3508 | 981 | 128 | 853 | 13.05% |
+| en | 3500 | 981 | 147 | 834 | 14.98% |
+| zh_CN | 3500 | 981 | 163 | 818 | 16.62% |
 
-- 호출 229회 / 입력 5,417,342 / 출력 186,880 / thinking 0 토큰.
-- 추정 비용 $12.703484. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
+- 호출 245회 / 입력 5,822,967 / 출력 202,462 / thinking 0 토큰.
+- 추정 비용 $13.670554. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
 
 ## 4. 변경 파일
 
@@ -57,7 +57,7 @@
 
 ## 8. 다음 작업
 
-남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
+남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
 전체 적용 후 0121b 3언어×해상도×배율, 대화 소유권·DAY1~30 headless, 실제 EXE 6장 확인.
 헤드의 별도 병합 지시 전까지 사용자 확인 대기.
 
@@ -2107,3 +2107,147 @@
 - `봉쇄 명령서 수호: 전날 작전의 후속대를 막고 왕국의 추적 경로를 끊었다. (day19_recovery_team_defeated)` (zh_CN)
   - 원문: 守护封锁命令：拦住前一天作战引来的后续部队，切断了王国的追踪路线。(day19_recovery_team_defeated)
   - 아르곤: 守护封锁命令：拦住前一天作战引来的后续部队，切断了王国的追踪路线。(day19_recovery_team_defeated)
+
+### STORY_D20_COMBAT_01
+
+- `STORY_D20_COMBAT_01_001` (ko)
+  - 원문: 첫 공병이 전선에서 빠졌습니다. 어느 방으로 향하는지 보십시오.
+  - 아르곤: 첫 공병이 전선에서 빠졌습니다. 어느 방으로 향하는지 보십시오.
+- `STORY_D20_COMBAT_01_002` (ko)
+  - 원문: 작동 시설 확인. 무력화 작업 시작!
+  - 아르곤: 작동 시설 확인. 무력화 작업 시작!
+- `STORY_D20_COMBAT_01_003` (ko)
+  - 원문: 남의 시설 만지기 전에 사용 신청서부터 써!
+  - 아르곤: 남의 시설 만지기 전에 사용 신청서부터 써!
+
+### STORY_D20_COMBAT_02
+
+- `STORY_D20_COMBAT_02_001` (ko)
+  - 원문: 방패병이 붙었어요! 곱이 돌아올 때까지 제가 잡고 있을게요!
+  - 아르곤: 방패병이 붙었어요! 곱이 돌아올 때까지 제가 잡고 있을게요!
+- `STORY_D20_COMBAT_02_002` (ko)
+  - 원문: 저쪽은 이미 멈췄다! 다른 방으로 간다!
+  - 아르곤: 저쪽은 이미 멈췄다! 다른 방으로 간다!
+- `STORY_D20_COMBAT_02_003` (ko)
+  - 원문: 둘이 다른 곳으로 갈라져. 마왕님, 어느 쪽부터?
+  - 아르곤: 둘이 다른 곳으로 갈라져. 마왕님, 어느 쪽부터?
+
+### STORY_D20_COMBAT_03
+
+- `STORY_D20_COMBAT_03_001` (ko)
+  - 원문: 곧 지휘선에 합류합니다. 부상 보고서와 방어 물자는 제 양식대로 다시 배부합니다.
+  - 아르곤: 곧 지휘선에 합류합니다. 부상 보고서와 방어 물자는 제 양식대로 다시 배부합니다.
+- `STORY_D20_COMBAT_03_002` (ko)
+  - 원문: 회복에도 양식이 필요해?
+  - 아르곤: 회복에도 양식이 필요해?
+- `STORY_D20_COMBAT_03_003` (ko)
+  - 원문: 미작성자는 지급 대상에서 제외됩니다.
+  - 아르곤: 미작성자는 지급 대상에서 제외됩니다.
+
+### STORY_D20_MANAGEMENT
+
+- `STORY_D20_MANAGEMENT_001` (ko)
+  - 원문: 왕좌 공격 기록보다 병영과 감시초소 작동 시간을 먼저 조사했습니다.
+  - 아르곤: 왕좌 공격 기록보다 병영과 감시초소 가동 시간부터 조사했습니다.
+- `STORY_D20_MANAGEMENT_002` (ko)
+  - 원문: 남의 집 시설 사용 시간까지 적어갔어?
+  - 아르곤: 남의 성 시설 쓰는 시간까지 적어갔어?
+- `STORY_D20_MANAGEMENT_011` (ko)
+  - 원문: 무서운 사람이네.
+  - 아르곤: 무서운 사람이네.
+
+### STORY_D20_PRECOMBAT
+
+- `STORY_D20_PRECOMBAT_001` (ko)
+  - 원문: 첫 공병이 시설로 빠지고, 전열이 흔들릴 때쯤 두 번째가 다른 방을 노릴 겁니다. 움직이는 방향을 놓치지 마십시오.
+  - 아르곤: 첫 공병이 시설로 빠지고, 전열이 흔들릴 때쯤 두 번째가 다른 방을 노릴 겁니다. 움직이는 방향을 놓치지 마십시오.
+- `STORY_D20_PRECOMBAT_002` (ko)
+  - 원문: 한 명을 놓치면 시설이 계속 멈춰요?
+  - 아르곤: 한 명을 놓치면 시설이 계속 멈춰요?
+- `STORY_D20_PRECOMBAT_011` (ko)
+  - 원문: 개별 적이 아니라 전투 순서를 보고 계시는군요.
+  - 아르곤: 개별 적이 아니라 전투 순서를 보고 계시는군요.
+
+### STORY_D20_RESULT_WIN
+
+- `STORY_D20_RESULT_WIN_001` (ko)
+  - 원문: 공병 연락 두절, 방호 물자 소진, 지휘선 붕괴… 수치가 맞지 않는군요.
+  - 아르곤: 공병 연락 두절, 방호 물자 소진, 지휘선 붕괴… 수치가 맞지 않는군요.
+- `STORY_D20_RESULT_WIN_002` (ko)
+  - 원문: 싸움이 늘 장부대로 끝나진 않거든.
+  - 아르곤: 싸움이 늘 장부대로 끝나진 않거든.
+- `STORY_D20_RESULT_WIN_011` (ko)
+  - 원문: 마왕님, 성이 움직여요. 벽도, 시설도 전부 달라지고 있어요!
+  - 아르곤: 마왕님, 성이 움직여요. 벽도, 시설도 전부 달라지고 있어요!
+
+### data/campaign_days.json#/day_20/combat_start_lines
+
+- `82ce4882fd1dbd0ab1580aa2::ko` (ko)
+  - 원문: 바티: 공병이 시설을 목표로 정했습니다. 목표 표시를 보고 추격할 부하를 돌리십시오.
+  - 아르곤: 바티: 공병이 시설을 목표로 정했습니다. 목표 표시를 보고 추격할 부하를 돌리십시오.
+- `바티: 공병이 시설을 목표로 정했습니다. 목표 표시를 보고 추격할 부하를 돌리십시오.` (en)
+  - 원문: Bati: An engineer has selected a facility. Check the target marker and redirect a minion to pursue.
+  - 아르곤: Bati: An engineer has selected a facility. Check the target marker and redirect a minion to pursue.
+- `바티: 공병이 시설을 목표로 정했습니다. 목표 표시를 보고 추격할 부하를 돌리십시오.` (zh_CN)
+  - 원문: 巴蒂：工兵已选定目标设施。请查看目标标记，调派部下追击。
+  - 아르곤: 巴蒂：工兵已选定目标设施。请查看目标标记，调派部下追击。
+
+### data/campaign_days.json#/day_20/combat_timed_lines/0
+
+- `dc9aae5f7c6d7b939a0b7248::ko` (ko)
+  - 원문: 바티: 첫 공병이 5초 뒤 진입합니다. 지도에 표시된 목표 시설을 확인하십시오.
+  - 아르곤: 바티: 첫 공병이 5초 뒤 진입합니다. 지도에 표시된 목표 시설을 확인하십시오.
+- `바티: 첫 공병이 5초 뒤 진입합니다. 지도에 표시된 목표 시설을 확인하십시오.` (en)
+  - 원문: Bati: The first engineer enters in 5 seconds. Check the target facility marked on the map.
+  - 아르곤: Bati: The first engineer enters in 5 seconds. Check the target facility marked on the map.
+- `바티: 첫 공병이 5초 뒤 진입합니다. 지도에 표시된 목표 시설을 확인하십시오.` (zh_CN)
+  - 원문: 巴蒂：首名工兵将在5秒后进入。请确认地图上标出的目标设施。
+  - 아르곤: 巴蒂：首名工兵将在5秒后进入。请确认地图上标出的目标设施。
+
+### data/campaign_days.json#/day_20/combat_timed_lines/1
+
+- `e4a9d675949a6e63f39e59d7::ko` (ko)
+  - 원문: 아이리스: 두 번째 공병이 5초 뒤 진입합니다. 이미 멈춘 시설은 건너뛰고 다른 시설을 찾을 겁니다.
+  - 아르곤: 아이리스: 두 번째 공병이 5초 뒤 진입합니다. 이미 멈춘 시설은 건너뛰고 다른 시설을 찾을 겁니다.
+- `아이리스: 두 번째 공병이 5초 뒤 진입합니다. 이미 멈춘 시설은 건너뛰고 다른 시설을 찾을 겁니다.` (en)
+  - 원문: Iris: The second engineer enters in 5 seconds. They'll skip disabled facilities and find another.
+  - 아르곤: Iris: The second engineer enters in 5 seconds. They'll skip disabled facilities and find another.
+- `아이리스: 두 번째 공병이 5초 뒤 진입합니다. 이미 멈춘 시설은 건너뛰고 다른 시설을 찾을 겁니다.` (zh_CN)
+  - 원문: 艾莉丝：第二名工兵5秒后进入。他会跳过已停运的设施，寻找另一座。
+  - 아르곤: 艾莉丝：第二名工兵5秒后进入。他会跳过已停运的设施，寻找另一座。
+
+### data/campaign_days.json#/day_20/combat_timed_lines/2
+
+- `c7b782bafb08546332ac7b7f::ko` (ko)
+  - 원문: 로만: 5초 뒤 지휘선에 합류합니다. 부상 보고서와 방어 물자는 제 양식대로 다시 배부합니다.
+  - 아르곤: 로만: 5초 뒤 지휘선에 합류합니다. 부상 보고서와 방어 물자는 제 양식대로 다시 배부합니다.
+- `로만: 5초 뒤 지휘선에 합류합니다. 부상 보고서와 방어 물자는 제 양식대로 다시 배부합니다.` (en)
+  - 원문: Roman: Joining the command line in 5 seconds. Injury reports and defense supplies will be reissued using my forms.
+  - 아르곤: Roman: Joining the command line in 5 seconds. Injury reports and defense supplies will be reissued using my forms.
+- `로만: 5초 뒤 지휘선에 합류합니다. 부상 보고서와 방어 물자는 제 양식대로 다시 배부합니다.` (zh_CN)
+  - 원문: 罗曼：5秒后加入指挥线。伤情报告和防御物资将按我的表格重新发放。
+  - 아르곤: 罗曼：5秒后加入指挥线。伤情报告和防御物资将按我的表格重新发放。
+
+### data/campaign_days.json#/day_20/management_lines
+
+- `422ea1152fc7e39c6b3fbd00::ko` (ko)
+  - 원문: 아이리스: 왕좌 공격 기록보다 병영과 감시초소의 작동 시간을 먼저 조사했습니다. 오늘은 왕국 공병이 그 장치를 멈출 겁니다.
+  - 아르곤: 아이리스: 왕좌 공격 기록보다 병영과 감시초소의 작동 시간을 먼저 조사했습니다. 오늘은 왕국 공병이 그 장치를 멈출 겁니다.
+- `81f3fd6915998d9a878054fb::ko` (ko)
+  - 원문: 바티: 공병은 가장 가까운 작동 중 시설을 목표로 삼습니다. 목표 시설은 전투 지도와 시설 효과 패널에 즉시 표시됩니다.
+  - 아르곤: 바티: 공병은 가장 가까운 작동 중 시설을 목표로 삼습니다. 목표 시설은 전투 지도와 시설 효과 패널에 즉시 표시됩니다.
+- `6472a01c368597edd972fa10::ko` (ko)
+  - 원문: 바티: 첫 공병은 15초, 두 번째는 36초입니다. 한 명을 놓치더라도 무력화는 10초 뒤 자동으로 풀립니다.
+  - 아르곤: 바티: 첫 공병은 15초, 두 번째는 36초입니다. 한 명을 놓치더라도 무력화는 10초 뒤 자동으로 풀립니다.
+
+### data/campaign_days.json#/day_20/result_lines
+
+- `60c7fb8fb63261bda7a23077::ko` (ko)
+  - 원문: 왕국 공병 격퇴: 시설 교란 부대를 막고 방어 기능을 복구했다. (day20_engineers_repulsed)
+  - 아르곤: 왕국 공병 격퇴: 시설 교란 부대를 막고 방어 기능을 복구했다. (day20_engineers_repulsed)
+- `c38bbe342672b36924455437::ko` (ko)
+  - 원문: 보급 지휘 격파: 로만의 회복·방호 명령을 끊고 장기전 계획을 무너뜨렸다. (day20_roman_supply_broken)
+  - 아르곤: 보급 지휘 격파: 로만의 회복·방호 명령을 끊고 장기전 계획을 무너뜨렸다. (day20_roman_supply_broken)
+- `9dc1d13a010f72c2e0b86294::ko` (ko)
+  - 원문: 3장 클리어: 왕국은 마왕성을 전투 요새로 재분류했다. (chapter_three_clear)
+  - 아르곤: 3장 클리어: 왕국은 마왕성을 전투 요새로 재분류했다. (chapter_three_clear)
