@@ -5577,20 +5577,28 @@ func _perform_standard_attack(attacker:Node,target:Node,fighting_retreat:bool=fa
 	var impact:Dictionary={"applied":true,"requested_damage":damage,"dealt_damage":0,"actual_hp_loss":0,"target_id":target.get_instance_id()}
 	if is_imp_projectile:
 		_launch_damage_projectile(attacker, target, damage, false, "basic")
+	elif _defer_standard_melee_contact(attacker,target,damage,impact,contact_callback):
+		impact["queued"] = true
 	else:
-		var hp_before = int(target.hp)
-		var dealt_damage = target.receive_damage(damage)
-		_record_damage_contribution(attacker, target, damage, dealt_damage, hp_before)
-		impact.dealt_damage=dealt_damage;impact.actual_hp_loss=maxi(0,hp_before-int(target.hp))
-		if contact_callback.is_valid():contact_callback.call(impact)
-		if attacker.faction == Constants.FACTION_MONSTER and str(attacker.unit_id) == "graveyard_hound" and float(target.scent_mark_timer) > 0.0 and root.has_method("_record_update3_duo_link_action"):
-			root._record_update3_duo_link_action("monster_koko", "marked_target_damage", maxi(1, dealt_damage), "koko_marked:%d:%d" % [target.get_instance_id(), Time.get_ticks_usec()])
-		if attacker.faction == Constants.FACTION_MONSTER and str(attacker.unit_id) == "stone_sentinel" and float(attacker.guard_timer) > 0.0 and root.has_method("_record_update3_duo_link_action"):
-			root._record_update3_duo_link_action("mon_contract_dolkong", "fixed_attack", 1, "fixed_attack:%d:%d" % [attacker.get_instance_id(), Time.get_ticks_usec()])
-		var tail := Callable(self, "_complete_melee_hit").bind(attacker, target, dealt_damage)
-		if presentation_hold: pending_atomic_tail = tail
-		else: tail.call()
+		_resolve_standard_melee_contact(attacker,target,damage,impact,contact_callback)
 	return impact
+
+func _defer_standard_melee_contact(_attacker: Node, _target: Node, _damage: int, _impact: Dictionary, _callback: Callable) -> bool:
+	return false
+
+func _resolve_standard_melee_contact(attacker: Node, target: Node, damage: int, impact: Dictionary, contact_callback: Callable) -> void:
+	var hp_before = int(target.hp)
+	var dealt_damage = target.receive_damage(damage)
+	_record_damage_contribution(attacker, target, damage, dealt_damage, hp_before)
+	impact.dealt_damage=dealt_damage;impact.actual_hp_loss=maxi(0,hp_before-int(target.hp))
+	if contact_callback.is_valid():contact_callback.call(impact)
+	if attacker.faction == Constants.FACTION_MONSTER and str(attacker.unit_id) == "graveyard_hound" and float(target.scent_mark_timer) > 0.0 and root.has_method("_record_update3_duo_link_action"):
+		root._record_update3_duo_link_action("monster_koko", "marked_target_damage", maxi(1, dealt_damage), "koko_marked:%d:%d" % [target.get_instance_id(), Time.get_ticks_usec()])
+	if attacker.faction == Constants.FACTION_MONSTER and str(attacker.unit_id) == "stone_sentinel" and float(attacker.guard_timer) > 0.0 and root.has_method("_record_update3_duo_link_action"):
+		root._record_update3_duo_link_action("mon_contract_dolkong", "fixed_attack", 1, "fixed_attack:%d:%d" % [attacker.get_instance_id(), Time.get_ticks_usec()])
+	var tail := Callable(self, "_complete_melee_hit").bind(attacker, target, dealt_damage)
+	if presentation_hold: pending_atomic_tail = tail
+	else: tail.call()
 
 func _complete_melee_hit(attacker: Node, target: Node, dealt_damage: int) -> void:
 	if not is_instance_valid(attacker) or not is_instance_valid(target): return

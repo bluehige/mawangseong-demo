@@ -29,6 +29,14 @@ var first_paper_hit := true
 var incoming_source: Node
 var incoming_area := false
 var incoming_fire := false
+var combat_feel: RefCounted
+
+func enable_combat_feel(enabled: bool) -> void:
+	if combat_feel != null: combat_feel.dispose()
+	combat_feel = null
+	if enabled:
+		combat_feel = preload("res://scripts/combat/V131CombatFeel.gd").new()
+		combat_feel.setup(self)
 
 func setup(source_id: String, stats: Dictionary, unit_faction: String, room_id: String) -> void:
 	super.setup(source_id,stats,unit_faction,room_id)
@@ -56,6 +64,7 @@ func attach_map_visuals(parent: Node2D) -> void:
 	refresh_depth_slot()
 
 func _exit_tree() -> void:
+	if combat_feel != null: combat_feel.dispose(); combat_feel = null
 	if is_instance_valid(map_visual): map_visual.queue_free()
 	if is_instance_valid(vitals): vitals.queue_free()
 	if is_instance_valid(silhouette): silhouette.queue_free()
@@ -108,7 +117,13 @@ func _clamp_to_dungeon_point(point: Vector2) -> Vector2:
 	return battle_map.clamp_to_walkable(point) if battle_map!=null else point
 
 func _apply_visual_pose() -> void:
+	var saved_attack := attack_anim_timer
+	var saved_hit := hit_anim_timer
+	if combat_feel != null:
+		if combat_feel.attack_elapsed >= 0.0: attack_anim_timer = 0.0
+		if combat_feel.hit_left > 0.0: hit_anim_timer = 0.0
 	super._apply_visual_pose()
+	attack_anim_timer = saved_attack; hit_anim_timer = saved_hit
 	if quarter_art: sprite.flip_h = facing.x>0 if facing.y>=0 else facing.x<0
 	if sprite==null or idle_frame==null: return
 	# Preserve motion/squash/recoil from Unit, but normalize the visible idle body.
@@ -132,6 +147,7 @@ func _apply_visual_pose() -> void:
 	var anchor := (Vector2(bounds.get_center().x,bounds.end.y)-frame.get_size()/2)*sprite.scale
 	if sprite.flip_h: anchor.x *= -1
 	visual_body.position = -anchor.rotated(sprite.rotation)+motion_offset*ratio
+	if combat_feel != null: combat_feel.apply_pose()
 	update_silhouette()
 	_refresh_combat_ui_anchors()
 
@@ -249,6 +265,10 @@ func refresh_depth_slot() -> void:
 	update_silhouette()
 
 func _physics_process(delta: float) -> void:
+	if combat_feel != null and combat_feel.tick(delta):
+		velocity = Vector2.ZERO
+		refresh_depth_slot()
+		return
 	root_timer = maxf(0,root_timer-delta*simulation_speed)
 	var previous := position
 	if faction==Constants.FACTION_ENEMY and battle_runtime!=null: battle_runtime.hold_enemy_contact(self)
@@ -259,6 +279,10 @@ func _physics_process(delta: float) -> void:
 	if health!=null:
 		health.sync(0.0 if battle_runtime!=null and battle_runtime.root.combat_paused else delta*simulation_speed)
 		selection_art.visible = selected and is_alive()
+
+func set_simulation_speed(value: float) -> void:
+	super.set_simulation_speed(value)
+	if combat_feel != null and combat_feel.stop_left > 0.0: sprite.pause()
 
 func get_cell_tags(target_unit: Node = null) -> Dictionary:
 	return battle_map.tags_for(self,target_unit) if battle_map!=null else {}

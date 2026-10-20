@@ -44,6 +44,20 @@ var monster_skills = preload("res://scripts/combat/V130RMonsterSkills.gd").new()
 const Ach = preload("res://scripts/achievements/AchievementGameplay.gd")
 var achievement_state := {}
 var duos = preload("res://scripts/combat/V130RDuoRuntime.gd").new()
+## Stage 0: no settings/save schema change. Only this exact pair opts in.
+var combat_feel_prototype := true
+var _feel_contact_target: Node
+
+func set_combat_feel_prototype(enabled: bool) -> void:
+	combat_feel_prototype = enabled
+	for unit in root.monster_units+root.enemy_units: _configure_combat_feel(unit)
+
+func _configure_combat_feel(unit: Node) -> void:
+	var allowed: bool = unit.unit_id=="explorer" and unit.faction==Constants.FACTION_ENEMY or unit.unit_id=="goblin" and str(unit.get_meta("instance_id",""))=="mon_core_gob"
+	unit.enable_combat_feel(combat_feel_prototype and allowed)
+
+func _feel_pair(attacker: Node, target: Node) -> bool:
+	return combat_feel_prototype and is_instance_valid(attacker) and is_instance_valid(target) and attacker.get("combat_feel")!=null and target.get("combat_feel")!=null
 
 func activate_v130r_duo(id: String) -> bool:
 	return duos.activate(id)
@@ -119,6 +133,7 @@ func make_unit(id: String, stats: Dictionary, faction: String, room_id: String) 
 	var unit = BattleUnit.new(); unit.battle_map = map; unit.battle_runtime = self
 	actors.add_child(unit); unit.setup(id,stats,faction,room_id)
 	unit.attach_map_visuals(visuals)
+	_configure_combat_feel(unit)
 	root._connect_combat_unit(unit)
 	return unit
 
@@ -134,6 +149,7 @@ func spawn_monsters() -> void:
 			unit.activate_growth_preparation(root._growth_preparation_combat_name(species),root._result_growth_preparation_preview(species))
 		unit.display_name = row.display_name; unit.name_label.text = LanguageSettings.ui_text(row.display_name)+(LanguageSettings.text("map.hungry") if GameState.is_hungry(species) else "")
 		unit.set_meta("instance_id",id); unit.set_meta("base_attack_range",unit.attack_range)
+		_configure_combat_feel(unit)
 		unit.position = defense_home(assignments[id])
 		homes[unit.get_instance_id()] = unit.position
 		root.monster_roster[species] = root.monster_roster.get(species,{"level":1,"exp":0}).duplicate(true)
@@ -399,6 +415,7 @@ func _hold_attack_position(unit: Node, target: Node) -> bool:
 	return true
 
 func try_attack(attacker: Node, opponents: Array) -> void:
+	if attacker.combat_feel!=null and attacker.combat_feel.locked(): return
 	if attacker.faction==Constants.FACTION_ENEMY and enemy_engagement_target(attacker)==null: return
 	if attacker==direct_unit and not attacker.path_points.is_empty(): return
 	if attacker.faction==Constants.FACTION_MONSTER and root.combat_time<command_until and command in ["rally","emergency_retreat","lure_retreat"] and not attacker.path_points.is_empty(): return
@@ -541,6 +558,7 @@ func rebuild_trap_tags() -> void:
 
 func request_unit_skill(unit: Node, slot: int, notify_ai: bool = false) -> bool:
 	if not is_instance_valid(unit) or not running or root.combat_paused: return false
+	if unit.combat_feel!=null and unit.combat_feel.locked(): return false
 	var slots: Array = skill_slots_for(unit)
 	if slot>=0 and slot<slots.size() and monster_skills.definitions.has(str(slots[slot])):
 		return monster_skills.cast(unit,str(slots[slot]),notify_ai)
@@ -619,6 +637,9 @@ func _apply_vfx_profile(sprite: AnimatedSprite2D, effect_id: String, requested_s
 	sprite.z_index = 3600-root.effect_root.z_index
 
 func spawn_slash(point: Vector2, delay: float = 0.0) -> void:
+	if is_instance_valid(_feel_contact_target):
+		preload("res://scripts/combat/V131CombatFeel.gd").impact(self,_feel_contact_target)
+		return
 	if delay>0:
 		_create_combat_tween().tween_interval(_visual_seconds(delay)).finished.connect(spawn_slash.bind(point))
 		return
@@ -658,7 +679,44 @@ func spawn_damage_number(point: Vector2, damage: int, faction: String, _anchor_t
 	tween.tween_callback(number.queue_free)
 
 func _spawn_contact_damage_number(target: Node, damage: int, _attacker, _attacker_id: String, _contact_kind: String) -> void:
+	if _feel_pair(_attacker,target) and _contact_kind=="melee":
+		_spawn_feel_damage_number(target,damage)
+		return
 	spawn_damage_number(target.position,damage,target.faction,target)
+
+func _spawn_feel_damage_number(target: Node, damage: int) -> void:
+	if damage<=0 or not running: return
+	var number := Label.new()
+	number.name = "V131DamagePop"; number.text = "−%d" % damage
+	number.add_theme_font_override("font",preload("res://assets/fonts/NEXON_Maplestory_Bold.otf"))
+	number.add_theme_font_size_override("font_size",26)
+	number.add_theme_color_override("font_color",Color("ffb9ad") if target.faction=="monster" else Color("fff0b1"))
+	number.add_theme_color_override("font_outline_color",Color("241823"))
+	number.add_theme_constant_override("outline_size",5)
+	var side := -1.0 if contact_feedback_sequence%2==0 else 1.0
+	number.position = target.position+target.combat_anchor_local("head")+Vector2(side*14-18,-24)
+	number.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.effect_root.add_child(number)
+	number.pivot_offset = number.get_minimum_size()/2
+	var scale := Vector2.ONE*Presentation.ui_scale(target.unit_id)
+	number.scale = scale*.72
+	var tween := _create_combat_tween().bind_node(number)
+	tween.tween_property(number,"scale",scale*1.28,_visual_seconds(.065)).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.parallel().tween_property(number,"position",number.position+Vector2(side*8,-14),_visual_seconds(.10))
+	tween.tween_property(number,"scale",scale,_visual_seconds(.085))
+	tween.tween_property(number,"position",number.position+Vector2(side*12,-32),_visual_seconds(.34))
+	tween.parallel().tween_property(number,"modulate:a",0.0,_visual_seconds(.34)).set_delay(_visual_seconds(.08))
+	tween.tween_callback(number.queue_free)
+
+func _show_combat_hit_feedback(source_position: Vector2, attacker_id: String, target, damage: int, force_camera_kick: bool, contact_kind: String = "melee", attacker = null, contact_token: String = "") -> void:
+	var prototype: bool = _feel_pair(attacker,target) and contact_kind=="melee" and damage>0
+	if prototype:
+		attacker.combat_feel.stop()
+		target.combat_feel.hit()
+		_feel_contact_target = target
+	super._show_combat_hit_feedback(source_position,attacker_id,target,damage,force_camera_kick,contact_kind,attacker,contact_token)
+	if prototype and is_instance_valid(target): target._apply_visual_pose()
+	_feel_contact_target = null
 
 func issue_command(id: String, point: Vector2 = Vector2.INF, target: Node = null) -> bool:
 	if id not in ["rally","focus_attack","emergency_retreat","hold_ground","lure_retreat"] or not running: return false
@@ -741,9 +799,24 @@ func _perform_standard_attack(attacker: Node, target: Node, fighting_retreat: bo
 		attacker.attack_cooldown = attacker.effective_attack_interval()
 		return {"applied":true}
 	var result := super._perform_standard_attack(attacker,target,fighting_retreat,contact_callback)
+	if result.get("queued",false): return result
 	if result.get("applied",false): monster_skills.on_hit(attacker,target)
 	duos.hit(attacker,target,result.get("applied",false))
 	return result
+
+func _defer_standard_melee_contact(attacker: Node, target: Node, damage: int, impact: Dictionary, callback: Callable) -> bool:
+	if not _feel_pair(attacker,target): return false
+	attacker.combat_feel.begin_attack(_finish_feel_contact.bind(attacker,target,damage,impact,callback))
+	return true
+
+func _finish_feel_contact(attacker: Node, target: Node, damage: int, impact: Dictionary, callback: Callable) -> void:
+	if not running or not is_instance_valid(attacker) or not is_instance_valid(target) or not attacker.is_alive() or not target.is_alive() or not target.is_targetable_by(attacker):
+		impact["applied"] = false
+		return
+	# Keep the committed target and original damage computation/cooldown values.
+	_resolve_standard_melee_contact(attacker,target,damage,impact,callback)
+	monster_skills.on_hit(attacker,target)
+	duos.hit(attacker,target,true)
 
 func on_unit_downed(unit: Node) -> void:
 	monster_skills.on_downed(unit)
