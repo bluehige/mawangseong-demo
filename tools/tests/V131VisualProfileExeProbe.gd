@@ -21,7 +21,7 @@ func run() -> void:
 		anchors.append({"id":actor.unit_id,"position":str(actor.position),"scale":str(actor.sprite.scale),"pivot":str(actor.visual_body.position),"head":str(actor.combat_anchor_local("head")),"hp":str(actor.desired_vitals_position(v.camera_scale))})
 	write_json("anchors",anchors)
 	await RenderingServer.frame_post_draw
-	var image := get_viewport().get_texture().get_image(); image.resize(960,540)
+	var image := get_viewport().get_texture().get_image(); image = preload("res://scripts/qa/V131Capture.gd").fit(image)
 	image.save_png("user://scene.png")
 	# Separate capture-free natural battle sample, no synthetic effect stress.
 	live_playback = true; v.set_physics_process(true); v.battle.set_pause_state(false)

@@ -83,7 +83,7 @@ func showcase() -> void:
 		if p!=null: p.tick(delta)
 		b.combat_effects.tick(delta*(p.visual_scale() if p!=null else 1.0))
 		await RenderingServer.frame_post_draw
-		var im:=get_viewport().get_texture().get_image(); im.resize(960,540); images.append(im)
+		var im:=get_viewport().get_texture().get_image(); im = preload("res://scripts/qa/V131Capture.gd").fit(im); images.append(im)
 	UISettings.reduce_combat_effects=false
 	for i in images.size(): images[i].save_png("user://showcase_%02d.png" % i)
 	write_json("stage4-showcase",{"fixture":true,"natural_fps_separate":true,"events_ms":{"charge":0,"heavy":500,"throne":1150,"arrival":1900,"last_enemy":2700,"reduce":3300},"metrics":effect_metrics(),"failures":failures})

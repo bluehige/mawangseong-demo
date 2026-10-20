@@ -36,7 +36,7 @@ func disable_saves() -> void:
 func boot() -> void:
 	check(OS.get_user_data_dir().replace("\\","/").contains("v131_scale"),"isolated profile")
 	if not failures.is_empty(): return
-	get_window().size = Vector2i(900,506)
+	get_window().size = Vector2i(1280,720)
 	for flag in ["1","2","5","6","7","10"]: ProjectSettings.set_setting("debug/approved_map_step"+flag,true)
 	ProjectSettings.set_setting("debug/start_flow14",true)
 	await frames(1)
@@ -133,7 +133,7 @@ func show_occlusion(kind: String) -> void:
 	view.battle_ui.layout_vitals()
 	await frames(3); await RenderingServer.frame_post_draw
 	var image := get_viewport().get_texture().get_image()
-	image.resize(960,540,Image.INTERPOLATE_LANCZOS)
+	image = preload("res://scripts/qa/V131Capture.gd").fit(image)
 	image.save_png("user://scale-"+kind+".png")
 	print("SCALE_OCCLUSION ",kind," cell=",cell," unit=",unit.unit_id)
 
@@ -168,7 +168,7 @@ func sample() -> void:
 	view.battle_ui.refresh(); view.battle_ui.layout_vitals()
 	await frames(2); await RenderingServer.frame_post_draw
 	var image := get_viewport().get_texture().get_image()
-	image.resize(960,540,Image.INTERPOLATE_LANCZOS)
+	image = preload("res://scripts/qa/V131Capture.gd").fit(image)
 	image.save_png("user://scale-scene.png")
 	save_result()
 	var natural := FileAccess.open("user://scale-natural.json",FileAccess.WRITE)
