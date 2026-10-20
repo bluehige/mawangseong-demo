@@ -1,3 +1,9 @@
+## 2026-10-21 V131 sprite redraw batch3 / TARGETED_PASS
+
+[V131 batch3 handoff](V131_REDRAW_BATCH3_2026-10-21.md): 17 new enemies/bosses/specials + 5 prior incomplete species recovered. 22 disabled candidates, 44 sheets, 264 selected rows, 1232 frames; no remaining production rows. All 54 non-pilot species / 108 candidate sheets are indexed in assets/source/imagegen/v131_redraw_batch3/completion-index.json. Godot/runtime wiring/other worktree writes/push were not performed. Direct views 15, max edge 960. Spore skill replacements passed numeric cap-scale QA but need head visual review because the view limit was reached. Next: head review, then 0147d connection and game validation. Art SHA 7a08a4c704bfd9bf698ccaebe6641b8a6297d4a5.
+
+---
+
 ## 2026-10-21 V131 스프라이트 재제작 배치2 / PARTIAL · 적14종 완성 / 2종2줄 인계
 
 [배치2 제작·검증·제약 인계](V131_REDRAW_BATCH2_2026-10-21.md), [원작/바이블16종 묶음](../../tmp/v131_redraw/batch/batch2/bibles-review.png), [로컬 검토 안내](../../tmp/v131_redraw/batch/batch2/REVIEW.md), [비활성 프로필 초안](../../assets/source/imagegen/v131_redraw_batch2/profile-draft.json). `codex/v131-art`에서 로컬 v131 최신108b8c53을482077d5로 먼저 병합했다. 아트·도구·검증 SHA `7c6e0e7b4a940e56855f778acc5047c25b55872d`. 원본244장·줄 후보228개 중190줄/884프레임 통과, 적14종 양방향 완성·후보시트30장/840프레임. 기존 라이브 JSON 유지, 신규 연결0·Godot0·v131 worktree 수정0. 연결은0147d다.
