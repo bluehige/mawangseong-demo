@@ -2,7 +2,7 @@
 
 **사용자 확인 대기.**
 
-처리 687/10508개, 장 묶음 적용 6개. Codex 대사 작성·수정 0자.
+처리 810/10508개, 장 묶음 적용 7개. Codex 대사 작성·수정 0자.
 0160d 지침·좋은 예/나쁜 예·캐릭터 성격표를 그대로 사용했다. 파일럿 동결 원문을 기준으로 아르곤 응답 문자열을 직접 적용한다.
 
 ## 1. 메타데이터
@@ -22,12 +22,12 @@
 
 | 언어 | 대상 | 처리 | 변경 | 원문 유지 | 변경률 |
 |---|---:|---:|---:|---:|---:|
-| ko | 3508 | 229 | 39 | 190 | 17.03% |
-| en | 3500 | 229 | 44 | 185 | 19.21% |
-| zh_CN | 3500 | 229 | 55 | 174 | 24.02% |
+| ko | 3508 | 270 | 48 | 222 | 17.78% |
+| en | 3500 | 270 | 51 | 219 | 18.89% |
+| zh_CN | 3500 | 270 | 63 | 207 | 23.33% |
 
-- 호출 70회 / 입력 1,628,230 / 출력 55,714 / thinking 0 토큰.
-- 추정 비용 $3.813600. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
+- 호출 79회 / 입력 1,841,599 / 출력 63,206 / thinking 0 토큰.
+- 추정 비용 $4.315258. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
 
 ## 4. 변경 파일
 
@@ -57,7 +57,7 @@
 
 ## 8. 다음 작업
 
-남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY07, DAY08, DAY09, DAY10, DAY11, DAY12, DAY13, DAY14, DAY15, DAY16, DAY17, DAY18, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
+남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY08, DAY09, DAY10, DAY11, DAY12, DAY13, DAY14, DAY15, DAY16, DAY17, DAY18, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
 전체 적용 후 0121b 3언어×해상도×배율, 대화 소유권·DAY1~30 headless, 실제 EXE 6장 확인.
 헤드의 별도 병합 지시 전까지 사용자 확인 대기.
 
@@ -607,3 +607,87 @@
 - `612ffca5b691d2158a156680::ko` (ko)
   - 원문: 바티: 보물 방 주변에 병력이나 감시 초소를 붙여두는 편이 좋습니다.
   - 아르곤: 바티: 보물 방 주변에 병력이나 감시 초소를 붙여두는 편이 좋습니다.
+
+### STORY_D07_COMBAT_01
+
+- `STORY_D07_COMBAT_01_001` (ko)
+  - 원문: 탐험가가 주 경로로 들어옵니다. 도둑은 뒤늦게 보물 방으로 향합니다.
+  - 아르곤: 탐험가가 주 경로로 들어옵니다. 도둑은 뒤늦게 보물 방으로 향합니다.
+- `STORY_D07_COMBAT_01_002` (ko)
+  - 원문: 강화한 시설을 중심으로 버텨라. 돈 들인 만큼 일을 시켜야 한다!
+  - 아르곤: 강화한 시설을 중심으로 버텨라. 돈 들인 만큼 일을 시켜야 한다!
+- `STORY_D07_COMBAT_01_003` (ko)
+  - 원문: 훌륭한 비용 회수 정신입니다.
+  - 아르곤: 훌륭한 비용 회수 정신입니다.
+
+### STORY_D07_COMBAT_02
+
+- `STORY_D07_COMBAT_02_001` (ko)
+  - 원문: 강화한 방 튼튼하다! 곱이 벽 한 번 쳐 봐도 돼?
+  - 아르곤: 강화한 방 튼튼하다! 곱이 벽 한 번 쳐 봐도 돼?
+- `STORY_D07_COMBAT_02_002` (ko)
+  - 원문: 적을 쳐라! 우리 시설 내구도 시험은 오늘 항목에 없다!
+  - 아르곤: 적을 쳐라! 우리 시설 내구도 시험은 오늘 항목에 없다!
+- `STORY_D07_COMBAT_02_003` (ko)
+  - 원문: 푸딩이 앞에서 막을게. 새 방은 뒤에서 우리를 도와줘!
+  - 아르곤: 푸딩이 앞에서 막을게. 새 방은 뒤에서 우리를 도와줘!
+
+### STORY_D07_MANAGEMENT
+
+- `STORY_D07_MANAGEMENT_001` (ko)
+  - 원문: 금화 90, 마력 30이면 시설 하나를 한 단계 강화할 수 있습니다.
+  - 아르곤: 금화 90, 마력 30이면 시설 하나를 한 단계 강화할 수 있습니다.
+- `STORY_D07_MANAGEMENT_002` (ko)
+  - 원문: 숫자가 왜 그렇게 당당하게 큰가? 조금 미안한 척이라도 해라.
+  - 아르곤: 숫자가 왜 그렇게 당당하게 큰가? 조금 미안한 척이라도 해라.
+- `STORY_D07_MANAGEMENT_011` (ko)
+  - 원문: 도둑의 우회 동선을 더 빨리 확인할 수 있겠습니다.
+  - 아르곤: 도둑의 우회 동선을 더 빨리 확인할 수 있겠습니다.
+
+### STORY_D07_PRECOMBAT
+
+- `STORY_D07_PRECOMBAT_001` (ko)
+  - 원문: 하나만 고른다는 게 이렇게 어렵군. 다 고치면 안 되나?
+  - 아르곤: 하나만 고른다는 게 이렇게 어렵군. 다 고치면 안 되나?
+- `STORY_D07_PRECOMBAT_002` (ko)
+  - 원문: 가능은 합니다. 미래의 마왕님께서 현재의 마왕님에게 돈을 보내 주시면 됩니다.
+  - 아르곤: 되긴 합니다. 미래의 마왕님께서 지금의 마왕님께 돈을 보내 주시면요.
+- `STORY_D07_PRECOMBAT_003` (ko)
+  - 원문: 곱은 큰 방 좋아! 주먹 휘둘러도 벽 안 때린다!
+  - 아르곤: 곱은 큰 방 좋아! 주먹 휘둘러도 벽 안 때린다!
+
+### STORY_D07_RESULT_WIN
+
+- `STORY_D07_RESULT_WIN_001` (ko)
+  - 원문: 벽 하나 고쳤을 뿐인데 성 전체가 조금 당당해 보이는군.
+  - 아르곤: 벽 하나 고쳤을 뿐인데 성 전체가 조금 당당해 보이는군.
+- `STORY_D07_RESULT_WIN_002` (ko)
+  - 원문: 벽이 당당한 게 아니라 무너지지 않는 겁니다. 큰 발전입니다.
+  - 아르곤: 벽이 당당한 게 아니라 무너지지 않는 겁니다. 큰 발전입니다.
+- `STORY_D07_RESULT_WIN_003` (ko)
+  - 원문: 투자 비용은 컸지만 수리비 예상치가 내려갔습니다. 장기적으로는 이익입니다.
+  - 아르곤: 목돈은 들었지만 앞으론 수리비가 줄어듭니다. 길게 보면 남는 장사죠.
+
+### data/campaign_days.json#/day_7/combat_start_lines
+
+- `840af88af578781497b30c4f::ko` (ko)
+  - 원문: 바티: 강화한 시설의 위치가 오늘 방어 결과를 가를 겁니다.
+  - 아르곤: 바티: 강화한 시설의 위치가 오늘 방어 결과를 가를 겁니다.
+- `바티: 강화한 시설의 위치가 오늘 방어 결과를 가를 겁니다.` (en)
+  - 원문: Bati: The location of your upgraded facility will decide today's defense.
+  - 아르곤: Bati: The location of your upgraded facility will decide today's defense.
+- `바티: 강화한 시설의 위치가 오늘 방어 결과를 가를 겁니다.` (zh_CN)
+  - 원문: 巴蒂：强化设施的位置，将决定今天的防御结果。
+  - 아르곤: 巴蒂：强化设施的位置，将决定今天的防御结果。
+
+### data/campaign_days.json#/day_7/management_lines
+
+- `b02708382638a25a2b567cb9::ko` (ko)
+  - 원문: 골딘: 금화 90, 마력 30이면 시설 하나를 당장 강화할 수 있습니다.
+  - 아르곤: 골딘: 금화 90, 마력 30이면 시설 딱 하나는 강화할 수 있습니다.
+- `93f8611bb9fcf1b839310cca::ko` (ko)
+  - 원문: 바티: 병영은 가장 안정적이고, 감시 초소는 도둑 대응이 빠릅니다. 회복 둥지는 긴 전투에 맞습니다.
+  - 아르곤: 바티: 무난한 건 병영이고, 도둑 잡기엔 감시 초소, 오래 버티려면 회복 둥지가 딱입니다.
+- `골딘: 금화 90, 마력 30이면 시설 하나를 당장 강화할 수 있습니다.` (en)
+  - 원문: Goldin: With 90 gold and 30 mana, we can upgrade one facility right away.
+  - 아르곤: Goldin: With 90 gold and 30 mana, our budget covers just one upgrade.
