@@ -1,3 +1,13 @@
+## 2026-10-20 V131 전투 타격감 단계0(0140) / TARGETED_PASS · 사용자 확인 대기
+
+[진단57종·수치 사양](V131_COMBAT_FEEL_AUDIT_2026-10-20.md), [실제 EXE·FPS·GIF·전체 변경 목록/인계](V131_COMBAT_FEEL_HANDOFF_2026-10-20.md), [전수 CSV](V131_COMBAT_FEEL_AUDIT_2026-10-20.csv). 사용자 지정 `codex/v130-final f048a2b2`에서 새 `codex/v131` / `task-2/mawangseong-v131` 생성. 제품·검증 `3825a030426fae39b1f032ad1c090e491e994c9c`. 고브 `mon_core_gob`와 일반 탐험가 `explorer` 상호 기본 공격만160ms F3판정·70ms양자지역정지·흰색GPT래스터·찌그러짐/7px밀림·1종접촉시트·숫자팝을 플래그로 분리했다. 기존 피해계산/쿨다운 값/충돌좌표/사용자 세이브 변경0.
+
+몬스터24·적33종 실제 SpriteFrames 조회,직접/접촉/음향101검사 PASS. 전후 Windows release EXE에서 Computer Use F6 재생·정상 종료0/오류0,같은 통제된 DAY1 두 유닛 장면 FPS59.995→59.998·피해15/4동일. `tmp/v131_feel/before.gif`, `after.gif`,각12장PNG/간격약96~104ms·JSON. 짧은 두 유닛 측정으로 밀집 성능이나 자연 전투시간 검수를 대신하지 않는다. 직접열람14개/모두960px이하,Godot직렬1/종료0. 전체57종 그림 타격 위치와 전용 스킬·사망 확대는 미완료로 명시했다.
+
+원래 v131-patch0135잔여·v130-final·Steam Ready·action혼합 작업트리 보존. 영어 로컬 커밋만,push/fetch/PR/태그/main/Steam0. 로컬 main부재·원격최신성미확정. 전체 회귀/전체 플레이/별도 전체 검수 NOT_REQUESTED. **다음: 사용자 확인 대기. 사용자 확인 후 헤드가0141~ 투입하며0135/0136/0137 자동 진행 금지.**
+
+---
+
 ## 2026-10-20 Steam 1.3.0 최종 패키지 / TARGETED_PASS · 사용자 확인 대기
 
 [최종 패키지·표적 회귀·실제 EXE·0135 보존 인계](V130_FINAL_PACKAGE_2026-10-20.md). 사용자 결정 **“0134까지가1.3.0 완성”**에 따라 `codex/v130-final` 새 worktree에서 `e70e04c24b61b65b493b48baa1285556170dc47f` 그대로 clean 확인·새 import·Windows Steam export했다. 제품/PE1.3.0/1.3.0.0, Content10파일·manifest·VDF Desc·SHA ZIP·3언어 최종 패치노트·Evidence6장 갱신. 기존 ZIP/Evidence는 `_old/` 보존, 업적122파일·START_HERE 바이트 유지와 API100/스탯20 대조 PASS.
