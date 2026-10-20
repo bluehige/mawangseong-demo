@@ -8,6 +8,17 @@ ROOT=Path(os.environ.get('MAWANG_REDRAW_WORKSPACE',TOOLS))
 OUT=ROOT/'tmp/v131_redraw/pilot2'
 BASE='0031361f'
 common.ROOT=ROOT;common.OUT=OUT
+def idle():
+ # One engine per this task. Other orchestrated worktrees are independent;
+ # never terminate or claim ownership of their processes.
+ prefix=ROOT.resolve().as_posix().lower().rstrip('/')
+ live=[]
+ for process in common.psutil.process_iter(['pid','name','cmdline']):
+  if not (process.info['name'] or '').lower().startswith(('godot','mawangfeel')):continue
+  arguments=[arg.replace('\\','/').lower().rstrip('/') for arg in (process.info['cmdline'] or [])]
+  if any(arg==prefix or arg.startswith(prefix+'/') for arg in arguments):live.append(process.info['pid'])
+ if live:raise RuntimeError('This task already owns an engine: '+str(live))
+common.idle=idle
 def prepare(label):
  common.idle();project=OUT/('project-'+label)
  if project.exists(): raise RuntimeError('Preserve evidence: project exists')
@@ -48,7 +59,12 @@ def main():
  elif a.mode=='timing':
   # Same frozen campaign entry, RNG, AI and 60Hz clock. Raster shortcut avoids capture cost.
   command=[common.engine(),'--headless','--path',str(project),'res://tools/tests/V131CombatFeelDuration.tscn','--','count=1']
-  common.run(command,'v131_feel-duration-'+a.label,project,timeout=600)
+  # The capture autoload owns and frees its own GameRoot; it must not also run
+  # while the duration scene owns a different campaign instance.
+  config=project/'project.godot';original=config.read_text(encoding='utf-8')
+  config.write_text(re.sub(r'^RedrawProbe=.*\n','',original,flags=re.M),encoding='utf-8')
+  try:common.run(command,'v131_feel-duration-'+a.label,project,timeout=600)
+  finally:config.write_text(original,encoding='utf-8')
  else:
   from PIL import Image,ImageOps,ImageDraw
   results={}

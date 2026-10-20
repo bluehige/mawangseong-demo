@@ -14,7 +14,8 @@ func run()->void:
 	check(document.redraw_profiles.size()==3,"three explicit redraw overrides")
 	for id in document.redraw_profiles:
 		var actor:=Actor.new();add_child(actor)
-		actor.setup(id,DataRegistry.monsters[id],"monster","throne");actor.set_physics_process(false)
+		actor.unit_id=id;actor.faction="monster"
+		actor._configure_combat_sprite(document.units[id].source_path);actor.set_physics_process(false)
 		check(not actor.unit_visual_profile.has("legacy_pose"),id+" redraw selected")
 		var simulation: Array=[actor.hp,actor.atk,actor.def,actor.attack_interval,actor.attack_range,actor.position]
 		for direction in ["SE","NE"]:
