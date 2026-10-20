@@ -190,6 +190,10 @@ def prepare():
                 selected[row['uid']] = row
     # Invariant exclusion decisions are persisted for all 59,114 inventory rows.
     for uid in selected: classification[uid] = 'requested_text'
+    for row in rows:
+        if row['kind']=='transcript_mirror':
+            text_uid=row['source']+'|'+row['pointer'].rsplit('/',1)[0]+'/text|'+row['locale']
+            if text_uid in selected:classification[row['uid']]='structural_mirror_of_requested_text'
     manifest = []
     for row in selected.values():
         row = dict(row)
@@ -644,7 +648,7 @@ def verify_structure():
     ev=d.read(EVIDENCE);manifest=d.read(OUT/'manifest.json');selected={r['key']:r for r in ev['selected']}
     rows_by_file=collections.defaultdict(list)
     for row in manifest:rows_by_file[row['source']].append(row)
-    checked=0;mirror_checks=0
+    checked=0;mirror_checks=0;mirrors=[]
     for source,rows in rows_by_file.items():
         frozen=(OUT/'original_files'/source).read_bytes().decode('utf-8-sig')
         current=(ROOT/source).read_bytes().decode('utf-8-sig')
@@ -664,6 +668,8 @@ def verify_structure():
                 if 'line' in prior:
                     prefix,sep,body=prior['line'].partition(': ')
                     assert new['line']==prefix+sep+expected,(source,pointer,'mirror')
+                    chosen=selected[row['output_key']]
+                    mirrors.append({'uid':source+'|'+parent_pointer+'/line|'+row['locale'],'key':row['output_key']+'::mirror','body_key':row['output_key'],'id':row['id'],'speaker':row['speaker'],'scene':row['scene'],'chapter':row['chapter'],'locale':row['locale'],'source_file':source,'pointer':parent_pointer+'/line','original':prefix+sep+row['text'],'text':new['line'],'immutable_prefix':prefix+sep,'sha256_utf8':sha(new['line']),'body_sha256_utf8':sha(expected),'provenance':'transcript_mirror_of_'+chosen['source'],'call_index':chosen.get('call_index')})
                     new['line']=prior['line'];mirror_checks+=1
         for alias in ev.get('lookup_aliases',[]):
             if alias['source']!=source:continue
@@ -674,6 +680,7 @@ def verify_structure():
         checked+=1
     preexisting=d.read(OUT/'preexisting_import_hashes.json')
     assert all(hashlib.sha256((ROOT/p).read_bytes()).hexdigest()==h for p,h in preexisting.items()),'Preexisting imports changed'
+    ev['transcript_mirrors']=mirrors
     ev['checks']['structure']={'sources_checked':checked,'transcript_mirrors':mirror_checks,'non_dialogue_changes':0,'preexisting_imports_preserved':len(preexisting),'at':now()};save(EVIDENCE,ev)
     print('STRUCTURE_PASS '+str(checked)+' sources, '+str(mirror_checks)+' mirrors',flush=True)
 
@@ -688,11 +695,13 @@ def report():
     ev['cost_estimate_usd']=round((usage.get('promptTokenCount',0)*2+(usage.get('candidatesTokenCount',0)+usage.get('thoughtsTokenCount',0))*10)/1e6,6)
     stats={};groups=collections.defaultdict(list)
     with COMPARISON.open('w',encoding='utf-8-sig',newline='') as f:
-        w=csv.DictWriter(f,fieldnames=['uid','key','id','speaker','scene','chapter','locale','source_file','pointer','original','selected','original_chars','selected_chars','changed','status','provenance','call_index','sha256_utf8']);w.writeheader()
+        w=csv.DictWriter(f,fieldnames=['uid','key','id','speaker','scene','chapter','locale','source_file','pointer','representation','original','selected','original_chars','selected_chars','changed','status','provenance','call_index','sha256_utf8','body_sha256_utf8']);w.writeheader()
         for row in manifest:
             r=selected.get(row['output_key']);value=row['text'] if r is None else r['text']
-            w.writerow({'uid':row['uid'],'key':row['output_key'],'id':row['id'],'speaker':row['speaker'],'scene':row['scene'],'chapter':row['chapter'],'locale':row['locale'],'source_file':row['source'],'pointer':row['pointer'],'original':row['text'],'selected':value,'original_chars':len(row['text']),'selected_chars':len(value),'changed':value!=row['text'],'status':'pending' if r is None else 'applied' if row['chapter'] in ev['chapters'] else 'generated','provenance':'' if r is None else r['source'],'call_index':'' if r is None else r.get('call_index'),'sha256_utf8':'' if r is None else r['sha256_utf8']})
+            w.writerow({'uid':row['uid'],'key':row['output_key'],'id':row['id'],'speaker':row['speaker'],'scene':row['scene'],'chapter':row['chapter'],'locale':row['locale'],'source_file':row['source'],'pointer':row['pointer'],'representation':'body','original':row['text'],'selected':value,'original_chars':len(row['text']),'selected_chars':len(value),'changed':value!=row['text'],'status':'pending' if r is None else 'applied' if row['chapter'] in ev['chapters'] else 'generated','provenance':'' if r is None else r['source'],'call_index':'' if r is None else r.get('call_index'),'sha256_utf8':'' if r is None else r['sha256_utf8'],'body_sha256_utf8':'' if r is None else r['sha256_utf8']})
             if r:groups[row['scene']].append((row,r))
+        for mirror in ev.get('transcript_mirrors',[]):
+            w.writerow({**{k:mirror[k] for k in ('uid','key','id','speaker','scene','chapter','locale','source_file','pointer','original','provenance','call_index','sha256_utf8','body_sha256_utf8')},'representation':'transcript_mirror','selected':mirror['text'],'original_chars':len(mirror['original']),'selected_chars':len(mirror['text']),'changed':mirror['original']!=mirror['text'],'status':'applied'})
     for locale in d.LANGS:
         rs=[r for r in manifest if r['locale']==locale];done=[r for r in rs if r['output_key'] in selected]
         changed=sum(selected[r['output_key']]['text']!=r['text'] for r in done)

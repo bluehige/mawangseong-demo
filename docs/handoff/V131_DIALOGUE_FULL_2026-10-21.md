@@ -2,7 +2,7 @@
 
 **사용자 확인 대기.**
 
-처리 2379/10508개, 장 묶음 적용 17개. Codex 대사 작성·수정 0자.
+처리 2562/10508개, 장 묶음 적용 18개. Codex 대사 작성·수정 0자.
 0160d 지침·좋은 예/나쁜 예·캐릭터 성격표를 그대로 사용했다. 파일럿 동결 원문을 기준으로 아르곤 응답 문자열을 직접 적용한다.
 
 ## 1. 메타데이터
@@ -22,12 +22,12 @@
 
 | 언어 | 대상 | 처리 | 변경 | 원문 유지 | 변경률 |
 |---|---:|---:|---:|---:|---:|
-| ko | 3508 | 793 | 111 | 682 | 14.0% |
-| en | 3500 | 793 | 124 | 669 | 15.64% |
-| zh_CN | 3500 | 793 | 139 | 654 | 17.53% |
+| ko | 3508 | 854 | 119 | 735 | 13.93% |
+| en | 3500 | 854 | 131 | 723 | 15.34% |
+| zh_CN | 3500 | 854 | 147 | 707 | 17.21% |
 
-- 호출 200회 / 입력 4,781,598 / 출력 167,338 / thinking 0 토큰.
-- 추정 비용 $11.236576. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
+- 호출 211회 / 입력 5,042,292 / 출력 176,413 / thinking 0 토큰.
+- 추정 비용 $11.848714. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
 
 ## 4. 변경 파일
 
@@ -57,7 +57,7 @@
 
 ## 8. 다음 작업
 
-남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY18, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
+남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
 전체 적용 후 0121b 3언어×해상도×배율, 대화 소유권·DAY1~30 headless, 실제 EXE 6장 확인.
 헤드의 별도 병합 지시 전까지 사용자 확인 대기.
 
@@ -1783,3 +1783,135 @@
 - `니아의 재평가 완료: 실제 침투와 약탈 기록으로 등급을 판정했다. (day17_security_review_complete)` (zh_CN)
   - 원문: 妮娅复评完成：根据实际渗透与掠夺记录判定评级。(day17_security_review_complete)
   - 아르곤: 妮娅复评完成：根据实际渗透与掠夺记录判定评级。(day17_security_review_complete)
+
+### STORY_D18_COMBAT_01
+
+- `STORY_D18_COMBAT_01_001` (ko)
+  - 원문: 어느 쪽을 골라도 앞은 막을게요!
+  - 아르곤: 어느 쪽을 골라도 앞은 막을게요!
+- `STORY_D18_COMBAT_01_002` (ko)
+  - 원문: 숫자보다 역할을 봐! 오늘 우리가 남긴 위협이 뭔지 기억해!
+  - 아르곤: 숫자보다 역할을 봐! 오늘 우리가 남긴 위협이 뭔지 기억해!
+- `STORY_D18_COMBAT_01_003` (ko)
+  - 원문: 그리고 보물 방도 기억해 주십시오!
+  - 아르곤: 그리고 보물 방도 기억해 주십시오!
+
+### STORY_D18_COMBAT_02
+
+- `STORY_D18_COMBAT_02_001` (ko)
+  - 원문: 가짜 장부가 먹혔어! 조사관은 빈 창고로 빠졌어!
+  - 아르곤: 가짜 장부가 먹혔어! 조사관은 빈 창고로 빠졌어!
+- `STORY_D18_COMBAT_02_002` (ko)
+  - 원문: 왕국 도장은 속여도 우리 코는 못 속이지.
+  - 아르곤: 왕국 도장은 속여도 우리 코는 못 속이지.
+- `STORY_D18_COMBAT_02_003` (ko)
+  - 원문: 알아. 그래서 코보다 먼저 네 발목을 보고 있었어!
+  - 아르곤: 알아. 그래서 코보다 먼저 네 발목을 보고 있었어!
+
+### STORY_D18_COMBAT_03
+
+- `STORY_D18_COMBAT_03_001` (ko)
+  - 원문: 갱도 병력 공백을 정문 전열로 보충한다!
+  - 아르곤: 갱도 병력 공백을 정문 전열로 보충한다!
+- `STORY_D18_COMBAT_03_002` (ko)
+  - 원문: 저 방패, 문틀에 걸렸어!
+  - 아르곤: 저 방패, 문틀에 걸렸어!
+- `STORY_D18_COMBAT_03_003` (ko)
+  - 원문: 밀어주지 마. 저 상태가 제일 방어하기 편해.
+  - 아르곤: 밀어 주지 마! 걸려 있어야 굽기 제일 편해.
+
+### STORY_D18_MANAGEMENT
+
+- `STORY_D18_MANAGEMENT_001` (ko)
+  - 원문: 왕국 봉쇄대가 세관 장부 길과 밀수 갱도를 동시에 조이고 있습니다.
+  - 아르곤: 왕국 봉쇄대가 세관 장부 길과 밀수 갱도를 동시에 조이고 있습니다.
+- `STORY_D18_MANAGEMENT_002` (ko)
+  - 원문: 둘 다 막으면 안 돼?
+  - 아르곤: 둘 다 막으면 안 돼?
+- `STORY_D18_MANAGEMENT_011` (ko)
+  - 원문: 네가 쓰던 갱도를 우리가 막아도 괜찮겠어?
+  - 아르곤: 네가 쓰던 갱도를 우리가 막아도 괜찮겠어?
+
+### STORY_D18_PRECOMBAT
+
+- `STORY_D18_PRECOMBAT_001` (ko)
+  - 원문: 좋아. 완벽하게 안전한 답은 없다. 우리가 감당할 수 있는 위협을 남긴다.
+  - 아르곤: 좋아. 완벽하게 안전한 답은 없다. 우리가 감당할 수 있는 위협을 남긴다.
+- `STORY_D18_PRECOMBAT_002` (ko)
+  - 원문: 우리가 어느 길을 끊느냐에 따라, 오늘 정문으로 몰려올 얼굴도 달라집니다.
+  - 아르곤: 우리가 어느 길을 끊느냐에 따라, 오늘 정문으로 몰려올 얼굴도 달라집니다.
+- `STORY_D18_PRECOMBAT_011` (ko)
+  - 원문: 로로가 썼지.
+  - 아르곤: 로로가 썼지.
+
+### STORY_D18_RESULT_WIN
+
+- `STORY_D18_RESULT_WIN_001` (ko)
+  - 원문: 선택한 적 역할에 맞춰 수비 조합을 바꾸며 봉쇄선을 돌파했습니다.
+  - 아르곤: 남겨 둔 적 역할에 맞춰 수비를 바꿔 봉쇄선을 뚫었습니다.
+- `STORY_D18_RESULT_WIN_002` (ko)
+  - 원문: 적을 줄이는 것보다 어떤 적을 남길지 고르는 게 더 어렵네.
+  - 아르곤: 적을 줄이는 것보다 누굴 남길지 고르는 게 더 어렵네.
+- `STORY_D18_RESULT_WIN_011` (ko)
+  - 원문: 봉쇄대가 후퇴하면서 명령서 하나를 잃어버렸어. 문제는 원본을 우리가 주웠다는 거야.
+  - 아르곤: 봉쇄대가 물러나면서 명령서 하나를 흘렸어. 문제는 우리가 주운 게 원본이야.
+
+### data/campaign_days.json#/day_18/combat_start_lines
+
+- `e4db8aad5fff152982109a2a::ko` (ko)
+  - 원문: 바티: 선택한 봉쇄 대응이 적용됐습니다. 적 숫자가 아니라 남긴 적의 역할을 확인하십시오.
+  - 아르곤: 바티: 선택한 봉쇄 대응이 적용됐습니다. 적 숫자가 아니라 남긴 적의 역할을 확인하십시오.
+- `바티: 선택한 봉쇄 대응이 적용됐습니다. 적 숫자가 아니라 남긴 적의 역할을 확인하십시오.` (en)
+  - 원문: Bati: Your blockade response is in effect. Check the roles of the enemies left, not just their numbers.
+  - 아르곤: Bati: Your blockade response is in effect. Check the roles of the enemies left, not just their numbers.
+- `바티: 선택한 봉쇄 대응이 적용됐습니다. 적 숫자가 아니라 남긴 적의 역할을 확인하십시오.` (zh_CN)
+  - 원문: 巴蒂：选定的封锁应对已生效。请关注留下敌人的职责，而不只是数量。
+  - 아르곤: 巴蒂：选定的封锁应对已生效。请关注留下敌人的职责，而不只是数量。
+
+### data/campaign_days.json#/day_18/management_lines
+
+- `c95b869ffaa96b610c5023dc::ko` (ko)
+  - 원문: 바티: 왕국 봉쇄대가 장부 길과 밀수 갱도를 동시에 막고 있습니다. 한쪽을 속이면 다른 쪽 병력은 그대로 옵니다.
+  - 아르곤: 바티: 왕국 봉쇄대가 장부 길과 밀수 갱도를 동시에 막고 있습니다. 한쪽을 속이면 다른 쪽 병력은 그대로 옵니다.
+- `de6a359786425ec84d10ddfa::ko` (ko)
+  - 원문: 로로: 가짜 장부를 흘리면 조사관은 빠지지만 도둑 둘이 옵니다. 갱도를 막으면 도둑 하나가 빠지고 방패병이 하나 늘어납니다.
+  - 아르곤: 로로: 가짜 장부를 흘리면 조사관은 빠지지만 도둑 둘이 옵니다. 갱도를 막으면 도둑 하나가 빠지고 방패병이 하나 늘어납니다.
+- `08660c997059d89be7735127::ko` (ko)
+  - 원문: 바티: 어제 등급과 현재 몬스터 조합을 보고, 우리가 상대하기 편한 위협을 남기십시오.
+  - 아르곤: 바티: 어제 등급과 현재 몬스터 조합을 보고, 우리가 상대하기 편한 위협을 남기십시오.
+
+### data/campaign_days.json#/day_18/result_lines
+
+- `92c1f8f33fe2a7e63d629ce9::ko` (ko)
+  - 원문: 봉쇄선 돌파: 선택한 적 역할에 맞춰 수비 조합을 바꾸며 왕국 보급 추적을 끊었다. (day18_blockade_broken)
+  - 아르곤: 봉쇄선 돌파: 선택한 적 역할에 맞춰 수비 조합을 바꾸며 왕국 보급 추적을 끊었다. (day18_blockade_broken)
+- `봉쇄선 돌파: 선택한 적 역할에 맞춰 수비 조합을 바꾸며 왕국 보급 추적을 끊었다. (day18_blockade_broken)` (en)
+  - 원문: Blockade broken: Adapted the defense lineup to the chosen enemy roles and disrupted the kingdom's supply tracking. (day18_blockade_broken)
+  - 아르곤: Blockade broken: Adapted the defense lineup to the chosen enemy roles and disrupted the kingdom's supply tracking. (day18_blockade_broken)
+- `봉쇄선 돌파: 선택한 적 역할에 맞춰 수비 조합을 바꾸며 왕국 보급 추적을 끊었다. (day18_blockade_broken)` (zh_CN)
+  - 원문: 突破封锁线：按所选敌人的职责调整防守组合，切断了王国的补给追踪。(day18_blockade_broken)
+  - 아르곤: 突破封锁线：按所选敌人的职责调整防守组合，切断了王国的补给追踪。(day18_blockade_broken)
+
+### data/campaign_days.json#/day_18/security_grade_management_lines
+
+- `c65b12c983332d7b7c27b1aa::ko` (ko)
+  - 원문: 니아: A면 추격은 됐지만 문 앞까지 내줬어. 오늘 도둑을 남길지는 신중히 골라.
+  - 아르곤: 니아: A면 추격은 됐지만 문 앞까지 내줬어. 오늘 도둑을 남길지는 신중히 골라.
+- `a7e57a67522dd832a6025e87::ko` (ko)
+  - 원문: 니아: 보물까지 손이 닿았던 C야. 밀수 갱도를 닫으면 도둑 하나는 돌려보낼 수 있어.
+  - 아르곤: 니아: 보물까지 손이 닿았던 C야. 밀수 갱도를 닫으면 도둑 하나는 돌려보낼 수 있어.
+- `11ee27b2a04f37decaedf665::ko` (ko)
+  - 원문: 니아: D를 받고도 도둑 둘을 남기면 장부가 아니라 보물창고가 비게 될걸.
+  - 아르곤: 니아: D를 받고도 도둑 둘을 남기면 장부가 아니라 보물창고가 비게 될걸.
+
+### data/campaign_days.json#/day_18/security_grade_summary_lines
+
+- `020d17911486746a7b9c0fc7::ko` (ko)
+  - 원문: 지난 보안 평가 A: 도둑 대응은 가능하지만 보물 방 길목을 다시 확인해야 한다.
+  - 아르곤: 지난 보안 평가 A: 도둑 대응은 가능하지만 보물 방 길목을 다시 확인해야 한다.
+- `9b3cb3fca3d6b367192fbdbb::ko` (ko)
+  - 원문: 지난 보안 평가 C: 도둑 수를 줄이는 작전이 유리하다.
+  - 아르곤: 지난 보안 평가 C: 도둑 수를 줄이는 작전이 유리하다.
+- `1878cc7f8bf703026dd94fa9::ko` (ko)
+  - 원문: 지난 보안 평가 D: 밀수 갱도를 막아 도둑부터 줄이는 편이 안전하다.
+  - 아르곤: 지난 보안 평가 D: 밀수 갱도를 막아 도둑부터 줄이는 편이 안전하다.
