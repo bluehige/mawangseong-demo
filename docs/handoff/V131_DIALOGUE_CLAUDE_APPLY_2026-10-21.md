@@ -67,8 +67,8 @@ Gemini ? ?? API ?? 0?. Codex ?? ????? 0?. ?? ?? ??? ???? ???.
 ??? ?? ??: ./tools/ci/ValidateRepositoryPolicy.ps1 -BaseRef main -HeadRef codex/v131-text. ?? SHA bc79c92213a5dd7798a69416f6ef6dc34f964b71?? FAIL / ?? 1. ?? ? ?? ??? Final review result? PARTIAL? ?????, ??? coherent PASS/TARGETED_PASS ??? ??? ???? ???. Reviewed SHA ?? ????? ??? ?? ?? ??? ????. ?? ????????? ??? ???? ???. ??: tmp/v131_text/claude/apply/repository-policy.log.
 
 - Review task ID: NOT_REQUESTED
-- Reviewed SHA: 410455360b655f5d513d57c2e928f1a4b041d9be
-- Review range: f048a2b2c870b30c878d56ffab7061e1bb0cd9e5..410455360b655f5d513d57c2e928f1a4b041d9be
+- Reviewed SHA: e9b34367d005d2b367b5a2695cf1c4a4ba7423fa
+- Review range: f048a2b2c870b30c878d56ffab7061e1bb0cd9e5..e9b34367d005d2b367b5a2695cf1c4a4ba7423fa
 - Remaining P1/P2: N/A
 - Final review result: TARGETED_PASS
 
@@ -152,3 +152,26 @@ Gemini ? ?? API ?? 0?. Codex ?? ????? 0?. ?? ?? ??? ???? ???.
 - 로컬 커밋만. push·main 변경·태그·Release·Steam 조치 없음.
 
 사용자 확인 대기.
+
+### 11.1 통합 브랜치 검증
+
+- codex/v131의 0147d 결과 37c8000336710d91773f2f53cec1a7ac1f5edfb6 위에 merge commit 95a2cad06fde1a71169d6d34e28511713a3e960a로 병합했다.
+- CURRENT.md의 상단 추가 충돌만 양쪽 이력을 보존해 해결했다. 이후 UTF-8 인계 보완도 병합했다.
+- 통합 검증 SHA: e9b34367d005d2b367b5a2695cf1c4a4ba7423fa. 데이터 3개·적용 도구·대조 CSV·증거 JSON은 검증된 codex/v131-text와 Git blob이 동일하다.
+- 통합 전 기존 미추적 assets/ui/kit/surface.gdshader.uid는 보존했다. 기존 0147d 제품·아트 결과를 수정하지 않았다.
+- 저장소 정책 게이트: PASS / exit 0. codex/v131에서 2,859 final files·103 commits inspected. 정책·테스트 기준을 완화하지 않았다.
+- 명령: ./tools/ci/ValidateRepositoryPolicy.ps1 -BaseRef main
+- 전체 검수는 NOT_REQUESTED이며 Final review result는 표적 검사 기준 TARGETED_PASS다.
+
+사용자 확인 대기.
+
+### 11.2 종료 결과 — PASS
+
+- 정책 실행 시 HEAD: e9b34367d005d2b367b5a2695cf1c4a4ba7423fa.
+- 정책 로그: codex/v131 작업트리의 tmp/v131_text/claude/apply/width-fix-repository-policy.log.
+- 첫 시도는 로그 폴더 부재로 명령 실행 전 기록 경로 열기에 실패했다. 폴더 생성 후 실제 게이트 실행은 PASS/exit 0이다.
+- 최종 문서 커밋: git log -1 -- docs/handoff/V131_DIALOGUE_CLAUDE_APPLY_2026-10-21.md로 확인한다. Reviewed SHA 이후에는 docs/handoff/ 문서만 변경했다.
+- 마지막 상태: codex/v131-text에는 기존 .import 3개, codex/v131에는 기존 surface.gdshader.uid만 남는다. 이번 변경은 모두 명시적 경로로 커밋했다.
+- Godot 종료 후 0개. 로컬 main·origin/main·v1.2.5와 기존 사용자 파일은 유지했다. push·fetch·PR·main 변경·태그·Release·Steam 조치 0회.
+- 이번 교체·관련 검사·통합 정책은 PASS. 전체 검수를 수행한 의미가 아니므로 정책 필드는 TARGETED_PASS다. 미해결 폭 초과 0건.
+- 다음: 사용자 확인 대기. 새 문구 작성·추가 병합·출시를 자동 진행하지 않는다.

@@ -1,9 +1,12 @@
-## 2026-10-21 V131 Claude 폭 교체 / 표적 검사 PASS · 통합 정책 게이트 예정
+## 2026-10-21 V131 Claude 폭 교체·통합 정책 PASS / 사용자 확인 대기
 
-[최신 결과 11절](V131_DIALOGUE_CLAUDE_APPLY_2026-10-21.md).
-제품·도구 SHA `410455360b655f5d513d57c2e928f1a4b041d9be`. 지정 width_fix.json 7문장을 그대로 적용하고 미러 4개 동기화, provenance=claude_width_fix. Codex 대사 작성·수정 0자, Gemini/외부 API 0회.
-verify 오류 0, 실제 원문 대비 폭 188,848배치 초과 0·0121b 넘침 0, 분기 19,469확인·Python 20개 PASS. 이전 0160e PARTIAL의 폭 문제는 해소됐다.
-다음: 0147d의 37c80003 위 codex/v131 병합 후 정책 게이트. 로컬 커밋만, 기존 import3개 보존. 사용자 확인 대기.
+[최신 결과 11절](V131_DIALOGUE_CLAUDE_APPLY_2026-10-21.md), [입력·검증 증거 width_fix](V131_DIALOGUE_CLAUDE_EVIDENCE_2026-10-21.json).
+지정 width_fix.json 7문장을 UTF-8 바이트 그대로 적용하고 미러 4개 동기화, provenance=claude_width_fix. Codex 대사 작성·수정 0자, Gemini/외부 API 0회.
+verify 오류 0, 실제 원문 대비 폭 188,848배치 초과 0·0121b 넘침 0, 분기 216장면/768경우/19,469확인·Python 20개 PASS. 이전 0160e와 0147d의 대사 폭 차단은 해소됐다.
+텍스트 제품·도구 `41045536`, 텍스트 최종 `2ecdbc83`을 0147d `37c80003` 위 codex/v131에 병합했다. 통합 검증 SHA `e9b34367d005d2b367b5a2695cf1c4a4ba7423fa`.
+`./tools/ci/ValidateRepositoryPolicy.ps1 -BaseRef main`: PASS/exit 0, 2,859파일·103커밋. 이후 인계 문서만 수정했다. Final review result: TARGETED_PASS, 전체 검수 NOT_REQUESTED.
+기존 text .import 3개와 v131 미추적 surface UID 보존. Godot 종료 0개. 로컬 커밋만, push/main/태그/Steam 조치 없음. 원격 최신성은 조회하지 않았다.
+다음: 사용자 확인 대기. 아래 이전 PARTIAL 기록은 역사적 결과이며 최신 폭·정책 상태는 이 절을 따른다. 0147d 아트/GIF의 사용자 취향 확인까지 대신 완료한 의미는 아니다.
 
 ---
 
