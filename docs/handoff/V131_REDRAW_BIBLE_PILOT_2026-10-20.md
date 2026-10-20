@@ -94,7 +94,7 @@
 | assemble_pilot.py | 실행 성공; 고정격자3종FAIL 검출 | measurements.json / csv |
 | verify_pilot.py | 보관 무결성PASS | 원본7해시, 네이티브 알파10PNG, 단일 출처 소유10PNG,18프레임, 필수 검토본7장 |
 | git diff --check 기준..HEAD | 최종 PASS | 최초 SOURCE 끝 빈줄3건 수정 후 재검증 |
-| Repository policy | source-only 런타임 경로 미지원; 종료 문서 커밋 후 실제 실행 결과를 후속 기록 | 아래 정책 제약 |
+| Repository policy | 실행 FAIL / exit1: source-only Runtime image path N/A 미지원 | 아래 정책 제약 |
 | Godot·게임·빌드·UI/실플레이 | NOT_RUN / 사용자 금지 | 실행하지 않음 |
 | 전체 회귀·전체 캠페인·별도 전체검수 | NOT_REQUESTED | 실행하지 않음 |
 
@@ -133,7 +133,7 @@ SOURCE.md3개에 Generation model / Generated date / Target version / Source ima
 
 ## 9. 작업 트리 상태
 
-시작 clean, 아트 커밋28파일. 모든 추적 변경은 source/imagegen/v131_redraw와 docs/handoff뿐이다. tmp의 필수7장·참고·측정 검토판은 로컬에만 보관하고 커밋하지 않는다. 다른 v131 작업트리의 기존 혼합 변경은 보존했다. 스태시·브랜치 전환·원격 조작 없음. 최종 git status와 실제 정책 결과는 아래 종료 기록에 추가한다.
+시작 clean, 아트 커밋28파일. 모든 추적 변경은 source/imagegen/v131_redraw와 docs/handoff뿐이다. tmp의 필수7장·참고·측정 검토판은 로컬에만 보관하고 커밋하지 않는다. 다른 v131 작업트리의 기존 혼합 변경은 보존했다. 스태시·브랜치 전환·원격 조작 없음. 종료 문서 직전 git status는 clean이었다. 실제 정책 결과와 최종 확인은 아래 종료 기록에 남긴다.
 
 ## 10. 종료 체크리스트
 
@@ -147,3 +147,14 @@ SOURCE.md3개에 Generation model / Generated date / Target version / Source ima
 - [ ] 고정6칸 분할 합격
 - [ ] source-only 정책 호환
 - [ ] 사용자 바이블 승인 /0147b
+## 11. 실제 종료 검증
+
+- 인계 최초 커밋: `0d2a75a2`. 이후 본 인계의 실제 검사 결과만 추가한다.
+- `tools/ci/ValidateRepositoryPolicy.ps1 -BaseRef 5e3906d9e6ae8701ff81d4e4de2436eb837d788b -HeadRef codex/v131-art`: **FAIL / exit1**. 실제 오류 `image source and runtime path fields are required: assets/source/imagegen/v131_redraw/bridge_troll/SOURCE.md`, 검사기411행. 정책을 우회하지 않았다. 다른 두 종도 같은N/A 구조다.
+- 아트 최종 SHA 이후 `verify_pilot.py` 재실행: 보관 무결성·알파·원본7해시·출처10이미지PASS, 고정격자·정책FAIL을 별도 표기. verification.json의 결과 바이트 변화 없음.
+- `git diff --check 5e3906d9...HEAD`: PASS. 추적 변경30파일은 source/imagegen/v131_redraw 28파일 + docs/handoff 2파일뿐이다. tmp/·런타임·scripts/·data/ 변경 또는 빌드 파일 추가 없음.
+- `git status --short --branch`: `## codex/v131-art`, 미커밋 추적 변경 없음. 이후 이 종료 기록만 영어 로컬 문서 커밋한다. tmp 검토본은 ignore 상태로 남긴다.
+- 직접 이미지 열람은 총13회/모두960px 이하에서 종료. 추가 이미지 열람·Godot·게임·push·원격 조회0.
+- 현재 마지막 아트/검증 SHA는 `76990108fd6c38f4f6d406368ee01ee8d9944b8a`로 고정되어 있다. 최종 문서 커밋은 `git log -1`로 식별하며 이번 후보를 정책 통과 또는 런타임 완성으로 해석하지 않는다.
+
+**사용자 확인 대기.**
