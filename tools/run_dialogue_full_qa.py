@@ -90,6 +90,7 @@ def main():
         scene=candidate.stem
     command=[engine(),'--headless','--path',str(ROOT),'--audio-driver','Dummy','res://tools/tests/'+scene+'.tscn']
     if args.phase=='ownership':command+=['--','case=unit','out=res://tmp/v131_text/full/ownership']
+    if args.phase=='campaign':command+=['--','seeds=130401','retries=1']
     run(command,args.phase)
     if args.phase=='flow':
         run([engine(),'--headless','--path',str(ROOT),'--audio-driver','Dummy','res://tools/tests/DialogueFullCampaign.tscn','--','seeds=130401','retries=1'],'campaign')
