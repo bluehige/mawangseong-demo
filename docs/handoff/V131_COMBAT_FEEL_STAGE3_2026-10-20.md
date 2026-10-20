@@ -79,7 +79,7 @@
 | EXE 소스 일치 | 최종 QA 런타임7경로가 작업트리와 SHA-256 일치 | `export-source-match.json` |
 | `python tools/run_v131_stage3.py report --pixel-tolerance 1` | **허용 오차 초과0픽셀·앵커22개 완전 일치** | `comparison.json` |
 | Python 구문·Git 공백 | `py_compile`, `git diff --check` PASS | 실행 기록 |
-| 지정 범위 정책 | 문서 커밋 후 실행 결과를 아래 정책 기록에 반영 | `tmp/v131_feel/stage3/policy.log` |
+| 지정 범위 정책 | **PASS·출처 오류0**. 최초 문서 커밋에서226 final files/23 commits 검사 | `tmp/v131_feel/stage3/policy.log` |
 | 전체 회귀/전체 플레이/별도 전체 검수 | NOT_REQUESTED·미실행 | 요청한 관련 범위만 실행 |
 
 ### 화면 변화와 허용 오차
@@ -116,7 +116,7 @@ RTX3060Ti/Vulkan Forward+, 같은 장면·창·배율이다. 평균 변화 약-0
 - Remaining P1/P2: N/A
 - Final review result: TARGETED_PASS
 
-정책 기록: 본 문서/CURRENT 로컬 커밋 후 `tools/ci/ValidateRepositoryPolicy.ps1 -BaseRef codex/v130-final -HeadRef codex/v131`을 실행한다. 최종 결과는 후속 문서 전용 갱신에 고정한다.
+정책 기록: 최초 종료 문서 커밋 `2f17320a`에서 `tools/ci/ValidateRepositoryPolicy.ps1 -BaseRef codex/v130-final -HeadRef codex/v131` **PASS·출처 오류0**,226 final files/23 commits 검사. CURRENT 한국어 헤더가 PowerShell 파이프로 손실된 문제를 문서 전용 커밋에서 UTF-8로 정정했고, 지정 범위 정책을 다시 확인한다. 제품·도구·검증 코드에는 이후 변경이 없다.
 
 ## 7. 미해결 항목과 위험
 
@@ -153,4 +153,4 @@ RTX3060Ti/Vulkan Forward+, 같은 장면·창·배율이다. 평균 변화 약-0
 - [x] 신규 그림/기존 그림 보강/밸런스/사용자 저장 수정 없음.
 - [x] 제품 검증 SHA·NOT_REQUESTED/TARGETED_PASS·CURRENT/계획서 표시용 요약.
 - [x] 영어 로컬 커밋만·사용자 확인 대기·Godot0.
-- [ ] 문서 커밋 뒤 지정 범위 정책 검사 최종 결과 기록.
+- [x] 문서 커밋 뒤 지정 범위 정책 PASS·출처 오류0 기록.
