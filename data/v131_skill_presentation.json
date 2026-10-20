@@ -1,0 +1,338 @@
+{
+  "schema": 1,
+  "visual_charge_seconds": 0.14,
+  "gameplay_delay_seconds": 0,
+  "range_note": "Decorative cast footprint only; not a target selection or damage boundary. Existing targeting remains authoritative.",
+  "fallback": {
+    "effect": "magic",
+    "secondary": "",
+    "radius": 84,
+    "scale": 1.0
+  },
+  "skills": {
+    "slime_shield": {
+      "effect": "blunt",
+      "secondary": "dust",
+      "radius": 72,
+      "scale": 1.2
+    },
+    "hold_corridor": {
+      "effect": "blunt",
+      "secondary": "dust",
+      "radius": 72,
+      "scale": 1.2
+    },
+    "rooted_guard": {
+      "effect": "blunt",
+      "secondary": "dust",
+      "radius": 72,
+      "scale": 1.2
+    },
+    "stone_pulse": {
+      "effect": "blunt",
+      "secondary": "dust",
+      "radius": 85,
+      "scale": 1.2
+    },
+    "shell_retreat": {
+      "effect": "blunt",
+      "secondary": "dust",
+      "radius": 72,
+      "scale": 1.2
+    },
+    "no_passage": {
+      "effect": "blunt",
+      "secondary": "dust",
+      "radius": 107.3312625,
+      "scale": 1.2
+    },
+    "toll_shakedown": {
+      "effect": "blunt",
+      "secondary": "dust",
+      "radius": 84,
+      "scale": 1.2
+    },
+    "hero_pose": {
+      "effect": "blunt",
+      "secondary": "dust",
+      "radius": 107.3312625,
+      "scale": 1.2
+    },
+    "reassemble": {
+      "effect": "blunt",
+      "secondary": "dust",
+      "radius": 72,
+      "scale": 1.2
+    },
+    "carapace_ram": {
+      "effect": "blunt",
+      "secondary": "dust",
+      "radius": 84,
+      "scale": 1.2
+    },
+    "patch_plates": {
+      "effect": "blunt",
+      "secondary": "dust",
+      "radius": 84,
+      "scale": 1.2
+    },
+    "haunted_broom_whirl": {
+      "effect": "blunt",
+      "secondary": "dust",
+      "radius": 145,
+      "scale": 1.2
+    },
+    "royal_jelly_bastion": {
+      "effect": "blunt",
+      "secondary": "dust",
+      "radius": 120,
+      "scale": 1.2
+    },
+    "royal_emergency_plating": {
+      "effect": "blunt",
+      "secondary": "dust",
+      "radius": 120,
+      "scale": 1.2
+    },
+    "quick_slash": {
+      "effect": "slash",
+      "secondary": "spark",
+      "radius": 70,
+      "scale": 1.25
+    },
+    "royal_no_second_cut": {
+      "effect": "slash",
+      "secondary": "spark",
+      "radius": 120,
+      "scale": 1.25
+    },
+    "fireball": {
+      "effect": "fire",
+      "secondary": "",
+      "radius": 84,
+      "scale": 1.3
+    },
+    "flame_zone": {
+      "effect": "fire",
+      "secondary": "",
+      "radius": 145,
+      "scale": 1.3
+    },
+    "wax_drip": {
+      "effect": "fire",
+      "secondary": "",
+      "radius": 84,
+      "scale": 1.3
+    },
+    "tricolor_demonfire": {
+      "effect": "fire",
+      "secondary": "",
+      "radius": 120,
+      "scale": 1.3
+    },
+    "false_footprints": {
+      "effect": "dust",
+      "secondary": "",
+      "radius": 120,
+      "scale": 1.0
+    },
+    "tunnel_hop": {
+      "effect": "dust",
+      "secondary": "",
+      "radius": 84,
+      "scale": 1.0
+    },
+    "undermine": {
+      "effect": "dust",
+      "secondary": "",
+      "radius": 143.10835,
+      "scale": 1.0
+    },
+    "spore_mend": {
+      "effect": "magic",
+      "secondary": "",
+      "radius": 120,
+      "scale": 1.1
+    },
+    "cleansing_bloom": {
+      "effect": "magic",
+      "secondary": "",
+      "radius": 145,
+      "scale": 1.1
+    },
+    "war_rhythm": {
+      "effect": "magic",
+      "secondary": "",
+      "radius": 145,
+      "scale": 1.1
+    },
+    "steady_beat": {
+      "effect": "magic",
+      "secondary": "",
+      "radius": 145,
+      "scale": 1.1
+    },
+    "moon_mark": {
+      "effect": "magic",
+      "secondary": "",
+      "radius": 84,
+      "scale": 1.1
+    },
+    "false_treasure": {
+      "effect": "magic",
+      "secondary": "",
+      "radius": 120,
+      "scale": 1.1
+    },
+    "vault_swap": {
+      "effect": "magic",
+      "secondary": "",
+      "radius": 84,
+      "scale": 1.1
+    },
+    "spectral_transfer": {
+      "effect": "magic",
+      "secondary": "",
+      "radius": 84,
+      "scale": 1.1
+    },
+    "scent_lock": {
+      "effect": "magic",
+      "secondary": "",
+      "radius": 84,
+      "scale": 1.1
+    },
+    "home_guard_bark": {
+      "effect": "magic",
+      "secondary": "",
+      "radius": 145,
+      "scale": 1.1
+    },
+    "stitch_stairway": {
+      "effect": "magic",
+      "secondary": "",
+      "radius": 120,
+      "scale": 1.1
+    },
+    "emergency_thread_pull": {
+      "effect": "magic",
+      "secondary": "",
+      "radius": 84,
+      "scale": 1.1
+    },
+    "night_relay": {
+      "effect": "magic",
+      "secondary": "",
+      "radius": 120,
+      "scale": 1.1
+    },
+    "echo_alarm": {
+      "effect": "magic",
+      "secondary": "",
+      "radius": 145,
+      "scale": 1.1
+    },
+    "tongue_snag": {
+      "effect": "magic",
+      "secondary": "",
+      "radius": 84,
+      "scale": 1.1
+    },
+    "puddle_song": {
+      "effect": "magic",
+      "secondary": "",
+      "radius": 143.10835,
+      "scale": 1.1
+    },
+    "wrong_way": {
+      "effect": "magic",
+      "secondary": "",
+      "radius": 178.8854375,
+      "scale": 1.1
+    },
+    "map_spread": {
+      "effect": "magic",
+      "secondary": "",
+      "radius": 143.10835,
+      "scale": 1.1
+    },
+    "stitch_curse": {
+      "effect": "magic",
+      "secondary": "",
+      "radius": 84,
+      "scale": 1.1
+    },
+    "proxy_pain": {
+      "effect": "magic",
+      "secondary": "",
+      "radius": 143.10835,
+      "scale": 1.1
+    },
+    "royal_shared_umbrella": {
+      "effect": "magic",
+      "secondary": "",
+      "radius": 120,
+      "scale": 1.1
+    },
+    "royal_urgent_courier": {
+      "effect": "magic",
+      "secondary": "",
+      "radius": 120,
+      "scale": 1.1
+    },
+    "slime_trail": {
+      "effect": "poison",
+      "secondary": "",
+      "radius": 143.10835,
+      "scale": 1.2
+    },
+    "scent_pursuit": {
+      "effect": "claw_bite",
+      "secondary": "spark",
+      "radius": 84,
+      "scale": 1.15
+    },
+    "peekaboo": {
+      "effect": "claw_bite",
+      "secondary": "spark",
+      "radius": 84,
+      "scale": 1.15
+    },
+    "swarm": {
+      "effect": "claw_bite",
+      "secondary": "spark",
+      "radius": 84,
+      "scale": 1.15
+    },
+    "blanket_hide": {
+      "effect": "smoke",
+      "secondary": "",
+      "radius": 72,
+      "scale": 1.1
+    }
+  },
+  "special_enemies": [
+    "official_paladin_selen",
+    "guild_commissioner_roman",
+    "seal_chainbearer",
+    "reliquary_guard",
+    "choir_exorcist",
+    "bounty_tracker",
+    "combat_alchemist",
+    "ledger_binder",
+    "rival_brassa_council_champion",
+    "rival_vesper_council_champion",
+    "rival_mirella_council_champion",
+    "trainee_hero",
+    "paladin",
+    "hero",
+    "leon",
+    "selen",
+    "coal_spark",
+    "dusk_courier",
+    "bronze_automaton",
+    "shadow_duelist",
+    "spore_doll",
+    "root_tender"
+  ]
+}
