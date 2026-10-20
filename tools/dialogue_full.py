@@ -5,6 +5,7 @@ and exact UTF-8 response provenance. Credentials are never serialized.
 """
 from __future__ import annotations
 import argparse
+import ast
 import collections
 import concurrent.futures
 import csv
@@ -19,6 +20,7 @@ import subprocess
 import time
 import urllib.error
 import urllib.request
+import unicodedata
 import dialogue_rewrite as d
 
 ROOT = d.ROOT
@@ -284,10 +286,27 @@ def widths(text,locale):
     return d.gag_widths(text,locale)
 
 
+@lru_cache(maxsize=1)
+def rejected_fragments_0160d():
+    path=ROOT/'tmp/v131_text/pilot3/run.py'
+    if path.exists():
+        tree=ast.parse(path.read_text(encoding='utf-8'))
+        function=next(node for node in tree.body if isinstance(node,ast.FunctionDef) and node.name=='check_text')
+        for node in ast.walk(function):
+            if isinstance(node,ast.GeneratorExp):
+                for generator in node.generators:
+                    if isinstance(generator.target,ast.Name) and generator.target.id=='fragment' and isinstance(generator.iter,ast.Tuple):
+                        return tuple(ast.literal_eval(generator.iter))
+    if EVIDENCE.exists():return tuple(d.read(EVIDENCE).get('guard_fragments_0160d',[]))
+    raise RuntimeError('0160d rejection guard unavailable')
+
+
 def errors(row, text, glossary):
     issues = d.static_errors(row,text,glossary)
     if not isinstance(text,str):return issues
+    if any(fragment in text for fragment in rejected_fragments_0160d()):issues.append('0160d user-rejected forced phrase repeated')
     if any(ord(c)<32 and c not in '\n\t\r' for c in text): issues.append('control character')
+    if any(unicodedata.category(c)=='Cf' and c not in row['text'] for c in text):issues.append('invisible formatting character inserted')
     if text!=row['text']:
         rejected=frozen_template()[0]['bad_examples_0160c_editorial_do_not_imitate']
         rejected_strings=[v for v in rejected.values() if isinstance(v,str)]
@@ -622,6 +641,7 @@ def verify():
 def shard_evidence():
     """Archive verbatim payloads by chapter, keeping the evidence index compact."""
     ev=d.read(EVIDENCE);groups=collections.defaultdict(list)
+    ev['guard_fragments_0160d']=list(rejected_fragments_0160d())
     manifest=d.read(OUT/'manifest.json');by_key={r['output_key']:r for r in manifest}
     ev['frozen_manifest']=manifest
     for selected in ev['selected']:

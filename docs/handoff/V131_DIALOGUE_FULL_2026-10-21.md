@@ -2,7 +2,7 @@
 
 **사용자 확인 대기.**
 
-처리 2943/10508개, 장 묶음 적용 20개. Codex 대사 작성·수정 0자.
+처리 3159/10508개, 장 묶음 적용 21개. Codex 대사 작성·수정 0자.
 0160d 지침·좋은 예/나쁜 예·캐릭터 성격표를 그대로 사용했다. 파일럿 동결 원문을 기준으로 아르곤 응답 문자열을 직접 적용한다.
 
 ## 1. 메타데이터
@@ -22,12 +22,12 @@
 
 | 언어 | 대상 | 처리 | 변경 | 원문 유지 | 변경률 |
 |---|---:|---:|---:|---:|---:|
-| ko | 3508 | 981 | 128 | 853 | 13.05% |
-| en | 3500 | 981 | 147 | 834 | 14.98% |
-| zh_CN | 3500 | 981 | 163 | 818 | 16.62% |
+| ko | 3508 | 1053 | 132 | 921 | 12.54% |
+| en | 3500 | 1053 | 151 | 902 | 14.34% |
+| zh_CN | 3500 | 1053 | 168 | 885 | 15.95% |
 
-- 호출 245회 / 입력 5,822,967 / 출력 202,462 / thinking 0 토큰.
-- 추정 비용 $13.670554. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
+- 호출 260회 / 입력 6,154,475 / 출력 212,844 / thinking 0 토큰.
+- 추정 비용 $14.437390. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
 
 ## 4. 변경 파일
 
@@ -57,7 +57,7 @@
 
 ## 8. 다음 작업
 
-남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
+남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
 전체 적용 후 0121b 3언어×해상도×배율, 대화 소유권·DAY1~30 headless, 실제 EXE 6장 확인.
 헤드의 별도 병합 지시 전까지 사용자 확인 대기.
 
@@ -2251,3 +2251,183 @@
 - `9dc1d13a010f72c2e0b86294::ko` (ko)
   - 원문: 3장 클리어: 왕국은 마왕성을 전투 요새로 재분류했다. (chapter_three_clear)
   - 아르곤: 3장 클리어: 왕국은 마왕성을 전투 요새로 재분류했다. (chapter_three_clear)
+
+### STORY_D21_COMBAT_01
+
+- `STORY_D21_COMBAT_01_001` (ko)
+  - 원문: 셀렌의 지휘 표식이 켜졌습니다. 왕국군 전체 속도가 상승합니다.
+  - 아르곤: 셀렌의 지휘 표식이 켜져, 왕국군 전체가 빨라집니다.
+- `STORY_D21_COMBAT_01_002` (ko)
+  - 원문: 방패대는 전열 고정. 탐험대는 빈 갈래로 진군.
+  - 아르곤: 방패대는 전열 고정. 탐험대는 빈 갈래로 진군.
+- `STORY_D21_COMBAT_01_003` (ko)
+  - 원문: 곱, 셀렌을 물어. 푸딩은 방패병을 붙잡고, 핀은 방패 뒤를 쏴.
+  - 아르곤: 곱, 셀렌을 물어! 푸딩은 방패병을 잡고, 핀은 방패 뒤를 쏴!
+
+### STORY_D21_COMBAT_02
+
+- `STORY_D21_COMBAT_02_001` (ko)
+  - 원문: 방패가 무거운 건 알겠는데, 왜 나한테 기대는 거야!
+  - 아르곤: 방패가 무거운 건 알겠는데, 왜 나한테 기대는 거야!
+- `STORY_D21_COMBAT_02_002` (ko)
+  - 원문: 밀리지 않으려면 앞으로 기대야 하니까!
+  - 아르곤: 밀리지 않으려면 앞으로 기대야 하니까!
+- `STORY_D21_COMBAT_02_003` (ko)
+  - 원문: 그건 네 사정이잖아!
+  - 아르곤: 그건 네 사정이잖아!
+
+### STORY_D21_COMBAT_03
+
+- `STORY_D21_COMBAT_03_001` (ko)
+  - 원문: 추격과 전열을 즉석에서 분리했군요. 로만의 보고보다 반응이 빠릅니다.
+  - 아르곤: 추격과 전열을 즉석에서 분리했군요. 로만의 보고보다 반응이 빠릅니다.
+- `STORY_D21_COMBAT_03_002` (ko)
+  - 원문: 보고서는 어제의 성을 적는 거야. 우리는 오늘도 바뀐다.
+  - 아르곤: 보고서는 어제의 성을 적는 거야. 우리는 오늘도 바뀐다.
+- `STORY_D21_COMBAT_03_003` (ko)
+  - 원문: 방패병, 곧 합류한다. 곱의 진입로를 막아라.
+  - 아르곤: 방패병, 곧 합류한다. 곱의 진입로를 막아라.
+
+### STORY_D21_COMBAT_04
+
+- `STORY_D21_COMBAT_04_001` (ko)
+  - 원문: 쓰러뜨리면 특별 수당을 검토하겠습니다.
+  - 아르곤: 쓰러뜨리면 특별 수당을 검토하겠습니다.
+- `STORY_D21_COMBAT_04_002` (ko)
+  - 원문: 진짜?
+  - 아르곤: 진짜?
+- `STORY_D21_COMBAT_04_003` (ko)
+  - 원문: 검토만 합니다.
+  - 아르곤: 검토만 합니다.
+
+### STORY_D21_COMBAT_05
+
+- `STORY_D21_COMBAT_05_001` (ko)
+  - 원문: 셀렌의 지휘가 남아 있다면 기록 회수도 빨라집니다.
+  - 아르곤: 셀렌의 지휘가 남아 있으면 기록 회수도 빨라집니다.
+- `STORY_D21_COMBAT_05_002` (ko)
+  - 원문: 길게 끌지 마. 셀렌부터 끝낸다.
+  - 아르곤: 길게 끌지 마. 셀렌부터 끝낸다.
+- `STORY_D21_COMBAT_05_003` (ko)
+  - 원문: 곱, 길 열렸어!
+  - 아르곤: 곱, 길 열렸어!
+
+### STORY_D21_COMBAT_06
+
+- `STORY_D21_COMBAT_06_001` (ko)
+  - 원문: 지휘 종료 배달 왔습니다!
+  - 아르곤: 지휘 종료 배달 왔습니다!
+- `STORY_D21_COMBAT_06_001` (en)
+  - 원문: Special delivery: command terminated!
+  - 아르곤: Special delivery: command terminated!
+- `STORY_D21_COMBAT_06_001` (zh_CN)
+  - 원문: 指挥终止，送货上门！
+  - 아르곤: 指挥终止，送货上门！
+
+### STORY_D21_MANAGEMENT
+
+- `STORY_D21_MANAGEMENT_001` (ko)
+  - 원문: 어젯밤 로만의 공병대는 물러났습니다. 다만 오늘 침입 명단 맨 위에 익숙한 이름이 있군요.
+  - 아르곤: 어젯밤 로만의 공병대는 물러났습니다. 다만 오늘 침입 명단 맨 위에 익숙한 이름이 있군요.
+- `STORY_D21_MANAGEMENT_002` (ko)
+  - 원문: 설마 로만이 장부 들고 직접 오는 건 아니지?
+  - 아르곤: 설마 로만이 장부 들고 직접 오는 건 아니지?
+- `STORY_D21_MANAGEMENT_011` (ko)
+  - 원문: 전열을 지킬지, 셀렌부터 끊을지 정해야겠군.
+  - 아르곤: 전열을 지킬지, 셀렌부터 끊을지 정해야겠군.
+
+### STORY_D21_PRECOMBAT
+
+- `STORY_D21_PRECOMBAT_001` (ko)
+  - 원문: 선발 탐험가가 먼저 들어옵니다. 셀렌은 그 뒤를 따라 진입합니다.
+  - 아르곤: 선발 탐험가가 먼저 들어옵니다. 셀렌은 그 뒤를 따라 진입합니다.
+- `STORY_D21_PRECOMBAT_002` (ko)
+  - 원문: 처음부터 전부 쏟지 마. 셀렌이 보일 때 추격할 힘을 남겨.
+  - 아르곤: 처음부터 전부 쏟지 마. 셀렌이 보일 때 추격할 힘을 남겨.
+- `STORY_D21_PRECOMBAT_011` (ko)
+  - 원문: 그건 딱 한 번이었거든!
+  - 아르곤: 그건 딱 한 번이었거든!
+
+### STORY_D21_RESULT_WIN
+
+- `STORY_D21_RESULT_WIN_001` (ko)
+  - 원문: 셀렌의 지휘 표식이 꺼졌습니다. 왕국군 강화가 해제됐습니다.
+  - 아르곤: 셀렌의 지휘 표식이 꺼졌습니다. 왕국군 강화가 해제됐습니다.
+- `STORY_D21_RESULT_WIN_002` (ko)
+  - 원문: 전군 후퇴. 오늘 기록은 충분합니다.
+  - 아르곤: 전군 후퇴. 오늘 기록은 충분합니다.
+- `STORY_D21_RESULT_WIN_011` (ko)
+  - 원문: 북쪽 감시탑에 두 번째 봉화가 올랐습니다. 왕국 정찰대가 다음 단계로 넘어갑니다.
+  - 아르곤: 북쪽 감시탑에 두 번째 봉화가 올랐습니다. 왕국 정찰대가 다음 단계로 넘어갑니다.
+
+### data/campaign_days.json#/day_21/combat_start_lines
+
+- `5d10de852b849939ce80b592::ko` (ko)
+  - 원문: 바티: 셀렌의 지휘 표식을 확인했습니다. 셀렌을 쓰러뜨리면 모든 진군 강화가 해제됩니다.
+  - 아르곤: 바티: 셀렌의 지휘 표식을 확인했습니다. 셀렌을 쓰러뜨리면 모든 진군 강화가 해제됩니다.
+- `바티: 셀렌의 지휘 표식을 확인했습니다. 셀렌을 쓰러뜨리면 모든 진군 강화가 해제됩니다.` (en)
+  - 원문: Bati: Selen's command marker confirmed. Defeat her to remove all advance buffs.
+  - 아르곤: Bati: Selen's command marker confirmed. Defeat her to remove all advance buffs.
+- `바티: 셀렌의 지휘 표식을 확인했습니다. 셀렌을 쓰러뜨리면 모든 진군 강화가 해제됩니다.` (zh_CN)
+  - 원문: 巴蒂：已确认瑟伦的指挥标记。击倒瑟伦即可解除所有进军强化。
+  - 아르곤: 巴蒂：已确认瑟伦的指挥标记。击倒瑟伦即可解除所有进军强化。
+
+### data/campaign_days.json#/day_21/combat_timed_lines/0
+
+- `41e9638200ab6c82b20088e6::ko` (ko)
+  - 원문: 바티: 5초 뒤 셀렌이 진입합니다. 지휘관을 끊을 추격 준비를 하십시오.
+  - 아르곤: 바티: 5초 뒤 셀렌이 진입합니다. 지휘관을 끊을 추격 준비를 하십시오.
+- `바티: 5초 뒤 셀렌이 진입합니다. 지휘관을 끊을 추격 준비를 하십시오.` (en)
+  - 원문: Bati: Selen enters in 5s. Prepare a pursuit force to cut off the commander.
+  - 아르곤: Bati: Selen enters in 5s. Prepare a pursuit force to cut off the commander.
+- `바티: 5초 뒤 셀렌이 진입합니다. 지휘관을 끊을 추격 준비를 하십시오.` (zh_CN)
+  - 원문: 巴蒂：瑟伦5秒后进入。请准备追击，截住指挥官。
+  - 아르곤: 巴蒂：瑟伦5秒后进入。请准备追击，截住指挥官。
+
+### data/campaign_days.json#/day_21/combat_timed_lines/1
+
+- `f1c77d697630dfc7bba7b1af::ko` (ko)
+  - 원문: 셀렌: 방패병은 5초 뒤 합류한다. 전열을 고정하고 진군한다.
+  - 아르곤: 셀렌: 방패병은 5초 뒤 합류한다. 전열을 고정하고 진군한다.
+- `셀렌: 방패병은 5초 뒤 합류한다. 전열을 고정하고 진군한다.` (en)
+  - 원문: Selen: The Shieldbearer joins in 5s. Hold formation and advance.
+  - 아르곤: Selen: The Shieldbearer joins in 5s. Hold formation and advance.
+- `셀렌: 방패병은 5초 뒤 합류한다. 전열을 고정하고 진군한다.` (zh_CN)
+  - 원문: 瑟伦：盾兵5秒后加入。稳住阵形，继续进军。
+  - 아르곤: 瑟伦：盾兵5秒后加入。稳住阵形，继续进军。
+
+### data/campaign_days.json#/day_21/combat_timed_lines/2
+
+- `601b06f2850ea91346ec7303::ko` (ko)
+  - 원문: 아이리스: 조사관이 5초 뒤 진입합니다. 지휘가 남아 있다면 속도가 더 빠릅니다.
+  - 아르곤: 아이리스: 조사관이 5초 뒤 진입합니다. 지휘가 남아 있다면 속도가 더 빠릅니다.
+- `아이리스: 조사관이 5초 뒤 진입합니다. 지휘가 남아 있다면 속도가 더 빠릅니다.` (en)
+  - 원문: Iris: An Investigator enters in 5s. They will be faster if the command buff is still active.
+  - 아르곤: Iris: An Investigator enters in 5s. They will be faster if the command buff is still active.
+- `아이리스: 조사관이 5초 뒤 진입합니다. 지휘가 남아 있다면 속도가 더 빠릅니다.` (zh_CN)
+  - 원문: 艾莉丝：调查官5秒后进入。若指挥仍在生效，速度会更快。
+  - 아르곤: 艾莉丝：调查官5秒后进入。若指挥仍在生效，速度会更快。
+
+### data/campaign_days.json#/day_21/management_lines
+
+- `637f71b952ef7d056a0c11d0::ko` (ko)
+  - 원문: 셀렌: 공병 장치가 멈춘 시간보다 마왕군이 목표를 바꾸는 시간을 기록했습니다. 이번에는 제가 그 틈을 지휘합니다.
+  - 아르곤: 셀렌: 공병 장치가 멈춘 시간보다 마왕군이 목표를 바꾸는 시간을 기록했습니다. 이번에는 제가 그 틈을 지휘합니다.
+- `b5795503a206f3991a595db7::ko` (ko)
+  - 원문: 바티: 셀렌이 살아 있는 동안 다른 왕국군의 발과 공격이 빨라집니다. 지휘관을 먼저 노리면 강화는 즉시 풀립니다.
+  - 아르곤: 바티: 셀렌이 살아 있는 동안 다른 왕국군의 발과 공격이 빨라집니다. 지휘관을 먼저 노리면 강화는 즉시 풀립니다.
+- `cffe5529c7687dfe6da2b9ce::ko` (ko)
+  - 원문: 바티: 셀렌은 11초에 들어오고 방패병은 22초에 합류합니다. 추격과 전열 중 어느 쪽을 먼저 세울지 정하십시오.
+  - 아르곤: 바티: 셀렌은 11초에 들어오고 방패병은 22초에 합류합니다. 추격과 전열 중 어느 쪽을 먼저 세울지 정하십시오.
+
+### data/campaign_days.json#/day_21/result_lines
+
+- `ebebdf2e198ee15dacd59452::ko` (ko)
+  - 원문: 셀렌의 현장 지휘 저지: 공병 실패를 보완한 왕국 선발대의 진군 체계를 끊었다. (day21_selen_rally_stopped)
+  - 아르곤: 셀렌의 현장 지휘 저지: 공병 실패를 보완한 왕국 선발대의 진군 체계를 끊었다. (day21_selen_rally_stopped)
+- `셀렌의 현장 지휘 저지: 공병 실패를 보완한 왕국 선발대의 진군 체계를 끊었다. (day21_selen_rally_stopped)` (en)
+  - 원문: Selen's Field Command Stopped: Disrupted the Kingdom vanguard's advance, devised to make up for the sappers' failure. (day21_selen_rally_stopped)
+  - 아르곤: Selen's Field Command Stopped: Disrupted the Kingdom vanguard's advance, devised to make up for the sappers' failure. (day21_selen_rally_stopped)
+- `셀렌의 현장 지휘 저지: 공병 실패를 보완한 왕국 선발대의 진군 체계를 끊었다. (day21_selen_rally_stopped)` (zh_CN)
+  - 원문: 阻止瑟伦现场指挥：切断了王国先遣队为弥补工兵失败而建立的进军体系。(day21_selen_rally_stopped)
+  - 아르곤: 阻止瑟伦现场指挥：切断了王国先遣队为弥补工兵失败而建立的进军体系。(day21_selen_rally_stopped)
