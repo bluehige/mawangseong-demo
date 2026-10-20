@@ -7,7 +7,7 @@
 - 작업 브랜치/작업트리: `codex/v131`, `task-2/mawangseong-v131`.
 - 시작 SHA: `2d46f32d83b0cb89345bcd9b9bec6ca83ad4d7c3`.
 - 정책 기준 브랜치/SHA: `codex/v130-final`, `f048a2b2c870b30c878d56ffab7061e1bb0cd9e5`.
-- 마지막 제품·도구·검증 커밋: `c89e4e5aec969b139c6cbbc7e52c7f4ef905b927`. 이후 커밋은 인계/CURRENT 문서만이다.
+- 마지막 제품·도구·검증 커밋: `d4406f8b612dc4fdac9d7d39ce3ae7ece01dbc46`. 이후 커밋은 인계/CURRENT 문서만이다.
 - local main/origin/main: `d0e9436ff030ac2b3df330d0f4b9e6cdd0532b67`, v1.2.5: `f757ffa9f9e962158f2123856c8568a3163ecb6c`. 원격 조회·fetch 없이 서버 최신성 미확정.
 - 영어 로컬 커밋만. push·PR·태그·main·Steam 조작·사용자 세이브 수정0.
 
@@ -64,9 +64,9 @@
 | `python tools/run_v131_stage4.py timing --label before/after` | 각373 PASS·네 날짜 판정 시간/옥좌 HP/승패 동일 | `tmp/v131_feel/stage4/timing-comparison.json` |
 | Windows Desktop release export 전/후 | 양쪽 exit0·오류/경고0 | `tmp/v131_feel/stage4/export-before.json`, `export-after.json` |
 | 실제 EXE 전/후·Computer Use F6 재생 | 양쪽 부팅·실전 재생·별도 대표 장면·정상 종료 | `tmp/v131_feel/stage4/exe-before.json`, `exe-after.json` |
-| DAY30 FPS | ? 60.2376 / ? 60.1623 FPS, p95 17.146 / 17.167ms, ?? ? ??9?17?; ?? | `tmp/v131_feel/stage4/fps-comparison.json` |
+| DAY30 FPS | 전60.2376 / 후60.1623, p95 전17.146 / 후17.167ms, 실제 적 최대9·17종 | `tmp/v131_feel/stage4/fps-comparison.json` |
 | Python 컴파일·알파 불변·Git 공백 | PASS | 실행기 py_compile, alpha_cleanup.json, git diff --check |
-| 지정 저장소 정책 검사 | ?? ?? ?? ? ?? ???? ?? ?? | `tmp/v131_feel/stage4/repository-policy.log` |
+| 지정 저장소 정책 검사 | 종료 문서 커밋 뒤 지정 명령으로 확인 예정 | `tmp/v131_feel/stage4/repository-policy.log` |
 
 ### 타이밍
 
@@ -85,7 +85,7 @@
 
 - [적용 전 DAY30](../../tmp/v131_feel/stage4/before-day30.gif) / [적용 후 DAY30](../../tmp/v131_feel/stage4/after-day30.gif).
 - [적용 전 대표 연출](../../tmp/v131_feel/stage4/before-showcase.gif) / [적용 후 대표 연출](../../tmp/v131_feel/stage4/after-showcase.gif).
-- 실전 캡처60장·별도10초 무캡처 FPS 측정 뒤 대표 연출80장. GIF는20fps,960×540 이하. DAY30은 실제 자연 전투이며, 대표 연출은 같은 QA EXE에서 별도로 적/유닛을 고정한 시험 장면이다. 대표 장면을 자연 전투 FPS로 보고하지 않는다.
+- 실전 캡처60장·별도10초 무캡처 FPS 측정(전602/후601프레임) 뒤 대표 연출80장. 대표 GIF는20fps, 실전 GIF는 실제 캡처 간격을 반영하며 모두960×540 이하다. DAY30은 실제 자연 전투이며, 대표 연출은 같은 QA EXE에서 별도로 적/유닛을 고정한 시험 장면이다. 대표 장면을 자연 전투 FPS로 보고하지 않는다.
 - 대표 장면0ms 실제 `quick_slash` 성공·500ms 강타 피드백·1150ms 실제 옥좌 피해 함수·1900ms 특수 적 표시·2700ms 실제 마지막 적 down·3300ms reduce를 분리했다. before/after 동일 시험 순서다.
 - EXE 하드웨어: Windows/Vulkan Forward+, NVIDIA GeForce RTX3060Ti, 창900×506, 내부 캡처960×540. 다른 PC의 최소 사양 FPS 보증은 아니다.
 - 직접 이미지 열람은 제한15장·최대960px 안에서 진행했다. 로그는 요약만 확인/보고했다. GIF·PNG·EXE·PCK·격리 프로젝트는 `tmp/` 전용이며 커밋하지 않는다.
@@ -95,14 +95,16 @@
 - 첫 실제 스킬 비교는 기존 공용 타격 전체 on/off와 음향 쿨다운까지 섞어 난수가 달랐다. **단계4 연결만** 비교하고 각 시험의 음향/스킬 준비 상태를 동일하게 맞춰 즉시 피해·쿨다운·난수 일치를 확인했다.
 - 첫 비교 실행의 EXE용 자동 시작 스크립트가 타이밍 검사와 함께 시작해 상태 복원 검사를 실패시켰다. `--stage4-timing`으로 자동 시작만 끄고 격리 사본에서 직렬 재검사했다. 최종 전/후373개씩 통과했다.
 - 마지막 적 연출 동안 효과 부모가 지도에 남도록 종료 정리 순서를 수정하고,155개 직접 검사와 최종 시간 비교를 다시 통과했다.
-- 첫 root import는 기존 누락 UID의 캐시 복구 경고124건이었고 오류0이었다. 최종 실행/검사/export의 결과는 위 표를 따른다. 작업과 무관한 자동 생성 UID는 종료 전에 정리한다.
+- 첫 root import는 기존 누락 UID의 캐시 복구 경고124건이었고 오류0이었다. 최종 root import는 오류/경고0이었다. 자동 생성 무관 UID126개를 정리하고 자체 UID3개를 보존했다.
+- 대표 GIF의 정지 fixture에서 기존 피격 번쩍임이 길게 남는 촬영 문제를 발견해, fixture의 시각 시계를 진행하도록 수정했다. 양쪽 QA EXE를 다시 export·실행해 전125·후127검사와 최종 GIF를 수집했다. 제품 판정 코드는 변경하지 않았다.
+- 첫 정책 검사는 새 SOURCE.md의 `Target version: 1.3.1`에 필요한 `v` 접두사가 없어 실패했다. `v1.3.1`로 정정한 메타데이터 전용 커밋이 `d4406f8b`이며, 실제 기능/테스트/그림은 검증한 `c89e4e5a`와 동일하다. 문서 갱신 PowerShell 파이프의 한국어 인코딩 손실도 문서 전용으로 정정했다.
 - Computer Use의 `sharp` import는 도구 환경의 package.json 지원 문제로 실패했다. 실제 창이902×538임을 확인해 리사이즈 없이 도구 캡처를 직접 열람했다. 앱 검증에는 영향이 없다.
 
 ### 정책 CI용 최종 승인 필드
 
 - Review task ID: NOT_REQUESTED
-- Reviewed SHA: c89e4e5aec969b139c6cbbc7e52c7f4ef905b927
-- Review range: f048a2b2c870b30c878d56ffab7061e1bb0cd9e5..c89e4e5aec969b139c6cbbc7e52c7f4ef905b927
+- Reviewed SHA: d4406f8b612dc4fdac9d7d39ce3ae7ece01dbc46
+- Review range: f048a2b2c870b30c878d56ffab7061e1bb0cd9e5..d4406f8b612dc4fdac9d7d39ce3ae7ece01dbc46
 - Remaining P1/P2: N/A
 - Final review result: TARGETED_PASS
 
@@ -126,12 +128,12 @@
 
 - 시작 clean. 제품/자산/도구/직접 검사만 명시적으로 스테이징해 영어 로컬 커밋, 이후 본 인계/CURRENT만 별도 문서 커밋한다. 최종 SHA는 `git log -1`로 확인한다.
 - 모든 사용자 저장 원본 불변. 테스트 저장·설정·성능 자료는 격리 프로필 전용이다.
-- ??17?? ?? ??, ?? ??? ?? ?. ?? ?? ?? UID126? ?? ??, ?? UID3? ??. Godot/EXE ??0? ??.
+- 제품17경로 커밋과 출처 버전 형식만 정정한 커밋 완료. 현재 종료 문서만 변경 중이다. 무관 UID126개 정리·자체 UID3개 보존, Godot/EXE 종료0개 확인.
 
 ## 10. 종료 체크리스트
 
 - [x] 스킬·강타/치명·마지막 적·옥좌·특수 적과 reduce 연결.
 - [x] 원본·정확한 프롬프트·SOURCE.md·알파 전후 감사.
 - [x] 직접155·관련2,000·전후 시간373개씩 검증.
-- [ ] 실제 EXE 전후·FPS·GIF 최종 수집.
+- [x] 실제 EXE 전후·FPS·GIF 최종 수집.
 - [ ] 지정 정책 출처 오류0·영어 로컬 커밋·문서 갱신·clean·Godot0.
