@@ -129,8 +129,24 @@ func tick(delta: float) -> void:
 			deaths.remove_at(index); continue
 		entry.age += delta
 		unit.sprite.pause()
-		unit.sprite.frame = mini(1,unit.sprite.sprite_frames.get_frame_count(unit.sprite.animation)-1) if float(entry.age)>=float(data.death.frame_seconds) else 0
-		if float(entry.age)<2.0*float(data.death.frame_seconds): continue
+		var custom: bool = unit.sprite.animation.begins_with("death") or unit.sprite.animation.begins_with("vanish")
+		var down_seconds := 2.0*float(data.death.frame_seconds)
+		if custom:
+			var suffix := "_ne" if unit.sprite.animation.ends_with("_ne") else ""
+			var death_name := "death"+suffix
+			var death_seconds: float = unit.sprite.sprite_frames.get_frame_count(death_name)/unit.sprite.sprite_frames.get_animation_speed(death_name)
+			var vanish_name := "vanish"+suffix
+			var has_vanish: bool = unit.sprite.sprite_frames.has_animation(vanish_name)
+			down_seconds = death_seconds
+			var elapsed := float(entry.age)
+			if has_vanish and elapsed>=death_seconds:
+				unit._play_animation(vanish_name); unit.sprite.pause()
+				elapsed -= death_seconds
+			if has_vanish: down_seconds += unit.sprite.sprite_frames.get_frame_count(vanish_name)/unit.sprite.sprite_frames.get_animation_speed(vanish_name)
+			unit.sprite.frame = mini(unit.sprite.sprite_frames.get_frame_count(unit.sprite.animation)-1,int(elapsed*unit.sprite.sprite_frames.get_animation_speed(unit.sprite.animation)))
+		else:
+			unit.sprite.frame = mini(1,unit.sprite.sprite_frames.get_frame_count(unit.sprite.animation)-1) if float(entry.age)>=float(data.death.frame_seconds) else 0
+		if float(entry.age)<down_seconds: continue
 		if bool(entry.monster):
 			# Recoverable allies remain readable; do not present a permanent death.
 			unit.map_visual.modulate = Color(.64,.78,.75,.85)
@@ -138,7 +154,7 @@ func tick(delta: float) -> void:
 		if not bool(entry.smoke):
 			emit(data.outcomes.death,unit.position+unit.combat_anchor_local("body"),unit.Presentation.battle_height(unit.unit_id))
 			entry.smoke = true
-		var alpha := 1.0-clampf((float(entry.age)-2.0*float(data.death.frame_seconds))/float(data.death.fade_seconds),0,1)
+		var alpha := 1.0-clampf((float(entry.age)-down_seconds)/float(data.death.fade_seconds),0,1)
 		unit.map_visual.modulate.a = alpha
 		if is_instance_valid(unit.silhouette): unit.silhouette.hide()
 		if alpha<=0.0: deaths.remove_at(index)

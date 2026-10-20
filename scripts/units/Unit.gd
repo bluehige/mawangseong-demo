@@ -5,6 +5,8 @@ var map_status_label_layouts: Array[Dictionary] = []
 var requires_sprite_chroma := false
 var ground_visual: Node2D
 const UIUXActorArtScript = preload("res://scripts/ui/UIUXActorArt.gd")
+const VisualProfiles = preload("res://scripts/units/UnitVisualProfiles.gd")
+var unit_visual_profile: Dictionary = {}
 
 const Constants = preload("res://scripts/core/Constants.gd")
 const UI_FONT = preload("res://assets/fonts/NotoSansCJKkr-Regular.otf")
@@ -266,13 +268,21 @@ func setup(source_id: String, stats: Dictionary, unit_faction: String, room_id: 
 
 func _configure_combat_sprite(source_sprite_path:String)->void:
 	# Setup and live form changes share the original native frame/chroma kernel.
+	unit_visual_profile = VisualProfiles.for_unit(unit_id,source_sprite_path)
 	combat_visual_profile = DataRegistry.combat_visual_profile_for_unit(unit_id, source_sprite_path)
 	sprite_path = source_sprite_path
 	var normalized_runtime_path := str(combat_visual_profile.get("runtime_path", ""))
 	if normalized_runtime_path != "":
 		sprite_path = normalized_runtime_path
+	if not unit_visual_profile.is_empty():
+		sprite_path = unit_visual_profile.directions.SE.sheet
+		if not unit_visual_profile.has("legacy_pose"):
+			var direction: Dictionary = unit_visual_profile.directions.SE
+			var cell: Array = direction.grid.cell_size
+			var pivot: Array = direction.pivot
+			combat_visual_profile = {"render_scale":float(unit_visual_profile.display_height)/float(direction.body_height),"source_frame_px":cell,"motion_mode":unit_visual_profile.get("motion_mode","grounded"),"motion_entry":{"foot_anchor":[float(pivot[0])/float(cell[0]),float(pivot[1])/float(cell[1])],"bob_limit_px":2.0},"requires_chroma_key":false}
 	if sprite_path != "":
-		var frames := warm_animation_frames(sprite_path)
+		var frames := warm_animation_frames(sprite_path,not unit_visual_profile.is_empty())
 		if frames != null:
 			sprite.sprite_frames = frames
 		# Dictionary.get evaluates its default eagerly; avoid a GPU image readback when the profile already declares alpha.
@@ -1709,20 +1719,28 @@ static func _sheet_requires_chroma_key(path: String) -> bool:
 	_sheet_chroma_requirement_cache[path] = requires_key
 	return requires_key
 
-static func warm_animation_frames(path: String) -> SpriteFrames:
+static func warm_animation_frames(path: String, profile_enabled: bool = true) -> SpriteFrames:
 	if path == "":
 		return null
-	if _animation_frames_cache.has(path):
-		return _animation_frames_cache[path]
+	var cache_key := path if profile_enabled else path+":legacy"
+	if _animation_frames_cache.has(cache_key):
+		return _animation_frames_cache[cache_key]
 	var fallback_texture := _load_png(path)
 	if fallback_texture == null:
 		return null
-	var frames := _build_sheet_animation_frames(fallback_texture) if path.ends_with("_sheet.png") or path.ends_with("_sheet_ne.png") else _build_animation_frames(path, fallback_texture)
-	_animation_frames_cache[path] = frames
+	var direction := VisualProfiles.direction_for_path(path) if profile_enabled else {}
+	var frames: SpriteFrames
+	if not direction.is_empty():
+		frames = VisualProfiles.build_frames(fallback_texture,direction)
+	else:
+		frames = _build_sheet_animation_frames(fallback_texture,profile_enabled) if path.ends_with("_sheet.png") or path.ends_with("_sheet_ne.png") else _build_animation_frames(path, fallback_texture,profile_enabled)
+	_animation_frames_cache[cache_key] = frames
 	return frames
 
 
-static func _build_sheet_animation_frames(sheet: Texture2D) -> SpriteFrames:
+static func _build_sheet_animation_frames(sheet: Texture2D, profile_enabled: bool = true) -> SpriteFrames:
+	var direction := VisualProfiles.direction_for_path(sheet.resource_path) if profile_enabled else {}
+	if not direction.is_empty(): return VisualProfiles.build_frames(sheet,direction)
 	var frames := SpriteFrames.new()
 	var cell_size := Vector2(sheet.get_width() / 4.0, sheet.get_height() / 4.0)
 	var cell_map := {
@@ -1743,7 +1761,9 @@ static func _build_sheet_animation_frames(sheet: Texture2D) -> SpriteFrames:
 	return frames
 
 
-static func _build_animation_frames(path: String, fallback_texture: Texture2D) -> SpriteFrames:
+static func _build_animation_frames(path: String, fallback_texture: Texture2D, profile_enabled: bool = true) -> SpriteFrames:
+	var direction := VisualProfiles.direction_for_path(path) if profile_enabled else {}
+	if not direction.is_empty(): return VisualProfiles.build_frames(fallback_texture,direction)
 	var frames = SpriteFrames.new()
 	var base_path = path.replace("_idle_down_00.png", "")
 	for animation_name in ["idle_down", "move_down", "attack_down", "skill_down", "down"]:
@@ -1774,7 +1794,9 @@ static func _build_animation_frames(path: String, fallback_texture: Texture2D) -
 
 func _update_animation() -> void:
 	if down:
-		_play_animation("down")
+		_play_animation("down" if faction==Constants.FACTION_MONSTER else "death")
+	elif hit_anim_timer>0.0 and sprite.sprite_frames.has_animation("hit"):
+		_play_animation("hit")
 	elif skill_anim_timer > 0.0 or presentation_skill_anim_timer > 0.0:
 		_play_animation("skill_down")
 	elif attack_anim_timer > 0.0:
@@ -1935,7 +1957,8 @@ func _visual_frame_half_height() -> float:
 func _refresh_combat_ui_anchors() -> void:
 	if name_label == null:
 		return
-	name_label.position = combat_anchor_local("head") + COMBAT_NAME_ANCHOR_OFFSET
+	var offset: Array = unit_visual_profile.get("base_name_offset",[COMBAT_NAME_ANCHOR_OFFSET.x,COMBAT_NAME_ANCHOR_OFFSET.y])
+	name_label.position = combat_anchor_local("head") + Vector2(offset[0],offset[1])
 
 func _is_flying_unit() -> bool:
 	if not combat_visual_profile.is_empty():
@@ -1962,6 +1985,7 @@ func _game_root() -> Node:
 	return null
 
 func _play_animation(animation_name: String, restart: bool = false) -> void:
+	animation_name = visual_animation(animation_name)
 	if sprite.sprite_frames == null or not sprite.sprite_frames.has_animation(animation_name):
 		return
 	if sprite.animation != animation_name or restart:
@@ -1969,4 +1993,14 @@ func _play_animation(animation_name: String, restart: bool = false) -> void:
 		if restart:
 			sprite.frame = 0
 			sprite.frame_progress = 0.0
+
+func visual_animation(requested: String) -> String:
+	if sprite.sprite_frames==null: return requested
+	if sprite.sprite_frames.has_animation(requested): return requested
+	var suffix := "_ne" if requested.ends_with("_ne") else ""
+	var slot := requested.trim_suffix("_ne")
+	var fallback := {"hit":["idle_down"],"death":["down"],"vanish":["death","down"],"down":["death"]}
+	for candidate in fallback.get(slot,[]):
+		if sprite.sprite_frames.has_animation(str(candidate)+suffix): return str(candidate)+suffix
+	return requested
 
