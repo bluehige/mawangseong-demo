@@ -11,10 +11,10 @@ func _ready()->void: call_deferred("run")
 func run()->void:
 	var document: Dictionary=JSON.parse_string(FileAccess.get_file_as_string(Profiles.PATH))
 	check(document.units.size()==57,"57 legacy profiles retained")
-	check(document.redraw_profiles.size()==3,"three explicit redraw overrides")
+	check(document.redraw_profiles.size()==57,"all 57 explicit redraw overrides")
 	for id in document.redraw_profiles:
 		var actor:=Actor.new();add_child(actor)
-		actor.unit_id=id;actor.faction="monster"
+		actor.unit_id=id;actor.faction=document.redraw_profiles[id].faction
 		actor._configure_combat_sprite(document.units[id].source_path);actor.set_physics_process(false)
 		check(not actor.unit_visual_profile.has("legacy_pose"),id+" redraw selected")
 		var simulation: Array=[actor.hp,actor.atk,actor.def,actor.attack_interval,actor.attack_range,actor.position]
@@ -39,7 +39,16 @@ func run()->void:
 		feel.tick(.159);check(calls[0]==0,id+" no early contact")
 		feel.tick(.001);check(calls[0]==1 and actor.sprite.frame==2,id+" F3 contact once")
 		feel.tick(.26);check(calls[0]==1 and feel.attack_elapsed<0,id+" recovery completes")
-		feel.dispose();actor.free()
+		feel.dispose()
+		# 0147b2: the live controller must suppress the old attack squash for
+		# every newly connected species, in both sheet directions.
+		actor.enable_combat_feel(true)
+		for direction in [Vector2(1,1),Vector2(1,-1)]:
+			actor.face_direction(direction)
+			preload("res://tools/tests/V131RedrawPilotProbe.gd").sample_attack_pose(actor,.21)
+			check(is_equal_approx(actor.sprite.scale.x,actor.sprite.scale.y),id+" live attack keeps aspect")
+			check(is_zero_approx(actor.sprite.rotation),id+" live attack has no legacy rotation")
+		actor.free()
 		# Exercise the one-line rollback without touching the product file.
 		Profiles.units.clear();Profiles.path_index.clear()
 		var disabled: Dictionary=document.units[id]

@@ -10,7 +10,7 @@ static func load_profiles() -> void:
 	if not units.is_empty(): return
 	var document: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(PATH))
 	units = document.units
-	# A single enabled flag per pilot species restores its original profile.
+	# A single enabled flag per species restores its original profile.
 	for id in document.get("redraw_profiles",{}):
 		var redraw: Dictionary = document.redraw_profiles[id]
 		if redraw.get("enabled",false): units[id] = redraw
