@@ -2,7 +2,7 @@
 
 **사용자 확인 대기.**
 
-처리 216/10508개, 장 묶음 적용 2개. Codex 대사 작성·수정 0자.
+처리 318/10508개, 장 묶음 적용 3개. Codex 대사 작성·수정 0자.
 0160d 지침·좋은 예/나쁜 예·캐릭터 성격표를 그대로 사용했다. 파일럿 동결 원문을 기준으로 아르곤 응답 문자열을 직접 적용한다.
 
 ## 1. 메타데이터
@@ -22,12 +22,12 @@
 
 | 언어 | 대상 | 처리 | 변경 | 원문 유지 | 변경률 |
 |---|---:|---:|---:|---:|---:|
-| ko | 3508 | 72 | 21 | 51 | 29.17% |
-| en | 3500 | 72 | 25 | 47 | 34.72% |
-| zh_CN | 3500 | 72 | 25 | 47 | 34.72% |
+| ko | 3508 | 106 | 23 | 83 | 21.7% |
+| en | 3500 | 106 | 28 | 78 | 26.42% |
+| zh_CN | 3500 | 106 | 37 | 69 | 34.91% |
 
-- 호출 29회 / 입력 605,237 / 출력 17,368 / thinking 0 토큰.
-- 추정 비용 $1.384154. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
+- 호출 40회 / 입력 864,190 / 출력 26,269 / thinking 0 토큰.
+- 추정 비용 $1.991070. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
 
 ## 4. 변경 파일
 
@@ -57,7 +57,7 @@
 
 ## 8. 다음 작업
 
-남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY03, DAY04, DAY05, DAY06, DAY07, DAY08, DAY09, DAY10, DAY11, DAY12, DAY13, DAY14, DAY15, DAY16, DAY17, DAY18, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
+남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY04, DAY05, DAY06, DAY07, DAY08, DAY09, DAY10, DAY11, DAY12, DAY13, DAY14, DAY15, DAY16, DAY17, DAY18, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
 전체 적용 후 0121b 3언어×해상도×배율, 대화 소유권·DAY1~30 headless, 실제 EXE 6장 확인.
 헤드의 별도 병합 지시 전까지 사용자 확인 대기.
 
@@ -271,3 +271,87 @@
 - `STORY_D02_RESULT_WIN_003` (ko)
   - 원문: 너 원래 심장 없잖아.
   - 아르곤: 너 원래 심장 없잖아.
+
+### STORY_D03_COMBAT_BOSS_HP_25
+
+- `STORY_D03_COMBAT_BOSS_HP_25_001` (ko)
+  - 원문: 레온, 네가 견습이라도 용사라면 나도 신입이라도 마왕이다. 여기서 물러서진 않는다.
+  - 아르곤: 레온, 네가 견습이라도 용사라면 나도 신입이라도 마왕이다. 여기서 물러서진 않는다.
+- `STORY_D03_COMBAT_BOSS_HP_25_002` (ko)
+  - 원문: 좋아. 적어도 말뿐인 마왕은 아니구나. 그럼 나도 끝까지 간다!
+  - 아르곤: 좋아. 적어도 말뿐인 마왕은 아니구나. 그럼 나도 끝까지 간다!
+- `STORY_D03_COMBAT_BOSS_HP_25_001` (en)
+  - 원문: Leon, if an apprentice can be a hero, a newcomer can be a demon lord. I'm not backing down.
+  - 아르곤: Leon, if an apprentice can be a hero, a newcomer can be a demon lord. I'm not backing down.
+
+### STORY_D03_COMBAT_BOSS_HP_50
+
+- `STORY_D03_COMBAT_BOSS_HP_50_001` (ko)
+  - 원문: 밖에서 보니까 둘 다 직함부터 키우고 실력은 따라가는 중이네.
+  - 아르곤: 밖에서 보니까 둘 다 직함부터 키우고 실력은 따라가는 중이네.
+- `STORY_D03_COMBAT_BOSS_HP_50_002` (ko)
+  - 원문: 함정은 용기로 돌파한다! 아야! 매뉴얼에 통증 정도는 안 적혀 있었는데!
+  - 아르곤: 함정은 용기로 돌파한다! 아야! 매뉴얼에 통증 정도는 안 적혀 있었는데!
+- `STORY_D03_COMBAT_BOSS_HP_50_001` (en)
+  - 원문: From out here, it looks like both of you grew your titles first. Your skills are still catching up.
+  - 아르곤: From out here, it looks like both of you grew your titles first. Your skills are still catching up.
+
+### STORY_D03_COMBAT_BOSS_HP_75
+
+- `STORY_D03_COMBAT_BOSS_HP_75_001` (ko)
+  - 원문: 마왕 {{player_name}}! 나는 견습 용사 레온! 이 어둠의 소굴을 해방하겠다!
+  - 아르곤: 마왕 {{player_name}}! 나는 견습 용사 레온! 이 어둠의 소굴을 해방하겠다!
+- `STORY_D03_COMBAT_BOSS_HP_75_002` (ko)
+  - 원문: 소굴이 아니다. 마왕성이다. 아직 작지만 호칭은 지켜라!
+  - 아르곤: 소굴이 아니다. 마왕성이다. 아직 작지만 호칭은 지켜라!
+- `STORY_D03_COMBAT_BOSS_HP_75_003` (ko)
+  - 원문: 용사 매뉴얼에는 소굴, 동굴, 성채 등 악의 거점이라고 적혀 있다!
+  - 아르곤: 용사 매뉴얼에는 소굴, 동굴, 성채 등 악의 거점이라고 적혀 있다!
+
+### STORY_D03_MANAGEMENT_ENTRY
+
+- `STORY_D03_MANAGEMENT_ENTRY_001` (ko)
+  - 원문: 견습 용사 레온이 접근 중입니다. 초반 수련의 마지막 방어전이 될 겁니다.
+  - 아르곤: 견습 용사 레온이 접근 중입니다. 초반 수련의 마지막 방어전이 될 겁니다.
+- `STORY_D03_MANAGEMENT_ENTRY_002` (ko)
+  - 원문: 드디어 용사인가. 바티, 내 등장 대사는 준비됐나?
+  - 아르곤: 드디어 용사인가. 바티, 내 등장 대사는 준비됐나?
+- `STORY_D03_MANAGEMENT_ENTRY_003` (ko)
+  - 원문: 세 줄 준비했습니다. 전투 중 두 줄 반쯤 끊길 가능성도 계산했습니다.
+  - 아르곤: 세 줄 준비했습니다. 전투 중 두 줄 반쯤 끊길 가능성도 계산했습니다.
+
+### STORY_D03_PRECOMBAT
+
+- `STORY_D03_PRECOMBAT_001` (ko)
+  - 원문: 생존 우선 지침을 쓰면 위험한 부하가 회복 둥지 쪽으로 물러납니다.
+  - 아르곤: 생존 우선 지침을 쓰면 위험한 부하가 회복 둥지 쪽으로 물러납니다.
+- `STORY_D03_PRECOMBAT_002` (ko)
+  - 원문: 후퇴는 비겁함이 아니다. 다음 허세를 오래 부리기 위한 재정비다.
+  - 아르곤: 후퇴는 비겁함이 아니다. 다음 허세를 오래 부리기 위한 재정비다.
+- `STORY_D03_PRECOMBAT_003` (ko)
+  - 원문: 마왕님 허세는 회복 둥지 두 개로도 부족할 것 같은데.
+  - 아르곤: 마왕님 허세는 회복 둥지 두 개로도 부족할 것 같은데.
+
+### STORY_D03_RESULT_LOSS
+
+- `STORY_D03_RESULT_LOSS_001` (ko)
+  - 원문: 해냈다! 그런데 이 왕좌, 생각보다 쉽게 부서져서 조금 미안하다.
+  - 아르곤: 해냈다! 그런데 이 왕좌, 생각보다 쉽게 부서져서 조금 미안하다.
+- `STORY_D03_RESULT_LOSS_002` (ko)
+  - 원문: 그건 내 권위와 허리 지지대를 동시에 담당하던 왕좌다!
+  - 아르곤: 그건 내 권위와 허리까지 함께 받쳐 주던 왕좌다!
+- `STORY_D03_RESULT_LOSS_001` (en)
+  - 원문: I did it! Though I feel a bit bad. That throne broke more easily than I expected.
+  - 아르곤: I did it! Though I feel a bit bad. That throne broke more easily than I expected.
+
+### STORY_D03_RESULT_WIN
+
+- `STORY_D03_RESULT_WIN_001` (ko)
+  - 원문: 졌다. 다음엔 매뉴얼에 너희 마왕성 항목을 새로 만들어서 오겠다.
+  - 아르곤: 졌다. 다음엔 매뉴얼에 너희 마왕성 항목을 새로 만들어서 오겠다.
+- `STORY_D03_RESULT_WIN_002` (ko)
+  - 원문: 항목명은 ‘초보 마왕이라고 방심하지 말 것’으로 해라.
+  - 아르곤: 항목명은 ‘초보 마왕이라고 방심하지 말 것’으로 해라.
+- `STORY_D03_RESULT_WIN_003` (ko)
+  - 원문: 싫어. ‘작지만 유난히 시끄러운 마왕성’으로 할 거다.
+  - 아르곤: 싫어. ‘작지만 유난히 시끄러운 마왕성’으로 할 거다.

@@ -43,7 +43,7 @@
           "id": "STORY_D03_MANAGEMENT_ENTRY_004",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "회복 둥지도 열었습니다. 치료비라는 단어가 무서워서 둥지라고 부르기로 했습니다.",
+          "text_ko": "회복 둥지도 열었습니다. 치료비라는 말이 더 무서워서 둥지라 부르기로 했습니다.",
           "emotion_direction": "설명",
           "portrait_emotion": "accounting",
           "source_line": 204
@@ -391,7 +391,7 @@
           "id": "STORY_D03_RESULT_LOSS_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "그건 내 권위와 허리 지지대를 동시에 담당하던 왕좌다!",
+          "text_ko": "그건 내 권위와 허리까지 함께 받쳐 주던 왕좌다!",
           "emotion_direction": "절규",
           "portrait_emotion": "offended",
           "source_line": 251
