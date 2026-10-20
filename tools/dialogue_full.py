@@ -604,6 +604,12 @@ def verify():
 def shard_evidence():
     """Archive verbatim payloads by chapter, keeping the evidence index compact."""
     ev=d.read(EVIDENCE);groups=collections.defaultdict(list)
+    manifest=d.read(OUT/'manifest.json');by_key={r['output_key']:r for r in manifest}
+    ev['frozen_manifest']=manifest
+    for selected in ev['selected']:
+        row=by_key[selected['key']]
+        selected.update({k:row[k] for k in ('uid','id','locale','scene','speaker','chapter','pointer')})
+        selected['source_file']=row['source'];selected['original']=row['text']
     for i,call in enumerate(ev['calls']):groups[call['chapter']].append((i,expand_call(call)))
     summaries=list(ev['calls']);files=[]
     for chapter,entries in groups.items():
@@ -668,10 +674,10 @@ def report():
     ev['cost_estimate_usd']=round((usage.get('promptTokenCount',0)*2+(usage.get('candidatesTokenCount',0)+usage.get('thoughtsTokenCount',0))*10)/1e6,6)
     stats={};groups=collections.defaultdict(list)
     with COMPARISON.open('w',encoding='utf-8-sig',newline='') as f:
-        w=csv.DictWriter(f,fieldnames=['uid','key','scene','chapter','locale','source_file','pointer','original','selected','changed','status','provenance','call_index','sha256_utf8']);w.writeheader()
+        w=csv.DictWriter(f,fieldnames=['uid','key','id','speaker','scene','chapter','locale','source_file','pointer','original','selected','original_chars','selected_chars','changed','status','provenance','call_index','sha256_utf8']);w.writeheader()
         for row in manifest:
             r=selected.get(row['output_key']);value=row['text'] if r is None else r['text']
-            w.writerow({'uid':row['uid'],'key':row['output_key'],'scene':row['scene'],'chapter':row['chapter'],'locale':row['locale'],'source_file':row['source'],'pointer':row['pointer'],'original':row['text'],'selected':value,'changed':value!=row['text'],'status':'pending' if r is None else 'applied' if row['chapter'] in ev['chapters'] else 'generated','provenance':'' if r is None else r['source'],'call_index':'' if r is None else r.get('call_index'),'sha256_utf8':'' if r is None else r['sha256_utf8']})
+            w.writerow({'uid':row['uid'],'key':row['output_key'],'id':row['id'],'speaker':row['speaker'],'scene':row['scene'],'chapter':row['chapter'],'locale':row['locale'],'source_file':row['source'],'pointer':row['pointer'],'original':row['text'],'selected':value,'original_chars':len(row['text']),'selected_chars':len(value),'changed':value!=row['text'],'status':'pending' if r is None else 'applied' if row['chapter'] in ev['chapters'] else 'generated','provenance':'' if r is None else r['source'],'call_index':'' if r is None else r.get('call_index'),'sha256_utf8':'' if r is None else r['sha256_utf8']})
             if r:groups[row['scene']].append((row,r))
     for locale in d.LANGS:
         rs=[r for r in manifest if r['locale']==locale];done=[r for r in rs if r['output_key'] in selected]

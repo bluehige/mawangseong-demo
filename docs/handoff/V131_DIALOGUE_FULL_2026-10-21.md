@@ -2,7 +2,7 @@
 
 **사용자 확인 대기.**
 
-처리 1317/10508개, 장 묶음 적용 11개. Codex 대사 작성·수정 0자.
+처리 1506/10508개, 장 묶음 적용 12개. Codex 대사 작성·수정 0자.
 0160d 지침·좋은 예/나쁜 예·캐릭터 성격표를 그대로 사용했다. 파일럿 동결 원문을 기준으로 아르곤 응답 문자열을 직접 적용한다.
 
 ## 1. 메타데이터
@@ -22,12 +22,12 @@
 
 | 언어 | 대상 | 처리 | 변경 | 원문 유지 | 변경률 |
 |---|---:|---:|---:|---:|---:|
-| ko | 3508 | 439 | 70 | 369 | 15.95% |
-| en | 3500 | 439 | 82 | 357 | 18.68% |
-| zh_CN | 3500 | 439 | 91 | 348 | 20.73% |
+| ko | 3508 | 502 | 74 | 428 | 14.74% |
+| en | 3500 | 502 | 88 | 414 | 17.53% |
+| zh_CN | 3500 | 502 | 98 | 404 | 19.52% |
 
-- 호출 124회 / 입력 2,866,125 / 출력 97,283 / thinking 0 토큰.
-- 추정 비용 $6.705080. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
+- 호출 136회 / 입력 3,215,278 / 출력 111,824 / thinking 0 토큰.
+- 추정 비용 $7.548796. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
 
 ## 4. 변경 파일
 
@@ -57,7 +57,7 @@
 
 ## 8. 다음 작업
 
-남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY12, DAY13, DAY14, DAY15, DAY16, DAY17, DAY18, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
+남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY13, DAY14, DAY15, DAY16, DAY17, DAY18, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
 전체 적용 후 0121b 3언어×해상도×배율, 대화 소유권·DAY1~30 headless, 실제 EXE 6장 확인.
 헤드의 별도 병합 지시 전까지 사용자 확인 대기.
 
@@ -1087,3 +1087,111 @@
 - `2장 시작: 왕국은 마왕성을 공식 위협 후보로 기록했다. (chapter_two_started)` (en)
   - 원문: Chapter 2 begins: The kingdom has listed the Demon Castle as a potential official threat. (chapter_two_started)
   - 아르곤: Chapter 2 begins: The kingdom has listed the Demon Castle as a potential official threat. (chapter_two_started)
+
+### STORY_D12_COMBAT_01
+
+- `STORY_D12_COMBAT_01_001` (ko)
+  - 원문: 승급 개체 확인. 외형 변화 없음. 행동 효율 상승 여부를 측정합니다.
+  - 아르곤: 승급 개체 확인. 외형 변화 없음. 행동 효율 상승 여부를 측정합니다.
+- `STORY_D12_COMBAT_01_002` (ko)
+  - 원문: 남의 성장을 숫자로만 보지 마.
+  - 아르곤: 남의 성장을 숫자로만 보지 마.
+- `STORY_D12_COMBAT_01_003` (ko)
+  - 원문: 저희도 숫자로 봅니다. 다만 이름도 같이 부릅니다.
+  - 아르곤: 저희도 숫자로 봅니다. 다만 이름도 같이 부릅니다.
+
+### STORY_D12_COMBAT_02
+
+- `STORY_D12_COMBAT_02_001` (ko)
+  - 원문: 도둑 둘, 늦게 들어온다! 축하 파티인 척 금고 털 생각이야!
+  - 아르곤: 도둑 둘, 늦게 들어온다! 축하 파티인 척 금고 털 생각이야!
+- `STORY_D12_COMBAT_02_002` (ko)
+  - 원문: 파티 음식이 금화라길래.
+  - 아르곤: 파티 음식이 금화라길래.
+- `STORY_D12_COMBAT_02_003` (ko)
+  - 원문: 그런 파티는 제 장례식뿐입니다!
+  - 아르곤: 그런 파티는 제 장례식뿐입니다!
+
+### STORY_D12_COMBAT_03
+
+- `STORY_D12_COMBAT_03_001` (ko)
+  - 원문: 한 명만 강해졌는데도 전선이 달라졌군요.
+  - 아르곤: 한 명만 강해졌는데도 전선이 달라졌군요.
+- `STORY_D12_COMBAT_03_002` (ko)
+  - 원문: 한 명이 앞서면 나머지 둘이 따라갈 길이 생기니까.
+  - 아르곤: 한 명이 앞서면 나머지 둘이 따라갈 길이 생기니까.
+- `STORY_D12_COMBAT_03_003` (ko)
+  - 원문: 그렇다면 저도 다음에는 오늘 기록보다 강해져서 오겠습니다.
+  - 아르곤: 그렇다면 저도 다음에는 오늘 기록보다 강해져서 오겠습니다.
+
+### STORY_D12_MANAGEMENT
+
+- `STORY_D12_MANAGEMENT_001` (ko)
+  - 원문: 어제 전투 자료를 확인했습니다. 오늘부터 몬스터 한 명을 먼저 승급시킬 수 있습니다.
+  - 아르곤: 어제 전투 자료를 확인했습니다. 오늘부터 몬스터 한 명을 먼저 승급시킬 수 있습니다.
+- `STORY_D12_MANAGEMENT_002` (ko)
+  - 원문: 드디어 변신인가? 날개가 커지고, 갑옷이 번쩍이고, 등장할 때 천둥이 치는 그런 거?
+  - 아르곤: 드디어 변신인가? 날개가 커지고, 갑옷이 번쩍이고, 등장할 때 천둥이 치는 그런 거?
+- `STORY_D12_MANAGEMENT_011` (ko)
+  - 원문: 금고 냄새 말고 분위기 냄새도 맡을 줄 알아?
+  - 아르곤: 금고 냄새 말고 분위기 냄새도 맡을 줄 알아?
+
+### STORY_D12_PRECOMBAT
+
+- `STORY_D12_PRECOMBAT_001` (ko)
+  - 원문: 그래. 먼저 필요한 자리를 고르는 거지, 누가 더 소중한지 고르는 게 아니야.
+  - 아르곤: 그래. 먼저 필요한 자리를 고르는 거지, 누가 더 소중한지 고르는 게 아니야.
+- `STORY_D12_PRECOMBAT_002` (ko)
+  - 원문: 그럼 됐어요. 먼저 간 사람이 길을 알려주면 되니까요.
+  - 아르곤: 그럼 됐어요. 먼저 간 사람이 길을 알려주면 되니까요.
+- `STORY_D12_PRECOMBAT_011` (ko)
+  - 원문: 공식 경고문에 오른 상대에게는 예의를 갖추라고 매뉴얼이 개정됐습니다.
+  - 아르곤: 공식 경고문에 오른 상대에게는 예의를 갖추라고 매뉴얼이 개정됐습니다.
+
+### STORY_D12_RESULT_WIN
+
+- `STORY_D12_RESULT_WIN_001` (ko)
+  - 원문: 첫 승급 운용은 성공입니다. 선택한 역할이 전투 안에서 분명히 작동했습니다.
+  - 아르곤: 첫 승급 운용은 성공입니다. 선택한 역할이 전투에서 확실히 통했습니다.
+- `STORY_D12_RESULT_WIN_002` (ko)
+  - 원문: 생각보다 다들 서운해하지 않아서 다행이다.
+  - 아르곤: 생각보다 다들 안 서운해해서 다행이군.
+- `STORY_D12_RESULT_WIN_011` (ko)
+  - 원문: 간식 한 개와 훈련 두 배라면 비용 대비 효율은 좋습니다.
+  - 아르곤: 간식 하나로 훈련 두 배라니, 남는 장사군요.
+
+### data/campaign_days.json#/day_12/combat_start_lines
+
+- `1bef02278b70b597224dc34c::ko` (ko)
+  - 원문: 바티: 오늘은 승급 1명을 기준으로 압박이 들어옵니다. 전열, 추격, 화력 중 무엇을 골랐는지 결과가 갈릴 겁니다.
+  - 아르곤: 바티: 오늘은 승급 1명을 기준으로 압박이 들어옵니다. 전열, 추격, 화력 중 무엇을 골랐는지 결과가 갈릴 겁니다.
+- `바티: 오늘은 승급 1명을 기준으로 압박이 들어옵니다. 전열, 추격, 화력 중 무엇을 골랐는지 결과가 갈릴 겁니다.` (en)
+  - 원문: Bati: Today's pressure assumes 1 promoted monster. Your choice of front line, pursuit, or firepower will shape the result.
+  - 아르곤: Bati: Today's pressure assumes 1 promoted monster. Your choice of front line, pursuit, or firepower will shape the result.
+- `바티: 오늘은 승급 1명을 기준으로 압박이 들어옵니다. 전열, 추격, 화력 중 무엇을 골랐는지 결과가 갈릴 겁니다.` (zh_CN)
+  - 원문: 巴蒂：今天的压力以1名晋升魔物为基准。选择前线、追击还是火力，会带来不同结果。
+  - 아르곤: 巴蒂：今天的压力以1名晋升魔物为基准。选择前线、追击还是火力，会带来不同结果。
+
+### data/campaign_days.json#/day_12/management_lines
+
+- `11fc471f5ae937b86b31bb9c::ko` (ko)
+  - 원문: 바티: 2장부터는 몬스터 하나를 먼저 승급시킬 수 있습니다. 아직 형태 변화는 보류하고, 역할과 수치만 올립니다.
+  - 아르곤: 바티: 2장부터는 몬스터 하나를 먼저 승급시킬 수 있습니다. 아직 형태 변화는 보류하고, 역할과 수치만 올립니다.
+- `7491882fa2610334149d7e80::ko` (ko)
+  - 원문: 푸딩: 입구를 더 오래 막을 수 있다면 먼저 서볼게요.
+  - 아르곤: 푸딩: 입구를 더 오래 막을 수 있다면 먼저 서볼게요.
+- `b8beda7de9d0cdb93f3f7a48::ko` (ko)
+  - 원문: 고브: 도둑 잡는 일이라면 내가 빠질 수 없지.
+  - 아르곤: 고브: 도둑 잡는 일이라면 내가 빠질 수 없지.
+
+### data/campaign_days.json#/day_12/result_lines
+
+- `43f42eccb18dbd09e2f141d8::ko` (ko)
+  - 원문: 첫 승급 해금: 몬스터 승급은 1단계 역할 강화로 시작한다. (first_promotion)
+  - 아르곤: 첫 승급 해금: 몬스터 승급은 1단계 역할 강화로 시작한다. (first_promotion)
+- `c66348bbb0a3ab8c063adda4::ko` (ko)
+  - 원문: 밸런스 기준: 2장 초반은 승급 1명, 3장은 승급 2~3명을 기대하도록 조정한다.
+  - 아르곤: 밸런스 기준: 2장 초반은 승급 1명, 3장은 승급 2~3명을 기대하도록 조정한다.
+- `밸런스 기준: 2장 초반은 승급 1명, 3장은 승급 2~03명을 기대하도록 조정한다.` (en)
+  - 원문: Balance baseline: Early Chapter 2 is tuned for 1 promoted monster, and Chapter 3 for 2–3.
+  - 아르곤: Balance baseline: Early Chapter 2 is tuned for 1 promoted monster, and Chapter 3 for 2–3.
