@@ -2,7 +2,7 @@
 
 **사용자 확인 대기.**
 
-처리 114/10508개, 장 묶음 적용 1개. Codex 대사 작성·수정 0자.
+처리 216/10508개, 장 묶음 적용 2개. Codex 대사 작성·수정 0자.
 0160d 지침·좋은 예/나쁜 예·캐릭터 성격표를 그대로 사용했다. 파일럿 동결 원문을 기준으로 아르곤 응답 문자열을 직접 적용한다.
 
 ## 1. 메타데이터
@@ -22,12 +22,12 @@
 
 | 언어 | 대상 | 처리 | 변경 | 원문 유지 | 변경률 |
 |---|---:|---:|---:|---:|---:|
-| ko | 3508 | 38 | 14 | 24 | 36.84% |
-| en | 3500 | 38 | 14 | 24 | 36.84% |
-| zh_CN | 3500 | 38 | 14 | 24 | 36.84% |
+| ko | 3508 | 72 | 21 | 51 | 29.17% |
+| en | 3500 | 72 | 25 | 47 | 34.72% |
+| zh_CN | 3500 | 72 | 25 | 47 | 34.72% |
 
-- 호출 18회 / 입력 375,118 / 출력 10,959 / thinking 0 토큰.
-- 추정 비용 $0.859826. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
+- 호출 29회 / 입력 605,237 / 출력 17,368 / thinking 0 토큰.
+- 추정 비용 $1.384154. [공식 단가](https://ai.google.dev/gemini-api/docs/latest-model?hl=en) 2026-10-21 확인, 실제 청구액 아님.
 
 ## 4. 변경 파일
 
@@ -57,7 +57,7 @@
 
 ## 8. 다음 작업
 
-남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY02, DAY03, DAY04, DAY05, DAY06, DAY07, DAY08, DAY09, DAY10, DAY11, DAY12, DAY13, DAY14, DAY15, DAY16, DAY17, DAY18, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
+남은 장 묶음: CAST_BARK, CAST_BOND, CAST_D01, CAST_D02, CAST_D03, CAST_D04, CAST_D05, CAST_D06, CAST_D07, CAST_D08, CAST_D09, CAST_D10, CAST_D11, CAST_D12, CAST_D13, CAST_D14, CAST_D15, CAST_D16, CAST_D17, CAST_D18, CAST_D19, CAST_D20, CAST_D21, CAST_D22, CAST_D23, CAST_D24, CAST_D25, CAST_D26, CAST_D27, CAST_D28, CAST_D29, CAST_D30, CAST_DUO, CAST_FIRST, CAST_JOIN, CAST_StoryDialoguePresenter, DAY03, DAY04, DAY05, DAY06, DAY07, DAY08, DAY09, DAY10, DAY11, DAY12, DAY13, DAY14, DAY15, DAY16, DAY17, DAY18, DAY19, DAY20, DAY21, DAY22, DAY23, DAY24, DAY25, DAY26, DAY27, DAY28, DAY29, DAY30, EXTRA_GameRoot, EXTRA_ManagementWorkspaceUI, EXTRA_UIStandard, EXTRA_bond_events, EXTRA_council_campaign_days, EXTRA_crown_events, EXTRA_endings, EXTRA_events, EXTRA_front_day_overlays, EXTRA_memory_entries, EXTRA_memory_entries_new, EXTRA_raid_missions, EXTRA_region_events, TUTORIAL.
 전체 적용 후 0121b 3언어×해상도×배율, 대화 소유권·DAY1~30 headless, 실제 EXE 6장 확인.
 헤드의 별도 병합 지시 전까지 사용자 확인 대기.
 
@@ -187,3 +187,87 @@
 - `STORY_D01_RESULT_WIN_003` (ko)
   - 원문: 지휘관의 목소리도 전력이다. 내 목은 지금 아주 전투적으로 쉬었다.
   - 아르곤: 지휘관 목소리도 전력이다! 내 목은 지금 아주 전투적으로 쉬었다.
+
+### STORY_D02_COMBAT_TIME_01
+
+- `STORY_D02_COMBAT_TIME_01_001` (ko)
+  - 원문: 목표는 보물 보관실. 왕좌는 무겁고 보물은 가볍거든.
+  - 아르곤: 목표는 보물 보관실. 왕좌는 무겁고 보물은 가볍거든.
+- `STORY_D02_COMBAT_TIME_01_002` (ko)
+  - 원문: 왕좌도 값나간다! 아니, 가져가라는 뜻은 아니다!
+  - 아르곤: 왕좌도 값나간다! 아니, 가져가라는 뜻은 아니다!
+- `STORY_D02_COMBAT_TIME_01_001` (en)
+  - 원문: The Treasury's my target. Thrones are heavy. Treasure is light.
+  - 아르곤: The Treasury's my target. Thrones are heavy. Treasure is light.
+
+### STORY_D02_COMBAT_TIME_02
+
+- `STORY_D02_COMBAT_TIME_02_001` (ko)
+  - 원문: 마왕님, 적에게 자산 목록을 설명하지 마십시오.
+  - 아르곤: 마왕님, 적에게 재산 목록을 읊지 마십시오.
+- `STORY_D02_COMBAT_TIME_02_002` (ko)
+  - 원문: 좋은 정보 고마워. 다음 견적서에 왕좌도 넣어둘게.
+  - 아르곤: 목록 잘 들었어. 다음 견적엔 왕좌도 넣어 둘게.
+- `STORY_D02_COMBAT_TIME_02_001` (en)
+  - 원문: My lord, please stop explaining our asset inventory to the enemy.
+  - 아르곤: My lord, please stop reading our asset list to the enemy.
+
+### STORY_D02_COMBAT_TIME_03
+
+- `STORY_D02_COMBAT_TIME_03_001` (ko)
+  - 원문: 멈춰! 곱이 아직 안 때렸다!
+  - 아르곤: 멈춰! 곱이 아직 안 때렸다!
+- `STORY_D02_COMBAT_TIME_03_002` (ko)
+  - 원문: 도둑한테 멈추라고 해서 멈추면 그건 줄 서는 손님이지.
+  - 아르곤: 도둑한테 멈추라고 해서 멈추면 그건 줄 서는 손님이지.
+- `STORY_D02_COMBAT_TIME_03_001` (en)
+  - 원문: Stop! Gob hasn't hit you yet!
+  - 아르곤: Stop! Gob hasn't hit you yet!
+
+### STORY_D02_COMBAT_TIME_04
+
+- `STORY_D02_COMBAT_TIME_04_001` (ko)
+  - 원문: 그럼 불로 줄을 그어줄게. 저기부터 차례대로 맞아.
+  - 아르곤: 그럼 불로 줄을 그어줄게. 저기부터 차례대로 맞아.
+- `STORY_D02_COMBAT_TIME_04_002` (ko)
+  - 원문: 아야. 보안 점수 수정. 귀엽고 허술한데 생각보다 따끔해.
+  - 아르곤: 아야. 보안 점수 수정. 귀엽고 허술한데 생각보다 따끔해.
+- `STORY_D02_COMBAT_TIME_04_001` (en)
+  - 원문: Then I'll draw a line with fire. Take your hits in order, starting there.
+  - 아르곤: Then I'll draw a line with fire. Take your hits in order, starting there.
+
+### STORY_D02_MANAGEMENT_ENTRY
+
+- `STORY_D02_MANAGEMENT_ENTRY_001` (ko)
+  - 원문: 보물 보관실 개방이 끝났습니다. 내용물보다 명패가 더 비싸 보이는 게 장점입니다.
+  - 아르곤: 보물 보관실을 열었습니다. 알맹이보다 명패가 더 비싸 보이는 게 장점입니다.
+- `STORY_D02_MANAGEMENT_ENTRY_002` (ko)
+  - 원문: 보물 보관실이라니. 드디어 마왕성다운 방이 생겼군.
+  - 아르곤: 보물 보관실이라니. 드디어 마왕성다운 방이 생겼군.
+- `STORY_D02_MANAGEMENT_ENTRY_003` (ko)
+  - 원문: 현재 보물은 금화 몇 닢, 영수증 한 묶음, 마왕님의 미납 관리비 고지서입니다.
+  - 아르곤: 현재 보물은 금화 몇 닢, 영수증 한 묶음, 마왕님의 미납 관리비 고지서입니다.
+
+### STORY_D02_PRECOMBAT
+
+- `STORY_D02_PRECOMBAT_001` (ko)
+  - 원문: 니아는 왕좌보다 보물 보관실을 먼저 노립니다. 주 경로만 지키면 놓칠 수 있습니다.
+  - 아르곤: 니아는 왕좌보다 보물 보관실을 먼저 노립니다. 주 경로만 지키면 놓칠 수 있습니다.
+- `STORY_D02_PRECOMBAT_002` (ko)
+  - 원문: 저 금고 안에는 우리 성의 전 재산이 들어 있다.
+  - 아르곤: 저 금고 안에는 우리 성의 전 재산이 들어 있다.
+- `STORY_D02_PRECOMBAT_003` (ko)
+  - 원문: 정확히는 전 재산과 제 존재 이유의 상당 부분입니다.
+  - 아르곤: 정확히는 전 재산과 제 존재 이유의 상당 부분입니다.
+
+### STORY_D02_RESULT_WIN
+
+- `STORY_D02_RESULT_WIN_001` (ko)
+  - 원문: 보물 손실 0. 제 심장도 놀라서 멈출 뻔했습니다.
+  - 아르곤: 보물 손실 0. 제 심장도 놀라서 멈출 뻔했습니다.
+- `STORY_D02_RESULT_WIN_002` (ko)
+  - 원문: 보물 손실 발생! 장부 글씨가 떨립니다. 제 손은 없는데 글씨가 먼저 떨립니다!
+  - 아르곤: 보물 손실 발생! 장부 글씨가 떨립니다. 제 손은 없는데 글씨가 먼저 떨립니다!
+- `STORY_D02_RESULT_WIN_003` (ko)
+  - 원문: 너 원래 심장 없잖아.
+  - 아르곤: 너 원래 심장 없잖아.
