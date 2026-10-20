@@ -39,7 +39,7 @@ def run(command,label,env=None):
     if errors or result.returncode:raise SystemExit(1)
 
 
-def export():
+def export(probe_name='DialogueFullExeProbe.gd', capture_plan=None):
     for folder in ('scripts','scenes','data','addons','tools/tests'):
         shutil.copytree(ROOT/folder,PROJECT/folder,dirs_exist_ok=True)
     for name in ('project.godot','export_presets.cfg'):shutil.copy2(ROOT/name,PROJECT/name)
@@ -49,11 +49,12 @@ def export():
     for name in ('global_script_class_cache.cfg','uid_cache.bin'):shutil.copy2(ROOT/'.godot'/name,PROJECT/'.godot'/name)
     # Autoload uses the inherited capture helper; both scripts are packaged only
     # in the isolated QA copy, never registered in the product project settings.
-    for name in ('DialogueFullExeProbe.gd','DialoguePilotExeProbe.gd'):shutil.copy2(ROOT/'tools/tests'/name,PROJECT/'scripts'/name)
-    probe=PROJECT/'scripts/DialogueFullExeProbe.gd'
+    for name in (probe_name,'DialoguePilotExeProbe.gd'):shutil.copy2(ROOT/'tools/tests'/name,PROJECT/'scripts'/name)
+    if capture_plan is not None:shutil.copy2(capture_plan,PROJECT/'scripts/DialogueClaudeCapturePlan.json')
+    probe=PROJECT/'scripts'/probe_name
     probe.write_text(probe.read_text(encoding='utf-8').replace('res://tools/tests/DialoguePilotExeProbe.gd','res://scripts/DialoguePilotExeProbe.gd'),encoding='utf-8')
     settings=PROJECT/'project.godot'
-    settings.write_text(settings.read_text(encoding='utf-8-sig').replace('[debug]','DialogueFullExeProbe="*res://scripts/DialogueFullExeProbe.gd"\n\n[debug]',1),encoding='utf-8')
+    settings.write_text(settings.read_text(encoding='utf-8-sig').replace('[debug]','DialogueFullExeProbe="*res://scripts/'+probe_name+'"\n\n[debug]',1),encoding='utf-8')
     env=environment('export');templates=Path(env['APPDATA'])/'Godot/export_templates';templates.parent.mkdir(parents=True,exist_ok=True)
     if not templates.exists():subprocess.run(['cmd.exe','/c','mklink','/J',str(templates),str(Path(os.environ['APPDATA'])/'Godot/export_templates')],check=True,capture_output=True)
     EXE.parent.mkdir(parents=True,exist_ok=True)

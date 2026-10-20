@@ -345,9 +345,9 @@
               "speaker_label": "Demon Lord",
               "emotion_direction": "Determined",
               "portrait_emotion": "serious",
-              "text": "Here you are Beongbeong. Even a stronger bridge will not change that.",
+              "text": "Here, you're Beongbeong. Even a stronger bridge won't change that.",
               "id": "V130R_JOIN_BRIDGE_TROLL_006",
-              "line": "[Demon Lord|Determined]: Here you are Beongbeong. Even a stronger bridge will not change that."
+              "line": "[Demon Lord|Determined]: Here, you're Beongbeong. Even a stronger bridge won't change that."
             },
             {
               "speaker_id": "CHR_GOLDIN",
@@ -609,9 +609,9 @@
               "speaker_label": "Demon Lord",
               "emotion_direction": "Determined",
               "portrait_emotion": "serious",
-              "text": "Who checks how full you are when you guard the family behind me?",
+              "text": "Guard the family behind me, and who cares how full you are?",
               "id": "V130R_JOIN_HOLLOW_ARMOR_006",
-              "line": "[Demon Lord|Determined]: Who checks how full you are when you guard the family behind me?"
+              "line": "[Demon Lord|Determined]: Guard the family behind me, and who cares how full you are?"
             },
             {
               "speaker_id": "CHR_BATI",
@@ -2889,9 +2889,9 @@
                   "speaker_label": "Demon Lord",
                   "emotion_direction": "Boastful",
                   "portrait_emotion": "proud",
-                  "text": "Leave my speech uncut. I am still on the first sentence.",
+                  "text": "Don't hem my speech. I'm still on the first sentence.",
                   "id": "V130R_D03_MANAGEMENT_S1_002",
-                  "line": "[Demon Lord|Boastful]: Leave my speech uncut. I am still on the first sentence."
+                  "line": "[Demon Lord|Boastful]: Don't hem my speech. I'm still on the first sentence."
                 }
               ]
             },
@@ -3024,9 +3024,9 @@
                   "speaker_label": "Bati",
                   "emotion_direction": "Dry",
                   "portrait_emotion": "dry",
-                  "text": "Confirm his person even if his rumors return first.",
+                  "text": "Rumors may return first. Make sure it's really him.",
                   "id": "V130R_D04_MANAGEMENT_S2_002",
-                  "line": "[Bati|Dry]: Confirm his person even if his rumors return first."
+                  "line": "[Bati|Dry]: Rumors may return first. Make sure it's really him."
                 }
               ]
             },
@@ -3129,9 +3129,9 @@
                   "speaker_label": "Goldin",
                   "emotion_direction": "Calculating",
                   "portrait_emotion": "accounting",
-                  "text": "Do not give directions to the vault. Reduce the source of extra work.",
+                  "text": "Then don't point them to the vault. Less work for everyone.",
                   "id": "V130R_D05_MANAGEMENT_S2_002",
-                  "line": "[Goldin|Calculating]: Do not give directions to the vault. Reduce the source of extra work."
+                  "line": "[Goldin|Calculating]: Then don't point them to the vault. Less work for everyone."
                 }
               ]
             },
@@ -3204,9 +3204,9 @@
                   "speaker_label": "Demon Lord",
                   "emotion_direction": "Boastful",
                   "portrait_emotion": "proud",
-                  "text": "I shall reject the booking and read the demand. A fair lord of queues.",
+                  "text": "Booking rejected, demand read. I'm a fair lord of queues.",
                   "id": "V130R_D06_MANAGEMENT_S1_002",
-                  "line": "[Demon Lord|Boastful]: I shall reject the booking and read the demand. A fair lord of queues."
+                  "line": "[Demon Lord|Boastful]: Booking rejected, demand read. I'm a fair lord of queues."
                 }
               ]
             },
@@ -3339,9 +3339,9 @@
                   "speaker_label": "Goldin",
                   "emotion_direction": "Calculating",
                   "portrait_emotion": "accounting",
-                  "text": "No filling expense has been approved. Rest assured on that point.",
+                  "text": "No budget for filling it in. Rest assured.",
                   "id": "V130R_D07_MANAGEMENT_S2_002",
-                  "line": "[Goldin|Calculating]: No filling expense has been approved. Rest assured on that point."
+                  "line": "[Goldin|Calculating]: No budget for filling it in. Rest assured."
                 }
               ]
             },
@@ -3435,18 +3435,18 @@
                   "speaker_label": "Mori",
                   "emotion_direction": "Tender",
                   "portrait_emotion": "base",
-                  "text": "I will check who hit the wall. Stronger still hurts.",
+                  "text": "I'll check whoever hit the wall. Strong still hurts.",
                   "id": "V130R_D08_MANAGEMENT_S2_001",
-                  "line": "[Mori|Tender]: I will check who hit the wall. Stronger still hurts."
+                  "line": "[Mori|Tender]: I'll check whoever hit the wall. Strong still hurts."
                 },
                 {
                   "speaker_id": "CHR_BATI",
                   "speaker_label": "Bati",
                   "emotion_direction": "Dry",
                   "portrait_emotion": "dry",
-                  "text": "You may precede the wall repair estimate.",
+                  "text": "You go before the wall estimate.",
                   "id": "V130R_D08_MANAGEMENT_S2_002",
-                  "line": "[Bati|Dry]: You may precede the wall repair estimate."
+                  "line": "[Bati|Dry]: You go before the wall estimate."
                 }
               ]
             },
@@ -3939,9 +3939,9 @@
                   "speaker_label": "Demon Lord",
                   "emotion_direction": "Boastful",
                   "portrait_emotion": "proud",
-                  "text": "Good. Let them wipe shoes, not obtain entry permits.",
+                  "text": "Good. They can wipe their feet. No entry permits.",
                   "id": "V130R_D13_MANAGEMENT_S1_002",
-                  "line": "[Demon Lord|Boastful]: Good. Let them wipe shoes, not obtain entry permits."
+                  "line": "[Demon Lord|Boastful]: Good. They can wipe their feet. No entry permits."
                 }
               ]
             },
@@ -4284,9 +4284,9 @@
                   "speaker_label": "Bati",
                   "emotion_direction": "Dry",
                   "portrait_emotion": "dry",
-                  "text": "Check your safety as well as where you send the light.",
+                  "text": "Mind your own safety, not just where the light goes.",
                   "id": "V130R_D16_MANAGEMENT_S2_002",
-                  "line": "[Bati|Dry]: Check your safety as well as where you send the light."
+                  "line": "[Bati|Dry]: Mind your own safety, not just where the light goes."
                 }
               ]
             },
@@ -4592,9 +4592,9 @@
                   "speaker_label": "Mimi",
                   "emotion_direction": "Confident",
                   "portrait_emotion": "happy",
-                  "text": "They want paper more than coins… thought I was bad at judging treasure.",
+                  "text": "They want paper over coins… and I thought I was bad at treasure.",
                   "id": "V130R_D19_MANAGEMENT_S2_001",
-                  "line": "[Mimi|Confident]: They want paper more than coins… thought I was bad at judging treasure."
+                  "line": "[Mimi|Confident]: They want paper over coins… and I thought I was bad at treasure."
                 },
                 {
                   "speaker_id": "CHR_DARKLORD_PLAYER",
@@ -4677,9 +4677,9 @@
                   "speaker_label": "Demon Lord",
                   "emotion_direction": "Determined",
                   "portrait_emotion": "serious",
-                  "text": "Good. Write everyone home before work complete.",
+                  "text": "Good. Mark everyone home before 'work done.'",
                   "id": "V130R_D20_MANAGEMENT_S1_002",
-                  "line": "[Demon Lord|Determined]: Good. Write everyone home before work complete."
+                  "line": "[Demon Lord|Determined]: Good. Mark everyone home before 'work done.'"
                 }
               ]
             },
@@ -5368,9 +5368,9 @@
                   "speaker_label": "Demon Lord",
                   "emotion_direction": "Boastful",
                   "portrait_emotion": "proud",
-                  "text": "Let us keep your fear of rain over official threats confidential.",
+                  "text": "Let's keep it secret that rain scares you more than threats.",
                   "id": "V130R_D26_MANAGEMENT_S3_002",
-                  "line": "[Demon Lord|Boastful]: Let us keep your fear of rain over official threats confidential."
+                  "line": "[Demon Lord|Boastful]: Let's keep it secret that rain scares you more than threats."
                 }
               ]
             }
@@ -10288,9 +10288,9 @@
               "speaker_label": "Demon Lord",
               "emotion_direction": "Tender",
               "portrait_emotion": "base",
-              "text": "I will not let guarding the gate keep you from getting out too.",
+              "text": "Guard the gate, but make sure you get out too.",
               "id": "V130R_BOND_SLIME_2_003",
-              "line": "[Demon Lord|Tender]: I will not let guarding the gate keep you from getting out too."
+              "line": "[Demon Lord|Tender]: Guard the gate, but make sure you get out too."
             },
             {
               "speaker_id": "CHR_PUDDING",
@@ -10642,9 +10642,9 @@
               "speaker_label": "Demon Lord",
               "emotion_direction": "Tender",
               "portrait_emotion": "base",
-              "text": "Your next spell matters before the wall bill. Let us read it together.",
+              "text": "The spell first, the wall bill later. Let's read it together.",
               "id": "V130R_BOND_IMP_2_003",
-              "line": "[Demon Lord|Tender]: Your next spell matters before the wall bill. Let us read it together."
+              "line": "[Demon Lord|Tender]: The spell first, the wall bill later. Let's read it together."
             },
             {
               "speaker_id": "CHR_PYNN",
@@ -10819,9 +10819,9 @@
               "speaker_label": "Demon Lord",
               "emotion_direction": "Tender",
               "portrait_emotion": "base",
-              "text": "Your returning voice is better than a false report. Keep telling the truth.",
+              "text": "You coming back to tell me beats any false report. Keep telling the truth.",
               "id": "V130R_BOND_KOBOLD_SCOUT_2_003",
-              "line": "[Demon Lord|Tender]: Your returning voice is better than a false report. Keep telling the truth."
+              "line": "[Demon Lord|Tender]: You coming back to tell me beats any false report. Keep telling the truth."
             },
             {
               "speaker_id": "CHR_ROLO",
@@ -11350,9 +11350,9 @@
               "speaker_label": "Demon Lord",
               "emotion_direction": "Tender",
               "portrait_emotion": "base",
-              "text": "If the bridge got promoted, congratulations. Do not tighten that tie too much.",
+              "text": "If the bridge got promoted, congratulations. Don't tie that tie too tight.",
               "id": "V130R_BOND_BRIDGE_TROLL_2_003",
-              "line": "[Demon Lord|Tender]: If the bridge got promoted, congratulations. Do not tighten that tie too much."
+              "line": "[Demon Lord|Tender]: If the bridge got promoted, congratulations. Don't tie that tie too tight."
             },
             {
               "speaker_id": "CHR_BEONGBEONG",
@@ -11468,9 +11468,9 @@
               "speaker_label": "Demon Lord",
               "emotion_direction": "Flustered",
               "portrait_emotion": "flustered",
-              "text": "Cloak dust gone. I understood that better than a face-to-face hello.",
+              "text": "The dust is gone. That said more than any hello.",
               "id": "V130R_BOND_UNDER_BED_SHADOW_1_003",
-              "line": "[Demon Lord|Flustered]: Cloak dust gone. I understood that better than a face-to-face hello."
+              "line": "[Demon Lord|Flustered]: The dust is gone. That said more than any hello."
             },
             {
               "speaker_id": "CHR_SHH",
@@ -11527,9 +11527,9 @@
               "speaker_label": "Demon Lord",
               "emotion_direction": "Tender",
               "portrait_emotion": "base",
-              "text": "You said it was all right all night. Tonight someone stays beside you too.",
+              "text": "You whispered 'it's okay' all night. Tonight, someone stays beside you.",
               "id": "V130R_BOND_UNDER_BED_SHADOW_2_003",
-              "line": "[Demon Lord|Tender]: You said it was all right all night. Tonight someone stays beside you too."
+              "line": "[Demon Lord|Tender]: You whispered 'it's okay' all night. Tonight, someone stays beside you."
             },
             {
               "speaker_id": "CHR_SHH",
@@ -11890,9 +11890,9 @@
               "speaker_label": "Noknok",
               "emotion_direction": "Happy",
               "portrait_emotion": "happy",
-              "text": "After those buckets, mine too, please! Just changed the order!",
+              "text": "Mine's next, please! I only changed the order!",
               "id": "V130R_BOND_CANDLE_WISP_2_004",
-              "line": "[Noknok|Happy]: After those buckets, mine too, please! Just changed the order!"
+              "line": "[Noknok|Happy]: Mine's next, please! I only changed the order!"
             }
           ]
         },
@@ -11999,9 +11999,9 @@
               "speaker_label": "Demon Lord",
               "emotion_direction": "Tender",
               "portrait_emotion": "base",
-              "text": "Do not put the voices that never returned under your mistakes.",
+              "text": "The ones who never came back are not your mistake.",
               "id": "V130R_BOND_MOLE_DIGGER_1_003",
-              "line": "[Demon Lord|Tender]: Do not put the voices that never returned under your mistakes."
+              "line": "[Demon Lord|Tender]: The ones who never came back are not your mistake."
             },
             {
               "speaker_id": "CHR_PAPA",
@@ -12294,9 +12294,9 @@
               "speaker_label": "Demon Lord",
               "emotion_direction": "Tender",
               "portrait_emotion": "base",
-              "text": "Every family room right. I can ask you for directions now.",
+              "text": "Every room is right. I'll ask you for directions now.",
               "id": "V130R_BOND_CRUMPLED_MAP_3_003",
-              "line": "[Demon Lord|Tender]: Every family room right. I can ask you for directions now."
+              "line": "[Demon Lord|Tender]: Every room is right. I'll ask you for directions now."
             },
             {
               "speaker_id": "CHR_KKOGIT",
@@ -12707,9 +12707,9 @@
               "speaker_label": "Demon Lord",
               "emotion_direction": "Tender",
               "portrait_emotion": "base",
-              "text": "You watched Pudding's blanket all night. I will mind your rest.",
+              "text": "You sat with Pudding all night. Now I'll guard your rest.",
               "id": "V130R_BOND_SPORE_HEALER_1_003",
-              "line": "[Demon Lord|Tender]: You watched Pudding's blanket all night. I will mind your rest."
+              "line": "[Demon Lord|Tender]: You sat with Pudding all night. Now I'll guard your rest."
             },
             {
               "speaker_id": "CHR_MORI",
@@ -12825,9 +12825,9 @@
               "speaker_label": "Demon Lord",
               "emotion_direction": "Flustered",
               "portrait_emotion": "flustered",
-              "text": "A flower in my cloak buttonhole. Today I will show this before my boasting.",
+              "text": "A flower in my buttonhole. Today I'll show this off before I boast.",
               "id": "V130R_BOND_SPORE_HEALER_3_003",
-              "line": "[Demon Lord|Flustered]: A flower in my cloak buttonhole. Today I will show this before my boasting."
+              "line": "[Demon Lord|Flustered]: A flower in my buttonhole. Today I'll show this off before I boast."
             },
             {
               "speaker_id": "CHR_MORI",
@@ -12893,9 +12893,9 @@
               "speaker_label": "Dolkong",
               "emotion_direction": "Happy",
               "portrait_emotion": "happy",
-              "text": "Planted, found somewhere to return. Kong.",
+              "text": "Got stuck. Found a home. Kong.",
               "id": "V130R_BOND_STONE_SENTINEL_1_004",
-              "line": "[Dolkong|Happy]: Planted, found somewhere to return. Kong."
+              "line": "[Dolkong|Happy]: Got stuck. Found a home. Kong."
             }
           ]
         },
@@ -13002,18 +13002,18 @@
               "speaker_label": "Demon Lord",
               "emotion_direction": "Tender",
               "portrait_emotion": "base",
-              "text": "I will remember. Your standing there keeps the way open.",
+              "text": "I'll remember. You standing there keeps the way open.",
               "id": "V130R_BOND_STONE_SENTINEL_3_003",
-              "line": "[Demon Lord|Tender]: I will remember. Your standing there keeps the way open."
+              "line": "[Demon Lord|Tender]: I'll remember. You standing there keeps the way open."
             },
             {
               "speaker_id": "CHR_DOLKONG",
               "speaker_label": "Dolkong",
               "emotion_direction": "Happy",
               "portrait_emotion": "happy",
-              "text": "Side space stays clear when you return. Kong.",
+              "text": "I leave room beside me for you. Kong.",
               "id": "V130R_BOND_STONE_SENTINEL_3_004",
-              "line": "[Dolkong|Happy]: Side space stays clear when you return. Kong."
+              "line": "[Dolkong|Happy]: I leave room beside me for you. Kong."
             }
           ]
         },
@@ -13120,9 +13120,9 @@
               "speaker_label": "Demon Lord",
               "emotion_direction": "Tender",
               "portrait_emotion": "base",
-              "text": "The drips have good rhythm. Next time, check sleeping family's rhythm first.",
+              "text": "The drips have good rhythm. Next time, check if the family's asleep first.",
               "id": "V130R_BOND_WAR_DRUMMER_2_003",
-              "line": "[Demon Lord|Tender]: The drips have good rhythm. Next time, check sleeping family's rhythm first."
+              "line": "[Demon Lord|Tender]: The drips have good rhythm. Next time, check if the family's asleep first."
             },
             {
               "speaker_id": "CHR_DUDUM",
@@ -13238,9 +13238,9 @@
               "speaker_label": "Demon Lord",
               "emotion_direction": "Tender",
               "portrait_emotion": "base",
-              "text": "Calling Noknok a little moon made the trembling ease.",
+              "text": "Calling Noknok a little moon helped you shake less.",
               "id": "V130R_BOND_MOON_TRACKER_1_003",
-              "line": "[Demon Lord|Tender]: Calling Noknok a little moon made the trembling ease."
+              "line": "[Demon Lord|Tender]: Calling Noknok a little moon helped you shake less."
             },
             {
               "speaker_id": "CHR_LUMI",
@@ -13592,9 +13592,9 @@
               "speaker_label": "Demon Lord",
               "emotion_direction": "Tender",
               "portrait_emotion": "base",
-              "text": "Saw you open it for us, even though you pass through.",
+              "text": "You walk through doors, yet you opened it for us.",
               "id": "V130R_BOND_GHOST_HOUSEMAID_1_003",
-              "line": "[Demon Lord|Tender]: Saw you open it for us, even though you pass through."
+              "line": "[Demon Lord|Tender]: You walk through doors, yet you opened it for us."
             },
             {
               "speaker_id": "CHR_BEBE",
@@ -14014,9 +14014,9 @@
               "speaker_label": "Toktok",
               "emotion_direction": "Happy",
               "portrait_emotion": "happy",
-              "text": "Hands can visit even without a fault. Tok-tok.",
+              "text": "Visit even when nothing's broken. Tok-tok.",
               "id": "V130R_BOND_ARMORED_BEETLE_2_004",
-              "line": "[Toktok|Happy]: Hands can visit even without a fault. Tok-tok."
+              "line": "[Toktok|Happy]: Visit even when nothing's broken. Tok-tok."
             }
           ]
         },
@@ -14308,9 +14308,9 @@
               "speaker_label": "Demon Lord",
               "emotion_direction": "Tender",
               "portrait_emotion": "base",
-              "text": "The council invitation is quicker at manners than I am.",
+              "text": "That invitation has better manners than I do.",
               "id": "V130R_BOND_BAT_COURIER_1_003",
-              "line": "[Demon Lord|Tender]: The council invitation is quicker at manners than I am."
+              "line": "[Demon Lord|Tender]: That invitation has better manners than I do."
             },
             {
               "speaker_id": "CHR_POPO",
@@ -14360,9 +14360,9 @@
               "speaker_label": "Demon Lord",
               "emotion_direction": "Tender",
               "portrait_emotion": "base",
-              "text": "Recovering it at a rival lord's mailbox must have shaken your wings.",
+              "text": "Fetching it from a rival lord's mailbox? Your wings must be shaking.",
               "id": "V130R_BOND_BAT_COURIER_2_002",
-              "line": "[Demon Lord|Tender]: Recovering it at a rival lord's mailbox must have shaken your wings."
+              "line": "[Demon Lord|Tender]: Fetching it from a rival lord's mailbox? Your wings must be shaking."
             },
             {
               "speaker_id": "CHR_POPO",
@@ -14430,9 +14430,9 @@
               "speaker_label": "Demon Lord",
               "emotion_direction": "Tender",
               "portrait_emotion": "base",
-              "text": "With Silky's abbreviation embroidery, put the recipient before the title.",
+              "text": "When Silky embroiders the short form, put the recipient first.",
               "id": "V130R_BOND_BAT_COURIER_3_003",
-              "line": "[Demon Lord|Tender]: With Silky's abbreviation embroidery, put the recipient before the title."
+              "line": "[Demon Lord|Tender]: When Silky embroiders the short form, put the recipient first."
             },
             {
               "speaker_id": "CHR_POPO",
@@ -14591,9 +14591,9 @@
               "speaker_label": "Bati",
               "emotion_direction": "Cool",
               "portrait_emotion": "stern",
-              "text": "The redirected share endangers Pudding too. This is no endless wall.",
+              "text": "Their hits land on Pudding too. This is no endless wall.",
               "id": "V130R_DUO_LINK_GHOSTLY_EVACUATE_003",
-              "line": "[Bati|Cool]: The redirected share endangers Pudding too. This is no endless wall."
+              "line": "[Bati|Cool]: Their hits land on Pudding too. This is no endless wall."
             },
             {
               "speaker_id": "CHR_BEBE",
@@ -15119,9 +15119,9 @@
               "speaker_label": "Demon Lord",
               "emotion_direction": "Boastful",
               "portrait_emotion": "proud",
-              "text": "The more urgent it is, the more we hear Neurit to the end. I will remember.",
+              "text": "The more urgent it gets, the more we let Neurit finish. I'll remember.",
               "id": "V130R_DUO_PLANNED_SLIPPERY_FLAME_005",
-              "line": "[Demon Lord|Boastful]: The more urgent it is, the more we hear Neurit to the end. I will remember."
+              "line": "[Demon Lord|Boastful]: The more urgent it gets, the more we let Neurit finish. I'll remember."
             },
             {
               "speaker_id": "CHR_NEURIT",
@@ -15714,9 +15714,9 @@
               "speaker_label": "Goldin",
               "emotion_direction": "Calculating",
               "portrait_emotion": "accounting",
-              "text": "Let us confirm no real coin budget goes into fake treasure.",
+              "text": "Let's confirm no real coins go into the fake treasure.",
               "id": "V130R_DUO_PLANNED_FALSE_TREASURE_005",
-              "line": "[Goldin|Calculating]: Let us confirm no real coin budget goes into fake treasure."
+              "line": "[Goldin|Calculating]: Let's confirm no real coins go into the fake treasure."
             },
             {
               "speaker_id": "CHR_JJIKJJIK",
