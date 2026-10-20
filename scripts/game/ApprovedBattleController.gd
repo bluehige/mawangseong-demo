@@ -12,6 +12,7 @@ var map := BattleMap.new()
 var view: Control
 var actors: Node2D
 var visuals: Node2D
+var color_harmony: Node
 var assignments := {}
 var members := {}
 var homes := {}
@@ -114,6 +115,8 @@ func begin(map_view: Control) -> void:
 	actors = Node2D.new(); actors.name = "LiveBattleSimulation"; root.unit_root.add_child(actors)
 	visuals = Node2D.new(); visuals.name = "LiveBattleActors"; view.world.add_child(visuals)
 	occlusion = Occlusion.new(); occlusion.build(view,visuals)
+	color_harmony = preload("res://scripts/combat/V131ColorHarmony.gd").new()
+	visuals.add_child(color_harmony); color_harmony.setup(view)
 	# VFX share the same world transform as live units and map pieces.
 	effects_home = root.effect_root.get_parent(); root.effect_root.reparent(view.world,false)
 	root.effect_root.position = Vector2.ZERO; root.effect_root.z_index = 3501
@@ -161,6 +164,7 @@ func make_unit(id: String, stats: Dictionary, faction: String, room_id: String) 
 	var unit = BattleUnit.new(); unit.battle_map = map; unit.battle_runtime = self
 	actors.add_child(unit); unit.setup(id,stats,faction,room_id)
 	unit.attach_map_visuals(visuals)
+	color_harmony.bind(unit)
 	_configure_combat_feel(unit)
 	root._connect_combat_unit(unit)
 	return unit

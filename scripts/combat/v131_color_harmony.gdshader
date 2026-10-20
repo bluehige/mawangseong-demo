@@ -1,0 +1,44 @@
+shader_type canvas_item;
+render_mode unshaded;
+// A presentation-only experiment. No source pixels or alpha are recolored.
+uniform bool actor = false;
+uniform sampler2D actor_texture : filter_linear, repeat_disable;
+uniform bool chroma_key = false;
+uniform bool ground_projection = false;
+uniform float saturation = 0.84;
+uniform float contrast = 0.96;
+uniform vec3 ambient = vec3(0.96, 0.97, 0.99);
+uniform vec2 torch_direction = vec2(-0.7, -0.7);
+uniform float torch_strength = 0.0;
+uniform vec4 frame_uv = vec4(0.0, 0.0, 1.0, 1.0);
+
+float body_alpha(vec2 uv) {
+	if (any(lessThan(uv, frame_uv.xy)) || any(greaterThanEqual(uv, frame_uv.zw))) return 0.0;
+	vec4 source = texture(actor_texture, uv);
+	if (chroma_key) {
+		float key = smoothstep(0.10, 0.34, min(source.r, source.b) - source.g)
+			* (1.0 - smoothstep(0.10, 0.32, abs(source.r - source.b)));
+		source.a *= 1.0 - key;
+	}
+	return source.a;
+}
+
+void fragment() {
+	vec4 color = COLOR;
+	if (actor) color.a *= body_alpha(UV) / max(texture(TEXTURE, UV).a, 0.0001);
+	if (ground_projection) {
+		// Flatten the actual raster silhouette, rather than drawing a new shape.
+		COLOR = vec4(0.025, 0.03, 0.045, color.a * 0.26);
+	} else {
+		float luma = dot(color.rgb, vec3(0.2126, 0.7152, 0.0722));
+		vec3 rgb = mix(vec3(luma), color.rgb, actor ? saturation : 0.96);
+		rgb = ((rgb - vec3(0.30)) * (actor ? contrast : 0.98) + vec3(0.30)) * ambient;
+		if (actor) {
+			vec2 step_uv = TEXTURE_PIXEL_SIZE * 2.0;
+			// An inward edge, confined to this atlas cell, lit from the nearest flame.
+			float edge = max(0.0, body_alpha(UV) - body_alpha(UV + torch_direction * step_uv));
+			rgb += vec3(1.0, 0.64, 0.31) * edge * torch_strength;
+		}
+		COLOR = vec4(clamp(rgb, vec3(0.0), vec3(1.0)), color.a);
+	}
+}
