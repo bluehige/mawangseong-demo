@@ -58,10 +58,16 @@ def export():
     if not templates.exists():subprocess.run(['cmd.exe','/c','mklink','/J',str(templates),str(Path(os.environ['APPDATA'])/'Godot/export_templates')],check=True,capture_output=True)
     EXE.parent.mkdir(parents=True,exist_ok=True)
     originals={p:p.read_bytes() for p in (ROOT/'assets').rglob('*.import')}
+    original_uids={p:p.read_bytes() for p in (ROOT/'assets').rglob('*.uid')}
     try:run([engine(),'--path',str(PROJECT),'--headless','--export-release','Windows Desktop',str(EXE)],'export',env)
     finally:
-        for p,content in originals.items():
+        for p,content in {**originals,**original_uids}.items():
             if p.read_bytes()!=content:p.write_bytes(content)
+        removed=[]
+        for p in set((ROOT/'assets').rglob('*.uid'))-set(original_uids):
+            assert p.resolve().is_relative_to((ROOT/'assets').resolve()),'Generated UID escaped asset workspace'
+            p.unlink();removed.append(p.relative_to(ROOT).as_posix())
+        f.save(OUT/'export-preservation.json',{'imports':len(originals),'existing_uids':len(original_uids),'new_generated_uids_removed':removed})
 
 
 def main():
