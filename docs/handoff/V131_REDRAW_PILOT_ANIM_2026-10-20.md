@@ -78,7 +78,7 @@ QA 기준: idle/move 높이 편차≤4%, attack≤12%, 발 오차≤3px, 셀 경
 | Windows release export | 전/후 종료0·오류/경고0 | `export-{before,after}.json` |
 | 실제 EXE | 전/후12검사씩 PASS, 캡처48장씩, 종료0·오류/경고0 | `v131_feel-exe-*`, `before.gif`, `after.gif`, `comparison.gif` |
 | 고정 전투시간 | 4일 전후 완전 동일·8회 완주·오류0 | `duration-before.json`, `duration-after.json`, `comparison.json` |
-| 저장소 정책 | 종료 문서 커밋 후 실제 검사 예정 | `policy.log` |
+| 저장소 정책 | PASS·출처 오류0, 163 final files/10 commits 검사 | `policy.log` |
 | 전체 캠페인/전체 플레이/별도 전체검수 | NOT_REQUESTED | 미실행 |
 
 EXE는 실제 게임 지도·유닛·HP 표시를 같은 위치·카메라·동작 시점으로 캡처했다. 캡처마다 960×540, 접촉 시트 768×888. 이번 직접 이미지 열람은 바이블/가이드2 + 전 애니 시트6 + EXE2 = 10장, 모두 최대960px 이하다. 생성 원본을 대형 이미지로 직접 열지 않았다. GIF는 17.5ms 간격의 시뮬레이션 표본을45ms로 보여주는 약2.57배 느린 재생이며 SE/NE 각24프레임이다.
@@ -120,4 +120,12 @@ EXE는 실제 게임 지도·유닛·HP 표시를 같은 위치·카메라·동�
 - [x] 직접/관련 회귀·실제 EXE 비교·고정 전투시간 측정
 - [x] 관련 없는 기존 변경 보존·로컬 영어 커밋
 - [x] 전체 검수 NOT_REQUESTED·사용자 확인 대기
-- [ ] 최종 정책/종료 상태 기록
+- [x] 최종 정책/종료 상태 기록
+
+## 11. 최종 확인
+
+최초 인계 커밋 `47259e53` 이후 `ValidateRepositoryPolicy.ps1 -BaseRef 0031361f6452540a25307df854601c19ed05b71f -HeadRef codex/v131`가 **PASS (163 final files, 10 commits inspected)**다. 실제 SOURCE 필드 검사를 포함하며 출처 오류0이다. 검증 SHA `1caaee984232f19d547573291c604b9d2287dce9` 이후 제품/도구/자산 변경은 없다.
+
+종료 시 Godot/비교 EXE 전체 프로세스0개를 확인했다. v131은 기존 미추적 shader UID만 남았고, art는 기존 font import 변경만 남았다. 빌드·GIF·접촉 시트·로그는 로컬 tmp에 있으며 커밋하지 않았다. [사용자 검토 안내](../../tmp/v131_redraw/pilot2/REVIEW.md)에 비교 GIF와6개 접촉 시트를 모았다. 이 최종 확인은 영어 로컬 문서 커밋으로만 추가한다.
+
+**사용자 확인 대기.**
