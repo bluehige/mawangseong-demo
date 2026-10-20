@@ -153,5 +153,8 @@
 ## 10. 종료 기록
 
 - 구현·검증 SHA 이후에는 이 인계·CURRENT·파일 목록만 커밋한다.
-- 최종 정책 명령·종료 상태는 후속 문서 기록으로 갱신한다. 관련 대사 실패가 있는 현재 상태는 PARTIAL이며 전체 완료/출시 승인으로 확대하지 않는다.
+- `powershell.exe -NoProfile -File tools/ci/ValidateRepositoryPolicy.ps1 -BaseRef 108b8c538b838c7605aecf2e4ca47369204d5008 -HeadRef codex/v131`: **FAIL / exit1**. 검사 HEAD는 문서 커밋 `282d2d77aa9b10f7694e9c86edde8088423be260`이다. 오류는 `session handoff must record a coherent targeted or requested-full validation result; only handoff files may change after the reviewed SHA`이며, 본 인계의 PARTIAL은 통과 결과 형식으로 인정되지 않는다. Reviewed SHA 이후 실제 변경은 docs/handoff뿐임을 별도 확인했다. **출처 오류는 독립 검사에서 0이며, 전체 정책 PASS는 미달이다.**
+- 첫 정책 호출의 `-HeadRef HEAD`는 브랜치 이름 패턴 검사에서 거부됐다. `codex/v131`로 바로잡아 위 실제 결과를 얻었으며 첫 호출은 attempts/policy-head-alias에 분리했다.
+- 전체 범위 `git diff --check 108b8c53 HEAD` PASS. 실제 종료 확인에서 이 작업 소유 엔진0개, 추적 파일 미커밋0, 기존 surface UID만 미추적이다. `final-state.json`의 문서 HEAD는 종료 문서 커밋 뒤 갱신한다.
+- 관련 대사 실패가 있는 현재 상태는 PARTIAL이며 전체 완료/출시 승인으로 확대하지 않는다. 입력 문장이나 정책을 임의 변경해 통과 상태를 만들지 않았다.
 - 사용자 확인 대기.
