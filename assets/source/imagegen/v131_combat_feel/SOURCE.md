@@ -2,7 +2,8 @@
 
 - Generation model: GPT internal image generation
 - Generated date: 2026-10-20
-- Target version: 1.3.1 stage 0 prototype
+- Target version: v1.3.1
+- Stage: stage 0 prototype
 - Source image path: assets/source/imagegen/v131_combat_feel/generated_atlas.png
 - Runtime image path: assets/sprites/effects/v131_combat_feel_atlas.png
 - Tool: built-in image_gen, `transparent_background=true`.
