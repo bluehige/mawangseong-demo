@@ -24,6 +24,13 @@ func setup(actor: Node) -> void:
 	unit = actor
 	if timing_info.is_empty(): timing_info = JSON.parse_string(FileAccess.get_file_as_string("res://data/v131_combat_timing.json")).units
 	timing = timing_info.get(unit.unit_id,{"strike_frame":3,"frame_seconds":[.08,.08,.10,.16]})
+	if not unit.unit_visual_profile.is_empty():
+		var attack: Dictionary = unit.unit_visual_profile.directions.SE.animations.get("attack",{})
+		if attack.has("strike_frame"):
+			var durations: Array = attack.get("frame_seconds",[]).duplicate()
+			if durations.is_empty():
+				for _frame in attack.frames: durations.append(1.0/float(attack.fps))
+			timing = {"strike_frame":int(attack.strike_frame)+1,"frame_seconds":durations}
 	if atlas == null:
 		atlas = load(ATLAS_PATH)
 		atlas_info = JSON.parse_string(FileAccess.get_file_as_string("res://data/v131_combat_feel_atlas.json"))
@@ -60,11 +67,20 @@ func stop(seconds: float = HITSTOP_SECONDS) -> void:
 func hit() -> void:
 	if not unit.is_alive(): return
 	hit_left = HIT_SECONDS
+	var hit_animation: String = "hit_ne" if unit.quarter_art and unit.facing.y<0 else "hit"
+	if unit.sprite.sprite_frames.has_animation(hit_animation): unit._play_animation(hit_animation,true)
 	unit._apply_visual_pose()
 
 func contact_seconds() -> float:
 	var seconds := 0.0
 	for i in int(timing.strike_frame)-1: seconds += float(timing.frame_seconds[i])
+	return seconds
+
+func attack_seconds() -> float:
+	# Preserve the established action window exactly for every migrated species.
+	if unit.unit_visual_profile.is_empty() or unit.unit_visual_profile.has("legacy_pose"): return ATTACK_SECONDS
+	var seconds := 0.0
+	for value in timing.frame_seconds: seconds += float(value)
 	return seconds
 
 func tick(delta: float) -> bool:
@@ -91,7 +107,7 @@ func tick(delta: float) -> bool:
 			contact_count += 1
 			unit._apply_visual_pose()
 			pending.call()
-		if attack_elapsed >= ATTACK_SECONDS:
+		if attack_elapsed >= attack_seconds():
 			attack_elapsed = -1.0
 			unit.attack_anim_timer = 0.0
 			unit.sprite.play()
@@ -108,7 +124,7 @@ func sync_attack_frame() -> void:
 		elapsed -= float(seconds); index += 1
 	unit.sprite.frame = mini(index,unit.sprite.sprite_frames.get_frame_count(unit.sprite.animation)-1)
 	unit.sprite.frame_progress = 0.0
-	unit.attack_anim_timer = maxf(.001, ATTACK_SECONDS-attack_elapsed)
+	unit.attack_anim_timer = maxf(.001, attack_seconds()-attack_elapsed)
 
 func apply_pose() -> void:
 	if unit.down: flash.hide(); return
@@ -120,7 +136,7 @@ func apply_pose() -> void:
 		elif attack_elapsed < contact_seconds():
 			step = lerpf(-3.0,10.0,smoothstep(.10,contact_seconds(),attack_elapsed))
 		else:
-			step = lerpf(10.0,0.0,smoothstep(contact_seconds(),ATTACK_SECONDS,attack_elapsed))
+			step = lerpf(10.0,0.0,smoothstep(contact_seconds(),attack_seconds(),attack_elapsed))
 		if unit.unit_id=="imp": step *= -.45 # Recoil on the existing projectile species.
 		unit.visual_body.position += unit.action_direction*step
 	if hit_left > 0.0:

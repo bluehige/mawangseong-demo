@@ -85,13 +85,14 @@ func _ready() -> void:
 	health = HPBar.new(); add_child(health)
 
 func _configure_combat_sprite(source_sprite_path: String) -> void:
-	quarter_art = faction=="monster" and source_sprite_path.contains("/quarter_final/")
+	unit_visual_profile = VisualProfiles.for_unit(unit_id,source_sprite_path)
+	quarter_art = unit_visual_profile.directions.has("NE") if not unit_visual_profile.is_empty() else faction=="monster" and source_sprite_path.contains("/quarter_final/")
 	if quarter_art:
-		sprite_path = source_sprite_path
-		combat_visual_profile = {}
+		sprite_path = unit_visual_profile.directions.SE.sheet if not unit_visual_profile.is_empty() else source_sprite_path
+		combat_visual_profile = unit_visual_profile.get("legacy_pose",{})
 		sprite.material = null
-		var frames := warm_animation_frames(source_sprite_path).duplicate() as SpriteFrames
-		var ne := warm_animation_frames(source_sprite_path.replace("_sheet.png","_sheet_ne.png"))
+		var frames := warm_animation_frames(sprite_path,not unit_visual_profile.is_empty()).duplicate() as SpriteFrames
+		var ne := warm_animation_frames(unit_visual_profile.directions.NE.sheet if not unit_visual_profile.is_empty() else source_sprite_path.replace("_sheet.png","_sheet_ne.png"),not unit_visual_profile.is_empty())
 		for animation in ne.get_animation_names():
 			if animation=="default": continue
 			var name := animation+"_ne"
@@ -105,8 +106,8 @@ func _configure_combat_sprite(source_sprite_path: String) -> void:
 	# erase a few head pixels and detach labels from the measured alpha outline.
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	idle_frame = sprite.sprite_frames.get_frame_texture("idle_down",0)
-	idle_bounds = Presentation.visible_bounds(idle_frame)
-	body_factor = Presentation.battle_body_scale(idle_bounds,unit_id)
+	idle_bounds = profile_frame_bounds("idle_down",0) if not unit_visual_profile.is_empty() else Presentation.visible_bounds(idle_frame)
+	body_factor = declared_display_height()/maxf(1,idle_bounds.size.y)
 	legacy_factor = float(combat_visual_profile.get("render_scale",0))
 	if legacy_factor<=0: legacy_factor = FLYING_VISUAL_SCALE if _is_flying_unit() else GROUNDED_VISUAL_SCALE
 
@@ -138,14 +139,17 @@ func _apply_visual_pose() -> void:
 	sprite.scale *= ratio
 	var frame: Texture2D = sprite.sprite_frames.get_frame_texture(sprite.animation,sprite.frame)
 	if frame==null: frame = idle_frame
-	var bounds := Presentation.visible_bounds(frame)
+	var geometry := current_frame_geometry()
+	var bounds := profile_frame_bounds(sprite.animation,sprite.frame) if not unit_visual_profile.is_empty() else Presentation.visible_bounds(frame)
 	if not down:
 		# Different source frames and squash/rotation must not turn a readable
 		# actor back into a tiny attack pose (or overshoot during a skill pulse).
 		var extent := absf(sin(sprite.rotation))*bounds.size.x*sprite.scale.x+absf(cos(sprite.rotation))*bounds.size.y*sprite.scale.y
-		var target := Presentation.battle_height(unit_id)
+		var target := declared_display_height()
 		sprite.scale *= clampf(extent,target,target*1.06)/maxf(1,extent)
-	var anchor := (Vector2(bounds.get_center().x,bounds.end.y)-frame.get_size()/2)*sprite.scale
+	var pivot: Array = geometry.get("pivot",[])
+	var declared_foot := Vector2(pivot[0],pivot[1]) if pivot.size()==2 else Vector2(bounds.get_center().x,bounds.end.y)
+	var anchor := (declared_foot-frame.get_size()/2)*sprite.scale
 	if sprite.flip_h: anchor.x *= -1
 	visual_body.position = -anchor.rotated(sprite.rotation)+motion_offset*ratio
 	if combat_feel != null: combat_feel.apply_pose()
@@ -177,9 +181,13 @@ func vitals_rect_at(point: Vector2) -> Rect2:
 func desired_vitals_position(zoom: float) -> Vector2:
 	var body := visible_body_rect()
 	var top := raster_head_world_y()
-	return Vector2(body.get_center().x,top-6.0/zoom-HPBar.BOUNDS.end.y*vitals.scale.y)
+	var offset: Array = unit_visual_profile.get("hp_offset",[0,-6])
+	return Vector2(body.get_center().x+float(offset[0])/zoom,top+float(offset[1])/zoom-HPBar.BOUNDS.end.y*vitals.scale.y)
 
 func raster_head_world_y() -> float:
+	var declared_coverage := VisualProfiles.head_coverage(current_frame_geometry())
+	if not unit_visual_profile.is_empty() and declared_coverage.is_empty():
+		return visible_body_rect().position.y
 	# At this zoom a one-pixel antenna may fall between screen samples. Match
 	# the actual linear alpha sampling rather than anchoring to an invisible tip.
 	var frame: Texture2D = sprite.sprite_frames.get_frame_texture(sprite.animation,sprite.frame)
@@ -191,9 +199,11 @@ func raster_head_world_y() -> float:
 	head_raster_key = key
 	var rect: Rect2 = map_screen*visible_body_rect()
 	var inverse := screen.affine_inverse()
-	var image := Presentation.pixels(frame)
+	# Migrated sheets project declared coverage; no runtime texture alpha readback.
+	var image := declared_coverage if not declared_coverage.is_empty() else Presentation.pixels(frame)
 	var data: PackedByteArray = image.data
 	var width: int = image.width; var height: int = image.height
+	var stride := int(image.get("stride",4)); var alpha_offset := int(image.get("alpha_offset",3))
 	var margin: Vector2 = frame.margin.position if frame is AtlasTexture else Vector2.ZERO
 	var top := rect.position.y
 	var found := false
@@ -210,7 +220,7 @@ func raster_head_world_y() -> float:
 			for row in range(2):
 				for column in range(2):
 					var px := clampi(start.x+column,0,width-1); var py := clampi(start.y+row,0,height-1)
-					alpha += data[(py*width+px)*4+3]*(weight.x if column==1 else 1-weight.x)*(weight.y if row==1 else 1-weight.y)
+					alpha += data[(py*width+px)*stride+alpha_offset]*(weight.x if column==1 else 1-weight.x)*(weight.y if row==1 else 1-weight.y)
 			if alpha>=.5: top = y; found = true; break
 		if found: break
 	head_raster_y = (map_screen.affine_inverse()*Vector2(rect.get_center().x,top)).y
@@ -230,7 +240,16 @@ func visible_body_rect() -> Rect2:
 	if frame==null: return Rect2(position,Vector2.ZERO)
 	var transform := Transform2D(0,position+visual_body.position)*sprite.transform
 	var rect := Rect2(); var first := true
-	for pixel in Presentation.visible_outline(frame):
+	var geometry := current_frame_geometry()
+	var outline := PackedVector2Array()
+	if geometry.has("outline"):
+		for point in geometry.outline: outline.append(Vector2(point[0],point[1]))
+	elif not unit_visual_profile.is_empty():
+		var bounds := profile_frame_bounds(sprite.animation,sprite.frame)
+		outline = PackedVector2Array([bounds.position,Vector2(bounds.end.x,bounds.position.y),bounds.end,Vector2(bounds.position.x,bounds.end.y)])
+	else:
+		outline = Presentation.visible_outline(frame)
+	for pixel in outline:
 		var point: Vector2 = pixel-frame.get_size()/2
 		if sprite.flip_h: point.x *= -1
 		if sprite.flip_v: point.y *= -1
@@ -238,6 +257,30 @@ func visible_body_rect() -> Rect2:
 		if first: rect = Rect2(point,Vector2.ZERO); first = false
 		else: rect = rect.expand(point)
 	return rect
+
+func declared_display_height() -> float:
+	return float(unit_visual_profile.display_height) if not unit_visual_profile.is_empty() else Presentation.battle_height(unit_id)
+
+func current_frame_geometry() -> Dictionary:
+	return frame_geometry(sprite.animation,sprite.frame)
+
+func frame_geometry(animation: String, index: int) -> Dictionary:
+	if unit_visual_profile.is_empty(): return {}
+	var direction: Dictionary = unit_visual_profile.directions.get("NE" if animation.ends_with("_ne") else "SE",{})
+	var spec: Dictionary = direction.get("animations",{}).get(VisualProfiles.animation_slot(animation),{})
+	var indices: Array = spec.get("frames",[])
+	if index>=indices.size(): return {}
+	var key := str(indices[index]) if indices[index] is String else str(int(indices[index]))
+	return direction.get("frame_geometry",{}).get(key,{})
+
+func profile_frame_bounds(animation: String, index: int) -> Rect2:
+	var geometry := frame_geometry(animation,index)
+	if geometry.has("bounds"): return VisualProfiles.rect(geometry.bounds)
+	var direction: Dictionary = unit_visual_profile.directions.get("NE" if animation.ends_with("_ne") else "SE",{})
+	var pivot: Array = direction.get("pivot",[0,0])
+	var height := float(direction.get("body_height",1))
+	var width := float(direction.get("body_width",height))
+	return Rect2(float(pivot[0])-width/2,float(pivot[1])-height,width,height)
 
 func update_silhouette() -> void:
 	if silhouette==null or sprite.sprite_frames==null: return
@@ -305,7 +348,10 @@ func _update_animation() -> void:
 	if not down:
 		if skill_anim_timer>0 or attack_anim_timer>0: face_direction(action_direction)
 		elif velocity.length()>1: face_direction(velocity)
-	var animation := "down" if down else "skill_down" if skill_anim_timer>0 or presentation_skill_anim_timer>0 else "attack_down" if attack_anim_timer>0 else "move_down" if velocity.length()>1 else "idle_down"
+	var hit_name := "hit_ne" if facing.y<0 else "hit"
+	var taking_hit: bool = hit_anim_timer>0 or (combat_feel!=null and combat_feel.hit_left>0)
+	if taking_hit and combat_feel!=null and combat_feel.attack_elapsed>=0: taking_hit = false
+	var animation := ("down" if faction==Constants.FACTION_MONSTER else "death") if down else "hit" if taking_hit and sprite.sprite_frames.has_animation(hit_name) else "skill_down" if skill_anim_timer>0 or presentation_skill_anim_timer>0 else "attack_down" if attack_anim_timer>0 else "move_down" if velocity.length()>1 else "idle_down"
 	if facing.y<0: animation += "_ne"
 	_play_animation(animation)
 	_apply_visual_pose()

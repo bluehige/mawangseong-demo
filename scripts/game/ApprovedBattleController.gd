@@ -55,6 +55,9 @@ var contact_number_kind := "normal"
 var camera_shake_left := 0.0
 var camera_shake_offset := Vector2.ZERO
 var camera_shake_amount := 0.0
+var combat_effects: RefCounted
+var skill_presentation: Node
+var _effect_contact := {}
 
 func set_combat_feel_enabled(enabled: bool) -> void:
 	combat_feel_enabled = enabled
@@ -121,6 +124,11 @@ func begin(map_view: Control) -> void:
 	effects_home = root.effect_root.get_parent(); root.effect_root.reparent(view.world,false)
 	root.effect_root.position = Vector2.ZERO; root.effect_root.z_index = 3501
 	root.effect_root.show()
+	combat_effects = preload("res://scripts/combat/V131CombatEffects.gd").new()
+	combat_effects.setup(root.effect_root)
+	skill_presentation = preload("res://scripts/combat/V131SkillPresentation.gd").new()
+	view.add_child(skill_presentation)
+	skill_presentation.setup(self)
 	prepare_battle_systems()
 	spawn_monsters()
 	root._prepare_update4_council_battle()
@@ -224,6 +232,7 @@ func spawn_enemy(enemy_id: String, wave_entry: Dictionary = {}) -> void:
 	unit.set_meta("base_attack_range",unit.attack_range)
 	unit.set_path(route_path(unit,goal_point(unit)))
 	root.enemy_units.append(unit); root.spawned_count += 1
+	if skill_presentation!=null: skill_presentation.arrival(unit,stats)
 	root._update3_refresh_enemy_heart_control(unit)
 	council_objectives.spawn(unit)
 	if enemy_id=="thief": root.thieves_spawned_this_battle += 1
@@ -249,6 +258,7 @@ func physics_process(delta: float) -> void:
 	_tick_map_shake(delta)
 	Ach.tick(self)
 	var sim_delta: float = delta*root.combat_speed
+	combat_effects.tick(sim_delta*(skill_presentation.visual_scale() if skill_presentation!=null else 1.0))
 	root.combat_time += sim_delta
 	if command!="" and command_remaining()<=0: reset_command()
 	root._tick_update3_heart(sim_delta)
@@ -524,6 +534,7 @@ func update_room_effects(delta: float) -> void:
 func _finish_throne_hit(enemy: Node, damage: int) -> void:
 	if not running or not is_instance_valid(enemy) or not enemy.is_alive(): return
 	GameState.damage_throne(damage)
+	if damage>0 and skill_presentation!=null: skill_presentation.throne_hit()
 	camera_kick(4.0)
 
 func tick_theft(enemy: Node, delta: float) -> void:
@@ -616,13 +627,22 @@ func request_unit_skill(unit: Node, slot: int, notify_ai: bool = false) -> bool:
 
 func _commit_and_notify_skill(intent: Dictionary) -> bool:
 	var applied := super._commit_and_notify_skill(intent)
-	if applied: duos.skill(intent.caster,str(intent.skill_id))
+	if applied:
+		duos.skill(intent.caster,str(intent.skill_id))
+		var recipients: Array = intent.get("zone_targets",[]).duplicate()
+		if recipients.is_empty(): recipients.append(intent.get("target"))
+		present_skill(intent.caster,str(intent.skill_id),recipients)
 	return applied
 
 func _commit_specialist_action(unit, target, target_id: int, effect: Callable, requested_target, requested_target_id: int, skill_id: String = "") -> bool:
 	var applied := super._commit_specialist_action(unit,target,target_id,effect,requested_target,requested_target_id,skill_id)
-	if applied: duos.skill(unit,skill_id)
+	if applied:
+		duos.skill(unit,skill_id)
+		present_skill(unit,skill_id,[target])
 	return applied
+
+func present_skill(caster: Node, id: String, recipients: Array = []) -> void:
+	if skill_presentation!=null: skill_presentation.skill(caster,id,recipients)
 
 func _flame_zone_targets() -> Array:
 	return root.enemy_units.filter(func(u): return u.is_alive() and map.tags_for(u).defense_line=="1")
@@ -646,6 +666,20 @@ func set_pause_state(paused: bool, _emit_log: bool = true) -> void:
 		if is_instance_valid(unit.sprite): unit.sprite.speed_scale = 0 if paused else root.combat_speed
 
 func spawn_projectile(from_position: Vector2, to_position: Vector2, on_arrival: Callable = Callable(), impact_on_arrival: bool = true) -> void:
+	if combat_feel_enabled and combat_effects!=null:
+		var projectile: AnimatedSprite2D = combat_effects.emit("fire",from_position,presentation_height(from_position),.48)
+		var flight := _create_combat_tween()
+		if projectile!=null:
+			projectile.rotation = from_position.angle_to_point(to_position)
+			combat_effects.trail(projectile,presentation_height(from_position))
+			flight.tween_property(projectile,"position",to_position,_visual_seconds(PROJECTILE_TRAVEL_SECONDS))
+		else:
+			# A full visual pool must never cancel or accelerate a damage callback.
+			flight.tween_interval(_visual_seconds(PROJECTILE_TRAVEL_SECONDS))
+		if on_arrival.is_valid(): flight.tween_callback(on_arrival)
+		if impact_on_arrival: flight.tween_callback(spawn_impact.bind(to_position))
+		if projectile!=null: flight.tween_callback(combat_effects.release.bind(projectile))
+		return
 	var sprite = _make_effect_sprite("fireball",true,0)
 	if sprite==null:
 		if on_arrival.is_valid(): on_arrival.call()
@@ -680,15 +714,22 @@ func _apply_vfx_profile(sprite: AnimatedSprite2D, effect_id: String, requested_s
 	sprite.z_index = 3600-root.effect_root.z_index
 
 func spawn_slash(point: Vector2, delay: float = 0.0) -> void:
-	if is_instance_valid(_feel_contact_target):
-		preload("res://scripts/combat/V131CombatFeel.gd").impact(self,_feel_contact_target)
-		return
 	if delay>0:
 		_create_combat_tween().tween_interval(_visual_seconds(delay)).finished.connect(spawn_slash.bind(point))
+		return
+	if combat_feel_enabled and combat_effects!=null:
+		if is_instance_valid(_feel_contact_target) and not _effect_contact.is_empty():
+			combat_effects.contact(_feel_contact_target,_effect_contact.attacker,_effect_contact.outcome,_effect_contact.kind,_effect_contact.source)
+		else: combat_effects.emit("slash",point+Vector2(0,-presentation_height(point)/2),presentation_height(point))
 		return
 	spawn_contact_effect("slash",point,4.0/18.0,1.25)
 
 func spawn_impact(point: Vector2) -> void:
+	if combat_feel_enabled and combat_effects!=null:
+		if is_instance_valid(_feel_contact_target) and not _effect_contact.is_empty():
+			combat_effects.contact(_feel_contact_target,_effect_contact.attacker,_effect_contact.outcome,_effect_contact.kind,_effect_contact.source)
+		else: combat_effects.emit("spark",point+Vector2(0,-presentation_height(point)/2),presentation_height(point))
+		return
 	spawn_contact_effect("impact",point,4.0/16.0,1.333333)
 
 func spawn_contact_effect(id: String, point: Vector2, seconds: float, growth: float) -> void:
@@ -776,6 +817,8 @@ func _admit_local_stop(attacker: Node, target: Node, strong: bool) -> void:
 func _show_combat_hit_feedback(source_position: Vector2, attacker_id: String, target, damage: int, force_camera_kick: bool, contact_kind: String = "melee", attacker = null, contact_token: String = "") -> void:
 	if not is_instance_valid(target) or (contact_token!="" and contact_feedback_tokens.has(contact_token)): return
 	contact_number_kind = "strong" if force_camera_kick or damage>=30 else "blocked" if damage<=0 else "normal"
+	_feel_contact_target = target
+	_effect_contact = {"attacker":attacker_id,"outcome":contact_number_kind,"kind":contact_kind,"source":source_position}
 	if combat_feel_enabled and target.get("combat_feel")!=null:
 		if damage>0:
 			_admit_local_stop(attacker,target,contact_number_kind=="strong")
@@ -791,8 +834,11 @@ func _show_combat_hit_feedback(source_position: Vector2, attacker_id: String, ta
 			_play_profile_event(CombatAudioProfileScript.impact_event(material_id),SFX_SHIELD_BASH,"impact_"+material_id,-10.5,.045,.94,1.07)
 			spawn_impact(target.position)
 	super._show_combat_hit_feedback(source_position,attacker_id,target,damage,force_camera_kick,contact_kind,attacker,contact_token)
+	if damage>0 and skill_presentation!=null:
+		skill_presentation.impact(target,contact_number_kind=="strong",contact_kind.begins_with("skill") or contact_kind in ["fireball","flame_zone"])
 	if is_instance_valid(target): target._apply_visual_pose()
 	_feel_contact_target = null
+	_effect_contact = {}
 	contact_number_kind = "normal"
 
 func camera_kick(amount: float) -> void:
@@ -879,12 +925,19 @@ func finish_combat(win: bool, reason: String) -> void:
 	# Restore the campaign graph before existing result/settlement services run.
 	# All campaign save flags remain disabled by the isolated preview entry.
 	root.graph = original_graph; root.rooms = original_rooms
-	root.effect_root.reparent(effects_home,false); root.effect_root.position = Vector2.ZERO
 	view.finish_pending = true
 	call_deferred_result(win,reason)
 
 func call_deferred_result(win: bool, reason: String) -> void:
 	# View owns the deferred boundary so it is not freed in the physics callback.
+	if skill_presentation!=null and skill_presentation.slow_left>0:
+		# Settlement time is already frozen. Only the visual tail lasts 400ms.
+		skill_presentation.finishing = true
+		await view.get_tree().create_timer(skill_presentation.slow_left).timeout
+		if not is_instance_valid(view): return
+	if skill_presentation!=null: skill_presentation.dispose(); skill_presentation = null
+	if combat_effects!=null: combat_effects.dispose()
+	root.effect_root.reparent(effects_home,false); root.effect_root.position = Vector2.ZERO
 	view.show_battle_result.bind(win,reason).call_deferred()
 
 func settle_result(win: bool, reason: String) -> void:
@@ -935,6 +988,8 @@ func _finish_feel_contact(attacker: Node, target: Node, damage: int, impact: Dic
 	duos.hit(attacker,target,true)
 
 func on_unit_downed(unit: Node) -> void:
+	if combat_feel_enabled and combat_effects!=null: combat_effects.down(unit)
+	if skill_presentation!=null: skill_presentation.last_enemy(unit)
 	monster_skills.on_downed(unit)
 	if unit.faction=="monster":
 		for ally in root.monster_units: root.v130r_story.bark(root,ally,"ally_downed")
