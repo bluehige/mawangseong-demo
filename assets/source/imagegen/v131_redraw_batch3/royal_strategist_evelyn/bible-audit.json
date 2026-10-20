@@ -1,0 +1,12 @@
+{
+  "species": "royal_strategist_evelyn",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 780195,
+  "sha256": "348da4e1cffc7a9e5208f7386529b09e11da1693f0e28115afd2d5509c5059cf",
+  "pass_all": true
+}

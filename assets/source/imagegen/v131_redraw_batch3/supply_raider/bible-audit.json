@@ -1,0 +1,12 @@
+{
+  "species": "supply_raider",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 795711,
+  "sha256": "fb26ade89d153f19bf5e5004bfd1fa3666be066e28f404400cf2acf3f1fe2245",
+  "pass_all": true
+}

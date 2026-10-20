@@ -1,0 +1,12 @@
+{
+  "species": "dusk_courier",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 791303,
+  "sha256": "b32fdc5a5bae34cd7b096fbd21cf11bde16b30a3ab993fc175247746810a7bc4",
+  "pass_all": true
+}

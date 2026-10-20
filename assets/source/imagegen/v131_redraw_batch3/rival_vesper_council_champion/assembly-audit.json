@@ -1,0 +1,2430 @@
+{
+  "status": "complete",
+  "missing": [],
+  "selected_rows": [
+    {
+      "frames": [
+        {
+          "slot": "idle",
+          "frame": 0,
+          "cell": 0,
+          "height": 149,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 27.478359401342242,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.9473684210526314,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 1,
+          "cell": 1,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 27.85049379233112,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.9473684210526314,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 2,
+          "cell": 2,
+          "height": 146,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 27.509111584145316,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.9473684210526314,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 3,
+          "cell": 3,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 27.226693144444614,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.9473684210526314,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\rival_vesper_council_champion\\SE\\idle\\attempt1.png",
+      "source_sha256": "120128def531d34346d8a97aeffe435a443e49eda13a4856999257425be2d3b9",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 32843,
+        "after_resize": 2565
+      },
+      "component_gutters": [
+        86.0,
+        86.0,
+        105.0,
+        105.0
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            41,
+            110,
+            488,
+            666
+          ],
+          "destination": [
+            68,
+            83
+          ],
+          "scale": 0.26807760141093473,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            570,
+            99,
+            1024,
+            666
+          ],
+          "destination": [
+            67,
+            80
+          ],
+          "scale": 0.26807760141093473,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1118,
+            123,
+            1555,
+            666
+          ],
+          "destination": [
+            69,
+            86
+          ],
+          "scale": 0.26807760141093473,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1648,
+            107,
+            2091,
+            666
+          ],
+          "destination": [
+            68,
+            82
+          ],
+          "scale": 0.26807760141093473,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "rival_vesper_council_champion",
+      "direction": "SE",
+      "slot": "idle",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "move",
+          "frame": 0,
+          "cell": 0,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 27.04689600676311,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.3157894736842106,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 1,
+          "cell": 1,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 27.355205917599793,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.3157894736842106,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 2,
+          "cell": 2,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 27.302222792337147,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.3157894736842106,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 3,
+          "cell": 3,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 27.041956401548298,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.3157894736842106,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 4,
+          "cell": 4,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 27.06471980400629,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.3157894736842106,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 5,
+          "cell": 5,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 27.084374661596073,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.3157894736842106,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\rival_vesper_council_champion\\SE\\move\\attempt1.png",
+      "source_sha256": "cb5e67d70284805af753273c108640b1fb89fe6d9aea524a3e333ea0940d4f28",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 41386,
+        "after_resize": 3848
+      },
+      "component_gutters": [
+        80.99382692526635,
+        80.99382692526635,
+        83.23460818673925,
+        89.94442728707543,
+        102.57680049601859,
+        102.57680049601859
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            34,
+            236,
+            322,
+            611
+          ],
+          "destination": [
+            70,
+            82
+          ],
+          "scale": 0.40105540897097625,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            385,
+            236,
+            672,
+            612
+          ],
+          "destination": [
+            70,
+            81
+          ],
+          "scale": 0.40105540897097625,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            734,
+            235,
+            1030,
+            614
+          ],
+          "destination": [
+            68,
+            80
+          ],
+          "scale": 0.40105540897097625,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1103,
+            236,
+            1383,
+            613
+          ],
+          "destination": [
+            72,
+            81
+          ],
+          "scale": 0.40105540897097625,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1471,
+            236,
+            1754,
+            614
+          ],
+          "destination": [
+            71,
+            80
+          ],
+          "scale": 0.40105540897097625,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1838,
+            235,
+            2133,
+            614
+          ],
+          "destination": [
+            69,
+            80
+          ],
+          "scale": 0.40105540897097625,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "rival_vesper_council_champion",
+      "direction": "SE",
+      "slot": "move",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "attack",
+          "frame": 0,
+          "cell": 0,
+          "height": 145,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 27.16478046315279,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 7.947019867549669,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 1,
+          "cell": 1,
+          "height": 139,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 26.936002243890865,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 7.947019867549669,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 2,
+          "cell": 2,
+          "height": 142,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 26.234990937597743,
+          "strike_frame": true,
+          "empty": false,
+          "height_spread_percent": 7.947019867549669,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 3,
+          "cell": 3,
+          "height": 142,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.702286872982828,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 7.947019867549669,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 4,
+          "cell": 4,
+          "height": 146,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 27.099197128253955,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 7.947019867549669,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 5,
+          "cell": 5,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 26.823472820093006,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 7.947019867549669,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": true,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\rival_vesper_council_champion\\SE\\attack\\attempt1.png",
+      "source_sha256": "678d8d7e6c1a2d693afff9487820371c78a758070984f5ad638f5ac82c897c59",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 33277,
+        "after_resize": 3668
+      },
+      "component_gutters": [
+        114.0,
+        114.0,
+        82.0,
+        82.0,
+        84.48076704197234,
+        84.48076704197234
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            37,
+            265,
+            297,
+            585
+          ],
+          "destination": [
+            68,
+            86
+          ],
+          "scale": 0.45645645645645644,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            405,
+            280,
+            667,
+            584
+          ],
+          "destination": [
+            68,
+            93
+          ],
+          "scale": 0.45645645645645644,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            775,
+            271,
+            1104,
+            584
+          ],
+          "destination": [
+            53,
+            89
+          ],
+          "scale": 0.45645645645645644,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1183,
+            273,
+            1436,
+            585
+          ],
+          "destination": [
+            70,
+            90
+          ],
+          "scale": 0.45645645645645644,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1529,
+            262,
+            1787,
+            585
+          ],
+          "destination": [
+            69,
+            85
+          ],
+          "scale": 0.45645645645645644,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1866,
+            253,
+            2127,
+            586
+          ],
+          "destination": [
+            68,
+            80
+          ],
+          "scale": 0.45645645645645644,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "rival_vesper_council_champion",
+      "direction": "SE",
+      "slot": "attack",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "skill",
+          "frame": 0,
+          "cell": 0,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 26.76355990549875,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 7.894736842105263,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 1,
+          "cell": 1,
+          "height": 147,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 26.251278231078253,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 7.894736842105263,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 2,
+          "cell": 2,
+          "height": 149,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.85030520364939,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 7.894736842105263,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 3,
+          "cell": 3,
+          "height": 147,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.174718049196397,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 7.894736842105263,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 4,
+          "cell": 4,
+          "height": 140,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.780007307626953,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 7.894736842105263,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 5,
+          "cell": 5,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 26.956546837412326,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 7.894736842105263,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\rival_vesper_council_champion\\SE\\skill\\attempt1.png",
+      "source_sha256": "7e19ebff1c14a4eb772608e5c5e95fe3f3ac278021521dfe82fb0123cbc14538",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 34817,
+        "after_resize": 4154
+      },
+      "component_gutters": [
+        112.21853679316978,
+        71.8679344353238,
+        39.293765408777,
+        39.293765408777,
+        54.45181356024793,
+        84.17244204607586
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            65,
+            264,
+            311,
+            585
+          ],
+          "destination": [
+            70,
+            80
+          ],
+          "scale": 0.4735202492211838,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            420,
+            275,
+            654,
+            585
+          ],
+          "destination": [
+            72,
+            85
+          ],
+          "scale": 0.4735202492211838,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            704,
+            270,
+            1051,
+            587
+          ],
+          "destination": [
+            46,
+            82
+          ],
+          "scale": 0.4735202492211838,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1080,
+            273,
+            1501,
+            585
+          ],
+          "destination": [
+            28,
+            84
+          ],
+          "scale": 0.4735202492211838,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1502,
+            287,
+            1794,
+            585
+          ],
+          "destination": [
+            59,
+            91
+          ],
+          "scale": 0.4735202492211838,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1874,
+            266,
+            2119,
+            585
+          ],
+          "destination": [
+            70,
+            81
+          ],
+          "scale": 0.4735202492211838,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "rival_vesper_council_champion",
+      "direction": "SE",
+      "slot": "skill",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "hit",
+          "frame": 0,
+          "cell": 0,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 26.55495233218519,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 4.605263157894737,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "hit",
+          "frame": 1,
+          "cell": 1,
+          "height": 145,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 26.573891343522778,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 4.605263157894737,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\rival_vesper_council_champion\\SE\\hit\\attempt1.png",
+      "source_sha256": "2fb8976d8bc3e4bafa95724a4853186ceb8bcb115a211d1d5374c51699f18db3",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 13720,
+        "after_resize": 1346
+      },
+      "component_gutters": [
+        326.663435358168,
+        326.663435358168
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            446,
+            148,
+            975,
+            636
+          ],
+          "destination": [
+            45,
+            80
+          ],
+          "scale": 0.3114754098360656,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1293,
+            177,
+            1718,
+            642
+          ],
+          "destination": [
+            62,
+            87
+          ],
+          "scale": 0.3114754098360656,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "rival_vesper_council_champion",
+      "direction": "SE",
+      "slot": "hit",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "death",
+          "frame": 0,
+          "cell": 0,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 26.714140660105315,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 53.28947368421053,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 1,
+          "cell": 1,
+          "height": 139,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 26.5340901740511,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 53.28947368421053,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 2,
+          "cell": 2,
+          "height": 102,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 26.51877934612446,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 53.28947368421053,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 3,
+          "cell": 3,
+          "height": 71,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.504622261297037,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 53.28947368421053,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\rival_vesper_council_champion\\SE\\death\\attempt1.png",
+      "source_sha256": "4b5edeebfb20c09e8c4bc6755259290127b51823db270db1deae8bd53faac148",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 21833,
+        "after_resize": 2210
+      },
+      "component_gutters": [
+        195.0717816599828,
+        169.26015479137433,
+        93.00537618869137,
+        93.00537618869137
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            122,
+            235,
+            480,
+            617
+          ],
+          "destination": [
+            57,
+            80
+          ],
+          "scale": 0.39790575916230364,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            632,
+            278,
+            1015,
+            628
+          ],
+          "destination": [
+            52,
+            93
+          ],
+          "scale": 0.39790575916230364,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1134,
+            366,
+            1571,
+            626
+          ],
+          "destination": [
+            41,
+            130
+          ],
+          "scale": 0.39790575916230364,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1656,
+            444,
+            2120,
+            623
+          ],
+          "destination": [
+            35,
+            161
+          ],
+          "scale": 0.39790575916230364,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "rival_vesper_council_champion",
+      "direction": "SE",
+      "slot": "death",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "idle",
+          "frame": 0,
+          "cell": 0,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.097562054264394,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.0,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 1,
+          "cell": 1,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.10973944687915,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.0,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 2,
+          "cell": 2,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.87505042645117,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.0,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 3,
+          "cell": 3,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.78783469801667,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.0,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\rival_vesper_council_champion\\NE\\idle\\attempt1.png",
+      "source_sha256": "5baab2288880d67d334ceccb7048b1e48f83ee47b386ba9ea340e27502054a1c",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 32123,
+        "after_resize": 2578
+      },
+      "component_gutters": [
+        129.5569372901351,
+        127.76932339180638,
+        127.76932339180638,
+        130.64838307457157
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            83,
+            129,
+            499,
+            608
+          ],
+          "destination": [
+            62,
+            80
+          ],
+          "scale": 0.31666666666666665,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            625,
+            128,
+            1042,
+            608
+          ],
+          "destination": [
+            62,
+            80
+          ],
+          "scale": 0.31666666666666665,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1168,
+            129,
+            1584,
+            608
+          ],
+          "destination": [
+            62,
+            80
+          ],
+          "scale": 0.31666666666666665,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1711,
+            129,
+            2127,
+            608
+          ],
+          "destination": [
+            62,
+            80
+          ],
+          "scale": 0.31666666666666665,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "rival_vesper_council_champion",
+      "direction": "NE",
+      "slot": "idle",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "move",
+          "frame": 0,
+          "cell": 0,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.24985940318392,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.6622516556291391,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 1,
+          "cell": 1,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.27075886946899,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.6622516556291391,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 2,
+          "cell": 2,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.096867898756308,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.6622516556291391,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 3,
+          "cell": 3,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.141160441753783,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.6622516556291391,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 4,
+          "cell": 4,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.858205126191592,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.6622516556291391,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 5,
+          "cell": 5,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.990537446616973,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.6622516556291391,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\rival_vesper_council_champion\\NE\\move\\attempt1.png",
+      "source_sha256": "f8029c3e9ba91cd813a6edecc1d183bfb07d9d161ae305b4062b440913621d44",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 32232,
+        "after_resize": 3803
+      },
+      "component_gutters": [
+        70.21395872616783,
+        70.21395872616783,
+        68.4470598345904,
+        68.4470598345904,
+        77.12976079309465,
+        86.46964785403026
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            69,
+            233,
+            363,
+            577
+          ],
+          "destination": [
+            63,
+            81
+          ],
+          "scale": 0.4405797101449275,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            429,
+            232,
+            712,
+            576
+          ],
+          "destination": [
+            65,
+            80
+          ],
+          "scale": 0.4405797101449275,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            781,
+            233,
+            1074,
+            577
+          ],
+          "destination": [
+            63,
+            81
+          ],
+          "scale": 0.4405797101449275,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1138,
+            233,
+            1420,
+            577
+          ],
+          "destination": [
+            66,
+            81
+          ],
+          "scale": 0.4405797101449275,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1491,
+            232,
+            1781,
+            577
+          ],
+          "destination": [
+            64,
+            81
+          ],
+          "scale": 0.4405797101449275,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1864,
+            233,
+            2148,
+            577
+          ],
+          "destination": [
+            65,
+            81
+          ],
+          "scale": 0.4405797101449275,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "rival_vesper_council_champion",
+      "direction": "NE",
+      "slot": "move",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "attack",
+          "frame": 0,
+          "cell": 0,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.893848557372976,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.3245033112582782,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 1,
+          "cell": 1,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.3388705414289,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.3245033112582782,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 2,
+          "cell": 2,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.002025768187334,
+          "strike_frame": true,
+          "empty": false,
+          "height_spread_percent": 1.3245033112582782,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 3,
+          "cell": 3,
+          "height": 149,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.817269259327354,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.3245033112582782,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 4,
+          "cell": 4,
+          "height": 149,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.315296454597693,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.3245033112582782,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 5,
+          "cell": 5,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.98689878220682,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.3245033112582782,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": true,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\rival_vesper_council_champion\\NE\\attack\\attempt1.png",
+      "source_sha256": "e189a0110c365dcef1cf06f1d1fd5f6d407bdd563435e348da81d11102824e4f",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 35807,
+        "after_resize": 3776
+      },
+      "component_gutters": [
+        124.25779653607253,
+        64.1248781675256,
+        64.1248781675256,
+        28.178005607210743,
+        28.178005607210743,
+        81.78630692236935
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            44,
+            230,
+            312,
+            570
+          ],
+          "destination": [
+            68,
+            80
+          ],
+          "scale": 0.4470588235294118,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            433,
+            232,
+            708,
+            569
+          ],
+          "destination": [
+            66,
+            81
+          ],
+          "scale": 0.4470588235294118,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            769,
+            233,
+            1151,
+            570
+          ],
+          "destination": [
+            42,
+            81
+          ],
+          "scale": 0.4470588235294118,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1188,
+            234,
+            1513,
+            569
+          ],
+          "destination": [
+            55,
+            82
+          ],
+          "scale": 0.4470588235294118,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1530,
+            233,
+            1789,
+            569
+          ],
+          "destination": [
+            70,
+            82
+          ],
+          "scale": 0.4470588235294118,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1865,
+            233,
+            2137,
+            570
+          ],
+          "destination": [
+            67,
+            81
+          ],
+          "scale": 0.4470588235294118,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "rival_vesper_council_champion",
+      "direction": "NE",
+      "slot": "attack",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "skill",
+          "frame": 0,
+          "cell": 0,
+          "height": 146,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.840216361265515,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 11.333333333333334,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 1,
+          "cell": 1,
+          "height": 133,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.649028346250805,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 11.333333333333334,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 2,
+          "cell": 2,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.622246664607964,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 11.333333333333334,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 3,
+          "cell": 3,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.729010302878347,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 11.333333333333334,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 4,
+          "cell": 4,
+          "height": 139,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.184062863866316,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 11.333333333333334,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 5,
+          "cell": 5,
+          "height": 146,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.681053327256695,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 11.333333333333334,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\rival_vesper_council_champion\\NE\\skill\\attempt1.png",
+      "source_sha256": "0a1aa602d9165a76b770295843e3425d329c5afc312adffbb0615d8bf6d56a2c",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 36631,
+        "after_resize": 4034
+      },
+      "component_gutters": [
+        105.80170130957252,
+        75.0,
+        28.42534080710379,
+        28.42534080710379,
+        37.21558813185679,
+        49.36598018878993
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            53,
+            249,
+            318,
+            560
+          ],
+          "destination": [
+            65,
+            85
+          ],
+          "scale": 0.4720496894409938,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            413,
+            277,
+            687,
+            561
+          ],
+          "destination": [
+            63,
+            99
+          ],
+          "scale": 0.4720496894409938,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            729,
+            240,
+            1091,
+            560
+          ],
+          "destination": [
+            42,
+            81
+          ],
+          "scale": 0.4720496894409938,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1098,
+            237,
+            1498,
+            559
+          ],
+          "destination": [
+            33,
+            81
+          ],
+          "scale": 0.4720496894409938,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1532,
+            264,
+            1827,
+            560
+          ],
+          "destination": [
+            58,
+            92
+          ],
+          "scale": 0.4720496894409938,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1872,
+            249,
+            2131,
+            560
+          ],
+          "destination": [
+            67,
+            85
+          ],
+          "scale": 0.4720496894409938,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "rival_vesper_council_champion",
+      "direction": "NE",
+      "slot": "skill",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "hit",
+          "frame": 0,
+          "cell": 0,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.579668123742714,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 9.868421052631579,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "hit",
+          "frame": 1,
+          "cell": 1,
+          "height": 137,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.194674720271134,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 9.868421052631579,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\rival_vesper_council_champion\\NE\\hit\\attempt2.png",
+      "source_sha256": "2475db30c947027421c585ff71b171a4590a914ffe5fa437d50979d1dc3c57a4",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 14788,
+        "after_resize": 1302
+      },
+      "component_gutters": [
+        574.4432086812412,
+        574.4432086812412
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            289,
+            129,
+            859,
+            640
+          ],
+          "destination": [
+            43,
+            80
+          ],
+          "scale": 0.2974559686888454,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1377,
+            181,
+            1891,
+            640
+          ],
+          "destination": [
+            51,
+            95
+          ],
+          "scale": 0.2974559686888454,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "rival_vesper_council_champion",
+      "direction": "NE",
+      "slot": "hit",
+      "attempt": 2
+    },
+    {
+      "frames": [
+        {
+          "slot": "death",
+          "frame": 0,
+          "cell": 0,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 26.433308609807142,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 33.55263157894737,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 1,
+          "cell": 1,
+          "height": 135,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.608238481588863,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 33.55263157894737,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 2,
+          "cell": 2,
+          "height": 113,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 26.094609052144552,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 33.55263157894737,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 3,
+          "cell": 3,
+          "height": 101,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 26.738429085788837,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 33.55263157894737,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\rival_vesper_council_champion\\NE\\death\\attempt1.png",
+      "source_sha256": "b029d02bebec38a420bb2372d94146045c5d59f1fcd827442ea4e7b255f3137d",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 19579,
+        "after_resize": 2259
+      },
+      "component_gutters": [
+        305.62885989382613,
+        201.0024875467963,
+        146.0,
+        146.0
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            87,
+            222,
+            383,
+            582
+          ],
+          "destination": [
+            65,
+            80
+          ],
+          "scale": 0.4222222222222222,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            683,
+            262,
+            1029,
+            585
+          ],
+          "destination": [
+            55,
+            96
+          ],
+          "scale": 0.4222222222222222,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1227,
+            321,
+            1602,
+            589
+          ],
+          "destination": [
+            49,
+            119
+          ],
+          "scale": 0.4222222222222222,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1745,
+            353,
+            2128,
+            592
+          ],
+          "destination": [
+            47,
+            131
+          ],
+          "scale": 0.4222222222222222,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "rival_vesper_council_champion",
+      "direction": "NE",
+      "slot": "death",
+      "attempt": 1
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "rejected_rows": {
+    "SE/idle/attempt3": "frame3 turns to a plain rear view while frames0..2 are front three-quarter; inconsistent facing"
+  },
+  "accepted_correction": "SE/idle/attempt4",
+  "correction_review": "All four poses retain the same front opening and two visible purple eyes. Numerical QA passed. Fourth candidate is the third and final regeneration."
+}

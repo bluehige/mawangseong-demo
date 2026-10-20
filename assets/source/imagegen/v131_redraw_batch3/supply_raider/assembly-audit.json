@@ -1,0 +1,2430 @@
+{
+  "status": "complete",
+  "missing": [],
+  "selected_rows": [
+    {
+      "frames": [
+        {
+          "slot": "idle",
+          "frame": 0,
+          "cell": 0,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.610723161675274,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.6578947368421053,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 1,
+          "cell": 1,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.727752419745826,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.6578947368421053,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 2,
+          "cell": 2,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.636556512104782,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.6578947368421053,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 3,
+          "cell": 3,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.477057964389918,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.6578947368421053,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\supply_raider\\SE\\idle\\attempt1.png",
+      "source_sha256": "140f2699b5e5d8f16d2e7daa3e1a8e80542d9b4ab50462c371ea50987f7e6fd9",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 40418,
+        "after_resize": 3272
+      },
+      "component_gutters": [
+        162.30834852218786,
+        128.06248474865697,
+        128.06248474865697,
+        154.82893786369524
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            125,
+            152,
+            528,
+            647
+          ],
+          "destination": [
+            66,
+            80
+          ],
+          "scale": 0.30707070707070705,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            662,
+            155,
+            1067,
+            648
+          ],
+          "destination": [
+            66,
+            81
+          ],
+          "scale": 0.30707070707070705,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1175,
+            154,
+            1580,
+            648
+          ],
+          "destination": [
+            66,
+            80
+          ],
+          "scale": 0.30707070707070705,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1714,
+            154,
+            2109,
+            647
+          ],
+          "destination": [
+            67,
+            81
+          ],
+          "scale": 0.30707070707070705,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "supply_raider",
+      "direction": "SE",
+      "slot": "idle",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "move",
+          "frame": 0,
+          "cell": 0,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 22.88755202979298,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.9736842105263157,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 1,
+          "cell": 1,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.470830503275884,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.9736842105263157,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 2,
+          "cell": 2,
+          "height": 149,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.743861315039457,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.9736842105263157,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 3,
+          "cell": 3,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.51369327132728,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.9736842105263157,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 4,
+          "cell": 4,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.475400189972923,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.9736842105263157,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 5,
+          "cell": 5,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.465918744948258,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.9736842105263157,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\supply_raider\\SE\\move\\attempt1.png",
+      "source_sha256": "4b0a0c87a84fd34d8817e664c01078140a804d8c030adf64fd497a397b91a96e",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 51475,
+        "after_resize": 4661
+      },
+      "component_gutters": [
+        72.0,
+        71.0,
+        61.29437168288782,
+        61.29437168288782,
+        60.0,
+        60.0
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            71,
+            233,
+            382,
+            591
+          ],
+          "destination": [
+            63,
+            82
+          ],
+          "scale": 0.418732782369146,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            437,
+            234,
+            737,
+            594
+          ],
+          "destination": [
+            65,
+            81
+          ],
+          "scale": 0.418732782369146,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            791,
+            239,
+            1085,
+            595
+          ],
+          "destination": [
+            66,
+            83
+          ],
+          "scale": 0.418732782369146,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1127,
+            236,
+            1429,
+            594
+          ],
+          "destination": [
+            65,
+            82
+          ],
+          "scale": 0.418732782369146,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1482,
+            236,
+            1785,
+            594
+          ],
+          "destination": [
+            64,
+            82
+          ],
+          "scale": 0.418732782369146,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1822,
+            228,
+            2114,
+            591
+          ],
+          "destination": [
+            67,
+            80
+          ],
+          "scale": 0.418732782369146,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "supply_raider",
+      "direction": "SE",
+      "slot": "move",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "attack",
+          "frame": 0,
+          "cell": 0,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.386837949089884,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 6.578947368421052,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 1,
+          "cell": 1,
+          "height": 144,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 22.973222421399832,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 6.578947368421052,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 2,
+          "cell": 2,
+          "height": 143,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 22.869488754232666,
+          "strike_frame": true,
+          "empty": false,
+          "height_spread_percent": 6.578947368421052,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 3,
+          "cell": 3,
+          "height": 142,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 22.233983697019436,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 6.578947368421052,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 4,
+          "cell": 4,
+          "height": 144,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 22.851510871698196,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 6.578947368421052,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 5,
+          "cell": 5,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.307540768627888,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 6.578947368421052,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": true,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\supply_raider\\SE\\attack\\attempt2.png",
+      "source_sha256": "bfa6162a6005e3ad6a4754916ba8dc5fd9a841daeacb44136a7e7b292272be46",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 42529,
+        "after_resize": 4420
+      },
+      "component_gutters": [
+        52.0,
+        52.0,
+        17.46424919657298,
+        17.46424919657298,
+        67.11929677819934,
+        81.0
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            41,
+            234,
+            298,
+            552
+          ],
+          "destination": [
+            66,
+            80
+          ],
+          "scale": 0.4779874213836478,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            346,
+            248,
+            735,
+            552
+          ],
+          "destination": [
+            35,
+            87
+          ],
+          "scale": 0.4779874213836478,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            743,
+            253,
+            1210,
+            552
+          ],
+          "destination": [
+            16,
+            89
+          ],
+          "scale": 0.4779874213836478,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1199,
+            252,
+            1541,
+            552
+          ],
+          "destination": [
+            46,
+            89
+          ],
+          "scale": 0.4779874213836478,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1587,
+            251,
+            1838,
+            552
+          ],
+          "destination": [
+            68,
+            88
+          ],
+          "scale": 0.4779874213836478,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1905,
+            234,
+            2163,
+            552
+          ],
+          "destination": [
+            66,
+            80
+          ],
+          "scale": 0.4779874213836478,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "supply_raider",
+      "direction": "SE",
+      "slot": "attack",
+      "attempt": 2
+    },
+    {
+      "frames": [
+        {
+          "slot": "skill",
+          "frame": 0,
+          "cell": 0,
+          "height": 145,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.372382158013217,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 4.605263157894737,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 1,
+          "cell": 1,
+          "height": 148,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.54263725748295,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 4.605263157894737,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 2,
+          "cell": 2,
+          "height": 149,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.319537446144256,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 4.605263157894737,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 3,
+          "cell": 3,
+          "height": 149,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.467978289239223,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 4.605263157894737,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 4,
+          "cell": 4,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.230024547113416,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 4.605263157894737,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 5,
+          "cell": 5,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.335648715715923,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 4.605263157894737,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\supply_raider\\SE\\skill\\attempt1.png",
+      "source_sha256": "19f40d7c76871c0548d5522369c8bd9978b0eb410019fe0824f20ff0a07ec207",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 57923,
+        "after_resize": 4687
+      },
+      "component_gutters": [
+        66.94027188471824,
+        66.94027188471824,
+        80.0812087820857,
+        113.22543883774529,
+        102.04410811016969,
+        102.04410811016969
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            51,
+            243,
+            364,
+            599
+          ],
+          "destination": [
+            64,
+            87
+          ],
+          "scale": 0.4075067024128686,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            410,
+            237,
+            712,
+            601
+          ],
+          "destination": [
+            66,
+            84
+          ],
+          "scale": 0.4075067024128686,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            764,
+            236,
+            1031,
+            602
+          ],
+          "destination": [
+            73,
+            83
+          ],
+          "scale": 0.4075067024128686,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1135,
+            237,
+            1394,
+            604
+          ],
+          "destination": [
+            75,
+            82
+          ],
+          "scale": 0.4075067024128686,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1489,
+            232,
+            1747,
+            605
+          ],
+          "destination": [
+            75,
+            80
+          ],
+          "scale": 0.4075067024128686,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1836,
+            235,
+            2104,
+            606
+          ],
+          "destination": [
+            73,
+            81
+          ],
+          "scale": 0.4075067024128686,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "supply_raider",
+      "direction": "SE",
+      "slot": "skill",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "hit",
+          "frame": 0,
+          "cell": 0,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.611998714524923,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 4.605263157894737,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "hit",
+          "frame": 1,
+          "cell": 1,
+          "height": 145,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.578746944700647,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 4.605263157894737,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\supply_raider\\SE\\hit\\attempt1.png",
+      "source_sha256": "bf973bcd5afe48729c59f494ab4ed9957fd0f718e5fc1a91d8881998d49f1a8c",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 18424,
+        "after_resize": 1716
+      },
+      "component_gutters": [
+        430.01046498893487,
+        430.01046498893487
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            451,
+            192,
+            901,
+            649
+          ],
+          "destination": [
+            53,
+            80
+          ],
+          "scale": 0.33260393873085337,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1326,
+            214,
+            1756,
+            649
+          ],
+          "destination": [
+            56,
+            87
+          ],
+          "scale": 0.33260393873085337,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "supply_raider",
+      "direction": "SE",
+      "slot": "hit",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "death",
+          "frame": 0,
+          "cell": 0,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.514349262146524,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 43.04635761589404,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 1,
+          "cell": 1,
+          "height": 147,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.669880846809402,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 43.04635761589404,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 2,
+          "cell": 2,
+          "height": 149,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.42518458182124,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 43.04635761589404,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 3,
+          "cell": 3,
+          "height": 86,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.397602544826277,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 43.04635761589404,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\supply_raider\\SE\\death\\attempt1.png",
+      "source_sha256": "2b2240104811764dfc91851de3bcf3f2ef25d7f83456d01fc081fd2deb8b939a",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 27150,
+        "after_resize": 2860
+      },
+      "component_gutters": [
+        180.42727066604982,
+        145.49570440394453,
+        93.38094023943002,
+        93.38094023943002
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            72,
+            229,
+            447,
+            596
+          ],
+          "destination": [
+            50,
+            80
+          ],
+          "scale": 0.4141689373297003,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            610,
+            241,
+            991,
+            596
+          ],
+          "destination": [
+            49,
+            85
+          ],
+          "scale": 0.4141689373297003,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1132,
+            246,
+            1510,
+            606
+          ],
+          "destination": [
+            49,
+            83
+          ],
+          "scale": 0.4141689373297003,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1599,
+            427,
+            2114,
+            638
+          ],
+          "destination": [
+            21,
+            145
+          ],
+          "scale": 0.4141689373297003,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "supply_raider",
+      "direction": "SE",
+      "slot": "death",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "idle",
+          "frame": 0,
+          "cell": 0,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.530244739276682,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.0,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 1,
+          "cell": 1,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.82654098936004,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.0,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 2,
+          "cell": 2,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.69644220858917,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.0,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 3,
+          "cell": 3,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.29694807912092,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.0,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\supply_raider\\NE\\idle\\attempt1.png",
+      "source_sha256": "3e1c7f825fbb080085442cef5defe967171af284d1099bdb9b495ed88e727ba9",
+      "source_size": [
+        2172,
+        724
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 42753,
+        "after_resize": 3134
+      },
+      "component_gutters": [
+        153.0,
+        122.58874336577564,
+        122.58874336577564,
+        145.41664278891878
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            67,
+            136,
+            468,
+            654
+          ],
+          "destination": [
+            69,
+            80
+          ],
+          "scale": 0.2928709055876686,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            607,
+            135,
+            1012,
+            654
+          ],
+          "destination": [
+            68,
+            80
+          ],
+          "scale": 0.2928709055876686,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1130,
+            136,
+            1531,
+            654
+          ],
+          "destination": [
+            69,
+            80
+          ],
+          "scale": 0.2928709055876686,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1673,
+            135,
+            2072,
+            654
+          ],
+          "destination": [
+            69,
+            80
+          ],
+          "scale": 0.2928709055876686,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "supply_raider",
+      "direction": "NE",
+      "slot": "idle",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "move",
+          "frame": 0,
+          "cell": 0,
+          "height": 147,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.6040770797247,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.9473684210526314,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 1,
+          "cell": 1,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.615010157476352,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.9473684210526314,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 2,
+          "cell": 2,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.765697635870925,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.9473684210526314,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 3,
+          "cell": 3,
+          "height": 146,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.42669684915174,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.9473684210526314,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 4,
+          "cell": 4,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.638597546447315,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.9473684210526314,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 5,
+          "cell": 5,
+          "height": 147,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.872099612225398,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.9473684210526314,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\supply_raider\\NE\\move\\attempt1.png",
+      "source_sha256": "e706c79d98375f22baa8a1a8879b6f0d51e41a55c44e303493a633e18655cf1a",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 61895,
+        "after_resize": 4310
+      },
+      "component_gutters": [
+        74.96665925596525,
+        74.96665925596525,
+        81.74350127074322,
+        84.29116205154607,
+        66.2872536767062,
+        66.2872536767062
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            39,
+            225,
+            340,
+            615
+          ],
+          "destination": [
+            71,
+            85
+          ],
+          "scale": 0.3771712158808933,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            408,
+            213,
+            701,
+            616
+          ],
+          "destination": [
+            72,
+            80
+          ],
+          "scale": 0.3771712158808933,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            773,
+            213,
+            1063,
+            615
+          ],
+          "destination": [
+            73,
+            80
+          ],
+          "scale": 0.3771712158808933,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1140,
+            214,
+            1430,
+            601
+          ],
+          "destination": [
+            73,
+            86
+          ],
+          "scale": 0.3771712158808933,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1509,
+            213,
+            1807,
+            615
+          ],
+          "destination": [
+            72,
+            80
+          ],
+          "scale": 0.3771712158808933,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1860,
+            225,
+            2149,
+            615
+          ],
+          "destination": [
+            73,
+            85
+          ],
+          "scale": 0.3771712158808933,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "supply_raider",
+      "direction": "NE",
+      "slot": "move",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "attack",
+          "frame": 0,
+          "cell": 0,
+          "height": 145,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.087769078058614,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 5.517241379310345,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 1,
+          "cell": 1,
+          "height": 140,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.261072150585232,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 5.517241379310345,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 2,
+          "cell": 2,
+          "height": 137,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.15525453334639,
+          "strike_frame": true,
+          "empty": false,
+          "height_spread_percent": 5.517241379310345,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 3,
+          "cell": 3,
+          "height": 138,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.047834822785543,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 5.517241379310345,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 4,
+          "cell": 4,
+          "height": 138,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.237562668767296,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 5.517241379310345,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 5,
+          "cell": 5,
+          "height": 144,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.23097706782395,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 5.517241379310345,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": true,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\supply_raider\\NE\\attack\\attempt3.png",
+      "source_sha256": "3e950fe93b62ea644be64c211a6fdf9d6436b736cc35f3547d967a690666338c",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 44415,
+        "after_resize": 4130
+      },
+      "component_gutters": [
+        95.63472172804185,
+        60.13318551349163,
+        60.13318551349163,
+        40.0,
+        40.0,
+        62.289646009589745
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            12,
+            269,
+            269,
+            565
+          ],
+          "destination": [
+            64,
+            86
+          ],
+          "scale": 0.49557522123893805,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            330,
+            279,
+            676,
+            564
+          ],
+          "destination": [
+            42,
+            91
+          ],
+          "scale": 0.49557522123893805,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            678,
+            285,
+            1130,
+            564
+          ],
+          "destination": [
+            16,
+            94
+          ],
+          "scale": 0.49557522123893805,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1144,
+            285,
+            1516,
+            565
+          ],
+          "destination": [
+            36,
+            94
+          ],
+          "scale": 0.49557522123893805,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1514,
+            285,
+            1854,
+            564
+          ],
+          "destination": [
+            44,
+            94
+          ],
+          "scale": 0.49557522123893805,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1884,
+            273,
+            2138,
+            564
+          ],
+          "destination": [
+            65,
+            88
+          ],
+          "scale": 0.49557522123893805,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "supply_raider",
+      "direction": "NE",
+      "slot": "attack",
+      "attempt": 3
+    },
+    {
+      "frames": [
+        {
+          "slot": "skill",
+          "frame": 0,
+          "cell": 0,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.162205012401,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 7.2368421052631575,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 1,
+          "cell": 1,
+          "height": 141,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.85342949127023,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 7.2368421052631575,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 2,
+          "cell": 2,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.756553077330448,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 7.2368421052631575,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 3,
+          "cell": 3,
+          "height": 145,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.77652352371687,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 7.2368421052631575,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 4,
+          "cell": 4,
+          "height": 146,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.863264712170096,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 7.2368421052631575,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 5,
+          "cell": 5,
+          "height": 144,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.816192714016108,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 7.2368421052631575,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\supply_raider\\NE\\skill\\attempt1.png",
+      "source_sha256": "96804ba9ea57c535bbf507d01cb82e89b2b27bab1f47b9b149f7cdf88bc64ecb",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 41249,
+        "after_resize": 3494
+      },
+      "component_gutters": [
+        68.0,
+        68.0,
+        102.23991392797629,
+        102.23991392797629,
+        129.0,
+        129.0
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            74,
+            184,
+            352,
+            561
+          ],
+          "destination": [
+            72,
+            80
+          ],
+          "scale": 0.4021164021164021,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            403,
+            210,
+            688,
+            560
+          ],
+          "destination": [
+            70,
+            91
+          ],
+          "scale": 0.4021164021164021,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            794,
+            182,
+            1048,
+            560
+          ],
+          "destination": [
+            77,
+            80
+          ],
+          "scale": 0.4021164021164021,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1145,
+            197,
+            1384,
+            560
+          ],
+          "destination": [
+            80,
+            86
+          ],
+          "scale": 0.4021164021164021,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1508,
+            197,
+            1757,
+            559
+          ],
+          "destination": [
+            78,
+            86
+          ],
+          "scale": 0.4021164021164021,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1874,
+            203,
+            2120,
+            560
+          ],
+          "destination": [
+            78,
+            88
+          ],
+          "scale": 0.4021164021164021,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "supply_raider",
+      "direction": "NE",
+      "slot": "skill",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "hit",
+          "frame": 0,
+          "cell": 0,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 26.36903272722027,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 9.210526315789474,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "hit",
+          "frame": 1,
+          "cell": 1,
+          "height": 138,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 26.78423294913192,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 9.210526315789474,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\supply_raider\\NE\\hit\\attempt1.png",
+      "source_sha256": "5b7117fb6d20df52d43648231f1a1e00589bf8072b0058ca71003713e05c0f48",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 18579,
+        "after_resize": 1596
+      },
+      "component_gutters": [
+        368.06657006579667,
+        368.06657006579667
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            506,
+            167,
+            916,
+            646
+          ],
+          "destination": [
+            63,
+            80
+          ],
+          "scale": 0.3173277661795407,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1280,
+            214,
+            1716,
+            649
+          ],
+          "destination": [
+            59,
+            94
+          ],
+          "scale": 0.3173277661795407,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "supply_raider",
+      "direction": "NE",
+      "slot": "hit",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "death",
+          "frame": 0,
+          "cell": 0,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.956467580647377,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 56.29139072847682,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 1,
+          "cell": 1,
+          "height": 142,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.45636686057798,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 56.29139072847682,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 2,
+          "cell": 2,
+          "height": 145,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.6244077620749,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 56.29139072847682,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 3,
+          "cell": 3,
+          "height": 66,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 22.863603442807364,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 56.29139072847682,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\supply_raider\\NE\\death\\attempt1.png",
+      "source_sha256": "59c5b27505a0fedac90450891ee1cd9a74f64aa6018882fc3d3142ae9251ef4c",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 25980,
+        "after_resize": 2847
+      },
+      "component_gutters": [
+        224.0557966221807,
+        214.02102700435768,
+        158.11388300841898,
+        158.11388300841898
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            109,
+            241,
+            434,
+            567
+          ],
+          "destination": [
+            52,
+            80
+          ],
+          "scale": 0.4662576687116564,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            655,
+            257,
+            976,
+            566
+          ],
+          "destination": [
+            53,
+            89
+          ],
+          "scale": 0.4662576687116564,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1187,
+            252,
+            1531,
+            567
+          ],
+          "destination": [
+            48,
+            86
+          ],
+          "scale": 0.4662576687116564,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1686,
+            431,
+            2125,
+            574
+          ],
+          "destination": [
+            25,
+            166
+          ],
+          "scale": 0.4662576687116564,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "supply_raider",
+      "direction": "NE",
+      "slot": "death",
+      "attempt": 1
+    }
+  ]
+}

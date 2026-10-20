@@ -1,0 +1,12 @@
+{
+  "species": "mole_digger",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 783779,
+  "sha256": "fe69637739346f0bb4ed1ee7b1f731d86600266be2638d9302257f06fb0e5b8c",
+  "pass_all": true
+}

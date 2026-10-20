@@ -1,0 +1,12 @@
+{
+  "species": "rival_vesper_council_champion",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 801892,
+  "sha256": "f1e73fe2aa67f0a577b991821d40af15e21eb89819e03534143704d6718fa19a",
+  "pass_all": true
+}

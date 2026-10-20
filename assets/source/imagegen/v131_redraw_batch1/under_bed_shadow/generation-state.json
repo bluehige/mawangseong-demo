@@ -1,0 +1,240 @@
+{
+  "targetSpecies": "under_bed_shadow",
+  "speciesIndex": 1,
+  "phase": "complete",
+  "directionIndex": 0,
+  "slotIndex": 1,
+  "attempt": 1,
+  "done": true,
+  "history": [
+    {
+      "species": "under_bed_shadow",
+      "phase": "bible",
+      "dir": "SE",
+      "slot": "idle",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/under_bed_shadow/bible-original.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-498d71d4-d1c9-4734-9866-1a40bed9ded7.png"
+    },
+    {
+      "species": "under_bed_shadow",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "idle",
+      "attempt": 1,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "height spread 5.30%, must be <= 4%; palette distance 27.06 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/under_bed_shadow/SE/idle/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-e8452e82-ab45-4234-815b-a99dc2036dfe.png"
+    },
+    {
+      "species": "under_bed_shadow",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "idle",
+      "attempt": 2,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "height spread 5.92%, must be <= 4%; palette distance 26.31 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/under_bed_shadow/SE/idle/attempt2.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-374ebba9-69c1-41e5-8e1c-67bd6adbf893.png"
+    },
+    {
+      "species": "under_bed_shadow",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "idle",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/under_bed_shadow/SE/idle/attempt3.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-19f60632-9eda-44b9-b161-633e2911b49e.png"
+    },
+    {
+      "species": "under_bed_shadow",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "move",
+      "attempt": 1,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "geometry/noise frame 4",
+        "geometry/noise frame 5",
+        "height spread 5.30%, must be <= 4%; palette distance 28.92 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/under_bed_shadow/SE/move/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-aeb0d056-15bb-445f-b176-41df1a6e4edc.png"
+    },
+    {
+      "species": "under_bed_shadow",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "move",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/under_bed_shadow/SE/move/attempt2.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-86246b43-541c-4839-a2de-ff339577aa81.png"
+    },
+    {
+      "species": "under_bed_shadow",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "attack",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/under_bed_shadow/SE/attack/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-8408a8ba-1465-49b6-9652-47383724d247.png"
+    },
+    {
+      "species": "under_bed_shadow",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "skill",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/under_bed_shadow/SE/skill/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-d52df5b3-25bd-47d3-a896-76a605c7d710.png"
+    },
+    {
+      "species": "under_bed_shadow",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "hit",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/under_bed_shadow/SE/hit/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-559f1941-46ec-4c25-abc0-c2cef4b854e8.png"
+    },
+    {
+      "species": "under_bed_shadow",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "death",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/under_bed_shadow/SE/death/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-b2e30831-d44e-4c65-ab8c-5bb6a223cbb8.png"
+    },
+    {
+      "species": "under_bed_shadow",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "idle",
+      "attempt": 1,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "height spread 5.26%, must be <= 4%; palette distance 22.01 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/under_bed_shadow/NE/idle/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-49b52903-3119-43ba-9370-2d79542c7d25.png"
+    },
+    {
+      "species": "under_bed_shadow",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "idle",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/under_bed_shadow/NE/idle/attempt2.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-2d5ba46c-7015-4232-ab10-989c63a3ee35.png"
+    },
+    {
+      "species": "under_bed_shadow",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "move",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/under_bed_shadow/NE/move/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-db0a22ee-3acf-468b-a9d1-4d442ae2f0e6.png"
+    },
+    {
+      "species": "under_bed_shadow",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "attack",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/under_bed_shadow/NE/attack/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-6d77cbb1-256c-4df4-b8c2-ab0a5b7ad88c.png"
+    },
+    {
+      "species": "under_bed_shadow",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "skill",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/under_bed_shadow/NE/skill/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-4dbd0b93-01bc-4ea8-a4d8-8c143aa0c0ff.png"
+    },
+    {
+      "species": "under_bed_shadow",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "hit",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/under_bed_shadow/NE/hit/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-e99e5431-3dfd-45c7-8658-e5c0b739ee04.png"
+    },
+    {
+      "species": "under_bed_shadow",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "death",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/under_bed_shadow/NE/death/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-bd0c6af5-c250-4283-9342-35d8c94cbb7f.png"
+    },
+    {
+      "species": "under_bed_shadow",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "idle",
+      "attempt": 4,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/under_bed_shadow/SE/idle/attempt4.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-43c50c14-bc4d-48ed-b48c-3321cb3b0957.png"
+    }
+  ],
+  "calls": 18,
+  "idleAttempt": {
+    "SE": 4
+  },
+  "lastFailure": ""
+}

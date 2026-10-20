@@ -1,0 +1,12 @@
+{
+  "species": "river_frog",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 769442,
+  "sha256": "2ef01a8c0c793e51cf510346da3b672ddee55db9011774c8a3a564f65938e91b",
+  "pass_all": true
+}

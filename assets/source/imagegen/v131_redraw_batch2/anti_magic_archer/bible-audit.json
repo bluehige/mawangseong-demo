@@ -1,0 +1,12 @@
+{
+  "species": "anti_magic_archer",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 728854,
+  "sha256": "587bc99924948e39d37cfb51bf6a13d6b266e3a272a3fdde4b195ef472b49a1e",
+  "pass_all": true
+}

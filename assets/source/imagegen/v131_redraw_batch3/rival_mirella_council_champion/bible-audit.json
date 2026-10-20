@@ -1,0 +1,12 @@
+{
+  "species": "rival_mirella_council_champion",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 568262,
+  "sha256": "6c0f2f78afa2e52b2e71dc38da1cbd35581ef0c55a3d29da7408c4631cc4950b",
+  "pass_all": true
+}

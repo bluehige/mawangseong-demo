@@ -1,0 +1,12 @@
+{
+  "species": "spider_tailor",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 815126,
+  "sha256": "beda9667d7c387f370b4027720de465ffb391916b58de316cabac99c2629953d",
+  "pass_all": true
+}

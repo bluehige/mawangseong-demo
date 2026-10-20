@@ -1,0 +1,284 @@
+{
+  "targetSpecies": "crumpled_map",
+  "speciesIndex": 1,
+  "phase": "bible",
+  "directionIndex": 0,
+  "slotIndex": 0,
+  "attempt": 1,
+  "done": true,
+  "history": [
+    {
+      "species": "crumpled_map",
+      "phase": "bible",
+      "dir": "SE",
+      "slot": "idle",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/crumpled_map/bible-original.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-a3834e5b-8ac6-4e45-a615-4e8f67ec65a6.png"
+    },
+    {
+      "species": "crumpled_map",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "idle",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/crumpled_map/SE/idle/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-111bfbed-d461-4481-b094-5a8f5d1b7119.png"
+    },
+    {
+      "species": "crumpled_map",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "move",
+      "attempt": 1,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "geometry/noise frame 4",
+        "geometry/noise frame 5",
+        "height spread 4.64%, must be <= 4%; palette distance 21.61 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/crumpled_map/SE/move/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-f8348fa3-cc1f-4bbe-be40-f815672b147b.png"
+    },
+    {
+      "species": "crumpled_map",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "move",
+      "attempt": 2,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "geometry/noise frame 4",
+        "geometry/noise frame 5",
+        "height spread 5.30%, must be <= 4%; palette distance 20.84 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/crumpled_map/SE/move/attempt2.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-4872a84b-6c2a-4a24-806e-0a610207d0ed.png"
+    },
+    {
+      "species": "crumpled_map",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "move",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/crumpled_map/SE/move/attempt3.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-f615bcbd-b08d-4aa8-978c-5fb7ff37506b.png"
+    },
+    {
+      "species": "crumpled_map",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "attack",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/crumpled_map/SE/attack/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-3aff948d-1782-443d-8f2e-c7fd2ed5442b.png"
+    },
+    {
+      "species": "crumpled_map",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "skill",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/crumpled_map/SE/skill/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-b9d2a704-914c-46f2-8421-2dae51010bec.png"
+    },
+    {
+      "species": "crumpled_map",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "hit",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/crumpled_map/SE/hit/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-2432d13c-4cea-485d-b875-935a6885f259.png"
+    },
+    {
+      "species": "crumpled_map",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "death",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/crumpled_map/SE/death/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-898bbb6d-8d02-4304-b269-87be49bd2b3a.png"
+    },
+    {
+      "species": "crumpled_map",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "idle",
+      "attempt": 1,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "height spread 8.55%, must be <= 4%; palette distance 20.01 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/crumpled_map/NE/idle/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-b9e22fe9-9ac1-4d42-9994-89ac7bf222e9.png"
+    },
+    {
+      "species": "crumpled_map",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "idle",
+      "attempt": 2,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "height spread 7.24%, must be <= 4%; palette distance 19.94 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/crumpled_map/NE/idle/attempt2.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-03fae692-f9e2-4c6b-91ec-4ce0f97982c0.png"
+    },
+    {
+      "species": "crumpled_map",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "idle",
+      "attempt": 3,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "height spread 6.62%, must be <= 4%; palette distance 19.42 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/crumpled_map/NE/idle/attempt3.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-4500f894-4cf3-489c-8030-fcf4f09b03ac.png"
+    },
+    {
+      "species": "crumpled_map",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "idle",
+      "attempt": 4,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/crumpled_map/NE/idle/attempt4.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-2873465d-b963-4455-ae55-70ceec4a31f7.png"
+    },
+    {
+      "species": "crumpled_map",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "move",
+      "attempt": 1,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "geometry/noise frame 4",
+        "geometry/noise frame 5",
+        "height spread 4.67%, must be <= 4%; palette distance 20.88 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/crumpled_map/NE/move/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-0b42db67-c627-470d-8a7f-89e27a9f0e41.png"
+    },
+    {
+      "species": "crumpled_map",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "move",
+      "attempt": 2,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "geometry/noise frame 4",
+        "geometry/noise frame 5",
+        "height spread 4.70%, must be <= 4%; palette distance 19.31 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/crumpled_map/NE/move/attempt2.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-3e838a93-adc3-4ddf-8432-18d915747bec.png"
+    },
+    {
+      "species": "crumpled_map",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "move",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/crumpled_map/NE/move/attempt3.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-6b8d96a5-5b1f-4bc4-937c-78544407c133.png"
+    },
+    {
+      "species": "crumpled_map",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "attack",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/crumpled_map/NE/attack/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-c8e5a2ed-2b47-4434-86a5-f6810baea1f4.png"
+    },
+    {
+      "species": "crumpled_map",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "skill",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/crumpled_map/NE/skill/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-8f04bf1f-f481-41f8-81d1-affcb76e1172.png"
+    },
+    {
+      "species": "crumpled_map",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "hit",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/crumpled_map/NE/hit/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-a8ec5cc9-5d9c-4ac3-af0b-2d32ae605d71.png"
+    },
+    {
+      "species": "crumpled_map",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "death",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/crumpled_map/NE/death/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-98d4cd46-4afd-43da-9668-7533bc143edb.png"
+    }
+  ],
+  "calls": 20,
+  "idleAttempt": {},
+  "lastFailure": ""
+}

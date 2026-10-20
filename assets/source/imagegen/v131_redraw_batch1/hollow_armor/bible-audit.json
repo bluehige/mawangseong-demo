@@ -1,0 +1,12 @@
+{
+  "species": "hollow_armor",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 759468,
+  "sha256": "1a8d2e53826b30c82340d597357cff3d30af131579e615833e2e3d298cd50349",
+  "pass_all": true
+}

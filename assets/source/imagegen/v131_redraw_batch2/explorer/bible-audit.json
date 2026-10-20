@@ -1,0 +1,12 @@
+{
+  "species": "explorer",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 852167,
+  "sha256": "9437574de79a2f535cae0aa61a676306bc53cd38f6ef2152be2933694a6e2113",
+  "pass_all": true
+}

@@ -1,0 +1,12 @@
+{
+  "species": "thief",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 923074,
+  "sha256": "e2be1d3a03a05231a85ea6e1769998d839601ecf45797586a20fd59f624650ea",
+  "pass_all": true
+}

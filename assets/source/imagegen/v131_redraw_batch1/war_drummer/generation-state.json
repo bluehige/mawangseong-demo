@@ -1,0 +1,189 @@
+{
+  "targetSpecies": "war_drummer",
+  "speciesIndex": 1,
+  "phase": "bible",
+  "directionIndex": 0,
+  "slotIndex": 0,
+  "attempt": 1,
+  "done": true,
+  "history": [
+    {
+      "species": "war_drummer",
+      "phase": "bible",
+      "dir": "SE",
+      "slot": "idle",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/war_drummer/bible-original.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-4a85da0f-fa4a-4633-8d44-6cb7bf2fdc6a.png"
+    },
+    {
+      "species": "war_drummer",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "idle",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/war_drummer/SE/idle/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-4ea60aca-df67-4e0d-981a-52656f8ecaf5.png"
+    },
+    {
+      "species": "war_drummer",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "move",
+      "attempt": 1,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "geometry/noise frame 4",
+        "geometry/noise frame 5",
+        "height spread 5.96%, must be <= 4%; palette distance 29.56 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/war_drummer/SE/move/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-69202f6e-895c-4f7d-885f-f31c8f0a3698.png"
+    },
+    {
+      "species": "war_drummer",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "move",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/war_drummer/SE/move/attempt2.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-c10ed45b-8998-4d9a-b7f7-80c8b9ff578a.png"
+    },
+    {
+      "species": "war_drummer",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "attack",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/war_drummer/SE/attack/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-18cd87a1-0369-4861-871e-24efa323f9e8.png"
+    },
+    {
+      "species": "war_drummer",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "skill",
+      "attempt": 1,
+      "passed": false,
+      "failures": [
+        "Source frame touches image border"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/war_drummer/SE/skill/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-adb14123-6988-4e19-9d0e-1113f972c1f9.png"
+    },
+    {
+      "species": "war_drummer",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "skill",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/war_drummer/SE/skill/attempt2.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-8a322fe6-a5eb-4d4d-88b6-cd0d02c85fe9.png"
+    },
+    {
+      "species": "war_drummer",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "hit",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/war_drummer/SE/hit/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-224e7dcd-ecab-4705-bd2c-4f010695a7d4.png"
+    },
+    {
+      "species": "war_drummer",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "death",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/war_drummer/SE/death/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-3c54ce17-13e3-4825-831c-ea691cb7f983.png"
+    },
+    {
+      "species": "war_drummer",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "idle",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/war_drummer/NE/idle/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-5d56d7c3-933e-456d-ba50-e030c94b7e53.png"
+    },
+    {
+      "species": "war_drummer",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "move",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/war_drummer/NE/move/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-9a06f069-73f5-47be-ae40-2df7b40f2184.png"
+    },
+    {
+      "species": "war_drummer",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "attack",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/war_drummer/NE/attack/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-07126eca-7428-4424-8c95-ad36cddcf0b0.png"
+    },
+    {
+      "species": "war_drummer",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "skill",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/war_drummer/NE/skill/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-160048f7-0f2b-4427-b066-7061b55f706e.png"
+    },
+    {
+      "species": "war_drummer",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "hit",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/war_drummer/NE/hit/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-8bab3fc1-e6dc-4e1e-9417-a83b33c474c7.png"
+    },
+    {
+      "species": "war_drummer",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "death",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/war_drummer/NE/death/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-03d1f675-160d-4095-9d7c-58f531a26cd6.png"
+    }
+  ],
+  "calls": 15,
+  "idleAttempt": {},
+  "lastFailure": ""
+}

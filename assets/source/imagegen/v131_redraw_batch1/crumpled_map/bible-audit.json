@@ -1,0 +1,12 @@
+{
+  "species": "crumpled_map",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 968519,
+  "sha256": "9c659e202d18fbc3f13863c9e981769239775408a886e0b59627415fa0983cca",
+  "pass_all": true
+}

@@ -1,0 +1,12 @@
+{
+  "species": "seal_chainbearer",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 806858,
+  "sha256": "c8d2ec01fdc45522addcf5ffa0dbfa27fe4dd54c437f1f0bef9b347187829ca7",
+  "pass_all": true
+}

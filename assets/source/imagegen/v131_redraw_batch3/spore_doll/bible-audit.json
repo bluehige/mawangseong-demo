@@ -1,0 +1,12 @@
+{
+  "species": "spore_doll",
+  "size": [
+    1671,
+    941
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 699822,
+  "sha256": "c07b6b3c2efa51e46a44bdb349120bbeb6f60ce3afdf2304771da443afd6eecb",
+  "pass_all": true
+}

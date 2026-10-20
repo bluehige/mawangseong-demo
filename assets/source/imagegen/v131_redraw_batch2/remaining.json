@@ -1,0 +1,14 @@
+[
+  {
+    "species": "explorer",
+    "missing": [
+      "SE/attack"
+    ]
+  },
+  {
+    "species": "royal_scout",
+    "missing": [
+      "SE/skill"
+    ]
+  }
+]

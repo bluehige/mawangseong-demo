@@ -1,0 +1,12 @@
+{
+  "species": "ward_breaker",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 762115,
+  "sha256": "eed6f38dfb716a7115ba80a0de2b26b1a35048fa7a9826c95f33a634a9a932b7",
+  "pass_all": true
+}

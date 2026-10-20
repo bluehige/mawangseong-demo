@@ -1,0 +1,12 @@
+{
+  "species": "roman",
+  "size": [
+    1690,
+    931
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 890408,
+  "sha256": "68914975dc12098e0a91f5530a682968c7d8815a4f426ba0a2f154e813a518b6",
+  "pass_all": true
+}
