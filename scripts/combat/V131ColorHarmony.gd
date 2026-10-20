@@ -40,6 +40,8 @@ func configure(row: Dictionary) -> void:
 		var value = values[key]
 		if value is Array: value = Vector3(value[0],value[1],value[2])
 		row.material.set_shader_parameter(key,value)
+	# Apply the approved redraw-only HSV adjustment after the existing harmony.
+	row.material.set_shader_parameter("redraw_saturation",float(row.unit.unit_visual_profile.get("saturation",1.0)))
 	row.shadow.material.set_shader_parameter("shadow_opacity",values.shadow_opacity)
 	row.species = row.unit.unit_id
 

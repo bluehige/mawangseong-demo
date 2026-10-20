@@ -16178,6 +16178,7 @@
         -32
       ],
       "enabled": true,
+      "saturation": 0.87,
       "directions": {
         "SE": {
           "sheet": "res://assets/sprites/v131_redraw_batch3/slime_sheet.png",

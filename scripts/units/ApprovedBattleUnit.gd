@@ -91,6 +91,11 @@ func _configure_combat_sprite(source_sprite_path: String) -> void:
 		sprite_path = unit_visual_profile.directions.SE.sheet if not unit_visual_profile.is_empty() else source_sprite_path
 		combat_visual_profile = unit_visual_profile.get("legacy_pose",{})
 		sprite.material = null
+		if unit_visual_profile.has("saturation"):
+			var material := ShaderMaterial.new()
+			material.shader = preload("res://scripts/units/profile_saturation.gdshader")
+			material.set_shader_parameter("saturation",float(unit_visual_profile.saturation))
+			sprite.material = material
 		var frames := warm_animation_frames(sprite_path,not unit_visual_profile.is_empty()).duplicate() as SpriteFrames
 		var ne := warm_animation_frames(unit_visual_profile.directions.NE.sheet if not unit_visual_profile.is_empty() else source_sprite_path.replace("_sheet.png","_sheet_ne.png"),not unit_visual_profile.is_empty())
 		for animation in ne.get_animation_names():

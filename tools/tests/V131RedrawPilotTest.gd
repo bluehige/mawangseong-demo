@@ -17,6 +17,21 @@ func run()->void:
 		actor.unit_id=id;actor.faction=document.redraw_profiles[id].faction
 		actor._configure_combat_sprite(document.units[id].source_path);actor.set_physics_process(false)
 		check(not actor.unit_visual_profile.has("legacy_pose"),id+" redraw selected")
+		if id=="slime":
+			check(actor.sprite.material is ShaderMaterial,"slime runtime saturation material")
+			check(is_equal_approx(actor.sprite.material.get_shader_parameter("saturation"),.87),"slime approved saturation")
+		else:
+			check(actor.sprite.material==null,id+" no saturation material")
+		if id in ["slime","spore_healer"]:
+			# The live battle replaces the sprite material with color harmony.
+			var harmony:=preload("res://scripts/combat/V131ColorHarmony.gd").new();add_child(harmony)
+			harmony.tuning=JSON.parse_string(FileAccess.get_file_as_string("res://data/v131_color_harmony.json"))
+			actor.map_visual=Node2D.new();add_child(actor.map_visual)
+			harmony.enabled=true;harmony.bind(actor)
+			check(is_equal_approx(actor.sprite.material.get_shader_parameter("redraw_saturation"),.87 if id=="slime" else 1.0),id+" live harmony retains redraw saturation")
+			harmony.set_enabled(false)
+			check((actor.sprite.material is ShaderMaterial) if id=="slime" else actor.sprite.material==null,id+" harmony off restores native material")
+			harmony.free()
 		var simulation: Array=[actor.hp,actor.atk,actor.def,actor.attack_interval,actor.attack_range,actor.position]
 		for direction in ["SE","NE"]:
 			var suffix: String="" if direction=="SE" else "_ne"
@@ -54,6 +69,13 @@ func run()->void:
 		var disabled: Dictionary=document.units[id]
 		Profiles.load_profiles();Profiles.units[id]=disabled
 		check(Profiles.for_unit(id,disabled.source_path).has("legacy_pose"),id+" legacy rollback")
+		if id=="slime":
+			# Original slime art must keep its original color.
+			var restored:=Actor.new();add_child(restored)
+			restored.unit_id=id;restored.faction=disabled.faction
+			restored._configure_combat_sprite(disabled.source_path);restored.set_physics_process(false)
+			check(restored.sprite.material==null,"slime rollback has no saturation material")
+			restored.free()
 		Profiles.units.clear();Profiles.path_index.clear()
 	var f:=FileAccess.open("user://redraw-test.json",FileAccess.WRITE)
 	f.store_string(JSON.stringify({"checks":checks,"failures":failures},"\t"));f.close()

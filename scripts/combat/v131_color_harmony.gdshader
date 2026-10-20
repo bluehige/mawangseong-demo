@@ -6,6 +6,7 @@ uniform sampler2D actor_texture : filter_linear, repeat_disable;
 uniform bool chroma_key = false;
 uniform bool ground_projection = false;
 uniform float saturation = 0.84;
+uniform float redraw_saturation = 1.0;
 uniform float contrast = 0.96;
 uniform vec3 ambient = vec3(0.96, 0.97, 0.99);
 uniform float brightness = 1.0;
@@ -53,6 +54,12 @@ void fragment() {
 			float edge = max(0.0, body_alpha(UV) - body_alpha(UV + torch_direction * step_uv));
 			rgb += vec3(1.0, 0.64, 0.31) * edge * torch_strength;
 		}
-		COLOR = vec4(clamp(rgb, vec3(0.0), vec3(1.0)), color.a);
+		rgb = clamp(rgb, vec3(0.0), vec3(1.0));
+		if (actor && redraw_saturation != 1.0) {
+			// HSV S only: retain the final painted hue, value and coverage.
+			float value = max(rgb.r, max(rgb.g, rgb.b));
+			rgb = mix(vec3(value), rgb, redraw_saturation);
+		}
+		COLOR = vec4(rgb, color.a);
 	}
 }
