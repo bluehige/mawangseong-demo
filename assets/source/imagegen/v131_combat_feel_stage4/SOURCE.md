@@ -2,7 +2,7 @@
 
 - Generation model: GPT internal image generation
 - Generated date: 2026-10-20
-- Target version: 1.3.1
+- Target version: v1.3.1
 - Source image path: assets/source/imagegen/v131_combat_feel_stage4/presentation_generated.png
 - Runtime image path: assets/sprites/effects/v131_stage4/presentation.png
 - Prompt: PROMPT.txt (exact submitted prompt; native transparent_background=true).
