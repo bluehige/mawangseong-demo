@@ -7264,9 +7264,12 @@ func _onboarding_start_quick_game() -> void:
 
 func _onboarding_reset_game(preserve_story_read_state: bool = false) -> void:
 	AchievementService.fresh_campaign()
+	var preserved_difficulty: String = GameState.difficulty
 	var preserved_story_cues: Array[String] = story_director.seen_cue_ids.duplicate()
 	var preserved_story_auto: bool = bool(story_director.auto_enabled)
 	GameState.reset()
+	if preserve_story_read_state:
+		GameState.start_difficulty(preserved_difficulty)
 	if has_meta(preload("res://scripts/map_builder/ApprovedGradeProgression.gd").SESSION):
 		remove_meta(preload("res://scripts/map_builder/ApprovedGradeProgression.gd").SESSION)
 	_reset_run_metrics()

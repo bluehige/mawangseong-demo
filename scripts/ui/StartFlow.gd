@@ -397,6 +397,12 @@ func open_difficulty() -> void:
 		choice.set_pressed_no_signal(id == selected_difficulty)
 		var description := label(panel,difficulty_text(id+"_desc"),Rect2(106+i*414,392,400,80),25,"DifficultyDescription_"+id)
 		description.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		description.autowrap_mode = TextServer.AUTOWRAP_OFF
+		var pixels := description.get_theme_font_size("font_size")
+		var font := description.get_theme_font("font")
+		while pixels>16 and font.get_string_size(description.text,HORIZONTAL_ALIGNMENT_LEFT,-1,pixels).x>400:
+			pixels-=1
+		description.add_theme_font_size_override("font_size",pixels)
 	var hint := label(panel,difficulty_text("locked"),Rect2(120,510,1200,96),24,"DifficultyLockedHint")
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button(panel,difficulty_text("cancel"),Rect2(190,656,420,76),cancel_difficulty,"DifficultyCancelButton")

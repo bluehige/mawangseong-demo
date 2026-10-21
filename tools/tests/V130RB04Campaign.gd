@@ -321,6 +321,7 @@ func campaign() -> void:
 		var result := await battle_day()
 		result.merge({"seed":run_seed,"day":day},false)
 		rows.append(result); write_json("days",rows); write_json("purchases",purchases)
+		write_json("checks",{"checks":checks,"failures":failures,"elapsed_msec":Time.get_ticks_msec()-started,"complete":false})
 		print("B04_DAY ",run_seed," D",day," win=",result.get("win",false)," HP=",result.get("hp",-1),"/",result.get("max_hp",-1)," roster=",game.monster_roster.size()," gold=",GameState.gold)
 		if result.get("preparation_only",false):
 			expect(result.advanced and game.current_screen=="result","DAY29 normal preparation result")

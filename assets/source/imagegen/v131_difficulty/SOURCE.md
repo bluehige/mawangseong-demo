@@ -2,7 +2,7 @@
 
 - Generation model: GPT internal image generation
 - Generated date: 2026-10-21
-- Target version: 1.3.1
+- Target version: v1.3.1
 - Source image path: assets/source/imagegen/v131_difficulty/original.png
 - Runtime image path: assets/ui/v131/difficulty_panel.png
 

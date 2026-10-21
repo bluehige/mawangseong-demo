@@ -23,8 +23,10 @@ def engine():
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('phase', choices=['import', 'unit', 'legacy', 'achievements', 'waves', 'export', 'launch'])
+    parser.add_argument('phase', choices=['import', 'unit', 'legacy', 'achievements', 'waves', 'overflow', 'export', 'launch'])
+    parser.add_argument('--profile', default='exe_profile_resume', help='Isolated EXE profile directory under this task output')
     args = parser.parse_args()
+    assert re.fullmatch(r'exe_profile[\w-]*', args.profile), 'Profile must stay within this task output'
     assert not engines(), 'Finish only this workspace engine first'
     own_exes = []
     for proc in psutil.process_iter(['pid','name','exe']):
@@ -38,15 +40,23 @@ def main():
     folder = OUT / args.phase
     folder.mkdir(exist_ok=True)
     env = os.environ.copy()
-    profile = OUT / ('exe_profile' if args.phase == 'launch' else 'v130r_release_blockers' if args.phase == 'legacy' else args.phase)
+    profile = OUT / (args.profile if args.phase == 'launch' else 'v130r_release_blockers' if args.phase == 'legacy' else args.phase)
+    if args.phase == 'unit':
+        # A repeat must not hit the real new-game overwrite confirmation from
+        # the previous test's generated saves.
+        profile = profile / ('profile_' + str(time.time_ns()))
     env.update(APPDATA=str(profile / 'appdata'), LOCALAPPDATA=str(profile / 'localappdata'), MAWANG_DISABLE_STEAM='1')
     for key in ['APPDATA', 'LOCALAPPDATA']: Path(env[key]).mkdir(parents=True, exist_ok=True)
     command = [engine(), '--path', str(ROOT), '--headless', '--audio-driver', 'Dummy']
     if args.phase == 'import':
         command += ['--editor', '--quit']
-    elif args.phase in ['unit', 'legacy', 'achievements', 'waves']:
-        scene = dict(unit='V131DifficultyTest', legacy='V130RReleaseLegacyTest', achievements='V131DifficultyAchievements', waves='V131BalanceWaveTest')[args.phase]
+    elif args.phase in ['unit', 'legacy', 'achievements', 'waves', 'overflow']:
+        scene = dict(unit='V131DifficultyTest', legacy='V130RReleaseLegacyTest', achievements='V131DifficultyAchievements', waves='V131BalanceWaveTest',overflow='DialogueOverflowTest')[args.phase]
+        if args.phase == 'overflow':
+            from run_dialogue_overflow import prepare
+            prepare()
         command += ['--scene', 'res://tools/tests/' + scene + '.tscn']
+        if args.phase == 'overflow': command += ['--','--dialogue-phase=after']
     elif args.phase == 'export':
         project = OUT / 'export_project'
         project.mkdir(exist_ok=True)
@@ -62,6 +72,27 @@ def main():
         (diagnostics / 'Boot.gd').write_text('extends Node\nfunc _init() -> void:\n\tOS.set_environment("MAWANG_DISABLE_STEAM","1")\n', encoding='utf-8')
         (diagnostics / 'Observe.gd').write_text('''extends Node
 var index := 0
+var elapsed := 0.0
+func game() -> Node:
+\treturn get_tree().root.find_child("GameRoot",true,false)
+func observation() -> Dictionary:
+\tvar root := game()
+\tif root==null: return {}
+\tvar controls := []
+\tfor node in root.ui_layer.find_children("*","Control",true,false):
+\t\tif not node.is_visible_in_tree(): continue
+\t\tif not node is BaseButton and node.name not in ["SettingsDifficultyLabel","MenuCheckpoint","NameInput"]: continue
+\t\tvar rect: Rect2=node.get_global_rect()
+\t\tcontrols.append({"name":node.name,"text":str(node.get("text")),"rect":[rect.position.x,rect.position.y,rect.size.x,rect.size.y],"disabled":bool(node.get("disabled")) if node is BaseButton else false})
+\tvar focus := get_viewport().gui_get_focus_owner()
+\tvar view: Node = root.ui_layer.get_node_or_null("ApprovedMapManagement")
+\treturn {"difficulty":GameState.difficulty,"selected":root.start_flow.selected_difficulty,"day":GameState.day,"hp":GameState.demon_lord_hp,"screen":root.current_screen,"pause":root.pause_menu_open,"battle":view!=null and view.battle!=null and view.battle.running,"combat_time":root.combat_time,"save_status":root.campaign_save_status,"controls":controls,"focus":str(focus.name) if focus!=null else ""}
+func _process(delta: float) -> void:
+\telapsed+=delta
+\tif elapsed<0.5: return
+\telapsed=0.0
+\tvar file := FileAccess.open("user://observation.json",FileAccess.WRITE)
+\tfile.store_string(JSON.stringify(observation(),"\\t")); file.close()
 func _input(event: InputEvent) -> void:
 \tif not event is InputEventKey or not event.pressed or event.echo or event.keycode != KEY_F6: return
 \tcapture.call_deferred()
@@ -70,9 +101,10 @@ func capture() -> void:
 \tindex += 1
 \tvar image := get_viewport().get_texture().get_image()
 \timage.resize(900,506,Image.INTERPOLATE_LANCZOS)
-\timage.save_png("user://capture_%d.png" % index)
-\tvar file := FileAccess.open("user://capture_%d.json" % index,FileAccess.WRITE)
-\tfile.store_string(JSON.stringify({"difficulty":GameState.difficulty,"day":GameState.day,"hp":GameState.demon_lord_hp,"index":index},"\\t")); file.close()
+\tvar stem := "user://capture_%d_%d" % [int(Time.get_unix_time_from_system()),index]
+\timage.save_png(stem+".png")
+\tvar file := FileAccess.open(stem+".json",FileAccess.WRITE)
+\tfile.store_string(JSON.stringify(observation(),"\\t")); file.close()
 ''', encoding='utf-8')
         config = project / 'project.godot'
         text = config.read_text(encoding='utf-8-sig')
@@ -84,7 +116,7 @@ func capture() -> void:
         (OUT / 'exe').mkdir(exist_ok=True)
         command = [engine(), '--path', str(project), '--headless', '--export-release', 'Windows Desktop', str(OUT / 'exe/MawangDifficulty.exe')]
     else:
-        command = [str(OUT / 'exe/MawangDifficulty.exe'), '--windowed', '--resolution', '900x506', '--audio-driver', 'Dummy']
+        command = [str(OUT / 'exe/MawangDifficulty.exe'), '--windowed', '--resolution', '900x506', '--rendering-method', 'gl_compatibility', '--audio-driver', 'Dummy']
     started = time.monotonic()
     with (folder / 'stdout.log').open('w', encoding='utf-8') as stdout, (folder / 'stderr.log').open('w', encoding='utf-8') as stderr:
         proc = subprocess.Popen(command, cwd=ROOT, env=env, stdout=stdout, stderr=stderr, creationflags=subprocess.CREATE_NO_WINDOW)

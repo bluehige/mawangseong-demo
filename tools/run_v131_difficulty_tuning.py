@@ -14,9 +14,33 @@ SEEDS = list(range(130401, 130411))
 
 def report(label, level):
     folder = ROOT / 'tmp/v130r_b04' / label
-    rows, checks, run = [json.loads((folder / (p + '.json')).read_text(encoding='utf-8')) for p in ['days', 'checks', 'run']]
-    assert run['exit_code'] == 0 and run['inputs_unchanged'] and not run['godot_after']
-    assert not checks['failures'] and not run['stderr'].strip()
+    manifest = OUT / (label + '_segments.json')
+    if manifest.exists():
+        segments = json.loads(manifest.read_text(encoding='utf-8'))
+        rows, checks, seconds = [], 0, 0
+        for part in segments:
+            source = ROOT / 'tmp/v130r_b04' / part['label']
+            entries = json.loads((source / 'days.json').read_text(encoding='utf-8'))
+            if part.get('recovered_prefix'):
+                # Preserve completed evidence from the interrupted process; never
+                # relabel its resource failure as a clean engine exit.
+                assert part['last_seed'] == 130405 and part['last_day'] == 22
+                entries = [r for r in entries if r['seed'] < 130405 or (r['seed'] == 130405 and r['day'] <= 22)]
+                for seed in SEEDS[:4]:
+                    assert json.loads((source / f'ending_{seed}.json').read_text())['completed']
+            else:
+                run = json.loads((source / 'run.json').read_text(encoding='utf-8'))
+                test = json.loads((source / 'checks.json').read_text(encoding='utf-8'))
+                assert run['exit_code'] == 0 and run['inputs_unchanged'] and not run['godot_after']
+                assert not test['failures'] and not run['stderr'].strip()
+                checks += test['checks']; seconds += run['seconds']
+            rows.extend(entries)
+        assert len({(r['seed'],r['day']) for r in rows}) == len(rows)
+    else:
+        rows, test, run = [json.loads((folder / (p + '.json')).read_text(encoding='utf-8')) for p in ['days', 'checks', 'run']]
+        assert run['exit_code'] == 0 and run['inputs_unchanged'] and not run['godot_after']
+        assert not test['failures'] and not run['stderr'].strip()
+        checks, seconds = test['checks'], run['seconds']
     first, retry, finals, minimums, day29 = [], [], [], [], []
     for seed in SEEDS:
         cohort = [r for r in rows if r['seed'] == seed]
@@ -24,6 +48,9 @@ def report(label, level):
         assert all(r['difficulty'] == level and not r.get('timeout') and not r.get('error') for r in battles)
         ending = next((r for r in battles if r['day'] == 30), {})
         completed = bool(ending.get('win') or ending.get('retry', {}).get('win'))
+        last = max(cohort, key=lambda r: r['day'])
+        assert last['day'] == 30 or (not last.get('win') and not last.get('retry',{}).get('win')), 'Incomplete seed'
+        assert sorted(r['day'] for r in cohort) == list(range(1,last['day']+1)), 'Missing campaign days'
         if completed:
             retry.append(seed)
             final = ending if ending.get('win') else ending['retry']
@@ -40,10 +67,67 @@ def report(label, level):
     result = dict(label=label, difficulty=level, first_pass=len(first), with_one_retry=len(retry), first_pass_seeds=first,
                   completion_seeds=retry, final_hp_min_pct=margin, final_hp_mean_pct=sum(finals)/len(finals) if finals else 0,
                   winning_battle_hp_min_pct=min(minimums, default=0), day29_preparation_only=len(day29),
-                  pass_target=passed, checks=checks['checks'], seconds=run['seconds'])
+                  pass_target=passed, checks=checks, seconds=seconds, segmented=manifest.exists())
     (OUT / (label+'_summary.json')).write_text(json.dumps(result, indent=2), encoding='utf-8')
     print(json.dumps(result), flush=True)
     return passed
+
+
+def run_serial(label, level, table, resume):
+    """One engine per seed; persist finished segments before starting another."""
+    table_path = OUT / (label + '_table.json')
+    manifest = OUT / (label + '_segments.json')
+    if table_path.exists():
+        assert resume and table_path.read_bytes() == table, 'Existing round requires explicit resume of unchanged table'
+    else:
+        table_path.write_bytes(table)
+    segments = json.loads(manifest.read_text(encoding='utf-8')) if manifest.exists() else []
+    original = ROOT / 'tmp/v130r_b04' / label
+    if resume and not segments and (original / 'days.json').exists():
+        assert label == 'difficulty_r1_easy', 'Only the recorded reboot boundary may be recovered'
+        rows = json.loads((original / 'days.json').read_text(encoding='utf-8'))
+        assert max((r['seed'],r['day']) for r in rows) == (130405,22)
+        assert not any(r.get('error') or r.get('timeout') for r in rows)
+        assert not any('B04 ' in line for line in (original/'stderr.log').read_text(encoding='utf-8').splitlines() if 'ERROR:' in line)
+        assert (original / 'checkpoints/130405_23.json').exists()
+        segments.append(dict(label=label,recovered_prefix=True,last_seed=130405,last_day=22,
+                             limitation='Interrupted process has no final checks count; original resource errors retained.'))
+        manifest.write_text(json.dumps(segments,indent=2),encoding='utf-8')
+    done = set(SEEDS[:4]) if any(s.get('recovered_prefix') for s in segments) else set()
+    done.update(s['seed'] for s in segments if 'seed' in s)
+    for seed in SEEDS:
+        if seed in done: continue
+        segment_label = f'{label}_seed{seed}'
+        segment_folder = ROOT / 'tmp/v130r_b04' / segment_label
+        prior = segment_folder / 'run.json'
+        if prior.exists():
+            result = json.loads(prior.read_text(encoding='utf-8'))
+            tests = json.loads((segment_folder/'checks.json').read_text(encoding='utf-8'))
+            assert resume and result['exit_code']==0 and result['inputs_unchanged'] and not result['stderr'].strip() and not tests['failures'], 'Existing segment requires inspection rather than overwrite'
+            segments.append(dict(label=segment_label,seed=seed))
+            manifest.write_text(json.dumps(segments,indent=2),encoding='utf-8')
+            continue
+        command = [sys.executable,'tools/run_v130r_b04.py','--label',segment_label,'--difficulty',level,
+                   '--seeds',str(seed),'--retries','1','--record-rng','--timeout','7200']
+        if seed == 130405 and any(s.get('recovered_prefix') for s in segments):
+            command += ['--checkpoint',label,'--day','23','--replay-rng']
+        env = os.environ.copy(); env['MAWANG_BALANCE_CURRENT'] = '1'
+        env['PYTHONIOENCODING'] = 'utf-8'
+        print(json.dumps(dict(phase='seed_start',label=segment_label,resumed_day=23 if '--checkpoint' in command else 1)),flush=True)
+        with (OUT / (segment_label+'_runner.log')).open('w',encoding='utf-8') as log:
+            child = subprocess.run(command,cwd=ROOT,env=env,stdout=log,stderr=subprocess.STDOUT)
+        if child.returncode:
+            print(json.dumps(dict(label=segment_label,execution_error=child.returncode)),flush=True)
+            return False
+        result = json.loads((segment_folder/'run.json').read_text(encoding='utf-8'))
+        tests = json.loads((segment_folder/'checks.json').read_text(encoding='utf-8'))
+        if result['stderr'].strip() or tests['failures']:
+            print(json.dumps(dict(label=segment_label,diagnostics=len(result['stderr'].splitlines()),failures=tests['failures'])),flush=True)
+            return False
+        segments.append(dict(label=segment_label,seed=seed))
+        manifest.write_text(json.dumps(segments,indent=2),encoding='utf-8')
+        print(json.dumps(dict(phase='seed_finished',label=segment_label)),flush=True)
+    return True
 
 
 def main():
@@ -51,6 +135,7 @@ def main():
     parser.add_argument('--round', required=True, type=int, choices=[1, 2])
     parser.add_argument('--levels', nargs='+', choices=['easy','hard'], default=['easy','hard'])
     parser.add_argument('--report-only', action='store_true')
+    parser.add_argument('--resume', action='store_true', help='Continue recorded segments without replaying finished seeds')
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     passed = True
@@ -58,15 +143,7 @@ def main():
     for level in args.levels:
         label = f'difficulty_r{args.round}_{level}'
         if not args.report_only:
-            assert not (OUT / (label+'_table.json')).exists(), 'A tuning round cannot silently be repeated'
-            (OUT / (label+'_table.json')).write_bytes(table)
-            command = [sys.executable, 'tools/run_v130r_b04.py', '--label', label, '--difficulty', level,
-                       '--seeds', ','.join(map(str,SEEDS)), '--retries', '1', '--record-rng', '--timeout', '21600']
-            with (OUT / (label+'_runner.log')).open('w', encoding='utf-8') as log:
-                env = os.environ.copy(); env["MAWANG_BALANCE_CURRENT"] = "1"
-                completed = subprocess.run(command, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT)
-            if completed.returncode:
-                print(json.dumps({'label':label,'execution_error':completed.returncode}), flush=True)
+            if not run_serial(label, level, table, args.resume):
                 return 1
         assert hashlib.sha256(table).digest() == hashlib.sha256((ROOT / 'data/difficulty.json').read_bytes()).digest()
         passed = report(label, level) and passed
