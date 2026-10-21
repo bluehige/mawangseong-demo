@@ -10,6 +10,8 @@ const ATLAS_PATH := "res://assets/sprites/effects/v131_combat_feel_atlas.png"
 static var atlas: Texture2D
 static var atlas_info: Dictionary = {}
 static var timing_info: Dictionary = {}
+static var flash_frame := -1
+static var flashing_units := {}
 var unit: Node
 var attack_elapsed := -1.0
 var hit_left := 0.0
@@ -128,6 +130,7 @@ func sync_attack_frame() -> void:
 
 func apply_pose() -> void:
 	if unit.down: flash.hide(); return
+	if UISettings.combat_effect_strength()==0: flash.hide(); return
 	if attack_elapsed >= 0.0:
 		sync_attack_frame()
 		var step: float
@@ -138,15 +141,21 @@ func apply_pose() -> void:
 		else:
 			step = lerpf(10.0,0.0,smoothstep(contact_seconds(),attack_seconds(),attack_elapsed))
 		if unit.unit_id=="imp": step *= -.45 # Recoil on the existing projectile species.
-		unit.visual_body.position += unit.action_direction*step
+		unit.visual_body.position += unit.action_direction*step*UISettings.combat_effect_strength()
 	if hit_left > 0.0:
 		var strength := hit_left/HIT_SECONDS
 		# Displacement is visual only; collision/navigation coordinates never move.
 		unit.visual_body.position += unit.hit_direction*7.0*strength
 		var squash := 0.07 if UISettings.reduce_combat_effects else 0.16
 		unit.sprite.scale *= Vector2(1.0+squash*strength,1.0-squash*strength)
-	flash.visible = hit_left > HIT_SECONDS-FLASH_SECONDS and not UISettings.reduce_combat_effects
-	if flash.visible:
+	if flash_frame!=Engine.get_process_frames():
+		flash_frame=Engine.get_process_frames(); flashing_units.clear()
+	var wants_flash := hit_left > HIT_SECONDS-FLASH_SECONDS and not UISettings.reduce_combat_effects
+	if wants_flash and (flashing_units.has(unit.get_instance_id()) or flashing_units.size()<4):
+		flashing_units[unit.get_instance_id()]=true
+		flash.show()
+	else: flash.hide()
+	if wants_flash:
 		flash.texture = unit.sprite.sprite_frames.get_frame_texture(unit.sprite.animation,unit.sprite.frame)
 		flash.transform = unit.sprite.transform
 		flash.offset = unit.sprite.offset

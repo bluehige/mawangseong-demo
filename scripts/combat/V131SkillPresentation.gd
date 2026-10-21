@@ -69,10 +69,17 @@ func setup(controller: RefCounted) -> void:
 	arrival_label.position.y = 85*controller.view.ui_unit
 
 func enabled() -> bool:
-	return battle!=null and battle.combat_feel_enabled
+	return battle!=null and battle.combat_feel_enabled and UISettings.combat_effect_strength()>0
 
 func mark(kind: int, point: Vector2, width: float, seconds: float) -> void:
 	if not enabled(): return
+	var near := 0
+	var active := 0
+	for slot in slots:
+		if float(slot.age)<0: continue
+		active+=1
+		if slot.sprite.position.distance_squared_to(point)<14400: near+=1
+	if active>=(4 if UISettings.reduce_combat_effects else 8) or near>=2: return
 	for slot in slots:
 		if float(slot.age)>=0: continue
 		var sprite: Sprite2D = slot.sprite
@@ -157,13 +164,17 @@ func _process(delta: float) -> void:
 	if finishing and battle.combat_effects!=null: battle.combat_effects.tick(delta*battle.root.combat_speed*visual_scale())
 
 func tick(delta: float) -> void:
-	if not enabled(): reset_camera(); return
+	if not enabled():
+		reset_camera(); slow_left=0; poses.clear(); pending.clear()
+		warning_left=0; arrival_left=0; warning.hide(); arrival_label.hide()
+		for slot in slots: slot.age=-1.0; slot.sprite.hide()
+		return
 	if UISettings.reduce_combat_effects:
 		zoom_left = 0; slow_left = 0; poses.clear()
 	else:
 		slow_left = maxf(0,slow_left-delta)
 	zoom_left = maxf(0,zoom_left-delta)
-	var factor := 1.0+.03*sin(PI*(1.0-zoom_left/.12)) if zoom_left>0 else 1.0
+	var factor := 1.0+.03*UISettings.combat_effect_strength()*sin(PI*(1.0-zoom_left/.12)) if zoom_left>0 else 1.0
 	apply_camera(factor)
 	warning_cooldown = maxf(0,warning_cooldown-delta)
 	arrival_cooldown = maxf(0,arrival_cooldown-delta)
@@ -185,7 +196,7 @@ func tick(delta: float) -> void:
 		entry.left -= delta
 		if float(entry.left)>0: continue
 		for point in entry.points:
-			battle.combat_effects.emit(entry.rule.effect,point,float(entry.height),float(entry.rule.scale))
+			battle.combat_effects.emit(entry.rule.effect,point,float(entry.height),float(entry.rule.scale),0,3)
 			if entry.rule.get("secondary","")!="": battle.combat_effects.emit(entry.rule.secondary,point,float(entry.height),.65)
 		pending.remove_at(index)
 	for key in poses.keys():

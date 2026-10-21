@@ -45,6 +45,9 @@ const DEFAULT_SKILL_CUTSCENE_POLICY := "once"
 var skill_cutscene_policy := DEFAULT_SKILL_CUTSCENE_POLICY
 var skill_cutscene_seen: Dictionary = {}
 var reduce_combat_effects := false
+const COMBAT_EFFECT_INTENSITIES := ["off", "normal", "strong"]
+const DEFAULT_COMBAT_EFFECT_INTENSITY := "normal"
+var combat_effect_intensity := DEFAULT_COMBAT_EFFECT_INTENSITY
 var color_harmony_enabled := true
 var spectator_auto_camera := true
 var hide_noncombat_hp_bars := false
@@ -150,6 +153,7 @@ func reset_defaults(persist: bool = true) -> void:
 	combat_cutin_mode = DEFAULT_COMBAT_CUTIN_MODE
 	skill_cutscene_policy = DEFAULT_SKILL_CUTSCENE_POLICY
 	reduce_combat_effects = false
+	combat_effect_intensity = DEFAULT_COMBAT_EFFECT_INTENSITY
 	spectator_auto_camera = true
 	hide_noncombat_hp_bars = false
 	text_scale = DEFAULT_TEXT_SCALE
@@ -176,6 +180,7 @@ func snapshot() -> Dictionary:
 		"skill_cutscene_policy": skill_cutscene_policy,
 		"skill_cutscene_seen": skill_cutscene_seen.duplicate(true),
 		"reduce_combat_effects": reduce_combat_effects,
+		"combat_effect_intensity": combat_effect_intensity,
 		"color_harmony_enabled": color_harmony_enabled,
 		"spectator_auto_camera": spectator_auto_camera,
 		"hide_noncombat_hp_bars": hide_noncombat_hp_bars,
@@ -200,6 +205,7 @@ func apply_snapshot(value: Dictionary, persist: bool = false) -> void:
 	set_skill_cutscene_policy(str(value.get("skill_cutscene_policy", DEFAULT_SKILL_CUTSCENE_POLICY)), false)
 	skill_cutscene_seen = Dictionary(value.get("skill_cutscene_seen", {})).duplicate(true)
 	set_reduce_combat_effects(bool(value.get("reduce_combat_effects", false)), false)
+	set_combat_effect_intensity(str(value.get("combat_effect_intensity", DEFAULT_COMBAT_EFFECT_INTENSITY)), false)
 	set_color_harmony_enabled(bool(value.get("color_harmony_enabled",true)),false)
 	set_spectator_auto_camera(bool(value.get("spectator_auto_camera",true)),false)
 	set_hide_noncombat_hp_bars(bool(value.get("hide_noncombat_hp_bars",false)),false)
@@ -231,6 +237,15 @@ func set_spectator_auto_camera(value: bool, persist: bool = true) -> void:
 func set_reduce_combat_effects(value: bool, persist: bool = true) -> void:
 	reduce_combat_effects = value
 	if persist: _save_settings()
+
+func set_combat_effect_intensity(value: String, persist: bool = true) -> void:
+	combat_effect_intensity = value if value in COMBAT_EFFECT_INTENSITIES else DEFAULT_COMBAT_EFFECT_INTENSITY
+	if persist: _save_settings()
+
+func combat_effect_strength() -> float:
+	if combat_effect_intensity == "off": return 0.0
+	# Accessibility always takes precedence over the chosen intensity.
+	return 1.2 if combat_effect_intensity == "strong" and not reduce_combat_effects else 1.0
 
 func set_color_harmony_enabled(value: bool, persist: bool = true) -> void:
 	var changed := color_harmony_enabled!=value
@@ -305,6 +320,7 @@ func _load_settings() -> void:
 	var stored_seen = config.get_value(SETTINGS_SECTION, "skill_cutscene_seen", {})
 	skill_cutscene_seen = stored_seen.duplicate(true) if stored_seen is Dictionary else {}
 	set_reduce_combat_effects(bool(config.get_value(SETTINGS_SECTION, "reduce_combat_effects", false)), false)
+	set_combat_effect_intensity(str(config.get_value(SETTINGS_SECTION, "combat_effect_intensity", DEFAULT_COMBAT_EFFECT_INTENSITY)), false)
 	set_color_harmony_enabled(bool(config.get_value(SETTINGS_SECTION,"color_harmony_enabled",true)),false)
 	set_spectator_auto_camera(bool(config.get_value(SETTINGS_SECTION,"spectator_auto_camera",true)),false)
 	set_hide_noncombat_hp_bars(bool(config.get_value(SETTINGS_SECTION,"hide_noncombat_hp_bars",false)),false)
@@ -326,6 +342,7 @@ func _save_settings() -> bool:
 	config.set_value(SETTINGS_SECTION, "skill_cutscene_policy", skill_cutscene_policy)
 	config.set_value(SETTINGS_SECTION, "skill_cutscene_seen", skill_cutscene_seen)
 	config.set_value(SETTINGS_SECTION, "reduce_combat_effects", reduce_combat_effects)
+	config.set_value(SETTINGS_SECTION, "combat_effect_intensity", combat_effect_intensity)
 	config.set_value(SETTINGS_SECTION, "color_harmony_enabled", color_harmony_enabled)
 	config.set_value(SETTINGS_SECTION,"spectator_auto_camera",spectator_auto_camera)
 	config.set_value(SETTINGS_SECTION,"hide_noncombat_hp_bars",hide_noncombat_hp_bars)

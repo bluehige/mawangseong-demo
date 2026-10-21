@@ -5432,20 +5432,29 @@ func _build_settings_combat_category(parent: Control) -> void:
 	hud.label(parent, continuity.localized("한번만: 첫 완료 기억 · 계속: 매번 표시\n끄기: 숫자와 기본 타격 효과 유지", "Once: remembers first completion. Every time: each activation.\nOff: keeps damage numbers and basic hit effects.", "一次：记住首次完成 · 每次：每次发动都显示\n关闭：保留伤害数字和基本打击效果"), Vector2(40, 240), Vector2(842, 95), 20, Color("#bdb3c6"), HORIZONTAL_ALIGNMENT_LEFT, "", UIFontScript.ROLE_BODY, VERTICAL_ALIGNMENT_TOP, TextServer.AUTOWRAP_WORD_SMART, 4)
 	hud.button(parent, continuity.localized("본 기록 초기화", "Reset viewed history", "重置观看记录"), Rect2(40, 340, 350, 46), Callable(self, "_reset_skill_cutscene_history_preview"), 20, "SkillCutsceneHistoryResetButton")
 	hud.label(parent, continuity.localized("기억한 스킬: ", "Remembered actions: ", "已记住动作：") + str(UISettings.skill_cutscene_seen.size()), Vector2(435, 344), Vector2(390, 36), 18, Color("#a99fba"))
-	hud.label(parent, continuity.localized("효과 줄이기", "Reduced effects", "减少效果"), Vector2(40, 394), Vector2(450, 36), 22, Color("#f3eadc"))
+	hud.label(parent, continuity.localized("번쩍임·흔들림 줄이기", "Reduce flashes & shake", "减少闪光与震动"), Vector2(40, 394), Vector2(450, 36), 22, Color("#f3eadc"))
 	hud.option_button(parent, Rect2(520, 388, 362, 54), [
-		{"label": continuity.localized("기본", "Normal", "默认"), "value": "normal"},
-		{"label": continuity.localized("줄이기", "Reduced", "减少"), "value": "reduced"}
+		{"label": continuity.localized("끄기", "Off", "关闭"), "value": "normal"},
+		{"label": continuity.localized("켜기", "On", "开启"), "value": "reduced"}
 	], "reduced" if UISettings.reduce_combat_effects else "normal", Callable(self, "_on_combat_effects_preview_changed"), 20, "CombatReducedEffectsOption")
 	hud.label(parent, continuity.localized("캐릭터 액션은 유지하면서 번쩍임과 화면 흔들림을 줄입니다. 숫자와 기본 전투 효과도 유지합니다.", "Keeps character actions while reducing flashes and camera shake. Damage numbers and basic effects remain.", "保留角色动作，同时减少闪光和画面震动，伤害数字及基本效果也会保留。"), Vector2(40, 466), Vector2(842, 116), 20, Color("#a99fba"), HORIZONTAL_ALIGNMENT_LEFT, "", UIFontScript.ROLE_BODY, VERTICAL_ALIGNMENT_TOP, TextServer.AUTOWRAP_WORD_SMART, 4)
 
-	_build_combat_speed_setting_row(parent,604.0)
-	hud.label(parent,continuity.localized("관전 자동 카메라","Automatic spectator camera","观战自动镜头"),Vector2(40,820),Vector2(460,40),22)
-	hud.option_button(parent,Rect2(520,814,362,54),[{"label":continuity.localized("켜기","On","开启"),"value":"on"},{"label":continuity.localized("끄기","Off","关闭"),"value":"off"}],"on" if UISettings.spectator_auto_camera else "off",func(value): UISettings.set_spectator_auto_camera(value=="on",false),20,"SpectatorAutoCameraOption")
-	hud.label(parent,continuity.localized("비전투 유닛 HP바 숨김","Hide idle unit HP bars","隐藏非战斗单位血条"),Vector2(40,922),Vector2(460,40),22)
-	hud.option_button(parent,Rect2(520,916,362,54),[{"label":continuity.localized("끄기","Off","关闭"),"value":"off"},{"label":continuity.localized("켜기","On","开启"),"value":"on"}],"on" if UISettings.hide_noncombat_hp_bars else "off",func(value): UISettings.set_hide_noncombat_hp_bars(value=="on",false),20,"HideNoncombatHPBarsOption")
-	settings_workspace.field_card(parent,922,76,"hp")
-	for entry in [[170,"tactics"],[394,"hp"],[604,"speed"],[820,"auto_play"]]: settings_workspace.field_card(parent,entry[0],200 if entry[0]==170 else (76 if entry[0]==820 else 184),entry[1])
+	hud.label(parent,continuity.localized("타격 효과 강도","Hit effect intensity","打击效果强度"),Vector2(40,604),Vector2(450,36),22,Color("#f3eadc"))
+	hud.option_button(parent,Rect2(520,598,362,54),[
+		{"label":continuity.localized("끄기","Off","关闭"),"value":"off"},
+		{"label":continuity.localized("보통","Normal","普通"),"value":"normal"},
+		{"label":continuity.localized("강하게","Strong","强烈"),"value":"strong"}
+	],UISettings.combat_effect_intensity,func(value): UISettings.set_combat_effect_intensity(value,false),20,"CombatEffectIntensityOption")
+	hud.label(parent,continuity.localized("끄기: 숫자·공격 동작 유지. 줄이기 설정이 강도보다 우선합니다.","Off keeps numbers and attack animations. Reduce flashes & shake takes priority.","关闭仍保留数字和攻击动作。减少闪光与震动优先于强度。"),Vector2(40,660),Vector2(842,62),20,Color("#a99fba"),HORIZONTAL_ALIGNMENT_LEFT,"",UIFontScript.ROLE_BODY,VERTICAL_ALIGNMENT_TOP,TextServer.AUTOWRAP_WORD_SMART,2)
+	settings_workspace.field_card(parent,604,124,"tactics")
+
+	_build_combat_speed_setting_row(parent,736.0)
+	hud.label(parent,continuity.localized("관전 자동 카메라","Automatic spectator camera","观战自动镜头"),Vector2(40,952),Vector2(460,40),22)
+	hud.option_button(parent,Rect2(520,946,362,54),[{"label":continuity.localized("켜기","On","开启"),"value":"on"},{"label":continuity.localized("끄기","Off","关闭"),"value":"off"}],"on" if UISettings.spectator_auto_camera else "off",func(value): UISettings.set_spectator_auto_camera(value=="on",false),20,"SpectatorAutoCameraOption")
+	hud.label(parent,continuity.localized("비전투 유닛 HP바 숨김","Hide idle unit HP bars","隐藏非战斗单位血条"),Vector2(40,1054),Vector2(460,40),22)
+	hud.option_button(parent,Rect2(520,1048,362,54),[{"label":continuity.localized("끄기","Off","关闭"),"value":"off"},{"label":continuity.localized("켜기","On","开启"),"value":"on"}],"on" if UISettings.hide_noncombat_hp_bars else "off",func(value): UISettings.set_hide_noncombat_hp_bars(value=="on",false),20,"HideNoncombatHPBarsOption")
+	settings_workspace.field_card(parent,1054,76,"hp")
+	for entry in [[170,"tactics"],[394,"hp"],[736,"speed"],[952,"auto_play"]]: settings_workspace.field_card(parent,entry[0],200 if entry[0]==170 else (76 if entry[0]==952 else 184),entry[1])
 
 func _build_settings_access_toggle(parent: Control, y: float, id: String, caption: String, key: String) -> void:
 	var toggle := CheckBox.new()
@@ -5732,6 +5741,7 @@ func _reset_settings_category() -> void:
 		"combat":
 			UISettings.set_skill_cutscene_policy(UISettings.DEFAULT_SKILL_CUTSCENE_POLICY, false)
 			UISettings.set_reduce_combat_effects(false, false)
+			UISettings.set_combat_effect_intensity(UISettings.DEFAULT_COMBAT_EFFECT_INTENSITY,false)
 			UISettings.set_hide_noncombat_hp_bars(false, false)
 			UISettings.set_remember_combat_speed(false, false)
 			UISettings.set_preferred_combat_speed(1.0,false)

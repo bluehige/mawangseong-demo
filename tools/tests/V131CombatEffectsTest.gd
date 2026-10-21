@@ -54,7 +54,7 @@ func run() -> void:
 	UISettings.reduce_combat_effects=false; effects.tick(1)
 	var reused_before: int = effects.reused
 	for index in 80: effects.emit("spark",Vector2.ZERO,134.4)
-	check(effects.active_count()==48 and effects.peak_active==48 and effects.dropped>=32,"hard cap never allocates above 48")
+	check(effects.active_count()<=effects.visible_limit() and effects.dropped>=32,"visible global and spatial caps preserve the fixed pool")
 	var arrived := [0]
 	battle.spawn_projectile(Vector2.ZERO,Vector2(100,0),func(): arrived[0]+=1,false)
 	var flight: Tween = battle.active_combat_tweens.back()
@@ -69,7 +69,7 @@ func run() -> void:
 	for index in 20: effects.trail(projectile,134.4)
 	check(effects.trails.size()==12,"trail emitter cap")
 	effects.tick(.025)
-	check(int(effects.emitted.get("fire",0))>=12,"projectile tail uses generated fire")
+	check(int(effects.emitted.get("fire",0))>0 and effects.active_count()<=4,"projectile tails use generated fire within the spatial cap")
 	projectile.free(); effects.tick(1)
 	check(effects.trails.is_empty(),"destroyed projectile releases trail record")
 	var pooled: AnimatedSprite2D = effects.emit("fire",Vector2.ZERO,134.4)

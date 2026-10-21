@@ -10,6 +10,11 @@ var emitted := {}
 var peak_active := 0
 var dropped := 0
 var reused := 0
+var priority_replaced := 0
+var spatial_dropped := 0
+
+func visible_limit() -> int:
+	return 12 if UISettings.reduce_combat_effects else 32 if UISettings.combat_effect_intensity=="strong" else 24
 
 func setup(parent: Node2D) -> void:
 	data = JSON.parse_string(FileAccess.get_file_as_string(DATA_PATH))
@@ -32,7 +37,7 @@ func setup(parent: Node2D) -> void:
 		sprite.z_index = 3600-parent.z_index
 		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 		sprite.hide(); parent.add_child(sprite)
-		slots.append({"sprite":sprite,"age":-1.0,"id":"","uses":0,"seconds":0.0})
+		slots.append({"sprite":sprite,"age":-1.0,"id":"","uses":0,"seconds":0.0,"priority":0})
 
 func profile(attacker_id: String, material: String, outcome: String, contact_kind: String) -> Dictionary:
 	var family := CombatAudioProfile.attack_family(attacker_id,contact_kind)
@@ -48,18 +53,33 @@ func profile(attacker_id: String, material: String, outcome: String, contact_kin
 	# Death retains the weapon hit. Smoke follows two down frames, separately.
 	return result
 
-func emit(id: String, point: Vector2, body_height: float, multiplier: float = 1.0, angle: float = 0.0) -> AnimatedSprite2D:
-	if not frames.has(id): return null
+func emit(id: String, point: Vector2, body_height: float, multiplier: float = 1.0, angle: float = 0.0, priority: int = 1) -> AnimatedSprite2D:
+	if not frames.has(id) or UISettings.combat_effect_strength()==0: return null
+	if id in ["dust","projectile_tail"]: priority = 0
+	var nearby: Array[Dictionary] = []
+	for slot in slots:
+		if float(slot.age)>=0 and slot.sprite.position.distance_squared_to(point)<14400: nearby.append(slot)
+	var local_limit := 2 if UISettings.reduce_combat_effects else 4
+	if nearby.size()>=local_limit or active_count()>=visible_limit():
+		var candidates: Array = nearby if nearby.size()>=local_limit else slots
+		var replace: Dictionary = {}
+		for slot in candidates:
+			if float(slot.age)<0 or int(slot.priority)>=priority: continue
+			if replace.is_empty() or int(slot.priority)<int(replace.priority): replace=slot
+		if replace.is_empty():
+			dropped+=1; spatial_dropped+=int(nearby.size()>=local_limit); return null
+		replace.age=-1.0; replace.sprite.hide(); priority_replaced+=1
 	for slot in slots:
 		if float(slot.age)>=0.0: continue
 		var sprite: AnimatedSprite2D = slot.sprite
 		if int(slot.uses)>0: reused += 1
 		slot.uses += 1; slot.age = 0.0; slot.id = id
+		slot.priority = priority
 		sprite.set_meta("effect_lease",int(slot.uses))
 		slot.seconds = float(data.sheets[id].seconds)
 		sprite.sprite_frames = frames[id]; sprite.frame = 0; sprite.pause()
 		sprite.position = point; sprite.rotation = angle
-		var width: float = body_height*float(data.sheets[id].body_width)*multiplier
+		var width: float = body_height*float(data.sheets[id].body_width)*multiplier*sqrt(UISettings.combat_effect_strength())
 		if UISettings.reduce_combat_effects: width *= float(data.reduce.size)
 		sprite.scale = Vector2.ONE*width/sprite.sprite_frames.get_frame_texture("default",0).get_width()
 		sprite.modulate = Color(1,1,1,float(data.reduce.brightness) if UISettings.reduce_combat_effects else 1.0)
@@ -87,8 +107,8 @@ func contact(target: Node, attacker_id: String, outcome: String, kind: String, s
 	var height: float = target.Presentation.battle_height(target.unit_id)
 	var angle := 0.0
 	if rule.base in ["slash","claw_bite"]: angle = clampf((target.position-source).angle()*.2,-.4,.4)
-	emit(rule.base,point,height,float(rule.scale),angle)
-	if str(rule.secondary)!="": emit(rule.secondary,point,height,1.55 if outcome=="strong" else .45)
+	emit(rule.base,point,height,float(rule.scale),angle,3 if outcome=="strong" or kind.begins_with("skill") else 2)
+	if str(rule.secondary)!="": emit(rule.secondary,point,height,1.2 if outcome=="strong" else .45,0,2 if outcome=="strong" else 1)
 	if outcome=="strong": emit("dust",target.position,height,.65)
 	elif outcome=="normal" and kind in ["melee","skill_melee","counter"]: emit("dust",target.position,height,.32)
 
@@ -105,6 +125,17 @@ func down(unit: Node) -> void:
 	emit("dust",unit.position,unit.Presentation.battle_height(unit.unit_id),.6)
 
 func tick(delta: float) -> void:
+	if active_count()>visible_limit():
+		var ordered := slots.duplicate()
+		ordered.sort_custom(func(a,b): return int(a.priority)>int(b.priority))
+		var count := 0
+		for slot in ordered:
+			if float(slot.age)<0: continue
+			count+=1
+			if count>visible_limit(): slot.age=-1.0; slot.sprite.hide()
+	if UISettings.combat_effect_strength()==0:
+		for slot in slots: slot.age=-1.0; slot.sprite.hide()
+		trails.clear()
 	for slot in slots:
 		if float(slot.age)<0.0: continue
 		slot.age += delta

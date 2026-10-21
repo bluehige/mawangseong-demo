@@ -51,6 +51,9 @@ var combat_feel_enabled := true
 var _feel_contact_target: Node
 const MAX_LOCAL_STOPS := 8
 var number_slots: Array[Dictionary] = []
+var numbers_merged := 0
+var numbers_dropped := 0
+var number_peak := 0
 var contact_number_kind := "normal"
 var camera_shake_left := 0.0
 var camera_shake_offset := Vector2.ZERO
@@ -667,7 +670,7 @@ func set_pause_state(paused: bool, _emit_log: bool = true) -> void:
 
 func spawn_projectile(from_position: Vector2, to_position: Vector2, on_arrival: Callable = Callable(), impact_on_arrival: bool = true) -> void:
 	if combat_feel_enabled and combat_effects!=null:
-		var projectile: AnimatedSprite2D = combat_effects.emit("fire",from_position,presentation_height(from_position),.48)
+		var projectile: AnimatedSprite2D = combat_effects.emit("fire",from_position,presentation_height(from_position),.48,0,4)
 		var flight := _create_combat_tween()
 		if projectile!=null:
 			projectile.rotation = from_position.angle_to_point(to_position)
@@ -762,9 +765,24 @@ func _spawn_contact_damage_number(target: Node, damage: int, _attacker, _attacke
 
 func _spawn_feel_damage_number(target: Node, damage: int, kind: String = "normal", point: Vector2 = Vector2.ZERO, faction: String = "enemy") -> void:
 	if not running: return
+	number_slots = number_slots.filter(func(slot): return is_instance_valid(slot.label) and not slot.label.is_queued_for_deletion())
+	var key: int = target.get_instance_id() if is_instance_valid(target) else 0
+	for slot in number_slots:
+		if key==0 or slot.target!=key or slot.kind!=kind or root.combat_time-float(slot.born)>.18: continue
+		slot.total+=damage; slot.count+=1; numbers_merged+=1
+		slot.label.text=_feel_number_text(int(slot.total),kind)+" ×%d" % int(slot.count)
+		return
+	var priority := 2 if kind in ["strong","heal"] else 1
+	var limit := 12 if UISettings.reduce_combat_effects else 24 if UISettings.combat_effect_intensity=="strong" else 16
+	if number_slots.size()>=limit:
+		var victim := -1
+		for i in number_slots.size():
+			if int(number_slots[i].priority)<priority: victim=i; break
+		if victim<0: numbers_dropped+=1; return
+		number_slots[victim].label.queue_free(); number_slots.remove_at(victim)
 	var number := Label.new()
 	number.name = "V131DamagePop"
-	number.text = root.continuity.localized("막힘","Block","格挡") if kind=="blocked" else "+%d" % absi(damage) if kind=="heal" else root.continuity.localized("강타 −%d","Heavy −%d","重击 −%d") % damage if kind=="strong" else "−%d" % damage
+	number.text = _feel_number_text(damage,kind)
 	number.set_meta("damage_kind",kind)
 	number.add_theme_font_override("font",UIFontScript.font_for_role(UIFontScript.ROLE_DAMAGE))
 	number.add_theme_font_size_override("font_size",30 if kind=="strong" else 24)
@@ -775,13 +793,10 @@ func _spawn_feel_damage_number(target: Node, damage: int, kind: String = "normal
 	var anchor: Vector2 = target.position+target.combat_anchor_local("head") if is_instance_valid(target) else point
 	var scale := Vector2.ONE*Presentation.ui_scale(target.unit_id if is_instance_valid(target) else "")
 	# Place against the actual current rectangles, including the peak pop scale.
-	number_slots = number_slots.filter(func(slot): return is_instance_valid(slot.label))
-	if number_slots.size()>=48:
-		number_slots[0].label.queue_free(); number_slots.remove_at(0)
 	var lane := 0
 	var side := -1.0
 	var extent := number.get_minimum_size()*scale*1.42
-	while lane<48:
+	while lane<limit:
 		side = -1.0 if lane%2==0 else 1.0
 		var offset := Vector2(side*42.0,-28.0)/maxf(.1,view.camera_scale)-Vector2(extent.x/2,float(lane/2)*(extent.y+8.0))
 		number.position = anchor+offset
@@ -794,16 +809,21 @@ func _spawn_feel_damage_number(target: Node, damage: int, kind: String = "normal
 		lane += 1
 	number.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.effect_root.add_child(number)
-	number_slots.append({"label":number,"lane":lane,"anchor":anchor})
+	number_slots.append({"label":number,"lane":lane,"anchor":anchor,"target":key,"kind":kind,"total":damage,"count":1,"born":root.combat_time,"priority":priority})
+	number_peak=maxi(number_peak,number_slots.size())
 	number.pivot_offset = number.get_minimum_size()/2
-	number.scale = scale*.72
+	var strength := UISettings.combat_effect_strength()
+	number.scale = scale*(.72 if strength>0 else 1.0)
 	var tween := _create_combat_tween().bind_node(number)
-	tween.tween_property(number,"scale",scale*(1.42 if kind=="strong" else 1.28),_visual_seconds(.065)).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(number,"scale",scale*((1.42 if kind=="strong" else 1.28) if strength>0 and not UISettings.reduce_combat_effects else 1.0),_visual_seconds(.065)).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tween.parallel().tween_property(number,"position",number.position+Vector2(side*8,-14),_visual_seconds(.10))
 	tween.tween_property(number,"scale",scale,_visual_seconds(.085))
 	tween.tween_property(number,"position",number.position+Vector2(side*12,-32),_visual_seconds(.34))
 	tween.parallel().tween_property(number,"modulate:a",0.0,_visual_seconds(.34)).set_delay(_visual_seconds(.08))
 	tween.tween_callback(number.queue_free)
+
+func _feel_number_text(damage: int, kind: String) -> String:
+	return root.continuity.localized("막힘","Block","格挡") if kind=="blocked" else "+%d" % absi(damage) if kind=="heal" else root.continuity.localized("강타 −%d","Heavy −%d","重击 −%d") % damage if kind=="strong" else "−%d" % damage
 
 func _admit_local_stop(attacker: Node, target: Node, strong: bool) -> void:
 	var stopped := 0
@@ -842,15 +862,15 @@ func _show_combat_hit_feedback(source_position: Vector2, attacker_id: String, ta
 	contact_number_kind = "normal"
 
 func camera_kick(amount: float) -> void:
-	if UISettings.reduce_combat_effects or view==null or camera_shake_left>0.0: return
-	camera_shake_left = .11; camera_shake_amount = amount
+	if UISettings.reduce_combat_effects or UISettings.combat_effect_strength()==0 or view==null or camera_shake_left>0.0: return
+	camera_shake_left = .11; camera_shake_amount = amount*UISettings.combat_effect_strength()
 
 func _tick_map_shake(delta: float) -> void:
 	if camera_shake_left<=0.0: return
 	# Remove only our last offset, preserving user pan/zoom. No gameplay RNG.
 	var center: Vector2 = view.camera_center-camera_shake_offset
 	camera_shake_left = maxf(0,camera_shake_left-delta)
-	var weight := camera_shake_left/.11 if not UISettings.reduce_combat_effects else 0.0
+	var weight := camera_shake_left/.11 if not UISettings.reduce_combat_effects and UISettings.combat_effect_strength()>0 else 0.0
 	var phase := (.11-camera_shake_left)*180.0
 	camera_shake_offset = Vector2(sin(phase),cos(phase*1.3))*camera_shake_amount*weight/maxf(.1,view.camera_scale)
 	view.set_camera(center+camera_shake_offset,view.camera_scale)
