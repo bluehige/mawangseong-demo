@@ -28,7 +28,7 @@ func run() -> void:
 		expect(manager.schedule.is_empty(),id+" DAY29 has no battle")
 	await spawn()
 	for locale in ["ko","en","zh_CN"]:
-		LanguageSettings.locale=locale
+		LanguageSettings.set_locale(locale,false)
 		for text_scale in [1.0,1.5]:
 			UISettings.text_scale=text_scale
 			game._set_screen("title",false); game.start_flow.open_difficulty()
@@ -65,7 +65,7 @@ func run() -> void:
 			game.settings_profile_envelope={"active_run":{"legacy_payload":{"game_state":{"difficulty":"hard"}}}}
 			game._set_screen("settings",false); await settle()
 			check_settings_difficulty("hard",locale)
-	UISettings.text_scale=1.0; LanguageSettings.locale="ko"
+	UISettings.text_scale=1.0; LanguageSettings.set_locale("ko",false)
 	await release()
 	for id in Difficulty.IDS:
 		await spawn(); use_paths("user://"+id+"/all/")

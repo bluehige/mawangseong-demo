@@ -38,7 +38,8 @@ def main():
     assert not own_exes, 'Finish this isolated EXE first: ' + str(own_exes)
     OUT.mkdir(parents=True, exist_ok=True)
     folder = OUT / args.phase
-    folder.mkdir(exist_ok=True)
+    if args.phase == 'launch': folder = folder / ('session_' + str(time.time_ns()))
+    folder.mkdir(parents=True, exist_ok=True)
     env = os.environ.copy()
     profile = OUT / (args.profile if args.phase == 'launch' else 'v130r_release_blockers' if args.phase == 'legacy' else args.phase)
     if args.phase == 'unit':
@@ -69,7 +70,7 @@ def main():
             if (ROOT / '.godot' / name).exists(): shutil.copy2(ROOT / '.godot' / name, project / '.godot' / name)
         diagnostics = project / 'scripts/difficulty_qa'
         diagnostics.mkdir(exist_ok=True)
-        (diagnostics / 'Boot.gd').write_text('extends Node\nfunc _init() -> void:\n\tOS.set_environment("MAWANG_DISABLE_STEAM","1")\n', encoding='utf-8')
+        (diagnostics / 'Boot.gd').write_text('extends Node\nfunc _init() -> void:\n\tOS.set_environment("MAWANG_DISABLE_STEAM","1")\nfunc _ready() -> void:\n\tfor i in 10: await get_tree().process_frame\n\tget_window().mode=Window.MODE_WINDOWED\n\tget_window().size=Vector2i(900,506)\n', encoding='utf-8')
         (diagnostics / 'Observe.gd').write_text('''extends Node
 var index := 0
 var elapsed := 0.0
@@ -81,12 +82,15 @@ func observation() -> Dictionary:
 \tvar controls := []
 \tfor node in root.ui_layer.find_children("*","Control",true,false):
 \t\tif not node.is_visible_in_tree(): continue
-\t\tif not node is BaseButton and node.name not in ["SettingsDifficultyLabel","MenuCheckpoint","NameInput"]: continue
+\t\tif not node is BaseButton and not node is LineEdit and node.name not in ["SettingsDifficultyLabel","MenuCheckpoint"]: continue
 \t\tvar rect: Rect2=node.get_global_rect()
 \t\tcontrols.append({"name":node.name,"text":str(node.get("text")),"rect":[rect.position.x,rect.position.y,rect.size.x,rect.size.y],"disabled":bool(node.get("disabled")) if node is BaseButton else false})
 \tvar focus := get_viewport().gui_get_focus_owner()
 \tvar view: Node = root.ui_layer.get_node_or_null("ApprovedMapManagement")
-\treturn {"difficulty":GameState.difficulty,"selected":root.start_flow.selected_difficulty,"day":GameState.day,"hp":GameState.demon_lord_hp,"screen":root.current_screen,"pause":root.pause_menu_open,"battle":view!=null and view.battle!=null and view.battle.running,"combat_time":root.combat_time,"save_status":root.campaign_save_status,"controls":controls,"focus":str(focus.name) if focus!=null else ""}
+\tvar living_enemies := 0
+\tfor unit in root.enemy_units:
+\t\tif is_instance_valid(unit) and unit.is_alive(): living_enemies+=1
+\treturn {"window_size":[get_window().size.x,get_window().size.y],"difficulty":GameState.difficulty,"selected":root.start_flow.selected_difficulty,"day":GameState.day,"hp":GameState.demon_lord_hp,"screen":root.current_screen,"pause":root.pause_menu_open,"battle":view!=null and view.battle!=null and view.battle.running,"living_enemies":living_enemies,"combat_time":root.combat_time,"save_status":root.campaign_save_status,"controls":controls,"focus":str(focus.name) if focus!=null else ""}
 func _process(delta: float) -> void:
 \telapsed+=delta
 \tif elapsed<0.5: return
@@ -121,12 +125,12 @@ func capture() -> void:
     with (folder / 'stdout.log').open('w', encoding='utf-8') as stdout, (folder / 'stderr.log').open('w', encoding='utf-8') as stderr:
         proc = subprocess.Popen(command, cwd=ROOT, env=env, stdout=stdout, stderr=stderr, creationflags=subprocess.CREATE_NO_WINDOW)
         if args.phase == 'launch':
-            (folder / 'pid.json').write_text(json.dumps({'pid': proc.pid, 'profile': str(profile)}), encoding='utf-8')
-            print(json.dumps({'pid': proc.pid, 'profile': str(profile)}))
-            return 0
+            info = {'pid': proc.pid, 'profile': str(profile), 'logs': str(folder)}
+            (OUT / 'launch/pid.json').write_text(json.dumps(info), encoding='utf-8')
+            print(json.dumps(info), flush=True)
         while proc.poll() is None:
             errors = (folder / 'stderr.log').read_text(encoding='utf-8', errors='replace')
-            if 'SCRIPT ERROR' in errors or time.monotonic() - started > 900:
+            if 'SCRIPT ERROR' in errors or time.monotonic() - started > (1800 if args.phase == 'launch' else 900):
                 proc.kill(); proc.wait(); break
             time.sleep(.3)
     diagnostics = (folder / 'stderr.log').read_text(encoding='utf-8', errors='replace')

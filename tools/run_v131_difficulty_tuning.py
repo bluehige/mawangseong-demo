@@ -28,6 +28,12 @@ def report(label, level):
                 entries = [r for r in entries if r['seed'] < 130405 or (r['seed'] == 130405 and r['day'] <= 22)]
                 for seed in SEEDS[:4]:
                     assert json.loads((source / f'ending_{seed}.json').read_text())['completed']
+            elif part.get('interrupted_seed'):
+                assert part['seed'] in SEEDS
+                assert max((r['seed'], r['day']) for r in entries) == (part['seed'], part['last_day'])
+                assert not any(r.get('error') or r.get('timeout') for r in entries)
+                assert not json.loads((source / 'checks.json').read_text(encoding='utf-8'))['failures']
+                assert (source / f"checkpoints/{part['seed']}_{part['last_day'] + 1}.json").exists()
             else:
                 run = json.loads((source / 'run.json').read_text(encoding='utf-8'))
                 test = json.loads((source / 'checks.json').read_text(encoding='utf-8'))
@@ -94,11 +100,29 @@ def run_serial(label, level, table, resume):
                              limitation='Interrupted process has no final checks count; original resource errors retained.'))
         manifest.write_text(json.dumps(segments,indent=2),encoding='utf-8')
     done = set(SEEDS[:4]) if any(s.get('recovered_prefix') for s in segments) else set()
-    done.update(s['seed'] for s in segments if 'seed' in s)
+    done.update(s['seed'] for s in segments if 'seed' in s and not s.get('interrupted_seed'))
     for seed in SEEDS:
         if seed in done: continue
         segment_label = f'{label}_seed{seed}'
         segment_folder = ROOT / 'tmp/v130r_b04' / segment_label
+        interrupted = next((s for s in segments if s.get('interrupted_seed') and s['seed'] == seed), None)
+        if interrupted is None and resume and (segment_folder / 'days.json').exists() and not (segment_folder / 'run.json').exists():
+            entries = json.loads((segment_folder / 'days.json').read_text(encoding='utf-8'))
+            tests = json.loads((segment_folder / 'checks.json').read_text(encoding='utf-8'))
+            last_day = max(r['day'] for r in entries)
+            assert last_day < 30 and {r['seed'] for r in entries} == {seed}
+            assert not tests['failures'] and not any(r.get('error') or r.get('timeout') for r in entries)
+            assert not (segment_folder / 'stderr.log').read_text(encoding='utf-8').strip()
+            assert (segment_folder / f'checkpoints/{seed}_{last_day + 1}.json').exists()
+            hashes = json.loads((segment_folder / 'input_hashes.json').read_text(encoding='utf-8'))
+            assert all(hashlib.sha256((ROOT / p).read_bytes()).hexdigest() == digest for p, digest in hashes.items())
+            interrupted = dict(label=segment_label, seed=seed, last_day=last_day, interrupted_seed=True,
+                               limitation='Session lost; completed days retained, no clean exit or total timing claimed.')
+            segments.append(interrupted)
+            manifest.write_text(json.dumps(segments, indent=2), encoding='utf-8')
+        if interrupted is not None:
+            segment_label += f"_resume{interrupted['last_day'] + 1}"
+            segment_folder = ROOT / 'tmp/v130r_b04' / segment_label
         prior = segment_folder / 'run.json'
         if prior.exists():
             result = json.loads(prior.read_text(encoding='utf-8'))
@@ -111,9 +135,11 @@ def run_serial(label, level, table, resume):
                    '--seeds',str(seed),'--retries','1','--record-rng','--timeout','7200']
         if seed == 130405 and any(s.get('recovered_prefix') for s in segments):
             command += ['--checkpoint',label,'--day','23','--replay-rng']
+        if interrupted is not None:
+            command += ['--checkpoint',interrupted['label'],'--day',str(interrupted['last_day'] + 1),'--replay-rng']
         env = os.environ.copy(); env['MAWANG_BALANCE_CURRENT'] = '1'
         env['PYTHONIOENCODING'] = 'utf-8'
-        print(json.dumps(dict(phase='seed_start',label=segment_label,resumed_day=23 if '--checkpoint' in command else 1)),flush=True)
+        print(json.dumps(dict(phase='seed_start',label=segment_label,resumed_day=int(command[command.index('--day')+1]) if '--checkpoint' in command else 1)),flush=True)
         with (OUT / (segment_label+'_runner.log')).open('w',encoding='utf-8') as log:
             child = subprocess.run(command,cwd=ROOT,env=env,stdout=log,stderr=subprocess.STDOUT)
         if child.returncode:

@@ -3,7 +3,7 @@
   "levels": {
     "easy": {"scales": {"count": 0.85, "interval": 1.15, "hp": 0.8, "attack": 0.7, "starting_resources": 1.2, "income": 1.15}},
     "normal": {"scales": {"count": 1.0, "interval": 1.0, "hp": 1.0, "attack": 1.0, "starting_resources": 1.0, "income": 1.0}},
-    "hard": {"scales": {"count": 1.05, "interval": 0.95, "hp": 1.05, "attack": 1.08, "starting_resources": 1.0, "income": 1.0}}
+    "hard": {"scales": {"count": 1.0, "interval": 0.99, "hp": 1.01, "attack": 1.02, "starting_resources": 1.0, "income": 1.0}}
   },
   "text": {
     "ko": {"title": "난이도 선택", "easy": "쉬움", "normal": "보통", "hard": "어려움", "easy_desc": "약한 적과 넉넉한 자원", "normal_desc": "기본 전투와 자원", "hard_desc": "강한 적과 빠른 공세", "locked": "시작 후 변경할 수 없습니다. 모든 난이도에서 업적을 획득할 수 있습니다.", "start": "이 난이도로 시작", "cancel": "돌아가기", "current": "난이도 · %s"},
