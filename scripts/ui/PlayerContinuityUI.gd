@@ -195,7 +195,7 @@ func build_menu() -> void:
 	panel.add_child(surface); surface.sync(panel)
 	surface._material.set_shader_parameter("top_color",Color(0.16,0.10,0.23,0.88))
 	surface._material.set_shader_parameter("bottom_color",Color(0.05,0.03,0.09,0.88))
-	root.hud.label(panel, checkpoint_text() + "\n" + loss_text(), Vector2(44, 110), Vector2(1112, 150), 22, Color("#d5c9df"), HORIZONTAL_ALIGNMENT_LEFT, "MenuCheckpoint", "body", VERTICAL_ALIGNMENT_TOP, TextServer.AUTOWRAP_WORD_SMART, 5)
+	root.hud.label(panel, checkpoint_text() + "\n" + GameState.Difficulty.current(GameState.difficulty,LanguageSettings.locale) + "\n" + loss_text(), Vector2(44, 110), Vector2(1112, 150), 22, Color("#d5c9df"), HORIZONTAL_ALIGNMENT_LEFT, "MenuCheckpoint", "body", VERTICAL_ALIGNMENT_TOP, TextServer.AUTOWRAP_WORD_SMART, 5)
 	var actions := [
 		[localized("계속", "Resume", "继续"), Callable(root, "_close_pause_menu"), "PauseResumeButton"],
 		[localized("저장", "Save", "保存"), Callable(self, "save_now"), "PauseSaveButton"],

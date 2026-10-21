@@ -43,7 +43,7 @@ func build_title() -> void:
 	if not root.start_flow.menu_open:
 		primary = _menu_button(menu,root.start_flow.text("start"),Callable(root.start_flow,"open_menu"),"TitleStartButton","",true)
 	else:
-		primary = _menu_button(menu,root.start_flow.text("new"),Callable(root,"_onboarding_start_new_game"),"CampaignNewGameButton","",true)
+		primary = _menu_button(menu,root.start_flow.text("new"),Callable(root.start_flow,"open_difficulty"),"CampaignNewGameButton","",true)
 		var continuing := _menu_button(menu,root.start_flow.text("continue"),Callable(root,"_continue_campaign_save"),"CampaignContinueButton")
 		continuing.disabled = not valid
 		if valid:

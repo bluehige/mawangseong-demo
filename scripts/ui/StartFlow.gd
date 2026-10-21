@@ -10,6 +10,8 @@ const TEXT_PATH := "res://data/v130r/start_flow.json"
 var root: Node
 var catalog: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(TEXT_PATH))
 var menu_open := false
+var selected_difficulty := "normal"
+var difficulty_open := false
 var prologue_index := 0
 var naming_turn := 0
 var naming := false
@@ -326,7 +328,7 @@ func build_reset_confirmation() -> void:
 	box.mouse_filter = Control.MOUSE_FILTER_STOP
 	label(box,text("overwrite_title"),Rect2(48,38,784,60),36,"OverwriteHeading")
 	label(box,text("overwrite_body"),Rect2(48,120,784,130),28,"OverwriteDescription")
-	button(box,text("overwrite_yes"),Rect2(48,305,430,76),Callable(root,"_onboarding_start_new_game"),"TitleResetConfirmButton")
+	button(box,text("overwrite_yes"),Rect2(48,305,430,76),Callable(root,"_onboarding_start_new_game").bind(selected_difficulty),"TitleResetConfirmButton")
 	button(box,text("cancel"),Rect2(510,305,322,76),Callable(root,"_cancel_title_reset_confirmation"),"TitleResetCancelButton").grab_focus()
 
 func label(parent: Control, content: String, rect: Rect2, font_size: int, id: String) -> Label:
@@ -362,3 +364,58 @@ func button(parent: Control, content: String, rect: Rect2, callback: Callable, i
 	parent.add_child(result); result.position = rect.position; result.custom_minimum_size = rect.size; result.size = rect.size
 	result.pressed.connect(callback)
 	return result
+
+func open_difficulty() -> void:
+	selected_difficulty = "normal"
+	difficulty_open = true
+	root._set_screen("title", false)
+	var title: Node = root.ui_layer.find_child("TitleWorkspace", true, false)
+	if title != null:
+		for child in title.find_children("*", "BaseButton", true, false):
+			child.disabled = true
+	var overlay := Control.new()
+	overlay.name = "DifficultySelection"
+	overlay.size = Vector2(1920,1080)
+	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	root.ui_layer.add_child(overlay)
+	var panel := Control.new()
+	panel.name = "DifficultyPanel"; panel.position = Vector2(240,130); panel.size = Vector2(1440,820)
+	overlay.add_child(panel)
+	var art := TextureRect.new()
+	art.texture = load("res://assets/ui/v131/difficulty_panel.png")
+	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	art.size = panel.size; art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.add_child(art)
+	var heading := label(panel, difficulty_text("title"),Rect2(120,110,1200,84),44,"DifficultyHeading")
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	for i in GameState.Difficulty.IDS.size():
+		var id: String = GameState.Difficulty.IDS[i]
+		var choice := button(panel,difficulty_text(id),Rect2(110+i*414,276,392,92),select_difficulty.bind(id),"Difficulty_"+id)
+		choice.toggle_mode = true
+		choice.add_theme_color_override("font_pressed_color",Color("#ffe09a"))
+		choice.add_theme_color_override("font_hover_pressed_color",Color("#ffe09a"))
+		choice.set_pressed_no_signal(id == selected_difficulty)
+		var description := label(panel,difficulty_text(id+"_desc"),Rect2(106+i*414,392,400,80),25,"DifficultyDescription_"+id)
+		description.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var hint := label(panel,difficulty_text("locked"),Rect2(120,510,1200,96),24,"DifficultyLockedHint")
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button(panel,difficulty_text("cancel"),Rect2(190,656,420,76),cancel_difficulty,"DifficultyCancelButton")
+	button(panel,difficulty_text("start"),Rect2(830,656,420,76),confirm_difficulty,"DifficultyStartButton")
+	panel.get_node("Difficulty_normal").grab_focus()
+
+func difficulty_text(key: String) -> String:
+	return GameState.Difficulty.text(key,LanguageSettings.locale)
+
+func select_difficulty(id: String) -> void:
+	selected_difficulty = id
+	for candidate in GameState.Difficulty.IDS:
+		var choice := root.ui_layer.find_child("Difficulty_"+candidate,true,false) as Button
+		if choice != null: choice.set_pressed_no_signal(candidate == id)
+
+func cancel_difficulty() -> void:
+	difficulty_open = false
+	root._set_screen("title",false)
+
+func confirm_difficulty() -> void:
+	difficulty_open = false
+	root._onboarding_start_new_game(selected_difficulty)

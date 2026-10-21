@@ -82,7 +82,7 @@ func setup(game: Node) -> void:
 		placement.food_state = GameState.Food.migrate(placement.get("food_state",{}),int(placement.day))
 		GameState.food_state = placement.food_state.duplicate(true)
 		GameState.food_income = GameState.Food.income(int(placement.day))
-		monster_ui.food_income = GameState.food_income
+		monster_ui.food_income = GameState.effective_food_income(int(placement.day))
 		monster_ui.joined = placement.food_state.owned.duplicate()
 		# Restore the same two contracts; restarting cannot grant a new pair.
 		if not placement.food_state.contracts.is_empty(): root.selected_contract_ids.assign(placement.food_state.contracts)
@@ -970,7 +970,7 @@ func set_preview_day(day: int) -> Dictionary:
 	clear_context(); cancel_build()
 	placement = result.layout; monster_ui.assignments = result.defenders
 	state = Layout.read(str(placement.grade))
-	monster_ui.food_income = GameState.Food.income(day) if food_enabled() else 15 if placement.grade=="F" else 23
+	monster_ui.food_income = GameState.effective_food_income(day) if food_enabled() else 15 if placement.grade=="F" else 23
 	GameState.day = day
 	render_map(); update_wallet(); monster_ui.update_food(); show_default()
 	var title := chrome.find_child("GradeDayLabel",true,false) as Label

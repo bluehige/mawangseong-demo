@@ -6,6 +6,7 @@ const RandomState = preload("res://tools/tests/V130RB04RandomState.gd")
 var game: Node
 var mode := "b04"
 var run_seed := 130401
+var difficulty_id := "normal"
 var locale := "ko"
 var started := 0
 var label := "baseline"
@@ -167,7 +168,7 @@ func battle_day() -> Dictionary:
 				captured=true
 		if steps%300==0: await frames(1)
 	var result: Dictionary=b.last_result.duplicate(true)
-	result.merge({"seed":run_seed,"day":GameState.day,"grade":battle_grade,"layout":layout_mode,"assignments":assignments,"roster_before":roster,"wallet_before":wallet,"hp_start":hp_start,"hp":GameState.demon_lord_hp,"max_hp":GameState.demon_lord_max_hp,"timeout":b.running,"simulation_hz":60,"steps":steps})
+	result.merge({"seed":run_seed,"day":GameState.day,"grade":battle_grade,"difficulty":GameState.difficulty,"layout":layout_mode,"assignments":assignments,"roster_before":roster,"wallet_before":wallet,"hp_start":hp_start,"hp":GameState.demon_lord_hp,"max_hp":GameState.demon_lord_max_hp,"timeout":b.running,"simulation_hz":60,"steps":steps})
 	result["units_after"]=[]
 	result["max_hp_start"]=max_hp_start
 	for unit in game.monster_units+game.enemy_units:
@@ -349,6 +350,7 @@ func run() -> void:
 	started=Time.get_ticks_msec()
 	var seeds := "130401"
 	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("difficulty="): difficulty_id=arg.get_slice("=",1)
 		if arg.begins_with("label="): label=arg.get_slice("=",1)
 		if arg.begins_with("seeds="): seeds=arg.get_slice("=",1)
 		if arg.begins_with("last_day="): last_day=int(arg.get_slice("=",1))
@@ -434,6 +436,9 @@ func new_game() -> void:
 	await press("TitleStartButton")
 	await capture("menu")
 	await press("CampaignNewGameButton")
+	await press("Difficulty_"+difficulty_id)
+	await press("DifficultyStartButton")
+	expect(GameState.difficulty==difficulty_id,"selected campaign difficulty is applied")
 	await capture("prologue")
 	for i in 7: await press("PrologueNext")
 	await press("NamingNext"); await press("NamingNext")

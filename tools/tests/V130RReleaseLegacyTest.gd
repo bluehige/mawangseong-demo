@@ -19,6 +19,7 @@ func run() -> void:
 		use_paths(folder)
 		expect(game.campaign_save_status=="valid","historical inspect v%d: %s" % [version,game.campaign_save_error])
 		game._continue_campaign_save(); await settle()
+		expect(GameState.difficulty=="normal","historical v%d defaults to normal" % version)
 		expect(GameState.day==int(original.summary.day),"historical v%d preserves day" % version)
 		expect(game.current_screen==str(original.summary.checkpoint),"historical v%d preserves checkpoint" % version)
 		expect(FileAccess.get_sha256(source)==digest,"historical v%d source unchanged" % version)

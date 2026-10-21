@@ -8,6 +8,11 @@ func build_settings() -> void:
 	var heading := kit_copy(shell,LanguageSettings.text("settings.title"),Rect2(240,14,1152,76),52,GOLD,"SettingsHeading")
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	kit_copy(shell,"v"+str(ProjectSettings.get_setting("application/config/version","")),Rect2(1400,18,200,44),24,MUTED,"SettingsInstalledVersionLabel")
+	var difficulty_id: String = GameState.difficulty
+	if root.settings_return_screen == "title":
+		difficulty_id = str(root.settings_profile_envelope.get("active_run", {}).get("legacy_payload", root.settings_profile_envelope.get("payload", {})).get("game_state", {}).get("difficulty", "normal"))
+	var difficulty_label := kit_copy(shell,GameState.Difficulty.current(difficulty_id,LanguageSettings.locale),Rect2(50,202,1532,48),24,MUTED,"SettingsDifficultyLabel")
+	difficulty_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	var navigation := Control.new()
 	navigation.position = Vector2(28,110); navigation.size = Vector2(1576,84)
 	shell.add_child(navigation)

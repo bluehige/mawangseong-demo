@@ -1563,6 +1563,10 @@ func _suspended_interface_tick(delta: float) -> void:
 	if not combat_scene.skill_actions.is_active(): _story_tick_auto(delta)
 
 func _input(event: InputEvent) -> void:
+	if start_flow != null and start_flow.difficulty_open and event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+		start_flow.cancel_difficulty()
+		get_viewport().set_input_as_handled()
+		return
 	if start_flow.input(event):
 		get_viewport().set_input_as_handled()
 		return
@@ -7229,13 +7233,15 @@ func _onboarding_name_screen_comment() -> String:
 		return LanguageSettings.text("name.comment.fallback")
 	return _onboarding_line_text(entries[0])
 
-func _onboarding_start_new_game() -> void:
+func _onboarding_start_new_game(difficulty_id: String = "normal") -> void:
+	start_flow.selected_difficulty = difficulty_id
 	if _title_reset_confirmation_required("new"):
 		return
 	if not _delete_campaign_save():
 		_set_screen(Constants.SCREEN_TITLE)
 		return
 	_onboarding_reset_game()
+	GameState.start_difficulty(difficulty_id)
 	_start_first_play_observation("new")
 	start_flow.start_prologue()
 
