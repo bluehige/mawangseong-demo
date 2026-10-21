@@ -94,7 +94,8 @@ def assemble(args):
         target = ready/name.replace('1.3.0', version)
         # Verifier supports both versions; other templates use versioned filenames.
         text = source.read_text(encoding='utf-8')
-        write(target, text if name == 'VerifyContent.py' else text.replace('1.3.0', version))
+        version_specific = source.parent == TEMPLATES/'v131'
+        write(target, text if name == 'VerifyContent.py' or version_specific else text.replace('1.3.0', version))
     desc = 'v'+version+' - ' + sha[:12]
     identity = dict(version=version,source_commit=sha,description=desc,steamcmd=str(args.steamcmd))
     write(ready/'Scripts/package_identity.json',json.dumps(identity,indent=2)+'\n')
