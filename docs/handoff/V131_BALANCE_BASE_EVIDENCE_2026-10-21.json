@@ -2430,5 +2430,14 @@
     "tmp/v130r_b04/v131_final_contacts/checks.json": "e4e75111803c6bbe04f1f34b9ce56bcd6d6d73abfdedc73da752d84480a6a70c",
     "tmp/v130r_engage/export_v131_native_final/run.json": "90c580d3d7c523f0d06f3b2a5cb3842454d60decf896bb578c3a57860de747b7",
     "tmp/v130r_engage/exe_v131_native_final/run.json": "1ae01c11f5e5dab315676b7356ec649c66e65551022099c6ee272a6684f768e6"
+  },
+  "repository_policy": {
+    "base_ref": "main",
+    "result": "PASS",
+    "exit": 0,
+    "validated_document_head": "cfbfaa00f120dc961fad5868ed3d572686bd7b22",
+    "final_files": 2891,
+    "commits_inspected": 115,
+    "log": "tmp/v131_balance/policy_final.log"
   }
 }
