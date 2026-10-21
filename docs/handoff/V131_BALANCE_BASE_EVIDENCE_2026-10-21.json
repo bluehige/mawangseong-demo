@@ -2439,5 +2439,14 @@
     "final_files": 2891,
     "commits_inspected": 115,
     "log": "tmp/v131_balance/policy_final.log"
+  },
+  "handoff_encoding": {
+    "utf8_verified": true,
+    "initial_powershell_ascii_pipe_replaced_korean": true,
+    "corrected_files": [
+      "docs/handoff/V131_BALANCE_BASE_2026-10-20.md",
+      "docs/handoff/CURRENT.md"
+    ],
+    "source_changed": false
   }
 }
