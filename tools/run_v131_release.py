@@ -197,7 +197,7 @@ def main():
                         p.unlink()
             write(OUT/'export-metadata-preservation.json',dict(existing=len(metadata),restored=restored,generated_removed=generated))
         return 0 if ok else 1
-    return 0 if run('content_exe', ['--rendering-method','gl_compatibility'],gui=True,timeout=3600,executable=READY/'Content/MawangCastle.exe',profile='computer_use') else 1
+    return 0 if run('content_exe', [],gui=True,timeout=3600,executable=READY/'Content/MawangCastle.exe',profile='computer_use') else 1
 
 
 if __name__ == '__main__':
