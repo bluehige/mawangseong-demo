@@ -28,20 +28,20 @@
 
 | 경로 | 목적 |
 |---|---|
-| `scripts/combat/V131CombatEffects.gd` | 구현·직접 검사·격리 실행 도구 |
-| `scripts/combat/V131CombatFeel.gd` | 구현·직접 검사·격리 실행 도구 |
-| `scripts/combat/V131SkillPresentation.gd` | 구현·직접 검사·격리 실행 도구 |
-| `scripts/core/UISettings.gd` | 구현·직접 검사·격리 실행 도구 |
-| `scripts/game/ApprovedBattleController.gd` | 구현·직접 검사·격리 실행 도구 |
-| `scripts/game/GameRoot.gd` | 구현·직접 검사·격리 실행 도구 |
-| `scripts/ui/SettingsWorkspaceUI.gd` | 구현·직접 검사·격리 실행 도구 |
-| `tools/run_v131_final.py` | 구현·직접 검사·격리 실행 도구 |
-| `tools/tests/V131CombatEffectsTest.gd` | 구현·직접 검사·격리 실행 도구 |
-| `tools/tests/V131CombatFeelFinalProbe.gd` | 구현·직접 검사·격리 실행 도구 |
-| `tools/tests/V131CombatFeelFinalProbe.gd.uid` | 구현·직접 검사·격리 실행 도구 |
-| `tools/tests/V131CombatFeelFinalTest.gd` | 구현·직접 검사·격리 실행 도구 |
-| `tools/tests/V131CombatFeelFinalTest.gd.uid` | 구현·직접 검사·격리 실행 도구 |
-| `tools/tests/V131CombatFeelFinalTest.tscn` | 구현·직접 검사·격리 실행 도구 |
+| `scripts/combat/V131CombatEffects.gd` | 효과의 표시/공간 상한·우선 교체·강도·투사체 수명 보존 |
+| `scripts/combat/V131CombatFeel.gd` | 같은 프레임 번쩍임4개 상한·시각 강도·숨김 프레임 동기화 |
+| `scripts/combat/V131SkillPresentation.gd` | 시전 표식 상한·강도 끄기/접근성·스킬 우선순위 |
+| `scripts/core/UISettings.gd` | 강도 기본값·정규화·설정 저장/복원·snapshot |
+| `scripts/game/ApprovedBattleController.gd` | 숫자 묶기/상한/우선순위·흔들림 강도·비행 효과 보호 |
+| `scripts/game/GameRoot.gd` | 3언어 설정 UI·접근성 문구·초기화 |
+| `scripts/ui/SettingsWorkspaceUI.gd` | 전투 설정 스크롤 영역 확장 |
+| `tools/run_v131_final.py` | 기준/시작/현재 격리·직렬 테스트/export/EXE/GIF 실행 |
+| `tools/tests/V131CombatEffectsTest.gd` | 새 공간 상한에 맞춘 기존 풀/투사체 회귀 |
+| `tools/tests/V131CombatFeelFinalProbe.gd` | 전투 전체 down/최대 적 추적·실제 FPS/가독성/영상 수집 |
+| `tools/tests/V131CombatFeelFinalProbe.gd.uid` | EXE 측정 스크립트 Godot UID |
+| `tools/tests/V131CombatFeelFinalTest.gd` | 강도/설정/묶기/우선순위/접촉/동시 번쩍임40검사 |
+| `tools/tests/V131CombatFeelFinalTest.gd.uid` | 직접 검사 스크립트 Godot UID |
+| `tools/tests/V131CombatFeelFinalTest.tscn` | 직접 검사 진입 씬 |
 | `docs/handoff/V131_COMBAT_FEEL_FINAL_2026-10-20.md` | 최종 통합 인계 |
 | `docs/handoff/V131_COMBAT_FEEL_FINAL_EVIDENCE_2026-10-21.json` | 수치·전체 down 목록·코드 SHA·검증 요약 |
 | `docs/handoff/CURRENT.md` | 다음 세션 진입점 |
@@ -110,7 +110,7 @@ Godot4.6.3·RTX3060Ti·1920×1080 렌더(창900×506)·x1. frame_post_draw 간�
 | Python compile·공백 |PASS|`python -m py_compile tools/run_v131_final.py`, `git diff --check`|
 | `ValidateRepositoryPolicy.ps1 -BaseRef main -HeadRef codex/v131` |최종 실행 후 아래 기록 갱신|`repository-policy.log`|
 
-정책 결과: 실행 대기. 전체 회귀·전체 플레이·별도 전체 검수 에이전트는 NOT_REQUESTED다. 읽기 전용 조사 에이전트1명은 기존 타이밍과0134 근거만 조사했다.
+정책 결과: 첫 실행은 Review range에 main 자체를 기입해 실패했다. 검사기 규칙에 맞게 main과 Reviewed SHA의 공통 조상 f048a2b2로 정정했으며 제품/정책 도구는 수정하지 않았다. 최종 재실행 대기. 전체 회귀·전체 플레이·별도 전체 검수 에이전트는 NOT_REQUESTED다. 읽기 전용 조사 에이전트1명은 기존 타이밍과0134 근거만 조사했다.
 
 ### 초기 실패·보정 기록
 
@@ -126,7 +126,7 @@ Godot4.6.3·RTX3060Ti·1920×1080 렌더(창900×506)·x1. frame_post_draw 간�
 
 - Review task ID: NOT_REQUESTED
 - Reviewed SHA: 584b395c52b258bf86683a75d4562d1c433ddee3
-- Review range: d0e9436ff030ac2b3df330d0f4b9e6cdd0532b67..584b395c52b258bf86683a75d4562d1c433ddee3
+- Review range: f048a2b2c870b30c878d56ffab7061e1bb0cd9e5..584b395c52b258bf86683a75d4562d1c433ddee3
 - Remaining P1/P2: N/A
 - Final review result: TARGETED_PASS
 

@@ -573,5 +573,6 @@
   "new_graphics": false,
   "push": false,
   "steam_operations": false,
-  "user_save_writes": false
+  "user_save_writes": false,
+  "review_range_base": "f048a2b2c870b30c878d56ffab7061e1bb0cd9e5"
 }
