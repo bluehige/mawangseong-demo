@@ -7,7 +7,7 @@
   "reviewed_sha": "584b395c52b258bf86683a75d4562d1c433ddee3",
   "baseline_sha": "f048a2b2c870b30c878d56ffab7061e1bb0cd9e5",
   "policy_base_sha": "d0e9436ff030ac2b3df330d0f4b9e6cdd0532b67",
-  "policy": "PENDING",
+  "policy": "PASS",
   "code_files": [
     "scripts/combat/V131CombatEffects.gd",
     "scripts/combat/V131CombatFeel.gd",
@@ -574,5 +574,12 @@
   "push": false,
   "steam_operations": false,
   "user_save_writes": false,
-  "review_range_base": "f048a2b2c870b30c878d56ffab7061e1bb0cd9e5"
+  "review_range_base": "f048a2b2c870b30c878d56ffab7061e1bb0cd9e5",
+  "policy_exit": 0,
+  "policy_checked_head": "79efc95041919a663309ed7d9d52a59ced082ee0",
+  "policy_base_ref": "main",
+  "policy_final_files": 2871,
+  "policy_commits_inspected": 112,
+  "provenance_errors": 0,
+  "godot_processes_at_finish": 0
 }

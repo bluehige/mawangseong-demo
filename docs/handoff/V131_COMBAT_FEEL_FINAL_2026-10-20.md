@@ -108,9 +108,9 @@ Godot4.6.3·RTX3060Ti·1920×1080 렌더(창900×506)·x1. frame_post_draw 간�
 | 최종 root editor import |exit0·오류/경고0|`final-root-import.json`|
 | Windows release export·실제 EXE |정상 종료0·최종 오류/경고0|`export-*.json`, `exe-*.json`|
 | Python compile·공백 |PASS|`python -m py_compile tools/run_v131_final.py`, `git diff --check`|
-| `ValidateRepositoryPolicy.ps1 -BaseRef main -HeadRef codex/v131` |최종 실행 후 아래 기록 갱신|`repository-policy.log`|
+| `ValidateRepositoryPolicy.ps1 -BaseRef main -HeadRef codex/v131` |**PASS/exit0·출처 오류0·2871파일/112커밋**|`repository-policy.log`|
 
-정책 결과: 첫 실행은 Review range에 main 자체를 기입해 실패했다. 검사기 규칙에 맞게 main과 Reviewed SHA의 공통 조상 f048a2b2로 정정했으며 제품/정책 도구는 수정하지 않았다. 최종 재실행 대기. 전체 회귀·전체 플레이·별도 전체 검수 에이전트는 NOT_REQUESTED다. 읽기 전용 조사 에이전트1명은 기존 타이밍과0134 근거만 조사했다.
+정책 결과: 첫 실행은 Review range에 main 자체를 기입해 실패했다. 검사기 규칙에 맞게 main과 Reviewed SHA의 공통 조상 f048a2b2로 정정했으며 제품/정책 도구는 수정하지 않았다. 재실행 **PASS/exit0**(2871파일·112커밋·출처 오류0), 검사 HEAD `79efc95041919a663309ed7d9d52a59ced082ee0`. 이후에도 제품 변경은 없고 인계 문서만 변경했다. 전체 회귀·전체 플레이·별도 전체 검수 에이전트는 NOT_REQUESTED다. 읽기 전용 조사 에이전트1명은 기존 타이밍과0134 근거만 조사했다.
 
 ### 초기 실패·보정 기록
 
@@ -146,4 +146,4 @@ Godot4.6.3·RTX3060Ti·1920×1080 렌더(창900×506)·x1. frame_post_draw 간�
 
 ## 8. 남은 일·최종 상태
 
-**사용자 확인 대기.** GIF의 강도·숫자 묶음·밀집 가독성 취향을 확인한다. 이후 헤드가0135를 명시 투입한다. 공개 배포/Steam/태그/다음 작업은 자동 시작하지 않는다. 저장소 정책 실행 결과를 아래와 CURRENT에 반영한 뒤 문서만 커밋한다. 종료 시 Godot/EXE0개, 기존 surface UID 외 미커밋 작업 없음으로 확인한다.
+**사용자 확인 대기.** GIF의 강도·숫자 묶음·밀집 가독성 취향을 확인한다. 이후 헤드가0135를 명시 투입한다. 공개 배포/Steam/태그/다음 작업은 자동 시작하지 않는다. 저장소 정책 PASS를 인계와 CURRENT에 반영하고 문서만 커밋한다. 종료 시 Godot/EXE0개, 기존 surface UID 외 미커밋 작업 없음으로 확인한다.
