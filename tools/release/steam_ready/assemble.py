@@ -1,4 +1,4 @@
-"""Assemble an already exported v1.3.0 payload; never call Steam or access user saves."""
+"""Assemble an already exported payload; never call Steam or access user saves."""
 import argparse
 import csv
 import hashlib
@@ -72,9 +72,11 @@ def catalog_check(root):
 
 def assemble(args):
     root, ready = args.source.resolve(), args.ready.resolve()
+    version = args.version
+    pe = version + '.0'
     sha = subprocess.check_output(['git','rev-parse','HEAD'],cwd=REPO,text=True).strip()
     assert (root/'project.godot').is_file()
-    assert 'config/version="1.3.0"' in (root/'project.godot').read_text(encoding='utf-8')
+    assert ('config/version="'+version+'"') in (root/'project.godot').read_text(encoding='utf-8')
     ready.mkdir(parents=True, exist_ok=True)
     content, evidence = ready/'Content', ready/'Evidence'
     evidence.mkdir(exist_ok=True)
@@ -88,9 +90,13 @@ def assemble(args):
     shutil.copy2(root/'legal/THIRD_PARTY_NOTICES.txt',content/'THIRD_PARTY_NOTICES.txt')
     for name in ('VerifyContent.py','Upload.py','Upload_1.3.0.cmd','START_HERE_KO.md',
                  'PATCH_NOTES_KO.txt','PATCH_NOTES_EN.txt','PATCH_NOTES_ZH_CN.txt'):
-        shutil.copy2(TEMPLATES/name, ready/name)
-    desc = 'v1.3.0 - ' + sha[:12]
-    identity = dict(version='1.3.0',source_commit=sha,description=desc,steamcmd=str(args.steamcmd))
+        source = TEMPLATES/'v131'/name if version == '1.3.1' and (TEMPLATES/'v131'/name).is_file() else TEMPLATES/name
+        target = ready/name.replace('1.3.0', version)
+        # Verifier supports both versions; other templates use versioned filenames.
+        text = source.read_text(encoding='utf-8')
+        write(target, text if name == 'VerifyContent.py' else text.replace('1.3.0', version))
+    desc = 'v'+version+' - ' + sha[:12]
+    identity = dict(version=version,source_commit=sha,description=desc,steamcmd=str(args.steamcmd))
     write(ready/'Scripts/package_identity.json',json.dumps(identity,indent=2)+'\n')
     # Resolve content relative to the VDF. BuildOutput is absolute to avoid cwd ambiguity.
     vdf = '''"AppBuild"
@@ -155,9 +161,9 @@ def assemble(args):
         dlls[name] = digest_expected
     artifacts = [dict(path=p.relative_to(content).as_posix(),bytes=p.stat().st_size,sha256=digest(p),sha1=digest(p,'sha1'))
                  for p in sorted(content.rglob('*')) if p.is_file() and p.name != 'steam-build-manifest.json']
-    manifest = dict(version='1.3.0',source_commit=sha,branch='codex/v130r-defense-layout',export_preset='Windows Steam',
+    manifest = dict(version=version,source_commit=sha,branch=subprocess.check_output(['git','branch','--show-current'],cwd=root,text=True).strip(),export_preset='Windows Steam',
         godot='4.6.3.stable.official.7d41c59c4',steam_enabled=True,test_steam_block=False,
-        app_id=5267750,depot_id=5267751,pe_version='1.3.0.0',vendor_dll_sha256=dlls,artifacts=artifacts)
+        app_id=5267750,depot_id=5267751,pe_version=pe,vendor_dll_sha256=dlls,artifacts=artifacts)
     write(content/'steam-build-manifest.json',json.dumps(manifest,indent=2)+'\n')
     subprocess.run([sys.executable,str(ready/'VerifyContent.py')],check=True)
     spec = importlib.util.spec_from_file_location('pck_audit',REPO/'tools/release/validate_steam_release.py')
@@ -169,7 +175,7 @@ def assemble(args):
     assert any(p.endswith('data/v130r/achievements/achievements.json') for p in paths)
     assert any(p.endswith('data/v130r/achievements/runtime_rules.json') for p in paths)
     write(evidence/'pck-paths.json',json.dumps(paths,indent=2))
-    zip_path = ready/('MawangCastle-v1.3.0-SteamContent-'+sha[:12]+'.zip')
+    zip_path = ready/('MawangCastle-v'+version+'-SteamContent-'+sha[:12]+'.zip')
     with zipfile.ZipFile(zip_path,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as archive:
         for file in sorted(content.rglob('*')):
             if file.is_file(): archive.write(file,file.relative_to(content).as_posix())
@@ -203,13 +209,14 @@ Notes: `{desc}`
 
 공식 근거: https://partner.steamgames.com/doc/sdk/uploading , https://partner.steamgames.com/doc/sdk/updating/partial_depot (후자는 부분 갱신 문서이므로 Standard 전체 업로드 UI의 근거로 확대하지 않음). 확인일2026-10-19.
 '''
-    write(ready/'HTTP_UPLOAD_1.3.0_KO.md',http)
+    write(ready/('HTTP_UPLOAD_'+version+'_KO.md'),http.replace('1.3.0',version))
     print('READY PACKAGE:',ready,'\nSOURCE:',sha,'\nZIP:',zip_path.name)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source',type=Path,required=True)
+    parser.add_argument('--version', choices=['1.3.0','1.3.1'], default='1.3.0')
     parser.add_argument('--ready',type=Path,required=True)
     parser.add_argument('--steamcmd',type=Path,required=True)
     parser.add_argument('--godot-copyright',type=Path,required=True)

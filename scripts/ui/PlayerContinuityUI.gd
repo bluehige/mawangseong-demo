@@ -15,7 +15,7 @@ var promotion_notice_remaining := 0.0
 var support_notice_remaining:=0.0
 var support_notice_deadline:=0.0
 var prototype_ambush_enabled := false
-const UPDATE_ID := "1.3.0"
+const UPDATE_ID := "1.3.1"
 
 func setup(value: Node) -> void:
 	root = value
@@ -293,7 +293,7 @@ func show_update() -> void:
 	update_open = true
 	var version := str(ProjectSettings.get_setting("application/config/version", ""))
 	var panel := modal("UpdateNotesOverlay", localized("업데이트 내역 · ", "Update notes · ", "更新记录 · ") + version)
-	var notes := localized("• 건물을 자유롭게 배치·회전하고 길을 자동으로 연결합니다.\n\n• 성장에 따라 1층 부지가 확장됩니다. 장식은 표시 평가에만 반영되며 전투 능력을 바꾸지 않습니다.\n\n• 소마왕성 승격은 금화 720·악명 720의 보유 조건입니다. 심사 시 차감하지 않습니다.\n\n• 관리·관전 카메라와 미니맵, 주요 화면을 새롭게 정리했습니다.\n\n• 의회 방어 목표를 1층 확장 구역으로 옮기고 기존 저장의 이관을 연결했습니다.", "• Place and rotate buildings freely. Roads connect automatically.\n\n• Growth expands first-floor grounds. Decorations affect appraisal only.\n\n• Castle review: hold 720 gold and 720 Infamy. No resources are spent.\n\n• Refreshed screens, cameras, unit tracking and minimap controls.\n\n• Council defense uses first-floor expansion areas. Older saves can migrate.", "• 自由放置、旋转建筑，自动连接道路。\n\n• 城堡成长会扩展一层地块。装饰仅影响显示评价，不改变战斗能力。\n\n• 小魔王城晋级审查要求持有720金币和720恶名，审查时均不扣除。\n\n• 更新主要界面、管理与观战镜头及小地图。\n\n• 议会防守目标移至一层扩展区域，并接入旧存档迁移。")
+	var notes := localized("• 새 게임에서 쉬움·보통·어려움을 선택합니다. 이전 저장은 보통으로 이어집니다.\n\n• 적 웨이브와 추천 배치를 조정했습니다. DAY29는 전투 없는 준비일입니다.\n\n• 타격감, 유닛 1.4배 표시, 스프라이트 54종과 푸딩의 색을 다듬었습니다.\n\n• 패널·탭·튜토리얼 강조와 투명 초상을 개선했습니다.\n\n• 3언어 대사를 다듬고 대화 넘김·숨은 전투 UI 갱신을 최적화했습니다.", "• Choose Easy, Normal or Hard for a new campaign. Older saves use Normal.\n\n• Adjusted waves and recommended placement. DAY29 has no battle.\n\n• Refined impacts, 1.4x unit size, 54 sprite sets and Pudding colors.\n\n• Improved panels, tabs, tutorial highlights and transparent portraits.\n\n• Polished three-language dialogue and reduced dialogue and hidden UI updates.", "• 新周目可选简单、普通或困难，旧存档默认普通难度。\n\n• 调整敌方波次与推荐部署，第29天仍为无战斗的准备日。\n\n• 优化打击感、1.4倍单位显示、54套精灵图及布丁配色。\n\n• 改善面板、标签、教程高亮和透明立绘。\n\n• 润色三种语言的对白，优化对白推进与隐藏战斗界面刷新。")
 	root.hud.label(panel, notes, Vector2(64, 132), Vector2(1072, 500), 26, Color("#eee1d2"), HORIZONTAL_ALIGNMENT_LEFT, "UpdateNotesText", "body", VERTICAL_ALIGNMENT_TOP, TextServer.AUTOWRAP_WORD_SMART, 16)
 	root.hud.button(panel, localized("확인", "OK", "确定"), Rect2(340, 680, 520, 60), Callable(self, "acknowledge_update"), 24, "UpdateNotesConfirm")
 

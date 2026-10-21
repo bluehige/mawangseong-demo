@@ -1,0 +1,13 @@
+1.3.1 — Difficulty Selection and Combat & UI Improvements
+
+- Choose Easy, Normal, or Hard when starting a new campaign. Difficulty stays fixed for that campaign and appears in Settings and the pause menu. Older saves continue on Normal.
+- Adjusted enemy wave composition, counts, intervals, and recommended defense placement. DAY 29 remains a preparation day with no battle.
+- Refined impact timing and combat effects. Allied and enemy units now appear 1.4 times larger for clearer combat.
+- Redrew 54 sprite sets and refined the combat color palette, including Pudding's saturation and character colors.
+- Polished dialogue in Korean, English, and Simplified Chinese, and reduced screen update delays when advancing dialogue.
+- Resized panels and tooltips with excessive empty space, enlarged the Build, Monster Placement, and Battle tabs, and added a glow to tutorial action buttons.
+- Replaced opaque portrait backgrounds with transparent assets and refined portrait layout.
+- The battle button now displays guidance when specialization is required on DAY 2–3.
+- Reduced unnecessary visual updates for hidden combat UI. Existing save compatibility and the API names for 100 achievements and 20 stats are preserved.
+
+Frontline Chronicles and Demon Council remain included in the base game.

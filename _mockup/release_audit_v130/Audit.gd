@@ -79,6 +79,8 @@ func new_game() -> void:
 	await press("TitleStartButton")
 	await capture("menu")
 	await press("CampaignNewGameButton")
+	await press("Difficulty_normal")
+	await press("DifficultyStartButton")
 	await capture("prologue")
 	for i in 7: await press("PrologueNext")
 	await press("NamingNext"); await press("NamingNext")

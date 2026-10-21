@@ -28,7 +28,7 @@ func run() -> void:
 	game._set_screen(Constants.SCREEN_TITLE)
 	await settle()
 	expect(not game.continuity.update_open, "acknowledged build does not pop up again")
-	expect(game.ui_layer.find_child("InstalledVersionLabel", true, false).text.contains("1.3.0"), "title actual installed version")
+	expect(game.ui_layer.find_child("InstalledVersionLabel", true, false).text.contains(str(ProjectSettings.get_setting("application/config/version"))), "title actual installed version")
 	await click(game.ui_layer.find_child("TitleUpdateNotesButton", true, false))
 	expect(game.continuity.update_open, "title reopens update notes")
 	await capture("update_notes")
