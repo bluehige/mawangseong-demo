@@ -28,6 +28,31 @@ func run() -> void:
 	b.update_enemy_path(ordinary)
 	expect(ordinary.tactical_state==Constants.UNIT_STATE_MOVE_TO_TARGET,"ordinary enemy pursues guard instead of throne")
 	ordinary.down=true
+	# A ranged defender's 90px reach is not the enemy's 80px response radius.
+	defender.attack_range=90
+	ordinary.down=false; ordinary.position=origin+Vector2(85,0)
+	expect(b.enemy_engagement_target(ordinary)==null,"85px frog-range contact is outside ordinary response range")
+	ordinary.position=origin+Vector2(70,0)
+	expect(b.enemy_engagement_target(ordinary)==defender,"70px frog-range contact triggers ordinary engagement")
+	var outside_start := origin+Vector2(100,85)
+	ordinary.position=origin+Vector2(-100,85)
+	b.block_enemy_step(ordinary,outside_start)
+	expect(ordinary.position==origin+Vector2(-100,85),"ranged-only route does not collide with a 32px body")
+	ordinary.position=origin-Vector2(100,0)
+	b.block_enemy_step(ordinary,origin+Vector2(100,0))
+	expect(ordinary.position.x>=origin.x+b.BODY_BLOCK_RADIUS-.1,"ordinary fast step cannot tunnel through ranged defender body")
+	var sample := {"passed":true,"engaged":false,"defender_attacks":0,"swept_min_distance":85.0,"min_distance":85.0,"response_radius":80.0,"objective":false}
+	var sampler = preload("res://tools/tests/V130RB04FastController.gd")
+	expect(sampler.contact_class(sample)=="ranged_only_pass","frog 85px contact is classified separately from unanswered engagement")
+	sample.defender_attacks=1
+	expect(sampler.contact_class(sample)=="ranged_only_pass","defender firing does not enlarge the enemy response range")
+	sample.min_distance=70.0; sample.swept_min_distance=70.0
+	expect(sampler.contact_class(sample)=="unanswered_engagement_pass","defender firing cannot hide an unanswered eligible contact")
+	sample.engaged_other=true
+	expect(sampler.contact_class(sample)=="engaging_other_defender","enemy already fighting another guard is observed separately")
+	sample.defender_attacks=0; sample.swept_min_distance=20.0
+	expect(sampler.contact_class(sample)=="body_tunnel","swept body violation remains a failure category")
+	ordinary.down=true
 	for id in ["thief","engineer"]:
 		b.spawn_enemy(id,{"objective_priority":1.0,"attack_throne":true})
 		var enemy: Node=game.enemy_units[-1]

@@ -259,7 +259,7 @@ func persist() -> Error:
 	return error
 
 func auto_place() -> void:
-	close_info(); assignments = Model.auto_place(view.placement,members,unlocked(),food_income); refresh()
+	close_info(); assignments = Model.recommend(view.placement,members,unlocked(),food_income,view.root.monster_roster); refresh()
 
 func clear_all() -> void:
 	close_info(); assignments.clear(); refresh()

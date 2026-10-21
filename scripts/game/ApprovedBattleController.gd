@@ -941,7 +941,7 @@ func finish_combat(win: bool, reason: String) -> void:
 	running = false
 	set_pause_state(true,false)
 	spec_effects.refund_tolls()
-	last_result = {"win":win,"reason":reason,"duration":root.combat_time,"spawned":root.spawned_count,"trap_hits":trap_events.size(),"skills":skill_events.size(),"gold_stolen":root.treasure_gold_stolen_this_battle}
+	last_result = {"win":win,"reason":reason,"duration":root.combat_time,"spawned":root.spawned_count,"trap_hits":trap_events.size(),"skills":skill_events.size(),"gold_stolen":root.treasure_gold_stolen_this_battle,"combat_end_hp":GameState.demon_lord_hp,"combat_max_hp":GameState.demon_lord_max_hp}
 	# Restore the campaign graph before existing result/settlement services run.
 	# All campaign save flags remain disabled by the isolated preview entry.
 	root.graph = original_graph; root.rooms = original_rooms

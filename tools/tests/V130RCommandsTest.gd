@@ -16,6 +16,9 @@ func run() -> void:
 	stack_days="5,15,27,30"; stack_seeds="130401,130402,130403"
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("label="): label=arg.get_slice("=",1)
+		if arg.begins_with("sample_source="): stack_source=arg.get_slice("=",1)
+		if arg.begins_with("sample_days="): stack_days=arg.get_slice("=",1)
+		if arg.begins_with("seeds="): stack_seeds=arg.get_slice("=",1)
 		if arg=="unit=true": unit_only=true
 		if arg=="capture=true": capture_mode=true
 	expect(OS.get_user_data_dir().replace("\\","/").contains("v130r_commands"),"isolated command test profile")
@@ -89,6 +92,7 @@ func battle_day() -> Dictionary:
 		return {}
 	var hp_start := GameState.demon_lord_hp
 	var max_hp_start := GameState.demon_lord_max_hp
+	var battle_view := view()
 	var assignments: Dictionary=view().monster_ui.assignments.duplicate(true)
 	command_events=[]
 	var steps := 0
@@ -141,6 +145,10 @@ func battle_day() -> Dictionary:
 		var coverage := {"seed":run_seed,"day":GameState.day,"status":status,"orders":command_events.size()}
 		command_coverage.append(coverage); result.command_coverage=coverage
 		if held: expect(command_events.size()==2,"triggered crisis records both issued orders")
+	var settle_started := Time.get_ticks_msec()
+	while is_instance_valid(battle_view) and battle_view.finish_pending and Time.get_ticks_msec()-settle_started<10000:
+		await get_tree().create_timer(.01).timeout
+	expect(not is_instance_valid(battle_view) or not battle_view.finish_pending,"command replay waits for deferred result")
 	await frames(5); await drain(); await frames(2)
 	return result
 

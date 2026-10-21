@@ -6,7 +6,7 @@ var elapsed: float = 0.0
 var next_index: int = 0
 var total_to_spawn: int = 0
 
-func setup(day: int, waves: Dictionary, defense_modifiers: Dictionary = {}) -> void:
+func setup(day: int, waves: Dictionary, defense_modifiers: Dictionary = {}, difficulty_scales: Dictionary = {}) -> void:
 	schedule.clear()
 	elapsed = 0.0
 	next_index = 0
@@ -31,6 +31,7 @@ func setup(day: int, waves: Dictionary, defense_modifiers: Dictionary = {}) -> v
 					modified_entry["hp_scale"] = float(modified_entry.get("hp_scale", 1.0)) * multiplier
 					modified_entry["atk_scale"] = float(modified_entry.get("atk_scale", 1.0)) * multiplier
 				modified_entry["spawn_delay"] = float(modified_entry.get("spawn_delay", 0.0)) + maxf(0.0, float(first_modifier.get("first_wave_spawn_delay_bonus", 0.0)))
+		modified_entry = entry_for_difficulty(modified_entry, difficulty_scales)
 		for i in range(int(modified_entry.get("count", 1))):
 			var scheduled_entry: Dictionary = entry.duplicate(true)
 			scheduled_entry.merge(modified_entry, true)
@@ -39,6 +40,28 @@ func setup(day: int, waves: Dictionary, defense_modifiers: Dictionary = {}) -> v
 			schedule.append(scheduled_entry)
 	total_to_spawn = schedule.size()
 	schedule.sort_custom(func(a, b): return float(a["time"]) < float(b["time"]))
+
+static func entry_for_difficulty(entry: Dictionary, scales: Dictionary) -> Dictionary:
+	# One boundary for 0136. Empty/neutral scales preserve the normal baseline.
+	# Restoring a prepared schedule bypasses this boundary, avoiding double scaling.
+	var result := entry.duplicate(true)
+	var count_scale := maxf(0,float(scales.get("count",1.0)))
+	if count_scale!=1.0:
+		var count := int(result.get("count",1))
+		result.count=maxi(1,roundi(count*count_scale)) if count>0 and count_scale>0 else 0
+	var interval_scale := maxf(.01,float(scales.get("interval",1.0)))
+	if interval_scale!=1.0: result.spawn_interval=maxf(.1,float(result.get("spawn_interval",1.2))*interval_scale)
+	for pair in [["hp","hp_scale"],["attack","atk_scale"]]:
+		var multiplier := maxf(0,float(scales.get(pair[0],1.0)))
+		if multiplier!=1.0: result[pair[1]]=float(result.get(pair[1],1.0))*multiplier
+	if result.has("grade_routes") and (float(scales.get("hp",1.0))!=1.0 or float(scales.get("attack",1.0))!=1.0):
+		for grade in result.grade_routes:
+			# Route-only overrides must keep inheriting the scaled base stats.
+			# Adding a default here would shadow that base with an unrelated 1x.
+			for pair in [["hp","hp_scale"],["attack","atk_scale"]]:
+				if result.grade_routes[grade].has(pair[1]):
+					result.grade_routes[grade][pair[1]]=float(result.grade_routes[grade][pair[1]])*maxf(0,float(scales.get(pair[0],1.0)))
+	return result
 
 
 func setup_from_schedule(source: Array) -> void:

@@ -26,10 +26,12 @@ def junction(destination, source):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('phase', choices=['unit', 'export', 'exe'])
+    parser.add_argument('--label', default='')
     args = parser.parse_args()
     assert not engines(), engines()
     phase = args.phase
-    folder = OUT / phase
+    assert not args.label or re.fullmatch(r'[a-zA-Z0-9_-]+', args.label)
+    folder = OUT / (phase + ('_' + args.label if args.label else ''))
     folder.mkdir(parents=True, exist_ok=True)
     env = os.environ.copy()
     env.update(APPDATA=str(folder/'appdata'), LOCALAPPDATA=str(folder/'localappdata'),
@@ -65,12 +67,20 @@ def main():
         selection=json.loads((OUT/'selection.json').read_text(encoding='utf-8'))
         checkpoint_label=selection['label']
         assert re.fullmatch(r'[a-zA-Z0-9_-]+',checkpoint_label)
-        for day in [1, 5]:
-            source = OUT/checkpoint_label/'checkpoints'/f'130401_{day}.json'
+        sample_seed=int(selection.get('seed',130401))
+        sample_days=selection.get('days',[1,5])
+        assert len(sample_days)==2 and all(isinstance(day,int) and 1<=day<=30 and day!=29 for day in sample_days)
+        checkpoint_hashes={}
+        for day in sample_days:
+            source = OUT/checkpoint_label/'checkpoints'/f'{sample_seed}_{day}.json'
             assert source.exists(), 'Actual selected campaign must have reached the visual sample date'
             target = project/'data/test_engage'/source.name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, target)
+            checkpoint_hashes[str(day)]=hashlib.sha256(source.read_bytes()).hexdigest()
+        (project/'data/test_engage/selection.json').write_text(json.dumps({
+            'seed':sample_seed,'days':sample_days,'source':selection.get('source',checkpoint_label),
+            'checkpoint_sha256':checkpoint_hashes}),encoding='utf-8')
         config = project/'project.godot'
         text = config.read_text(encoding='utf-8-sig')
         # This diagnostic binary stays isolated even if opened without the runner.
@@ -112,7 +122,9 @@ def main():
                             for p in (OUT/'exe').glob('*') if p.is_file()}
         summary['checkpoint_source']=checkpoint_label
         inputs=['scripts/game/ApprovedBattleController.gd','scripts/units/ApprovedBattleUnit.gd',
-                'scripts/game/GameRoot.gd','data/waves.json','data/v122/dual_front_day01_05_waves.json']
+                'scripts/game/GameRoot.gd','scripts/combat/WaveManager.gd',
+                'scripts/map_builder/ApprovedMonsterPlacement.gd','scripts/map_builder/ApprovedMonsterPlacementUI.gd',
+                'data/waves.json','data/v122/dual_front_day01_05_waves.json']
         summary['source_hashes']={p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in inputs}
         summary['export_source_matches_workspace']=all(
             hashlib.sha256((project/p).read_bytes()).hexdigest()==digest
