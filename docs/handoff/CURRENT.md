@@ -1,3 +1,13 @@
+## 2026-10-22 Android 0170 현황 점검 / PARTIAL · 사용자 확인 대기
+
+[환경·키·APK/PCK·출시 점검표·0171~0174 추정](ANDROID_0170_STATUS_2026-10-22.md). 최신 `codex/v131`의 `61045eaf`에서 별도 `codex/v131-android2` 작업트리를 만들었다. **사용자10/22 10:13: 보통 DAY27 실패 시드 수용·추가 밸런스 조정 없음, Steam-1.3.1-Ready 완성본 수정 금지.** 이번 Android 조사에서는 패키지/제품을 변경하지 않았다.
+
+임시 사본 debug APK **796,266,544 bytes(759.38MiB)**, 비교 PCK **780,126,072 bytes(743.99MiB)** 생성 성공. API36/min24/arm64/debug 서명·CRC·ELF64/16KB 정렬·제외 경로 검사 통과. 기존 도구의 고정173개와 현재201개가 달라 모바일 unittest **2PASS/1FAIL**; 사본 빌드 프로세스에서만 실제201개를 적용했고 제품/테스트 수정0. SDK 라이선스 조회7/8 미수락·동의0, release keystore 미발견(새로 만들어야 함·사용자 결정), 기존 debug 키 위치/해시 보존. 과거 AAB는 무서명이며 install-time asset pack 구성 확인. 현재 AAB/실기기/화면비·터치·성능은 미검증이며 과거0063/0065 증거와 구분한다.
+
+0171~0174 초기7~13작업일 및 계정/등록비/키/테스트/스토어 사용자 항목을 인계했다. 코드/자산/저장/Steam 변경0, 설치·로그인·업로드·제출·push·태그·main0. Godot 직렬1/최종0, 직접 이미지0/15, Computer Use0·동급생 작업 간섭0. 실제 실패를 보존해 **PARTIAL/종료1**. **다음: 사용자 확인 대기. 0171 자동 시작 금지.** 아래는 이전 세션 기록이다.
+
+---
+
 ## 2026-10-22 V131 출시 점검·Steam 0137 / PARTIAL · 로컬 패키지 준비 · 사용자 확인 대기
 
 [최종 인계·실행 범위·제한](V131_STEAM_READY_2026-10-20.md). `codex/v131`, 세션기준`70dddaaa`, 제품/준비 도구`372522a052d04ba8dedf5ceac1b9b1b1cd2f98ca`. 버전1.3.1/PE1.3.1.0과3언어 패치노트·게임 내 안내를 갱신했다. 새 `release/Steam-1.3.1-Ready`의Content10파일·PCK5346항목·manifest·VerifyContent·Desc·Upload_1.3.1.cmd·안내·ZIP을 생성/대조했다. Steam 실행·로그인·업로드·Steamworks0, 기존Steam-1.3.0-Ready수정0.
