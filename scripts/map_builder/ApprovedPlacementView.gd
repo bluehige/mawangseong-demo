@@ -57,6 +57,11 @@ var battle
 var battle_ui: Node
 var finish_pending := false
 var battle_start_notice: Control
+var mobile_actions: HBoxContainer
+var mobile_cancel: Button
+var mobile_confirm: Button
+var mobile_rotate: Button
+var mobile_facing := "S"
 
 func setup(game: Node) -> void:
 	root = game; name = "ApprovedMapManagement"
@@ -153,6 +158,7 @@ func label_at(parent: Node, text: String, point: Vector2, font_size: int = 18, h
 	var label := preload("res://scripts/ui/ReadableTooltipLabel.gd").new(); label.text = LanguageSettings.ui_text(text); label.position = point
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.add_theme_font_override("font",TITLE_FONT if heading else BODY_FONT); label.add_theme_font_size_override("font_size",font_size)
+	if UISettings.is_mobile_input(): label.add_theme_font_size_override("font_size",roundi(font_size*1.35))
 	label.add_theme_color_override("font_color",Color("eee9d9"))
 	label.add_theme_color_override("font_shadow_color",Color.BLACK)
 	label.add_theme_constant_override("shadow_offset_x",1); label.add_theme_constant_override("shadow_offset_y",2)
@@ -164,6 +170,11 @@ func fit_label(label: Label, width: float, minimum_px: int = 10) -> void:
 	label.set_meta("hud_text_fit",true)
 	var font: Font=label.get_theme_font("font")
 	var px: int=label.get_theme_font_size("font_size")
+	if UISettings.is_mobile_input():
+		label.custom_minimum_size.x = width
+		label.size.x = width
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		return
 	while font.get_string_size(label.text,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x>width and px>minimum_px:
 		px-=1
 	label.add_theme_font_size_override("font_size",px)
@@ -220,6 +231,9 @@ func resize_workspace() -> void:
 
 func build_chrome() -> void:
 	ui_unit = ScreenLayout.unit(size); ui_rects = ScreenLayout.panels(size)
+	if UISettings.is_mobile_input():
+		ui_rects.build = Rect2(Vector2(320,850)*ui_unit,Vector2(1240,220)*ui_unit)
+		ui_rects.tools = Rect2(Vector2(1500,18)*ui_unit,Vector2(396,128)*ui_unit)
 	chrome = Control.new(); chrome.name = "MapControls"; chrome.scale = Vector2.ONE*ui_unit
 	chrome.z_as_relative = false; chrome.z_index = 4090
 	chrome.mouse_filter = Control.MOUSE_FILTER_IGNORE; add_child(chrome)
@@ -271,9 +285,9 @@ func build_chrome() -> void:
 						tab.accept_event())
 	var tools := panel_image(chrome,local_ui("tools"))
 	image_button(tools,"place_auto",Vector2(8,5),56,show_full,LanguageSettings.text("map.full_map_f"))
-	image_button(tools,"frame_selected",Vector2(72,5),56,show_default,LanguageSettings.text("map.starting_view_2"))
+	image_button(tools,"frame_selected",Vector2(136 if UISettings.is_mobile_input() else 72,5),56,show_default,LanguageSettings.text("map.starting_view_2"))
 	if bool(ProjectSettings.get_setting("debug/start_flow14",false)):
-		var menu_button := image_button(tools,"place_clear_all",Vector2(140,11),44,Callable(root,"_open_pause_menu"),LanguageSettings.text("map.game_menu"))
+		var menu_button := image_button(tools,"place_clear_all",Vector2(264 if UISettings.is_mobile_input() else 140,11),44,Callable(root,"_open_pause_menu"),LanguageSettings.text("map.game_menu"))
 		menu_button.texture_normal = preload("res://scripts/ui/kit/UIKitIcons.gd").get_icon("menu",64)
 	else: image_button(tools,"place_clear_all",Vector2(140,11),44,func(): get_tree().quit(),LanguageSettings.text("map.close_test_window"))
 	if bool(ProjectSettings.get_setting("debug/start_flow14",false)):
@@ -284,13 +298,13 @@ func build_chrome() -> void:
 		for i in actions.size():
 			var entry: Array = actions[i]
 			var button := Button.new(); button.name = "ApprovedCampaign_"+str(entry[0])
-			button.text = str(entry[1]); button.position = Vector2(24,132+i*48); button.size = Vector2(180,42)
+			button.text = str(entry[1]); button.position = Vector2(24,160+i*132 if UISettings.is_mobile_input() else 132+i*48); button.size = Vector2(180,128 if UISettings.is_mobile_input() else 42)
 			button.pressed.connect(open_campaign_action.bind(str(entry[0]))); chrome.add_child(button)
 			ui_rects["campaign_"+str(entry[0])] = Rect2(button.position*ui_unit,button.size*ui_unit)
 	var bar := panel_image(chrome,local_ui("build")); bar.name = "BuildBar"
 	var index := 0
 	for kind in ICONS:
-		var x: float = 20+index*120
+		var x: float = 20+index*(172 if UISettings.is_mobile_input() else 120)
 		var button := image_button(bar,ICONS[kind],Vector2(x+11,60),82,func(): pass,LanguageSettings.text(Placement.NAMES[kind]))
 		button.gui_input.connect(func(event):
 			if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and event.pressed:
@@ -298,9 +312,9 @@ func build_chrome() -> void:
 				pointer_down = true; press_position = button.get_global_rect().get_center(); click_armed = false
 				button.accept_event())
 		palette_buttons[kind] = button
-		var title := label_at(bar,LanguageSettings.text(Placement.NAMES[kind]),Vector2(x-2,139),15,true)
-		fit_label(title,112)
-		title.size.x = 112; title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		var title := label_at(bar,LanguageSettings.text(Placement.NAMES[kind]),Vector2(x-2,155 if UISettings.is_mobile_input() else 139),15,true)
+		fit_label(title,164 if UISettings.is_mobile_input() else 112)
+		title.size.x = 164 if UISettings.is_mobile_input() else 112; title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		var price: Dictionary = placement.catalog[kind].cost
 		costs[kind] = resource_line(bar,price,Vector2(x+(110-price.size()*56)/2,37),56)
 		index += 1
@@ -314,6 +328,51 @@ func build_chrome() -> void:
 	monster_ui.build_controls(hud,tabs,bar)
 	update_wallet()
 	update_battle_readiness()
+	if UISettings.is_mobile_input(): build_mobile_actions()
+
+func build_mobile_actions() -> void:
+	mobile_actions = HBoxContainer.new(); mobile_actions.name = "MobilePlacementActions"
+	mobile_actions.position = Vector2(360,710)
+	mobile_actions.add_theme_constant_override("separation",24)
+	chrome.add_child(mobile_actions)
+	for id in ["cancel","rotate","confirm"]:
+		var button := Button.new(); button.name = "Mobile"+id.capitalize()
+		button.custom_minimum_size = Vector2(160,128)
+		button.add_theme_font_override("font",BODY_FONT)
+		button.add_theme_font_size_override("font_size",27)
+		for state in ["normal","hover","pressed","disabled","focus"]:
+			var style := preload("res://scripts/ui/ObsidianStyleBox.gd").new()
+			style.texture = texture("res://assets/ui/uiux/obsidian_button.png"); style.button_shape = true
+			style.panel_texture = texture("res://assets/ui/uiux/obsidian_panel.png")
+			button.add_theme_stylebox_override(state,style)
+		button.text = root.continuity.localized("취소","Cancel","取消") if id=="cancel" else (root.continuity.localized("회전","Rotate","旋转") if id=="rotate" else root.continuity.localized("확정","Confirm","确认"))
+		mobile_actions.add_child(button)
+		if id=="cancel": mobile_cancel = button; button.pressed.connect(cancel_mobile_action)
+		elif id=="confirm": mobile_confirm = button; button.pressed.connect(commit_preview)
+		else: mobile_rotate = button; button.pressed.connect(rotate_mobile_preview)
+	mobile_actions.hide()
+
+func cancel_mobile_action() -> void:
+	if battle!=null:
+		battle_ui.pending_command = ""; battle_ui.refresh()
+	else:
+		monster_ui.cancel_drag(); monster_ui.close_info(); cancel_build(); clear_context()
+
+func _process(_delta: float) -> void:
+	if not UISettings.is_mobile_input() or not is_instance_valid(mobile_actions): return
+	var command_pending: bool = battle!=null and is_instance_valid(battle_ui) and battle_ui.pending_command!=""
+	mobile_actions.visible = build_kind!="" or monster_ui.drag_id!="" or command_pending
+	mobile_confirm.visible = build_kind!=""
+	mobile_confirm.disabled = not preview.get("ok",false)
+	mobile_rotate.visible = build_kind!="" and build_kind not in ["spikes","sticky"]
+	if mobile_actions.visible: ui_rects["mobile_actions"] = Rect2(mobile_actions.position*ui_unit,mobile_actions.size*ui_unit)
+	else: ui_rects.erase("mobile_actions")
+
+func rotate_mobile_preview() -> void:
+	mobile_facing = ["N","E","S","W"][(["N","E","S","W"].find(mobile_facing)+1)%4]
+	var cell := hover_cell
+	hover_cell = Vector2i(-999,-999)
+	update_preview(screen_cell(Vector2(cell+grab_offset)+Vector2(.5,.5)))
 
 func local_ui(key: String) -> Rect2:
 	var r: Rect2 = ui_rects[key]
@@ -457,6 +516,7 @@ func cell_at(point: Vector2) -> Vector2i:
 
 func begin_build(kind: String, moving: String = "") -> void:
 	clear_context(); build_kind = kind; moving_id = moving; hover_cell = Vector2i(-999,-999)
+	if UISettings.is_mobile_input(): mobile_facing = str(Placement.building(placement,moving).get("preferred","S"))
 	grab_offset = Vector2i.ZERO
 	sites_generation += 1
 	var generation := sites_generation
@@ -482,6 +542,10 @@ func update_preview(point: Vector2) -> void:
 	if cell==hover_cell: return
 	hover_cell = cell
 	preview = Placement.preview(placement,build_kind,cell,moving_id)
+	if UISettings.is_mobile_input() and preview.get("ok",false) and build_kind not in ["spikes","sticky"]:
+		var id := moving_id if moving_id!="" else build_kind+("_owned_" if placement.get("grade","") in ["D","C"] else "_")+str(preview.serial)
+		Placement.building(preview,id)["preferred"] = mobile_facing
+		preview = Placement.rebuild(preview)
 	for child in preview_layer.get_children(): child.free()
 	var valid: bool = preview.get("ok",false)
 	var tint := Color(.3,1,.65,.68) if valid else Color(1,.15,.16,.8)
@@ -733,6 +797,8 @@ func apply_action(next: Dictionary) -> bool:
 	return true
 
 func _input(event: InputEvent) -> void:
+	if UISettings.is_mobile_input() and (event is InputEventMouseButton or event is InputEventMouseMotion):
+		event = event.xformed_by(get_global_transform_with_canvas().affine_inverse())
 	if is_instance_valid(battle_start_notice):
 		if event is InputEventKey and event.pressed and event.keycode==KEY_ESCAPE:
 			close_battle_start_notice(); get_viewport().set_input_as_handled()
@@ -752,6 +818,9 @@ func _input(event: InputEvent) -> void:
 	if is_instance_valid(monster_ui) and monster_ui.input_event(event): return
 	if build_kind=="": return
 	if event is InputEventMouseMotion:
+		if UISettings.is_mobile_input():
+			for rect in ui_rects.values():
+				if rect.has_point(event.position): return
 		update_preview(event.position)
 		get_viewport().set_input_as_handled()
 	elif event is InputEventMouseButton:
@@ -765,7 +834,8 @@ func _input(event: InputEvent) -> void:
 		if event.pressed:
 			pointer_down = true; click_armed = true; press_position = event.position; update_preview(event.position)
 		elif not event.pressed:
-			if click_armed or event.position.distance_to(press_position)>8:
+			if UISettings.is_mobile_input(): update_preview(event.position)
+			elif click_armed or event.position.distance_to(press_position)>8:
 				update_preview(event.position); commit_preview()
 			pointer_down = false; click_armed = false
 		get_viewport().set_input_as_handled()
@@ -792,6 +862,9 @@ func _gui_input(event: InputEvent) -> void:
 	else: super._gui_input(event)
 
 func handle_key(event: InputEvent) -> bool:
+	if UISettings.is_mobile_input() and event is InputEventKey and event.pressed and event.keycode==KEY_ESCAPE:
+		if build_kind!="" or monster_ui.drag_id!="" or monster_ui.selected!="" or (battle!=null and battle_ui.pending_command!=""):
+			cancel_mobile_action(); return true
 	if is_instance_valid(battle_start_notice):
 		if event is InputEventKey and event.pressed and event.keycode==KEY_ESCAPE: close_battle_start_notice()
 		return event is InputEventKey and event.keycode not in [KEY_TAB,KEY_ENTER,KEY_SPACE]

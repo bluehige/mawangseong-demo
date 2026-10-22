@@ -22,9 +22,11 @@ var refresh_clock := 0.0
 func setup(owner_view: Control, controller) -> void:
 	view = owner_view; battle = controller
 	bar = view.panel_image(view.chrome,Rect2(590,956,740,100)); bar.name = "BattleCommandBar"
+	if UISettings.is_mobile_input(): bar.position = Vector2(340,920); bar.size = Vector2(1240,148)
 	for i in range(TACTICS.size()):
 		var id: String = TACTICS[i]
 		command_buttons[id] = button(bar,ART+"tactic_"+id+".png",Vector2(18+i*84,10),76,func(): choose_command(id),LanguageSettings.text(TITLES[i]))
+		if UISettings.is_mobile_input(): command_buttons[id].position = Vector2(36+i*132,28)
 		var timer: Label = view.label_at(command_buttons[id],"",Vector2(0,52),18,true)
 		timer.name = "CommandRemaining"; timer.size = Vector2(76,24)
 		timer.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -33,6 +35,7 @@ func setup(owner_view: Control, controller) -> void:
 	for i in range(4):
 		var id: String = ["pause","1","2","3"][i]
 		speed_buttons[id] = button(bar,ART+"speed_"+id+".png",Vector2(460+i*66,19),58,func(): choose_speed(id),LanguageSettings.text("map.paused") if i==0 else LanguageSettings.text("map.speed")+id)
+		if UISettings.is_mobile_input(): speed_buttons[id].position = Vector2(728+i*132,37)
 	battle_status = view.label_at(view.chrome,"",Vector2(24,130 if view.food_enabled() else 105),20,true)
 	health_status = view.label_at(view.chrome,"",Vector2(24,165 if view.food_enabled() else 140),18)
 	skills = Control.new(); skills.name = "SelectedMonsterSkills"; skills.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -40,6 +43,7 @@ func setup(owner_view: Control, controller) -> void:
 	for i in range(3):
 		view.monster_ui.tabs.get_child(i*3).modulate = Color(1.25,1.12,.75) if i==2 else Color(.45,.45,.5)
 	view.ui_rects.build = Rect2(Vector2(590,956)*view.ui_unit,Vector2(740,100)*view.ui_unit)
+	if UISettings.is_mobile_input(): view.ui_rects.build = Rect2(bar.position*view.ui_unit,bar.size*view.ui_unit)
 	view.ui_rects["battle_status"] = Rect2(Vector2(20,125 if view.food_enabled() else 100)*view.ui_unit,Vector2(490,85)*view.ui_unit)
 	battle.root._build_update3_duo_link_combat_hud()
 
@@ -70,9 +74,11 @@ func select_unit(unit: Node) -> void:
 	unit.set_selected(true); skills.show()
 	var slots: Array = battle.skill_slots_for(unit)
 	var panel: Control = view.panel_image(skills,Rect2(0,0,252,148 if bool(unit.get_meta("food_hungry",false)) else 98)); panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if UISettings.is_mobile_input(): panel.size = Vector2(548,230 if bool(unit.get_meta("food_hungry",false)) else 180)
 	view.label_at(panel,LanguageSettings.ui_text(unit.display_name)+" · HP %d/%d" % [unit.hp,unit.max_hp],Vector2(12,5),15,true).name = "SelectedVitals"
 	if bool(unit.get_meta("food_hungry",false)):
 		var hungry_text: Label = view.label_at(panel,LanguageSettings.text("map.hungry_atk_20_ncannot_heal_at_recovery_nests"),Vector2(12,99),16)
+		if UISettings.is_mobile_input(): hungry_text.position.y = 152
 		hungry_text.name = "HungryStatus"; hungry_text.modulate = Color(1,.65,.4)
 	var count := 0
 	for slot in range(slots.size()):
@@ -81,11 +87,15 @@ func select_unit(unit: Node) -> void:
 		if bool(definition.get("passive",false)): continue
 		var b := button(panel,str(definition.get("icon",ART+"skill_block.png")),Vector2(10+count*60,30),56,
 			func(): battle.request_unit_skill(unit,slot),str(definition.get("display_name",slots[slot])))
+		if UISettings.is_mobile_input(): b.position = Vector2(38+count*132,58)
 		b.set_meta("slot",slot); b.set_meta("skill_id",str(slots[slot])); skill_buttons.append(b); count += 1
 	direct_button = button(panel,ART+"skill_direct_control_v2.png",Vector2(10+count*60,30),56,func():
 		battle.direct_unit = null if battle.direct_unit==unit else unit
 		unit.stop_navigation(),
 		LanguageSettings.text("map.direct_control_right_click_a_road_to_move_click_again_for_auto_defense"))
+	if UISettings.is_mobile_input():
+		direct_button.position = Vector2(38+count*132,58)
+		direct_button.tooltip_text = view.root.continuity.localized("직접 조종: 도로를 터치해 이동합니다. 다시 누르면 자동 방어로 돌아갑니다.","Direct control: tap a road to move. Tap again for automatic defense.","直接操控：点击道路移动，再次点击恢复自动防御。")
 	position_skills()
 
 func position_skills() -> void:
@@ -93,11 +103,17 @@ func position_skills() -> void:
 	var point: Vector2 = view.world.to_global(selected.position)/view.ui_unit
 	var screen: Vector2 = view.size/view.ui_unit
 	var factor: float = view.camera_scale/view.ui_unit*Presentation.ui_scale(selected.unit_id)
+	if UISettings.is_mobile_input():
+		point = (view.world.position+selected.position*view.camera_scale)/view.ui_unit
+		factor = 1.0
 	skills.scale = Vector2.ONE*factor
 	# Follow the monster, and choose the side away from the nearest screen edge.
 	var x: float = point.x+42*factor if point.x+300*factor<screen.x else point.x-294*factor
 	x = clampf(x,8,maxf(8,screen.x-252*factor-8))
 	var y: float = clampf(point.y-116*factor,190,maxf(190,screen.y-220-148*factor))
+	if UISettings.is_mobile_input():
+		x = clampf(point.x+42 if point.x+590<screen.x else point.x-590,8,screen.x-556)
+		y = clampf(point.y-196,190,screen.y-430)
 	skills.position = Vector2(x,y)
 	var label: Label = skills.find_child("SelectedVitals",true,false)
 	if label!=null: label.text = LanguageSettings.ui_text(selected.display_name)+" · HP %d/%d" % [selected.hp,selected.max_hp]
@@ -108,6 +124,10 @@ func position_skills() -> void:
 func map_input(event: InputEvent) -> bool:
 	if not event is InputEventMouseButton or not event.pressed: return false
 	var point: Vector2 = view.world.to_local(event.position)
+	if UISettings.is_mobile_input(): point = (event.position-view.world.position)/view.camera_scale
+	if UISettings.is_mobile_input() and is_instance_valid(battle.direct_unit) and pending_command=="":
+		if battle.map.is_walkable(point): battle.move_unit_to_point(battle.direct_unit,point,true)
+		return true
 	if event.button_index==MOUSE_BUTTON_RIGHT and is_instance_valid(battle.direct_unit):
 		if battle.map.is_walkable(point): battle.move_unit_to_point(battle.direct_unit,point,true)
 		return true

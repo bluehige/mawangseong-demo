@@ -567,6 +567,10 @@ func _ready() -> void:
 	_refresh_campaign_save_status()
 	_set_screen(Constants.SCREEN_TITLE)
 	set_process_input(true)
+	if OS.get_name()=="Android" or OS.has_feature("mobile_touch_ui") or OS.get_cmdline_user_args().has("--mobile-touch-ui"):
+		var touch_ui := preload("res://scripts/core/MobileTouchUI.gd").new()
+		add_child(touch_ui)
+		touch_ui.setup(self)
 	if OS.has_feature("android"):
 		var lifecycle := preload("res://scripts/core/AndroidLifecycle.gd").new()
 		add_child(lifecycle)
@@ -4602,7 +4606,11 @@ func _on_ui_button_audio(button: BaseButton) -> void:
 		return
 	if bool(button.get_meta("ui_audio_silent", false)):
 		return
-	var lowered_text := str(button.text).to_lower()
+	var lowered_text: String
+	if UISettings.is_mobile_input() and not button is Button:
+		lowered_text = button.tooltip_text.to_lower()
+	else:
+		lowered_text = str(button.text).to_lower()
 	var action_id := "click"
 	var semantic_state := str(button.get_meta("ui_semantic_state", "default"))
 	var grade := str(button.get_meta("ui_button_grade", "legacy"))
@@ -4743,7 +4751,7 @@ func _refresh_touch_orientation_notice(viewport_size: Vector2 = Vector2.ZERO) ->
 		physical_size = Vector2(window_size.x, window_size.y)
 	if physical_size.x <= 0.0 or physical_size.y <= 0.0:
 		return
-	if physical_size.y <= physical_size.x and physical_size.x / physical_size.y >= 1.45:
+	if physical_size.y <= physical_size.x and (UISettings.is_mobile_input() or physical_size.x / physical_size.y >= 1.45):
 		return
 	var notice = hud.panel(Rect2(0, 0, 1920, 1080), Color("#050308fc"), Color("#00000000"), "", "flat")
 	notice.name = "TouchPortraitOrientationNotice"

@@ -296,6 +296,9 @@ func is_touch_ui() -> bool:
 		return true
 	return OS.get_cmdline_args().has(MOBILE_TOUCH_ARGUMENT) or OS.get_cmdline_user_args().has(MOBILE_TOUCH_ARGUMENT)
 
+func is_mobile_input() -> bool:
+	return OS.get_name()=="Android" or OS.has_feature("mobile_touch_ui") or OS.get_cmdline_user_args().has(MOBILE_TOUCH_ARGUMENT)
+
 func touch_font_size(value: int, minimum: int = 24) -> int:
 	return maxi(value, minimum) if is_touch_ui() else value
 

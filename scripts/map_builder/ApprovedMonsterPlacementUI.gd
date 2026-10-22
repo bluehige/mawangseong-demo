@@ -72,19 +72,30 @@ func build_controls(hud: Control, tab_parent: Control, bar: Control) -> void:
 	if view.food_enabled(): food_detail = view.label_at(view.chrome,"",Vector2(200,91),16)
 	var warning_text: Label = view.label_at(warning,LanguageSettings.text("map.hunger_risk"),Vector2(32,3),17,true)
 	warning_text.modulate = Color(1,.55,.4)
-	roster_panel = view.panel_image(view.chrome,Rect2(24,866,1560,204)); roster_panel.name = "MonsterRoster"
+	var mobile := UISettings.is_mobile_input()
+	roster_panel = view.panel_image(view.chrome,Rect2(24,820 if mobile else 866,1560,250 if mobile else 204)); roster_panel.name = "MonsterRoster"
 	count_label = view.label_at(roster_panel,"",Vector2(22,12),17,true)
 	view.label_at(roster_panel,LanguageSettings.text("map.drag_cards_to_glowing_posts_drop_to_swap_drag_out_to_remove"),Vector2(290,14),16)
 	var index := 0
+	var card_parent: Control = roster_panel
+	if mobile:
+		var scroll := ScrollContainer.new(); scroll.name = "MobileRosterScroll"
+		scroll.position = Vector2(16,54); scroll.size = Vector2(1280,188)
+		scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+		roster_panel.add_child(scroll)
+		card_parent = Control.new(); card_parent.custom_minimum_size = Vector2(members.size()*172,160)
+		scroll.add_child(card_parent)
 	for id in members:
 		var row: Dictionary = members[id]
-		var card: Control = view.panel_image(roster_panel,Rect2(18+(index%12)*115,44+(index/12)*73,111,69)); card.name = id
+		var rect := Rect2(index*172,0,160,156) if mobile else Rect2(18+(index%12)*115,44+(index/12)*73,111,69)
+		var card: Control = view.panel_image(card_parent,rect); card.name = id
 		view.art_at(card,portrait(id),Rect2(4,4,45,59))
-		view.art_at(card,view.KIT+role_icon(row)+"_64.png",Rect2(50,46,17,17))
-		view.fit_label(view.label_at(card,row.display_name,Vector2(50,3),14,true),57,9)
-		view.art_at(card,view.KIT+"food_64.png",Rect2(50,25,18,18))
-		view.label_at(card,str(row.upkeep),Vector2(70,25),15)
-		view.label_at(card,"Lv"+str(int(row.level)),Vector2(70,46),11)
+		view.art_at(card,view.KIT+role_icon(row)+"_64.png",Rect2(50,108 if mobile else 46,17,17))
+		view.fit_label(view.label_at(card,row.display_name,Vector2(50,3),14,true),106 if mobile else 57,9)
+		view.art_at(card,view.KIT+"food_64.png",Rect2(50,80 if mobile else 25,18,18))
+		view.label_at(card,str(row.upkeep),Vector2(70,80 if mobile else 25),15)
+		view.label_at(card,"Lv"+str(int(row.level)),Vector2(70,108 if mobile else 46),11)
 		card.gui_input.connect(func(event):
 			if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and event.pressed:
 				begin_drag(id,event.global_position); card.accept_event())
@@ -93,6 +104,9 @@ func build_controls(hud: Control, tab_parent: Control, bar: Control) -> void:
 	view.label_at(roster_panel,LanguageSettings.text("map.auto"),Vector2(1438,109),15)
 	view.image_button(roster_panel,"place_clear_all",Vector2(1490,43),56,clear_all,LanguageSettings.text("map.clear_all"))
 	view.label_at(roster_panel,LanguageSettings.text("map.clear_all"),Vector2(1488,109),14)
+	if mobile:
+		roster_panel.get_node("place_auto").position = Vector2(1320,86)
+		roster_panel.get_node("place_clear_all").position = Vector2(1452,86)
 	detail = Control.new(); detail.name = "MonsterAdjacentInfo"; detail.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	view.chrome.add_child(detail)
 	ghost = view.art_at(view.chrome,portrait(members.keys()[0]),Rect2(0,0,80,88)); ghost.name = "MonsterDragGhost"; ghost.modulate.a = .8; ghost.hide()
@@ -102,7 +116,8 @@ func set_mode(next: String) -> void:
 	cancel_drag(); close_info(); view.clear_context(); view.cancel_build(); mode = next
 	if not is_instance_valid(roster_panel): return
 	roster_panel.visible = mode=="place"; build_bar.visible = mode=="build"
-	view.ui_rects.build = Rect2(Vector2(24,866)*view.ui_unit,Vector2(1560,204)*view.ui_unit) if mode=="place" else Rect2(Vector2(522,900)*view.ui_unit,Vector2(876,170)*view.ui_unit)
+	if UISettings.is_mobile_input(): view.ui_rects.build = Rect2(Vector2(24,820)*view.ui_unit,Vector2(1560,250)*view.ui_unit) if mode=="place" else Rect2(Vector2(320,850)*view.ui_unit,Vector2(1240,220)*view.ui_unit)
+	else: view.ui_rects.build = Rect2(Vector2(24,866)*view.ui_unit,Vector2(1560,204)*view.ui_unit) if mode=="place" else Rect2(Vector2(522,900)*view.ui_unit,Vector2(876,170)*view.ui_unit)
 	for i in range(2): tabs.get_child(i*3).modulate = Color(1.25,1.12,.75) if i==int(mode=="place") else Color(.65,.65,.72)
 	refresh_cards(); render_sites()
 
