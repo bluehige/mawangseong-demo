@@ -166,6 +166,6 @@ aapt2는 템플릿의 `mipmap/themed_icon` anydpi-v26 참조 파일 부재 경�
 
 코드·데이터·스토리·밸런스·씬·그래픽/오디오·export_presets·프로젝트 설정 변경0. 이미지 생성/후처리/자산 연결 없음. 임시 스크립트4개·로그/JSON/CSV·APK/PCK/idsig·stage는 `tmp/android/`에만 있고 커밋 제외다. 새 작업트리는 처음 clean이며 기존 v131의 미추적 `assets/ui/kit/surface.gdshader.uid`는 그대로 보존했다.
 
-Godot는 import → APK → PCK를 직렬 실행, 각 실행 전0/후0이고 이 작업이 띄운 엔진은 최대1개였다. 종료 시0개. 동급생 폴더/프로세스 변경·종료0, Computer Use0. 사용자 저장은 읽거나 수정하지 않았고 게임 자체를 실행하지 않았다. Steam Ready 패키지 작업0, main/origin/main/기존Android브랜치 변경0, 원격 작업0.
+Godot는 import → APK → PCK를 직렬 실행, 각 실행 전0/후0이고 이 작업이 띄운 엔진은 최대1개였다. 종료 시 **이 작업 소유0개**. 문서 커밋 뒤 최종 확인에서는 다른 작업 Godot2개가 관측됐으며 그대로 유지했다. PC 전체0개를 만들기 위해 다른 작업을 종료하지 않는다. 동급생 폴더/프로세스 변경·종료0, Computer Use0. 사용자 저장은 읽거나 수정하지 않았고 게임 자체를 실행하지 않았다. Steam Ready 패키지 작업0, main/origin/main/기존Android브랜치 변경0, 원격 작업0.
 
 체크: 요청6항목 조사 및 산출물/크기 기록 완료, 실제 실패1개와 라이선스 제한 명시, 관련 체크 후 docs diff 확인·로컬 커밋. Android 출시 준비는 미완료이므로 **종료코드1 / PARTIAL / 사용자 확인 대기**로 인계한다.
