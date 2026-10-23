@@ -1,3 +1,11 @@
+## 2026-10-23 Android 0173 AAB·내부 테스트 준비 / PARTIAL · 사용자 확인 대기
+
+[도구·차단 근거·재개 명령·사용자 체크리스트](ANDROID_0173_AAB_2026-10-23.md). `codex/v131-android2`, 시작 `ce902e97`, 구현/검증 `e55056199a0990658a1fe3c44db8c14db27bd80a`. 0172h 최종 TARGETED_PASS/exit0 확인 후 사용자 지시로 진행했다. Android 프리셋을 Gradle/AAB·min24/target36·arm64·1.3.1/10301로 준비하고 업로드 키 경로/별칭만 설정했다. `_orchestra/ANDROID_서명키_만들기.bat`와 PS1 사본은 작성만 했으며 **미실행/키 생성0**. 사용자 숨김 입력·RSA4096/10000일·기존 파일 보호·DPAPI 저장·인증서 지문/백업 안내를 준비했다.
+
+빌드 스크립트는 무서명 export 뒤 DPAPI 비밀번호를 환경변수로만 전달해 jarsigner 서명·bundletool 분할/다운로드 크기·APK apksigner 확인으로 이어진다. **실제 선행 검사는 NDK29.0.14206865 부재로 exit3**. SDK/NDK 설치·라이선스 동의0, 독립 bundletool-all JAR도 준비 필요. **현재 AAB/분할 APK 미생성·서명 미실행·base500MB/다운로드 크기 미판정**이며 도구 구문/단위 통과를 AAB 성공으로 해석하지 않는다. 설치 템플릿의 install-time pack 구성은 확인했다. 신규 검사6/6·기존3+1 PASS, PS 구문·외부 사본 일치·인자 왕복 PASS. 이번 Godot 실행0/작업 소유 최종0·기존 debug 키2개 해시 불변. 영어 로컬 커밋만, push/태그/main/Play/다른 작업/ADB 조작0. **다음: 사용자 확인 대기. 사용자의 NDK/bundletool 준비 뒤 시험 AAB 실측, 사용자 키 생성/백업 뒤 release, Console 조작은 전부 사용자 몫.**
+
+---
+
 ## 2026-10-23 Android 0172h 최적화·깜빡임·대화 터치 / TARGETED_PASS
 
 [최종 원인·실기기·APK·검증 인계](ANDROID_0172h_OPT_2026-10-23.md). `codex/v131-android2`, 제품/검수 `0c091d82ad653e467c3f7270a41d9e74c585f655`. S23 Ultra DAY1 **59.97FPS**, DAY27 **60.03FPS**, 활성600초 **57.77FPS/p95 23.88ms**, 이후30초 **53.28FPS/p95 28.33ms**, 두 지속 구간50FPS 이상. 기존0172f는10분50.22/이후34.75였다. 정리39회 노드/CanvasLayer/GPU 증가0·효과/Tween/전투루트0. 부하 온도36.3→39.2°C/열0→1.
