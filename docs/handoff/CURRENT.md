@@ -1,3 +1,13 @@
+## 2026-10-24 Android 0173b release AAB / TARGETED_PASS · 사용자 확인 대기
+
+[설치·서명·용량·Play 업로드 안내 인계](ANDROID_0173b_AAB_2026-10-24.md). `codex/v131-android2`, 시작 `a05a1a59`, 구현·검증 `8a4ac27fa16bff1d02b2ba3b3b3746b21d9e9445`. 사용자10/24 00:51 승인과0173b 명세로 NDK29.0.14206865·SDK 라이선스·공식 bundletool1.18.3 설치를 완료했다. 사용자 입력용 새 콘솔만 띄우고 입력하지 않았다. 키/DPAPI 존재 여부를5분 간격으로 확인해10분째 준비 완료, 비밀번호는 기존 DPAPI→메모리 경로만 사용했다. 키 복사·이동·삭제·재생성0.
+
+0172h 최종 게임 코드를 유지해 `1.3.1/10301`, min24/target36·arm64 AAB를 Gradle로 빌드하고 업로드 키로 서명했다. 최종 `release/Android-1.3.1-Store/AAB/mawangcastle-1.3.1-release.aab` **416,879,070bytes**, SHA256 `1a434b1fa737528298af2ef20b44a064da6d598c258c6d957795190f1107e48e`. 업로드 인증서 SHA256 `cc29af5c2a59b1eec1da2e031d6ea4ed20c4ca33e001dfea48aa61296aa232fc`. jarsigner·bundletool validate·분할 APK7개 apksigner·CRC/manifest 검증 PASS. 대표420dpi→xxhdpi/API36/arm64/한·영·중 기준 다운로드 **base26,702,164 / 자산팩387,920,942 / 전체414,623,106bytes**, base ZIP압축26,662,565bytes. base500MB 미만·기존 install-time 자산팩 유지.
+
+실제 bundletool CLI가 지원하지 않는 `env:` 인자를 공식 Java API의 메모리 비밀번호 공급 방식으로 수정하고 자산팩 값의 base 중복 계산을 교정했다. 관련6검사·Java/PS1·등록 자료 checksum PASS. 외부 AAB START_HERE에 최종 로그·지문·Play 내부 테스트 순서·짧은 재서명 명령을 정리했다. S23은 지정5039/serial 전후 미연결로 설치/타이틀 SKIPPED. 소유 Godot 최대1/종료0, 기존ADB 서버2개 유지·다른 작업 미조작. 영어 로컬 커밋만, push·태그·main·Play 로그인/업로드0. 전체 회귀/플레이/별도 검수 NOT_REQUESTED, **host exit0. 다음: 사용자 확인 대기.**
+
+---
+
 ## 2026-10-23~24 Android 0174 Play 등록 자료 / TARGETED_PASS · 사용자 확인 대기
 
 [문구·그래픽·양식·방침·검증 인계](ANDROID_0174_STORE_2026-10-23.md). `codex/v131-android2`, 시작 `88a2f1aa`, 자료·검증 `535e6516b2a07cfabf4a3637c519d55984fa924b`. 사용자 지시로0173 PARTIAL과 독립적으로 진행했다. 외부 `release/Android-1.3.1-Store/START_HERE_KO.md`에 입력 순서를 정리했다. 한국어·영어·중국어 이름/짧은/상세 설명은 각17/57/834,28/79/1644,8/38/527자로 제한 통과. 아이콘512²·피처1024×500은 기존 그림 기반 GPT image_gen2호출, 폰한/영각6장·태블릿2장은 전용API36 에뮬레이터의 실제 게임 화면이다. 폰2340×1080 원본→좌우 여백만 잘라1920×1080 등록용, 태블릿2560×1600 원본 유지. 생성 원본·프롬프트·미채택 후보도 외부 폴더에 보존했다.
