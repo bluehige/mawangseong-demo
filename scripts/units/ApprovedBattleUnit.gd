@@ -195,6 +195,9 @@ func desired_vitals_position(zoom: float) -> Vector2:
 	return Vector2(body.get_center().x+float(offset[0])/zoom,top+float(offset[1])/zoom-HPBar.BOUNDS.end.y*vitals.scale.y)
 
 func raster_head_world_y() -> float:
+	# Mobile uses the authored live-frame outline. Scanning interpolated alpha
+	# pixels for a subpixel antenna correction on every moving actor is costly.
+	if UISettings.is_mobile_input(): return visible_body_rect().position.y
 	var declared_coverage := VisualProfiles.head_coverage(current_frame_geometry())
 	if not unit_visual_profile.is_empty() and declared_coverage.is_empty():
 		return visible_body_rect().position.y

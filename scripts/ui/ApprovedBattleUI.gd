@@ -18,6 +18,7 @@ var selected: Node
 var direct_button: TextureButton
 var pending_command := ""
 var refresh_clock := 0.0
+var mobile_vitals_clock := 0.0
 
 func setup(owner_view: Control, controller) -> void:
 	view = owner_view; battle = controller
@@ -187,8 +188,18 @@ func _process(delta: float) -> void:
 		battle.root._suspended_interface_tick(delta)
 	# Settings keep this battle view alive while hiding it. Resume the visual
 	# layout on the first visible frame, before it is drawn again.
-	if not view.is_visible_in_tree(): return
-	position_skills(); layout_vitals(); refresh_clock += delta
+	if not view.is_visible_in_tree():
+		mobile_vitals_clock = 0.0
+		return
+	position_skills()
+	# Mobile HUD placement may run at 30Hz; actors and combat keep every tick.
+	# Carry the remainder so a 60Hz display does not drift to a 20Hz schedule.
+	var mobile := UISettings.is_mobile_input()
+	if mobile: mobile_vitals_clock -= delta
+	if not mobile or mobile_vitals_clock<=0.000001:
+		layout_vitals()
+		if mobile: mobile_vitals_clock = maxf(0.0,mobile_vitals_clock+1.0/30.0)
+	refresh_clock += delta
 	if refresh_clock>=.1: refresh_clock = 0; refresh()
 
 func layout_vitals() -> void:

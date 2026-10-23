@@ -137,6 +137,8 @@ func touch_tests() -> void:
 
 func telemetry(id: String) -> Dictionary:
 	var counts := {"nodes":get_tree().get_node_count(),"particles":0,"projectiles":0,"labels":0,"audio":0,"effects":game.effect_root.get_child_count(),"simulation_roots":game.unit_root.get_child_count(),"tweens":get_tree().get_processed_tweens().size(),"static_bytes":Performance.get_monitor(Performance.MEMORY_STATIC),"vram_bytes":Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED),"draw_calls":Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),"orphans":Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT),"id":id,"classes":{}}
+	counts.process_ms = Performance.get_monitor(Performance.TIME_PROCESS)*1000.0
+	counts.physics_ms = Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS)*1000.0
 	for node in get_tree().root.find_children("*","Node",true,false):
 		var kind := node.get_class()
 		counts.classes[kind] = int(counts.classes.get(kind,0))+1
