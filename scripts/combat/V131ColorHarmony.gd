@@ -130,6 +130,10 @@ func _process(_delta: float) -> void:
 		row.shadow.scale = Vector2(unit.sprite.scale.x,absf(unit.sprite.scale.y)*0.16)
 		row.shadow.position = Vector2(-unit.visual_body.position.x*0.1,5)
 		row.shadow.visible = unit.is_alive() and unit.sprite.visible
+		if UISettings.is_mobile_input():
+			var torch_key := [unit.position,unit.sprite.flip_h,profile]
+			if row.get("torch_key",[])==torch_key: continue
+			row.torch_key = torch_key
 		var nearest := Vector2.ZERO; var distance := INF
 		for flame in flames:
 			var d: float = unit.position.distance_squared_to(flame)

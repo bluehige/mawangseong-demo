@@ -73,6 +73,25 @@ func alpha_pixels(image: Image) -> int:
 		if pixels[index]>24: count += 1
 	return count
 
+func silhouette_cache_check() -> void:
+	if not UISettings.is_mobile_input(): return
+	var unit: Node = game.monster_units[0]
+	var world: Node2D = view().world
+	var old_position: Vector2 = unit.position
+	var old_camera: Vector2 = world.position
+	unit.update_silhouette()
+	var material: ShaderMaterial = unit.silhouette.material
+	var before := [material.get_shader_parameter("foot_depth"),material.get_shader_parameter("map_x"),material.get_shader_parameter("map_y")]
+	unit.update_silhouette()
+	var same := before==[material.get_shader_parameter("foot_depth"),material.get_shader_parameter("map_x"),material.get_shader_parameter("map_y")]
+	unit.position.y += 2.0; world.position += Vector2(3,4)
+	unit.update_silhouette()
+	var inverse := world.global_transform.affine_inverse()
+	check(is_equal_approx(float(material.get_shader_parameter("foot_depth")),float(unit.Presentation.depth(unit.position))),"silhouette cache follows actor depth")
+	check(material.get_shader_parameter("map_x")==Vector3(inverse.x.x,inverse.y.x,inverse.origin.x) and material.get_shader_parameter("map_y")==Vector3(inverse.x.y,inverse.y.y,inverse.origin.y),"silhouette cache follows camera transform")
+	unit.position = old_position; world.position = old_camera; unit.update_silhouette()
+	check(same and before==[material.get_shader_parameter("foot_depth"),material.get_shader_parameter("map_x"),material.get_shader_parameter("map_y")],"silhouette repeated sync and restoration preserve values")
+
 func check(ok: bool, id: String) -> void:
 	dialogue_results.append({"id":id,"ok":ok})
 	if not ok: failures.append(id)
@@ -287,6 +306,7 @@ func run() -> void:
 	await checkpoint("title")
 	await enter_day(27)
 	if not begin_battle(): failures.append("DAY27 start")
+	silhouette_cache_check()
 	await checkpoint("record")
 	await active_sample("flicker_20s",27,3 if desktop else 20,0,true)
 	await paused_checkpoint("record_end")

@@ -26,6 +26,9 @@ var new_skill_clock := 0.0
 var reassemble_pending := -1.0
 var reassemble_used := false
 var root_timer := 0.0
+var silhouette_depth := -1
+var silhouette_map_bound := false
+var silhouette_map_transform := Transform2D.IDENTITY
 var first_paper_hit := true
 var incoming_source: Node
 var incoming_area := false
@@ -57,6 +60,7 @@ func attach_map_visuals(parent: Node2D) -> void:
 	vitals_link = Line2D.new(); parent.add_child(vitals_link); vitals_link.z_index = 3799
 	vitals_link.default_color = Color(.3,1,.8,.55) if faction=="monster" else Color(1,.47,.44,.55)
 	silhouette = Sprite2D.new(); parent.add_child(silhouette); silhouette.z_index = 3700
+	silhouette_depth = -1; silhouette_map_bound = false
 	var material := ShaderMaterial.new()
 	material.shader = preload("res://scripts/units/approved_battle_silhouette.gdshader")
 	silhouette.material = material
@@ -297,25 +301,33 @@ func profile_frame_bounds(animation: String, index: int) -> Rect2:
 
 func update_silhouette() -> void:
 	if silhouette==null or sprite.sprite_frames==null: return
-	silhouette.texture = sprite.sprite_frames.get_frame_texture(sprite.animation,sprite.frame)
-	var uv := Rect2(0,0,1,1)
-	var source: Texture2D = silhouette.texture
-	if silhouette.texture is AtlasTexture:
-		var atlas: AtlasTexture = silhouette.texture
-		uv = Rect2(atlas.region.position/atlas.atlas.get_size(),atlas.region.size/atlas.atlas.get_size())
-		source = atlas.atlas
-	silhouette.material.set_shader_parameter("actor_texture",source)
-	silhouette.material.set_shader_parameter("frame_uv",Vector4(uv.position.x,uv.position.y,uv.end.x,uv.end.y))
+	var mobile := UISettings.is_mobile_input()
+	var frame: Texture2D = sprite.sprite_frames.get_frame_texture(sprite.animation,sprite.frame)
+	if not mobile or silhouette.texture!=frame:
+		silhouette.texture = frame
+		var uv := Rect2(0,0,1,1)
+		var source: Texture2D = frame
+		if frame is AtlasTexture:
+			uv = Rect2(frame.region.position/frame.atlas.get_size(),frame.region.size/frame.atlas.get_size())
+			source = frame.atlas
+		silhouette.material.set_shader_parameter("actor_texture",source)
+		silhouette.material.set_shader_parameter("frame_uv",Vector4(uv.position.x,uv.position.y,uv.end.x,uv.end.y))
 	silhouette.texture_filter = sprite.texture_filter
 	# Use the exact live pose, including parent rotation/scale and atlas padding.
 	silhouette.transform = Transform2D(0,position)*visual_body.transform*sprite.transform
 	silhouette.centered = sprite.centered; silhouette.offset = sprite.offset
 	silhouette.flip_h = sprite.flip_h; silhouette.flip_v = sprite.flip_v
 	silhouette.visible = is_alive() and sprite.visible
-	silhouette.material.set_shader_parameter("foot_depth",float(Presentation.depth(position)))
-	var inverse: Transform2D = battle_runtime.view.world.global_transform.affine_inverse()
-	silhouette.material.set_shader_parameter("map_x",Vector3(inverse.x.x,inverse.y.x,inverse.origin.x))
-	silhouette.material.set_shader_parameter("map_y",Vector3(inverse.x.y,inverse.y.y,inverse.origin.y))
+	var depth := Presentation.depth(position)
+	if not mobile or depth!=silhouette_depth:
+		silhouette.material.set_shader_parameter("foot_depth",float(depth))
+		silhouette_depth = depth
+	var world_transform: Transform2D = battle_runtime.view.world.global_transform
+	if not mobile or not silhouette_map_bound or world_transform!=silhouette_map_transform:
+		var inverse := world_transform.affine_inverse()
+		silhouette.material.set_shader_parameter("map_x",Vector3(inverse.x.x,inverse.y.x,inverse.origin.x))
+		silhouette.material.set_shader_parameter("map_y",Vector3(inverse.x.y,inverse.y.y,inverse.origin.y))
+		silhouette_map_transform = world_transform; silhouette_map_bound = true
 
 func refresh_depth_slot() -> void:
 	z_index = Presentation.depth(position)
