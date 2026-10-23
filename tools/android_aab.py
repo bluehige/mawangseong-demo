@@ -96,12 +96,18 @@ def export_unsigned(kind: str, godot: str) -> None:
 
 
 def measure(args) -> None:
-    """No device access: Android 16/arm64 plus a representative 420dpi Korean spec."""
+    """No device access: Android 16/arm64, 420dpi (nearest xxhdpi), ko/en/zh."""
     device = WORK / 's23-ultra.json'
-    device.write_text(json.dumps(dict(supportedAbis=['arm64-v8a'], supportedLocales=['ko-KR'],
+    device.write_text(json.dumps(dict(supportedAbis=['arm64-v8a'], supportedLocales=['ko-KR', 'en-US', 'zh-CN'],
                                       screenDensity=420, sdkVersion=36), indent=2), encoding='utf-8')
     def bundle(label, *arguments):
-        command = [str(Path(args.jdk) / 'bin/java.exe'), '-jar', args.bundletool, *arguments]
+        java = str(Path(args.jdk) / 'bin/java.exe')
+        if arguments[0] == 'build-apks':
+            # The official CLI rejects env:. Its API accepts a Password supplier;
+            # the small source launcher reads only the inherited PS1 environment.
+            command = [java, '-cp', args.bundletool, str(ROOT / 'tools/BundletoolEnv.java'), *arguments]
+        else:
+            command = [java, '-jar', args.bundletool, *arguments]
         output = subprocess.check_output(command, stderr=subprocess.STDOUT, text=True, encoding='utf-8')
         for name in ('GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD', 'GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD'):
             if os.environ.get(name):
@@ -114,7 +120,7 @@ def measure(args) -> None:
     env_name = 'GODOT_ANDROID_KEYSTORE_' + args.kind.upper() + '_PASSWORD'
     bundle('split_build', 'build-apks', '--bundle=' + args.aab, '--output=' + str(apks),
            '--device-spec=' + str(device), '--ks=' + args.keystore, '--ks-key-alias=' + args.alias,
-           '--ks-pass=env:' + env_name, '--key-pass=env:' + env_name, '--overwrite')
+           '--password-env=' + env_name, '--overwrite')
     totals = bundle('download_total', 'get-size', 'total', '--apks=' + str(apks), '--device-spec=' + str(device))
     base = bundle('download_base', 'get-size', 'total', '--apks=' + str(apks),
                   '--device-spec=' + str(device), '--modules=base')
@@ -127,6 +133,13 @@ def measure(args) -> None:
         low, high = map(int, lines[1].split(','))
         return dict(min=low, max=high)
     total_size, base_size, pack_size = limits(totals), limits(base), limits(pack)
+    # get-size --modules includes the required base module. Subtract its bounds
+    # to report pack-only estimates instead of mislabelling the full download.
+    pack_only = dict(min=max(0, pack_size['min'] - base_size['max']),
+                     max=max(0, pack_size['max'] - base_size['min']))
+    with zipfile.ZipFile(args.aab) as archive:
+        base_zip_bytes = sum(entry.compress_size for entry in archive.infolist()
+                             if entry.filename.startswith('base/'))
     splits = []
     with zipfile.ZipFile(apks) as archive:
         for entry in archive.infolist():
@@ -136,15 +149,17 @@ def measure(args) -> None:
             target.parent.mkdir(exist_ok=True)
             target.write_bytes(archive.read(entry))
             splits.append(dict(name=entry.filename, bytes=entry.file_size, path=str(target)))
-    result = dict(device='SM-S918N representative / Android 16 / arm64 / ko-KR; 420dpi assumed, no device query',
+    result = dict(device='SM-S918N representative / Android 16 / arm64 / ko-KR,en-US,zh-CN; 420dpi assumed (nearest xxhdpi), no device query',
                   aab_bytes=Path(args.aab).stat().st_size, splits=splits,
                   split_apk_total_bytes=sum(row['bytes'] for row in splits),
                   estimated_download_bytes=total_size, base_download_bytes=base_size,
-                  asset_pack_download_bytes=pack_size,
-                  base_below_500MB=base_size['max'] < 500_000_000,
-                  asset_pack_below_1_5GB=pack_size['max'] < 1_500_000_000,
+                  base_module_zip_compressed_bytes=base_zip_bytes,
+                  asset_pack_with_base_download_bytes=pack_size,
+                  asset_pack_download_bytes=pack_only,
+                  base_below_500MB=base_size['max'] < 500_000_000 and base_zip_bytes < 500_000_000,
+                  asset_pack_below_1_5GB=pack_only['max'] < 1_500_000_000,
                   install_time_total_below_4GB=total_size['max'] < 4_000_000_000,
-                  note='bundletool estimate; Play Console is authoritative. APK bytes are not installed disk usage.')
+                  note='bundletool estimate; Play Console is authoritative. Pack-only bounds subtract the required base from --modules output. APK bytes are not installed disk usage.')
     (WORK / 'sizes.json').write_text(json.dumps(result, indent=2), encoding='utf-8')
     if not all(result[name] for name in ('base_below_500MB', 'asset_pack_below_1_5GB', 'install_time_total_below_4GB')):
         raise ValueError('Play size limit exceeded')

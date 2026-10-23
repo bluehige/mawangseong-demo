@@ -2,7 +2,8 @@
 param(
     [ValidateSet('Auto', 'Debug', 'Release')][string]$Mode = 'Auto',
     [string]$BundletoolJar,
-    [switch]$PreflightOnly
+    [switch]$PreflightOnly,
+    [switch]$SkipExport
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
@@ -69,8 +70,14 @@ try {
     $kind = $Mode.ToLowerInvariant()
     # Export unsigned first. Godot/Gradle never receive the upload password;
     # signing later with jarsigner prevents Godot's -P password expansion/logging.
-    & python $helper export --kind $kind --godot $engineMatch.Groups[1].Value
-    if ($LASTEXITCODE -ne 0) { throw 'Godot Gradle AAB export 실패.' }
+    if ($SkipExport) {
+        if (-not (Test-Path -LiteralPath (Join-Path $work ('mawangcastle-1.3.1-' + $kind + '-unsigned.aab')))) {
+            throw '재사용할 무서명 AAB가 없습니다.'
+        }
+    } else {
+        & python $helper export --kind $kind --godot $engineMatch.Groups[1].Value
+        if ($LASTEXITCODE -ne 0) { throw 'Godot Gradle AAB export 실패.' }
+    }
     $alias = 'mawangcastle-upload'
     if ($Mode -eq 'Release') {
         $password = Get-Content -LiteralPath $secretPath -Raw | ConvertTo-SecureString
@@ -101,6 +108,8 @@ try {
         '-keypass:env', $envName, '-sigalg', 'SHA256withRSA', '-digestalg', 'SHA-256', $aab, $alias) (Join-Path $work 'sign.txt') | Out-Null
     $verified = Invoke-CheckedTool $signer @('-verify', '-verbose', '-certs', $aab) (Join-Path $work 'aab_signature.txt')
     if ($verified -notmatch 'jar verified\.') { throw 'AAB JAR 서명 확인 실패.' }
+    Invoke-CheckedTool (Join-Path $jdk.FullName 'bin\keytool.exe') @('-J-Duser.language=en', '-J-Duser.country=US', '-printcert', '-jarfile', $aab) `
+        (Join-Path $work 'aab_certificate.txt') | Out-Null
     & python $helper measure --kind $kind --jdk $jdk.FullName --bundletool $BundletoolJar --aab $aab --keystore $keyPath --alias $alias
     if ($LASTEXITCODE -ne 0) { throw 'bundletool 분할/용량 검증 실패.' }
     $sdk = Join-Path $env:LOCALAPPDATA 'Android\Sdk'

@@ -70,11 +70,15 @@ class AndroidAabTest(unittest.TestCase):
     def measured_fixture(self, temporary, base_size):
         directory = Path(temporary)
         aab = directory / 'trial.aab'
-        aab.write_bytes(b'fixture')
+        with zipfile.ZipFile(aab, 'w') as archive:
+            archive.writestr('base/manifest/AndroidManifest.xml', b'fixture')
         args = SimpleNamespace(jdk='unused-jdk', bundletool='unused.jar', aab=str(aab),
                                keystore='unused-keystore', alias='fixture', kind='debug')
         def fake_bundle(command, **kwargs):
             if 'build-apks' in command:
+                self.assertIn(str(android_aab.ROOT / 'tools/BundletoolEnv.java'), command)
+                self.assertIn('--password-env=GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD', command)
+                self.assertFalse(any(x.startswith(('--ks-pass=', '--key-pass=')) for x in command))
                 output = next(x.removeprefix('--output=') for x in command if x.startswith('--output='))
                 with zipfile.ZipFile(output, 'w') as archive:
                     archive.writestr('splits/base-master.apk', b'apk')
@@ -93,6 +97,9 @@ class AndroidAabTest(unittest.TestCase):
             self.assertEqual(result['split_apk_total_bytes'], 9)
             self.assertEqual(result['base_download_bytes']['max'], 26_000_000)
             self.assertEqual(result['estimated_download_bytes']['max'], 470_000_000)
+            self.assertEqual(result['asset_pack_download_bytes']['max'], 444_000_000)
+            self.assertEqual(result['asset_pack_with_base_download_bytes']['max'], 470_000_000)
+            self.assertEqual(result['base_module_zip_compressed_bytes'], 7)
             self.assertTrue(result['base_below_500MB'])
 
     def test_500MB_boundary_fails(self):
