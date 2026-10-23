@@ -14,6 +14,7 @@ var priority_replaced := 0
 var spatial_dropped := 0
 
 func visible_limit() -> int:
+	if UISettings.is_mobile_input(): return 10 if UISettings.reduce_combat_effects else 16
 	return 12 if UISettings.reduce_combat_effects else 32 if UISettings.combat_effect_intensity=="strong" else 24
 
 func setup(parent: Node2D) -> void:

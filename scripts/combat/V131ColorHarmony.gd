@@ -26,6 +26,9 @@ func setup(view: Control) -> void:
 func material_for(actor: bool, chroma: bool = false, ground: bool = false) -> ShaderMaterial:
 	var result := ShaderMaterial.new(); result.shader = ShaderSource
 	result.set_shader_parameter("actor",actor)
+	# AnimatedSprite's native coverage follows its frame atomically. A cached
+	# atlas rectangle can lag an animation transition and erase the live body.
+	result.set_shader_parameter("live_actor_alpha",actor and UISettings.is_mobile_input())
 	result.set_shader_parameter("chroma_key",chroma)
 	result.set_shader_parameter("ground_projection",ground)
 	return result
@@ -60,6 +63,27 @@ func bind(unit: Node) -> void:
 	configure(actors[-1])
 	unit.sprite.material = actors[-1].material if enabled else actors[-1].original
 	shadow.visible = enabled
+	if UISettings.is_mobile_input():
+		unit.sprite.frame_changed.connect(sync_mobile_frame.bind(actors[-1]))
+		sync_mobile_frame(actors[-1])
+
+func sync_mobile_frame(row: Dictionary) -> void:
+	if not is_instance_valid(row.unit) or not is_instance_valid(row.shadow): return
+	var unit: Node = row.unit
+	if unit.sprite.sprite_frames==null or not unit.sprite.sprite_frames.has_animation(unit.sprite.animation): return
+	var frame: Texture2D = unit.sprite.sprite_frames.get_frame_texture(unit.sprite.animation,unit.sprite.frame)
+	if frame==null: return
+	var key := [frame.get_instance_id(),unit.requires_sprite_chroma]
+	if row.get("frame_key",[])==key: return
+	row.frame_key = key
+	row.shadow.texture = frame
+	var source: Texture2D = frame.atlas if frame is AtlasTexture else frame
+	var uv := Rect2(frame.region.position/source.get_size(),frame.region.size/source.get_size()) if frame is AtlasTexture else Rect2(0,0,1,1)
+	var region := Vector4(uv.position.x,uv.position.y,uv.end.x,uv.end.y)
+	for material in [row.material,row.shadow.material]:
+		material.set_shader_parameter("actor_texture",source)
+		material.set_shader_parameter("frame_uv",region)
+		material.set_shader_parameter("chroma_key",unit.requires_sprite_chroma)
 
 func set_enabled(value: bool) -> void:
 	if value and not enabled:
@@ -91,12 +115,14 @@ func _process(_delta: float) -> void:
 		if frame is AtlasTexture: uv = Rect2(frame.region.position/frame.atlas.get_size(),frame.region.size/frame.atlas.get_size())
 		if frame is AtlasTexture: source = frame.atlas
 		var region := Vector4(uv.position.x,uv.position.y,uv.end.x,uv.end.y)
-		row.material.set_shader_parameter("actor_texture",source)
-		row.shadow.material.set_shader_parameter("actor_texture",source)
-		row.material.set_shader_parameter("frame_uv",region)
-		row.material.set_shader_parameter("chroma_key",unit.requires_sprite_chroma)
-		row.shadow.material.set_shader_parameter("frame_uv",region)
-		row.shadow.material.set_shader_parameter("chroma_key",unit.requires_sprite_chroma)
+		if UISettings.is_mobile_input(): sync_mobile_frame(row)
+		else:
+			row.material.set_shader_parameter("actor_texture",source)
+			row.shadow.material.set_shader_parameter("actor_texture",source)
+			row.material.set_shader_parameter("frame_uv",region)
+			row.material.set_shader_parameter("chroma_key",unit.requires_sprite_chroma)
+			row.shadow.material.set_shader_parameter("frame_uv",region)
+			row.shadow.material.set_shader_parameter("chroma_key",unit.requires_sprite_chroma)
 		row.shadow.texture = frame
 		row.shadow.flip_h = unit.sprite.flip_h
 		row.shadow.flip_v = unit.sprite.flip_v

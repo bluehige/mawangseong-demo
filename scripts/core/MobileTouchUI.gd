@@ -19,6 +19,23 @@ var safe_rect := Rect2()
 var layout_clock := 0.0
 var scrolling := false
 var scroll: ScrollContainer
+var dialogue_press: Control
+var dialogue_background := false
+
+func dialogue_surface() -> Control:
+	if game.pause_menu_open or (game.current_screen!="dialogue" and not game.story_combat_overlay_open): return null
+	for id in ["DialogueBacklogOverlay","PauseMenuOverlay","CampaignLeaveConfirmation","UpdateNotesOverlay"]:
+		var overlay := game.ui_layer.find_child(id,true,false) as Control
+		if is_instance_valid(overlay) and overlay.is_visible_in_tree(): return null
+	var surface: Control = game.story_presenter.frame_parent
+	return surface if is_instance_valid(surface) and surface.is_visible_in_tree() else null
+
+func dialogue_action(control: Control) -> bool:
+	var node: Node = control
+	while is_instance_valid(node):
+		if node is BaseButton or node is Slider or node is ScrollBar or node is ScrollContainer or node is LineEdit: return true
+		node = node.get_parent()
+	return false
 
 func setup(owner_game: Node) -> void:
 	game = owner_game
@@ -121,10 +138,10 @@ func show_description(text: String) -> void:
 	var style := StyleBoxTexture.new()
 	style.texture = preload("res://assets/ui/uiux/obsidian_panel.png")
 	for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]:
-		style.set_texture_margin(side,32); style.set_content_margin(side,20)
+		style.set_texture_margin(side,32); style.set_content_margin(side,36 if side in [SIDE_LEFT,SIDE_RIGHT] else 24)
 	tooltip.add_theme_stylebox_override("panel",style)
 	var label := Standard.tooltip_label(text)
-	label.custom_minimum_size.x = minf(580,safe_rect.size.x-64)
+	label.configure(label.text,label.get_theme_font("normal_font"),label.get_theme_font_size("normal_font_size"),minf(580,safe_rect.size.x-96))
 	tooltip.add_child(label); game.ui_layer.add_child(tooltip)
 	tooltip.reset_size()
 	tooltip.position = (origin+Vector2(36,-tooltip.size.y-36)).clamp(safe_rect.position+Vector2(12,12),safe_rect.end-tooltip.size-Vector2(12,12))
@@ -167,6 +184,7 @@ func cancel_drag() -> void:
 
 func cancel_gesture() -> void:
 	cancel_drag(); close_description(); fingers.clear(); primary = -1; multi = false; held = false; target = null
+	dialogue_press = null; dialogue_background = false
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion or event is InputEventMouseButton:
@@ -181,6 +199,8 @@ func _input(event: InputEvent) -> void:
 			if fingers.size()==1:
 				primary = event.index; origin = event.position; last = origin
 				age = 0; moved = false; multi = false; held = false; target = pick(origin)
+				dialogue_press = dialogue_surface()
+				dialogue_background = is_instance_valid(dialogue_press) and not dialogue_action(target)
 				scrolling = false; scroll = null
 				var parent: Node = target
 				while is_instance_valid(parent):
@@ -189,14 +209,17 @@ func _input(event: InputEvent) -> void:
 			else:
 				multi = true; close_description(); cancel_drag()
 		else:
-			if event.index==primary and not multi and not held and not scrolling and not event.canceled:
+			if event.index==primary and dialogue_background:
+				if not multi and not held and not moved and not event.canceled and age<HOLD_SECONDS and event.position.distance_to(origin)<=SLOP and dialogue_surface()==dialogue_press:
+					game.story_presenter.mobile_advance()
+			elif event.index==primary and not multi and not held and not scrolling and not event.canceled and (not is_instance_valid(dialogue_press) or (age<HOLD_SECONDS and not moved)):
 				var point: Vector2 = event.position if moved else target_point()
 				if not moved: mouse_motion(point); mouse_button(point,true)
 				mouse_motion(point)
 				mouse_button(point,false)
 			elif event.canceled: cancel_drag()
 			fingers.erase(event.index); close_description()
-			if fingers.is_empty(): primary = -1; multi = false; target = null
+			if fingers.is_empty(): primary = -1; multi = false; target = null; dialogue_press = null; dialogue_background = false
 		return
 	if not fingers.has(event.index): return
 	var old_center := Vector2.ZERO
@@ -210,6 +233,9 @@ func _input(event: InputEvent) -> void:
 			transform_map(old_center,(points[0]+points[1])/2,clampf(points[0].distance_to(points[1])/old_distance,0.5,2.0))
 		return
 	if held or event.index!=primary: return
+	if is_instance_valid(dialogue_press):
+		if event.position.distance_to(origin)>SLOP: moved = true
+		return
 	if is_instance_valid(scroll) and not moved:
 		var offset: Vector2 = event.position-origin
 		var horizontal := scroll.horizontal_scroll_mode!=ScrollContainer.SCROLL_MODE_DISABLED and absf(offset.x)>absf(offset.y)*1.3

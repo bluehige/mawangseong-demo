@@ -5,6 +5,9 @@ const Layout = preload("res://scripts/ui/DialogueLayout.gd")
 func configure(words: String, font: Font, pixels: int, width: float = 512) -> void:
 	text = words
 	bbcode_enabled = false
+	if UISettings.is_mobile_input():
+		autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		clip_contents = true
 	add_theme_font_override("normal_font",font)
 	add_theme_font_size_override("normal_font_size",pixels)
 	add_theme_color_override("default_color",Color("#fff6e8"))

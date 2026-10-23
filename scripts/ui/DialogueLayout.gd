@@ -64,6 +64,13 @@ static func label_height(label: Label, width: float) -> float:
 static func grow_feed(panel: Control, speaker: Label, body: Label) -> void:
 	# Battle reactions stay nonmodal, with a bounded width and measured height.
 	var right := 24.0
+	if UISettings.is_mobile_input():
+		right = 44.0
+		if not panel.get_meta("mobile_text_inset",false):
+			speaker.position.x = maxf(speaker.position.x+20,right)
+			body.position.x = maxf(body.position.x+20,right)
+			panel.set_meta("mobile_text_inset",true)
+		panel.clip_contents = true
 	var width := minf(panel.size.x,1920.0-48.0)
 	panel.size.x = width
 	var name_height := maxf(36,label_height(speaker,width-speaker.position.x-right)+4)

@@ -957,8 +957,25 @@ func call_deferred_result(win: bool, reason: String) -> void:
 		if not is_instance_valid(view): return
 	if skill_presentation!=null: skill_presentation.dispose(); skill_presentation = null
 	if combat_effects!=null: combat_effects.dispose()
+	if UISettings.is_mobile_input(): _dispose_mobile_cutins()
 	root.effect_root.reparent(effects_home,false); root.effect_root.position = Vector2.ZERO
 	view.show_battle_result.bind(win,reason).call_deferred()
+
+func dispose_mobile_presentation() -> void:
+	# Abandon/retry kills lifetimes as well as tweens. EffectRoot survives screens.
+	_dispose_mobile_cutins()
+	if is_instance_valid(skill_presentation): skill_presentation.dispose(); skill_presentation = null
+	if combat_effects!=null: combat_effects.dispose(); combat_effects = null
+	for child in root.effect_root.get_children():
+		if not child.is_queued_for_deletion(): child.queue_free()
+	number_slots.clear()
+	if is_instance_valid(actors): actors.queue_free()
+	if is_instance_valid(visuals): visuals.queue_free()
+
+func _dispose_mobile_cutins() -> void:
+	skill_cutins.reset()
+	if is_instance_valid(skill_cutins.layer): skill_cutins.layer.queue_free()
+	skill_cutins.layer = null
 
 func settle_result(win: bool, reason: String) -> void:
 	# The map view forwards keys only while in combat. Result dialogue and

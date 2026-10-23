@@ -73,6 +73,7 @@ func abandon_battle(view: Node) -> void:
 	var battle = view.battle
 	if battle==null: return
 	battle.running = false; battle._clear_active_combat_tweens()
+	if UISettings.is_mobile_input(): battle.dispose_mobile_presentation()
 	root.graph = battle.original_graph; root.rooms = battle.original_rooms; root.combat_scene = battle.original_controller
 	if root.effect_root.get_parent()!=battle.effects_home: root.effect_root.reparent(battle.effects_home,false)
 	root.effect_root.position = Vector2.ZERO; root._clear_units()

@@ -150,7 +150,7 @@ func apply_pose() -> void:
 		unit.sprite.scale *= Vector2(1.0+squash*strength,1.0-squash*strength)
 	if flash_frame!=Engine.get_process_frames():
 		flash_frame=Engine.get_process_frames(); flashing_units.clear()
-	var wants_flash := hit_left > HIT_SECONDS-FLASH_SECONDS and not UISettings.reduce_combat_effects
+	var wants_flash := hit_left > HIT_SECONDS-FLASH_SECONDS and not UISettings.reduce_combat_effects and not UISettings.is_mobile_input()
 	if wants_flash and (flashing_units.has(unit.get_instance_id()) or flashing_units.size()<4):
 		flashing_units[unit.get_instance_id()]=true
 		flash.show()

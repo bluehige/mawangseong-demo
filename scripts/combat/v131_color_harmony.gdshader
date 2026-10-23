@@ -2,6 +2,7 @@ shader_type canvas_item;
 render_mode unshaded;
 // Presentation only. Original texture detail, coverage and gameplay are retained.
 uniform bool actor = false;
+uniform bool live_actor_alpha = false;
 uniform sampler2D actor_texture : filter_linear, repeat_disable;
 uniform bool chroma_key = false;
 uniform bool ground_projection = false;
@@ -32,7 +33,13 @@ float body_alpha(vec2 uv) {
 
 void fragment() {
 	vec4 color = COLOR;
-	if (actor) color.a *= body_alpha(UV) / max(texture(TEXTURE, UV).a, 0.0001);
+	if (actor && !live_actor_alpha) color.a *= body_alpha(UV) / max(texture(TEXTURE, UV).a, 0.0001);
+	if (actor && live_actor_alpha && chroma_key) {
+		vec3 pixel = texture(TEXTURE, UV).rgb;
+		float key = smoothstep(0.10, 0.34, min(pixel.r, pixel.b) - pixel.g)
+			* (1.0 - smoothstep(0.10, 0.32, abs(pixel.r - pixel.b)));
+		color.a *= 1.0 - key;
+	}
 	if (ground_projection) {
 		// Flatten the actual raster silhouette, rather than drawing a new shape.
 		COLOR = vec4(0.025, 0.03, 0.045, color.a * shadow_opacity);

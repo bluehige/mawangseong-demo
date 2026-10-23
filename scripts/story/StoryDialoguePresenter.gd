@@ -266,6 +266,7 @@ func _build_shared_frame(parent: Control, speaker_id: String, speaker_name: Stri
 	speaker.add_theme_font_size_override("font_size", maxi(26, Kit.Tokens.font_size(28, UISettings.text_scale, UISettings.is_touch_ui())))
 	# Wrapped names must not impose their unwrapped minimum width on the frame.
 	speaker.clip_text = true
+	if UISettings.is_mobile_input(): speaker.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	heading.add_child(speaker)
 	var counter := Kit.label("", "support")
 	counter.name = "DialoguePageCounter"
@@ -273,6 +274,7 @@ func _build_shared_frame(parent: Control, speaker_id: String, speaker_name: Stri
 	counter.add_theme_font_size_override("font_size",20)
 	heading.add_child(counter)
 	var row := HBoxContainer.new()
+	if UISettings.is_mobile_input(): row.add_theme_constant_override("separation",32)
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	strip.content.add_child(row)
 	var body := RichTextLabel.new()
@@ -322,6 +324,14 @@ func _build_shared_frame(parent: Control, speaker_id: String, speaker_name: Stri
 		for side in [SIDE_LEFT,SIDE_RIGHT]: frame.set_content_margin(side,48)
 		for side in [SIDE_TOP,SIDE_BOTTOM]: frame.set_content_margin(side,28)
 		strip.add_theme_stylebox_override("panel",frame)
+	if UISettings.is_mobile_input():
+		# KitPanel and the raster frame above already own a per-instance style.
+		# Resource.duplicate() drops this custom style's non-exported artwork.
+		var padded: StyleBox = strip.get_theme_stylebox("panel")
+		for side in [SIDE_LEFT,SIDE_RIGHT]: padded.set_content_margin(side,80)
+		for side in [SIDE_TOP,SIDE_BOTTOM]: padded.set_content_margin(side,28)
+		strip.add_theme_stylebox_override("panel",padded)
+		body.clip_contents = true
 	var key := "%s:%s:%s:%s" % [legacy,root.onboarding_dialogue_index if legacy else root.story_director.current_cue_id,LanguageSettings.locale,text]
 	speaker.custom_minimum_size.y = ceilf(speaker.get_theme_font("font").get_height(speaker.get_theme_font_size("font_size")))+4
 	page_body = body; page_counter = counter; source_text = text; source_key = key
@@ -375,6 +385,14 @@ func advance_page(manual: bool) -> bool:
 	root._story_reset_auto_timer()
 	if manual: root._story_refresh_dialogue_ui()
 	return true
+
+func mobile_advance() -> void:
+	if not is_instance_valid(page_body): return
+	if page_body.visible_characters>=0 and page_body.visible_characters<page_body.get_total_character_count():
+		page_body.visible_characters = -1
+		return
+	if frame_legacy: root._onboarding_advance_dialogue()
+	else: root._story_advance_dialogue(true)
 
 func _update_participants(speaker: String, emotion: String, legacy: bool) -> void:
 	var key: String = "legacy:%s" % root.onboarding_dialogue_queue.hash() if legacy else "story:" + root.story_director.current_scene_id
