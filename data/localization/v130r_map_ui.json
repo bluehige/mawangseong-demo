@@ -165,7 +165,11 @@
       "map.current_room": "현재 방",
       "map.demon_council_cycle": "마왕 의회 회차",
       "map.engaging": "교전",
-      "map.next": "다음"
+      "map.next": "다음",
+      "map.command_notice_rally": "집결! 6초",
+      "map.command_notice_focus_attack": "집중! 6초",
+      "map.command_notice_hold_ground": "사수! 6초",
+      "map.command_notice_emergency_retreat": "후퇴! 6초"
     },
     "en": {
       "map.auto": "Auto",
@@ -331,7 +335,11 @@
       "map.current_room": "current room",
       "map.demon_council_cycle": "Demon Council cycle",
       "map.engaging": "Engaging",
-      "map.next": "Next"
+      "map.next": "Next",
+      "map.command_notice_rally": "Rally! 6s",
+      "map.command_notice_focus_attack": "Focus! 6s",
+      "map.command_notice_hold_ground": "Hold! 6s",
+      "map.command_notice_emergency_retreat": "Retreat! 6s"
     },
     "zh_CN": {
       "map.auto": "自动",
@@ -497,7 +505,11 @@
       "map.current_room": "当前房间",
       "map.demon_council_cycle": "魔王议会周目",
       "map.engaging": "交战",
-      "map.next": "下一步"
+      "map.next": "下一步",
+      "map.command_notice_rally": "集结！6秒",
+      "map.command_notice_focus_attack": "集火！6秒",
+      "map.command_notice_hold_ground": "坚守！6秒",
+      "map.command_notice_emergency_retreat": "撤退！6秒"
     }
   }
 }

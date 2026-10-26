@@ -19,9 +19,12 @@ def main():
     parser.add_argument("--qa", action="store_true")
     parser.add_argument("--prepare-only", action="store_true")
     parser.add_argument("--ux-b", action="store_true", help="Build UX0176b into its own artifact directory")
+    parser.add_argument("--ux-c", action="store_true", help="Build UX0176c with a separate save sandbox")
     args = parser.parse_args()
     global WORK
-    if args.ux_b:
+    if args.ux_c:
+        WORK = ROOT / "tmp/v132_ux_c"
+    elif args.ux_b:
         WORK = ROOT / "tmp/v132_ux_b"
     WORK.mkdir(parents=True, exist_ok=True)
     if subprocess.check_output(["git", "branch", "--show-current"], cwd=ROOT, text=True).strip() != "codex/v132-ux":
@@ -53,7 +56,8 @@ def main():
     # The packaged test build is usable without touching a previous installation's saves.
     for source in (stage / "scripts").rglob("*.gd"):
         text = source.read_text(encoding="utf-8-sig")
-        text = re.sub(r'user://(?:0172b_sandbox/|0176_sandbox/)?', 'user://0176_sandbox/', text)
+        sandbox = "0176c_sandbox" if args.ux_c else "0176_sandbox"
+        text = re.sub(r'user://(?:0172b_sandbox/|0176_sandbox/|0176c_sandbox/)?', 'user://' + sandbox + '/', text)
         source.write_text(text, encoding="utf-8")
     qa = stage / "scripts/qa"
     qa.mkdir(exist_ok=True)
@@ -63,15 +67,22 @@ def main():
                 if path.is_file():
                     path.unlink()
     dependencies = ["tools/tests/V132UX0176Test.gd", "tools/tests/V130RBattleButtonHotfixTest.gd", "tools/tests/V130RFixB01Test.gd", "_mockup/release_audit_v130/Audit.gd"]
-    if args.ux_b:
+    if args.ux_b or args.ux_c:
         dependencies.insert(0, "tools/tests/V132UX0176bTest.gd")
+    if args.ux_c:
+        dependencies.insert(0, "tools/tests/V132UX0176cTest.gd")
     if args.qa:
         for relative in dependencies:
             source = (ROOT / relative).read_text(encoding="utf-8")
+            if args.ux_c:
+                source = source.replace('user://0176b/', 'user://0176c/')
+                if args.target == "android" and relative.endswith("V132UX0176bTest.gd"):
+                    # Keep this owned activity in front until the host restores the normal APK.
+                    source = source.replace('\tget_tree().quit(0 if failures.is_empty() else 1)', '\tawait get_tree().create_timer(120).timeout\n\tget_tree().quit(0 if failures.is_empty() else 1)')
             for old in dependencies:
                 source = source.replace("res://" + old, "res://scripts/qa/" + Path(old).name)
             (qa / Path(relative).name).write_text(source, encoding="utf-8")
-        test_name = "V132UX0176bTest" if args.ux_b else "V132UX0176Test"
+        test_name = "V132UX0176cTest" if args.ux_c else "V132UX0176bTest" if args.ux_b else "V132UX0176Test"
         scene = stage / ("scenes/qa/" + test_name + ".tscn")
         scene.parent.mkdir(exist_ok=True)
         scene.write_text((ROOT / ("tools/tests/" + test_name + ".tscn")).read_text(encoding="utf-8").replace("res://tools/tests/", "res://scripts/qa/"), encoding="utf-8")
@@ -81,7 +92,8 @@ def main():
         for path in qa.iterdir():
             if path.is_file():
                 path.unlink()
-    (qa / "UX0176Sandbox.gd").write_text('extends Node\nfunc _enter_tree() -> void:\n\tDirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("user://0176_sandbox/"))\n', encoding="utf-8")
+    sandbox = "0176c_sandbox" if args.ux_c else "0176_sandbox"
+    (qa / "UX0176Sandbox.gd").write_text('extends Node\nfunc _enter_tree() -> void:\n\tDirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("user://' + sandbox + '/"))\n', encoding="utf-8")
     project = project.replace("[autoload]", '[autoload]\nUX0176Sandbox="*res://scripts/qa/UX0176Sandbox.gd"')
     (stage / "project.godot").write_text(project, encoding="utf-8")
     presets = (ROOT / "export_presets.cfg").read_text(encoding="utf-8")
@@ -101,7 +113,7 @@ def main():
     code = runner.run(label + "_import", stage, ["--headless", "--editor", "--import"], isolated=False, timeout=900)
     if code:
         return code
-    output = WORK / ("MawangCastle-UX0176" + ("b" if args.ux_b else "") + ("-qa" if args.qa else "") + (".apk" if args.target == "android" else ".exe"))
+    output = WORK / ("MawangCastle-UX0176" + ("c" if args.ux_c else "b" if args.ux_b else "") + ("-qa" if args.qa else "") + (".apk" if args.target == "android" else ".exe"))
     code = runner.run(label + "_export", stage, ["--headless", "--export-debug" if args.target == "android" else "--export-release", "Android" if args.target == "android" else "Windows Desktop", str(output)], isolated=False, timeout=900)
     print(json.dumps({"path":str(output), "bytes":output.stat().st_size if output.exists() else 0, "exit_code":code}), flush=True)
     return code

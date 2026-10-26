@@ -4,6 +4,7 @@ const ART := "res://assets/maps/v130r_step4/"
 const Presentation = preload("res://scripts/map_builder/ApprovedActorPresentation.gd")
 const TACTICS := ["rally","focus_attack","hold_ground","emergency_retreat"]
 const TITLES := ["map.rally_choose_a_road_tile","map.focus_fire_choose_an_enemy","map.hold_ground_return_to_post","map.emergency_retreat_recovery_nest"]
+const NOTICES := ["map.command_notice_rally","map.command_notice_focus_attack","map.command_notice_hold_ground","map.command_notice_emergency_retreat"]
 var view: Control
 var battle
 var bar: Control
@@ -24,6 +25,7 @@ var target_banner: Control
 var target_label: Label
 var command_notice: Label
 var notice_until := 0.0
+var notice_command := ""
 var feedback: Control
 var gold_material: ShaderMaterial
 var command_hint: Label
@@ -102,6 +104,8 @@ func setup(owner_view: Control, controller) -> void:
 	text_button(target_banner,Rect2(702*factor,10*factor,184*factor,56*factor),words("× 취소","× Cancel","× 取消"),cancel_command).name = "CancelTarget"
 	target_banner.hide()
 	command_notice = view.tray_label(view.chrome,"",Rect2((view.size.x/view.ui_unit-600)/2,bar.position.y-56,600,48),28,true); command_notice.hide()
+	command_notice.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	LanguageSettings.locale_changed.connect(update_command_notice)
 	battle_status = view.label_at(view.chrome,"",Vector2(24,130 if view.food_enabled() else 105),20,true)
 	health_status = view.label_at(view.chrome,"",Vector2(24,165 if view.food_enabled() else 140),18)
 	skills = Control.new(); skills.name = "SelectedMonsterSkills"; skills.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -146,8 +150,12 @@ func restore_back_behavior() -> void:
 	if pending_command=="": get_tree().quit_on_go_back = previous_back_quit
 
 func show_command_notice(id: String) -> void:
-	command_notice.text = [words("집결! 6초","Rally! 6s","集结！6秒"),words("집중! 6초","Focus! 6s","集火！6秒"),words("사수! 6초","Hold! 6s","坚守！6秒"),words("후퇴! 6초","Retreat! 6s","撤退！6秒")][TACTICS.find(id)]
+	notice_command = id
+	update_command_notice()
 	notice_until = Time.get_ticks_msec()/1000.0+1.8; command_notice.show()
+
+func update_command_notice(_locale: String = "") -> void:
+	if notice_command!="": command_notice.text = LanguageSettings.text(NOTICES[TACTICS.find(notice_command)])
 
 func select_unit(unit: Node) -> void:
 	if is_instance_valid(selected): selected.set_selected(false)
