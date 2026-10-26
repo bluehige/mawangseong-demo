@@ -153,6 +153,8 @@ func render_map() -> void:
 	selection_layer = Node2D.new(); selection_layer.name = "SelectedBuildingOutline"; world.add_child(selection_layer)
 	root.graph.layout["approved_map_step2"] = placement
 	if is_instance_valid(monster_ui): monster_ui.render_units(); monster_ui.refresh_cards()
+	# Rebuilt cave sprites must cover the current camera after construction too.
+	if is_instance_valid(chrome): set_camera(camera_center,camera_scale)
 	if is_instance_valid(mini_viewport): call_deferred("rebuild_minimap")
 
 func cell_highlight(parent: Node, cell: Vector2i, tint: Color) -> Sprite2D:
