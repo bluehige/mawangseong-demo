@@ -101,7 +101,7 @@ func build_controls(hud: Control, tab_parent: Control, bar: Control) -> void:
 	view.tray_label(roster_panel,LanguageSettings.text("map.clear_all"),Rect2(action_x-6,236*factor,108*factor,30*factor),18)
 	detail = Control.new(); detail.name = "MonsterAdjacentInfo"; detail.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	view.chrome.add_child(detail)
-	ghost = view.art_at(view.chrome,portrait(members.keys()[0]),Rect2(0,0,128*factor,128*factor)); ghost.name = "MonsterDragGhost"; ghost.modulate.a = .8; ghost.hide()
+	ghost = view.art_at(view.chrome,portrait(members.keys()[0]),Rect2(0,0,160*factor,160*factor)); ghost.name = "MonsterDragGhost"; ghost.modulate.a = .96; ghost.hide()
 	set_mode(mode)
 
 func set_mode(next: String) -> void:
@@ -180,14 +180,14 @@ func render_sites() -> void:
 		for slot in range(view.placement.defense_points[b.id].size()):
 			var target := {"building":b.id,"slot":slot}
 			var empty := Model.occupant(assignments,target)==""
-			view.cell_highlight(view.sites_layer,Model.cell(view.placement,target),Color(.3,1,.75,.85 if drag_started and empty else .25))
+			view.cell_highlight(view.sites_layer,Model.cell(view.placement,target),Color(.88,.8,.63,.85 if drag_started and empty else .25))
 		if drag_started and b.capacity>0:
 			var front: Vector2i = view.placement.doors[b.id].front[0]
 			var extra := 0
 			for delta in [Vector2i(-1,0),Vector2i(0,-1),Vector2i(2,0),Vector2i(0,2),Vector2i(-2,0)]:
 				var c: Vector2i = front+delta
 				if view.placement.road_cells.has(c) and target_at(c).is_empty() and not view.placement.water.has(c):
-					view.cell_highlight(view.sites_layer,c,Color(1,.18,.16,.75)); overflow_cells[c] = true; extra += 1
+					view.cell_highlight(view.sites_layer,c,Color(.32,.28,.24,.8)); overflow_cells[c] = true; extra += 1
 				if extra==2: break
 
 func target_at(c: Vector2i) -> Dictionary:
@@ -219,7 +219,7 @@ func preview_drop(point: Vector2) -> Dictionary:
 				var d: float = view.screen_cell(Vector2(Model.cell(view.placement,candidate))+Vector2(.5,.5)).distance_to(point)
 				if d<distance: distance = d; target = candidate
 	var cell: Vector2i = view.cell_at(point) if target.is_empty() else Model.cell(view.placement,target)
-	view.cell_highlight(drop_preview,cell,Color(1,.15,.16,.85) if target.is_empty() else Color(.3,1,.65,.85))
+	view.cell_highlight(drop_preview,cell,Color(.3,.27,.23,.9) if target.is_empty() else Color(.92,.85,.67,.95))
 	nearest_target = target
 	return target
 

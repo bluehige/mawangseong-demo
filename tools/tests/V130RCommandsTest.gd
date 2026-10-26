@@ -199,14 +199,17 @@ func test_commands(b) -> void:
 		game.combat_time=15.99
 		expect(b.command_remaining()>0,id+" persists until deadline")
 		view().battle_ui.refresh()
-		expect(view().battle_ui.command_timers[id].visible and view().battle_ui.command_timers[id].text!="",id+" visible remaining seconds")
+		if id in view().battle_ui.TACTICS:
+			expect(view().battle_ui.command_timers[id].visible and view().battle_ui.command_timers[id].text!="",id+" visible remaining seconds")
+		else: expect(not view().battle_ui.command_buttons.has(id),id+" compatibility path is hidden from the four-command bar")
 		game.combat_time=16.0
 		# Exercise real expiry on the next simulation tick, including the exact boundary.
 		b.physics_process(1.0/60.0)
 		expect(b.command=="" and b.command_target==null and b.command_point==Vector2.ZERO and b.command_remaining()==0,id+" clears expired target and movement")
 		expect(game.global_directive==Constants.DIRECTIVE_DEFENSE and b._directive_attack_multiplier(unit)==1.0 and b._apply_directive_damage_taken_modifier(unit,1000)==500,id+" returns to defense multipliers")
 		view().battle_ui.refresh()
-		expect(not view().battle_ui.command_timers[id].visible,id+" timer disappears after expiry")
+		if id in view().battle_ui.TACTICS:
+			expect(not view().battle_ui.command_timers[id].visible,id+" timer disappears after expiry")
 		unit.position=b.home(unit); unit.stop_navigation(); b.update_monster_path(unit)
 		expect(b.command_target==null,id+" leaves ordinary target selection")
 		expect(b._combat_action_target(unit,[other,target],100)==other,id+" ordinary attacks stop preferring the former focus")

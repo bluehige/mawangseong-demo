@@ -899,6 +899,20 @@ func issue_command(id: String, point: Vector2 = Vector2.INF, target: Node = null
 	reset_command()
 	command = id; command_target = target if id=="focus_attack" else null; command_until = root.combat_time+COMMAND_SECONDS
 	command_point = map.clamp_to_walkable(point) if point!=Vector2.INF else map.center("recovery_nest" if map.layout.doors.has("recovery_nest") else "throne")
+	if id=="emergency_retreat" and point==Vector2.INF:
+		# Player-built nests have instance IDs (e.g. recovery_nest_3).
+		# Resolve their actual door rather than silently falling back to the throne.
+		var nearest := INF
+		var origin := Vector2.ZERO
+		var alive := 0
+		for unit in root.monster_units:
+			if unit.is_alive(): origin += unit.position; alive += 1
+		origin = origin/maxi(1,alive) if alive>0 else command_point
+		for building in map.layout.buildings:
+			if building.kind!="recovery_nest" or not map.layout.doors.has(building.id): continue
+			var destination: Vector2 = map.center(str(building.id))
+			var distance := origin.distance_squared_to(destination)
+			if distance<nearest: nearest = distance; command_point = destination
 	root.global_directive = Constants.DIRECTIVE_DEFENSE
 	if id=="emergency_retreat": root.global_directive = Constants.DIRECTIVE_SURVIVAL
 	elif id=="focus_attack": root.global_directive = Constants.DIRECTIVE_ALL_OUT

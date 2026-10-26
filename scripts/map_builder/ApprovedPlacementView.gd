@@ -163,6 +163,10 @@ func cell_highlight(parent: Node, cell: Vector2i, tint: Color) -> Sprite2D:
 	sprite.position = project(Vector2(cell)+Vector2(.5,.5))
 	sprite.scale = Vector2(.94,.94); sprite.modulate = tint
 	parent.add_child(sprite)
+	var outline := Line2D.new(); outline.name = "PlacementCellBorder"
+	outline.points = PackedVector2Array([Vector2(-64,0),Vector2(0,-32),Vector2(64,0),Vector2(0,32),Vector2(-64,0)])
+	outline.width = 5; outline.default_color = Color("e6cf9e") if tint.get_luminance()>.4 else Color("80745f")
+	outline.antialiased = true; sprite.add_child(outline)
 	return sprite
 
 func label_at(parent: Node, text: String, point: Vector2, font_size: int = 18, heading: bool = false) -> Label:
@@ -304,8 +308,8 @@ func build_chrome() -> void:
 		for number in costs[kind].get_children():
 			if number is Label: number.add_theme_font_size_override("font_size",roundi(30*factor)); number.position.y = 0; number.size = Vector2(56*factor,40*factor)
 		index += 1
-	build_drag_ghost = art_at(chrome,UI_ART+"build_barracks.png",Rect2(0,0,128*factor,128*factor))
-	build_drag_ghost.name = "BuildDragGhost"; build_drag_ghost.modulate.a = .85; build_drag_ghost.hide()
+	build_drag_ghost = art_at(chrome,UI_ART+"build_barracks.png",Rect2(0,0,160*factor,160*factor))
+	build_drag_ghost.name = "BuildDragGhost"; build_drag_ghost.modulate.a = .96; build_drag_ghost.hide()
 	scale_label = label_at(chrome,"",Vector2(28,size.y/ui_unit-32),14)
 	scale_label.hide()
 	radial = Control.new(); radial.name = "BuildingRadial"; radial.mouse_filter = Control.MOUSE_FILTER_IGNORE; chrome.add_child(radial)
@@ -357,7 +361,7 @@ func build_phase_controls(parent: Control) -> void:
 	for i in 3:
 		var button := Button.new(); button.name = ["BuildTab","PlaceTab","CombatStep"][i]
 		button.position = Vector2(14+i*120,8)*factor; button.size = Vector2(116,64)*factor
-		button.add_theme_font_override("font",TITLE_FONT); button.add_theme_font_size_override("font_size",roundi(23*factor))
+		button.add_theme_font_override("font",TITLE_FONT); button.add_theme_font_size_override("font_size",roundi(30*factor))
 		button.pressed.connect(func():
 			if battle!=null: return
 			if i<2: monster_ui.set_mode("build" if i==0 else "place")
@@ -389,11 +393,27 @@ func update_phase_controls() -> void:
 	for i in 3:
 		var step := phase_steps[i]
 		step.text = ("✓ " if i<current else str(i+1)+" ")+titles[i]
-		step.modulate = Color(1.3,1.12,.64) if i==current else Color(.9,.86,.72) if i<current else Color(.56,.56,.6)
+		step.modulate = Color.WHITE if i==current else Color(.83,.8,.73) if i<current else Color(.52,.51,.49)
+		var step_style := StyleBoxFlat.new(); step_style.bg_color = Color("514532") if i==current else Color("24221f")
+		step_style.border_color = Color("dfc58e") if i==current else Color("66573e"); step_style.set_border_width_all(3 if i==current else 1)
+		for state_name in ["normal","hover","pressed","disabled","focus"]: step.add_theme_stylebox_override(state_name,step_style)
+		var step_px := roundi(30*(1.2 if UISettings.is_mobile_input() else 1.0))
+		while step_px>18 and TITLE_FONT.get_string_size(step.text,HORIZONTAL_ALIGNMENT_LEFT,-1,step_px).x>step.size.x-8: step_px -= 1
+		step.add_theme_font_size_override("font_size",step_px)
 		step.disabled = current==2
-	phase_panel.visible = current<2
+	phase_panel.show(); phase_button.visible = current<2; phase_status.visible = current<2
+	if current==2:
+		var factor := 1.2 if UISettings.is_mobile_input() else 1.0
+		phase_panel.size.y = 80*factor
+		phase_panel.position.y = size.y/ui_unit-298*factor-12
+		ui_rects["phases"] = Rect2(phase_panel.position*ui_unit,phase_panel.size*ui_unit)
 	phase_button.text = root.continuity.localized("다음: 몬스터 배치 ▶","Next: Deploy ▶","下一步：布置怪物 ▶") if current==0 else LanguageSettings.text("map.ready") if preparation_only() else root.continuity.localized("전투 시작","Start battle","开始战斗")
 	phase_button.add_theme_color_override("font_color",Color("ffe29a") if current==0 else Color("ffd05c"))
+	for state_name in ["normal","hover","pressed","focus"]:
+		var style := StyleBoxFlat.new(); style.bg_color = Color("66563b") if current==1 else Color("302b23")
+		style.border_color = Color("e8ce98") if current==1 else Color("a48c5b")
+		style.set_border_width_all(5 if current==1 else 2); style.set_corner_radius_all(9)
+		phase_button.add_theme_stylebox_override(state_name,style)
 	var font: Font = phase_button.get_theme_font("font")
 	var px := roundi(30*(1.2 if UISettings.is_mobile_input() else 1.0))
 	while px>18 and font.get_string_size(phase_button.text,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x>phase_button.size.x-32: px -= 1
@@ -434,11 +454,14 @@ func build_mobile_actions() -> void:
 
 func cancel_mobile_action() -> void:
 	if battle!=null:
-		battle_ui.pending_command = ""; battle_ui.refresh()
+		battle_ui.cancel_command()
 	else:
 		monster_ui.cancel_drag(); monster_ui.close_info(); cancel_build(); clear_context()
 
 func _process(_delta: float) -> void:
+	if is_instance_valid(phase_button) and phase_panel.visible:
+		var pulse := 1.0+.055*sin(Time.get_ticks_msec()/1000.0*3.0) if monster_ui.mode=="place" else 1.0
+		phase_button.self_modulate = Color(pulse,pulse,pulse)
 	if is_instance_valid(tray_instruction): tray_instruction.visible = status_text.text.is_empty()
 	if not UISettings.is_mobile_input() or not is_instance_valid(mobile_actions): return
 	var command_pending: bool = battle!=null and is_instance_valid(battle_ui) and battle_ui.pending_command!=""
@@ -544,8 +567,8 @@ func show_default() -> void:
 	var center := START_CENTER
 	if placement.get("grade","E") in ["F","D","C"]: center = project(Vector2(Placement.dimensions(placement))/2)
 	# Center the map in the workspace above the tray, without the old top tabs.
-	var workspace := Rect2(Vector2(16,110)*ui_unit,Vector2(size.x-340*ui_unit,ui_rects.build.position.y-122*ui_unit))
-	var zoom := START_ZOOM*ScreenLayout.unit(size)
+	var workspace := Rect2(Vector2(16,82)*ui_unit,Vector2(size.x-32*ui_unit,ui_rects.build.position.y-64*ui_unit))
+	var zoom := START_ZOOM*1.28*ScreenLayout.unit(size)
 	var targets := start_targets()
 	if not targets.is_empty():
 		var bounds := targets[0]
@@ -585,12 +608,9 @@ func set_camera(center: Vector2, factor: float) -> void:
 	world.position = size/2-camera_center*camera_scale
 	var cave: Sprite2D = world.get_node_or_null("DynamicCaveBackground")
 	if cave!=null:
-		var extent := Vector2(4000,2250).max(size/camera_scale)*1.02
+		var extent := Vector2(4000,2250).max(size/camera_scale)*1.08
 		cave.scale = extent/cave.texture.get_size()
-		var bg_center := Vector2(1856,1260)
-		for axis in range(2):
-			bg_center[axis] = clampf(bg_center[axis],camera_center[axis]+half[axis]-extent[axis]/2,camera_center[axis]-half[axis]+extent[axis]/2)
-		cave.position = bg_center-extent/2
+		cave.position = camera_center-extent/2
 	if scale_label!=null: scale_label.text = LanguageSettings.text("map.wheel_zoom_drag_pan_f_full_2_start_esc_cancel")
 	if is_instance_valid(radial): update_context_position()
 	update_minimap_outline()
@@ -653,13 +673,13 @@ func update_preview(point: Vector2) -> void:
 		preview = Placement.rebuild(preview)
 	for child in preview_layer.get_children(): child.free()
 	var valid: bool = preview.get("ok",false)
-	var tint := Color(.3,1,.65,.68) if valid else Color(1,.15,.16,.8)
+	var tint := Color(.92,.85,.67,.9) if valid else Color(.3,.27,.23,.85)
 	var side: Vector2i = placement.catalog[build_kind].size
 	for y in range(side.y):
 		for x in range(side.x): cell_highlight(preview_layer,cell+Vector2i(x,y),tint)
 	if valid:
 		for c in preview.road_cells:
-			if not placement.road_cells.has(c): cell_highlight(preview_layer,c,Color(.25,.8,1,.65))
+			if not placement.road_cells.has(c): cell_highlight(preview_layer,c,Color(.8,.74,.59,.7))
 		if build_kind not in ["spikes","sticky"]:
 			var id := moving_id if moving_id!="" else build_kind+"_"+str(preview.serial)
 			for c in preview.influence.get(id,[]): cell_highlight(preview_layer,c,Color(.55,.45,1,.13))
@@ -667,7 +687,7 @@ func update_preview(point: Vector2) -> void:
 			var objects: Array = []
 			Assembly.building(self,preview,b,objects,preview_layer)
 			for r in objects:
-				var sprite := Assembly.piece(self,r.asset,r.anchor,preview_layer); sprite.modulate.a = .48
+				var sprite := Assembly.piece(self,r.asset,r.anchor,preview_layer); sprite.modulate.a = .8
 			for c in preview.doors[id].front: cell_highlight(preview_layer,c,Color(1,.8,.25,.9))
 	else:
 		status_text.text = LanguageSettings.text(Placement.NAMES[build_kind])+" · "+str(preview.get("errors",[LanguageSettings.text("map.cannot_place_here")])[0])
@@ -675,7 +695,7 @@ func update_preview(point: Vector2) -> void:
 	var asset := "traps/"+build_kind+".png" if build_kind in ["spikes","sticky"] else "interiors/"+build_kind+".png"
 	if not valid or build_kind in ["spikes","sticky"]:
 		var anchor := project(Vector2(cell)+Vector2(.5,.5)) if side==Vector2i.ONE else project(Vector2(cell.x,cell.y+side.y))
-		var ghost := Assembly.piece(self,asset,anchor,preview_layer); ghost.modulate = Color(1,1,1,.42) if valid else Color(1,.5,.5,.42)
+		var ghost := Assembly.piece(self,asset,anchor,preview_layer); ghost.modulate = Color(1,1,1,.8) if valid else Color(.55,.51,.45,.75)
 	if valid: status_text.text = LanguageSettings.text(Placement.NAMES[build_kind])+LanguageSettings.text("map.ready_to_place")
 
 func commit_preview() -> void:
@@ -971,6 +991,8 @@ func _gui_input(event: InputEvent) -> void:
 	else: super._gui_input(event)
 
 func handle_key(event: InputEvent) -> bool:
+	if battle!=null and event is InputEventKey and event.pressed and event.keycode==KEY_ESCAPE and battle_ui.pending_command!="":
+		battle_ui.cancel_command(); return true
 	if UISettings.is_mobile_input() and event is InputEventKey and event.pressed and event.keycode==KEY_ESCAPE:
 		if build_kind!="" or monster_ui.drag_id!="" or monster_ui.selected!="" or (battle!=null and battle_ui.pending_command!=""):
 			cancel_mobile_action(); return true

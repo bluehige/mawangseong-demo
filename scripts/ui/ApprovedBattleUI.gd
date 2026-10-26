@@ -1,9 +1,9 @@
 extends Node
-## GPT raster command controls; no text-only buttons or procedural decoration.
+## Four persistent commands using existing kit art and restrained gold feedback.
 const ART := "res://assets/maps/v130r_step4/"
 const Presentation = preload("res://scripts/map_builder/ApprovedActorPresentation.gd")
-const TACTICS := ["rally","focus_attack","emergency_retreat","hold_ground","lure_retreat"]
-const TITLES := ["map.rally_choose_a_road_tile","map.focus_fire_choose_an_enemy","map.emergency_retreat_recovery_nest","map.hold_ground_return_to_post","map.lure_retreat_choose_a_road_tile"]
+const TACTICS := ["rally","focus_attack","hold_ground","emergency_retreat"]
+const TITLES := ["map.rally_choose_a_road_tile","map.focus_fire_choose_an_enemy","map.hold_ground_return_to_post","map.emergency_retreat_recovery_nest"]
 var view: Control
 var battle
 var bar: Control
@@ -19,32 +19,96 @@ var direct_button: TextureButton
 var pending_command := ""
 var refresh_clock := 0.0
 var mobile_vitals_clock := 0.0
+var command_rings := {}
+var target_banner: Control
+var target_label: Label
+var command_notice: Label
+var notice_until := 0.0
+var feedback: Control
+var gold_material: ShaderMaterial
+var command_hint: Label
+var speed_heading: Label
+var previous_back_quit := true
+var fitted_locale := ""
+
+func _notification(what: int) -> void:
+	if what==NOTIFICATION_WM_GO_BACK_REQUEST: handle_back_request()
+
+func handle_back_request() -> void:
+	if pending_command!="": cancel_command()
+
+func _exit_tree() -> void:
+	if pending_command!="": get_tree().quit_on_go_back = previous_back_quit
+
+func words(ko: String, en: String, zh: String) -> String:
+	return view.root.continuity.localized(ko,en,zh)
+
+func command_name(id: String) -> String:
+	return [words("모여!","Rally!","集合！"),words("공격!","Attack!","攻击！"),words("지켜!","Hold!","坚守！"),words("후퇴!","Retreat!","撤退！")][TACTICS.find(id)]
+
+func descriptions() -> Array:
+	return [words("집결 · 길 선택","Gather · choose road","集结 · 选择道路"),words("집중 · 적 선택","Focus · choose enemy","集火 · 选择敌人"),words("사수 · 제자리","Defend · stay at post","防守 · 守住原位"),words("회복 둥지로","To recovery nest","返回恢复巢穴")]
+
+func command_style(active: bool = false) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("393329") if active else Color("1d1c1c")
+	style.border_color = Color("e0c28b") if active else Color("88734e")
+	style.set_border_width_all(4 if active else 2); style.set_corner_radius_all(8)
+	return style
+
+func text_button(parent: Node, rect: Rect2, text: String, action: Callable) -> Button:
+	var control := Button.new(); control.text = text; control.position = rect.position; control.size = rect.size
+	control.add_theme_font_override("font",view.TITLE_FONT); control.add_theme_font_size_override("font_size",26)
+	for state in ["normal","hover","pressed","focus"]: control.add_theme_stylebox_override(state,command_style(state!="normal"))
+	control.add_theme_color_override("font_color",Color("eee0c3")); control.pressed.connect(action)
+	parent.add_child(control); return control
 
 func setup(owner_view: Control, controller) -> void:
 	view = owner_view; battle = controller
-	bar = view.panel_image(view.chrome,Rect2(590,956,740,100)); bar.name = "BattleCommandBar"
-	if UISettings.is_mobile_input(): bar.position = Vector2(340,920); bar.size = Vector2(1240,148)
+	previous_back_quit = get_tree().quit_on_go_back
+	get_window().go_back_requested.connect(handle_back_request)
+	var factor := 1.2 if UISettings.is_mobile_input() else 1.0
+	gold_material = ShaderMaterial.new(); gold_material.shader = preload("res://scripts/ui/CommandGold.gdshader")
+	var width := 1260*factor
+	bar = view.panel_image(view.chrome,Rect2((view.size.x/view.ui_unit-width)/2,view.size.y/view.ui_unit-210*factor-12,width,210*factor)); bar.name = "BattleCommandBar"
+	command_hint = view.tray_label(bar,words("대상 = 누른 뒤 지도에서 고르기 · 즉시 = 바로 발동 · 6초","Target = press, then choose on map · Instant = acts now · 6s","目标＝按下后在地图选择 · 即时＝立即生效 · 6秒"),Rect2(16*factor,2*factor,width-32*factor,36*factor),21)
 	for i in range(TACTICS.size()):
 		var id: String = TACTICS[i]
-		command_buttons[id] = button(bar,ART+"tactic_"+id+".png",Vector2(18+i*84,10),76,func(): choose_command(id),LanguageSettings.text(TITLES[i]))
-		if UISettings.is_mobile_input(): command_buttons[id].position = Vector2(36+i*132,28)
-		var timer: Label = view.label_at(command_buttons[id],"",Vector2(0,52),18,true)
-		timer.name = "CommandRemaining"; timer.size = Vector2(76,24)
-		timer.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		timer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var control := text_button(bar,Rect2(Vector2(16+i*210,42)*factor,Vector2(200,160)*factor),"",func(): choose_command(id))
+		control.name = "Command_"+id; control.tooltip_text = LanguageSettings.text(TITLES[i])
+		command_buttons[id] = control
+		var icon: TextureRect = view.art_at(control,ART+"tactic_"+id+".png",Rect2(Vector2(12,16)*factor,Vector2(68,68)*factor)); icon.material = gold_material
+		var tag: Label = view.tray_label(control,"◎ "+words("대상","Target","目标") if i<2 else "ϟ "+words("즉시","Instant","即时"),Rect2(Vector2(82,12)*factor,Vector2(108,34)*factor),21,true)
+		tag.name = "CommandMode"; tag.add_theme_color_override("font_color",Color("d6bf92"))
+		view.tray_label(control,command_name(id),Rect2(Vector2(8,78)*factor,Vector2(184,48)*factor),32,true).name = "CommandName"
+		view.tray_label(control,descriptions()[i],Rect2(Vector2(8,128)*factor,Vector2(184,30)*factor),20).name = "CommandDescription"
+		var timer: Label = view.tray_label(control,"",Rect2(Vector2(82,51)*factor,Vector2(108,28)*factor),20,true)
+		timer.name = "CommandRemaining"
 		command_timers[id] = timer
+		var ring := preload("res://scripts/ui/CommandTimer.gd").new(); ring.position = Vector2(8,12)*factor; ring.size = Vector2(76,76)*factor
+		ring.mouse_filter = Control.MOUSE_FILTER_IGNORE; control.add_child(ring); command_rings[id] = ring
+	var divider := ColorRect.new(); divider.color = Color("88734e"); divider.position = Vector2(862,52)*factor; divider.size = Vector2(2,140)*factor; divider.mouse_filter = Control.MOUSE_FILTER_IGNORE; bar.add_child(divider)
+	speed_heading = view.tray_label(bar,words("속도","Speed","速度"),Rect2(Vector2(880,42)*factor,Vector2(360,34)*factor),22,true)
 	for i in range(4):
 		var id: String = ["pause","1","2","3"][i]
-		speed_buttons[id] = button(bar,ART+"speed_"+id+".png",Vector2(460+i*66,19),58,func(): choose_speed(id),LanguageSettings.text("map.paused") if i==0 else LanguageSettings.text("map.speed")+id)
-		if UISettings.is_mobile_input(): speed_buttons[id].position = Vector2(728+i*132,37)
+		var speed := text_button(bar,Rect2(Vector2(882+i*90,80)*factor,Vector2(82,112)*factor),"",func(): choose_speed(id))
+		speed_buttons[id] = speed
+		var icon: TextureRect = view.art_at(speed,ART+"speed_"+id+".png",Rect2(Vector2(13,6)*factor,Vector2(56,56)*factor)); icon.material = gold_material
+		view.tray_label(speed,words("정지","Pause","暂停") if i==0 else words(id+"배",id+"×",id+"倍"),Rect2(Vector2(2,70)*factor,Vector2(78,34)*factor),21,true).name = "SpeedName"
+	feedback = preload("res://scripts/ui/CommandMapFeedback.gd").new(); feedback.name = "CommandMapFeedback"; feedback.ui = self
+	feedback.mouse_filter = Control.MOUSE_FILTER_IGNORE; view.chrome.add_child(feedback); view.chrome.move_child(feedback,0)
+	target_banner = view.panel_image(view.chrome,Rect2((view.size.x/view.ui_unit-900*factor)/2,100*factor,900*factor,76*factor)); target_banner.name = "CommandTargetBanner"
+	target_label = view.tray_label(target_banner,"",Rect2(16*factor,8*factor,670*factor,60*factor),28,true)
+	text_button(target_banner,Rect2(702*factor,10*factor,184*factor,56*factor),words("× 취소","× Cancel","× 取消"),cancel_command).name = "CancelTarget"
+	target_banner.hide()
+	command_notice = view.tray_label(view.chrome,"",Rect2((view.size.x/view.ui_unit-600)/2,bar.position.y-56,600,48),28,true); command_notice.hide()
 	battle_status = view.label_at(view.chrome,"",Vector2(24,130 if view.food_enabled() else 105),20,true)
 	health_status = view.label_at(view.chrome,"",Vector2(24,165 if view.food_enabled() else 140),18)
 	skills = Control.new(); skills.name = "SelectedMonsterSkills"; skills.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	view.chrome.add_child(skills)
 	view.update_phase_controls()
 	view.ui_rects.erase("tabs")
-	view.ui_rects.build = Rect2(Vector2(590,956)*view.ui_unit,Vector2(740,100)*view.ui_unit)
-	if UISettings.is_mobile_input(): view.ui_rects.build = Rect2(bar.position*view.ui_unit,bar.size*view.ui_unit)
+	view.ui_rects.build = Rect2(bar.position*view.ui_unit,bar.size*view.ui_unit)
 	view.ui_rects["battle_status"] = Rect2(Vector2(20,125 if view.food_enabled() else 100)*view.ui_unit,Vector2(490,85)*view.ui_unit)
 	battle.root._build_update3_duo_link_combat_hud()
 
@@ -61,10 +125,29 @@ func choose_speed(id: String) -> void:
 	refresh()
 
 func choose_command(id: String) -> void:
+	if id not in TACTICS: return
 	if id in ["emergency_retreat","hold_ground"]:
-		battle.issue_command(id); pending_command = ""
-	else: pending_command = id
+		if battle.issue_command(id): show_command_notice(id)
+		pending_command = ""
+	else: pending_command = "" if pending_command==id else id
+	update_back_behavior()
 	refresh()
+
+func cancel_command() -> void:
+	pending_command = ""; update_back_behavior(); refresh()
+
+func update_back_behavior() -> void:
+	# Intercept Android Back only while choosing a target; restore its prior policy.
+	if pending_command!="" and get_tree().quit_on_go_back:
+		previous_back_quit = true; get_tree().quit_on_go_back = false
+	elif pending_command=="": restore_back_behavior.call_deferred()
+
+func restore_back_behavior() -> void:
+	if pending_command=="": get_tree().quit_on_go_back = previous_back_quit
+
+func show_command_notice(id: String) -> void:
+	command_notice.text = [words("집결! 6초","Rally! 6s","集结！6秒"),words("집중! 6초","Focus! 6s","集火！6秒"),words("사수! 6초","Hold! 6s","坚守！6秒"),words("후퇴! 6초","Retreat! 6s","撤退！6秒")][TACTICS.find(id)]
+	notice_until = Time.get_ticks_msec()/1000.0+1.8; command_notice.show()
 
 func select_unit(unit: Node) -> void:
 	if is_instance_valid(selected): selected.set_selected(false)
@@ -137,9 +220,10 @@ func map_input(event: InputEvent) -> bool:
 		var target: Node
 		if pending_command=="focus_attack":
 			target = pick_display_unit(battle.root.enemy_units,point,true)
-			if target==null: return true
-		elif not battle.map.is_walkable(point): return true
-		battle.issue_command(pending_command,point,target); pending_command = ""; return true
+			if target==null: cancel_command(); return true
+		elif not battle.map.is_walkable(point): cancel_command(); return true
+		if battle.issue_command(pending_command,point,target): show_command_notice(pending_command)
+		cancel_command(); return true
 	var unit: Node = pick_display_unit(battle.root.monster_units,point)
 	if unit!=null: select_unit(unit); return true
 	return false
@@ -162,6 +246,9 @@ func pick_display_unit(candidates: Array, point: Vector2, feet_fallback: bool = 
 
 func refresh() -> void:
 	if not battle.running: return
+	command_hint.text = words("대상 = 누른 뒤 지도에서 고르기 · 즉시 = 바로 발동 · 6초","Target = press, then choose on map · Instant = acts now · 6s","目标＝按下后在地图选择 · 即时＝立即生效 · 6秒")
+	speed_heading.text = words("속도","Speed","速度")
+	target_banner.get_node("CancelTarget").text = words("× 취소","× Cancel","× 取消")
 	var alive := 0
 	for enemy in battle.root.enemy_units:
 		if enemy.is_alive(): alive += 1
@@ -170,14 +257,37 @@ func refresh() -> void:
 		LanguageSettings.text("map.paused") if battle.root.combat_paused else LanguageSettings.text("map.d_1fs") % [battle.root.combat_speed,battle.root.combat_time]]
 	if pending_command!="": battle_status.text += " · "+LanguageSettings.text(TITLES[TACTICS.find(pending_command)])
 	var remaining: float = battle.command_remaining()
+	target_banner.visible = pending_command!=""
+	if target_banner.visible:
+		target_label.text = words("모일 길을 누르세요","Choose a road to rally","点击要集结的道路") if pending_command=="rally" else words("공격할 적을 누르세요","Choose an enemy to attack","点击要攻击的敌人")
+		view.ui_rects["command_target"] = Rect2(target_banner.position*view.ui_unit,target_banner.size*view.ui_unit)
+	else: view.ui_rects.erase("command_target")
 	for id in command_buttons:
+		var control: Control = command_buttons[id]
+		control.get_node("CommandName").text = command_name(id)
+		control.get_node("CommandDescription").text = descriptions()[TACTICS.find(id)]
+		control.get_node("CommandMode").text = "◎ "+words("대상","Target","目标") if TACTICS.find(id)<2 else "ϟ "+words("즉시","Instant","即时")
 		var active: bool = id==battle.command and remaining>0
-		command_buttons[id].modulate = Color(1.25,1.15,.7) if active or id==pending_command else Color.WHITE
+		command_buttons[id].add_theme_stylebox_override("normal",command_style(active or id==pending_command))
 		command_timers[id].text = "%.1fs"%remaining if active else ""
 		command_timers[id].visible = active
+		command_rings[id].remaining = remaining if active else 0.0; command_rings[id].queue_redraw()
 	for id in speed_buttons:
+		speed_buttons[id].get_node("SpeedName").text = words("정지","Pause","暂停") if id=="pause" else words(id+"배",id+"×",id+"倍")
 		var active: bool = battle.root.combat_paused if id=="pause" else not battle.root.combat_paused and int(id)==int(battle.root.combat_speed)
-		speed_buttons[id].modulate = Color(1.25,1.15,.7) if active else Color.WHITE
+		speed_buttons[id].add_theme_stylebox_override("normal",command_style(active))
+	if fitted_locale!=LanguageSettings.locale:
+		for label in bar.find_children("*","Label",true,false):
+			if not label.has_meta("ux0176_slot"): continue
+			var font: Font = label.get_theme_font("font")
+			var slot: Vector2 = label.get_meta("ux0176_slot")
+			var px: int = label.get_meta("command_base_font",label.get_theme_font_size("font_size"))
+			label.set_meta("command_base_font",px)
+			while px>16 and (font.get_string_size(label.text,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x>slot.x or font.get_height(px)>slot.y): px -= 1
+			label.add_theme_font_size_override("font_size",px); label.size = slot
+		fitted_locale = LanguageSettings.locale
+	feedback.queue_redraw()
+	command_notice.visible = Time.get_ticks_msec()/1000.0<notice_until
 	view.placement.resources.mana = GameState.mana; view.placement.resources.gold = GameState.gold
 	view.update_wallet()
 

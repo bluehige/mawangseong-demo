@@ -18,7 +18,12 @@ def main():
     parser.add_argument("target", choices=["windows", "android"])
     parser.add_argument("--qa", action="store_true")
     parser.add_argument("--prepare-only", action="store_true")
+    parser.add_argument("--ux-b", action="store_true", help="Build UX0176b into its own artifact directory")
     args = parser.parse_args()
+    global WORK
+    if args.ux_b:
+        WORK = ROOT / "tmp/v132_ux_b"
+    WORK.mkdir(parents=True, exist_ok=True)
     if subprocess.check_output(["git", "branch", "--show-current"], cwd=ROOT, text=True).strip() != "codex/v132-ux":
         raise RuntimeError("UX0176 only runs on codex/v132-ux")
     stage = WORK / (args.target + "_stage")
@@ -58,16 +63,19 @@ def main():
                 if path.is_file():
                     path.unlink()
     dependencies = ["tools/tests/V132UX0176Test.gd", "tools/tests/V130RBattleButtonHotfixTest.gd", "tools/tests/V130RFixB01Test.gd", "_mockup/release_audit_v130/Audit.gd"]
+    if args.ux_b:
+        dependencies.insert(0, "tools/tests/V132UX0176bTest.gd")
     if args.qa:
         for relative in dependencies:
             source = (ROOT / relative).read_text(encoding="utf-8")
             for old in dependencies:
                 source = source.replace("res://" + old, "res://scripts/qa/" + Path(old).name)
             (qa / Path(relative).name).write_text(source, encoding="utf-8")
-        scene = stage / "scenes/qa/V132UX0176Test.tscn"
+        test_name = "V132UX0176bTest" if args.ux_b else "V132UX0176Test"
+        scene = stage / ("scenes/qa/" + test_name + ".tscn")
         scene.parent.mkdir(exist_ok=True)
-        scene.write_text((ROOT / "tools/tests/V132UX0176Test.tscn").read_text(encoding="utf-8").replace("res://tools/tests/", "res://scripts/qa/"), encoding="utf-8")
-        project = re.sub(r'run/main_scene="[^"]+"', 'run/main_scene="res://scenes/qa/V132UX0176Test.tscn"', project)
+        scene.write_text((ROOT / ("tools/tests/" + test_name + ".tscn")).read_text(encoding="utf-8").replace("res://tools/tests/", "res://scripts/qa/"), encoding="utf-8")
+        project = re.sub(r'run/main_scene="[^"]+"', 'run/main_scene="res://scenes/qa/' + test_name + '.tscn"', project)
     else:
         # Remove historical probe scripts only in this task's own staging copy.
         for path in qa.iterdir():
@@ -93,7 +101,7 @@ def main():
     code = runner.run(label + "_import", stage, ["--headless", "--editor", "--import"], isolated=False, timeout=900)
     if code:
         return code
-    output = WORK / ("MawangCastle-UX0176" + ("-qa" if args.qa else "") + (".apk" if args.target == "android" else ".exe"))
+    output = WORK / ("MawangCastle-UX0176" + ("b" if args.ux_b else "") + ("-qa" if args.qa else "") + (".apk" if args.target == "android" else ".exe"))
     code = runner.run(label + "_export", stage, ["--headless", "--export-debug" if args.target == "android" else "--export-release", "Android" if args.target == "android" else "Windows Desktop", str(output)], isolated=False, timeout=900)
     print(json.dumps({"path":str(output), "bytes":output.stat().st_size if output.exists() else 0, "exit_code":code}), flush=True)
     return code
