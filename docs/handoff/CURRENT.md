@@ -1,3 +1,13 @@
+## 2026-10-26 V132 UX-1 0176 / PARTIAL · Android OS 검증 잔여
+
+[단계 CTA·공통 카드 트레이·빌드·예상도 비교·제한](V132_UX_0176_2026-10-26.md). 사용자10/26 12:51 승인. `codex/v131-android2=518b3e86`에서 새 `codex/v132-ux`, 최종 코드/도구 `5acab02d1bf96929f8191156e7f09a6d505fdae6` (게임 코드62ed8a9a). 우하단 단계·큰 CTA, 양 플랫폼 큰 카드/가로 관성·스냅/탭·드래그 배치, 위 고스트·유효 칸, 상단 우측 미니맵·안전 영역·튜토리얼 연결. 기존 GPT UI·NEXON Maplestory, 새 이미지/스토리/밸런스/저장 형식 변경0.
+
+실제 QA EXE PC84·모바일 입력96, DAY1→DAY2 특화/전투/저장, 변경 UI3언어 넘침0·사본v1~v6 30검사 PASS. 일반 EXE/PCK와 debug APK471,249,493bytes(arm64+x86_64/target36/서명·CRC정상), 정규화263스크립트 일치·원본6저장 해시 보존. Windows4장+모바일 **미리보기**3장960px, 직접12/15장. **Android OS 에뮬레이터 실행/캡처 NOT_RUN**: adb모든호출 실기기시리얼 제한의 예외 미응답. S23미연결/FPS NOT_TESTED. 전체 회귀/전체 캠페인/별도 전체 검수 NOT_REQUESTED. **STATUS partial / 최종 종료1**, 전체 PASS 아님.
+
+산출물 `tmp/v132_ux/MawangCastle-UX0176.exe`·동명PCK·동명APK. 로컬 영어 커밋만, push/PR/태그/main/Steam Ready/PC브랜치/동급생/기존 에뮬레이터 변경0, 최종 작업소유 Godot0. 다음은 헤드의 전용 에뮬레이터 adb시리얼 예외 결정→실제 Android 검증; 폰 연결 시에만 S23 확인. 기존 아래 기록은 역사 자료로 보존한다.
+
+---
+
 ## 2026-10-24 Android 0173b release AAB / TARGETED_PASS · 사용자 확인 대기
 
 [설치·서명·용량·Play 업로드 안내 인계](ANDROID_0173b_AAB_2026-10-24.md). `codex/v131-android2`, 시작 `a05a1a59`, 구현·검증 `8a4ac27fa16bff1d02b2ba3b3b3746b21d9e9445`. 사용자10/24 00:51 승인과0173b 명세로 NDK29.0.14206865·SDK 라이선스·공식 bundletool1.18.3 설치를 완료했다. 사용자 입력용 새 콘솔만 띄우고 입력하지 않았다. 키/DPAPI 존재 여부를5분 간격으로 확인해10분째 준비 완료, 비밀번호는 기존 DPAPI→메모리 경로만 사용했다. 키 복사·이동·삭제·재생성0.
