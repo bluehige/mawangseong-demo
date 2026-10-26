@@ -218,6 +218,7 @@ func _input(event: InputEvent) -> void:
 				mouse_motion(point)
 				mouse_button(point,false)
 			elif event.canceled: cancel_drag()
+			if scrolling and is_instance_valid(scroll) and scroll.has_method("finish_swipe"): scroll.finish_swipe()
 			fingers.erase(event.index); close_description()
 			if fingers.is_empty(): primary = -1; multi = false; target = null; dialogue_press = null; dialogue_background = false
 		return
@@ -242,7 +243,10 @@ func _input(event: InputEvent) -> void:
 		var vertical := scroll.vertical_scroll_mode!=ScrollContainer.SCROLL_MODE_DISABLED and absf(offset.y)>absf(offset.x)*1.3
 		if scrolling or (offset.length()>SLOP and (horizontal or vertical)):
 			scrolling = true
-			if horizontal: scroll.scroll_horizontal -= roundi(event.position.x-last.x)
+			if horizontal:
+				var distance: float = (event.position.x-last.x)/maxf(scroll.get_global_transform_with_canvas().get_scale().x,0.01)
+				if scroll.has_method("swipe_by"): scroll.swipe_by(distance)
+				else: scroll.scroll_horizontal -= roundi(distance)
 			if vertical: scroll.scroll_vertical -= roundi(event.position.y-last.y)
 			last = event.position
 			return

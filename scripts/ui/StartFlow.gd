@@ -245,16 +245,17 @@ func update_highlights(view: Node) -> void:
 			var mark := raster_panel(targets,Rect2(point-Vector2(90,30),Vector2(180,60)),"Highlight_"+id)
 			label(mark,text(id),Rect2(8,5,164,50),24,"MapLabel_"+id).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	elif guide_step==2:
-		label(targets,"▼ "+text("build"),Rect2(630,832,670,50),30,"BuildHighlight")
+		label(targets,"▼ "+text("build"),Rect2(view.local_ui("build").position-Vector2(0,54),Vector2(670,50)),30,"BuildHighlight")
 		ButtonGlow.attach(view.chrome.find_child("BuildTab",true,false))
 		for control in view.palette_buttons.values(): ButtonGlow.attach(control)
 	elif guide_step==3:
-		label(targets,"▼ "+text("place"),Rect2(878,122,440,50),28,"PlaceHighlight")
+		label(targets,"▼ "+text("place"),Rect2(view.local_ui("tabs").position-Vector2(60,58),Vector2(440,50)),28,"PlaceHighlight")
+		ButtonGlow.attach(view.phase_button)
 		ButtonGlow.attach(view.chrome.find_child("PlaceTab",true,false))
 		ButtonGlow.attach(view.monster_ui.roster_panel.find_child("place_auto",true,false))
 		# The live placement mode owns its glowing legal defense cells.
 	elif guide_step==4:
-		label(targets,"▼ "+text("battle"),Rect2(1120,122,440,50),28,"BattleHighlight")
+		label(targets,"▼ "+text("battle"),Rect2(view.local_ui("tabs").position-Vector2(60,58),Vector2(440,50)),28,"BattleHighlight")
 		ButtonGlow.attach(view.chrome.find_child("ApprovedDayAction",true,false))
 	if guide_step==1: ButtonGlow.attach(guide.find_child("StartGuideNext",true,false))
 

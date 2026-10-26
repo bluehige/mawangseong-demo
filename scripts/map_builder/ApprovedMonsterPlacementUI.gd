@@ -29,6 +29,11 @@ var drag_id := ""
 var drag_started := false
 var drag_origin := Vector2.ZERO
 var ghost: TextureRect
+var tray: ScrollContainer
+var tap_selected := ""
+var drop_preview: Node2D
+var nearest_target := {}
+var pointer_held := false
 const Spec = preload("res://scripts/systems/SpecializationEffects.gd")
 var info_height := 324.0
 var skills: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/skills.json"))
@@ -72,53 +77,39 @@ func build_controls(hud: Control, tab_parent: Control, bar: Control) -> void:
 	if view.food_enabled(): food_detail = view.label_at(view.chrome,"",Vector2(200,91),16)
 	var warning_text: Label = view.label_at(warning,LanguageSettings.text("map.hunger_risk"),Vector2(32,3),17,true)
 	warning_text.modulate = Color(1,.55,.4)
-	var mobile := UISettings.is_mobile_input()
-	roster_panel = view.panel_image(view.chrome,Rect2(24,820 if mobile else 866,1560,250 if mobile else 204)); roster_panel.name = "MonsterRoster"
-	count_label = view.label_at(roster_panel,"",Vector2(22,12),17,true)
-	view.label_at(roster_panel,LanguageSettings.text("map.drag_cards_to_glowing_posts_drop_to_swap_drag_out_to_remove"),Vector2(290,14),16)
+	var factor := 1.2 if UISettings.is_mobile_input() else 1.0
+	roster_panel = view.panel_image(view.chrome,view.local_ui("build")); roster_panel.name = "MonsterRoster"
+	count_label = view.label_at(roster_panel,"",Vector2.ZERO,17,true); count_label.hide()
+	view.tray_label(roster_panel,view.root.continuity.localized("끌어다 놓거나, 눌러서 고른 뒤 바닥을 누르세요","Drag a card, or select it and tap the floor.","拖放卡牌，或选中后点击地面。"),Rect2(20,5,roster_panel.size.x-40,36*factor),22)
+	tray = view.create_card_tray(roster_panel,members.size(),120*factor)
 	var index := 0
-	var card_parent: Control = roster_panel
-	if mobile:
-		var scroll := ScrollContainer.new(); scroll.name = "MobileRosterScroll"
-		scroll.position = Vector2(16,54); scroll.size = Vector2(1280,188)
-		scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
-		roster_panel.add_child(scroll)
-		card_parent = Control.new(); card_parent.custom_minimum_size = Vector2(members.size()*172,160)
-		scroll.add_child(card_parent)
 	for id in members:
 		var row: Dictionary = members[id]
-		var rect := Rect2(index*172,0,160,156) if mobile else Rect2(18+(index%12)*115,44+(index/12)*73,111,69)
-		var card: Control = view.panel_image(card_parent,rect); card.name = id
-		view.art_at(card,portrait(id),Rect2(4,4,45,59))
-		view.art_at(card,view.KIT+role_icon(row)+"_64.png",Rect2(50,108 if mobile else 46,17,17))
-		view.fit_label(view.label_at(card,row.display_name,Vector2(50,3),14,true),106 if mobile else 57,9)
-		view.art_at(card,view.KIT+"food_64.png",Rect2(50,80 if mobile else 25,18,18))
-		view.label_at(card,str(row.upkeep),Vector2(70,80 if mobile else 25),15)
-		view.label_at(card,"Lv"+str(int(row.level)),Vector2(70,108 if mobile else 46),11)
+		var card: Control = view.create_tray_card(tray.get_node("Cards"),index,id)
+		view.art_at(card,portrait(id),Rect2(Vector2(36,44)*factor,Vector2(128,128)*factor))
+		view.art_at(card,view.KIT+"food_64.png",Rect2(Vector2(45,8)*factor,Vector2(30,30)*factor))
+		view.tray_label(card,str(row.upkeep),Rect2(Vector2(80,3)*factor,Vector2(65,40)*factor),30)
+		view.tray_label(card,row.display_name,Rect2(Vector2(8,178)*factor,Vector2(184,44)*factor),30,true)
 		card.gui_input.connect(func(event):
 			if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and event.pressed:
-				begin_drag(id,event.global_position); card.accept_event())
+				begin_drag(id,view.get_global_transform_with_canvas().affine_inverse()*event.global_position); card.accept_event())
 		cards[id] = card; index += 1
-	view.image_button(roster_panel,"place_auto",Vector2(1422,43),64,auto_place,LanguageSettings.text("map.auto_deploy_suggested_roles_within_food_income"))
-	view.label_at(roster_panel,LanguageSettings.text("map.auto"),Vector2(1438,109),15)
-	view.image_button(roster_panel,"place_clear_all",Vector2(1490,43),56,clear_all,LanguageSettings.text("map.clear_all"))
-	view.label_at(roster_panel,LanguageSettings.text("map.clear_all"),Vector2(1488,109),14)
-	if mobile:
-		roster_panel.get_node("place_auto").position = Vector2(1320,86)
-		roster_panel.get_node("place_clear_all").position = Vector2(1452,86)
+	var action_x: float = roster_panel.size.x-112*factor
+	view.image_button(roster_panel,"place_auto",Vector2(action_x,52*factor),80*factor,auto_place,LanguageSettings.text("map.auto_deploy_suggested_roles_within_food_income"))
+	view.tray_label(roster_panel,LanguageSettings.text("map.auto"),Rect2(action_x,134*factor,96*factor,30*factor),20)
+	view.image_button(roster_panel,"place_clear_all",Vector2(action_x,168*factor),64*factor,clear_all,LanguageSettings.text("map.clear_all"))
+	view.tray_label(roster_panel,LanguageSettings.text("map.clear_all"),Rect2(action_x-6,236*factor,108*factor,30*factor),18)
 	detail = Control.new(); detail.name = "MonsterAdjacentInfo"; detail.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	view.chrome.add_child(detail)
-	ghost = view.art_at(view.chrome,portrait(members.keys()[0]),Rect2(0,0,80,88)); ghost.name = "MonsterDragGhost"; ghost.modulate.a = .8; ghost.hide()
+	ghost = view.art_at(view.chrome,portrait(members.keys()[0]),Rect2(0,0,128*factor,128*factor)); ghost.name = "MonsterDragGhost"; ghost.modulate.a = .8; ghost.hide()
 	set_mode(mode)
 
 func set_mode(next: String) -> void:
 	cancel_drag(); close_info(); view.clear_context(); view.cancel_build(); mode = next
 	if not is_instance_valid(roster_panel): return
 	roster_panel.visible = mode=="place"; build_bar.visible = mode=="build"
-	if UISettings.is_mobile_input(): view.ui_rects.build = Rect2(Vector2(24,820)*view.ui_unit,Vector2(1560,250)*view.ui_unit) if mode=="place" else Rect2(Vector2(320,850)*view.ui_unit,Vector2(1240,220)*view.ui_unit)
-	else: view.ui_rects.build = Rect2(Vector2(24,866)*view.ui_unit,Vector2(1560,204)*view.ui_unit) if mode=="place" else Rect2(Vector2(522,900)*view.ui_unit,Vector2(876,170)*view.ui_unit)
-	for i in range(2): tabs.get_child(i*3).modulate = Color(1.25,1.12,.75) if i==int(mode=="place") else Color(.65,.65,.72)
+	view.ui_rects.build = view.ScreenLayout.panels(view.size).build
+	view.update_phase_controls()
 	refresh_cards(); render_sites()
 
 func refresh_cards() -> void:
@@ -126,15 +117,17 @@ func refresh_cards() -> void:
 	for id in cards:
 		var card: Control = cards[id]
 		var locked: bool = id not in active
+		card.get_node("SelectedFrame").visible = id==tap_selected or id==drag_id
 		card.modulate = Color(.4,.4,.48) if locked else Color(.68,.85,.75) if assignments.has(id) else Color.WHITE
 		var lock := card.get_node_or_null("RecruitLock")
 		if locked and lock==null:
 			lock = view.art_at(card,view.KIT+"lock_64.png",Rect2(9,17,32,32)); lock.name = "RecruitLock"
 		elif not locked and lock!=null: lock.free()
 		if view.food_enabled() and GameState.is_hungry(str(members[id].species_id)): card.modulate = Color(1,.55,.35)
-		card.tooltip_text = (LanguageSettings.text("map.not_recruited") if locked else LanguageSettings.text("map.deployed") if assignments.has(id) else LanguageSettings.text("map.reserve"))+LanguageSettings.ui_text(members[id].stats.role)
+		card.tooltip_text = LanguageSettings.ui_text(members[id].display_name)+" · "+(LanguageSettings.text("map.not_recruited") if locked else LanguageSettings.text("map.deployed") if assignments.has(id) else LanguageSettings.text("map.reserve"))+LanguageSettings.ui_text(members[id].stats.role)
 	if is_instance_valid(count_label): count_label.text = LanguageSettings.text("map.deployed_d_d_recruited_d") % [assignments.size(),total_slots(),active.size()]
 	update_food()
+	view.update_phase_controls()
 
 func total_slots() -> int:
 	var count := 0
@@ -204,47 +197,72 @@ func target_at(c: Vector2i) -> Dictionary:
 	return {}
 
 func begin_drag(id: String, point: Vector2) -> void:
-	if id not in unlocked():
-		view.request_join(id); return
-	close_info(); view.dragging = false; drag_id = id; drag_origin = point; drag_started = false
+	close_info(); tap_selected = id; pointer_held = true
+	view.dragging = false; drag_id = id; drag_origin = point; drag_started = false
+	refresh_cards()
 
 func cancel_drag() -> void:
-	drag_id = ""; drag_started = false
+	drag_id = ""; tap_selected = ""; drag_started = false; pointer_held = false; nearest_target = {}
 	if is_instance_valid(ghost): ghost.hide()
-	render_sites()
+	if is_instance_valid(drop_preview): drop_preview.free()
+	refresh_cards(); render_sites()
+
+func preview_drop(point: Vector2) -> Dictionary:
+	if is_instance_valid(drop_preview): drop_preview.free()
+	drop_preview = Node2D.new(); drop_preview.name = "MonsterDropPreview"; view.preview_layer.add_child(drop_preview)
+	var target := target_at(view.cell_at(point))
+	if target.is_empty():
+		var distance: float = 90*view.ui_unit
+		for building in view.placement.defense_points:
+			for slot in view.placement.defense_points[building].size():
+				var candidate := {"building":building,"slot":slot}
+				var d: float = view.screen_cell(Vector2(Model.cell(view.placement,candidate))+Vector2(.5,.5)).distance_to(point)
+				if d<distance: distance = d; target = candidate
+	var cell: Vector2i = view.cell_at(point) if target.is_empty() else Model.cell(view.placement,target)
+	view.cell_highlight(drop_preview,cell,Color(1,.15,.16,.85) if target.is_empty() else Color(.3,1,.65,.85))
+	nearest_target = target
+	return target
 
 func input_event(event: InputEvent) -> bool:
 	if mode!="place" or drag_id=="": return false
-	if event is InputEventMouseMotion:
-		if event.position.distance_to(drag_origin)>7:
+	if event is InputEventMouseMotion and pointer_held:
+		if event.position.distance_to(drag_origin)>12:
+			if drag_id not in unlocked(): drag_started = true; return false
 			if not drag_started: drag_started = true; render_sites()
-			ghost.texture = view.texture(portrait(drag_id)); ghost.position = event.position/view.ui_unit-Vector2(40,75); ghost.show()
+			ghost.texture = view.texture(portrait(drag_id)); ghost.position = event.position/view.ui_unit-Vector2(ghost.size.x/2,140+ghost.size.y/2); ghost.show()
+			preview_drop(event.position)
 		view.get_viewport().set_input_as_handled(); return true
 	if event is InputEventMouseButton:
 		if event.button_index==MOUSE_BUTTON_RIGHT and event.pressed: cancel_drag(); return true
-		if event.button_index==MOUSE_BUTTON_LEFT and not event.pressed:
-			var id := drag_id
+		if event.button_index==MOUSE_BUTTON_LEFT and not event.pressed and pointer_held:
+			var id := drag_id; pointer_held = false
+			if id not in unlocked():
+				var recruit := not drag_started
+				cancel_drag()
+				if recruit: view.request_join(id)
+				view.get_viewport().set_input_as_handled(); return true
 			if drag_started:
-				var drop_cell: Vector2i = view.cell_at(event.position)
-				if overflow_cells.has(drop_cell):
-					cancel_drag(); view.get_viewport().set_input_as_handled(); return true
-				var target := target_at(drop_cell)
 				var over_ui := false
 				for r in view.ui_rects.values():
 					if r.has_point(event.position): over_ui = true
-				if over_ui: target = {}
-				# An invalid map cell releases an existing unit; roster drops do nothing.
-				apply_drop(id,target)
-			else: show_info(id)
-			cancel_drag(); view.get_viewport().set_input_as_handled(); return true
+				var target := {} if over_ui else preview_drop(event.position)
+				if not target.is_empty(): apply_drop(id,target)
+				cancel_drag()
+			else:
+				show_info(id); tap_selected = id; refresh_cards()
+			view.get_viewport().set_input_as_handled(); return true
 	return false
 
 func map_input(event: InputEvent) -> bool:
 	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and event.pressed:
+		if tap_selected!="" and not pointer_held:
+			var id := tap_selected; var target := preview_drop(event.position)
+			if not target.is_empty(): apply_drop(id,target)
+			cancel_drag(); close_info(); return true
 		var point: Vector2 = event.position/view.ui_unit
 		for id in units:
 			if unit_rect(id).grow(10).has_point(point): begin_drag(id,event.position); return true
-		close_info()
+		cancel_drag(); close_info()
 	return false
 
 func apply_drop(id: String, target: Dictionary) -> bool:

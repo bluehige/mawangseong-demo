@@ -41,8 +41,8 @@ func setup(owner_view: Control, controller) -> void:
 	health_status = view.label_at(view.chrome,"",Vector2(24,165 if view.food_enabled() else 140),18)
 	skills = Control.new(); skills.name = "SelectedMonsterSkills"; skills.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	view.chrome.add_child(skills)
-	for i in range(3):
-		view.monster_ui.tabs.get_child(i*3).modulate = Color(1.25,1.12,.75) if i==2 else Color(.45,.45,.5)
+	view.update_phase_controls()
+	view.ui_rects.erase("tabs")
 	view.ui_rects.build = Rect2(Vector2(590,956)*view.ui_unit,Vector2(740,100)*view.ui_unit)
 	if UISettings.is_mobile_input(): view.ui_rects.build = Rect2(bar.position*view.ui_unit,bar.size*view.ui_unit)
 	view.ui_rects["battle_status"] = Rect2(Vector2(20,125 if view.food_enabled() else 100)*view.ui_unit,Vector2(490,85)*view.ui_unit)

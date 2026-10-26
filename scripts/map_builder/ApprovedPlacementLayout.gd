@@ -6,11 +6,15 @@ static func unit(screen: Vector2) -> float:
 
 static func panels(screen: Vector2) -> Dictionary:
 	var u := unit(screen)
-	return {"hud":Rect2(24*u,18*u,490*u,66*u),
-		"tabs":Rect2(screen.x/2-312*u,18*u,736*u,96*u),
-		"tools":Rect2(screen.x-220*u,18*u,196*u,66*u),
-		"build":Rect2(screen.x/2-438*u,screen.y-180*u,876*u,170*u),
-		"minimap":Rect2(screen.x-304*u,screen.y-246*u,280*u,222*u)}
+	var touch := 1.2 if UISettings.is_mobile_input() else 1.0
+	var h := 280*touch*u
+	var action_width := 384*touch*u
+	return {"hud":Rect2(24*u,18*u,580*u,66*u),
+		"tabs":Rect2(screen.x-action_width-12*u,screen.y-h-10*u,action_width,h),
+		"tools":Rect2(screen.x-416*u,18*u,100*u,196*u),
+		"build":Rect2(12*u,screen.y-h-10*u,screen.x-action_width-36*u,h),
+		"minimap":Rect2(screen.x-304*u,18*u,280*u,196*u)}
+
 
 static func cut(region: Rect2, obstacle: Rect2) -> Array[Rect2]:
 	if not region.intersects(obstacle): return [region]

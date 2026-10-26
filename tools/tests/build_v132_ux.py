@@ -1,0 +1,99 @@
+"""Local UX0176 exports. Serial engine child, isolated staging and save profiles."""
+from pathlib import Path
+import argparse
+import json
+import re
+import shutil
+import subprocess
+import sys
+
+import run_android_0171 as runner
+
+ROOT = Path(__file__).resolve().parents[2]
+WORK = ROOT / "tmp/v132_ux"
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("target", choices=["windows", "android"])
+    parser.add_argument("--qa", action="store_true")
+    parser.add_argument("--prepare-only", action="store_true")
+    args = parser.parse_args()
+    if subprocess.check_output(["git", "branch", "--show-current"], cwd=ROOT, text=True).strip() != "codex/v132-ux":
+        raise RuntimeError("UX0176 only runs on codex/v132-ux")
+    stage = WORK / (args.target + "_stage")
+    if not stage.exists():
+        cache = ROOT / ("tmp/android_0172h/stage" if args.target == "android" else "tmp/android_0171/pc_stage")
+        if cache.exists():
+            shutil.copytree(cache, stage)
+        else:
+            sys.path.insert(0, str(ROOT / "tools"))
+            import android_export
+            from build_android_0171 import stage_copy
+            if args.target == "android":
+                android_export.prepare_stage(ROOT, stage)
+            else:
+                stage_copy(stage, False)
+    for directory in ["scripts", "scenes", "data"]:
+        for source in (ROOT / directory).rglob("*"):
+            if source.is_file():
+                destination = stage / source.relative_to(ROOT)
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(source, destination)
+    project = (ROOT / "project.godot").read_text(encoding="utf-8")
+    project = re.sub(r'\[editor_plugins\]\s+enabled=.*', '[editor_plugins]\n\nenabled=PackedStringArray()', project)
+    if args.target == "android":
+        project = project.replace("[rendering]", "[rendering]\ntextures/vram_compression/import_etc2_astc=true")
+    # All gameplay storage, including startup autoloads, stays inside this sandbox.
+    # The packaged test build is usable without touching a previous installation's saves.
+    for source in (stage / "scripts").rglob("*.gd"):
+        text = source.read_text(encoding="utf-8-sig")
+        text = re.sub(r'user://(?:0172b_sandbox/|0176_sandbox/)?', 'user://0176_sandbox/', text)
+        source.write_text(text, encoding="utf-8")
+    qa = stage / "scripts/qa"
+    qa.mkdir(exist_ok=True)
+    for directory in [qa, stage / "scenes/qa"]:
+        if directory.exists():
+            for path in directory.iterdir():
+                if path.is_file():
+                    path.unlink()
+    dependencies = ["tools/tests/V132UX0176Test.gd", "tools/tests/V130RBattleButtonHotfixTest.gd", "tools/tests/V130RFixB01Test.gd", "_mockup/release_audit_v130/Audit.gd"]
+    if args.qa:
+        for relative in dependencies:
+            source = (ROOT / relative).read_text(encoding="utf-8")
+            for old in dependencies:
+                source = source.replace("res://" + old, "res://scripts/qa/" + Path(old).name)
+            (qa / Path(relative).name).write_text(source, encoding="utf-8")
+        scene = stage / "scenes/qa/V132UX0176Test.tscn"
+        scene.parent.mkdir(exist_ok=True)
+        scene.write_text((ROOT / "tools/tests/V132UX0176Test.tscn").read_text(encoding="utf-8").replace("res://tools/tests/", "res://scripts/qa/"), encoding="utf-8")
+        project = re.sub(r'run/main_scene="[^"]+"', 'run/main_scene="res://scenes/qa/V132UX0176Test.tscn"', project)
+    else:
+        # Remove historical probe scripts only in this task's own staging copy.
+        for path in qa.iterdir():
+            if path.is_file():
+                path.unlink()
+    (qa / "UX0176Sandbox.gd").write_text('extends Node\nfunc _enter_tree() -> void:\n\tDirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("user://0176_sandbox/"))\n', encoding="utf-8")
+    project = project.replace("[autoload]", '[autoload]\nUX0176Sandbox="*res://scripts/qa/UX0176Sandbox.gd"')
+    (stage / "project.godot").write_text(project, encoding="utf-8")
+    presets = (ROOT / "export_presets.cfg").read_text(encoding="utf-8")
+    if args.target == "android":
+        presets = presets.replace("architectures/x86_64=false", "architectures/x86_64=true")
+    (stage / "export_presets.cfg").write_text(presets, encoding="utf-8")
+    if args.prepare_only:
+        print(json.dumps({"stage":str(stage), "prepared":True}), flush=True)
+        return 0
+    runner.WORK = WORK
+    label = args.target + ("_qa" if args.qa else "_debug")
+    code = runner.run(label + "_import", stage, ["--headless", "--editor", "--import"], isolated=False, timeout=900)
+    if code:
+        return code
+    output = WORK / ("MawangCastle-UX0176" + ("-qa" if args.qa else "") + (".apk" if args.target == "android" else ".exe"))
+    code = runner.run(label + "_export", stage, ["--headless", "--export-debug" if args.target == "android" else "--export-release", "Android" if args.target == "android" else "Windows Desktop", str(output)], isolated=False, timeout=900)
+    print(json.dumps({"path":str(output), "bytes":output.stat().st_size if output.exists() else 0, "exit_code":code}), flush=True)
+    return code
+
+
+if __name__ == "__main__":
+    WORK.mkdir(parents=True, exist_ok=True)
+    raise SystemExit(main())
