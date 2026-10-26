@@ -79,6 +79,9 @@ def main():
     presets = (ROOT / "export_presets.cfg").read_text(encoding="utf-8")
     if args.target == "android":
         presets = presets.replace("architectures/x86_64=false", "architectures/x86_64=true")
+        # The base branch now targets a signed AAB; this task needs a debug APK.
+        presets = presets.replace("gradle_build/use_gradle_build=true", "gradle_build/use_gradle_build=false")
+        presets = presets.replace("gradle_build/export_format=1", "gradle_build/export_format=0")
     (stage / "export_presets.cfg").write_text(presets, encoding="utf-8")
     if args.prepare_only:
         print(json.dumps({"stage":str(stage), "prepared":True}), flush=True)
