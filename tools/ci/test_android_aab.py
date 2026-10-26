@@ -61,7 +61,9 @@ class AndroidAabTest(unittest.TestCase):
         self.assertNotIn('runnable=true', staged)
         self.assertIn('package/signed=false', staged)
         self.assertIn('gradle_build/export_format=1', staged)
-        self.assertIn('version/name="1.3.1"', staged)
+        for line in original.splitlines():
+            if line.startswith(('version/name=', 'version/code=')):
+                self.assertIn(line, staged)
         # PC export options are preserved apart from device polling metadata.
         pc_before = original[original.index('[preset.1.options]'):original.index('[preset.5]')]
         pc_after = staged[staged.index('[preset.1.options]'):staged.index('[preset.5]')]
