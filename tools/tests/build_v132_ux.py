@@ -82,6 +82,8 @@ def main():
         # The base branch now targets a signed AAB; this task needs a debug APK.
         presets = presets.replace("gradle_build/use_gradle_build=true", "gradle_build/use_gradle_build=false")
         presets = presets.replace("gradle_build/export_format=1", "gradle_build/export_format=0")
+        # SDK overrides are Gradle-only; the installed APK template supplies them.
+        presets = re.sub(r'gradle_build/(min_sdk|target_sdk)="[^"]*"', r'gradle_build/\1=""', presets)
     (stage / "export_presets.cfg").write_text(presets, encoding="utf-8")
     if args.prepare_only:
         print(json.dumps({"stage":str(stage), "prepared":True}), flush=True)
