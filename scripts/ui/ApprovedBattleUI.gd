@@ -215,6 +215,8 @@ func position_skills() -> void:
 
 func map_input(event: InputEvent) -> bool:
 	if not event is InputEventMouseButton or not event.pressed: return false
+	if event.button_index==MOUSE_BUTTON_RIGHT and pending_command!="":
+		cancel_command(); return true
 	var point: Vector2 = view.world.to_local(event.position)
 	if UISettings.is_mobile_input(): point = (event.position-view.world.position)/view.camera_scale
 	if UISettings.is_mobile_input() and is_instance_valid(battle.direct_unit) and pending_command=="":

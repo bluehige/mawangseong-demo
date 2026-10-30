@@ -34,7 +34,7 @@ def verify(root=None):
     manifest = json.loads((content / 'steam-build-manifest.json').read_text(encoding='utf-8'))
     expected = json.loads((root / 'Scripts/package_identity.json').read_text(encoding='utf-8'))
     version = expected.get('version', '1.3.0')
-    if version not in ('1.3.0', '1.3.1') or manifest['version'] != version or manifest['source_commit'] != expected['source_commit']:
+    if version not in ('1.3.0', '1.3.1', '1.3.2') or manifest['version'] != version or manifest['source_commit'] != expected['source_commit']:
         raise ValueError('Wrong version/source commit')
     if not re.fullmatch('[0-9a-f]{40}', manifest['source_commit']):
         raise ValueError('Invalid source SHA')

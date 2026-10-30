@@ -15,7 +15,7 @@ var promotion_notice_remaining := 0.0
 var support_notice_remaining:=0.0
 var support_notice_deadline:=0.0
 var prototype_ambush_enabled := false
-const UPDATE_ID := "1.3.1"
+const UPDATE_ID := "1.3.2"
 
 func setup(value: Node) -> void:
 	root = value
@@ -293,7 +293,7 @@ func show_update() -> void:
 	update_open = true
 	var version := str(ProjectSettings.get_setting("application/config/version", ""))
 	var panel := modal("UpdateNotesOverlay", localized("업데이트 내역 · ", "Update notes · ", "更新记录 · ") + version)
-	var notes := localized("• 새 게임에서 쉬움·보통·어려움을 선택합니다. 이전 저장은 보통으로 이어집니다.\n\n• 적 웨이브와 추천 배치를 조정했습니다. DAY29는 전투 없는 준비일입니다.\n\n• 타격감, 유닛 1.4배 표시, 스프라이트 54종과 푸딩의 색을 다듬었습니다.\n\n• 패널·탭·튜토리얼 강조와 투명 초상을 개선했습니다.\n\n• 3언어 대사를 다듬고 대화 넘김·숨은 전투 UI 갱신을 최적화했습니다.", "• Choose Easy, Normal or Hard for a new campaign. Older saves use Normal.\n\n• Adjusted waves and recommended placement. DAY29 has no battle.\n\n• Refined impacts, 1.4x unit size, 54 sprite sets and Pudding colors.\n\n• Improved panels, tabs, tutorial highlights and transparent portraits.\n\n• Polished three-language dialogue and reduced dialogue and hidden UI updates.", "• 新周目可选简单、普通或困难，旧存档默认普通难度。\n\n• 调整敌方波次与推荐部署，第29天仍为无战斗的准备日。\n\n• 优化打击感、1.4倍单位显示、54套精灵图及布丁配色。\n\n• 改善面板、标签、教程高亮和透明立绘。\n\n• 润色三种语言的对白，优化对白推进与隐藏战斗界面刷新。")
+	var notes := localized("• 단계 버튼·카드 트레이와 드래그·클릭 배치를 개선했습니다.\n\n• 전투 명령은 모여·공격·지켜·후퇴 4개입니다. 모여·공격의 대상 지정은 우클릭·ESC로 취소할 수 있습니다.\n\n• 화면 아무 곳이나 눌러 대화를 넘기고, 대화창 텍스트 여백을 다듬었습니다.\n\n• 명령 알림이 선택한 언어로 표시됩니다.", "• Improved phase buttons, the card tray and drag or click placement.\n\n• Battle commands: Rally, Attack, Hold and Retreat. Right-click or ESC cancels Rally and Attack targeting.\n\n• Click anywhere to advance dialogue. Adjusted dialogue text padding.\n\n• Command notifications now follow the selected language.", "• 优化阶段按钮、卡牌托盘，以及拖放或点击部署。\n\n• 战斗指令：集合、攻击、坚守、撤退。鼠标右键或ESC可取消集合与攻击的目标选择。\n\n• 点击屏幕任意位置推进对白，调整对白文字边距。\n\n• 指令提示现随所选语言切换。")
 	root.hud.label(panel, notes, Vector2(64, 132), Vector2(1072, 500), 26, Color("#eee1d2"), HORIZONTAL_ALIGNMENT_LEFT, "UpdateNotesText", "body", VERTICAL_ALIGNMENT_TOP, TextServer.AUTOWRAP_WORD_SMART, 16)
 	root.hud.button(panel, localized("확인", "OK", "确定"), Rect2(340, 680, 520, 60), Callable(self, "acknowledge_update"), 24, "UpdateNotesConfirm")
 

@@ -305,6 +305,9 @@ func _build_shared_frame(parent: Control, speaker_id: String, speaker_name: Stri
 		advance = Callable(root, "_set_screen").bind(root.onboarding_dialogue_return_screen)
 	next.pressed.connect(advance)
 	root._connect_dialogue_click(strip, body, advance)
+	if not UISettings.is_mobile_input():
+		parent.mouse_filter = Control.MOUSE_FILTER_STOP
+		parent.gui_input.connect(root._on_dialogue_panel_input.bind(parent, advance))
 	Kit.apply_scale(strip, UISettings.text_scale, UISettings.is_touch_ui())
 	# Override only this surface instance; shared kit panels remain unchanged.
 	var top_color := Kit.Tokens.PANEL_RAISED
@@ -483,6 +486,7 @@ func _layout_monster_standing(image: TextureRect, slot: int, combat: bool) -> vo
 func _toolbar(parent: Control, legacy: bool) -> void:
 	var margin := MarginContainer.new()
 	margin.name = "DialogueToolbar"
+	if not UISettings.is_mobile_input(): margin.mouse_filter = Control.MOUSE_FILTER_STOP
 	parent.add_child(margin)
 	margin.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	margin.grow_horizontal = Control.GROW_DIRECTION_BEGIN

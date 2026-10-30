@@ -90,11 +90,12 @@ def assemble(args):
     shutil.copy2(root/'legal/THIRD_PARTY_NOTICES.txt',content/'THIRD_PARTY_NOTICES.txt')
     for name in ('VerifyContent.py','Upload.py','Upload_1.3.0.cmd','START_HERE_KO.md',
                  'PATCH_NOTES_KO.txt','PATCH_NOTES_EN.txt','PATCH_NOTES_ZH_CN.txt'):
-        source = TEMPLATES/'v131'/name if version == '1.3.1' and (TEMPLATES/'v131'/name).is_file() else TEMPLATES/name
+        version_templates = TEMPLATES / ('v' + version.replace('.', ''))
+        source = version_templates/name if (version_templates/name).is_file() else TEMPLATES/name
         target = ready/name.replace('1.3.0', version)
-        # Verifier supports both versions; other templates use versioned filenames.
+        # Verifier supports the selected versions; other templates use versioned filenames.
         text = source.read_text(encoding='utf-8')
-        version_specific = source.parent == TEMPLATES/'v131'
+        version_specific = source.parent == version_templates
         write(target, text if name == 'VerifyContent.py' or version_specific else text.replace('1.3.0', version))
     desc = 'v'+version+' - ' + sha[:12]
     identity = dict(version=version,source_commit=sha,description=desc,steamcmd=str(args.steamcmd))
@@ -217,7 +218,7 @@ Notes: `{desc}`
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source',type=Path,required=True)
-    parser.add_argument('--version', choices=['1.3.0','1.3.1'], default='1.3.0')
+    parser.add_argument('--version', choices=['1.3.0','1.3.1','1.3.2'], default='1.3.0')
     parser.add_argument('--ready',type=Path,required=True)
     parser.add_argument('--steamcmd',type=Path,required=True)
     parser.add_argument('--godot-copyright',type=Path,required=True)
