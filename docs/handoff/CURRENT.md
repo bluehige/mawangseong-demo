@@ -1,3 +1,13 @@
+## 2026-10-30 0178 PC/Steam 1.3.2 / PARTIAL · 로컬 패키지 생성 · 실제 EXE 검증 잔여
+
+[패키지·축소 회귀·보존·미완료 인계](V132_STEAM_READY_2026-10-30.md). 사용자21:21 결정으로 **PC/Steam1.3.2 먼저, Android 지인 피드백은 이후1.3.3**. `codex/v132-ux`, 시작 `88232b68`, 제품·도구 `9745067be8fa6f6d356052e74dfc474fcfd26d52`. PC/PE1.3.2/1.3.2.0, Android10302/1.3.2 유지. 3언어 공지·게임 내 안내와 PC 배경 클릭·우클릭 대상 취소·구 저장 반환형을 수정했다.
+
+쉬움/어려움 각130401 DAY3 각51검사, 보통130401 DAY30·후기881검사와 별도 재시작14검사 PASS. 보통 첫 시도28승·DAY28 일반 재도전1승·DAY29 무전투. 1.3.1 QA 저장6종42·마우스 UX282·대화 클릭16·재사용237·새 안내46·대화입력41검사 PASS, 3언어228조건/117432검사 넘침0. API100/스탯20·Python6검사 통과. 새 외부 `release/Steam-1.3.2-Ready` Content10파일·PCK5355·PE·공식DLL·ZIP975844073bytes/전엔트리 검증과 Content EXE headless 부팅 종료0·오류0. 기존 Steam/Android948파일·사용자 저장708파일 해시 동일.
+
+**전체 STATUS partial**: Computer Use 네이티브 pipe os error2·브라우저 host unavailable이 대체 연결·새 실행 세션·최종 재조회에서도 지속되어 **실제 EXE의1920×1080창/전체화면·1280×720 조작과 PC 크기 판정 NOT_RUN**. 자동 입력/부팅을 네이티브 검증으로 대체하지 않는다. 직접 이미지0/15, 최종 소유 Godot/게임0·다른 프로젝트 미조작. 영어 로컬 커밋만, push·태그·main·Steam 로그인/업로드/Steamworks0. 전체 회귀·전체 플레이·별도 전체 검수 NOT_REQUESTED. **다음: 연결 복구 후 동일 Content의 필수 실제 EXE 검증→인계 판정 갱신. Steam 조작은 사용자 몫. Android 피드백은1.3.3에서.**
+
+---
+
 ## 2026-10-27 Android 0177 / TARGETED_PASS ? Play ?? ??? AAB ?? ??
 
 [??????S23 ?? ????? ?? ??](ANDROID_0177_INTERNAL_TEST_2026-10-27.md). `codex/v132-ux`, ?? `8d78efe9`, ????? `521624235a59bf5bc02148a908885d190e219304`. Android? **1.3.2/10302**, PC/Steam ???Steam-1.3.1-Ready??? ??/???/?? ??. ??0173b PS1/DPAPI ??? ? release AAB? ????. ?? `release/Android-1.3.2-Test/mawangcastle-1.3.2-10302-release.aab` **416,901,346 bytes**, SHA256 `da43fa9949a4e28595d83c0dfb6228e2e51e44e817929e077a515a7f8e922fec`. ??? `cc29af5c?6aa232fc`?0173b? ??. jarsigner?bundletool validate?apksigner7??CRC/manifest PASS, S23 ?? ?? ?? ???? **414,643,687 bytes**. ??6/6???749????? ?? ko/en/zh-CN ?162/307/100? PASS. ?? ??? ??????Evidence ??.
