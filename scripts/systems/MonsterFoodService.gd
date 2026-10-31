@@ -58,7 +58,9 @@ static func settle(food: int, day: int, deployed: Array, state_value: Dictionary
 static func lines(ledger: Dictionary) -> Array[String]:
 	var result: Array[String] = []
 	if ledger.is_empty(): return result
-	result.append(LanguageSettings.text("map.food_d_income_d_upkeep_d_d_storage_d") % [ledger.before,ledger.income,ledger.paid,ledger.after,ledger.capacity])
+	# The equation ends BEFORE the storage cap; never equate 30+15-3 with 30.
+	var subtotal := maxi(0,int(ledger.before))+int(ledger.income)-int(ledger.paid)
+	result.append(LanguageSettings.text("map.food_d_income_d_upkeep_d_d_storage_d") % [ledger.before,ledger.income,ledger.paid,subtotal,ledger.capacity,ledger.after])
 	var names: Array[String] = []
 	for row in ledger.rows:
 		var definition: Dictionary = DataRegistry.monster(row.species)

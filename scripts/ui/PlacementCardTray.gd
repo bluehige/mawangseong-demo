@@ -8,12 +8,55 @@ var swiping := false
 var origin := Vector2.ZERO
 var previous := Vector2.ZERO
 var stamp := 0
+var hints: Control
+var previous_page: Button
+var next_page: Button
+
+func make_hint(direction: int) -> Button:
+	var button := Button.new(); button.text = "‹" if direction<0 else "›"
+	button.name = "PreviousCards" if direction<0 else "NextCards"
+	button.add_theme_font_override("font",preload("res://scripts/ui/UIFont.gd").font_for_role("button"))
+	button.add_theme_font_size_override("font_size",42)
+	button.add_theme_color_override("font_color",Color("e0c28b"))
+	var style := StyleBoxFlat.new(); style.bg_color = Color("20201f"); style.border_color = Color("a88a58")
+	style.set_border_width_all(2); style.set_corner_radius_all(8)
+	for state in ["normal","hover","pressed","focus"]: button.add_theme_stylebox_override(state,style)
+	button.pressed.connect(func():
+		velocity = 0; scroll_horizontal += roundi(direction*pitch); settling = true)
+	hints.add_child(button); return button
 
 func _ready() -> void:
 	vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	mouse_filter = Control.MOUSE_FILTER_PASS
 	set_process_input(not UISettings.is_mobile_input())
+	# Sibling overlay remains stationary while the content scrolls. Keep it
+	# outside ScrollContainer, whose direct children all participate in layout.
+	hints = Control.new(); hints.name = "CardScrollHints"; hints.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	get_parent().add_child.call_deferred(hints)
+	previous_page = make_hint(-1); next_page = make_hint(1)
+	hints.draw.connect(draw_edge_fades)
+
+func draw_edge_fades() -> void:
+	for direction in [-1,1]:
+		if not (previous_page.visible if direction<0 else next_page.visible): continue
+		for x in 36:
+			var alpha := .8*(1.0-x/36.0)
+			hints.draw_rect(Rect2(x if direction<0 else size.x-x-1,0,1,size.y),Color(.09,.1,.11,alpha))
+
+func refresh_hints() -> void:
+	if not is_instance_valid(hints) or not hints.is_inside_tree(): return
+	hints.position = position; hints.size = size; hints.visible = is_visible_in_tree()
+	var limit := maxf(0,get_h_scroll_bar().max_value-get_h_scroll_bar().page)
+	previous_page.visible = scroll_horizontal>1
+	next_page.visible = scroll_horizontal<limit-1
+	var width := 52.0*minf(1.2,pitch/212.0)
+	previous_page.position = Vector2(0,(size.y-80)/2); previous_page.size = Vector2(width,80)
+	next_page.position = Vector2(size.x-width,(size.y-80)/2); next_page.size = Vector2(width,80)
+	hints.queue_redraw()
+
+func _exit_tree() -> void:
+	if is_instance_valid(hints): hints.queue_free()
 
 func swipe_by(distance: float) -> void:
 	var now := Time.get_ticks_msec()
@@ -55,6 +98,7 @@ func _input(event: InputEvent) -> void:
 		previous = point
 
 func _process(delta: float) -> void:
+	refresh_hints()
 	if not is_visible_in_tree() or not settling: return
 	if absf(velocity)>25:
 		var before := scroll_horizontal

@@ -24,7 +24,7 @@ var dialogue_background := false
 
 func dialogue_surface() -> Control:
 	if game.pause_menu_open or (game.current_screen!="dialogue" and not game.story_combat_overlay_open): return null
-	for id in ["DialogueBacklogOverlay","PauseMenuOverlay","CampaignLeaveConfirmation","UpdateNotesOverlay"]:
+	for id in ["DialogueBacklogOverlay","PauseMenuOverlay","CampaignLeaveConfirmation","UpdateNotesOverlay","FoodSettlementDrawer"]:
 		var overlay := game.ui_layer.find_child(id,true,false) as Control
 		if is_instance_valid(overlay) and overlay.is_visible_in_tree(): return null
 	var surface: Control = game.story_presenter.frame_parent
@@ -83,6 +83,9 @@ func pick(point: Vector2, descriptions: bool = false) -> Control:
 	# Reverse tree order preserves modal/overlay priority. Clipped children stay clipped.
 	var controls: Array[Node] = game.ui_layer.find_children("*","Control",true,false)
 	var modal: Node = game.ui_layer.find_child("PauseMenuOverlay",true,false) if game.pause_menu_open else null
+	if modal==null:
+		var receipt: Control = game.ui_layer.find_child("FoodSettlementDrawer",true,false)
+		if receipt!=null and receipt.is_visible_in_tree(): modal = receipt
 	controls.reverse()
 	for value in controls:
 		var c := value as Control

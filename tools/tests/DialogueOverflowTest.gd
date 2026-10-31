@@ -92,7 +92,11 @@ func build_profiles() -> void:
 	game.result_summary["food_ledger"]=ledger
 	preload("res://scripts/ui/ApprovedBattleUI.gd").food_result_panel(game)
 	var food_panel: Control = game.ui_layer.get_node("FoodSettlementPanel")
-	save_profile("food_daily",food_panel.get_node("FoodSettlementDetails"),food_panel,true)
+	food_panel.toggle_details()
+	save_profile("food_daily",food_panel.body,food_panel.detail,true)
+	# Measure the real notification factory independently of the production
+	# dialogue deferral gate; this synthetic scene is itself labelled dialogue.
+	AchievementService.toast.game_ref = null
 	AchievementService.toast.queue.append(str(AchievementService.catalog.achievements[0].api_name)); AchievementService.toast.show_next()
 	var toast: Control = AchievementService.toast.current
 	save_profile("achievement",toast.get_child(3),toast)
@@ -268,7 +272,7 @@ func run() -> void:
 					if not relevant(row,locale): continue
 					var text := text_for(row,locale)
 					for id in routes(row): measure(row,text,id,locale,resolution,scale_value)
-				var food_text: String = profiles.food_daily.control.text
+				var food_text: String = profiles.food_daily.control.get_parsed_text()
 				measure({"source":"runtime:MonsterFoodService.lines(all24)","pointer":"/food_ledger","id":"all24","text":food_text,"key":"text","locale":locale},food_text,"food_daily",locale,resolution,scale_value)
 				await frames(1)
 				print("AUDIT ",phase," ",resolution," ",scale_value," ",locale)

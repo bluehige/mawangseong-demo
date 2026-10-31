@@ -414,16 +414,8 @@ static func prepare_result_controls(node: Node) -> void:
 static func food_result_panel(root: Node) -> void:
 	var ledger: Dictionary = root.result_summary.get("food_ledger",{})
 	if ledger.is_empty(): return
-	var panel := TextureRect.new(); panel.name = "FoodSettlementPanel"
-	panel.texture = preload("res://assets/ui/uiux/obsidian_panel.png")
-	panel.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	panel.position = Vector2(1120,190); panel.size = Vector2(730,340)
-	panel.mouse_filter = Control.MOUSE_FILTER_STOP; root.ui_layer.add_child(panel)
-	var title := Label.new(); title.text = LanguageSettings.text("map.food_daily_settlement"); title.position = Vector2(28,22)
-	title.add_theme_font_override("font",preload("res://assets/fonts/NEXON_Maplestory_Bold.otf")); title.add_theme_font_size_override("font_size",28); panel.add_child(title)
-	var body := RichTextLabel.new(); body.name = "FoodSettlementDetails"
-	body.position = Vector2(28,72); body.size = Vector2(670,245); body.bbcode_enabled = false
-	body.add_theme_font_override("normal_font",preload("res://assets/fonts/NEXON_Maplestory_Light.otf")); body.add_theme_font_size_override("normal_font_size",23)
-	body.text = "\n\n".join(preload("res://scripts/systems/MonsterFoodService.gd").lines(ledger)); panel.add_child(body)
-	preload("res://scripts/ui/DialogueLayout.gd").scrolling_text(body)
-	body.add_theme_font_size_override("normal_font_size",UISettings.scaled_font_size(23))
+	var panel := preload("res://scripts/ui/FoodSettlementToast.gd").new()
+	panel.name = "FoodSettlementPanel"
+	panel.ledger = ledger.duplicate(true)
+	panel.root = root
+	root.ui_layer.add_child(panel)
