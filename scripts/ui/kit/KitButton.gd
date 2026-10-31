@@ -36,7 +36,7 @@ func set_variant(variant: VariantStyle) -> void:
 func _sync_surface() -> void:
 	var empty := StyleBoxEmpty.new()
 	var scale: float = theme.get_meta("kit_geometry_scale", 1.0)
-	var horizontal: float = 12 if get_meta("kit_icon_button",false) else Kit.Tokens.PADDING.x
+	var horizontal: float = 8 if get_meta("readable_compact_padding",false) else 12 if get_meta("kit_icon_button",false) else Kit.Tokens.PADDING.x
 	var vertical: float = Kit.Tokens.PADDING.y
 	if get_meta("kit_button_height",0) == Kit.Tokens.TAB_HEIGHT:
 		horizontal = 18

@@ -6,8 +6,8 @@ static func unit(screen: Vector2) -> float:
 
 static func panels(screen: Vector2) -> Dictionary:
 	var u := unit(screen)
-	var touch := 1.2 if UISettings.is_mobile_input() else 1.0
-	var h := 280*touch*u
+	var touch := UISettings.text_scale * (1.15 if UISettings.is_mobile_input() else 1.0)
+	var h := 326*touch*u
 	var action_width := 384*touch*u
 	return {"hud":Rect2(24*u,18*u,580*u,66*u),
 		"tabs":Rect2(screen.x-action_width-12*u,screen.y-h-10*u,action_width,h),

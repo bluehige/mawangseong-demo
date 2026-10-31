@@ -263,7 +263,8 @@ func _build_shared_frame(parent: Control, speaker_id: String, speaker_name: Stri
 	speaker_label = speaker
 	speaker.name = "DialogueSpeakerLabel" if legacy else "StorySpeakerLabel"
 	speaker.add_theme_color_override("font_color", Kit.Tokens.HIGHLIGHT)
-	speaker.add_theme_font_size_override("font_size", maxi(26, Kit.Tokens.font_size(28, UISettings.text_scale, UISettings.is_touch_ui())))
+	speaker.add_theme_font_override("font",UIFontScript.font_for_role(UIFontScript.ROLE_EMPHASIS))
+	speaker.add_theme_font_size_override("font_size", UISettings.scaled_font_size(34 if UISettings.is_mobile_input() else 32))
 	# Wrapped names must not impose their unwrapped minimum width on the frame.
 	speaker.clip_text = true
 	if UISettings.is_mobile_input(): speaker.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -271,7 +272,7 @@ func _build_shared_frame(parent: Control, speaker_id: String, speaker_name: Stri
 	var counter := Kit.label("", "support")
 	counter.name = "DialoguePageCounter"
 	counter.size_flags_horizontal = Control.SIZE_SHRINK_END
-	counter.add_theme_font_size_override("font_size",20)
+	counter.add_theme_font_size_override("font_size",UISettings.scaled_font_size(20))
 	heading.add_child(counter)
 	var row := HBoxContainer.new()
 	if UISettings.is_mobile_input(): row.add_theme_constant_override("separation",32)
@@ -287,7 +288,8 @@ func _build_shared_frame(parent: Control, speaker_id: String, speaker_name: Stri
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	body.custom_minimum_size.y = 116
 	body.add_theme_font_override("normal_font", UIFontScript.font_for_role(UIFontScript.ROLE_DIALOGUE))
-	body.add_theme_font_size_override("normal_font_size", maxi(32, Kit.Tokens.font_size(40, UISettings.text_scale, UISettings.is_touch_ui())))
+	# Preserve Android's previous 54px normal body while adding the new presets.
+	body.add_theme_font_size_override("normal_font_size", UISettings.scaled_font_size(48 if UISettings.is_mobile_input() else 40))
 	body.add_theme_color_override("default_color", Kit.Tokens.TEXT)
 	body.add_theme_constant_override("line_separation", 6)
 	body.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED

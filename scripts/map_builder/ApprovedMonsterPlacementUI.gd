@@ -70,14 +70,14 @@ func build_controls(hud: Control, tab_parent: Control, bar: Control) -> void:
 	hud.size.x = 580
 	view.ui_rects.hud.size.x = 580*view.ui_unit
 	food_label = hud.get_node("foodNumber") if hud.has_node("foodNumber") else view.wallet.get_node("foodNumber")
-	food_label.position.x -= 5; food_label.add_theme_font_size_override("font_size",15)
+	food_label.position.x -= 5; food_label.add_theme_font_size_override("font_size",UISettings.scaled_font_size(28))
 	food_label.size = Vector2(160,28)
 	warning = view.art_at(view.chrome,view.KIT+"warning_64.png",Rect2(27,89,28,28))
 	warning.name = "FoodWarning"
-	if view.food_enabled(): food_detail = view.label_at(view.chrome,"",Vector2(200,91),16)
+	if view.food_enabled(): food_detail = view.label_at(view.chrome,"",Vector2(42,154),22)
 	var warning_text: Label = view.label_at(warning,LanguageSettings.text("map.hunger_risk"),Vector2(32,3),17,true)
 	warning_text.modulate = Color(1,.55,.4)
-	var factor := 1.2 if UISettings.is_mobile_input() else 1.0
+	var factor := UISettings.text_scale * (1.15 if UISettings.is_mobile_input() else 1.0)
 	roster_panel = view.panel_image(view.chrome,view.local_ui("build")); roster_panel.name = "MonsterRoster"
 	count_label = view.label_at(roster_panel,"",Vector2.ZERO,17,true); count_label.hide()
 	view.tray_label(roster_panel,view.root.continuity.localized("끌어다 놓거나, 눌러서 고른 뒤 바닥을 누르세요","Drag a card, or select it and tap the floor.","拖放卡牌，或选中后点击地面。"),Rect2(20,5,roster_panel.size.x-40,36*factor),22)
@@ -89,16 +89,16 @@ func build_controls(hud: Control, tab_parent: Control, bar: Control) -> void:
 		view.art_at(card,portrait(id),Rect2(Vector2(36,44)*factor,Vector2(128,128)*factor))
 		view.art_at(card,view.KIT+"food_64.png",Rect2(Vector2(45,8)*factor,Vector2(30,30)*factor))
 		view.tray_label(card,str(row.upkeep),Rect2(Vector2(80,3)*factor,Vector2(65,40)*factor),30)
-		view.tray_label(card,row.display_name,Rect2(Vector2(8,178)*factor,Vector2(184,44)*factor),30,true)
+		view.tray_label(card,row.display_name,Rect2(Vector2(8,178)*factor,Vector2(184,94)*factor),30,true)
 		card.gui_input.connect(func(event):
 			if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and event.pressed:
 				begin_drag(id,view.get_global_transform_with_canvas().affine_inverse()*event.global_position); card.accept_event())
 		cards[id] = card; index += 1
 	var action_x: float = roster_panel.size.x-112*factor
 	view.image_button(roster_panel,"place_auto",Vector2(action_x,52*factor),80*factor,auto_place,LanguageSettings.text("map.auto_deploy_suggested_roles_within_food_income"))
-	view.tray_label(roster_panel,LanguageSettings.text("map.auto"),Rect2(action_x,134*factor,96*factor,30*factor),20)
+	view.tray_label(roster_panel,LanguageSettings.text("map.auto"),Rect2(action_x,134*factor,96*factor,46*factor),26)
 	view.image_button(roster_panel,"place_clear_all",Vector2(action_x,168*factor),64*factor,clear_all,LanguageSettings.text("map.clear_all"))
-	view.tray_label(roster_panel,LanguageSettings.text("map.clear_all"),Rect2(action_x-6,236*factor,108*factor,30*factor),18)
+	view.tray_label(roster_panel,LanguageSettings.text("map.clear_all"),Rect2(action_x-6,236*factor,108*factor,76*factor),26)
 	detail = Control.new(); detail.name = "MonsterAdjacentInfo"; detail.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	view.chrome.add_child(detail)
 	ghost = view.art_at(view.chrome,portrait(members.keys()[0]),Rect2(0,0,160*factor,160*factor)); ghost.name = "MonsterDragGhost"; ghost.modulate.a = .96; ghost.hide()
@@ -124,6 +124,7 @@ func refresh_cards() -> void:
 			lock = view.art_at(card,view.KIT+"lock_64.png",Rect2(9,17,32,32)); lock.name = "RecruitLock"
 		elif not locked and lock!=null: lock.free()
 		if view.food_enabled() and GameState.is_hungry(str(members[id].species_id)): card.modulate = Color(1,.55,.35)
+		preload("res://scripts/ui/FontReadability.gd").readable_card_copy(card)
 		card.tooltip_text = LanguageSettings.ui_text(members[id].display_name)+" · "+(LanguageSettings.text("map.not_recruited") if locked else LanguageSettings.text("map.deployed") if assignments.has(id) else LanguageSettings.text("map.reserve"))+LanguageSettings.ui_text(members[id].stats.role)
 	if is_instance_valid(count_label): count_label.text = LanguageSettings.text("map.deployed_d_d_recruited_d") % [assignments.size(),total_slots(),active.size()]
 	update_food()

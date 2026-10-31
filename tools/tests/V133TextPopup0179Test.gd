@@ -81,7 +81,7 @@ func make_toast(ledger: Dictionary):
 
 func geometry_checks(language: String, resolution: Vector2i, scale_value: float) -> void:
 	LanguageSettings.set_locale(language,false); UISettings.set_text_scale(scale_value,false)
-	game.onboarding_dialogue_queue = [{"speaker":"CHR_HERO_LEON","text":game.continuity.localized("졌다. 다음엔 마왕성 항목을 새로 만들어 오겠다.","I lost. Next time, I will bring a new entry for the Demon Castle.","我输了。下次我会为魔王城重新建立档案。"),"v130r_text":true}]
+	game.onboarding_dialogue_queue = [{"speaker":"CHR_HERO_LEON","text":game.continuity.localized("졌다. 다음엔 매뉴얼에 너희 마왕성 항목을 새로 만들어서 오겠다.","I lost. Next time, I'll add a whole entry about your castle to the manual.","我输了。下次我会在手册里给你们的魔王城单开一条。"),"v130r_text":true}]
 	game.onboarding_dialogue_index = 0; game.onboarding_dialogue_return_screen = "management"
 	game._set_screen("dialogue",false); await frames(12)
 	var ledger: Dictionary = Food.settle(30,1,["slime","goblin","imp"],Food.fresh()).ledger
@@ -164,7 +164,7 @@ func tray_checks() -> void:
 		game.current_screen = "management"; notification.current.free(); notification.current = null
 	for language in ["ko","en","zh_CN"]:
 		LanguageSettings.set_locale(language,false)
-		for scale_value in [1.0,1.15]:
+		for scale_value in [1.0,1.15,1.3]:
 			UISettings.set_text_scale(scale_value,false)
 			for row in AchievementService.catalog.achievements:
 				notification.enqueue(str(row.api_name)); notification.show_next()
@@ -205,7 +205,7 @@ func run() -> void:
 	await settlement_checks()
 	var resolution := DisplayServer.window_get_size()
 	for language in ["ko","en","zh_CN"]:
-		for scale_value in [1.0,1.15]: await geometry_checks(language,resolution,scale_value)
+		for scale_value in [1.0,1.15,1.3]: await geometry_checks(language,resolution,scale_value)
 	UISettings.set_text_scale(1.0,false); LanguageSettings.set_locale("ko",false)
 	await tray_checks()
 	var fingerprint := ""

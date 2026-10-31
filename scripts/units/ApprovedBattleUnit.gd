@@ -79,7 +79,7 @@ func _ready() -> void:
 	super._ready()
 	ground_visual.hide()
 	name_label.add_theme_font_override("font",preload("res://assets/fonts/NEXON_Maplestory_Light.otf"))
-	name_label.add_theme_font_size_override("font_size",18)
+	name_label.add_theme_font_size_override("font_size",UISettings.scaled_font_size(18))
 	name_label.size = Vector2(116,24)
 	name_label.clip_text = true; name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	selection_art = Sprite2D.new()
@@ -190,7 +190,8 @@ func vitals_rect() -> Rect2:
 	return vitals_rect_at(vitals.position)
 
 func vitals_rect_at(point: Vector2) -> Rect2:
-	return Rect2(point+HPBar.BOUNDS.position*vitals.scale,HPBar.BOUNDS.size*vitals.scale)
+	var bounds: Rect2 = health.readable_bounds()
+	return Rect2(point+bounds.position*vitals.scale,bounds.size*vitals.scale)
 
 func desired_vitals_position(zoom: float) -> Vector2:
 	var body := visible_body_rect()

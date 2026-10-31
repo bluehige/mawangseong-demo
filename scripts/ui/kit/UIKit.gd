@@ -36,6 +36,14 @@ static func scaled_theme(text_scale: float = 1.0, touch: bool = false) -> Theme:
 	result.set_meta("kit_geometry_scale", scale)
 	result.default_font = Fonts.font_for_role(Fonts.ROLE_BODY)
 	result.default_font_size = Tokens.font_size(Tokens.BODY_SIZE, text_scale, touch)
+	# The source arrow is a 128px asset. Reserve a small, scaled icon slot so
+	# large text is not ellipsized behind it in OptionButton.
+	var arrow: Texture2D = result.get_icon("arrow","OptionButton")
+	if arrow!=null:
+		var pixels := roundi(28*scale)
+		var bitmap := arrow.get_image()
+		bitmap.resize(pixels,pixels,Image.INTERPOLATE_LANCZOS)
+		result.set_icon("arrow","OptionButton",ImageTexture.create_from_image(bitmap))
 	for type in result.get_type_list():
 		for item in result.get_font_size_list(type):
 			result.set_font_size(item, type, Tokens.font_size(base_theme().get_font_size(item, type), text_scale, touch))

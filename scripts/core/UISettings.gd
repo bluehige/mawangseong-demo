@@ -8,8 +8,9 @@ signal color_harmony_changed(value: bool)
 const SETTINGS_PATH = "user://settings.cfg"
 const SETTINGS_SECTION = "interface"
 const DEFAULT_TEXT_SCALE = 1.0
-const MIN_TEXT_SCALE = 0.9
-const MAX_TEXT_SCALE = 1.15
+const MIN_TEXT_SCALE = 1.0
+const MAX_TEXT_SCALE = 1.3
+const TEXT_SCALES = [1.0, 1.15, 1.3]
 const LAYOUT_AUTO = "auto"
 const LAYOUT_STANDARD = "standard"
 const LAYOUT_COMPACT = "compact"
@@ -30,7 +31,7 @@ const TUTORIAL_GUIDANCE_LEVELS = [
 const DEFAULT_TUTORIAL_GUIDANCE_LEVEL = TUTORIAL_GUIDANCE_FULL
 const COMPACT_BREAKPOINT_WIDTH = 1440
 const MOBILE_TOUCH_ARGUMENT = "--mobile-touch-ui"
-const MOBILE_TEXT_SCALE = 1.35
+const MOBILE_TEXT_SCALE = 1.15
 const BACKGROUND_MAX_FPS := 30
 
 var text_scale := DEFAULT_TEXT_SCALE
@@ -60,6 +61,7 @@ var _foreground_max_fps := 0
 
 func _ready() -> void:
 	_load_settings()
+	ThemeDB.fallback_font_size = scaled_font_size(26)
 	_apply_window_mode()
 	_last_effective_layout_mode = effective_layout_mode()
 	if not get_tree().root.size_changed.is_connected(_on_root_size_changed):
@@ -79,13 +81,20 @@ func _on_window_focus_exited() -> void:
 	Engine.max_fps = BACKGROUND_MAX_FPS if _foreground_max_fps == 0 else mini(BACKGROUND_MAX_FPS, _foreground_max_fps)
 
 func set_text_scale(value: float, persist: bool = true) -> void:
-	var next_value := clampf(value, MIN_TEXT_SCALE, MAX_TEXT_SCALE)
+	var next_value := normalize_text_scale(value)
 	if is_equal_approx(text_scale, next_value):
 		return
 	text_scale = next_value
+	ThemeDB.fallback_font_size = scaled_font_size(26)
 	if persist:
 		_save_settings()
 	text_scale_changed.emit(text_scale)
+
+func normalize_text_scale(value: float) -> float:
+	var nearest := DEFAULT_TEXT_SCALE
+	for preset in TEXT_SCALES:
+		if absf(preset-value)<absf(nearest-value): nearest = preset
+	return nearest
 
 func set_layout_mode(value: String, persist: bool = true) -> void:
 	var next_value := value if value in LAYOUT_MODES else DEFAULT_LAYOUT_MODE
@@ -157,6 +166,7 @@ func reset_defaults(persist: bool = true) -> void:
 	spectator_auto_camera = true
 	hide_noncombat_hp_bars = false
 	text_scale = DEFAULT_TEXT_SCALE
+	ThemeDB.fallback_font_size = scaled_font_size(26)
 	layout_mode = DEFAULT_LAYOUT_MODE
 	window_mode = DEFAULT_WINDOW_MODE
 	remember_combat_speed = DEFAULT_REMEMBER_COMBAT_SPEED
@@ -191,11 +201,8 @@ func apply_snapshot(value: Dictionary, persist: bool = false) -> void:
 	var previous_text_scale := text_scale
 	var previous_layout_mode := layout_mode
 	var previous_tutorial_guidance_level := tutorial_guidance_level
-	text_scale = clampf(
-		float(value.get("text_scale", DEFAULT_TEXT_SCALE)),
-		MIN_TEXT_SCALE,
-		MAX_TEXT_SCALE
-	)
+	text_scale = normalize_text_scale(float(value.get("text_scale", DEFAULT_TEXT_SCALE)))
+	ThemeDB.fallback_font_size = scaled_font_size(26)
 	var requested_layout := str(value.get("layout_mode", DEFAULT_LAYOUT_MODE))
 	layout_mode = requested_layout if requested_layout in LAYOUT_MODES else DEFAULT_LAYOUT_MODE
 	set_window_mode(str(value.get("window_mode", DEFAULT_WINDOW_MODE)), false)
@@ -287,10 +294,11 @@ func is_compact_layout(viewport_width: int = -1) -> bool:
 
 func scaled_font_size(value: int) -> int:
 	var platform_scale := MOBILE_TEXT_SCALE if is_touch_ui() else 1.0
-	return maxi(1, int(round(float(value) * text_scale * platform_scale)))
+	var minimum := 22 if value <= 18 else 26
+	return maxi(1, int(ceil(float(maxi(value, minimum)) * text_scale * platform_scale)))
 
 func is_touch_ui() -> bool:
-	if OS.has_feature("mobile_touch_ui"):
+	if OS.get_name()=="Android" or OS.has_feature("mobile_touch_ui"):
 		return true
 	if DisplayServer.is_touchscreen_available():
 		return true
@@ -306,11 +314,8 @@ func _load_settings() -> void:
 	var config := ConfigFile.new()
 	if config.load(SETTINGS_PATH) != OK:
 		return
-	text_scale = clampf(
-		float(config.get_value(SETTINGS_SECTION, "text_scale", DEFAULT_TEXT_SCALE)),
-		MIN_TEXT_SCALE,
-		MAX_TEXT_SCALE
-	)
+	text_scale = normalize_text_scale(float(config.get_value(SETTINGS_SECTION, "text_scale", DEFAULT_TEXT_SCALE)))
+	ThemeDB.fallback_font_size = scaled_font_size(26)
 	var requested_layout := str(config.get_value(SETTINGS_SECTION, "layout_mode", DEFAULT_LAYOUT_MODE))
 	layout_mode = requested_layout if requested_layout in LAYOUT_MODES else DEFAULT_LAYOUT_MODE
 	var requested_window := str(config.get_value(SETTINGS_SECTION, "window_mode", DEFAULT_WINDOW_MODE))

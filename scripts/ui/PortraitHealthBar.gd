@@ -92,9 +92,16 @@ func setup(actor: Node) -> void:
 	shield_clip = layer("shield",-1,3); shield_clip.hide()
 	ribbon = patch(self,"name_ribbon_compact",Rect2(-4,-22,78,19),Vector2(48,48))
 	actor.name_label.reparent(self,false)
-	var name_offset: Array = actor.unit_visual_profile.get("name_offset",[3,-22])
-	actor.name_label.position = Vector2(name_offset[0],name_offset[1]); actor.name_label.size = Vector2(64,18)
-	actor.name_label.add_theme_font_size_override("font_size",12)
+	var name_pixels := UISettings.scaled_font_size(26)
+	actor.name_label.add_theme_font_size_override("font_size",name_pixels)
+	var name_font: Font = actor.name_label.get_theme_font("font")
+	var name_width := maxf(64,name_font.get_string_size(LanguageSettings.ui_text(actor.name_label.text),HORIZONTAL_ALIGNMENT_LEFT,-1,name_pixels).x+8)
+	var name_height := name_font.get_height(name_pixels)+4
+	actor.name_label.position = Vector2(32-name_width/2,-name_height-6); actor.name_label.size = Vector2(name_width,name_height)
+	actor.name_label.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+	ribbon.position = Vector2(28-name_width/2,-name_height-8)
+	ribbon.size.x = (name_width+8)/ribbon.scale.x
+	ribbon.size.y = (name_height+4)/ribbon.scale.y
 	actor.name_label.add_theme_constant_override("outline_size",1)
 	actor.name_label.add_theme_color_override("font_color",Color("#fff3d9"))
 	portrait_group = Control.new(); portrait_group.position = Vector2(-26,-8)
@@ -110,8 +117,10 @@ func setup(actor: Node) -> void:
 	level_text = Label.new(); level_text.size = Vector2(11,11)
 	level_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; level_text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	level_text.add_theme_font_override("font",preload("res://assets/fonts/NEXON_Maplestory_Light.otf"))
-	level_text.add_theme_font_size_override("font_size",7); level_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	level_text.add_theme_font_size_override("font_size",UISettings.scaled_font_size(7)); level_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	level.add_child(level_text)
+	# The tiny badge duplicated selection details. Keep level in the tooltip.
+	level.hide()
 	for i in range(4):
 		var socket := art(self,ART+"status_socket.png",Rect2(14+i*9,10,8,8)); sockets.append(socket)
 		var icon := art(socket,"res://assets/ui/kit/icons/icon_hp_64.png",Rect2(2,2,4,4)); icon.hide(); status_icons.append(icon)
@@ -120,6 +129,13 @@ func setup(actor: Node) -> void:
 	sync(0)
 
 func sync(delta: float) -> void:
+	var label: Label = unit.name_label
+	var font: Font = label.get_theme_font("font")
+	var pixels := label.get_theme_font_size("font_size")
+	var width := maxf(64,font.get_string_size(LanguageSettings.ui_text(label.text),HORIZONTAL_ALIGNMENT_LEFT,-1,pixels).x+12)
+	if absf(label.size.x-width)>1:
+		label.size.x = width; label.position.x = 32-width/2
+		ribbon.position.x = 28-width/2; ribbon.size.x = (width+8)/ribbon.scale.x
 	var ratio := clampf(float(unit.hp)/maxi(1,unit.max_hp),0,1)
 	if ratio<previous_ratio:
 		ghost_ratio = maxf(ghost_ratio,previous_ratio); ghost_wait = .4; recent_combat = 3
@@ -140,6 +156,7 @@ func sync(delta: float) -> void:
 	if unit.faction=="monster": level = int(unit.battle_runtime.root.monster_roster.get(unit.unit_id,{}).get("level",1))
 	else: level = int(DataRegistry.enemies.get(unit.unit_id,{}).get("level",1))
 	level_text.text = str(level)
+	portrait_group.tooltip_text = "Lv.%d" % level
 	var statuses := [barrier>0 or unit.shield_timer>0,unit.root_timer>0 or unit.seal_move_lock_timer>0,unit.slow_timer>0,unit.armor_break_timer>0 or unit.acid_zone_timer>0 or unit.bounty_mark_timer>0]
 	if statuses!=status_key:
 		status_key = statuses
@@ -150,6 +167,9 @@ func sync(delta: float) -> void:
 
 func set_crowded(crowded: bool) -> void:
 	portrait_group.scale = Vector2.ONE*(.85 if crowded else 1.0)
+
+func readable_bounds() -> Rect2:
+	return BOUNDS.merge(Rect2(position+unit.name_label.position,unit.name_label.size).grow(6))
 
 func should_show() -> bool:
 	return unit.is_alive() and (not UISettings.hide_noncombat_hp_bars or unit.selected or unit.unit_id in Presentation.BOSSES or recent_combat>0 or heal_flash>0 or shield_clip.visible or status_key.has(true) or unit.attack_anim_timer>0 or unit.skill_anim_timer>0 or (is_instance_valid(unit.target) and unit.target.is_alive()))

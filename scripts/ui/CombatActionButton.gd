@@ -25,10 +25,11 @@ func set_action_caption(value: String) -> void:
 	queue_redraw()
 
 func _layout_caption() -> void:
-	caption.clip_text = compact
-	caption.autowrap_mode = TextServer.AUTOWRAP_OFF if compact else TextServer.AUTOWRAP_WORD_SMART
-	caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS if compact else TextServer.OVERRUN_NO_TRIMMING
-	var pixels := 18 if compact else Kit.Tokens.font_size(20, UISettings.text_scale, UISettings.is_touch_ui())
+	caption.clip_text = true
+	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	caption.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+	var pixels := UISettings.scaled_font_size(26)
+	if compact: custom_minimum_size = Vector2(140,164)*Kit.Tokens.geometry_scale(UISettings.text_scale,UISettings.is_touch_ui())
 	if caption.get_theme_font_size("font_size")!=pixels: caption.add_theme_font_size_override("font_size",pixels)
 	caption.position = Vector2(2 if compact else 8, 20 if compact else size.y * 0.33)
 	caption.size = Vector2(size.x - (4 if compact else 16), size.y - 20 if compact else size.y * 0.67 - 6)

@@ -59,7 +59,7 @@ func setup(controller: RefCounted) -> void:
 	arrival_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	arrival_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	arrival_label.add_theme_font_override("font",controller.UI_FONT)
-	arrival_label.add_theme_font_size_override("font_size",24)
+	arrival_label.add_theme_font_size_override("font_size",UISettings.scaled_font_size(24))
 	arrival_label.add_theme_color_override("font_color",Color("ffe2a0"))
 	arrival_label.add_theme_color_override("font_outline_color",Color("241522"))
 	arrival_label.add_theme_constant_override("outline_size",4)

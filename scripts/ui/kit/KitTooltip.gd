@@ -19,7 +19,7 @@ func configure(title: String, explanation: String, amounts: Dictionary = {}, max
 	var lines: Array[String] = [title]
 	if not explanation.is_empty(): lines.append(explanation)
 	for id in amounts: lines.append(LanguageSettings.ui_text(str(id))+"  "+str(int(amounts[id])))
-	copy.configure("\n".join(lines),Kit.Fonts.font_for_role("body"),24,maxf(160,minf(max_width,Kit.Tokens.TOOLTIP_WIDTH)-28))
+	copy.configure("\n".join(lines),Kit.Fonts.font_for_role("body"),UISettings.scaled_font_size(26),maxf(160,minf(max_width,Kit.Tokens.TOOLTIP_WIDTH)-28))
 	return self
 
 func present_at(parent: Node, anchor: Vector2, _text_scale: float = 1.0, _touch: bool = false) -> void:

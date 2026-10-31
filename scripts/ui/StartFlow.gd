@@ -227,7 +227,7 @@ func show_guide(view: Node, key: String, content: String, rect: Rect2, callback:
 	var box := raster_panel(guide,rect,"StartGuidePanel")
 	box.mouse_filter = Control.MOUSE_FILTER_STOP
 	label(box,text("guide_title")+"  "+("4 / 4" if key=="command" else str(guide_step)+" / 4"),Rect2(28,18,rect.size.x-56,40),25,"StartGuideHeading")
-	label(box,content,Rect2(28,65,rect.size.x-56,rect.size.y-155),25,"StartGuideText")
+	root.hud.rich_label(box,content,Vector2(28,78),Vector2(rect.size.x-56,rect.size.y-168),26,Color("#f4eadc"),UIFont.ROLE_BODY,TextServer.AUTOWRAP_WORD_SMART,VERTICAL_ALIGNMENT_TOP,"StartGuideText")
 	if callback.is_valid(): button(box,text("understood"),Rect2(rect.size.x-248,rect.size.y-68,220,52),callback,"StartGuideNext")
 	else: label(box,text("guide_do"),Rect2(28,rect.size.y-62,rect.size.x-56,44),20,"StartGuideAction")
 	if key!="command": update_highlights(view)
@@ -356,7 +356,7 @@ func raster_panel(parent: Control, rect: Rect2, id: String) -> Panel:
 func button(parent: Control, content: String, rect: Rect2, callback: Callable, id: String) -> Button:
 	var result := Button.new(); result.text = content
 	result.add_theme_font_override("font",UIFont.font_for_role(UIFont.ROLE_BUTTON))
-	result.add_theme_font_size_override("font_size",26)
+	result.add_theme_font_size_override("font_size",UISettings.scaled_font_size(26))
 	for state in ["normal","hover","pressed","disabled","focus"]:
 		var style := Obsidian.new(); style.texture = load("res://assets/ui/uiux/obsidian_button.png"); style.button_shape = true
 		style.tint = Color(.45,.45,.5) if state=="disabled" else Color(1.25,1.16,.85) if state in ["hover","focus"] else Color.WHITE
@@ -381,7 +381,7 @@ func open_difficulty() -> void:
 	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
 	root.ui_layer.add_child(overlay)
 	var panel := Control.new()
-	panel.name = "DifficultyPanel"; panel.position = Vector2(240,130); panel.size = Vector2(1440,820)
+	panel.name = "DifficultyPanel"; panel.position = Vector2(240,90); panel.size = Vector2(1440,900)
 	overlay.add_child(panel)
 	var art := TextureRect.new()
 	art.texture = load("res://assets/ui/v131/difficulty_panel.png")
@@ -397,18 +397,13 @@ func open_difficulty() -> void:
 		choice.add_theme_color_override("font_pressed_color",Color("#ffe09a"))
 		choice.add_theme_color_override("font_hover_pressed_color",Color("#ffe09a"))
 		choice.set_pressed_no_signal(id == selected_difficulty)
-		var description := label(panel,difficulty_text(id+"_desc"),Rect2(106+i*414,392,400,80),25,"DifficultyDescription_"+id)
+		var description := label(panel,difficulty_text(id+"_desc"),Rect2(106+i*414,392,400,180),26,"DifficultyDescription_"+id)
 		description.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		description.autowrap_mode = TextServer.AUTOWRAP_OFF
-		var pixels := description.get_theme_font_size("font_size")
-		var font := description.get_theme_font("font")
-		while pixels>16 and font.get_string_size(description.text,HORIZONTAL_ALIGNMENT_LEFT,-1,pixels).x>400:
-			pixels-=1
-		description.add_theme_font_size_override("font_size",pixels)
-	var hint := label(panel,difficulty_text("locked"),Rect2(120,510,1200,96),24,"DifficultyLockedHint")
+		description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var hint := label(panel,difficulty_text("locked"),Rect2(120,596,1200,112),26,"DifficultyLockedHint")
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	button(panel,difficulty_text("cancel"),Rect2(190,656,420,76),cancel_difficulty,"DifficultyCancelButton")
-	button(panel,difficulty_text("start"),Rect2(830,656,420,76),confirm_difficulty,"DifficultyStartButton")
+	button(panel,difficulty_text("cancel"),Rect2(190,740,420,100),cancel_difficulty,"DifficultyCancelButton")
+	button(panel,difficulty_text("start"),Rect2(830,740,420,100),confirm_difficulty,"DifficultyStartButton")
 	panel.get_node("Difficulty_normal").grab_focus()
 
 func difficulty_text(key: String) -> String:

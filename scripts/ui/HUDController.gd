@@ -1175,7 +1175,7 @@ func _update_selected_unit_status() -> void:
 				var bounds: Rect2 = status_label.get_meta("zh_dynamic_status_bounds")
 				status_label.position = bounds.position
 				status_label.size = bounds.size
-				status_label.add_theme_font_size_override("normal_font_size", UISettings.scaled_font_size(UISettings.touch_font_size(18, 22)))
+				status_label.add_theme_font_size_override("normal_font_size", UISettings.scaled_font_size(26))
 				call_deferred("_fit_rich_label_to_bounds", status_label, bounds.position, bounds.size, VERTICAL_ALIGNMENT_TOP, 9, 0)
 	var skills_label = selected_unit_dynamic_labels.get("skills")
 	if skills_label is RichTextLabel and is_instance_valid(skills_label):
@@ -1418,7 +1418,7 @@ func label(
 	# Preferred text keeps the accessibility scale, but the fit floor must stay in
 	# logical pixels. Scaling the floor as well made compact HUD rows impossible
 	# to fit and caused their text to disappear at large/mobile text settings.
-	var fitted_minimum = Standard.SUPPORT_SIZE
+	var fitted_minimum = preferred_font_size
 	call_deferred("_fit_label_to_bounds", result, fitted_minimum, 0)
 	_register_target(target_id, result)
 	return result
@@ -1451,7 +1451,7 @@ func rich_label(
 	result.add_theme_font_size_override("normal_font_size", preferred_font_size)
 	result.add_theme_color_override("default_color", color)
 	parent.add_child(result)
-	var fitted_minimum = Standard.SUPPORT_SIZE
+	var fitted_minimum = preferred_font_size
 	call_deferred("_fit_rich_label_to_bounds", result, position, size, vertical_align, fitted_minimum, 0)
 	_register_target(target_id, result)
 	return result
@@ -1460,37 +1460,7 @@ func _fit_label_to_bounds(result, min_font_size: int, attempt: int) -> void:
 	if not is_instance_valid(result) or not result is Label:
 		return
 	if result.get_meta("dialogue_layout_managed",false): return
-	var current_size = result.get_theme_font_size("font_size")
-	var font = result.get_theme_font("font")
-	if not result.get_parent() is Container:
-		# Touch buttons can grow beyond their requested Rect. Following copy must
-		# begin after the actual hit area, rather than underneath its lower edge.
-		for sibling in result.get_parent().get_children():
-			if not sibling is BaseButton or not sibling.is_visible_in_tree(): continue
-			if sibling.position.y >= result.position.y: continue
-			if sibling.position.x >= result.position.x + result.size.x or result.position.x >= sibling.position.x + sibling.size.x: continue
-			result.position.y = maxf(result.position.y, sibling.position.y + sibling.size.y + 2)
-	# Containers overwrite size after creation. Preserve at least one rendered
-	# line through minimum size, including keep-font labels and touch scaling.
-	if result.get_parent() is Container:
-		var minimum_height := ceilf(font.get_height(current_size)) + 1.0
-		result.custom_minimum_size.y = maxf(result.custom_minimum_size.y, minimum_height)
-		result.size.y = maxf(result.size.y, minimum_height)
-	var line_count = maxi(1, result.get_line_count())
-	var needed_height = float(line_count * font.get_height(current_size))
-	var too_tall = needed_height > Standard.label_slot_height(result)
-	# Rendered line rounding can hide text even when nominal metrics fit by 1px.
-	too_tall = too_tall or result.get_line_count() > result.get_visible_line_count()
-	var too_wide = false
-	if result.autowrap_mode == TextServer.AUTOWRAP_OFF:
-		too_wide = font.get_string_size(LanguageSettings.ui_text(result.text), HORIZONTAL_ALIGNMENT_LEFT, -1, current_size).x > result.size.x - 2.0
-	if (too_tall or too_wide) and current_size > min_font_size and attempt < 48:
-		result.add_theme_font_size_override("font_size", current_size - 1)
-		call_deferred("_fit_label_to_bounds", result, min_font_size, attempt + 1)
-	else:
-		var minimum_height := ceilf(font.get_height(current_size)) + 1.0
-		result.custom_minimum_size.y = maxf(result.custom_minimum_size.y, minimum_height)
-		result.size.y = maxf(minimum_height, minf(result.size.y, Standard.label_slot_height(result)))
+	preload("res://scripts/ui/FontReadability.gd").apply(result)
 
 func _fit_rich_label_to_bounds(
 	result,
@@ -1502,12 +1472,11 @@ func _fit_rich_label_to_bounds(
 ) -> void:
 	if not is_instance_valid(result) or not result is RichTextLabel:
 		return
-	var current_size = result.get_theme_font_size("normal_font_size")
-	var content_height = float(result.get_content_height()) + 6.0
-	if content_height > base_size.y + 1.0 and current_size > min_font_size and attempt < 48:
-		result.add_theme_font_size_override("normal_font_size", current_size - 1)
-		call_deferred("_fit_rich_label_to_bounds", result, base_position, base_size, vertical_align, min_font_size, attempt + 1)
-		return
+	# Long body copy remains readable and keyboard/touch scrollable.
+	if result.get_content_height()>base_size.y:
+		result.scroll_active = true
+		result.mouse_filter = Control.MOUSE_FILTER_STOP
+		result.focus_mode = Control.FOCUS_ALL
 	_align_rich_label_vertically(result, base_position, base_size, vertical_align, 0)
 
 func _align_rich_label_vertically(
@@ -1552,6 +1521,7 @@ func button(
 	result.text = LanguageSettings.presentation_source(text)
 	result.position = rect.position
 	result.size = Vector2(rect.size.x, maxf(rect.size.y, Standard.BUTTON_HEIGHT))
+	result.set_meta("readable_button_width",rect.size.x)
 	result.tooltip_text = Standard.action_tooltip(text, callback)
 	if target_id != "":
 		result.name = target_id
@@ -1939,27 +1909,7 @@ func _stat_bar(parent: Control, rect: Rect2, ratio: float, fill: Color, back: Co
 	return fg
 
 func _fit_button_font_size(text: String, width: float, preferred_font_size: int) -> int:
-	text = LanguageSettings.ui_text(text)
-	if UISettings.is_touch_ui():
-		var font = UIFontScript.font_for_role(UIFontScript.ROLE_BUTTON)
-		var minimum_font_size := UISettings.scaled_font_size(UISettings.touch_font_size(16, 18))
-		var available_width := maxf(1.0, width - 24.0)
-		var fitted_font_size := preferred_font_size
-		while fitted_font_size > minimum_font_size and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fitted_font_size).x > available_width:
-			fitted_font_size -= 1
-		return fitted_font_size
-	var font := UIFontScript.font_for_role(UIFontScript.ROLE_BUTTON)
-	var longest := 0.0
-	var fitted := preferred_font_size
-	var minimum := Standard.SUPPORT_SIZE
-	while fitted > minimum:
-		longest = 0.0
-		for line in text.split("\n"):
-			longest = maxf(longest, font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, fitted).x)
-		if longest <= width - 24.0:
-			break
-		fitted -= 1
-	return fitted
+	return maxi(UISettings.scaled_font_size(Standard.BUTTON_SIZE),preferred_font_size)
 
 func _room_icon_path(room: Dictionary) -> String:
 	var icon_name = str(room.get("icon", "res://assets/ui/room_v2/room_v2_build_slot.png"))

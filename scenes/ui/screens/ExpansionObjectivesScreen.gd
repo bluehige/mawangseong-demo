@@ -11,10 +11,10 @@ func l(ko: String, en: String, zh: String) -> String:
 	return zh if LanguageSettings.locale == "zh_CN" else en if LanguageSettings.locale == "en" else ko
 func _build() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_theme_font_size_override("font_size",24)
+	add_theme_font_size_override("font_size",UISettings.scaled_font_size(24))
 	var bg := ColorRect.new(); bg.color = Color("#16121a"); bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); add_child(bg)
 	var column := VBoxContainer.new(); column.position = Vector2(180,100); column.size = Vector2(1100,650); column.add_theme_constant_override("separation",24); add_child(column)
-	var title := Label.new(); title.text = l("확장 구역 목표", "Expansion objectives", "扩展区域目标"); title.add_theme_font_size_override("font_size",34); column.add_child(title)
+	var title := Label.new(); title.text = l("확장 구역 목표", "Expansion objectives", "扩展区域目标"); title.add_theme_font_size_override("font_size",UISettings.scaled_font_size(34)); column.add_child(title)
 	var help := Label.new(); help.text = l("성 등급이 오르면 부지가 넓어집니다. 왕관실과 금고는 같은 1층의 자동 길로 연결됩니다.","Castle grades expand the plot. The Crown Chamber and vault share automatic first-floor paths.","城堡升级会扩展地块。王冠室与金库通过同一层的自动道路连接。"); help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; column.add_child(help)
 	var status := Label.new(); status.name="ObjectivePlacementStatus"; status.text = l("기존 부지 임시 배치 · 등급 확장 후 새 구역으로 이전", "Temporary placement · relocates after grade expansion", "现有地块临时部署 · 等级扩建后迁入新区域") if bool(state.get("temporary",true)) else l("확장 구역 배치 · 자유 이동·회전 가능", "Expansion placement · move and rotate freely", "扩展区域部署 · 可自由移动、旋转"); column.add_child(status)
 	for id in ["crown_sanctum","seal_vault"]:

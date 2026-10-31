@@ -172,28 +172,18 @@ func cell_highlight(parent: Node, cell: Vector2i, tint: Color) -> Sprite2D:
 func label_at(parent: Node, text: String, point: Vector2, font_size: int = 18, heading: bool = false) -> Label:
 	var label := preload("res://scripts/ui/ReadableTooltipLabel.gd").new(); label.text = LanguageSettings.ui_text(text); label.position = point
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	label.add_theme_font_override("font",TITLE_FONT if heading else BODY_FONT); label.add_theme_font_size_override("font_size",font_size)
-	if UISettings.is_mobile_input(): label.add_theme_font_size_override("font_size",roundi(font_size*1.35))
+	label.add_theme_font_override("font",TITLE_FONT if heading else BODY_FONT); label.add_theme_font_size_override("font_size",UISettings.scaled_font_size(font_size))
 	label.add_theme_color_override("font_color",Color("eee9d9"))
 	label.add_theme_color_override("font_shadow_color",Color.BLACK)
 	label.add_theme_constant_override("shadow_offset_x",1); label.add_theme_constant_override("shadow_offset_y",2)
 	parent.add_child(label); return label
 
 func fit_label(label: Label, width: float, minimum_px: int = 10) -> void:
-	# Fit the complete localized name to its slot, retaining text for tooltips.
 	label.set_meta("localized_slot_width",width)
 	label.set_meta("hud_text_fit",true)
-	var font: Font=label.get_theme_font("font")
-	var px: int=label.get_theme_font_size("font_size")
-	if UISettings.is_mobile_input():
-		label.custom_minimum_size.x = width
-		label.size.x = width
-		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		return
-	while font.get_string_size(label.text,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x>width and px>minimum_px:
-		px-=1
-	label.add_theme_font_size_override("font_size",px)
-	label.size.x=width
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.size.x = width
+	preload("res://scripts/ui/FontReadability.gd").apply(label)
 
 func image_button(parent: Node, icon: String, point: Vector2, width: float, callback: Callable, tooltip: String) -> TextureButton:
 	var button := preload("res://scripts/ui/ReadableTooltipTextureButton.gd").new(); button.name = icon
@@ -231,7 +221,7 @@ func resource_line(parent: Node, values: Dictionary, point: Vector2, step: float
 	for key in ["gold","mana","food"]:
 		if not values.has(key): continue
 		var icon := art_at(row,KIT+key+"_64.png",Rect2(i*step,0,24,24)); icon.name = key+"Icon"
-		var number := label_at(row,str(values[key]),Vector2(i*step+25,1),16); number.name = key+"Number"
+		var number := label_at(row,str(values[key]),Vector2(i*step+25,1),26); number.name = key+"Number"
 		i += 1
 	resource_rows.append(row)
 	return row
@@ -258,7 +248,7 @@ func build_chrome() -> void:
 		tooltip_panel.set_texture_margin(side,40); tooltip_panel.set_content_margin(side,12)
 	tooltip_theme.set_stylebox("panel","TooltipPanel",tooltip_panel)
 	tooltip_theme.default_font = BODY_FONT
-	tooltip_theme.set_font("font","TooltipLabel",BODY_FONT); tooltip_theme.set_font_size("font_size","TooltipLabel",16)
+	tooltip_theme.set_font("font","TooltipLabel",BODY_FONT); tooltip_theme.set_font_size("font_size","TooltipLabel",UISettings.scaled_font_size(26))
 	chrome.theme = tooltip_theme
 	var hud := panel_image(chrome,local_ui("hud"))
 	var day_label := label_at(hud,LanguageSettings.text("map.day_d_grade_s") % [placement.day,placement.get("grade","E")],Vector2(18,21),18)
@@ -286,7 +276,7 @@ func build_chrome() -> void:
 			button.pressed.connect(open_campaign_action.bind(str(entry[0]))); chrome.add_child(button)
 			ui_rects["campaign_"+str(entry[0])] = Rect2(button.position*ui_unit,button.size*ui_unit)
 	var bar := panel_image(chrome,local_ui("build")); bar.name = "BuildBar"
-	var factor := 1.2 if UISettings.is_mobile_input() else 1.0
+	var factor := UISettings.text_scale * (1.15 if UISettings.is_mobile_input() else 1.0)
 	tray_instruction = tray_label(bar,root.continuity.localized("끌어다 놓거나, 눌러서 고른 뒤 바닥을 누르세요","Drag a card, or select it and tap the floor.","拖放卡牌，或选中后点击地面。"),Rect2(20,5,bar.size.x-40,36*factor),22)
 	status_text = tray_label(bar,"",Rect2(20,5,bar.size.x-40,36*factor),22)
 	build_tray = create_card_tray(bar,ICONS.size())
@@ -302,11 +292,11 @@ func build_chrome() -> void:
 				pointer_down = true; press_position = get_global_transform_with_canvas().affine_inverse()*event.global_position; pointer_position = press_position; click_armed = false
 				card.accept_event())
 		palette_buttons[kind] = card
-		tray_label(card,LanguageSettings.text(Placement.NAMES[kind]),Rect2(Vector2(8,178)*factor,Vector2(184,44)*factor),30,true)
+		tray_label(card,LanguageSettings.text(Placement.NAMES[kind]),Rect2(Vector2(8,178)*factor,Vector2(184,94)*factor),30,true)
 		var price: Dictionary = placement.catalog[kind].cost
 		costs[kind] = resource_line(card,price,Vector2(12,6)*factor,88*factor)
 		for number in costs[kind].get_children():
-			if number is Label: number.add_theme_font_size_override("font_size",roundi(30*factor)); number.position.y = 0; number.size = Vector2(56*factor,40*factor)
+			if number is Label: number.add_theme_font_size_override("font_size",UISettings.scaled_font_size(30)); number.position.y = 0; number.size = Vector2(56*factor,40*factor)
 		index += 1
 	build_drag_ghost = art_at(chrome,UI_ART+"build_barracks.png",Rect2(0,0,160*factor,160*factor))
 	build_drag_ghost.name = "BuildDragGhost"; build_drag_ghost.modulate.a = .96; build_drag_ghost.hide()
@@ -317,37 +307,35 @@ func build_chrome() -> void:
 	build_minimap()
 	monster_ui.build_controls(hud,tabs,bar)
 	update_wallet()
+	layout_wallet()
 	update_battle_readiness()
 	if UISettings.is_mobile_input(): build_mobile_actions()
 
 func tray_label(parent: Node, text: String, rect: Rect2, px: int, heading: bool = false) -> Label:
 	var label := label_at(parent,text,rect.position,px,heading)
-	label.autowrap_mode = TextServer.AUTOWRAP_OFF
-	label.add_theme_font_size_override("font_size",roundi(px*(1.2 if UISettings.is_mobile_input() else 1.0)))
-	var font: Font = label.get_theme_font("font")
-	var font_px := label.get_theme_font_size("font_size")
-	while font_px>16 and font.get_string_size(label.text,HORIZONTAL_ALIGNMENT_LEFT,-1,font_px).x>rect.size.x:
-		font_px -= 1
-	label.add_theme_font_size_override("font_size",font_px)
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.size = rect.size; label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.set_meta("ux0176_slot",rect.size)
+	label.set_meta("hud_text_fit",true)
+	preload("res://scripts/ui/FontReadability.gd").apply(label)
+	preload("res://scripts/ui/FontReadability.gd").settle_slot.call_deferred(label)
 	return label
 
 func create_card_tray(parent: Control, count: int, reserved_width: float = 0) -> ScrollContainer:
-	var factor := 1.2 if UISettings.is_mobile_input() else 1.0
+	var factor := UISettings.text_scale * (1.15 if UISettings.is_mobile_input() else 1.0)
 	var scroll := preload("res://scripts/ui/PlacementCardTray.gd").new()
 	scroll.name = "CardTray"; scroll.position = Vector2(12,42*factor)
-	scroll.size = Vector2(parent.size.x-24-reserved_width,230*factor)
+	scroll.size = Vector2(parent.size.x-24-reserved_width,276*factor)
 	scroll.pitch = 212*factor; parent.add_child(scroll)
 	var content := Control.new(); content.name = "Cards"
-	content.custom_minimum_size = Vector2(count*scroll.pitch-12*factor,230*factor)
+	content.custom_minimum_size = Vector2(count*scroll.pitch-12*factor,276*factor)
 	content.mouse_filter = Control.MOUSE_FILTER_PASS; scroll.add_child(content)
 	return scroll
 
 func create_tray_card(parent: Node, index: int, id: String) -> Control:
-	var factor := 1.2 if UISettings.is_mobile_input() else 1.0
-	var card := panel_image(parent,Rect2(Vector2(index*212,0)*factor,Vector2(200,230)*factor)); card.name = id
+	var factor := UISettings.text_scale * (1.15 if UISettings.is_mobile_input() else 1.0)
+	var card := panel_image(parent,Rect2(Vector2(index*212,0)*factor,Vector2(200,276)*factor)); card.name = id
 	card.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	var frame := NinePatchRect.new(); frame.name = "SelectedFrame"
 	frame.texture = texture("res://assets/ui/uiux/obsidian_panel.png"); frame.draw_center = false
@@ -357,11 +345,11 @@ func create_tray_card(parent: Node, index: int, id: String) -> Control:
 	return card
 
 func build_phase_controls(parent: Control) -> void:
-	var factor := 1.2 if UISettings.is_mobile_input() else 1.0
+	var factor := UISettings.text_scale * (1.15 if UISettings.is_mobile_input() else 1.0)
 	for i in 3:
 		var button := Button.new(); button.name = ["BuildTab","PlaceTab","CombatStep"][i]
 		button.position = Vector2(14+i*120,8)*factor; button.size = Vector2(116,64)*factor
-		button.add_theme_font_override("font",TITLE_FONT); button.add_theme_font_size_override("font_size",roundi(30*factor))
+		button.add_theme_font_override("font",TITLE_FONT); button.add_theme_font_size_override("font_size",UISettings.scaled_font_size(30))
 		button.pressed.connect(func():
 			if battle!=null: return
 			if i<2: monster_ui.set_mode("build" if i==0 else "place")
@@ -370,14 +358,14 @@ func build_phase_controls(parent: Control) -> void:
 	phase_button = Button.new(); phase_button.name = "ApprovedDayAction"
 	phase_button.position = Vector2(17,82)*factor; phase_button.size = Vector2(350,120)*factor
 	phase_button.add_theme_font_override("font",TITLE_FONT)
-	phase_button.add_theme_font_size_override("font_size",roundi(30*factor))
+	phase_button.add_theme_font_size_override("font_size",UISettings.scaled_font_size(30))
 	phase_button.pressed.connect(activate_phase_action); parent.add_child(phase_button)
 	for state_name in ["normal","hover","pressed","focus"]:
 		var style := StyleBoxTexture.new(); style.texture = texture("res://assets/ui/uiux/obsidian_panel.png")
 		style.modulate_color = Color(1.35,1.15,.72) if state_name in ["hover","focus"] else Color(1.12,1.03,.85)
 		for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]: style.set_texture_margin(side,32); style.set_content_margin(side,14)
 		phase_button.add_theme_stylebox_override(state_name,style)
-	phase_status = tray_label(parent,"",Rect2(Vector2(18,211)*factor,Vector2(348,61)*factor),20)
+	phase_status = tray_label(parent,"",Rect2(Vector2(18,211)*factor,Vector2(348,96)*factor),20)
 	phase_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 func activate_phase_action() -> void:
@@ -392,18 +380,17 @@ func update_phase_controls() -> void:
 	var titles := [root.continuity.localized("건설","Build","建造"),root.continuity.localized("배치","Deploy","布置"),root.continuity.localized("전투","Battle","战斗")]
 	for i in 3:
 		var step := phase_steps[i]
-		step.text = ("✓ " if i<current else str(i+1)+" ")+titles[i]
-		step.modulate = Color.WHITE if i==current else Color(.83,.8,.73) if i<current else Color(.52,.51,.49)
+		step.text = titles[i]
+		step.modulate = Color.WHITE if i==current else Color(.90,.88,.83) if i<current else Color(.80,.78,.72)
+		step.add_theme_color_override("font_disabled_color",Color("d0c3a6"))
 		var step_style := StyleBoxFlat.new(); step_style.bg_color = Color("514532") if i==current else Color("24221f")
 		step_style.border_color = Color("dfc58e") if i==current else Color("66573e"); step_style.set_border_width_all(3 if i==current else 1)
 		for state_name in ["normal","hover","pressed","disabled","focus"]: step.add_theme_stylebox_override(state_name,step_style)
-		var step_px := roundi(30*(1.2 if UISettings.is_mobile_input() else 1.0))
-		while step_px>18 and TITLE_FONT.get_string_size(step.text,HORIZONTAL_ALIGNMENT_LEFT,-1,step_px).x>step.size.x-8: step_px -= 1
-		step.add_theme_font_size_override("font_size",step_px)
+		step.add_theme_font_size_override("font_size",UISettings.scaled_font_size(26))
 		step.disabled = current==2
-	phase_panel.show(); phase_button.visible = current<2; phase_status.visible = current<2
+	phase_panel.visible = current<2; phase_button.visible = current<2; phase_status.visible = current<2
 	if current==2:
-		var factor := 1.2 if UISettings.is_mobile_input() else 1.0
+		var factor := UISettings.text_scale * (1.15 if UISettings.is_mobile_input() else 1.0)
 		phase_panel.size.y = 80*factor
 		phase_panel.position.y = size.y/ui_unit-298*factor-12
 		ui_rects["phases"] = Rect2(phase_panel.position*ui_unit,phase_panel.size*ui_unit)
@@ -415,9 +402,8 @@ func update_phase_controls() -> void:
 		style.set_border_width_all(5 if current==1 else 2); style.set_corner_radius_all(9)
 		phase_button.add_theme_stylebox_override(state_name,style)
 	var font: Font = phase_button.get_theme_font("font")
-	var px := roundi(30*(1.2 if UISettings.is_mobile_input() else 1.0))
-	while px>18 and font.get_string_size(phase_button.text,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x>phase_button.size.x-32: px -= 1
-	phase_button.add_theme_font_size_override("font_size",px)
+	phase_button.add_theme_font_size_override("font_size",UISettings.scaled_font_size(30))
+	preload("res://scripts/ui/FontReadability.gd").wrap_button(phase_button)
 	if current==0:
 		phase_status.text = root.continuity.localized("시설 %d개 건설됨","%d facilities built","已建造%d座设施") % placement.buildings.filter(func(b): return not b.fixed).size()
 	else:
@@ -439,7 +425,7 @@ func build_mobile_actions() -> void:
 		var button := Button.new(); button.name = "Mobile"+id.capitalize()
 		button.custom_minimum_size = Vector2(160,128)
 		button.add_theme_font_override("font",BODY_FONT)
-		button.add_theme_font_size_override("font_size",27)
+		button.add_theme_font_size_override("font_size",UISettings.scaled_font_size(27))
 		for state in ["normal","hover","pressed","disabled","focus"]:
 			var style := preload("res://scripts/ui/ObsidianStyleBox.gd").new()
 			style.texture = texture("res://assets/ui/uiux/obsidian_button.png"); style.button_shape = true
@@ -482,6 +468,35 @@ func local_ui(key: String) -> Rect2:
 	var r: Rect2 = ui_rects[key]
 	return Rect2(r.position/ui_unit,r.size/ui_unit)
 
+func layout_wallet() -> void:
+	# Resource quantities use a dedicated row; daily-income details stay below it.
+	var hud := wallet.get_parent() as Control
+	hud.name = "ResourceHUD"
+	var day: Label = hud.get_node("GradeDayLabel")
+	day.position = Vector2(18,10); day.size = Vector2(420,50)
+	day.add_theme_font_size_override("font_size",UISettings.scaled_font_size(26))
+	wallet.position = Vector2(18,68)
+	var x := 0.0
+	for key in ["gold","mana","food"]:
+		var number := wallet.get_node_or_null(key+"Number") as Label
+		if number==null: continue
+		number.add_theme_font_size_override("font_size",UISettings.scaled_font_size(28))
+		var icon: Control = wallet.get_node(key+"Icon")
+		icon.position = Vector2(x,5); icon.size = Vector2(32,32)
+		number.position = Vector2(x+38,0)
+		number.size = Vector2(number.get_theme_font("font").get_string_size(number.text,HORIZONTAL_ALIGNMENT_LEFT,-1,number.get_theme_font_size("font_size")).x+8,50)
+		x += number.size.x+62
+	hud.size = Vector2(maxf(x+24,470),128)
+	ui_rects.hud = Rect2(hud.position*ui_unit,hud.size*ui_unit)
+	if is_instance_valid(monster_ui.food_detail):
+		monster_ui.food_detail.position = Vector2(42,154)
+		monster_ui.food_detail.size = Vector2(700,50)
+	monster_ui.warning.position.y = 154
+	for child in chrome.get_children():
+		if str(child.name).begins_with("ApprovedCampaign_"):
+			child.position.y = maxf(218,child.position.y)
+			child.size = Vector2(230,80)
+
 func update_wallet() -> void:
 	if wallet==null: return
 	for key in placement.resources:
@@ -497,6 +512,7 @@ func update_wallet() -> void:
 	for kind in palette_buttons:
 		var rule: Dictionary = placement.catalog[kind]
 		palette_buttons[kind].modulate = Color.WHITE if Placement.can_pay(placement,rule.cost) and placement.stage>=rule.stage else Color(.5,.5,.5)
+		preload("res://scripts/ui/FontReadability.gd").readable_card_copy(palette_buttons[kind])
 	if is_instance_valid(monster_ui): monster_ui.update_food()
 	update_phase_controls()
 
@@ -509,7 +525,7 @@ func cost_text(cost: Dictionary) -> String:
 func build_minimap() -> void:
 	var panel := panel_image(chrome,local_ui("minimap")); panel.name = "Minimap"
 	label_at(panel,LanguageSettings.text("map.minimap"),Vector2(18,10),16,true)
-	mini_clip = Control.new(); mini_clip.position = Vector2(16,40); mini_clip.size = Vector2(248,148)
+	mini_clip = Control.new(); mini_clip.position = Vector2(16,60); mini_clip.size = Vector2(248,128)
 	mini_clip.clip_contents = true; panel.add_child(mini_clip)
 	mini_viewport = SubViewport.new(); mini_viewport.name = "AssembledMapOverview"
 	mini_viewport.size = Vector2i(1000,580); mini_viewport.world_2d = World2D.new()
@@ -773,7 +789,7 @@ func show_info(mode: String) -> void:
 	var after := Placement.building(next,b.id) if next.get("ok",false) else {}
 	var level := "Lv%d → Lv%d" % [b.level,after.level] if not after.is_empty() else "Lv%d" % b.level
 	var title := label_at(info,LanguageSettings.text(Placement.NAMES[b.kind])+"  "+level,Vector2(22,18),20,true)
-	while title.get_minimum_size().x>270 and title.get_theme_font_size("font_size")>12:
+	while title.get_minimum_size().x>270 and title.get_theme_font_size("font_size")>UISettings.scaled_font_size(26):
 		title.add_theme_font_size_override("font_size",title.get_theme_font_size("font_size")-1)
 	var capacity := LanguageSettings.text("map.d_d_defenders") % [b.capacity,after.capacity] if not after.is_empty() and after.capacity!=b.capacity else LanguageSettings.text("map.d_defenders") % b.capacity
 	label_at(info,LanguageSettings.text("map.defender_capacity")+capacity,Vector2(22,58),18)
@@ -1100,7 +1116,7 @@ func show_battle_start_notice(ready: Dictionary) -> void:
 func battle_notice_button(parent: Control, caption: String, point: Vector2, callback: Callable) -> Button:
 	var button := Button.new(); parent.add_child(button)
 	button.position = point; button.size = Vector2(392,56); button.text = caption
-	button.add_theme_font_override("font",TITLE_FONT); button.add_theme_font_size_override("font_size",24)
+	button.add_theme_font_override("font",TITLE_FONT); button.add_theme_font_size_override("font_size",UISettings.scaled_font_size(24))
 	var surface := StyleBoxTexture.new(); surface.texture = texture("res://assets/ui/uiux/obsidian_button.png")
 	for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]: surface.set_texture_margin(side,18)
 	for state_name in ["normal","hover","pressed","focus"]: button.add_theme_stylebox_override(state_name,surface)

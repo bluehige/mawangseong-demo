@@ -6,14 +6,14 @@ const KitIcons = preload("res://scripts/ui/kit/UIKitIcons.gd")
 
 # Logical pixels at 1920x1080. Small text is supporting copy, never a fit escape.
 ## Existing S1/S2 screens keep their measured layout until U5 migration.
-const BODY_SIZE := 20
-const SUPPORT_SIZE := 18
-const BUTTON_SIZE := 22
-const BUTTON_HEIGHT := 44
+const BODY_SIZE := 26
+const SUPPORT_SIZE := 22
+const BUTTON_SIZE := 26
+const BUTTON_HEIGHT := 52
 const BUTTON_PADDING := Vector2(12, 8)
 const ICON_SIZE := 32
 const ICON_BUTTON_SIZE := 48
-const TOOLTIP_SIZE := 22
+const TOOLTIP_SIZE := 26
 const TOOLTIP_WIDTH := Tokens.TOOLTIP_WIDTH
 const ICON_ATLAS := KitIcons.COMMON_ATLAS
 const ICONS := KitIcons.COMMON_IDS
@@ -26,7 +26,7 @@ static func tooltip_label(for_text: String) -> RichTextLabel:
 	return label
 
 static func text_size(requested: int) -> int:
-	return maxi(SUPPORT_SIZE if requested <= SUPPORT_SIZE else BODY_SIZE, UISettings.scaled_font_size(requested))
+	return UISettings.scaled_font_size(maxi(SUPPORT_SIZE if requested <= 18 else BODY_SIZE, requested))
 
 static func label_slot_height(label: Label) -> float:
 	# Fixed-coordinate rows share a vertical slot with the next intersecting
@@ -43,21 +43,10 @@ static func label_slot_height(label: Label) -> float:
 
 static func fit_fixed_label(label: Label) -> void:
 	if not is_instance_valid(label) or not label.is_inside_tree(): return
-	var font := label.get_theme_font("font")
-	var size := maxi(SUPPORT_SIZE, label.get_theme_font_size("font_size"))
-	label.add_theme_font_size_override("font_size", size)
-	# Standalone screen builders bypass HUDController. Apply the same row bounds
-	# and absolute readability floor to those labels after their siblings exist.
-	while size > SUPPORT_SIZE and maxi(1, label.get_line_count()) * font.get_height(size) > label_slot_height(label):
-		size -= 1
-		label.add_theme_font_size_override("font_size", size)
-	var height := ceilf(font.get_height(size)) + 1
-	label.custom_minimum_size.y = maxf(label.custom_minimum_size.y, height)
-	label.size.y = maxf(height, minf(label.size.y, label_slot_height(label)))
+	preload("res://scripts/ui/FontReadability.gd").apply(label)
 
 static func fit_screen_labels(node: Node) -> void:
-	if node is Label and not node.get_meta("hud_text_fit", false): fit_fixed_label(node)
-	for child in node.get_children(): fit_screen_labels(child)
+	preload("res://scripts/ui/FontReadability.gd").apply(node)
 
 static func localized(ko: String, en: String, zh: String) -> String:
 	return en if LanguageSettings.locale == "en" else (zh if LanguageSettings.locale == "zh_CN" else ko)

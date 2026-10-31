@@ -16,7 +16,7 @@ func make_hint(direction: int) -> Button:
 	var button := Button.new(); button.text = "‹" if direction<0 else "›"
 	button.name = "PreviousCards" if direction<0 else "NextCards"
 	button.add_theme_font_override("font",preload("res://scripts/ui/UIFont.gd").font_for_role("button"))
-	button.add_theme_font_size_override("font_size",42)
+	button.add_theme_font_size_override("font_size",UISettings.scaled_font_size(42))
 	button.add_theme_color_override("font_color",Color("e0c28b"))
 	var style := StyleBoxFlat.new(); style.bg_color = Color("20201f"); style.border_color = Color("a88a58")
 	style.set_border_width_all(2); style.set_corner_radius_all(8)

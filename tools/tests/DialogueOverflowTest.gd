@@ -66,10 +66,10 @@ func build_profiles() -> void:
 		save_profile("victory_bark",labels.back(),victory)
 	var intro: Control = game.start_flow.raster_panel(screen,Rect2(310,400,1300,285),"AuditIntro")
 	save_profile("naming",game.start_flow.label(intro,"Sample",Rect2(42,82,1216,100),32,"AuditNameTalk"),intro)
-	var form_note: Control = game.hud.child_panel(screen,Rect2(100,758,630,190),Color.BLACK,Color.WHITE)
-	save_profile("naming_form",game.management_scene.workspace_ui.copy(form_note,"Sample",Rect2(28,65,570,100),24),form_note)
+	var form_note: Control = game.hud.child_panel(screen,Rect2(100,650,650,370),Color.BLACK,Color.WHITE)
+	save_profile("naming_form",game.management_scene.workspace_ui.copy(form_note,"Sample",Rect2(28,78,594,268),26),form_note)
 	var guide: Control = game.start_flow.raster_panel(screen,Rect2(42,180,720,290),"AuditGuide")
-	save_profile("first_day",game.start_flow.label(guide,"Sample",Rect2(28,65,664,135),25,"AuditGuideText"),guide)
+	save_profile("first_day",game.hud.rich_label(guide,"Sample",Vector2(28,78),Vector2(664,122),26),guide)
 	var tutorial: Control = game.hud.child_panel(screen,Rect2(400,180,760,220),Color.BLACK,Color.WHITE)
 	save_profile("tutorial",game.hud.rich_label(tutorial,"Sample",Vector2(24,52),Vector2(712,74),22),tutorial)
 	save_profile("tutorial_observation",game.hud.rich_label(tutorial,"Sample",Vector2(24,48),Vector2(652,92),17),tutorial)
@@ -135,6 +135,9 @@ func routes(row: Dictionary) -> Array:
 	if "events" in path and key in ["text","prompt"]: return ["event_body","bond_memory_duo_join","log"]
 	if "barks" in path: return ["combat_feed","victory_bark","log"]
 	if "memory" in path or "bond" in path or "duo" in path or "join" in path: return ["bond_memory_duo_join","log"]
+	# Generic UI/skill descriptions and release notes are scrollable copy, not
+	# authored barks. Test the actual dialogue surfaces only for story sources.
+	if "/story/" not in path and "dialogue" not in path: return ["log"]
 	return ["dialogue","cutscene_combat","combat_feed","result_daily","log"]
 
 func measure(row: Dictionary, text: String, id: String, locale: String, resolution: Vector2i, scale_value: float) -> void:
@@ -164,19 +167,29 @@ func measure(row: Dictionary, text: String, id: String, locale: String, resoluti
 	if c is Button:
 		width = p.width-c.get_theme_stylebox("normal").get_minimum_size().x-8
 		size_px = game.hud._fit_button_font_size(text,p.width,UISettings.scaled_font_size(20))
+		c.text = text; c.size = Vector2(p.width,p.height)
+		c.add_theme_font_size_override("font_size",size_px)
+		preload("res://scripts/ui/FontReadability.gd").wrap_button(c)
+		text = c.text; p.height = c.size.y
 	var para := TextParagraph.new(); para.width = width
 	para.break_flags = TextServer.BREAK_MANDATORY | (TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE if wrap != TextServer.AUTOWRAP_OFF else 0)
 	para.add_string(text,font,size_px,locale)
 	var needed := para.get_size()
 	if c is Label:
 		c.text=text; c.size=Vector2(p.width,p.height); c.add_theme_font_size_override("font_size",size_px)
+		if id=="naming":
+			TextLayout.fit_label(c,Rect2(c.position,Vector2(p.width,p.height)),UISettings.scaled_font_size(26))
+			p.height = c.size.y
 		needed.y=TextLayout.label_height(c,p.width)
 	elif c is RichTextLabel:
 		c.text=text; c.size=Vector2(p.width,p.height); c.add_theme_font_size_override("normal_font_size",size_px)
+		if id not in ["dialogue","cutscene_combat","bond_memory_duo_join"]:
+			game.hud._fit_rich_label_to_bounds(c,c.position,Vector2(p.width,p.height),VERTICAL_ALIGNMENT_TOP,UISettings.scaled_font_size(26),0)
+			p.scroll = c.scroll_active
 		needed.y=c.get_content_height()
-	# HUD labels fit each new string down to the existing 18 logical pixel floor.
+	# The 0179b floor must survive both user and Android accessibility scaling.
 	if id in ["combat_feed","victory_bark","tutorial","tutorial_observation","naming_form","event_body"] or c.get_meta("dialogue_layout_managed",false):
-		var minimum := 20 if id in ["achievement","naming","first_day","prologue"] else 18
+		var minimum := UISettings.scaled_font_size(26)
 		while size_px>minimum and needed.y>float(p.height)-2:
 			size_px -= 1; para.clear(); para.width=width; para.add_string(text,font,size_px,locale); needed=para.get_size()
 			if c is Label:
@@ -260,7 +273,7 @@ func run() -> void:
 		game.queue_free(); await frames(); print("FIXTURE checks=",checks," failures=",failures); get_tree().quit(0 if failures.is_empty() else 1); return
 	for resolution in [Vector2i(1280,720),Vector2i(1920,1080)]:
 		get_window().size = resolution
-		for scale_value in [1.0,1.15]:
+		for scale_value in [1.0,1.15,1.3]:
 			UISettings.set_text_scale(scale_value,false)
 			for locale in ["ko","en","zh_CN"]:
 				LanguageSettings.set_locale(locale,false); await build_profiles()

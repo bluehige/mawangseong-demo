@@ -1,7 +1,7 @@
 extends RefCounted
 ## Plain-text layout shared by dialogue surfaces. Never rewrites authored copy.
 const Fonts = preload("res://scripts/ui/UIFont.gd")
-const MIN_FONT_SIZE := 18
+const MIN_FONT_SIZE := 26
 
 static func paragraph(text: String, font: Font, pixels: int, width: float, gap: float = 0.0) -> TextParagraph:
 	var result := TextParagraph.new()
@@ -43,7 +43,15 @@ static func fit_label(label: Label, bounds: Rect2, minimum: int = MIN_FONT_SIZE)
 	label.clip_text = true
 	label.position = bounds.position
 	label.size = bounds.size
-	var pixels := label.get_theme_font_size("font_size")
+	minimum = maxi(minimum, UISettings.scaled_font_size(MIN_FONT_SIZE))
+	var pixels := maxi(minimum,label.get_theme_font_size("font_size"))
+	label.add_theme_font_size_override("font_size",pixels)
+	if label.get_parent() is Control and not label.get_parent() is Container:
+		var available: float = label.get_parent().size.y-bounds.position.y-24
+		for sibling in label.get_parent().get_children():
+			if sibling is Control and sibling!=label and sibling.position.y>bounds.position.y and sibling.position.x<bounds.end.x and sibling.position.x+sibling.size.x>bounds.position.x:
+				available = minf(available,sibling.position.y-bounds.position.y-12)
+		bounds.size.y = maxf(bounds.size.y,minf(available,label_height(label,bounds.size.x)+4))
 	while pixels > minimum and label_height(label,bounds.size.x) > bounds.size.y-2:
 		pixels -= 1
 		label.add_theme_font_size_override("font_size",pixels)

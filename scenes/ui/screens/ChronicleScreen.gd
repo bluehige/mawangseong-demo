@@ -108,7 +108,7 @@ func _build() -> void:
 	choice.position = Vector2(330,size.y-72); choice.size = Vector2(260,56)
 	choice.tooltip_text = _loc("동료 기록 선택","Choose companion records","选择伙伴记录")
 	content_root.add_child(choice)
-	choice.add_theme_font_size_override("font_size",24)
+	choice.add_theme_font_size_override("font_size",UISettings.scaled_font_size(24))
 	for id in companions:
 		choice.add_item(LanguageSettings.ui_text(str(DataRegistry.monster(id).get("display_name",id))))
 		choice.set_item_metadata(choice.item_count-1,id)
@@ -357,7 +357,7 @@ func _add_button(parent: Control, text_value: String, rect: Rect2, callback: Cal
 	parent.add_child(button)
 	Kit.inherit_theme(button,content_root.theme)
 	button.custom_minimum_size = rect.size
-	button.add_theme_font_size_override("font_size",24)
+	button.add_theme_font_size_override("font_size",UISettings.scaled_font_size(24))
 	button.pressed.connect(callback)
 	return button
 

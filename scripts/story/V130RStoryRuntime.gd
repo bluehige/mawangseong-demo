@@ -172,7 +172,7 @@ func tick_barks(game: Node, delta: float) -> void:
 		var unit = next.unit.get_ref()
 		if not is_instance_valid(unit) or not unit.is_alive() or float(next.expires)<bark_clock: continue
 		# Same dark bordered panel, portrait and typography as CombatStoryFeed.
-		bark_panel = game.hud.panel(Rect2(32,212,1080,160),Color("#0b0e18ec"),Color("#655578"),"V130RCombatBark","flat")
+		bark_panel = game.hud.panel(Rect2(32,360,1080,160),Color("#0b0e18ec"),Color("#655578"),"V130RCombatBark","flat")
 		bark_panel.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED; bark_panel.z_index = 116
 		AchievementService.count("STAT_BARK_SPECIES",1,str(unit.unit_id))
 		var cue: Dictionary = next.cue
@@ -194,7 +194,7 @@ func ignore_input(node: Node) -> void:
 func show_victory(game: Node) -> void:
 	if victory_cue.is_empty(): return
 	var cue: Dictionary = victory_cue
-	var panel: Control = game.hud.panel(Rect2(32,112,1080,112),Color("#0b0e18ec"),Color("#655578"),"V130RVictoryBark","flat")
+	var panel: Control = game.hud.panel(Rect2(32,320,1080,112),Color("#0b0e18ec"),Color("#655578"),"V130RVictoryBark","flat")
 	panel.name = "V130RVictoryBark"
 	panel.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED; panel.z_index = 116
 	var heading: Label = game.hud.label(panel,cue.speaker_label,Vector2(24,24),Vector2(1032,30),22,Color("#e8bd76"))
