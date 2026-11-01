@@ -1,3 +1,13 @@
+## 2026-11-01 0180 / V133 귀여운 앱 아이콘·정식 이름·서명 AAB / PARTIAL
+
+[0180 인계](V133_ICON_NAME_AAB_0180.md), [날짜별 기록](V133_ICON_NAME_AAB_0180_2026-11-01.md), [후보·OS 캡처·검증](../qa/ICON_NAME_AAB_0180.md). `codex/v133`, 시작 `1221c45d`, 최종 제품/QA `bd7a7cc39b5a035f7e0b189becba2706bc3f0226`. **0179·0179b를 포함한 1.3.3 / Android10303 / PE1.3.3.0.**
+
+GPT 내부 생성 후보4개 중 왕관 푸딩+작은 성(2번)을 앱 PNG/ICO·Android 일반/적응형·Play512에 적용했다. 악명 UI 그림은 그대로다. Android 이름을 정식 제목으로 바꾸고 en/zh 이름도 등록했다. 3언어 Play·Steam·게임 내 노트 준비.
+
+외부 `마왕성/release/Android-1.3.3-Test/mawangcastle-1.3.3-10303-release.aab`와 노트·Play 아이콘 준비. AAB 417,069,887bytes / SHA256 `6437054e674a50125f7dfea289f40bdd591e55dc7d0287aeb1d2b6ef37fe5f92`. DPAPI 메모리 서명, 실제 JKS/기존 업로드 인증서 일치, CRC·jarsigner·bundletool·split 서명/이름/아이콘 PASS. Windows QA 실제 EXE·새 창/작업표시줄 아이콘 확인, Windows PCK **30/30**, 동일 소스 x86_64 Android QA **30/30**, 런타임 오류0.
+
+**실제 ARM64 AAB는 x86 에뮬레이터 ARM 번역 환경에서 타이틀·새 게임·DAY1 관리 뒤 배치 조작 중 SIGSEGV. 원인은 미확정이며 AAB 실행 검수 PASS가 아니다.** x86 QA 통과는 대체 검수가 아니다. 다음은 헤드의 실제 ARM64 확인 또는 원인 해소. 순간 전투/업적 알림이 상세/설정 일부와 겹친 캡처도 인계에 남겼다. S23 미연결·읽기만, 사용자 세이브/기존 릴리스 보존. 로컬 영어 커밋만, push/태그/main/Steam/Play0. 전체 회귀/전체 플레이/전체 검수 NOT_REQUESTED. 미해결 필수 검수 때문에 최종 판정 **PARTIAL**.
+
 ## 2026-10-31 0179b / V133 공통 글자 확대·3단계 설정 / TARGETED_PASS
 
 [구현·검증·보존 인계](V133_FONT_0179b.md), [실효 px 분포·전체 노드·대사 의미 조사·비교 6장](../qa/FONT_SIZE_0179b.md). `codex/v133`, 시작 `a20fc6bf` / 제품·도구·QA `1f3e4c378efa0a1e8b3250077cab499daf9c1f55`. **1.3.3 준비 작업이며 제품 1.3.2/10302 유지**.
