@@ -15,7 +15,7 @@ var promotion_notice_remaining := 0.0
 var support_notice_remaining:=0.0
 var support_notice_deadline:=0.0
 var prototype_ambush_enabled := false
-const UPDATE_ID := "1.3.2"
+const UPDATE_ID := "1.3.3"
 
 func setup(value: Node) -> void:
 	root = value
@@ -293,7 +293,7 @@ func show_update() -> void:
 	update_open = true
 	var version := str(ProjectSettings.get_setting("application/config/version", ""))
 	var panel := modal("UpdateNotesOverlay", localized("업데이트 내역 · ", "Update notes · ", "更新记录 · ") + version)
-	var notes := localized("• 단계 버튼·카드 트레이와 드래그·클릭 배치를 개선했습니다.\n\n• 전투 명령은 모여·공격·지켜·후퇴 4개입니다. 모여·공격의 대상 지정은 우클릭·ESC로 취소할 수 있습니다.\n\n• 화면 아무 곳이나 눌러 대화를 넘기고, 대화창 텍스트 여백을 다듬었습니다.\n\n• 명령 알림이 선택한 언어로 표시됩니다.", "• Improved phase buttons, the card tray and drag or click placement.\n\n• Battle commands: Rally, Attack, Hold and Retreat. Right-click or ESC cancels Rally and Attack targeting.\n\n• Click anywhere to advance dialogue. Adjusted dialogue text padding.\n\n• Command notifications now follow the selected language.", "• 优化阶段按钮、卡牌托盘，以及拖放或点击部署。\n\n• 战斗指令：集合、攻击、坚守、撤退。鼠标右键或ESC可取消集合与攻击的目标选择。\n\n• 点击屏幕任意位置推进对白，调整对白文字边距。\n\n• 指令提示现随所选语言切换。")
+	var notes := localized("• 전투 후 정산 표시와 상세 내역의 위치·문구를 개선했습니다.\n\n• 기본 글자를 키우고 글자 크기 설정(보통/크게/아주 크게)을 추가했습니다.\n\n• 한국어·영어·중국어 텍스트 오류와 표시 문제를 수정했습니다.\n\n• 카드 트레이의 넘기기 표시를 개선했습니다.\n\n• 귀여운 새 앱 아이콘을 적용했습니다.\n\n• 앱 이름을 ‘마왕님, 마왕성은 누가 지켜요?’로 바꿨습니다.", "• Improved post-battle settlement text, details, and placement.\n\n• Larger default text and Normal/Large/Extra Large text size settings.\n\n• Fixed Korean, English, and Simplified Chinese text and display issues.\n\n• Clearer paging indicators in the card tray.\n\n• A cute new app icon.\n\n• Updated the app name to “Who Guards the Demon Castle?”.", "• 优化战斗后的结算文字、详情与显示位置。\n\n• 增大默认字体，新增普通／大／超大三档字体大小设置。\n\n• 修正韩语、英语、简体中文的文字与显示问题。\n\n• 改善卡牌栏的翻页提示。\n\n• 换上可爱的新应用图标。\n\n• 应用名称更新为《谁来守护魔王城？》。")
 	root.hud.label(panel, notes, Vector2(64, 132), Vector2(1072, 500), 26, Color("#eee1d2"), HORIZONTAL_ALIGNMENT_LEFT, "UpdateNotesText", "body", VERTICAL_ALIGNMENT_TOP, TextServer.AUTOWRAP_WORD_SMART, 16)
 	root.hud.button(panel, localized("확인", "OK", "确定"), Rect2(340, 680, 520, 60), Callable(self, "acknowledge_update"), 24, "UpdateNotesConfirm")
 
