@@ -19,7 +19,7 @@
 
 ## Selection and processing
 
-Selected candidate 02: crowned blue Pudding hugging a miniature castle. Round face, broad blue silhouette and cheerful expression are easiest to distinguish at 48px. All four originals are preserved byte-for-byte at 1254x1254 RGBA. Actual alpha extrema 0..255 were checked. Identity references: assets/source/imagegen/uiux_completion_20260913/darklord_base.png and assets/source/imagegen/uiux_portraits_20260913/pudding_base.png, shown together in a 760x420 reference sheet.
+Selected candidate 03 by user decision on 2026-11-02 20:45 KST: chibi demon lord embracing crowned Pudding and a miniature castle. Candidate 02 was the previous selection. All four originals are preserved byte-for-byte at 1254x1254 RGBA. Actual alpha extrema 0..255 were checked. Identity references: assets/source/imagegen/uiux_completion_20260913/darklord_base.png and assets/source/imagegen/uiux_portraits_20260913/pudding_base.png, shown together in a 760x420 reference sheet.
 
 Built-in image_gen only, four calls, transparent_background=true. No external service, no code-drawn character, no artistic filter, no background removal. Packaging only: resize/crop transparent margin, retain generated alpha, composite onto a warm cream solid backing (255,241,214) for the legacy/desktop/Play square. Adaptive foreground is centred within the 264px safe circle (visible alpha >=16 measured geometrically, generated alpha unchanged); background is a solid 432px backing. ICO includes 16/24/32/48/64/128/256 sizes. store_icon_512.png is 512x512 RGBA. QA comparison annotations are not part of the app art. Candidate folder .gdignore prevents export of unused originals. ui_icon_infamy.png is unchanged.
 
