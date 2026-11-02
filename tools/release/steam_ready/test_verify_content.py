@@ -48,6 +48,13 @@ class PayloadIdentityTest(unittest.TestCase):
         (self.root/'Scripts/package_identity.json').write_text(json.dumps(dict(version='1.3.2',source_commit='a'*40)))
         self.assertEqual(verifier.verify(self.root)['version'], '1.3.2')
 
+    @patch.object(verifier, 'pe_version', return_value=('1.3.3.0','1.3.3.0'))
+    def test_v133_payload(self, _pe):
+        self.manifest['version'] = '1.3.3'
+        self.save_manifest()
+        (self.root/'Scripts/package_identity.json').write_text(json.dumps(dict(version='1.3.3',source_commit='a'*40)))
+        self.assertEqual(verifier.verify(self.root)['version'], '1.3.3')
+
     def test_manifest_version_mismatch(self):
         self.manifest['version'] = '1.3.0'
         self.save_manifest()

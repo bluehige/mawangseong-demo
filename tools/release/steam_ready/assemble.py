@@ -218,7 +218,7 @@ Notes: `{desc}`
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source',type=Path,required=True)
-    parser.add_argument('--version', choices=['1.3.0','1.3.1','1.3.2'], default='1.3.0')
+    parser.add_argument('--version', choices=['1.3.0','1.3.1','1.3.2','1.3.3'], default='1.3.0')
     parser.add_argument('--ready',type=Path,required=True)
     parser.add_argument('--steamcmd',type=Path,required=True)
     parser.add_argument('--godot-copyright',type=Path,required=True)
