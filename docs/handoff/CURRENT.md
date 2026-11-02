@@ -1,3 +1,17 @@
+## 2026-11-02 0181r / 대화창 왼쪽 넘침 수정·10304 재빌드 · TARGETED_PASS
+
+[최종 원인·검사·빌드 인계](V133_DIALOGUE_OVERFLOW_0181.md), [실제 렌더 QA](../qa/0181_DIALOGUE_RENDER.md), [Android 전후](../qa/0181_android_before_after.jpg). `codex/v133`, 제품/QA `5bd264fb1b6ef5f0f9493d583be979e72ab0d609`. **1.3.3 / Android10304**, 이름1.3.3 유지.
+
+전투 정산 뒤 공통 프레임 변환이 전용 여백을12px로 덮어쓴 것이 원인이다. 프레임이 여백을 소유하도록 고쳐 본문/화자를 안쪽에 유지하고 자동/로그/넘기기/메뉴를 한 줄로 표시한다. 튜토리얼/대화 본문·정산 상세·업적 이름의 공통 여백도 보완했다. **0172h·0179·0179b·0180b의 기존 대화창 ‘넘침0’ 판정은 무효다.** 다른 기능 검증의 취소는 아니다.
+
+네 실제 해상도 Windows1280×720/1920×1080·Android2316×1080/450dpi·3088×1440/600dpi, ko/en/zh_CN×글자3단계 **1,281,776 PASS·오류/실패0**, 실제 DAY1 새 게임·3명 배치·자연 승리·바티 대사139 PASS. 최종 렌더 글자 픽셀 침범0. 전후 캡처/정확한 방법·기존 검사 누락을 QA에 기록했다.
+
+외부 `release/Android-1.3.3-Test/mawangcastle-1.3.3-10304-release.aab` **417,018,529bytes**, SHA256 `f4da39135080d812262ec4690192878304059e69c74b020decde756eceaf5cb6`. 기존 업로드 키/DPAPI 서명·이전 인증서 일치·CRC·bundletool·분할 서명 PASS. 10303 AAB/근거는 `_10303_backup/` 보존. `Steam-1.3.3-Ready`도 기존 전체를 `_0181_backup`으로 옮긴 뒤 재생성했으며 Content/PCK/PE/ZIP 및 두 해상도 실제 EXE 부팅 PASS. 3언어 수정 노트 포함.
+
+**STATUS success / 요청 범위 TARGETED_PASS**. S23 미연결·설치/입력/세이브 조작0. Android 실제 ARM64 AAB 실행은 NOT_RUN이고 이전0180 SIGSEGV의 해결 판정도 아니다. 전체 회귀/전체 캠페인/별도 전체 검수 NOT_REQUESTED. 로컬 영어 커밋만, push/태그/main/Play/Steam0. 기존 혼합 변경5개/다른 프로젝트 보존, 소유 Godot/EXE/AVD/자식0. **다음: 사용자가 실제 S23 장면을 확인한다. 공개 업로드는 이 세션에서 하지 않았다.**
+
+---
+
 ## 2026-11-02 0180b / Steam 1.3.3 로컬 패키지 · TARGETED_PASS
 
 [Steam 준비 인계](V133_STEAM_READY.md). 0180c 아이콘 3번과 정식 이름을 적용한 1.3.3 패키지 및 SteamAssets를 준비했다. 1.3.2는 미업로드 상태이며 1.3.3이 대체한다. 지정된 3난이도 DAY3, 1.3.1/1.3.2 QA 저장, 3언어·3단계 넘침, 업적·스탯, EXE 창/전체화면 스모크가 통과했다. Steam 로그인·업로드·Steamworks 조작은 하지 않았다. 업로드와 아이콘 적용은 사용자 몫이다.
