@@ -1436,6 +1436,9 @@ func rich_label(
 	target_id: String = "",
 	min_font_size: int = 11
 ) -> RichTextLabel:
+	if font_role == UIFontScript.ROLE_DIALOGUE or str(parent.name) in ["StartGuidePanel","TutorialMessagePanel","TutorialPracticeInstructionPanel"]:
+		var inner := preload("res://scripts/ui/DialogueLayout.gd").inner_text_bounds(parent,Rect2(position,size))
+		position=inner.position; size=inner.size
 	var result = RichTextLabel.new()
 	result.text = LanguageSettings.presentation_source(text)
 	result.position = position

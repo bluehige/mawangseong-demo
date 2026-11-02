@@ -3,6 +3,15 @@ extends RefCounted
 const Fonts = preload("res://scripts/ui/UIFont.gd")
 const MIN_FONT_SIZE := 26
 
+static func inner_text_bounds(panel: Control, bounds: Rect2) -> Rect2:
+	# Obsidian artwork ends its nine-slice corner at 18px; keep 32px beyond it.
+	# Preserve an already larger authored inset and never enlarge a text slot.
+	var inset := minf(50,panel.size.x*0.25)
+	var right := minf(bounds.end.x,panel.size.x-inset)
+	bounds.position.x = maxf(bounds.position.x,inset)
+	bounds.size.x = maxf(1,right-bounds.position.x)
+	return bounds
+
 static func paragraph(text: String, font: Font, pixels: int, width: float, gap: float = 0.0) -> TextParagraph:
 	var result := TextParagraph.new()
 	result.width = maxf(1,width)
@@ -36,6 +45,8 @@ static func pages(text: String, font: Font, pixels: int, bounds: Vector2, gap: f
 	return result
 
 static func fit_label(label: Label, bounds: Rect2, minimum: int = MIN_FONT_SIZE) -> void:
+	if label.get_parent() is Panel or label.get_parent() is PanelContainer:
+		bounds = inner_text_bounds(label.get_parent(),bounds)
 	label.set_meta("dialogue_layout_managed",true)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
@@ -71,9 +82,11 @@ static func label_height(label: Label, width: float) -> float:
 
 static func grow_feed(panel: Control, speaker: Label, body: Label) -> void:
 	# Battle reactions stay nonmodal, with a bounded width and measured height.
-	var right := 24.0
+	var right := 50.0
+	speaker.position.x = maxf(speaker.position.x,right)
+	body.position.x = maxf(body.position.x,right)
 	if UISettings.is_mobile_input():
-		right = 44.0
+		right = 64.0
 		if not panel.get_meta("mobile_text_inset",false):
 			speaker.position.x = maxf(speaker.position.x+20,right)
 			body.position.x = maxf(body.position.x+20,right)

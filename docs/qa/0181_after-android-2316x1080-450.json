@@ -1,0 +1,867 @@
+{
+  "checks": 346500,
+  "dpi": 450,
+  "failures": [],
+  "os": "Android",
+  "phase": "after",
+  "rows": [
+    {
+      "body": [
+        104.0,
+        837.400024414062,
+        1584.0,
+        186.0
+      ],
+      "font": 56,
+      "height": 69,
+      "id": "day1_bati",
+      "lines": 1,
+      "panel": [
+        24.0,
+        734.400024414062,
+        1872.0,
+        321.599975585938
+      ],
+      "scale": 1.0,
+      "speaker": [
+        104.0,
+        766.400024414062,
+        1697.0,
+        63.0
+      ],
+      "visible_lines": 1
+    },
+    {
+      "glyph_bounds": [
+        105.0,
+        778.0,
+        1531.0,
+        119.0
+      ],
+      "glyph_pixels": 28107,
+      "id": "day1_bati_pixels",
+      "image_size": "(1920, 1080)",
+      "outside": 0,
+      "safe": [
+        74.0,
+        762.400024414062,
+        1772.0,
+        265.599975585938
+      ],
+      "window": "(2316.0, 1080.0)"
+    },
+    {
+      "body": [
+        104.0,
+        837.400024414062,
+        1584.0,
+        186.0
+      ],
+      "font": 56,
+      "height": 69,
+      "id": "day1_1_0",
+      "lines": 1,
+      "panel": [
+        24.0,
+        734.400024414062,
+        1872.0,
+        321.599975585938
+      ],
+      "scale": 1.0,
+      "speaker": [
+        104.0,
+        766.400024414062,
+        1697.0,
+        63.0
+      ],
+      "visible_lines": 1
+    },
+    {
+      "body": [
+        104.0,
+        837.400024414062,
+        1584.0,
+        186.0
+      ],
+      "font": 56,
+      "height": 69,
+      "id": "day1_2_0",
+      "lines": 1,
+      "panel": [
+        24.0,
+        734.400024414062,
+        1872.0,
+        321.599975585938
+      ],
+      "scale": 1.0,
+      "speaker": [
+        104.0,
+        766.400024414062,
+        1697.0,
+        63.0
+      ],
+      "visible_lines": 1
+    },
+    {
+      "body": [
+        104.0,
+        837.400024414062,
+        1584.0,
+        186.0
+      ],
+      "font": 56,
+      "height": 69,
+      "id": "day1_3_0",
+      "lines": 1,
+      "panel": [
+        24.0,
+        734.400024414062,
+        1872.0,
+        321.599975585938
+      ],
+      "scale": 1.0,
+      "speaker": [
+        104.0,
+        766.400024414062,
+        1697.0,
+        63.0
+      ],
+      "visible_lines": 1
+    },
+    {
+      "body": [
+        104.0,
+        837.400024414062,
+        1584.0,
+        186.0
+      ],
+      "font": 56,
+      "height": 69,
+      "id": "day1_4_0",
+      "lines": 1,
+      "panel": [
+        24.0,
+        734.400024414062,
+        1872.0,
+        321.599975585938
+      ],
+      "scale": 1.0,
+      "speaker": [
+        104.0,
+        766.400024414062,
+        1697.0,
+        63.0
+      ],
+      "visible_lines": 1
+    },
+    {
+      "body": [
+        104.0,
+        837.400024414062,
+        1584.0,
+        186.0
+      ],
+      "font": 56,
+      "height": 69,
+      "id": "day1_5_0",
+      "lines": 1,
+      "panel": [
+        24.0,
+        734.400024414062,
+        1872.0,
+        321.599975585938
+      ],
+      "scale": 1.0,
+      "speaker": [
+        104.0,
+        766.400024414062,
+        1697.0,
+        63.0
+      ],
+      "visible_lines": 1
+    },
+    {
+      "body": [
+        104.0,
+        837.400024414062,
+        1584.0,
+        186.0
+      ],
+      "font": 56,
+      "height": 69,
+      "id": "day1_6_0",
+      "lines": 1,
+      "panel": [
+        24.0,
+        734.400024414062,
+        1872.0,
+        321.599975585938
+      ],
+      "scale": 1.0,
+      "speaker": [
+        104.0,
+        766.400024414062,
+        1697.0,
+        63.0
+      ],
+      "visible_lines": 1
+    },
+    {
+      "body": [
+        104.0,
+        837.400024414062,
+        1584.0,
+        186.0
+      ],
+      "font": 56,
+      "height": 69,
+      "id": "day1_7_0",
+      "lines": 1,
+      "panel": [
+        24.0,
+        734.400024414062,
+        1872.0,
+        321.599975585938
+      ],
+      "scale": 1.0,
+      "speaker": [
+        104.0,
+        766.400024414062,
+        1697.0,
+        63.0
+      ],
+      "visible_lines": 1
+    },
+    {
+      "body": [
+        104.0,
+        837.400024414062,
+        1584.0,
+        186.0
+      ],
+      "font": 56,
+      "height": 69,
+      "id": "ko1.0false",
+      "lines": 1,
+      "panel": [
+        24.0,
+        734.400024414062,
+        1872.0,
+        321.599975585938
+      ],
+      "scale": 1.0,
+      "speaker": [
+        104.0,
+        766.400024414062,
+        1697.0,
+        63.0
+      ],
+      "visible_lines": 1
+    },
+    {
+      "available_height": 186.0,
+      "combat": false,
+      "locale": "ko",
+      "pages": 5381,
+      "scale": 1.0,
+      "unique_texts": 5345,
+      "worst_height": 157
+    },
+    {
+      "body": [
+        104.0,
+        859.0,
+        1584.0,
+        165.0
+      ],
+      "font": 56,
+      "height": 69,
+      "id": "ko1.0true",
+      "lines": 1,
+      "panel": [
+        24.0,
+        756.0,
+        1872.0,
+        300.0
+      ],
+      "scale": 1.0,
+      "speaker": [
+        104.0,
+        788.0,
+        1697.0,
+        63.0
+      ],
+      "visible_lines": 1
+    },
+    {
+      "available_height": 165.0,
+      "combat": true,
+      "locale": "ko",
+      "pages": 5387,
+      "scale": 1.0,
+      "unique_texts": 5345,
+      "worst_height": 138
+    },
+    {
+      "body": [
+        104.0,
+        844.400024414062,
+        1569.0,
+        179.0
+      ],
+      "font": 64,
+      "height": 78,
+      "id": "ko1.15false",
+      "lines": 1,
+      "panel": [
+        24.0,
+        734.400024414062,
+        1872.0,
+        321.599975585938
+      ],
+      "scale": 1.15,
+      "speaker": [
+        104.0,
+        766.400024414062,
+        1695.0,
+        70.0
+      ],
+      "visible_lines": 1
+    },
+    {
+      "available_height": 179.0,
+      "combat": false,
+      "locale": "ko",
+      "pages": 6572,
+      "scale": 1.15,
+      "unique_texts": 5345,
+      "worst_height": 100
+    },
+    {
+      "body": [
+        104.0,
+        866.0,
+        1569.0,
+        158.0
+      ],
+      "font": 64,
+      "height": 78,
+      "id": "ko1.15true",
+      "lines": 1,
+      "panel": [
+        24.0,
+        756.0,
+        1872.0,
+        300.0
+      ],
+      "scale": 1.15,
+      "speaker": [
+        104.0,
+        788.0,
+        1695.0,
+        70.0
+      ],
+      "visible_lines": 1
+    },
+    {
+      "available_height": 158.0,
+      "combat": true,
+      "locale": "ko",
+      "pages": 6572,
+      "scale": 1.15,
+      "unique_texts": 5345,
+      "worst_height": 100
+    },
+    {
+      "body": [
+        104.0,
+        853.400024414062,
+        1555.0,
+        170.0
+      ],
+      "font": 72,
+      "height": 88,
+      "id": "ko1.3false",
+      "lines": 1,
+      "panel": [
+        24.0,
+        734.400024414062,
+        1872.0,
+        321.599975585938
+      ],
+      "scale": 1.3,
+      "speaker": [
+        104.0,
+        766.400024414062,
+        1693.0,
+        79.0
+      ],
+      "visible_lines": 1
+    },
+    {
+      "available_height": 170.0,
+      "combat": false,
+      "locale": "ko",
+      "pages": 7027,
+      "scale": 1.3,
+      "unique_texts": 5345,
+      "worst_height": 111
+    },
+    {
+      "body": [
+        104.0,
+        875.0,
+        1555.0,
+        149.0
+      ],
+      "font": 72,
+      "height": 88,
+      "id": "ko1.3true",
+      "lines": 1,
+      "panel": [
+        24.0,
+        756.0,
+        1872.0,
+        300.0
+      ],
+      "scale": 1.3,
+      "speaker": [
+        104.0,
+        788.0,
+        1693.0,
+        79.0
+      ],
+      "visible_lines": 1
+    },
+    {
+      "available_height": 149.0,
+      "combat": true,
+      "locale": "ko",
+      "pages": 7027,
+      "scale": 1.3,
+      "unique_texts": 5345,
+      "worst_height": 111
+    },
+    {
+      "body": [
+        104.0,
+        837.400024414062,
+        1584.0,
+        186.0
+      ],
+      "font": 56,
+      "height": 69,
+      "id": "en1.0false",
+      "lines": 1,
+      "panel": [
+        24.0,
+        734.400024414062,
+        1872.0,
+        321.599975585938
+      ],
+      "scale": 1.0,
+      "speaker": [
+        104.0,
+        766.400024414062,
+        1697.0,
+        63.0
+      ],
+      "visible_lines": 1
+    },
+    {
+      "available_height": 186.0,
+      "combat": false,
+      "locale": "en",
+      "pages": 5696,
+      "scale": 1.0,
+      "unique_texts": 5350,
+      "worst_height": 157
+    },
+    {
+      "body": [
+        104.0,
+        859.0,
+        1584.0,
+        165.0
+      ],
+      "font": 56,
+      "height": 69,
+      "id": "en1.0true",
+      "lines": 1,
+      "panel": [
+        24.0,
+        756.0,
+        1872.0,
+        300.0
+      ],
+      "scale": 1.0,
+      "speaker": [
+        104.0,
+        788.0,
+        1697.0,
+        63.0
+      ],
+      "visible_lines": 1
+    },
+    {
+      "available_height": 165.0,
+      "combat": true,
+      "locale": "en",
+      "pages": 5705,
+      "scale": 1.0,
+      "unique_texts": 5350,
+      "worst_height": 138
+    },
+    {
+      "body": [
+        104.0,
+        844.400024414062,
+        1569.0,
+        179.0
+      ],
+      "font": 64,
+      "height": 78,
+      "id": "en1.15false",
+      "lines": 1,
+      "panel": [
+        24.0,
+        734.400024414062,
+        1872.0,
+        321.599975585938
+      ],
+      "scale": 1.15,
+      "speaker": [
+        104.0,
+        766.400024414062,
+        1695.0,
+        70.0
+      ],
+      "visible_lines": 1
+    },
+    {
+      "available_height": 179.0,
+      "combat": false,
+      "locale": "en",
+      "pages": 8642,
+      "scale": 1.15,
+      "unique_texts": 5350,
+      "worst_height": 100
+    },
+    {
+      "body": [
+        104.0,
+        866.0,
+        1569.0,
+        158.0
+      ],
+      "font": 64,
+      "height": 78,
+      "id": "en1.15true",
+      "lines": 1,
+      "panel": [
+        24.0,
+        756.0,
+        1872.0,
+        300.0
+      ],
+      "scale": 1.15,
+      "speaker": [
+        104.0,
+        788.0,
+        1695.0,
+        70.0
+      ],
+      "visible_lines": 1
+    },
+    {
+      "available_height": 158.0,
+      "combat": true,
+      "locale": "en",
+      "pages": 8642,
+      "scale": 1.15,
+      "unique_texts": 5350,
+      "worst_height": 100
+    },
+    {
+      "body": [
+        104.0,
+        853.400024414062,
+        1555.0,
+        170.0
+      ],
+      "font": 72,
+      "height": 88,
+      "id": "en1.3false",
+      "lines": 1,
+      "panel": [
+        24.0,
+        734.400024414062,
+        1872.0,
+        321.599975585938
+      ],
+      "scale": 1.3,
+      "speaker": [
+        104.0,
+        766.400024414062,
+        1693.0,
+        79.0
+      ],
+      "visible_lines": 1
+    },
+    {
+      "available_height": 170.0,
+      "combat": false,
+      "locale": "en",
+      "pages": 9414,
+      "scale": 1.3,
+      "unique_texts": 5350,
+      "worst_height": 111
+    },
+    {
+      "body": [
+        104.0,
+        875.0,
+        1555.0,
+        149.0
+      ],
+      "font": 72,
+      "height": 88,
+      "id": "en1.3true",
+      "lines": 1,
+      "panel": [
+        24.0,
+        756.0,
+        1872.0,
+        300.0
+      ],
+      "scale": 1.3,
+      "speaker": [
+        104.0,
+        788.0,
+        1693.0,
+        79.0
+      ],
+      "visible_lines": 1
+    },
+    {
+      "available_height": 149.0,
+      "combat": true,
+      "locale": "en",
+      "pages": 9414,
+      "scale": 1.3,
+      "unique_texts": 5350,
+      "worst_height": 111
+    },
+    {
+      "body": [
+        104.0,
+        837.400024414062,
+        1584.0,
+        186.0
+      ],
+      "font": 56,
+      "height": 69,
+      "id": "zh_CN1.0false",
+      "lines": 1,
+      "panel": [
+        24.0,
+        734.400024414062,
+        1872.0,
+        321.599975585938
+      ],
+      "scale": 1.0,
+      "speaker": [
+        104.0,
+        766.400024414062,
+        1697.0,
+        63.0
+      ],
+      "visible_lines": 1
+    },
+    {
+      "available_height": 186.0,
+      "combat": false,
+      "locale": "zh_CN",
+      "pages": 5925,
+      "scale": 1.0,
+      "unique_texts": 5351,
+      "worst_height": 157
+    },
+    {
+      "body": [
+        104.0,
+        859.0,
+        1584.0,
+        165.0
+      ],
+      "font": 56,
+      "height": 69,
+      "id": "zh_CN1.0true",
+      "lines": 1,
+      "panel": [
+        24.0,
+        756.0,
+        1872.0,
+        300.0
+      ],
+      "scale": 1.0,
+      "speaker": [
+        104.0,
+        788.0,
+        1697.0,
+        63.0
+      ],
+      "visible_lines": 1
+    },
+    {
+      "available_height": 165.0,
+      "combat": true,
+      "locale": "zh_CN",
+      "pages": 5994,
+      "scale": 1.0,
+      "unique_texts": 5351,
+      "worst_height": 88
+    },
+    {
+      "body": [
+        104.0,
+        844.400024414062,
+        1569.0,
+        179.0
+      ],
+      "font": 64,
+      "height": 78,
+      "id": "zh_CN1.15false",
+      "lines": 1,
+      "panel": [
+        24.0,
+        734.400024414062,
+        1872.0,
+        321.599975585938
+      ],
+      "scale": 1.15,
+      "speaker": [
+        104.0,
+        766.400024414062,
+        1695.0,
+        70.0
+      ],
+      "visible_lines": 1
+    },
+    {
+      "available_height": 179.0,
+      "combat": false,
+      "locale": "zh_CN",
+      "pages": 6331,
+      "scale": 1.15,
+      "unique_texts": 5351,
+      "worst_height": 100
+    },
+    {
+      "body": [
+        104.0,
+        866.0,
+        1569.0,
+        158.0
+      ],
+      "font": 64,
+      "height": 78,
+      "id": "zh_CN1.15true",
+      "lines": 1,
+      "panel": [
+        24.0,
+        756.0,
+        1872.0,
+        300.0
+      ],
+      "scale": 1.15,
+      "speaker": [
+        104.0,
+        788.0,
+        1695.0,
+        70.0
+      ],
+      "visible_lines": 1
+    },
+    {
+      "available_height": 158.0,
+      "combat": true,
+      "locale": "zh_CN",
+      "pages": 6331,
+      "scale": 1.15,
+      "unique_texts": 5351,
+      "worst_height": 100
+    },
+    {
+      "body": [
+        104.0,
+        853.400024414062,
+        1555.0,
+        170.0
+      ],
+      "font": 72,
+      "height": 88,
+      "id": "zh_CN1.3false",
+      "lines": 1,
+      "panel": [
+        24.0,
+        734.400024414062,
+        1872.0,
+        321.599975585938
+      ],
+      "scale": 1.3,
+      "speaker": [
+        104.0,
+        766.400024414062,
+        1693.0,
+        79.0
+      ],
+      "visible_lines": 1
+    },
+    {
+      "available_height": 170.0,
+      "combat": false,
+      "locale": "zh_CN",
+      "pages": 6733,
+      "scale": 1.3,
+      "unique_texts": 5351,
+      "worst_height": 111
+    },
+    {
+      "body": [
+        104.0,
+        875.0,
+        1555.0,
+        149.0
+      ],
+      "font": 72,
+      "height": 88,
+      "id": "zh_CN1.3true",
+      "lines": 1,
+      "panel": [
+        24.0,
+        756.0,
+        1872.0,
+        300.0
+      ],
+      "scale": 1.3,
+      "speaker": [
+        104.0,
+        788.0,
+        1693.0,
+        79.0
+      ],
+      "visible_lines": 1
+    },
+    {
+      "available_height": 149.0,
+      "combat": true,
+      "locale": "zh_CN",
+      "pages": 6733,
+      "scale": 1.3,
+      "unique_texts": 5351,
+      "worst_height": 111
+    }
+  ],
+  "window": "(2316, 1080)"
+}

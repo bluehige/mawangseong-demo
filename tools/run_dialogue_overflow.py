@@ -88,6 +88,14 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("phase", choices=["prepare", "before", "after", "render", "render-before", "behavior", "fixture", "export", "launch"])
     args = parser.parse_args()
+
+    if args.phase == 'after':
+        # 0181: this audit's synthetic profiles predate settlement restyling.
+        # Keep inventory/behavior utilities, but never report them as overflow QA.
+        for size in ('1280x720', '1920x1080'):
+            subprocess.run([os.sys.executable, '-X', 'utf8', str(ROOT/'tools/run_dialogue_rendered_0181.py'),
+                            'pc', '--phase', 'after', '--resolution', size], check=True)
+        return
     prepare()
     if args.phase == "prepare":
         return

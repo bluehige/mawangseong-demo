@@ -322,21 +322,8 @@ func _build_shared_frame(parent: Control, speaker_id: String, speaker_name: Stri
 	if raster_only:
 		strip.surface.hide()
 		preload("res://scripts/ui/ApprovedBattleUI.gd").prepare_result_controls(parent)
-		# Preserve the GPT artwork's corners instead of stretching its bevel
-		# underneath the copy. Only this dialogue instance receives these margins.
-		var frame := preload("res://scripts/ui/ObsidianStyleBox.gd").new()
-		frame.texture = preload("res://assets/ui/uiux/obsidian_panel.png")
-		for side in [SIDE_LEFT,SIDE_RIGHT]: frame.set_content_margin(side,48)
-		for side in [SIDE_TOP,SIDE_BOTTOM]: frame.set_content_margin(side,28)
-		strip.add_theme_stylebox_override("panel",frame)
-	if UISettings.is_mobile_input():
-		# KitPanel and the raster frame above already own a per-instance style.
-		# Resource.duplicate() drops this custom style's non-exported artwork.
-		var padded: StyleBox = strip.get_theme_stylebox("panel")
-		for side in [SIDE_LEFT,SIDE_RIGHT]: padded.set_content_margin(side,80)
-		for side in [SIDE_TOP,SIDE_BOTTOM]: padded.set_content_margin(side,28)
-		strip.add_theme_stylebox_override("panel",padded)
-		body.clip_contents = true
+	strip.apply_dialogue_frame()
+	body.clip_contents = true
 	var key := "%s:%s:%s:%s" % [legacy,root.onboarding_dialogue_index if legacy else root.story_director.current_cue_id,LanguageSettings.locale,text]
 	speaker.custom_minimum_size.y = ceilf(speaker.get_theme_font("font").get_height(speaker.get_theme_font_size("font_size")))+4
 	page_body = body; page_counter = counter; source_text = text; source_key = key
@@ -522,7 +509,7 @@ func _refresh_toolbar(parent: Control, legacy: bool) -> void:
 	auto.tooltip_text = root.continuity.localized("자동 재생 · 현재 %s\n클릭하여 켜기/끄기 · 마지막 대사에서 멈춤", "Auto · currently %s\nClick to toggle · stops at the final line", "自动播放 · 当前%s\n点击切换 · 在最后一句停止") % status
 	auto.set_pressed_no_signal(automatic)
 	auto.set_variant(icon_button_script.VariantStyle.PRIMARY if automatic else icon_button_script.VariantStyle.BASIC)
-	auto.get_meta("caption_label").text = root.continuity.localized("자동 · %s", "Auto · %s", "自动 · %s") % status
+	auto.get_meta("caption_label").text = root.continuity.localized("자동 켬", "Auto On", "自动开") if automatic else root.continuity.localized("자동 끔", "Auto Off", "自动关")
 	auto.get_node("DialogueAutoActiveMarker").visible = automatic
 	auto.disabled = not auto_allowed(legacy)
 	if auto.disabled: auto.tooltip_text = root.continuity.localized("자동 재생 · 현재 꺼짐 · 사용 불가\n오프닝/관리 진입/전투 직전/승리 후 긴 묶음에서 사용", "Auto · currently Off · unavailable\nAvailable for long opening/management/precombat/victory groups", "自动播放 · 当前关闭 · 不可用\n用于开场、管理开始、战斗前及胜利后的长对白")
@@ -545,6 +532,10 @@ func _icon(parent: Control, icon: String, help: String, callback: Callable, id: 
 	var label := Kit.label(caption, "support")
 	label.name = id + "Caption"
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	# Captions size their column to one full line. The generic readability pass
+	# must not wrap them back to the narrower icon's width after settlement.
+	label.set_meta("dialogue_layout_managed",true)
+	label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	group.add_child(label)
 	button.set_meta("caption_label", label)
 	button.pressed.connect(callback)

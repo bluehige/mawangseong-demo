@@ -1,0 +1,773 @@
+{
+  "cases": [
+    {
+      "case": "after-pc-1280x720",
+      "checks": 294388,
+      "os": "Windows",
+      "window": "(1280, 720)",
+      "dpi": 96,
+      "profiles": [
+        {
+          "available_height": 197.0,
+          "combat": false,
+          "locale": "ko",
+          "pages": 5348,
+          "scale": 1.0,
+          "unique_texts": 5345,
+          "worst_height": 181
+        },
+        {
+          "available_height": 176.0,
+          "combat": true,
+          "locale": "ko",
+          "pages": 5350,
+          "scale": 1.0,
+          "unique_texts": 5345,
+          "worst_height": 153
+        },
+        {
+          "available_height": 191.0,
+          "combat": false,
+          "locale": "ko",
+          "pages": 5357,
+          "scale": 1.15,
+          "unique_texts": 5345,
+          "worst_height": 118
+        },
+        {
+          "available_height": 170.0,
+          "combat": true,
+          "locale": "ko",
+          "pages": 5357,
+          "scale": 1.15,
+          "unique_texts": 5345,
+          "worst_height": 118
+        },
+        {
+          "available_height": 183.0,
+          "combat": false,
+          "locale": "ko",
+          "pages": 5368,
+          "scale": 1.3,
+          "unique_texts": 5345,
+          "worst_height": 130
+        },
+        {
+          "available_height": 162.0,
+          "combat": true,
+          "locale": "ko",
+          "pages": 5373,
+          "scale": 1.3,
+          "unique_texts": 5345,
+          "worst_height": 130
+        },
+        {
+          "available_height": 197.0,
+          "combat": false,
+          "locale": "en",
+          "pages": 5357,
+          "scale": 1.0,
+          "unique_texts": 5350,
+          "worst_height": 181
+        },
+        {
+          "available_height": 176.0,
+          "combat": true,
+          "locale": "en",
+          "pages": 5360,
+          "scale": 1.0,
+          "unique_texts": 5350,
+          "worst_height": 153
+        },
+        {
+          "available_height": 191.0,
+          "combat": false,
+          "locale": "en",
+          "pages": 5447,
+          "scale": 1.15,
+          "unique_texts": 5350,
+          "worst_height": 133
+        },
+        {
+          "available_height": 170.0,
+          "combat": true,
+          "locale": "en",
+          "pages": 5447,
+          "scale": 1.15,
+          "unique_texts": 5350,
+          "worst_height": 133
+        },
+        {
+          "available_height": 183.0,
+          "combat": false,
+          "locale": "en",
+          "pages": 5551,
+          "scale": 1.3,
+          "unique_texts": 5350,
+          "worst_height": 147
+        },
+        {
+          "available_height": 162.0,
+          "combat": true,
+          "locale": "en",
+          "pages": 5560,
+          "scale": 1.3,
+          "unique_texts": 5350,
+          "worst_height": 130
+        },
+        {
+          "available_height": 197.0,
+          "combat": false,
+          "locale": "zh_CN",
+          "pages": 5358,
+          "scale": 1.0,
+          "unique_texts": 5351,
+          "worst_height": 181
+        },
+        {
+          "available_height": 176.0,
+          "combat": true,
+          "locale": "zh_CN",
+          "pages": 5361,
+          "scale": 1.0,
+          "unique_texts": 5351,
+          "worst_height": 130
+        },
+        {
+          "available_height": 191.0,
+          "combat": false,
+          "locale": "zh_CN",
+          "pages": 5363,
+          "scale": 1.15,
+          "unique_texts": 5351,
+          "worst_height": 148
+        },
+        {
+          "available_height": 170.0,
+          "combat": true,
+          "locale": "zh_CN",
+          "pages": 5363,
+          "scale": 1.15,
+          "unique_texts": 5351,
+          "worst_height": 148
+        },
+        {
+          "available_height": 183.0,
+          "combat": false,
+          "locale": "zh_CN",
+          "pages": 5364,
+          "scale": 1.3,
+          "unique_texts": 5351,
+          "worst_height": 164
+        },
+        {
+          "available_height": 162.0,
+          "combat": true,
+          "locale": "zh_CN",
+          "pages": 5786,
+          "scale": 1.3,
+          "unique_texts": 5351,
+          "worst_height": 82
+        }
+      ],
+      "pixels": [
+        {
+          "glyph_bounds": [
+            59.0,
+            517.0,
+            731.0,
+            63.0
+          ],
+          "glyph_pixels": 8181,
+          "id": "day1_bati_pixels",
+          "image_size": "(1280, 720)",
+          "outside": 0,
+          "safe": [
+            49.3333358764648,
+            508.266693115234,
+            1181.33337402344,
+            177.066680908203
+          ],
+          "window": "(1280.0, 720.0)"
+        }
+      ]
+    },
+    {
+      "case": "after-pc-1920x1080",
+      "checks": 294388,
+      "os": "Windows",
+      "window": "(1920, 1080)",
+      "dpi": 96,
+      "profiles": [
+        {
+          "available_height": 197.0,
+          "combat": false,
+          "locale": "ko",
+          "pages": 5348,
+          "scale": 1.0,
+          "unique_texts": 5345,
+          "worst_height": 181
+        },
+        {
+          "available_height": 176.0,
+          "combat": true,
+          "locale": "ko",
+          "pages": 5350,
+          "scale": 1.0,
+          "unique_texts": 5345,
+          "worst_height": 153
+        },
+        {
+          "available_height": 191.0,
+          "combat": false,
+          "locale": "ko",
+          "pages": 5357,
+          "scale": 1.15,
+          "unique_texts": 5345,
+          "worst_height": 118
+        },
+        {
+          "available_height": 170.0,
+          "combat": true,
+          "locale": "ko",
+          "pages": 5357,
+          "scale": 1.15,
+          "unique_texts": 5345,
+          "worst_height": 118
+        },
+        {
+          "available_height": 183.0,
+          "combat": false,
+          "locale": "ko",
+          "pages": 5368,
+          "scale": 1.3,
+          "unique_texts": 5345,
+          "worst_height": 130
+        },
+        {
+          "available_height": 162.0,
+          "combat": true,
+          "locale": "ko",
+          "pages": 5373,
+          "scale": 1.3,
+          "unique_texts": 5345,
+          "worst_height": 130
+        },
+        {
+          "available_height": 197.0,
+          "combat": false,
+          "locale": "en",
+          "pages": 5357,
+          "scale": 1.0,
+          "unique_texts": 5350,
+          "worst_height": 181
+        },
+        {
+          "available_height": 176.0,
+          "combat": true,
+          "locale": "en",
+          "pages": 5360,
+          "scale": 1.0,
+          "unique_texts": 5350,
+          "worst_height": 153
+        },
+        {
+          "available_height": 191.0,
+          "combat": false,
+          "locale": "en",
+          "pages": 5447,
+          "scale": 1.15,
+          "unique_texts": 5350,
+          "worst_height": 133
+        },
+        {
+          "available_height": 170.0,
+          "combat": true,
+          "locale": "en",
+          "pages": 5447,
+          "scale": 1.15,
+          "unique_texts": 5350,
+          "worst_height": 133
+        },
+        {
+          "available_height": 183.0,
+          "combat": false,
+          "locale": "en",
+          "pages": 5551,
+          "scale": 1.3,
+          "unique_texts": 5350,
+          "worst_height": 147
+        },
+        {
+          "available_height": 162.0,
+          "combat": true,
+          "locale": "en",
+          "pages": 5560,
+          "scale": 1.3,
+          "unique_texts": 5350,
+          "worst_height": 130
+        },
+        {
+          "available_height": 197.0,
+          "combat": false,
+          "locale": "zh_CN",
+          "pages": 5358,
+          "scale": 1.0,
+          "unique_texts": 5351,
+          "worst_height": 181
+        },
+        {
+          "available_height": 176.0,
+          "combat": true,
+          "locale": "zh_CN",
+          "pages": 5361,
+          "scale": 1.0,
+          "unique_texts": 5351,
+          "worst_height": 130
+        },
+        {
+          "available_height": 191.0,
+          "combat": false,
+          "locale": "zh_CN",
+          "pages": 5363,
+          "scale": 1.15,
+          "unique_texts": 5351,
+          "worst_height": 148
+        },
+        {
+          "available_height": 170.0,
+          "combat": true,
+          "locale": "zh_CN",
+          "pages": 5363,
+          "scale": 1.15,
+          "unique_texts": 5351,
+          "worst_height": 148
+        },
+        {
+          "available_height": 183.0,
+          "combat": false,
+          "locale": "zh_CN",
+          "pages": 5364,
+          "scale": 1.3,
+          "unique_texts": 5351,
+          "worst_height": 164
+        },
+        {
+          "available_height": 162.0,
+          "combat": true,
+          "locale": "zh_CN",
+          "pages": 5786,
+          "scale": 1.3,
+          "unique_texts": 5351,
+          "worst_height": 82
+        }
+      ],
+      "pixels": [
+        {
+          "glyph_bounds": [
+            88.0,
+            776.0,
+            1096.0,
+            93.0
+          ],
+          "glyph_pixels": 15164,
+          "id": "day1_bati_pixels",
+          "image_size": "(1920, 1080)",
+          "outside": 0,
+          "safe": [
+            74.0,
+            762.400024414063,
+            1772.0,
+            265.599975585938
+          ],
+          "window": "(1920.0, 1080.0)"
+        }
+      ]
+    },
+    {
+      "case": "after-android-2316x1080-450",
+      "checks": 346500,
+      "os": "Android",
+      "window": "(2316, 1080)",
+      "dpi": 450,
+      "profiles": [
+        {
+          "available_height": 186.0,
+          "combat": false,
+          "locale": "ko",
+          "pages": 5381,
+          "scale": 1.0,
+          "unique_texts": 5345,
+          "worst_height": 157
+        },
+        {
+          "available_height": 165.0,
+          "combat": true,
+          "locale": "ko",
+          "pages": 5387,
+          "scale": 1.0,
+          "unique_texts": 5345,
+          "worst_height": 138
+        },
+        {
+          "available_height": 179.0,
+          "combat": false,
+          "locale": "ko",
+          "pages": 6572,
+          "scale": 1.15,
+          "unique_texts": 5345,
+          "worst_height": 100
+        },
+        {
+          "available_height": 158.0,
+          "combat": true,
+          "locale": "ko",
+          "pages": 6572,
+          "scale": 1.15,
+          "unique_texts": 5345,
+          "worst_height": 100
+        },
+        {
+          "available_height": 170.0,
+          "combat": false,
+          "locale": "ko",
+          "pages": 7027,
+          "scale": 1.3,
+          "unique_texts": 5345,
+          "worst_height": 111
+        },
+        {
+          "available_height": 149.0,
+          "combat": true,
+          "locale": "ko",
+          "pages": 7027,
+          "scale": 1.3,
+          "unique_texts": 5345,
+          "worst_height": 111
+        },
+        {
+          "available_height": 186.0,
+          "combat": false,
+          "locale": "en",
+          "pages": 5696,
+          "scale": 1.0,
+          "unique_texts": 5350,
+          "worst_height": 157
+        },
+        {
+          "available_height": 165.0,
+          "combat": true,
+          "locale": "en",
+          "pages": 5705,
+          "scale": 1.0,
+          "unique_texts": 5350,
+          "worst_height": 138
+        },
+        {
+          "available_height": 179.0,
+          "combat": false,
+          "locale": "en",
+          "pages": 8642,
+          "scale": 1.15,
+          "unique_texts": 5350,
+          "worst_height": 100
+        },
+        {
+          "available_height": 158.0,
+          "combat": true,
+          "locale": "en",
+          "pages": 8642,
+          "scale": 1.15,
+          "unique_texts": 5350,
+          "worst_height": 100
+        },
+        {
+          "available_height": 170.0,
+          "combat": false,
+          "locale": "en",
+          "pages": 9414,
+          "scale": 1.3,
+          "unique_texts": 5350,
+          "worst_height": 111
+        },
+        {
+          "available_height": 149.0,
+          "combat": true,
+          "locale": "en",
+          "pages": 9414,
+          "scale": 1.3,
+          "unique_texts": 5350,
+          "worst_height": 111
+        },
+        {
+          "available_height": 186.0,
+          "combat": false,
+          "locale": "zh_CN",
+          "pages": 5925,
+          "scale": 1.0,
+          "unique_texts": 5351,
+          "worst_height": 157
+        },
+        {
+          "available_height": 165.0,
+          "combat": true,
+          "locale": "zh_CN",
+          "pages": 5994,
+          "scale": 1.0,
+          "unique_texts": 5351,
+          "worst_height": 88
+        },
+        {
+          "available_height": 179.0,
+          "combat": false,
+          "locale": "zh_CN",
+          "pages": 6331,
+          "scale": 1.15,
+          "unique_texts": 5351,
+          "worst_height": 100
+        },
+        {
+          "available_height": 158.0,
+          "combat": true,
+          "locale": "zh_CN",
+          "pages": 6331,
+          "scale": 1.15,
+          "unique_texts": 5351,
+          "worst_height": 100
+        },
+        {
+          "available_height": 170.0,
+          "combat": false,
+          "locale": "zh_CN",
+          "pages": 6733,
+          "scale": 1.3,
+          "unique_texts": 5351,
+          "worst_height": 111
+        },
+        {
+          "available_height": 149.0,
+          "combat": true,
+          "locale": "zh_CN",
+          "pages": 6733,
+          "scale": 1.3,
+          "unique_texts": 5351,
+          "worst_height": 111
+        }
+      ],
+      "pixels": [
+        {
+          "glyph_bounds": [
+            105.0,
+            778.0,
+            1531.0,
+            119.0
+          ],
+          "glyph_pixels": 28107,
+          "id": "day1_bati_pixels",
+          "image_size": "(1920, 1080)",
+          "outside": 0,
+          "safe": [
+            74.0,
+            762.400024414062,
+            1772.0,
+            265.599975585938
+          ],
+          "window": "(2316.0, 1080.0)"
+        }
+      ]
+    },
+    {
+      "case": "after-android-3088x1440-600",
+      "checks": 346500,
+      "os": "Android",
+      "window": "(3088, 1440)",
+      "dpi": 600,
+      "profiles": [
+        {
+          "available_height": 186.0,
+          "combat": false,
+          "locale": "ko",
+          "pages": 5381,
+          "scale": 1.0,
+          "unique_texts": 5345,
+          "worst_height": 157
+        },
+        {
+          "available_height": 165.0,
+          "combat": true,
+          "locale": "ko",
+          "pages": 5387,
+          "scale": 1.0,
+          "unique_texts": 5345,
+          "worst_height": 138
+        },
+        {
+          "available_height": 179.0,
+          "combat": false,
+          "locale": "ko",
+          "pages": 6572,
+          "scale": 1.15,
+          "unique_texts": 5345,
+          "worst_height": 100
+        },
+        {
+          "available_height": 158.0,
+          "combat": true,
+          "locale": "ko",
+          "pages": 6572,
+          "scale": 1.15,
+          "unique_texts": 5345,
+          "worst_height": 100
+        },
+        {
+          "available_height": 170.0,
+          "combat": false,
+          "locale": "ko",
+          "pages": 7027,
+          "scale": 1.3,
+          "unique_texts": 5345,
+          "worst_height": 111
+        },
+        {
+          "available_height": 149.0,
+          "combat": true,
+          "locale": "ko",
+          "pages": 7027,
+          "scale": 1.3,
+          "unique_texts": 5345,
+          "worst_height": 111
+        },
+        {
+          "available_height": 186.0,
+          "combat": false,
+          "locale": "en",
+          "pages": 5696,
+          "scale": 1.0,
+          "unique_texts": 5350,
+          "worst_height": 157
+        },
+        {
+          "available_height": 165.0,
+          "combat": true,
+          "locale": "en",
+          "pages": 5705,
+          "scale": 1.0,
+          "unique_texts": 5350,
+          "worst_height": 138
+        },
+        {
+          "available_height": 179.0,
+          "combat": false,
+          "locale": "en",
+          "pages": 8642,
+          "scale": 1.15,
+          "unique_texts": 5350,
+          "worst_height": 100
+        },
+        {
+          "available_height": 158.0,
+          "combat": true,
+          "locale": "en",
+          "pages": 8642,
+          "scale": 1.15,
+          "unique_texts": 5350,
+          "worst_height": 100
+        },
+        {
+          "available_height": 170.0,
+          "combat": false,
+          "locale": "en",
+          "pages": 9414,
+          "scale": 1.3,
+          "unique_texts": 5350,
+          "worst_height": 111
+        },
+        {
+          "available_height": 149.0,
+          "combat": true,
+          "locale": "en",
+          "pages": 9414,
+          "scale": 1.3,
+          "unique_texts": 5350,
+          "worst_height": 111
+        },
+        {
+          "available_height": 186.0,
+          "combat": false,
+          "locale": "zh_CN",
+          "pages": 5925,
+          "scale": 1.0,
+          "unique_texts": 5351,
+          "worst_height": 157
+        },
+        {
+          "available_height": 165.0,
+          "combat": true,
+          "locale": "zh_CN",
+          "pages": 5994,
+          "scale": 1.0,
+          "unique_texts": 5351,
+          "worst_height": 88
+        },
+        {
+          "available_height": 179.0,
+          "combat": false,
+          "locale": "zh_CN",
+          "pages": 6331,
+          "scale": 1.15,
+          "unique_texts": 5351,
+          "worst_height": 100
+        },
+        {
+          "available_height": 158.0,
+          "combat": true,
+          "locale": "zh_CN",
+          "pages": 6331,
+          "scale": 1.15,
+          "unique_texts": 5351,
+          "worst_height": 100
+        },
+        {
+          "available_height": 170.0,
+          "combat": false,
+          "locale": "zh_CN",
+          "pages": 6733,
+          "scale": 1.3,
+          "unique_texts": 5351,
+          "worst_height": 111
+        },
+        {
+          "available_height": 149.0,
+          "combat": true,
+          "locale": "zh_CN",
+          "pages": 6733,
+          "scale": 1.3,
+          "unique_texts": 5351,
+          "worst_height": 111
+        }
+      ],
+      "pixels": [
+        {
+          "glyph_bounds": [
+            139.0,
+            1037.0,
+            2043.0,
+            159.0
+          ],
+          "glyph_pixels": 51718,
+          "id": "day1_bati_pixels",
+          "image_size": "(2560, 1440)",
+          "outside": 0,
+          "safe": [
+            98.6668319702148,
+            1016.53332519531,
+            2362.66650390625,
+            354.13330078125
+          ],
+          "window": "(3088.0, 1440.0)"
+        }
+      ]
+    }
+  ],
+  "natural_checks": 139
+}

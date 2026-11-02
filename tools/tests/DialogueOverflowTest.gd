@@ -248,10 +248,19 @@ func render_samples() -> void:
 	clear(); game.continuity.history.clear(); game.continuity.history.append({"day":1,"speaker":"W".repeat(12),"text":str(samples.en_extra.text)}); game.continuity.open_backlog(); await capture("log")
 
 func run() -> void:
+	# Legacy profile estimates are NOT final-screen overflow evidence (0181).
+	# Use V133DialogueRendered0181 for bounds, pixels and real resolutions.
+	push_warning("Legacy dialogue profile audit: overflow-zero claims invalidated by 0181; use V133DialogueRendered0181")
 	for flag in ["1","2","5","6","7","10"]: ProjectSettings.set_setting("debug/approved_map_step"+flag,true)
 	ProjectSettings.set_setting("debug/start_flow14",true)
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--dialogue-phase="): phase = arg.get_slice("=",1)
+	if phase == "after":
+		# Direct Godot/release-runner callers must also use the final renderer,
+		# rather than turning the obsolete synthetic profile into another PASS.
+		ProjectSettings.set_setting("debug/0181_phase","after")
+		add_child(preload("res://tools/tests/V133DialogueRendered0181.gd").new())
+		return
 	corpus = JSON.parse_string(FileAccess.get_file_as_string(OUT+"corpus.json"))
 	game = load("res://scenes/game/GameRoot.tscn").instantiate()
 	game.campaign_save_enabled=false; game.campaign_auxiliary_save_enabled=false; game.campaign_save_v5_enabled=false; game.campaign_save_v6_enabled=false

@@ -60,10 +60,11 @@ func show_next() -> void:
 	# Apostrophes can invoke the bundled fallback and increase the whole line's
 	# leading. Reserve that metric for every shaped line, without shrinking text.
 	var pixels := UISettings.scaled_font_size(32)
-	var shaped := TextLayout.paragraph(name_label.text,name_label.get_theme_font("font"),pixels,616)
+	var name_width := current.size.x-name_label.position.x-56
+	var shaped := TextLayout.paragraph(name_label.text,name_label.get_theme_font("font"),pixels,name_width-4)
 	var line_height := maxf(name_label.get_theme_font("font").get_height(pixels),FontKit.font_for_role("fallback").get_height(pixels))
 	var name_height := maxf(112,shaped.get_line_count()*line_height+16)
-	TextLayout.fit_label(name_label,Rect2(136,name_top,620,name_height),UISettings.scaled_font_size(32))
+	TextLayout.fit_label(name_label,Rect2(136,name_top,name_width,name_height),UISettings.scaled_font_size(32))
 	current.size.y = name_top+name_height+24; frame.size = current.size
 	current.position.x = clampf(current.position.x,16,maxf(16,get_viewport().get_visible_rect().size.x-current.size.x-16))
 	_ignore(current); seconds = 5.0

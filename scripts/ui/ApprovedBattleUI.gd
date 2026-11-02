@@ -380,7 +380,9 @@ static func prepare_result_controls(node: Node) -> void:
 	# Keep existing result actions/signals and layout, using the existing GPT kit art.
 	if node.get_script()!=null and node.get_script().resource_path=="res://scripts/ui/kit/KitSurface.gd":
 		node.hide(); return
-	if node is Panel or node is PanelContainer or node is Button:
+	if node.has_method("apply_dialogue_frame"):
+		node.apply_dialogue_frame()
+	elif node is Panel or node is PanelContainer or node is Button:
 		var panel := StyleBoxTexture.new()
 		panel.texture = preload("res://assets/ui/uiux/obsidian_button.png") if node is Button else preload("res://assets/ui/uiux/obsidian_panel.png")
 		for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]:

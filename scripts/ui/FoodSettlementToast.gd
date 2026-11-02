@@ -80,7 +80,7 @@ func layout_receipt() -> void:
 	detail.position = Vector2(48,top); detail.size = Vector2(area.x-96,maxf(200,bottom-top))
 	var close: Button = detail.get_node("CloseSettlement")
 	close.position = Vector2(detail.size.x-260,16); close.size = Vector2(236,64)
-	body.position = Vector2(32,88); body.size = detail.size-Vector2(64,112)
+	body.position = Vector2(40,88); body.size = detail.size-Vector2(80,112)
 
 func _process(delta: float) -> void:
 	layout_receipt()
