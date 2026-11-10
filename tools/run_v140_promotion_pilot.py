@@ -134,7 +134,7 @@ def job(asset, kind, direction='SE', slot='idle', attempt=1):
    'No scenery, text, labels, border, checkerboard paint, cast shadow or glow halo. Native transparent RGBA background, generous transparent headroom and side margins. Output will be assembled to 512x512.')
  else: raise ValueError(kind)
  prompt_path=dest.with_name(dest.stem+'-prompt.txt');prompt_path.parent.mkdir(parents=True,exist_ok=True)
- prompt_path.write_text(prompt+'\n',encoding='utf-8')
+ prompt_path.write_text(prompt.rstrip()+'\n',encoding='utf-8')
  result=dict(asset=asset,kind=kind,direction=direction,slot=slot,attempt=attempt,prompt=prompt,referenced_image_paths=[str(p.resolve()) for p in refs],destination=str(dest.resolve()))
  dump(OUT/'jobs'/f'{asset}-{kind}-{direction}-{slot}-{attempt}.json',result)
  return result
@@ -144,6 +144,10 @@ def accept(job_path, generated):
  if dest.exists(): raise ValueError('Preserve existing original')
  shutil.copyfile(generated,dest)
  assert pipeline.sha(dest)==pipeline.sha(Path(generated))
+ exact_path=SOURCE/j['asset']/'exact-prompt-text.json'
+ exact=json.loads(exact_path.read_text(encoding='utf-8')) if exact_path.exists() else {}
+ exact[dest.with_name(dest.stem+'-prompt.txt').relative_to(SOURCE/j['asset']).as_posix()]=j['prompt']
+ dump(exact_path,exact)
  im=Image.open(dest).convert('RGBA');a=np.array(im)[:,:,3]
  audit=dict(source=dest.relative_to(ROOT).as_posix(),sha256=pipeline.sha(dest),size=list(im.size),alpha_min=int(a.min()),alpha_max=int(a.max()),transparent_fraction=float(np.mean(a==0)),native_alpha=bool(a.min()==0 and a.max()>=250))
  if not audit['native_alpha']: audit.update(pass_all=False,failures=['Opaque or invalid native alpha'])
