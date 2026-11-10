@@ -1,0 +1,27 @@
+{
+  "asset": "spore_healer_rescue_lantern",
+  "kind": "portrait_wounded",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_rescue_lantern/portrait_wounded/attempt1.png",
+  "sha256": "fae59cfce03edb4c0d391a6155cecd620b178559705c90f2dbcdda57448aceba",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-d57e8d8b-51b9-4ea3-a446-989e40962219.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.26400685271246843,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_rescue_lantern/assembled/portrait_wounded-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 42921,
+    "after_resize": 2965
+  },
+  "pass_all": true
+}

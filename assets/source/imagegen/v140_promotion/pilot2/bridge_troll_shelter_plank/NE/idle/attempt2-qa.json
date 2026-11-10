@@ -1,0 +1,23 @@
+{
+  "asset": "bridge_troll_shelter_plank",
+  "kind": "row",
+  "direction": "NE",
+  "slot": "idle",
+  "attempt": 2,
+  "source": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_shelter_plank/NE/idle/attempt2.png",
+  "sha256": "736a71c48d46ddb2c143615436b1e7d52b1eb409326f7f2602a86d35cf78d112",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-197e0b1b-6555-4269-b5d4-11e08848bcb2.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 172,
+  "alpha_max": 252,
+  "transparent_fraction": 0.0,
+  "native_alpha": false,
+  "failures": [
+    "Missing genuine native alpha"
+  ],
+  "pass_all": false
+}

@@ -1,0 +1,23 @@
+{
+  "asset": "bridge_troll_queue_plank",
+  "kind": "row",
+  "direction": "SE",
+  "slot": "skill",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/SE/skill/attempt1.png",
+  "sha256": "5ddd5273b7c1b3b66200c2882016e26afd20414b36d0f0aaf0ab921f2b5e0136",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-26525aeb-2bd7-424c-ab2d-588173af3eb5.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.3868649715617146,
+  "native_alpha": true,
+  "failures": [
+    "Connected visible bodies touch across frames"
+  ],
+  "pass_all": false
+}

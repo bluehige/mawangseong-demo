@@ -1,0 +1,92 @@
+[
+  {
+    "path": "tmp/v140_promotion/pilot2/view-history/selected-concepts-reference.png",
+    "sha256": "ea00a164d515f6bb3344efc26b9748c6b66db1011d56333239818a1cfaa3d579",
+    "size": [
+      960,
+      530
+    ],
+    "phase": "initial visual review, four rows rejected"
+  },
+  {
+    "path": "tmp/v140_promotion/pilot2/view-history/portrait-reference.png",
+    "sha256": "fc72a78e34f8bfe322ab01ce635830478e881b22c0a3639bd01388f2d8f04e9f",
+    "size": [
+      960,
+      640
+    ],
+    "phase": "initial visual review, four rows rejected"
+  },
+  {
+    "path": "tmp/v140_promotion/pilot2/view-history/bibles-review.png",
+    "sha256": "0a195e950d3aea2bb48756f4a689425c77197887d369c0bd70bde5a903d24ab2",
+    "size": [
+      960,
+      720
+    ],
+    "phase": "initial visual review, four rows rejected"
+  },
+  {
+    "path": "tmp/v140_promotion/pilot2/view-history/idle-stage-review.png",
+    "sha256": "507184bf8131902444db22f1fb076c90e95e8cea4f68544a6c6fba3d38eeeb6e",
+    "size": [
+      960,
+      920
+    ],
+    "phase": "initial visual review, four rows rejected"
+  },
+  {
+    "path": "tmp/v140_promotion/pilot2/view-history/spore_healer_rescue_lantern-SE-review.png",
+    "sha256": "9a5bf80ff189244a0df3910cead023d9ff2ae9f094211bb51e34e9e1cb4a41d9",
+    "size": [
+      768,
+      924
+    ],
+    "phase": "initial visual review, four rows rejected"
+  },
+  {
+    "path": "tmp/v140_promotion/pilot2/view-history/spore_healer_rescue_lantern-NE-review.png",
+    "sha256": "1dbac7700f4a0f8d02c2506e52b8636516cf924a7381810e1823b166151214e1",
+    "size": [
+      768,
+      924
+    ],
+    "phase": "initial visual review, four rows rejected"
+  },
+  {
+    "path": "tmp/v140_promotion/pilot2/view-history/spore_healer_shelter_cap-SE-review.png",
+    "sha256": "a209b22df085c0a783a81a01c69e00561c7ac308ab0dc487dfcb71736ec797a3",
+    "size": [
+      768,
+      924
+    ],
+    "phase": "initial visual review, four rows rejected"
+  },
+  {
+    "path": "tmp/v140_promotion/pilot2/view-history/spore_healer_shelter_cap-NE-review.png",
+    "sha256": "ed575bf8a129f430b5880b9a3812d00a59a23c52105d77a80aac6e3d935c30c3",
+    "size": [
+      768,
+      924
+    ],
+    "phase": "initial visual review, four rows rejected"
+  },
+  {
+    "path": "tmp/v140_promotion/pilot2/view-history/bridge_troll_queue_plank-NE-review.png",
+    "sha256": "0dee7c5134a0761d6b804a102d4bf01ffead57a11bfe4c64ee362158b73125ef",
+    "size": [
+      768,
+      924
+    ],
+    "phase": "initial visual review, four rows rejected"
+  },
+  {
+    "path": "tmp/v140_promotion/pilot2/view-history/bridge_troll_shelter_plank-SE-review.png",
+    "sha256": "0acd4643c053edd0a5b81682a86fad07d80af3705009293026a4be8b0f8c85a2",
+    "size": [
+      768,
+      924
+    ],
+    "phase": "initial visual review, four rows rejected"
+  }
+]

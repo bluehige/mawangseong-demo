@@ -1,0 +1,27 @@
+{
+  "asset": "bridge_troll_queue_plank",
+  "kind": "portrait_wounded",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/portrait_wounded/attempt1.png",
+  "sha256": "a4a317a7ebaf0b1284cabc7360fa0d8af7ccde41bca641af69124d09600a1a38",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-570f3fe9-ef4f-49b8-b4d5-8565f5aa3a2f.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.2078249124333234,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/assembled/portrait_wounded-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 19153,
+    "after_resize": 1733
+  },
+  "pass_all": true
+}

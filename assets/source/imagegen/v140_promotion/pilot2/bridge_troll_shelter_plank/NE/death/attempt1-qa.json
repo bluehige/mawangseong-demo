@@ -1,0 +1,23 @@
+{
+  "asset": "bridge_troll_shelter_plank",
+  "kind": "row",
+  "direction": "NE",
+  "slot": "death",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_shelter_plank/NE/death/attempt1.png",
+  "sha256": "fd8c06124f543da9aa4c47cdc9aa4e1f2b8f7c94f8c276f7b9e1fe24a0e8a2d3",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-13650579-8eb9-40f9-a8da-3cf6ea360ce1.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2149,
+    732
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.007572463491724452,
+  "native_alpha": true,
+  "failures": [
+    "Connected visible bodies touch across frames"
+  ],
+  "pass_all": false
+}

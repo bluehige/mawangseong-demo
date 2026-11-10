@@ -1,0 +1,27 @@
+{
+  "asset": "bridge_troll_queue_plank",
+  "kind": "portrait_victory",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/portrait_victory/attempt1.png",
+  "sha256": "47c9f0ad1cc71df35eb811b5f3cd429399e39712616d23fe35b2e0f8bd984895",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-6978ed66-4e39-4338-9b2d-62d7153fc1ae.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.24170501285837473,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/assembled/portrait_victory-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 24163,
+    "after_resize": 2156
+  },
+  "pass_all": true
+}
