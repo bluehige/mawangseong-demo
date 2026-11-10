@@ -117,6 +117,7 @@ var shield_timer: float = 0.0
 var damage_reduction: float = 0.0
 var royal_jelly_timer: float = 0.0
 var night_relay_buffs: Dictionary = {}
+var support_effect_multiplier := 1.0
 var outgoing_healing_multiplier := 1.0
 var mori_barrier:=0
 var mori_barrier_timer:=0.0
@@ -249,6 +250,7 @@ func setup(source_id: String, stats: Dictionary, unit_faction: String, room_id: 
 	intrinsic_move_multiplier = clampf(float(stats.get("move_speed_multiplier", 1.0)), 0.0, 2.0)
 	attack_range = float(stats.get("attack_range", 48))
 	attack_interval = float(stats.get("attack_interval", 1.0))
+	support_effect_multiplier = float(stats.get("support_effect_multiplier",1.0))
 	outgoing_healing_multiplier = float(stats.get("outgoing_healing_multiplier",1.0))
 	crown_base_body=Dictionary(stats.get("crown_base_body",{})).duplicate(true)
 	crown_body_descriptor=Dictionary(stats.get("crown_body_descriptor",{})).duplicate(true)
@@ -648,7 +650,7 @@ func receive_magic_damage(amount: int) -> int:
 
 func outgoing_heal_amount(amount: int, crown_enabled:bool=true) -> int:
 	_sync_crown_body()
-	var multiplier:float=outgoing_healing_multiplier if crown_enabled else 1.0
+	var multiplier:float=(outgoing_healing_multiplier if crown_enabled else 1.0) * support_effect_multiplier
 	if mori_healing_penalty_timer>0.0:multiplier*=mori_healing_penalty_multiplier
 	return maxi(0,roundi(float(amount)*multiplier))
 

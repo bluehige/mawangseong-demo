@@ -6533,7 +6533,7 @@ func _commit_prepared_skill(intent: Dictionary) -> bool:
 		prepared_zone_targets = prepared_zone_targets.filter(func(unit): return is_instance_valid(unit) and unit.is_alive() and not unit.is_queued_for_deletion())
 		if prepared_zone_targets.is_empty(): return false
 	var skill_id: String = intent.skill_id
-	var skill: Dictionary = intent.skill
+	var skill: Dictionary = root.MonsterGrowth.skill_data(intent.skill, root._support_skill_multiplier(str(caster.unit_id)))
 	var cost: int = intent.cost
 	GameState.mana -= cost
 	SignalBus.resources_changed.emit()
@@ -6664,7 +6664,7 @@ func _commit_prepared_skill(intent: Dictionary) -> bool:
 			var affected = 0
 			for enemy in root.enemy_units:
 				if enemy.is_alive() and caster.global_position.distance_to(enemy.global_position) <= _combat_skill_float(caster.unit_id,skill_id,"radius",260.0):
-					enemy.apply_slow(3.0, _combat_skill_float(caster.unit_id,skill_id,"slow_factor",0.62))
+					enemy.apply_slow(3.0 * root._support_skill_multiplier(caster.unit_id), _combat_skill_float(caster.unit_id,skill_id,"slow_factor",0.62))
 					enemy.mark_threat(caster)
 					spawn_effect_burst("guard", enemy.global_position, Vector2(0, -18), Vector2(0.85, 0.75), 9.0)
 					affected += 1
@@ -6745,7 +6745,7 @@ func _commit_prepared_skill(intent: Dictionary) -> bool:
 				for ally in root.monster_units:
 					var in_range: bool = ally.current_room==caster.current_room or (_combat_skill_float(caster.unit_id,skill_id,"radius",0)>0 and ally.position.distance_to(caster.position)<=radius)
 					if is_instance_valid(ally) and ally.is_alive() and in_range:
-						ally.activate_guard(7.0,2); guarded += 1
+						ally.activate_guard(7.0 * root._support_skill_multiplier(caster.unit_id),2); guarded += 1
 			caster.play_skill()
 			if guarded>0 and root.has_method("_record_update3_duo_link_action"):
 				root._record_update3_duo_link_action("mon_contract_dudum","buffed_ally",guarded,"war_rhythm:%d:%d" % [caster.get_instance_id(),Time.get_ticks_usec()])
@@ -6754,7 +6754,7 @@ func _commit_prepared_skill(intent: Dictionary) -> bool:
 			var recovered := 0
 			for ally in root.monster_units:
 				if is_instance_valid(ally) and ally.is_alive() and ally.current_room == caster.current_room:
-					ally.heal(18)
+					royal_support.heal_from(caster,ally,18)
 					recovered += 1
 			caster.play_skill()
 			spawn_effect_burst("shield", caster.global_position, Vector2(0, -18), Vector2(0.9, 0.9), 10.0)
@@ -6792,7 +6792,7 @@ func _commit_prepared_skill(intent: Dictionary) -> bool:
 			for enemy in root.enemy_units:
 				if is_instance_valid(enemy) and enemy.is_alive() and caster.global_position.distance_to(enemy.global_position) <= 250.0:
 					enemy.apply_slow(3.0, 0.66)
-					enemy.apply_taunt(caster, 5.0+_combat_skill_float(caster.unit_id,skill_id,"duration_bonus",0))
+					enemy.apply_taunt(caster, (5.0+_combat_skill_float(caster.unit_id,skill_id,"duration_bonus",0)) * root._support_skill_multiplier(caster.unit_id))
 					lured += 1
 			caster.play_skill()
 			if lured > 0 and root.has_method("_record_update3_duo_link_action"):
@@ -6801,7 +6801,7 @@ func _commit_prepared_skill(intent: Dictionary) -> bool:
 			root._log("미미의 가짜 보물이 적 %d명을 유인했습니다." % lured)
 		"vault_swap":
 			var rescue_target = prepared_target
-			rescue_target.heal(30)
+			royal_support.heal_from(caster,rescue_target,30)
 			if rescue_target != caster:
 				rescue_target.global_position = caster.global_position + Vector2(24, 0)
 				rescue_target.current_room = caster.current_room
@@ -7073,7 +7073,7 @@ func perform_bebe_rescue(bebe: Node, target: Node = null) -> Dictionary:
 	var ledger_cleansed := cleanse_ledger_room(cleansed_room, "베베")
 	var shield := 20 + int(_combat_skill_float(bebe.unit_id, "spectral_transfer", "shield_bonus", 0.0))
 	var specialization: Dictionary = root._monster_specialization(bebe.unit_id) if root.has_method("_monster_specialization") else {}
-	shield = maxi(0, shield)
+	shield = maxi(0, roundi(shield * root._support_skill_multiplier(bebe.unit_id)))
 	target.grant_duo_barrier(shield)
 	var route := _bebe_safe_route(bebe, target, 110.0)
 	var moved := not route.is_empty()

@@ -379,6 +379,7 @@ var facility_upgrade_unlocked := false
 var global_directive: String = Constants.DIRECTIVE_DEFENSE
 var room_directives: Dictionary = {}
 var monster_roster: Dictionary = {}
+const MonsterGrowth = preload("res://scripts/systems/monsters/MonsterGrowth.gd")
 var battle_shared_exp_budget: int = 0
 var battle_shared_exp_applied: bool = false
 var logs: Array[String] = []
@@ -12922,9 +12923,7 @@ func _scaled_monster_stats(monster_id: String, preview_level: int = -1) -> Dicti
 	var stats = DataRegistry.monster(monster_id).duplicate(true)
 	var roster: Dictionary = monster_roster[monster_id]
 	var level = preview_level if preview_level > 0 else int(roster["level"])
-	stats["max_hp"] = int(stats.get("max_hp", 100)) + (level - 1) * 20
-	stats["atk"] = int(stats.get("atk", 10)) + (level - 1) * 3
-	stats["def"] = int(stats.get("def", 0)) + (level - 1)
+	stats = MonsterGrowth.stats_at_level(monster_id, stats, level)
 	_apply_specialization_stats(monster_id, stats)
 	_apply_promotion_stats(monster_id, stats)
 	_apply_growth_preparation_stats(monster_id, stats)
@@ -13380,6 +13379,9 @@ func _combat_skill_float(monster_id: String, skill_id: String, key: String, fall
 	if not promotion_upgrade.is_empty():
 		value += float(promotion_upgrade.get(key, 0.0))
 	return value
+
+func _support_skill_multiplier(monster_id: String) -> float:
+	return MonsterGrowth.skill_multiplier(monster_id, int(monster_roster.get(monster_id, {}).get("level", 1)))
 
 func _monster_exp_to_next(level: int) -> int:
 	return 50 + max(0, level - 1) * 30

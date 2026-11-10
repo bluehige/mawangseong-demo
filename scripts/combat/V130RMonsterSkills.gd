@@ -4,7 +4,8 @@ const CELL := 71.554175
 const Spec = preload("res://scripts/systems/SpecializationEffects.gd")
 
 func v(unit: Node, id: String, field: String, base: float) -> float:
-	return Spec.value(battle.root._monster_specialization(unit.unit_id),id,field,base)
+	var value := Spec.value(battle.root._monster_specialization(unit.unit_id),id,field,base)
+	return battle.root.MonsterGrowth.effect(value, field, battle.root._support_skill_multiplier(str(unit.unit_id)))
 
 func flag(unit: Node, key: String, fallback: Variant = null) -> Variant:
 	return Spec.flag(battle.root._monster_specialization(unit.unit_id),key,fallback)
