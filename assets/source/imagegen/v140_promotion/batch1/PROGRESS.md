@@ -6,3 +6,4 @@
 |---|---:|---:|---:|---|
 | kobold_scout | 36 | 4/4 | 0 | rat_union, crumpled_map, river_frog, glue_snail, under_bed_shadow, candle_wisp, curse_doll, mole_digger, hollow_armor |
 | rat_union | 41 | 9/9 | 0 | crumpled_map, river_frog, glue_snail, under_bed_shadow, candle_wisp, curse_doll, mole_digger, hollow_armor |
+| crumpled_map | 36 | 4/4 | 0 | river_frog, glue_snail, under_bed_shadow, candle_wisp, curse_doll, mole_digger, hollow_armor |

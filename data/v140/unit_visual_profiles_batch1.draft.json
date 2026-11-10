@@ -1274,6 +1274,642 @@
         -100,
         -32
       ]
+    },
+    "crumpled_map_labyrinth_blueprint": {
+      "id": "crumpled_map_labyrinth_blueprint",
+      "monster_id": "crumpled_map",
+      "display_name": "미궁 설계도 꼬깃",
+      "enabled": false,
+      "runtime_connection": false,
+      "scale_draft": 1.23,
+      "size_class": "SMALL",
+      "directions": {
+        "SE": {
+          "sheet": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/assembled/crumpled_map_labyrinth_blueprint-SE-sheet.png",
+          "grid": {
+            "columns": 6,
+            "rows": 6,
+            "cell_size": [
+              256,
+              256
+            ]
+          },
+          "pivot": [
+            128,
+            232
+          ],
+          "animations": {
+            "idle": {
+              "frames": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "fps": 5,
+              "loop": true
+            },
+            "move": {
+              "frames": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "fps": 10,
+              "loop": true
+            },
+            "attack": {
+              "frames": [
+                12,
+                13,
+                14,
+                15,
+                16,
+                17
+              ],
+              "fps": 12.5,
+              "loop": false,
+              "strike_frame": 2,
+              "frame_seconds": [
+                0.08,
+                0.08,
+                0.06,
+                0.06,
+                0.06,
+                0.08
+              ],
+              "phases": {
+                "anticipation": [
+                  0,
+                  1
+                ],
+                "contact": [
+                  2
+                ],
+                "recovery": [
+                  3,
+                  4,
+                  5
+                ]
+              }
+            },
+            "skill": {
+              "frames": [
+                18,
+                19,
+                20,
+                21,
+                22,
+                23
+              ],
+              "fps": 12,
+              "loop": false
+            },
+            "hit": {
+              "frames": [
+                24,
+                25
+              ],
+              "fps": 11.11111111111111,
+              "loop": false
+            },
+            "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            }
+          },
+          "palette": [
+            [
+              205,
+              187,
+              144
+            ],
+            [
+              55,
+              141,
+              137
+            ],
+            [
+              142,
+              120,
+              77
+            ],
+            [
+              230,
+              220,
+              192
+            ],
+            [
+              91,
+              108,
+              111
+            ],
+            [
+              152,
+              183,
+              172
+            ],
+            [
+              73,
+              70,
+              56
+            ]
+          ],
+          "body_height": 182,
+          "native_facing_right": true
+        },
+        "NE": {
+          "sheet": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/assembled/crumpled_map_labyrinth_blueprint-NE-sheet.png",
+          "grid": {
+            "columns": 6,
+            "rows": 6,
+            "cell_size": [
+              256,
+              256
+            ]
+          },
+          "pivot": [
+            128,
+            232
+          ],
+          "animations": {
+            "idle": {
+              "frames": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "fps": 5,
+              "loop": true
+            },
+            "move": {
+              "frames": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "fps": 10,
+              "loop": true
+            },
+            "attack": {
+              "frames": [
+                12,
+                13,
+                14,
+                15,
+                16,
+                17
+              ],
+              "fps": 12.5,
+              "loop": false,
+              "strike_frame": 2,
+              "frame_seconds": [
+                0.08,
+                0.08,
+                0.06,
+                0.06,
+                0.06,
+                0.08
+              ],
+              "phases": {
+                "anticipation": [
+                  0,
+                  1
+                ],
+                "contact": [
+                  2
+                ],
+                "recovery": [
+                  3,
+                  4,
+                  5
+                ]
+              }
+            },
+            "skill": {
+              "frames": [
+                18,
+                19,
+                20,
+                21,
+                22,
+                23
+              ],
+              "fps": 12,
+              "loop": false
+            },
+            "hit": {
+              "frames": [
+                24,
+                25
+              ],
+              "fps": 11.11111111111111,
+              "loop": false
+            },
+            "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            }
+          },
+          "palette": [
+            [
+              205,
+              187,
+              144
+            ],
+            [
+              55,
+              141,
+              137
+            ],
+            [
+              142,
+              120,
+              77
+            ],
+            [
+              230,
+              220,
+              192
+            ],
+            [
+              91,
+              108,
+              111
+            ],
+            [
+              152,
+              183,
+              172
+            ],
+            [
+              73,
+              70,
+              56
+            ]
+          ],
+          "body_height": 182,
+          "native_facing_right": true
+        }
+      },
+      "portraits": {
+        "base": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/assembled/portrait_base-attempt1.png",
+        "victory": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/assembled/portrait_victory-attempt1.png",
+        "wounded": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/assembled/portrait_wounded-attempt1.png"
+      },
+      "bible": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/bible/attempt1.png",
+      "reference_concept": "assets/source/imagegen/v140_promotion/concept3/crumpled_map_labyrinth_blueprint/attempt1.png",
+      "simplifications": "one compass crown,2 scroll wings,3 close dotted route marks,one pointer",
+      "display_height": 134.39999999999998,
+      "hp_offset": [
+        0,
+        -6
+      ],
+      "name_offset": [
+        3,
+        -22
+      ],
+      "base_name_offset": [
+        -100,
+        -32
+      ]
+    },
+    "crumpled_map_paper_crane_flight": {
+      "id": "crumpled_map_paper_crane_flight",
+      "monster_id": "crumpled_map",
+      "display_name": "종이학 편대 꼬깃",
+      "enabled": false,
+      "runtime_connection": false,
+      "scale_draft": 1.23,
+      "size_class": "SMALL",
+      "directions": {
+        "SE": {
+          "sheet": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/assembled/crumpled_map_paper_crane_flight-SE-sheet.png",
+          "grid": {
+            "columns": 6,
+            "rows": 6,
+            "cell_size": [
+              256,
+              256
+            ]
+          },
+          "pivot": [
+            128,
+            232
+          ],
+          "animations": {
+            "idle": {
+              "frames": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "fps": 5,
+              "loop": true
+            },
+            "move": {
+              "frames": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "fps": 10,
+              "loop": true
+            },
+            "attack": {
+              "frames": [
+                12,
+                13,
+                14,
+                15,
+                16,
+                17
+              ],
+              "fps": 12.5,
+              "loop": false,
+              "strike_frame": 2,
+              "frame_seconds": [
+                0.08,
+                0.08,
+                0.06,
+                0.06,
+                0.06,
+                0.08
+              ],
+              "phases": {
+                "anticipation": [
+                  0,
+                  1
+                ],
+                "contact": [
+                  2
+                ],
+                "recovery": [
+                  3,
+                  4,
+                  5
+                ]
+              }
+            },
+            "skill": {
+              "frames": [
+                18,
+                19,
+                20,
+                21,
+                22,
+                23
+              ],
+              "fps": 12,
+              "loop": false
+            },
+            "hit": {
+              "frames": [
+                24,
+                25
+              ],
+              "fps": 11.11111111111111,
+              "loop": false
+            },
+            "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            }
+          },
+          "palette": [
+            [
+              216,
+              207,
+              174
+            ],
+            [
+              113,
+              98,
+              147
+            ],
+            [
+              177,
+              159,
+              197
+            ],
+            [
+              156,
+              146,
+              117
+            ],
+            [
+              237,
+              229,
+              200
+            ],
+            [
+              97,
+              115,
+              128
+            ],
+            [
+              65,
+              68,
+              78
+            ]
+          ],
+          "body_height": 182,
+          "native_facing_right": true
+        },
+        "NE": {
+          "sheet": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/assembled/crumpled_map_paper_crane_flight-NE-sheet.png",
+          "grid": {
+            "columns": 6,
+            "rows": 6,
+            "cell_size": [
+              256,
+              256
+            ]
+          },
+          "pivot": [
+            128,
+            232
+          ],
+          "animations": {
+            "idle": {
+              "frames": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "fps": 5,
+              "loop": true
+            },
+            "move": {
+              "frames": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "fps": 10,
+              "loop": true
+            },
+            "attack": {
+              "frames": [
+                12,
+                13,
+                14,
+                15,
+                16,
+                17
+              ],
+              "fps": 12.5,
+              "loop": false,
+              "strike_frame": 2,
+              "frame_seconds": [
+                0.08,
+                0.08,
+                0.06,
+                0.06,
+                0.06,
+                0.08
+              ],
+              "phases": {
+                "anticipation": [
+                  0,
+                  1
+                ],
+                "contact": [
+                  2
+                ],
+                "recovery": [
+                  3,
+                  4,
+                  5
+                ]
+              }
+            },
+            "skill": {
+              "frames": [
+                18,
+                19,
+                20,
+                21,
+                22,
+                23
+              ],
+              "fps": 12,
+              "loop": false
+            },
+            "hit": {
+              "frames": [
+                24,
+                25
+              ],
+              "fps": 11.11111111111111,
+              "loop": false
+            },
+            "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            }
+          },
+          "palette": [
+            [
+              216,
+              207,
+              174
+            ],
+            [
+              113,
+              98,
+              147
+            ],
+            [
+              177,
+              159,
+              197
+            ],
+            [
+              156,
+              146,
+              117
+            ],
+            [
+              237,
+              229,
+              200
+            ],
+            [
+              97,
+              115,
+              128
+            ],
+            [
+              65,
+              68,
+              78
+            ]
+          ],
+          "body_height": 182,
+          "native_facing_right": true
+        }
+      },
+      "portraits": {
+        "base": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/assembled/portrait_base-attempt1.png",
+        "victory": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/assembled/portrait_victory-attempt1.png",
+        "wounded": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/assembled/portrait_wounded-attempt1.png"
+      },
+      "bible": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/bible/attempt1.png",
+      "reference_concept": "assets/source/imagegen/v140_promotion/concept3/crumpled_map_paper_crane_flight/attempt3.png",
+      "simplifications": "one large crane,2 small escorts held close above feet,one simple tail fold",
+      "display_height": 134.39999999999998,
+      "hp_offset": [
+        0,
+        -6
+      ],
+      "name_offset": [
+        3,
+        -22
+      ],
+      "base_name_offset": [
+        -100,
+        -32
+      ]
     }
   }
 }

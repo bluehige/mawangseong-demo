@@ -1,0 +1,27 @@
+{
+  "asset": "crumpled_map_paper_crane_flight",
+  "kind": "portrait_victory",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/portrait_victory/attempt1.png",
+  "sha256": "c08e9c743588fabc80ba7080e0708e8456f0f5be8b0f2e36b34a9bd56183d8f9",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-688f42d7-7b86-4c2b-bc1b-3de3efc4e4cb.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.30548178842059476,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/assembled/portrait_victory-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 28540,
+    "after_resize": 3018
+  },
+  "pass_all": true
+}

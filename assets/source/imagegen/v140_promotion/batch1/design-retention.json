@@ -255,8 +255,134 @@
       "glow_metric_note": "Saturated bright-pixel proxy, not proof of emission; manually inspect actual lantern/rune/crystal glow."
     }
   },
-  "crumpled_map_labyrinth_blueprint": {},
-  "crumpled_map_paper_crane_flight": {},
+  "crumpled_map_labyrinth_blueprint": {
+    "SE": {
+      "concept_area_ratio": 0.8622465874388314,
+      "row_sizes": {
+        "idle": {
+          "max_height": 182,
+          "mean_area": 23204.25
+        },
+        "move": {
+          "max_height": 182,
+          "mean_area": 22756.333333333332
+        },
+        "attack": {
+          "max_height": 181,
+          "mean_area": 22727.666666666668
+        },
+        "skill": {
+          "max_height": 182,
+          "mean_area": 22463.0
+        },
+        "hit": {
+          "max_height": 183,
+          "mean_area": 23136.5
+        },
+        "death": {
+          "max_height": 174,
+          "mean_area": 20235.75
+        }
+      },
+      "skill_peak_bright_color_fraction_vs_idle": 1.0676413034276873,
+      "glow_metric_note": "Saturated bright-pixel proxy, not proof of emission; manually inspect actual lantern/rune/crystal glow."
+    },
+    "NE": {
+      "concept_area_ratio": 0.8129070238051437,
+      "row_sizes": {
+        "idle": {
+          "max_height": 182,
+          "mean_area": 22109.5
+        },
+        "move": {
+          "max_height": 182,
+          "mean_area": 22099.166666666668
+        },
+        "attack": {
+          "max_height": 164,
+          "mean_area": 18440.333333333332
+        },
+        "skill": {
+          "max_height": 182,
+          "mean_area": 22265.166666666668
+        },
+        "hit": {
+          "max_height": 181,
+          "mean_area": 22067.0
+        },
+        "death": {
+          "max_height": 182,
+          "mean_area": 20460.5
+        }
+      },
+      "skill_peak_bright_color_fraction_vs_idle": 0.8852421616359659,
+      "glow_metric_note": "Saturated bright-pixel proxy, not proof of emission; manually inspect actual lantern/rune/crystal glow."
+    }
+  },
+  "crumpled_map_paper_crane_flight": {
+    "SE": {
+      "concept_area_ratio": 0.8779952009192605,
+      "row_sizes": {
+        "idle": {
+          "max_height": 174,
+          "mean_area": 25508.0
+        },
+        "move": {
+          "max_height": 182,
+          "mean_area": 26513.0
+        },
+        "attack": {
+          "max_height": 179,
+          "mean_area": 27207.0
+        },
+        "skill": {
+          "max_height": 172,
+          "mean_area": 27075.666666666668
+        },
+        "hit": {
+          "max_height": 174,
+          "mean_area": 24021.5
+        },
+        "death": {
+          "max_height": 163,
+          "mean_area": 18996.0
+        }
+      },
+      "skill_peak_bright_color_fraction_vs_idle": 0.9247776735660163,
+      "glow_metric_note": "Saturated bright-pixel proxy, not proof of emission; manually inspect actual lantern/rune/crystal glow."
+    },
+    "NE": {
+      "concept_area_ratio": 0.8148974280982798,
+      "row_sizes": {
+        "idle": {
+          "max_height": 177,
+          "mean_area": 24074.75
+        },
+        "move": {
+          "max_height": 182,
+          "mean_area": 24565.333333333332
+        },
+        "attack": {
+          "max_height": 171,
+          "mean_area": 22149.5
+        },
+        "skill": {
+          "max_height": 178,
+          "mean_area": 23351.0
+        },
+        "hit": {
+          "max_height": 176,
+          "mean_area": 22439.0
+        },
+        "death": {
+          "max_height": 157,
+          "mean_area": 15711.0
+        }
+      },
+      "skill_peak_bright_color_fraction_vs_idle": 0.8143632639626048,
+      "glow_metric_note": "Saturated bright-pixel proxy, not proof of emission; manually inspect actual lantern/rune/crystal glow."
+    }
+  },
   "river_frog_pond_king": {},
   "river_frog_monsoon_singer": {},
   "glue_snail_castle_snail": {},

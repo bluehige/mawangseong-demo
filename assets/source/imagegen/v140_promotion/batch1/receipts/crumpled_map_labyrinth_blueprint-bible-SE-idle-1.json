@@ -1,0 +1,18 @@
+{
+  "job": {
+    "asset": "crumpled_map_labyrinth_blueprint",
+    "kind": "bible",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "destination": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch1\\crumpled_map_labyrinth_blueprint\\bible\\attempt1.png",
+    "prompt": "Use case: stylized-concept. ONE transparent RGBA CHARACTER BIBLE. Reference is approved concept, preserve its drastic promoted shape and all large equipment, never revert to base. APPROVED BOLD TIER2 DESIGN: A living golden PARCHMENT LABYRINTH BLUEPRINT, tiny original friendly map face centered on a tall unfurled scroll torso, huge curled scroll wings and cloak, brass compass crown, ornate metal map-frame armor edges, large compass pointer tool, compact luminous teal dotted route lines curling near shoulders. Tall angular map silhouette, NO human head or legs, warm gold and teal. COLOR DIRECTION: Warm parchment main; strong teal route and cloak lining, bronze compass. Fixed production simplification: one compass crown,2 scroll wings,3 close dotted route marks,one pointer. 0147 remake clean soft-painted modeled2D chibi, warm cute noble tone, restrained saturation, upper-left key light, cool ambient. EXACTLY THREE separated full-body equal-scale views in equal thirds: FRONT, SE FRONT3/4 toward bottomRIGHT, NE BACK3/4 toward upperRIGHT. REAR view must show back of helmet/hood/cape/vehicle, not second front face. Each party/vehicle is ONE complete unit per third. Below views:7 color swatches ['CDBB90', '378D89', '8E784D', 'E6DCC0', '5B6C6F', '98B7AC', '494638'] and concise English feature list, SIZE SMALL. Transparent margins, no background panel/paper/ground/shadow/checkerboard. All major shapes and local glow visible. Keep each entire view within central70% of its third.",
+    "referenced_image_paths": [
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\concept3\\crumpled_map_labyrinth_blueprint\\attempt1.png"
+    ],
+    "job_path": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch1\\jobs\\crumpled_map_labyrinth_blueprint-bible-SE-idle-1.json"
+  },
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-1c4edb70-1005-48f5-b39a-e75eaa33eb34.png",
+  "status": "RECORDED",
+  "source_sha256": "e5f4a25b8e54c389bce1840543307af03e9e84c654000bc500faf978e663b5bf"
+}
