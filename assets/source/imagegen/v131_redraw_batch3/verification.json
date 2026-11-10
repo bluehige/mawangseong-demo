@@ -1,0 +1,3075 @@
+{
+  "batch_status": "complete",
+  "live_profiles_unchanged": true,
+  "native_images": 303,
+  "raw_images": [
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/explorer/bible-original.png",
+      "sha256": "9437574de79a2f535cae0aa61a676306bc53cd38f6ef2152be2933694a6e2113",
+      "size": [
+        1774,
+        887
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/explorer/NE/attack/attempt1.png",
+      "sha256": "6b69cc24f2b54ee6fe1ef2aa7062fd6e706b74613788dac760658c7514cd57ed",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/explorer/NE/death/attempt1.png",
+      "sha256": "cd48b150a7d2fabc82dc5af41419fca0f3b7fe5d574393937a007c7829a5f7e2",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/explorer/NE/hit/attempt1.png",
+      "sha256": "fc25c60111eb391138cb42228c5c66caae5397957db8998cebefec0defa3cb34",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/explorer/NE/idle/attempt1.png",
+      "sha256": "aad9b6320175cd3f1f9f39d0234f87c41e1aeeabf4bd477a3f8cfcf0e4e0b25f",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/explorer/NE/move/attempt1.png",
+      "sha256": "243cc3a76bc21b27871f18c592ddebffbf879aa2fb3239bfa75fac9232c0448e",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/explorer/NE/skill/attempt1.png",
+      "sha256": "9d45b155ecff306d028f141530f569ba36959ec58b423eb000047de60438fbde",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/explorer/SE/attack/attempt1.png",
+      "sha256": "dc383e61fe209cf8a61fed181a746b124984ffb974034d04f4876930bb5f0fbc",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/explorer/SE/attack/attempt2.png",
+      "sha256": "41f387e3a690bd73511a7c9ddf04091df67f5118770741ab961c398aceef5ec2",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/explorer/SE/death/attempt1.png",
+      "sha256": "8d49c53273518d2f173680a0882464a3a6fddfc34025f27acca59de4ce2eb3d3",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/explorer/SE/hit/attempt1.png",
+      "sha256": "98dc4cb39b6eca1e5e3119611477be1b0df97962f6e00a13e24618de06cf9449",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/explorer/SE/idle/attempt1.png",
+      "sha256": "10a9ba9b3c14cb8509ba21f9132270dfee4c463b32c439fd75076b11713eeea4",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/explorer/SE/move/attempt1.png",
+      "sha256": "8a6b1829dddc10088244ac789f8f9a1718d66be9660b67a1d47831147b066645",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/explorer/SE/skill/attempt1.png",
+      "sha256": "cf38269c5d460379564095f1e07ce60de3e26b029b90932fbbba1b54fa8f5cbb",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/guild_commissioner_roman/bible-original.png",
+      "sha256": "cd4b19fe50e18dc4a6cf15fb09bdcdbb1617387f7d4183e2477594fbb91f223f",
+      "size": [
+        1774,
+        887
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/guild_commissioner_roman/NE/attack/attempt1.png",
+      "sha256": "68be42901c000bcc53512823122efb36dcc39f96cbc45362e0e69cb189622778",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/guild_commissioner_roman/NE/death/attempt1.png",
+      "sha256": "ab6ea73d4495752910b78b4ee872f7e576a03f1bb0b8e03fe2ace384c776193f",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/guild_commissioner_roman/NE/hit/attempt1.png",
+      "sha256": "020d9028b54d80956527bf479a28df0417919d23ef762d123a486d80c2e09389",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/guild_commissioner_roman/NE/idle/attempt1.png",
+      "sha256": "3c611bf61793cdd2a90e82be30b82c471f930dd027cf6b60bc861c53f5b2e3e7",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/guild_commissioner_roman/NE/move/attempt1.png",
+      "sha256": "8ed3f81324807dbb82fbd2c3c8f429f0f493d00eef9284edfb259f2f92227fd7",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/guild_commissioner_roman/NE/skill/attempt1.png",
+      "sha256": "80bf62c8c5784853c518a65aa58eb5c4c632cb30eba6aeff98f93d68bd414fc6",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/guild_commissioner_roman/SE/attack/attempt1.png",
+      "sha256": "6ec3e906a94e27d557a24568152cc001cdbc3e46d29a036772762d461d0546c8",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/guild_commissioner_roman/SE/death/attempt1.png",
+      "sha256": "40130e2fbdc2026d8168bb751c1e2032d86927566c9aa002fb1d81b421d52bbf",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/guild_commissioner_roman/SE/hit/attempt1.png",
+      "sha256": "3efac75c951b2ef23229d13634fc1d85d8d83af3de44377dd635defc932bb171",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/guild_commissioner_roman/SE/idle/attempt1.png",
+      "sha256": "a5a4f3d071b76587c41d6febfa2a426286b8ca18a60e4bf16b7be9f49ff9c0d4",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/guild_commissioner_roman/SE/move/attempt1.png",
+      "sha256": "68f161162a04796bb43310aa4034ffcd880849c62e3fd5f5f6cc380023b82c01",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/guild_commissioner_roman/SE/skill/attempt1.png",
+      "sha256": "f861b7bf6a396732a562ff2748aabf42c03064d7a502142881ef9dadbc0a6bb9",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/mimic_porter/bible-original.png",
+      "sha256": "7694e14304da4059e87e8544a218cdeba15f02808e81802e104c05d5097d0716",
+      "size": [
+        1774,
+        887
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/mimic_porter/NE/attack/attempt1.png",
+      "sha256": "642c090d4749baf7028c508e13d367de5f0e2f216ed9e23d877ac880de61530f",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/mimic_porter/NE/death/attempt1.png",
+      "sha256": "9d38b3d046335cafd32589cf1c4ea7154383d0c73635ada0670f3e7dd48125ca",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/mimic_porter/NE/hit/attempt1.png",
+      "sha256": "8104b54161055eebc457879ed8da746242f420f1da9efd5cd72d6123fc6bb7c7",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/mimic_porter/NE/idle/attempt1.png",
+      "sha256": "5aeccebbba01ba8bc08fdcab40172498cffcb2b277a31594726d261d026f2252",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/mimic_porter/NE/move/attempt1.png",
+      "sha256": "5abe00ab5d9798a2d792cdefefbb5caf117f6513427c97c67211e437610e66b3",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/mimic_porter/NE/skill/attempt1.png",
+      "sha256": "13b0ea168d5d1b08515dca28522f9abbc373815bf28eacbe38bc2f099a73c5e8",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/mimic_porter/SE/attack/attempt1.png",
+      "sha256": "32b19b228799d6284fe2e2386d40abdd15a3466a43b5c18a0c44255ddbc4f246",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/mimic_porter/SE/death/attempt1.png",
+      "sha256": "c064ed710f1d129e8e760a91de3d95d6496f3e6353c0350e831ff09047d23a67",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/mimic_porter/SE/hit/attempt1.png",
+      "sha256": "e226a57b188d389df560e8d9cec3002d3b8aec4a452e15e7c84db64ef5dc277d",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/mimic_porter/SE/idle/attempt1.png",
+      "sha256": "7563d6924648ba8552bf6ac6a1a366d6d84c3ce90e0362556cc8fd994aa20631",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/mimic_porter/SE/idle/attempt2.png",
+      "sha256": "a79aae28073f6b58804caa56bfab85ab88e011ed910a857ac32ab4acd5c823cf",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/mimic_porter/SE/move/attempt1.png",
+      "sha256": "92e1eb2e2822703c823a40ac43a6f6583e791af4c298a39941c01b8c9e6d76bb",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/mimic_porter/SE/skill/attempt1.png",
+      "sha256": "0fcf61c8e3e6b0cf236a9b0b2c1b476c220cce8cb20be52dc9adaedd7e77daf1",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/official_hero_leon/bible-original.png",
+      "sha256": "b8f0c6580654f269b4b1c1e769ffe836bc61c0c554625f98fe0e190d50d1bcfe",
+      "size": [
+        1774,
+        887
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/official_hero_leon/NE/attack/attempt1.png",
+      "sha256": "be7fae7fb92d5482f2582db73a67ae7d1d73eb2b772bd7658c624af59a01da63",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/official_hero_leon/NE/death/attempt1.png",
+      "sha256": "56d5fb8139df5b4fa6d5a0e11592dcaa0d1f7e70a5820c41bbc95088471758ad",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/official_hero_leon/NE/hit/attempt1.png",
+      "sha256": "4f55e789c405d6e64d07f46d94aa6ff857d63e51936461044d3184f90d359db6",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/official_hero_leon/NE/idle/attempt1.png",
+      "sha256": "47a50d8c6e7f09f2ec44f3c88ee09b37576d69588f4222821ec3604250c34ff5",
+      "size": [
+        2168,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/official_hero_leon/NE/move/attempt1.png",
+      "sha256": "c1ad64039984269705a66b3eaf66889804a5c0511aab0e1a2c9817344e69c1ae",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/official_hero_leon/NE/skill/attempt1.png",
+      "sha256": "80c89e0f9f1b2165e11cbf5b23b846366fdc7f19a70817da551224eb2669aed7",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/official_hero_leon/SE/attack/attempt1.png",
+      "sha256": "0b3e612e2751e7abdffaa35bf2532deba229fb7ee0983b59376021668807475f",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/official_hero_leon/SE/death/attempt1.png",
+      "sha256": "584da31721aab333c0f5805e8854f6bbb12beee6364190c6b2c5a16b90dcded4",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/official_hero_leon/SE/hit/attempt1.png",
+      "sha256": "80e3a534d09000e98ce2a36832d8c9debd3d3798e088bbc3e074d58f69ac60a0",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/official_hero_leon/SE/idle/attempt1.png",
+      "sha256": "863b768d578e4e699e4b60628e6edae8af827802101d38c12f96bdd27259122b",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/official_hero_leon/SE/move/attempt1.png",
+      "sha256": "0fc4acf60c7a2b28ec49098ba4c97bbb9d1be5d75c57aa02067b5a5759ff5a7d",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/official_hero_leon/SE/skill/attempt1.png",
+      "sha256": "7d547ce4b2bca939913763523ac84d86da4c7b48c06d928b11174514b24ff636",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/official_paladin_selen/bible-original.png",
+      "sha256": "e56f986420101c14e338aad001fb7d6f58770220d71e9907104eb0c1c1e65a8b",
+      "size": [
+        1774,
+        887
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/official_paladin_selen/NE/attack/attempt1.png",
+      "sha256": "92646278f52436256b50df880e7fbefc5b157ae6866c12f7dabb7cbe55550b0a",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/official_paladin_selen/NE/death/attempt1.png",
+      "sha256": "e893c27536d5dea9601fb001fe34a06df7fed8568620014e2369d6dab529d8ac",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/official_paladin_selen/NE/hit/attempt1.png",
+      "sha256": "271d6422e1d9d593900f12a514c3b26a2c664d56054b7375535a7c163a8fff8d",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/official_paladin_selen/NE/idle/attempt1.png",
+      "sha256": "88d9208b29c1fe6ed61f05f964760ff1469e59635102fb31c5978052071dccf6",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/official_paladin_selen/NE/move/attempt1.png",
+      "sha256": "dbf09c48cc0d31d24db3e0c95ee82cb3beec0c4635571306864836d8f58d03c8",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/official_paladin_selen/NE/skill/attempt1.png",
+      "sha256": "5754777d5f6845a38514f7e56cea04ee20183ec6b84c4a7dfa3aeb18dd8ba493",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/official_paladin_selen/SE/attack/attempt1.png",
+      "sha256": "04b6a8fa695ca7ded06af265edda02f0d2d563ecda8bcb7af75159766e9168a7",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/official_paladin_selen/SE/death/attempt1.png",
+      "sha256": "da683d7bb46edd1cf1111420cd64b61c6c3de52dc99417ee0a481ce47d109fe4",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/official_paladin_selen/SE/hit/attempt1.png",
+      "sha256": "695c41dc97cee9999ebd6b3b5656a4f5461b25b0cf42bfeeb5b968084df77f64",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/official_paladin_selen/SE/idle/attempt1.png",
+      "sha256": "60005111882027de0cfa37d85c161217b11619af392a2530acab89e508301219",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/official_paladin_selen/SE/move/attempt1.png",
+      "sha256": "1201942f3f89c5d5bb03c02ae55bf37d48a6f8d682b2ed2d7c5752b25b1d6425",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/official_paladin_selen/SE/skill/attempt1.png",
+      "sha256": "c5cdea6b38ec5fb6c6f1ae8008755328882d6e7b7d3d5298feccc5353f491095",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rat_union/bible-original.png",
+      "sha256": "ad994c428739b079b9a774b9f385706a8d2a8d11d165ad93a89a14f15b59fe47",
+      "size": [
+        1774,
+        887
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rat_union/NE/attack/attempt1.png",
+      "sha256": "23604fa4a02b29fa3ea151df130cb536daceac5eab3456d678dc59a788b478c9",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rat_union/NE/attack/attempt2.png",
+      "sha256": "679db579cd39d8835f21ca759a76cb97cb0f4efd863f78f540abdf1ff64d0a51",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rat_union/NE/death/attempt1.png",
+      "sha256": "540af8f94ba95abd5d527a301d0630593390590362f66db78a7fed87833cce6a",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rat_union/NE/hit/attempt1.png",
+      "sha256": "d82aa54389d8fdaf462133d5b530319a63321912e685e75b67ff8adc35e8f23b",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rat_union/NE/idle/attempt1.png",
+      "sha256": "edcd7484dcb26797338fa59d35b0d993977a3d5a664964b75cbe8af353e79699",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rat_union/NE/move/attempt1.png",
+      "sha256": "f3f0cfb85a9b25a0fc30cac8dc678a58f44427842c8ee328646bf9a50ea2ab41",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rat_union/NE/skill/attempt1.png",
+      "sha256": "f2549e0e2c2ae042ad5133d99ca8ef4a741b72791ac25eeb39e9d2cd22443a6f",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rat_union/SE/attack/attempt1.png",
+      "sha256": "5d2aa00a24d769fed7a456caaf9b0cd74793262edb5712d774f9cb3a065fc5a7",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rat_union/SE/death/attempt1.png",
+      "sha256": "22d5fd707e848ce162d69350dba532f9ffdeb4167668bcb1ac43b779046aa8ed",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rat_union/SE/hit/attempt1.png",
+      "sha256": "78eea6ddc765ee1c4dea40bc05b3c3da76c78d2fe1d56d521c80087035c17c04",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rat_union/SE/idle/attempt1.png",
+      "sha256": "76e79572443aa5ae50b82ef91740183fc603b75d4a0942b65785e5e95465926e",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rat_union/SE/move/attempt1.png",
+      "sha256": "097c8e029fd6e0d47ee10d6de40b7cd74218ee41b74a6754dbebe043f35034b3",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rat_union/SE/skill/attempt1.png",
+      "sha256": "c340ea39d8638cf999bb588ae6fcb74b3a226047bacb501c7c457781ab2b3c08",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_brassa_council_champion/bible-original.png",
+      "sha256": "275b17d487e64308e9fc3094ef7ab1335a7468dc25dfd992ebbf79911168289a",
+      "size": [
+        1536,
+        1024
+      ],
+      "alpha_min": 0,
+      "alpha_max": 254
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_brassa_council_champion/NE/attack/attempt1.png",
+      "sha256": "04e6fbb70f00451e4a47efa499aba86b2c47f40ed6c451b0193e8e9b13586c4c",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_brassa_council_champion/NE/death/attempt1.png",
+      "sha256": "fcd42d9d752258dc60f7a3c55d9f2b962caed9af36e008902d9fe3e007f58fec",
+      "size": [
+        2169,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_brassa_council_champion/NE/hit/attempt1.png",
+      "sha256": "2bea8bec349e9fc5d5f1e90013d00f562f07024196b80661ffd65d5237886402",
+      "size": [
+        2169,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_brassa_council_champion/NE/idle/attempt1.png",
+      "sha256": "77997ae306d291274792bf96cc7028383906c9c8e507475ca2b6d5429387fea4",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_brassa_council_champion/NE/move/attempt1.png",
+      "sha256": "640784686d210a7183b4e22a63005db2f2cff7ed9149b51b653078b514d9888e",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_brassa_council_champion/NE/skill/attempt1.png",
+      "sha256": "4985f0ac92792662d9f41fdaa9aad4e07bc435dcc612aba995998d829510503f",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_brassa_council_champion/SE/attack/attempt1.png",
+      "sha256": "b8af5ca821e3dc29e1e9346d2a4d7d73eb4dce08a892dfc0f0e6ad29ef4f9c7f",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_brassa_council_champion/SE/death/attempt1.png",
+      "sha256": "3d9744a0d01626a869e1530757adce225b9989be6c2139b567bbf9a8475556cc",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_brassa_council_champion/SE/hit/attempt1.png",
+      "sha256": "71d9df50756a5c4c28fd30326e3dc34c1faa57bf2e4f7883dea21ce4a353651f",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_brassa_council_champion/SE/idle/attempt1.png",
+      "sha256": "258630af3d4c57984353040d545978abd8263c4394c60260d648e4ba2604af49",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_brassa_council_champion/SE/move/attempt1.png",
+      "sha256": "c69760c5ffabe374167cf1c1d76661e1f9462b15227560aa28cd50c03f94d7db",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_brassa_council_champion/SE/skill/attempt1.png",
+      "sha256": "24b8585cf4320523ebbc6101061e03f663e2751378c5dd1bfb05a4c37e40ab8d",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_mirella_council_champion/bible-original.png",
+      "sha256": "6c0f2f78afa2e52b2e71dc38da1cbd35581ef0c55a3d29da7408c4631cc4950b",
+      "size": [
+        1774,
+        887
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_mirella_council_champion/NE/attack/attempt1.png",
+      "sha256": "d0ee75e7ed0198478b20e3b549099a8317765a98791b862bf3874e2e17992b4a",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_mirella_council_champion/NE/death/attempt1.png",
+      "sha256": "4a06333828e8b9a1abdad0866602b90b937be719a162e11aee7decdd3d850f80",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_mirella_council_champion/NE/hit/attempt1.png",
+      "sha256": "cf9013eeaf94433209c78551d8c6e6f0fc8717f56b3019c82ee429ac088a35f0",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_mirella_council_champion/NE/hit/attempt2.png",
+      "sha256": "cf344ec1393a78154fceed717ae018f48e81ce077efdcf839f9d73e5b2388fde",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_mirella_council_champion/NE/hit/attempt3.png",
+      "sha256": "ef4e0f76dc202f425628c9d6583a08c3f40e77ad4b994450b6ffbd2ae4d477ca",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_mirella_council_champion/NE/idle/attempt1.png",
+      "sha256": "bcfd1bfe01f0c5b4bb29cf65daabe9ccdfccd1b68a2d7712eb3e546883904c46",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_mirella_council_champion/NE/move/attempt1.png",
+      "sha256": "133c75b400deb930c7bdea8d1a837ba0f7363865f7ecca2b6ffe440021f80d33",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_mirella_council_champion/NE/skill/attempt1.png",
+      "sha256": "446461cbf7d21de2d8571b1c86d0c0b92eb0082de3930d115df863bdff781955",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_mirella_council_champion/SE/attack/attempt1.png",
+      "sha256": "06fa9207917a7dbb0c32f2dde4c828cb1b70a3f57161a20a283dad04472fac95",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_mirella_council_champion/SE/death/attempt1.png",
+      "sha256": "1ed24fa2890d0e0c2b534cf8c61800ab8b499388f6875906669239e8c4fedab6",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_mirella_council_champion/SE/hit/attempt1.png",
+      "sha256": "8bb160a3401c614a318117723eddebcd221df08fb7d870dca79974998c0cda4d",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_mirella_council_champion/SE/idle/attempt1.png",
+      "sha256": "06afc598d3d052bc747d3cc3209503131e5e283d006270938b2975d3a4c3aa7c",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_mirella_council_champion/SE/move/attempt1.png",
+      "sha256": "7ae80d75ccb094be2c56fbfb5b008b78b893cb9338a825e7b1e57694f17091a3",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_mirella_council_champion/SE/move/attempt2.png",
+      "sha256": "6abe8588c2a92809f3f303bea8a7ef135ebfd0d599e229b9ff1230dc88fd500f",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_mirella_council_champion/SE/skill/attempt1.png",
+      "sha256": "771b6157a0b93a0f15e7d36f4c5b8682eae640b900ad50219a64e80242e70c52",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_vesper_council_champion/bible-original.png",
+      "sha256": "f1e73fe2aa67f0a577b991821d40af15e21eb89819e03534143704d6718fa19a",
+      "size": [
+        1774,
+        887
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_vesper_council_champion/NE/attack/attempt1.png",
+      "sha256": "e189a0110c365dcef1cf06f1d1fd5f6d407bdd563435e348da81d11102824e4f",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_vesper_council_champion/NE/death/attempt1.png",
+      "sha256": "b029d02bebec38a420bb2372d94146045c5d59f1fcd827442ea4e7b255f3137d",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_vesper_council_champion/NE/hit/attempt1.png",
+      "sha256": "0dcc80ea15fe8d0f02935130b3cc2a4897ccf7109bf53b649bcd20d99289e12f",
+      "size": [
+        2169,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_vesper_council_champion/NE/hit/attempt2.png",
+      "sha256": "2475db30c947027421c585ff71b171a4590a914ffe5fa437d50979d1dc3c57a4",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_vesper_council_champion/NE/idle/attempt1.png",
+      "sha256": "5baab2288880d67d334ceccb7048b1e48f83ee47b386ba9ea340e27502054a1c",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_vesper_council_champion/NE/move/attempt1.png",
+      "sha256": "f8029c3e9ba91cd813a6edecc1d183bfb07d9d161ae305b4062b440913621d44",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_vesper_council_champion/NE/skill/attempt1.png",
+      "sha256": "0a1aa602d9165a76b770295843e3425d329c5afc312adffbb0615d8bf6d56a2c",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_vesper_council_champion/SE/attack/attempt1.png",
+      "sha256": "678d8d7e6c1a2d693afff9487820371c78a758070984f5ad638f5ac82c897c59",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_vesper_council_champion/SE/death/attempt1.png",
+      "sha256": "4b5edeebfb20c09e8c4bc6755259290127b51823db270db1deae8bd53faac148",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_vesper_council_champion/SE/hit/attempt1.png",
+      "sha256": "2fb8976d8bc3e4bafa95724a4853186ceb8bcb115a211d1d5374c51699f18db3",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_vesper_council_champion/SE/idle/attempt1.png",
+      "sha256": "120128def531d34346d8a97aeffe435a443e49eda13a4856999257425be2d3b9",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_vesper_council_champion/SE/move/attempt1.png",
+      "sha256": "cb5e67d70284805af753273c108640b1fb89fe6d9aea524a3e333ea0940d4f28",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/rival_vesper_council_champion/SE/skill/attempt1.png",
+      "sha256": "7e19ebff1c14a4eb772608e5c5e95fe3f3ac278021521dfe82fb0123cbc14538",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/roman/bible-original.png",
+      "sha256": "68914975dc12098e0a91f5530a682968c7d8815a4f426ba0a2f154e813a518b6",
+      "size": [
+        1690,
+        931
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/roman/NE/attack/attempt1.png",
+      "sha256": "8ec68bf2aa9b1413016ed18a8cc63e08b54749bdfd946a076ccb9b58070c4c69",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/roman/NE/death/attempt1.png",
+      "sha256": "ed1ec305e3444e6f2d93145b024bc8e080f55bf1a88deb5304a0329de8ef187a",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/roman/NE/hit/attempt1.png",
+      "sha256": "e265368b3be74ca31aa60f92e15292d7adf27f64d92f3155016151175bd614db",
+      "size": [
+        2169,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/roman/NE/idle/attempt1.png",
+      "sha256": "36b813f232b5b60db36e45fca0ed419a3a79dfa5e1a95d576d73c96fd9dbda1a",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/roman/NE/move/attempt1.png",
+      "sha256": "55f720c0f0fd2014c8a9b7df466b752fa6a27736126e9f1146a57eb114404499",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/roman/NE/skill/attempt1.png",
+      "sha256": "5ab542e73bacce9152641bbf5644928ced5836b8fa4d06697ca5071c487f9372",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/roman/SE/attack/attempt1.png",
+      "sha256": "aadb62f9e8b84157a299277606cae719e553a43625c6ff821254e7586818806f",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/roman/SE/death/attempt1.png",
+      "sha256": "146315b2ab626e915ad520ab090b71a69b3032351ee37314d6c60ac4f3b57688",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/roman/SE/hit/attempt1.png",
+      "sha256": "da0c56a3041d3301f948dc9b77e12cf48bb6b5528830b047f585343e32d2db3b",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/roman/SE/idle/attempt1.png",
+      "sha256": "08dd9fbeb813dab2f19d77e7f83d6d2573fc914fcf206147e0e1f52696ed4654",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/roman/SE/move/attempt1.png",
+      "sha256": "7b08597a82ab8577b9b6fd4ef2b2e974702a4467f2dba465cb708445db46249f",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/roman/SE/skill/attempt1.png",
+      "sha256": "632b3558d005abcefa66ff00cf83d9b1ef2dbc20f0fb30885843281c12fc6a5c",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/royal_scout/bible-original.png",
+      "sha256": "b2d67bed9148465161f0e0c77c1232c27ad7f52381bfc788df3d5ec894574853",
+      "size": [
+        1774,
+        887
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/royal_scout/NE/attack/attempt1.png",
+      "sha256": "154c159d83270a0d99f5f980afd1a223d9d28862e50a859696604c5d4f5f6e1d",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/royal_scout/NE/death/attempt1.png",
+      "sha256": "58d98219eb75a6ae1091ac9c07217072ce797ce549e54c48ae43fe15d7e51d27",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/royal_scout/NE/hit/attempt1.png",
+      "sha256": "d40b084f2c254501f81f4c7cb958cc1668ebd548b8329c061a02ba26c5c75ede",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/royal_scout/NE/idle/attempt1.png",
+      "sha256": "4d083a368bcfbec00b6526d490b673752d4b4c33d336d6e3be982ac62691e981",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/royal_scout/NE/move/attempt1.png",
+      "sha256": "d556e14af6041d904ead40f169c9f1d57b853fc612948959031e44eaca5e58b8",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/royal_scout/NE/skill/attempt1.png",
+      "sha256": "c212834845e377f5d84f2940bdb93e4fe35e5f8ae60af8d1be04f8a6e0677388",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/royal_scout/SE/attack/attempt1.png",
+      "sha256": "ab4ee7bb9d326c30c7fafe3255688cf0d7d118a77c408e2363118bd20e76c69e",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/royal_scout/SE/death/attempt1.png",
+      "sha256": "d8581b504dea9f8f9ae0b29218acb3444ef9b736d2bf06bced4c21d6b255df1a",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/royal_scout/SE/hit/attempt1.png",
+      "sha256": "67e48ae9e0d636cd2e7ea18f7fc37ad9ddecb43b378e9cb8c127877d259259f1",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/royal_scout/SE/idle/attempt1.png",
+      "sha256": "2e071ba9c2ab9c348cb080e04e1b743b14cab82d1890b105fe01412c6980e9fa",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/royal_scout/SE/move/attempt1.png",
+      "sha256": "9a0b14146f24ab07ee68ce6f748bec7321b7816595ecf84c346e0a8681ae683f",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/royal_scout/SE/skill/attempt1.png",
+      "sha256": "646bc89e412fcbaf61b039b9b5f2724294815417f53447442d4c2e857ed82eae",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/royal_scout/SE/skill/attempt2.png",
+      "sha256": "6990e819b52754efbfd44ba66b92cbf2a51a8e960a2cd60b7f5100dd21db31a3",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/royal_strategist_evelyn/bible-original.png",
+      "sha256": "348da4e1cffc7a9e5208f7386529b09e11da1693f0e28115afd2d5509c5059cf",
+      "size": [
+        1774,
+        887
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/royal_strategist_evelyn/NE/attack/attempt1.png",
+      "sha256": "b8e9f1af3518d0089498177c4ddcc4cc34b72c8438d2eef71d1e2480a5545c77",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/royal_strategist_evelyn/NE/death/attempt1.png",
+      "sha256": "47f406697567558e36f44d5bda47258072926a546733af5f6390119b6494416d",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/royal_strategist_evelyn/NE/hit/attempt1.png",
+      "sha256": "1dca9a4ae4ca32e05a9032afbbe449d1bd46418c05ec57ced1a9b0b2ef52367d",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/royal_strategist_evelyn/NE/idle/attempt1.png",
+      "sha256": "c3d62222057900fcee57e392309ed56345efa87db6789da8c8671fae5380204e",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/royal_strategist_evelyn/NE/move/attempt1.png",
+      "sha256": "b025c6c583ad7e7cc9ef6b794421b5ba3959a8616a93684309b77aeb40a34ea0",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/royal_strategist_evelyn/NE/skill/attempt1.png",
+      "sha256": "393b409f7690d4e9b3fc9b6323b2ef41986f01a070e0162ff46f95df504c4ee3",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/royal_strategist_evelyn/SE/attack/attempt1.png",
+      "sha256": "309b055e60f1bc4a183ab5fa4a6e136c0647068abe05fba33240f632d75d635e",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/royal_strategist_evelyn/SE/death/attempt1.png",
+      "sha256": "3bc2b11e827dd523eef334c1133254052fa237f2b5b6f02edae88fb000bf5d16",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/royal_strategist_evelyn/SE/hit/attempt1.png",
+      "sha256": "a0642d88e466af54c796dff71981de331bbd30cbe7687bd4fd5752ce1e6c606a",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/royal_strategist_evelyn/SE/idle/attempt1.png",
+      "sha256": "3eed8b6a6e918f5781ce47c74ef6fe9d047438cd80ce1ecf13e8defa8d7ba83f",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/royal_strategist_evelyn/SE/move/attempt1.png",
+      "sha256": "0a766368cd691ae09e5b773ea952567a42334a2222bb74c8593bc25d2d5f92e8",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/royal_strategist_evelyn/SE/skill/attempt1.png",
+      "sha256": "fe28b660b2a1d91f9c99e517827c7dc4109fd7ef0c08879399289cf6f96329a0",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/seal_chainbearer/bible-original.png",
+      "sha256": "c8d2ec01fdc45522addcf5ffa0dbfa27fe4dd54c437f1f0bef9b347187829ca7",
+      "size": [
+        1774,
+        887
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/seal_chainbearer/NE/attack/attempt1.png",
+      "sha256": "3eb83bd4cc447cf8254dc8b00c3b7fd38a57caa984631ed2678c415d5c70868a",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/seal_chainbearer/NE/death/attempt1.png",
+      "sha256": "0d8157ff3e58ce715ae01f496c1007008f62a6ea5da8c264c67eefc9006143e8",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/seal_chainbearer/NE/hit/attempt1.png",
+      "sha256": "72ba4ae7c9bec2f1329b8551cb0945b9ee9b17181efa960a799f211a36dae166",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/seal_chainbearer/NE/idle/attempt1.png",
+      "sha256": "ab3e440859ed892e04e92d9d8cf82ed65c916e597ae7c5e6eb87a9dc614b9d7f",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/seal_chainbearer/NE/move/attempt1.png",
+      "sha256": "d6e5bfab8fdf57888ef255b4d1e4e7027f7bab8a5b342d3c3f719424312a094f",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/seal_chainbearer/NE/skill/attempt1.png",
+      "sha256": "b850ef0827a70852eb35bdc58fbc7f2907e3257647bdb20032c35a733958c242",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/seal_chainbearer/SE/attack/attempt1.png",
+      "sha256": "c6c286eb04a9e37f47b547a79be4847366133dc1c52e58c18337e4297ae871c5",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/seal_chainbearer/SE/death/attempt1.png",
+      "sha256": "d1269f0b5ed1cbaf1b95e7e1fdfd2027fedba6877938a6bc8f3366fd75a797ed",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/seal_chainbearer/SE/hit/attempt1.png",
+      "sha256": "8acb985ff8b09c34b5347deea4ab52acbcbd3c5459243094d1cf7758aacaa1af",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/seal_chainbearer/SE/idle/attempt1.png",
+      "sha256": "97feb795474899f4cb7ddf62db28ba51c84045527ccf95767fef0bdcb09cec4c",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/seal_chainbearer/SE/move/attempt1.png",
+      "sha256": "4448e91d3f4553acc017ba71c1673c1ad36a7c118f94050e0ef5f44f8d87a11c",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/seal_chainbearer/SE/skill/attempt1.png",
+      "sha256": "23fdb62a185f53cc1b640b3a846b715f88808600f0ab62036457711d8570e0fd",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/selen_trainee_paladin/bible-original.png",
+      "sha256": "e22520c2fc83b816657b24f140d42ff074629a0ea5c03ee66a005a70232eb775",
+      "size": [
+        1774,
+        887
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/selen_trainee_paladin/NE/attack/attempt1.png",
+      "sha256": "9f663a8f88a9399c71e66d646823236765bcbd86df98ef7bbd110210ea3fef92",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/selen_trainee_paladin/NE/death/attempt1.png",
+      "sha256": "89d00d042fe4969b7e083d2283bc59688b4b80ffc636e29f4a3114226e67c742",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/selen_trainee_paladin/NE/hit/attempt1.png",
+      "sha256": "107701ec0308fecbb73c3169bc662f4969ae4b455db2fb8551239e577230147c",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/selen_trainee_paladin/NE/idle/attempt1.png",
+      "sha256": "a81753b7a88a4ede40f08d33b0edf4849fb16eb0835efaf377ce1a5e2c464734",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/selen_trainee_paladin/NE/move/attempt1.png",
+      "sha256": "71d26ea275bf94e2d6fbf50a3daead3c8c29277ac77226d7535aa483e82ed655",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/selen_trainee_paladin/NE/skill/attempt1.png",
+      "sha256": "83c6ed1b97395c95587b1261a0a501c32a8f61bae56dd57b2b6096b8e0d9d786",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/selen_trainee_paladin/SE/attack/attempt1.png",
+      "sha256": "7508647f23dcc1f8e3d4c43fcfeafccc4085dc58f1c5793f57286d8e97b7ba3a",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/selen_trainee_paladin/SE/death/attempt1.png",
+      "sha256": "45daac71a8ac8e06ae7e2b6f51799ae76ddd8b6a853771d29ce32446a68c2d3e",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/selen_trainee_paladin/SE/hit/attempt1.png",
+      "sha256": "e384a26f6b2c23e99e6099ae82954fe9a74da9e69cbcf346e58d5bd9bbd28556",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/selen_trainee_paladin/SE/idle/attempt1.png",
+      "sha256": "dae1bb11c2fcb0933eb0b327e360cea21d26f475d019bfaa62ec0dd6c3f9b654",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/selen_trainee_paladin/SE/move/attempt1.png",
+      "sha256": "1447f1fc76d35e5822dfc1a7602d2d446aca9da5ffcadd7ad5f952eba481d8db",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/selen_trainee_paladin/SE/skill/attempt1.png",
+      "sha256": "9ae660b5f8228fce6e38130c77c8e71ebd1aa004e50be7d25ac69f86bd286688",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/shadow_duelist/bible-original.png",
+      "sha256": "31863c9e0f7f9872a4eccf8cd1330c83583ef7adf393d5958781b97ca72e731d",
+      "size": [
+        1774,
+        887
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/shadow_duelist/NE/attack/attempt1.png",
+      "sha256": "245fe1f51d3801b216da4d564feb2fc016042cfaa780cb077c66e6402565aa74",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/shadow_duelist/NE/death/attempt1.png",
+      "sha256": "82e03419b2b65636d7efe6d14222178cbd0826a27f57580187a818b3ec279850",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/shadow_duelist/NE/hit/attempt1.png",
+      "sha256": "019278b0f783b792be41f40696dde22da3f407e1379f20dbd9aeb2a7de68f945",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/shadow_duelist/NE/idle/attempt1.png",
+      "sha256": "10db9d554b0132eb5b50c0bcad2a038a545b7de10c619d8f9b38c33178df91bf",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/shadow_duelist/NE/move/attempt1.png",
+      "sha256": "9378ebfb18cb183a6d06cfd45805e8c175b84f2f3fd5a3423717a6568d850322",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/shadow_duelist/NE/move/attempt2.png",
+      "sha256": "43fc67f1a9f3695fad69886ef56633eece57796070e647700331934d3dae9439",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/shadow_duelist/NE/skill/attempt1.png",
+      "sha256": "b0e210065c0f67d2ec865fb1779dd4474d925930240d3e9ba8403be9b4759375",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/shadow_duelist/SE/attack/attempt1.png",
+      "sha256": "a6263668ac8c506969f67f15f97740a89a4131bdff55bf15d69a5896aaac8124",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/shadow_duelist/SE/death/attempt1.png",
+      "sha256": "3abe89ce14dc37cc3a7f4b2817f2a796732ef4b808872fb52383a08e323d3f88",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/shadow_duelist/SE/hit/attempt1.png",
+      "sha256": "93b365a71d1bae6629cf040b09d6f26431ce7b3ac37e6fc8fae8afef3d8e7d62",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/shadow_duelist/SE/idle/attempt1.png",
+      "sha256": "5139e9e020d76fa2ecf5d2e9988beedc30244b5cb51ba9415b38df6dd9e34c2c",
+      "size": [
+        2168,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/shadow_duelist/SE/move/attempt1.png",
+      "sha256": "603b79244b1d2ce7a477535eb6edd1ba5692ac3c3322947125938c69ea0dd9d6",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/shadow_duelist/SE/skill/attempt1.png",
+      "sha256": "0bf7e29bac75cbf6846935145e5b79c85eb5c10a562ee1627cc877d3df1722c4",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/shieldbearer/bible-original.png",
+      "sha256": "c33b9ec295ec68db80acb87f4337e349a3762f67459c3c856a057629d11eb5f7",
+      "size": [
+        1774,
+        887
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/shieldbearer/NE/attack/attempt1.png",
+      "sha256": "ffb804dd5d2080ecbdd4fc0bacd762d994ccec7d32326ddaaf2675ae0334da20",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/shieldbearer/NE/death/attempt1.png",
+      "sha256": "8a4fb4458e230d9ffc51c938271330234d83ec74e59cb4c4ba6a11804d125f16",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/shieldbearer/NE/hit/attempt1.png",
+      "sha256": "d9937235ba541ffe0979e89959edf83d0f957698bcb28f3baed3d394af043a50",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/shieldbearer/NE/idle/attempt1.png",
+      "sha256": "6abdf867efe959297d58d4360e9605c0dec143eae4b38e597ffaa2d9d913e335",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/shieldbearer/NE/move/attempt1.png",
+      "sha256": "eb16eaf0f6ad7675b0cb8acf9d6975e3b1ff031ce17c361ca3fd506793e05173",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/shieldbearer/NE/skill/attempt1.png",
+      "sha256": "0373abc88c80324818da1c23e20f3e29178d7bab2939fca085f344b050ff1929",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/shieldbearer/SE/attack/attempt1.png",
+      "sha256": "76fbb1a57126fd5456875f818808c5d6fbe808de0d94a3dcc6b892b4058907f4",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/shieldbearer/SE/death/attempt1.png",
+      "sha256": "567ae00db078491676437a071bdcfcac2ef5d8ceed895bb891707b99b541ea27",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/shieldbearer/SE/hit/attempt1.png",
+      "sha256": "29e57159a13dc78da2db69ae7c9fc5911a763e1beb539a05c4a95c3ad66b35dc",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/shieldbearer/SE/idle/attempt1.png",
+      "sha256": "3fb4f71c0e93207dc08a4347eb27a513916fd02062c5048a6e45984659a7b8f1",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/shieldbearer/SE/move/attempt1.png",
+      "sha256": "1497da0dab79dce6571d9c19dc754b8ba000a21fe8189a58b5760759d539f5c5",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/shieldbearer/SE/skill/attempt1.png",
+      "sha256": "f118e6c35584e99937e56e1ab23701b9b225b2ef9c59fb70d95a6fe2a75c3d5e",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/slime/bible-original.png",
+      "sha256": "e5dabc7f5302351c327a15f96ab4ed08ac0e88741b6a9ba67eebde6e047a5637",
+      "size": [
+        1774,
+        887
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/slime/NE/attack/attempt1.png",
+      "sha256": "904fe5ccf5c1e7cc653aac3ae3e98ea01e7e81ad305c5fb80142d14575c0d572",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/slime/NE/death/attempt1.png",
+      "sha256": "12ee4108779c5cd5a2040dd80dd330164503b67d85dde6f04789fdda7fcd49ae",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/slime/NE/hit/attempt1.png",
+      "sha256": "fd8725f7f7dde37d1c685561b674c922e122c89adf7f475c1f169697d9ea03b2",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/slime/NE/idle/attempt1.png",
+      "sha256": "8ad9c44452e6695f37ab4e110dddd74bb9e1178300d2f28ebb19d26e51160780",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/slime/NE/move/attempt1.png",
+      "sha256": "a67a1e343557e09f391b752e19b958fba50833fca5a7a49b35ce3d0df1541a6d",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/slime/NE/skill/attempt1.png",
+      "sha256": "26eddf5f6cf420429b310910441f92a694996f6cafdd18c1ab7fb9aa718373c3",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/slime/SE/attack/attempt1.png",
+      "sha256": "5611dd887e093afa2335f05343476e182cd1bf10bc9e9cb2da7dae4af865421f",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/slime/SE/death/attempt1.png",
+      "sha256": "3fd160c2c56ed09a99e36089dc0f0ca328b7eba4d3fb7559cf83c8d7faeafc74",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/slime/SE/hit/attempt1.png",
+      "sha256": "47fda0832bdb3f9d87037c62a9d815111e65495aad032114aba7e2e7466efd70",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/slime/SE/idle/attempt1.png",
+      "sha256": "7026d6dd6fc06ed09b1ec2fff0a0ac2487ee3f5855ff1532df36a62a06bed236",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/slime/SE/idle/attempt2.png",
+      "sha256": "778360ce960a73c3ec56f4e072b977be10793577b0f898dbfd5f4c27eb9b4313",
+      "size": [
+        2158,
+        729
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/slime/SE/move/attempt1.png",
+      "sha256": "82cf9b516f2768d3ec6560c8129f6c1426ced499cc3226b3585b597415bbd25e",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/slime/SE/skill/attempt1.png",
+      "sha256": "a3f65c7cb2e6363df7287570099bdcf0123a03cad61cc3309044478004e56583",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/spore_doll/bible-original.png",
+      "sha256": "c07b6b3c2efa51e46a44bdb349120bbeb6f60ce3afdf2304771da443afd6eecb",
+      "size": [
+        1671,
+        941
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/spore_doll/NE/attack/attempt1.png",
+      "sha256": "b1beab587c5227a7011a40a1589f47eb9a17aca55a7187258897bda2eb3fd3ac",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/spore_doll/NE/attack/attempt2.png",
+      "sha256": "38ad0c5e8dc9b0bffa1754e70cb622e5eb3731748855235671bf7d3cfd4eb855",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/spore_doll/NE/death/attempt1.png",
+      "sha256": "4f83a162d032cc20158e7e03222daa1de710da1f7b01121f8aff42fe9637b062",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/spore_doll/NE/hit/attempt1.png",
+      "sha256": "4a5ed7fd168562ae4e7d0b19ac42ae56ce3e9a843e155721dce41ab55f19a6d3",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/spore_doll/NE/idle/attempt1.png",
+      "sha256": "97810aac62d997b22bcd857caaa26feb747daa505829735beb96d409ae7eb99c",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/spore_doll/NE/move/attempt1.png",
+      "sha256": "b0a2c18d91c0d5613abb53ae7c9d12999935ba53846110913193e3aea2ed01b5",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/spore_doll/NE/skill/attempt1.png",
+      "sha256": "75082051c324c7ac1cfe70358bad7037eade24c9eec391c94889973fc37c22d2",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/spore_doll/NE/skill/attempt2.png",
+      "sha256": "a26cd57456f91e2d56170014b9c2ada1b2cc35f7b687d875209c540ef6db4f9a",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/spore_doll/SE/attack/attempt1.png",
+      "sha256": "65f4fd2af42cd5b22a5faeead532edb87773f961224e0d19ad4d560c8b2b35b8",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/spore_doll/SE/attack/attempt2.png",
+      "sha256": "2871a236162e3eb6680d31df7b4a29f64960f74d5544115ec6d88e1858f35024",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/spore_doll/SE/death/attempt1.png",
+      "sha256": "a266950c6c78cfe9198e04f7f67c9ea518069e6e7188db2af7b5808ed89a071c",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/spore_doll/SE/hit/attempt1.png",
+      "sha256": "23c05d66d359719ad426fa655971fa072842aec0583cd77238a9ef0d115c295a",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/spore_doll/SE/idle/attempt1.png",
+      "sha256": "a83e865b932522bb6fbf89a10218d6e9f0df68e5e10cca940cbe880e62555ac4",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/spore_doll/SE/move/attempt1.png",
+      "sha256": "64bd7b53a349b46a060c884c12a3f85acb2a96a58849f86e268a8106598707d4",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/spore_doll/SE/skill/attempt1.png",
+      "sha256": "7ac58c416deda70e7f61b2259058dd6b2c2fb6bbaf74a4b1fc05375249904f6b",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/spore_doll/SE/skill/attempt2.png",
+      "sha256": "c8cb24b617c4f6893bac9030bb2e83770b87f51e97c12bdd8267727eec18a376",
+      "size": [
+        2169,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/supply_raider/bible-original.png",
+      "sha256": "fb26ade89d153f19bf5e5004bfd1fa3666be066e28f404400cf2acf3f1fe2245",
+      "size": [
+        1774,
+        887
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/supply_raider/NE/attack/attempt1.png",
+      "sha256": "00361ac8831e344d24d8ad47d0361995ed6ff19b7e72af26ed0742e259309231",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/supply_raider/NE/attack/attempt2.png",
+      "sha256": "f9ff983ea52cec8b6e4ef81dbeb4fa87d30600828fb384da1602c52a16d4e508",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/supply_raider/NE/attack/attempt3.png",
+      "sha256": "3e950fe93b62ea644be64c211a6fdf9d6436b736cc35f3547d967a690666338c",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/supply_raider/NE/death/attempt1.png",
+      "sha256": "59c5b27505a0fedac90450891ee1cd9a74f64aa6018882fc3d3142ae9251ef4c",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/supply_raider/NE/hit/attempt1.png",
+      "sha256": "5b7117fb6d20df52d43648231f1a1e00589bf8072b0058ca71003713e05c0f48",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/supply_raider/NE/idle/attempt1.png",
+      "sha256": "3e1c7f825fbb080085442cef5defe967171af284d1099bdb9b495ed88e727ba9",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/supply_raider/NE/move/attempt1.png",
+      "sha256": "e706c79d98375f22baa8a1a8879b6f0d51e41a55c44e303493a633e18655cf1a",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/supply_raider/NE/skill/attempt1.png",
+      "sha256": "96804ba9ea57c535bbf507d01cb82e89b2b27bab1f47b9b149f7cdf88bc64ecb",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/supply_raider/SE/attack/attempt1.png",
+      "sha256": "2ce2df0c5b1e8e69d94df598f410f444ebb4ffed219189f9002014fce1c69741",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/supply_raider/SE/attack/attempt2.png",
+      "sha256": "bfa6162a6005e3ad6a4754916ba8dc5fd9a841daeacb44136a7e7b292272be46",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/supply_raider/SE/death/attempt1.png",
+      "sha256": "2b2240104811764dfc91851de3bcf3f2ef25d7f83456d01fc081fd2deb8b939a",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/supply_raider/SE/hit/attempt1.png",
+      "sha256": "bf973bcd5afe48729c59f494ab4ed9957fd0f718e5fc1a91d8881998d49f1a8c",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/supply_raider/SE/idle/attempt1.png",
+      "sha256": "140f2699b5e5d8f16d2e7daa3e1a8e80542d9b4ab50462c371ea50987f7e6fd9",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/supply_raider/SE/move/attempt1.png",
+      "sha256": "4b0a0c87a84fd34d8817e664c01078140a804d8c030adf64fd497a397b91a96e",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/supply_raider/SE/skill/attempt1.png",
+      "sha256": "19f40d7c76871c0548d5522369c8bd9978b0eb410019fe0824f20ff0a07ec207",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/thief/bible-original.png",
+      "sha256": "e2be1d3a03a05231a85ea6e1769998d839601ecf45797586a20fd59f624650ea",
+      "size": [
+        1774,
+        887
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/thief/NE/attack/attempt1.png",
+      "sha256": "32c77964867b4e2a91c66f1e96f595dfcea5341273e8f8176ab7336969832fe3",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/thief/NE/death/attempt1.png",
+      "sha256": "67af53a1eb5818552ff0756d46990aa28dc3e7e8c1cb792bdfff62bf373dcbd2",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/thief/NE/hit/attempt1.png",
+      "sha256": "82d123aca6f2b89c5410aa28cff5671dad1cff9698faad76cf3820e2957c4d94",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/thief/NE/idle/attempt1.png",
+      "sha256": "1dd06ba20d8f06a6e950622ee3ae2ed98050039b65dd0c7c8a5ecd3c6f6b8740",
+      "size": [
+        2172,
+        724
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/thief/NE/move/attempt1.png",
+      "sha256": "d820e0c2e1817c4fa5bda7dc4da5d52105488d84084fc262bce747f8f4c9b678",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/thief/NE/skill/attempt1.png",
+      "sha256": "f5f417c439eb8ee708b98a1baee31c35e5d752551a4aa483bbbe6dbe0267e795",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/thief/SE/attack/attempt1.png",
+      "sha256": "859efa4b4f65fce6a58252b73623715eff4e41f87588e3d976d60923ab55d189",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/thief/SE/death/attempt1.png",
+      "sha256": "983dac02c72fe4e044700a1146d3174aba44b52b41976ae8794881a086472525",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/thief/SE/hit/attempt1.png",
+      "sha256": "9c11fd9292d637bd1de1e97ebdc06ba89d4fe3b07468b8018cde5cc34d7bb832",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/thief/SE/idle/attempt1.png",
+      "sha256": "c550e2ad80a91d2e6e8d7e8f15e48d9ebd7984a15066abf13d79377a34ad22bc",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/thief/SE/move/attempt1.png",
+      "sha256": "604342a287987777abfcd2cf519f990a2364509d43da793881126dc670099ff8",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/thief/SE/skill/attempt1.png",
+      "sha256": "3dffcd731cde20beb3ea481b453f3db967e721adcb2ae540497e00bc7a3d85ba",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/trainee_hero/bible-original.png",
+      "sha256": "19023d3ffede1fa5be466b33b2b1b61f17057529a1587e812f90e3b68186a607",
+      "size": [
+        1774,
+        887
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/trainee_hero/NE/attack/attempt1.png",
+      "sha256": "6915119794bb500a691940a5991a15ef9c7dd25be967c2c2dc6c746e5167e53f",
+      "size": [
+        2169,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/trainee_hero/NE/death/attempt1.png",
+      "sha256": "bef60def3f0f0f5dde2e7e8ecc2c40af1f4baf690dcade69403edd0f2d342298",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/trainee_hero/NE/hit/attempt1.png",
+      "sha256": "d596f28f11d4c1e4cfd93db0bef760de9e9285b1c8b5fba2d6175c4bbdf25bb0",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/trainee_hero/NE/idle/attempt1.png",
+      "sha256": "a039e365f04ad25447d2f8078bab610ca01b06d762c005deaf5863d724c0170f",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/trainee_hero/NE/move/attempt1.png",
+      "sha256": "0f289a67a3fef092b979f5ad39d1fc09c07c62ab62b4fafdeef25b44ee77dfd3",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/trainee_hero/NE/skill/attempt1.png",
+      "sha256": "eed38d4d8a00933809870d12d12b0d6ae2e5724364ffaebfc5ee64c4b6386255",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/trainee_hero/SE/attack/attempt1.png",
+      "sha256": "b3f6afb30134057f550d3fe4f3b10b30b827a670e810045519c3a142c73b019f",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/trainee_hero/SE/death/attempt1.png",
+      "sha256": "2169f46e66f4da23cf7020ddf7830ab8e930243fa4d0f650fcabf88cbc699f5c",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/trainee_hero/SE/hit/attempt1.png",
+      "sha256": "14894559e29d819e83d981431153b177118bb54da556dd8efa2e9a57afdd2e72",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/trainee_hero/SE/idle/attempt1.png",
+      "sha256": "c12ee3dfefa0598114668e2542cc347cb9ba89a1ce12fde3794c203323e88286",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/trainee_hero/SE/move/attempt1.png",
+      "sha256": "a56b5418d9ae604b7d67735103bcfe8ac428d80640c6263f5b2843bcaa8850cc",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/trainee_hero/SE/skill/attempt1.png",
+      "sha256": "7bc1d15f8e2a0f70a0d170baabb430401854499dd32a51d03de1f0b6fbf57c7a",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/ward_breaker/bible-original.png",
+      "sha256": "eed6f38dfb716a7115ba80a0de2b26b1a35048fa7a9826c95f33a634a9a932b7",
+      "size": [
+        1774,
+        887
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/ward_breaker/NE/attack/attempt1.png",
+      "sha256": "7bc5043060acef071030dbabad7e3db6fd73a8ac292e47b39a3ef5f94078d5c9",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/ward_breaker/NE/death/attempt1.png",
+      "sha256": "39cf52a84fff9030482c1d678e4662247be8eb6e60b962968984a4580b6a0c39",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/ward_breaker/NE/hit/attempt1.png",
+      "sha256": "a5205a0657cab99c9c0dcc03308e74d7347df365154404966cb6c4af126444e0",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/ward_breaker/NE/idle/attempt1.png",
+      "sha256": "7c689c6efb89e029c693d0b49b1934724a33f8b87247d9a2328b6396cf2edd54",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/ward_breaker/NE/move/attempt1.png",
+      "sha256": "32529039ec9254c33fc6c219f0731828fb52a27ac2e4fd347203ab87c8ee9514",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/ward_breaker/NE/skill/attempt1.png",
+      "sha256": "896b6561008ec9dd04be638c71e0330097dbfe7c4197431e794906675ee6aa3b",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/ward_breaker/SE/attack/attempt1.png",
+      "sha256": "7c5b4a737938da41d54e374f6c84dca4c6ca173559d34e1316e359b29e15c6a4",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/ward_breaker/SE/death/attempt1.png",
+      "sha256": "15480a6c6388a7f201583cf498f5557d568bfae901e39daf84576a689ed1e3dd",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/ward_breaker/SE/hit/attempt1.png",
+      "sha256": "f279c4806e78d427731e7d5e5749f971731917488eed9fee992644c2bb5438d9",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/ward_breaker/SE/idle/attempt1.png",
+      "sha256": "3f090059a0800cbb3ce3551009e3466f1e01af032b1f1bd92d020fe46872208f",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/ward_breaker/SE/move/attempt1.png",
+      "sha256": "01247e0f84bda19eee2303f79265ced4752d68c04a5c6de228f69ef60936fa11",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    },
+    {
+      "path": "assets/source/imagegen/v131_redraw_batch3/ward_breaker/SE/skill/attempt1.png",
+      "sha256": "a5f84422102afcea47e3e161ca82b14529294e6710ea1b2075b9ac45eb57360c",
+      "size": [
+        2170,
+        725
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255
+    }
+  ],
+  "row_attempts": 281,
+  "failed_row_attempts": 17,
+  "complete_species": [
+    "mimic_porter",
+    "rat_union",
+    "slime",
+    "explorer",
+    "royal_scout",
+    "seal_chainbearer",
+    "shadow_duelist",
+    "shieldbearer",
+    "spore_doll",
+    "supply_raider",
+    "thief",
+    "ward_breaker",
+    "guild_commissioner_roman",
+    "official_hero_leon",
+    "official_paladin_selen",
+    "rival_brassa_council_champion",
+    "rival_mirella_council_champion",
+    "rival_vesper_council_champion",
+    "roman",
+    "royal_strategist_evelyn",
+    "selen_trainee_paladin",
+    "trainee_hero"
+  ],
+  "incomplete_species": [],
+  "selected_rows": 264,
+  "selected_frames": 1232,
+  "candidate_sheets": 44,
+  "candidate_sheet_frames": 1232,
+  "max_palette_distance": 40.448741471898856,
+  "max_foot_error": 0,
+  "max_edge_pixels": 0,
+  "max_fringe_noise": 0,
+  "godot_executed": false,
+  "runtime_connection": false,
+  "accepted_asset_verification": "PASS"
+}

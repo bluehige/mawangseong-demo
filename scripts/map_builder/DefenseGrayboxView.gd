@@ -34,7 +34,7 @@ func setup(game: Node) -> void:
 		button.position = Vector2(1336+index*256,102)
 		button.size = Vector2(230,44)
 		button.add_theme_font_override("font",FONT)
-		button.add_theme_font_size_override("font_size",20)
+		button.add_theme_font_size_override("font_size",UISettings.scaled_font_size(20))
 		button.pressed.connect(load_preset.bind(id))
 		add_child(button)
 

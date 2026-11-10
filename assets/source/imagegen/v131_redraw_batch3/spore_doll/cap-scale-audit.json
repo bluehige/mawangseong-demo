@@ -1,0 +1,124 @@
+{
+  "reason": "Visually identified body shrink with overhead staff in initial SE/NE skills; supplemental cap-width gate against accepted idle.",
+  "original_candidates_rejected": true,
+  "replacement_directly_viewed": false,
+  "direct_image_view_limit_reached": true,
+  "reports": [
+    {
+      "direction": "NE",
+      "attempt": 1,
+      "idle_cap_widths": [
+        83.0,
+        85.76,
+        89.0,
+        89.0
+      ],
+      "skill_cap_widths": [
+        53.0,
+        46.05,
+        43.48,
+        39.0,
+        48.8,
+        52.0
+      ],
+      "cap_width_ratios": [
+        0.6113738608836082,
+        0.5312031376167955,
+        0.5015572730418734,
+        0.4498788787634099,
+        0.5629253662475487,
+        0.5998385050178798
+      ],
+      "minimum": 0.85,
+      "maximum": 1.15,
+      "pass_all": false
+    },
+    {
+      "direction": "NE",
+      "attempt": 2,
+      "idle_cap_widths": [
+        83.0,
+        85.76,
+        89.0,
+        89.0
+      ],
+      "skill_cap_widths": [
+        84.0,
+        86.82,
+        87.0,
+        88.76,
+        86.0,
+        86.0
+      ],
+      "cap_width_ratios": [
+        0.9689698927211905,
+        1.0014995962625446,
+        1.0035759603183758,
+        1.023878186642058,
+        0.9920406044526474,
+        0.9920406044526474
+      ],
+      "minimum": 0.85,
+      "maximum": 1.15,
+      "pass_all": true
+    },
+    {
+      "direction": "SE",
+      "attempt": 1,
+      "idle_cap_widths": [
+        84.0,
+        88.0,
+        92.0,
+        89.0
+      ],
+      "skill_cap_widths": [
+        58.0,
+        57.16,
+        57.48,
+        51.08,
+        60.0,
+        58.79
+      ],
+      "cap_width_ratios": [
+        0.6572237960339944,
+        0.6477053824362606,
+        0.6513314447592068,
+        0.5788101983002832,
+        0.6798866855524079,
+        0.6661756373937677
+      ],
+      "minimum": 0.85,
+      "maximum": 1.15,
+      "pass_all": false
+    },
+    {
+      "direction": "SE",
+      "attempt": 2,
+      "idle_cap_widths": [
+        84.0,
+        88.0,
+        92.0,
+        89.0
+      ],
+      "skill_cap_widths": [
+        87.87,
+        91.0,
+        87.0,
+        90.07,
+        90.0,
+        86.0
+      ],
+      "cap_width_ratios": [
+        0.9956940509915014,
+        1.0311614730878187,
+        0.9858356940509915,
+        1.0206232294617563,
+        1.019830028328612,
+        0.9745042492917847
+      ],
+      "minimum": 0.85,
+      "maximum": 1.15,
+      "pass_all": true
+    }
+  ]
+}

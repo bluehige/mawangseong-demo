@@ -10,6 +10,8 @@ const TEXT_PATH := "res://data/v130r/start_flow.json"
 var root: Node
 var catalog: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(TEXT_PATH))
 var menu_open := false
+var selected_difficulty := "normal"
+var difficulty_open := false
 var prologue_index := 0
 var naming_turn := 0
 var naming := false
@@ -71,6 +73,7 @@ func abandon_battle(view: Node) -> void:
 	var battle = view.battle
 	if battle==null: return
 	battle.running = false; battle._clear_active_combat_tweens()
+	if UISettings.is_mobile_input(): battle.dispose_mobile_presentation()
 	root.graph = battle.original_graph; root.rooms = battle.original_rooms; root.combat_scene = battle.original_controller
 	if root.effect_root.get_parent()!=battle.effects_home: root.effect_root.reparent(battle.effects_home,false)
 	root.effect_root.position = Vector2.ZERO; root._clear_units()
@@ -224,7 +227,7 @@ func show_guide(view: Node, key: String, content: String, rect: Rect2, callback:
 	var box := raster_panel(guide,rect,"StartGuidePanel")
 	box.mouse_filter = Control.MOUSE_FILTER_STOP
 	label(box,text("guide_title")+"  "+("4 / 4" if key=="command" else str(guide_step)+" / 4"),Rect2(28,18,rect.size.x-56,40),25,"StartGuideHeading")
-	label(box,content,Rect2(28,65,rect.size.x-56,rect.size.y-155),25,"StartGuideText")
+	root.hud.rich_label(box,content,Vector2(28,78),Vector2(rect.size.x-56,rect.size.y-168),26,Color("#f4eadc"),UIFont.ROLE_BODY,TextServer.AUTOWRAP_WORD_SMART,VERTICAL_ALIGNMENT_TOP,"StartGuideText")
 	if callback.is_valid(): button(box,text("understood"),Rect2(rect.size.x-248,rect.size.y-68,220,52),callback,"StartGuideNext")
 	else: label(box,text("guide_do"),Rect2(28,rect.size.y-62,rect.size.x-56,44),20,"StartGuideAction")
 	if key!="command": update_highlights(view)
@@ -242,16 +245,17 @@ func update_highlights(view: Node) -> void:
 			var mark := raster_panel(targets,Rect2(point-Vector2(90,30),Vector2(180,60)),"Highlight_"+id)
 			label(mark,text(id),Rect2(8,5,164,50),24,"MapLabel_"+id).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	elif guide_step==2:
-		label(targets,"▼ "+text("build"),Rect2(630,832,670,50),30,"BuildHighlight")
+		label(targets,"▼ "+text("build"),Rect2(view.local_ui("build").position-Vector2(0,54),Vector2(670,50)),30,"BuildHighlight")
 		ButtonGlow.attach(view.chrome.find_child("BuildTab",true,false))
 		for control in view.palette_buttons.values(): ButtonGlow.attach(control)
 	elif guide_step==3:
-		label(targets,"▼ "+text("place"),Rect2(878,122,440,50),28,"PlaceHighlight")
+		label(targets,"▼ "+text("place"),Rect2(view.local_ui("tabs").position-Vector2(60,58),Vector2(440,50)),28,"PlaceHighlight")
+		ButtonGlow.attach(view.phase_button)
 		ButtonGlow.attach(view.chrome.find_child("PlaceTab",true,false))
 		ButtonGlow.attach(view.monster_ui.roster_panel.find_child("place_auto",true,false))
 		# The live placement mode owns its glowing legal defense cells.
 	elif guide_step==4:
-		label(targets,"▼ "+text("battle"),Rect2(1120,122,440,50),28,"BattleHighlight")
+		label(targets,"▼ "+text("battle"),Rect2(view.local_ui("tabs").position-Vector2(60,58),Vector2(440,50)),28,"BattleHighlight")
 		ButtonGlow.attach(view.chrome.find_child("ApprovedDayAction",true,false))
 	if guide_step==1: ButtonGlow.attach(guide.find_child("StartGuideNext",true,false))
 
@@ -326,7 +330,7 @@ func build_reset_confirmation() -> void:
 	box.mouse_filter = Control.MOUSE_FILTER_STOP
 	label(box,text("overwrite_title"),Rect2(48,38,784,60),36,"OverwriteHeading")
 	label(box,text("overwrite_body"),Rect2(48,120,784,130),28,"OverwriteDescription")
-	button(box,text("overwrite_yes"),Rect2(48,305,430,76),Callable(root,"_onboarding_start_new_game"),"TitleResetConfirmButton")
+	button(box,text("overwrite_yes"),Rect2(48,305,430,76),Callable(root,"_onboarding_start_new_game").bind(selected_difficulty),"TitleResetConfirmButton")
 	button(box,text("cancel"),Rect2(510,305,322,76),Callable(root,"_cancel_title_reset_confirmation"),"TitleResetCancelButton").grab_focus()
 
 func label(parent: Control, content: String, rect: Rect2, font_size: int, id: String) -> Label:
@@ -352,7 +356,7 @@ func raster_panel(parent: Control, rect: Rect2, id: String) -> Panel:
 func button(parent: Control, content: String, rect: Rect2, callback: Callable, id: String) -> Button:
 	var result := Button.new(); result.text = content
 	result.add_theme_font_override("font",UIFont.font_for_role(UIFont.ROLE_BUTTON))
-	result.add_theme_font_size_override("font_size",26)
+	result.add_theme_font_size_override("font_size",UISettings.scaled_font_size(26))
 	for state in ["normal","hover","pressed","disabled","focus"]:
 		var style := Obsidian.new(); style.texture = load("res://assets/ui/uiux/obsidian_button.png"); style.button_shape = true
 		style.tint = Color(.45,.45,.5) if state=="disabled" else Color(1.25,1.16,.85) if state in ["hover","focus"] else Color.WHITE
@@ -362,3 +366,59 @@ func button(parent: Control, content: String, rect: Rect2, callback: Callable, i
 	parent.add_child(result); result.position = rect.position; result.custom_minimum_size = rect.size; result.size = rect.size
 	result.pressed.connect(callback)
 	return result
+
+func open_difficulty() -> void:
+	selected_difficulty = "normal"
+	difficulty_open = true
+	root._set_screen("title", false)
+	var title: Node = root.ui_layer.find_child("TitleWorkspace", true, false)
+	if title != null:
+		for child in title.find_children("*", "BaseButton", true, false):
+			child.disabled = true
+	var overlay := Control.new()
+	overlay.name = "DifficultySelection"
+	overlay.size = Vector2(1920,1080)
+	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	root.ui_layer.add_child(overlay)
+	var panel := Control.new()
+	panel.name = "DifficultyPanel"; panel.position = Vector2(240,90); panel.size = Vector2(1440,900)
+	overlay.add_child(panel)
+	var art := TextureRect.new()
+	art.texture = load("res://assets/ui/v131/difficulty_panel.png")
+	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	art.size = panel.size; art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.add_child(art)
+	var heading := label(panel, difficulty_text("title"),Rect2(120,110,1200,84),44,"DifficultyHeading")
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	for i in GameState.Difficulty.IDS.size():
+		var id: String = GameState.Difficulty.IDS[i]
+		var choice := button(panel,difficulty_text(id),Rect2(110+i*414,276,392,92),select_difficulty.bind(id),"Difficulty_"+id)
+		choice.toggle_mode = true
+		choice.add_theme_color_override("font_pressed_color",Color("#ffe09a"))
+		choice.add_theme_color_override("font_hover_pressed_color",Color("#ffe09a"))
+		choice.set_pressed_no_signal(id == selected_difficulty)
+		var description := label(panel,difficulty_text(id+"_desc"),Rect2(106+i*414,392,400,180),26,"DifficultyDescription_"+id)
+		description.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var hint := label(panel,difficulty_text("locked"),Rect2(120,596,1200,112),26,"DifficultyLockedHint")
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button(panel,difficulty_text("cancel"),Rect2(190,740,420,100),cancel_difficulty,"DifficultyCancelButton")
+	button(panel,difficulty_text("start"),Rect2(830,740,420,100),confirm_difficulty,"DifficultyStartButton")
+	panel.get_node("Difficulty_normal").grab_focus()
+
+func difficulty_text(key: String) -> String:
+	return GameState.Difficulty.text(key,LanguageSettings.locale)
+
+func select_difficulty(id: String) -> void:
+	selected_difficulty = id
+	for candidate in GameState.Difficulty.IDS:
+		var choice := root.ui_layer.find_child("Difficulty_"+candidate,true,false) as Button
+		if choice != null: choice.set_pressed_no_signal(candidate == id)
+
+func cancel_difficulty() -> void:
+	difficulty_open = false
+	root._set_screen("title",false)
+
+func confirm_difficulty() -> void:
+	difficulty_open = false
+	root._onboarding_start_new_game(selected_difficulty)

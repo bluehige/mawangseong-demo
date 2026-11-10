@@ -1,42 +1,548 @@
-## 2026-10-20 PR #110 ?? ???Step7 ?? / ??6?? PASS ? ?? push/?? ??
+## 2026-11-11 0184m / Local main merge of 1.3.3
 
-[?? ?? ??](V130_PR110_MERGE_2026-10-20.md), [?? ?? ?? ??](V130_PR110_MERGE_FILES_2026-10-20.csv). ??? ???? Step7 ?? PNG2?? ??? SOURCE.md? ?? ????? ????. ??2?? ?? v1.3.0/f048a2b2? Git ??? ???? SHA-256? ??? ????. ????? ?? ?? ??, ?? ?? ??? Step8 ??. ??491+30? ?? ?? PASS, ??22?? ??53? ???? ??6?? ?? ??? ????. ?? ??? ??4??? ??? _mockup? ?? ??10?? ?? ??? ??? ??? ????? ?? ?? CSV? ????. ???????????tools/ci?.github?????? ??0, Godot ??0. ?? workflow6??? PR/push ?? ?? ?? PASS(4246??/315???552??/3??). ?? push?PR ????? ????? merge commit??? main update-ref? ????. ?? PARTIAL ??? ?? ??? ???? ?? ???? Step7 ?? ??? ????.
+### 1. Metadata
+- Target version: 1.3.3; branch/worktree: main / worktrees/main-merge.
+- Base SHA: d0e9436ff030ac2b3df330d0f4b9e6cdd0532b67.
+- Source SHA: 29990e4cec982e14584637c311e718d63e0ce540 (codex/v133).
+- Final commit: the merge commit containing this record (git log -1 main).
+- Remote push: NO; origin/main remains at the base SHA. No PR or tag created.
+
+### 2. Goal and authorization
+- User instruction, 2026-11-11 06:53 KST: merge 1.3.3 before continuing work.
+- This explicit local-merge instruction supersedes the usual main full-review/PR gate for this task.
+- No fetch, push, tag, Godot execution, tests, builds, or other worktree modifications.
+
+### 3. Completed work
+- Merge codex/v133 with --no-ff; retain main-only PR #110/#111 provenance recovery.
+- Use the v133 CURRENT content as the current product state; preserve the old main-only prefix below as historical records.
+- No additional implementation, story/data, balance, UI, save-format, graphics, or audio changes.
+
+### 4. Changed files
+- docs/handoff/CURRENT.md: sole conflict resolution and consolidated session handoff.
+- All other file changes come from the two existing parent histories.
+
+### 5. Assets
+- No generation or postprocessing; preserve committed provenance documents and original assets.
+
+### 6. Verification scope
+- Check diff codex/v133..main is limited to the old main-only provenance paths and CURRENT.md.
+- Check both original tips are ancestors of main, project version is 1.3.3, protected branch tips are unchanged, and the merge worktree is clean.
+- Full regression, full playthrough, independent full review: NOT_REQUESTED.
+- Review task ID: NOT_REQUESTED
+- Remaining P1/P2: N/A
+- Final review result: TARGETED_PASS (Git integration checks only; no product validation claim)
+
+### 7. Remaining risks
+- Android ARM64 AAB execution: NOT_RUN / unverified. Prior 0180 SIGSEGV is not declared resolved.
+- Remote freshness is not checked because fetch is explicitly forbidden.
+- dev-work-hub prepare failed: registered source repository differs from actual origin; no configuration changed.
+
+### 8. Next
+- Leave worktrees/main-merge clean for the head agent; no publication or further development in this task.
+
+### 9. Worktree / remote
+- Existing worktrees and their uncommitted changes are preserved; only local main advances.
 
 ---
 
-## 2026-10-20 PR #110 원본 30개 SHA-256 복원 / PARTIAL · Step7 결정 필요
+## 2026-11-02 0181r / 대화창 왼쪽 넘침 수정·10304 재빌드 · TARGETED_PASS
 
-[복원 결과와 Step7 정책 판단](V130_PR110_SHA_RECOVERY_2026-10-20.md), [30개 전체 경로·해시 명세](V130_PR110_SHA_RECOVERED_FILES_2026-10-20.csv). 지정 Desktop `_mockup/monsters_v130r`에서 초상 원본 30/30개를 인계 표 SHA-256과 정확히 대조해 각 SOURCE 폴더에 원래 파일명으로 복원했다(52,377,109 bytes). 미발견 0개. 이전 복원 491개도 CSV 해시와 전부 일치해 보존됐다. 기존 SOURCE.md는 변경하지 않았다.
+[최종 원인·검사·빌드 인계](V133_DIALOGUE_OVERFLOW_0181.md), [실제 렌더 QA](../qa/0181_DIALOGUE_RENDER.md), [Android 전후](../qa/0181_android_before_after.jpg). `codex/v133`, 제품/QA `5bd264fb1b6ef5f0f9493d583be979e72ab0d609`. **1.3.3 / Android10304**, 이름1.3.3 유지.
 
-Step7 역사적 원본만 있는 SOURCE.md는 현재 검사기의 필수 런타임 필드를 사실대로 채울 수 없다. 두 PNG는 이미 `f048a2b2`와 유지할 `v1.3.0` 태그에 포함돼 있어 스테이징 제외만으로 해결되지 않는다. 새 삭제 커밋의 최종 D 상태는 매핑 대상에서 빠지지만 원본 보존·역사 기록 정합 판단이 필요하며, 태그의 원본은 그대로 남는다. 사용자 지시대로 제외 가능 여부만 확인했고 삭제·이동·허위 런타임·중복 소유는 추가하지 않았다.
+전투 정산 뒤 공통 프레임 변환이 전용 여백을12px로 덮어쓴 것이 원인이다. 프레임이 여백을 소유하도록 고쳐 본문/화자를 안쪽에 유지하고 자동/로그/넘기기/메뉴를 한 줄로 표시한다. 튜토리얼/대화 본문·정산 상세·업적 이름의 공통 여백도 보완했다. **0172h·0179·0179b·0180b의 기존 대화창 ‘넘침0’ 판정은 무효다.** 다른 기능 검증의 취소는 아니다.
 
-정책 재실행은 Step7 generated_atlas.png 미매핑으로 FAIL/exit1(445행). Step7 미해결로 커밋·push·PR 수정·원격 검사 대기·머지·main update-ref 없음. 런타임·코드·데이터·tools/ci·.github·보호 규칙·태그 변경 및 Godot 실행 없음. HEAD/로컬 main/태그 대상 `f048a2b2`, 원격 main `0ac9fdc7` 유지. 다음은 Step7 원본 보존/제외 방식 결정 후 출처 경로 정합과 workflow 전체 검증이다. 이전 기록은 아래에 보존한다.
+네 실제 해상도 Windows1280×720/1920×1080·Android2316×1080/450dpi·3088×1440/600dpi, ko/en/zh_CN×글자3단계 **1,281,776 PASS·오류/실패0**, 실제 DAY1 새 게임·3명 배치·자연 승리·바티 대사139 PASS. 최종 렌더 글자 픽셀 침범0. 전후 캡처/정확한 방법·기존 검사 누락을 QA에 기록했다.
 
----
+외부 `release/Android-1.3.3-Test/mawangcastle-1.3.3-10304-release.aab` **417,018,529bytes**, SHA256 `f4da39135080d812262ec4690192878304059e69c74b020decde756eceaf5cb6`. 기존 업로드 키/DPAPI 서명·이전 인증서 일치·CRC·bundletool·분할 서명 PASS. 10303 AAB/근거는 `_10303_backup/` 보존. `Steam-1.3.3-Ready`도 기존 전체를 `_0181_backup`으로 옮긴 뒤 재생성했으며 Content/PCK/PE/ZIP 및 두 해상도 실제 EXE 부팅 PASS. 3언어 수정 노트 포함.
 
-## 2026-10-20 PR #110 ?? ?? / PARTIAL ? ?? ?? ?? ??
-
-[?? ???57????? ??30???? ??](V130_PR110_RESTORE_2026-10-20.md), [???491?? ??](V130_PR110_RESTORED_FILES_2026-10-20.csv). d8648efc?? ?? ??57???491??(252,377,941blob bytes, PNG198??SOURCE.md41?)? ????. ??7??? ??? ? quarter/Step8 ?? ? crumpled_map ??? ????. ?? ?? ?? Git ???PNG???? ???? ?? ??SOURCE? ????? ??? ????. ??0141t/0141u?11??? ??? ????.
-
-**d8648efc? ??? ??? ?? ??? ??? ???? ???.** ??2696?????/2316??blob? SHA-256(LFS????oid) ???? ?? ??50?? ??? ??30?? ?????. ?? ??? ???? ? ?? ???, ?????? PNG? ??. final4?? raw?mockup?? ??SOURCE???? ???? ????. Step7????/????2????Step8??????????????. ??????+?????? ?? ?? ??? ??????????????????. ?????????????????.
-
-??6?? ?5?PASS(13/11Python tests???????????12?????Steam SETUP_PASS/???????15), repository-policy FAIL/exit1/445?(Step7 generated_atlas.png ????). ????????????????????????. ?????????data/?tools/ci?.github????????0, Godot????. ??PASS???????commit/push/PR????/merge/main update-ref0. v1.3.0?HEAD???main?f048a2b2, origin/main?0ac9fdc7 ??. ??: ???????30??????????????????????. ??????????????.
+**STATUS success / 요청 범위 TARGETED_PASS**. S23 미연결·설치/입력/세이브 조작0. Android 실제 ARM64 AAB 실행은 NOT_RUN이고 이전0180 SIGSEGV의 해결 판정도 아니다. 전체 회귀/전체 캠페인/별도 전체 검수 NOT_REQUESTED. 로컬 영어 커밋만, push/태그/main/Play/Steam0. 기존 혼합 변경5개/다른 프로젝트 보존, 소유 Godot/EXE/AVD/자식0. **다음: 사용자가 실제 S23 장면을 확인한다. 공개 업로드는 이 세션에서 하지 않았다.**
 
 ---
 
-## 2026-10-20 PR #110 출처 144개 증거 분류 / PARTIAL · 머지 중단
+## 2026-11-02 0180b / Steam 1.3.3 로컬 패키지 · TARGETED_PASS
 
-[0141t 후속: 전체144개 분류·추가 커밋·해시·출처 소유 문서](V130_PR110_PROVENANCE_2026-10-20.md). (a) 현재 원본·정확한 프롬프트 보존2개, (b) 정책용 원본·프롬프트 미반입142개, (c) 비생성물 정책 예외0개다. (b)142개는 모두 d8648efc의 동일 경로 blob 및 import_provenance.json의 SHA-256과 일치하며 역사적 SOURCE.md도 각각 하나 확인했다. 출처가 전혀 불명하거나 외부 원본이 소실됐다는 뜻이 아니다. 해당 정책용 원본·출처34폴더가 현재 출시 브랜치에 미반입돼 있다.
-
-(a) 꼬깃 원본2개만 사실 근거로 SOURCE.md에 기록했다. 미채택/대체된 역사 자료라 현재 런타임의 원본으로 선언하지 않았다. 현행 정책은 원본만 기록한 SOURCE.md를 허용하지 않아 이2개도 정책 해결 완료가 아니다. 이미지 변경 금지 범위에서 원본을 추가하거나 런타임 소유권을 중복 선언하지 않았다. 최종 로컬 repository-policy는 exit1/445행으로 원래 generated_atlas.png 매핑 누락에서 실패했다(새 미추적 문서는 공식 후보 목록 밖). 144행·144해시·142개 원본 blob/목록 대조와 문서 변경 범위 검사는 PASS다. 따라서 커밋·push·PR 본문 갱신·원격 검사 대기·머지·main 갱신 없이 중단한다. HEAD/main/불변v1.3.0은 f048a2b2, fetch 후 origin/main은 0ac9fdc7 유지. 초기9파일 보존 + 새 문서2파일, 총11파일 미커밋. Godot·이미지·코드·데이터·tools/ci·.github·보호 변경0. 다음: 헤드가 원본 반입 및 역사적 원본의 보관 구조를 사용자와 결정한다. 아래는 이전 세션 기록이다.
+[Steam 준비 인계](V133_STEAM_READY.md). 0180c 아이콘 3번과 정식 이름을 적용한 1.3.3 패키지 및 SteamAssets를 준비했다. 1.3.2는 미업로드 상태이며 1.3.3이 대체한다. 지정된 3난이도 DAY3, 1.3.1/1.3.2 QA 저장, 3언어·3단계 넘침, 업적·스탯, EXE 창/전체화면 스모크가 통과했다. Steam 로그인·업로드·Steamworks 조작은 하지 않았다. 업로드와 아이콘 적용은 사용자 몫이다.
 
 ---
 
-## 2026-10-20 PR #110 GitHub main 반영 / PARTIAL · 출처 매핑 누락으로 중단
+## 2026-11-02 0180c ? 1.3.3 ??? ?? 3
 
-[PR #110 정책 검사·미매핑144개·후속 결정](V130_PR110_POLICY_2026-10-20.md). 0141r 후속으로 SOURCE.md6파일의 메타데이터14줄 형식만 정정했다(v 접두사·목록 표기). 지정6개 검사를 모두 실행했으며 repository-policy는 `assets/source/imagegen/v130r_step7_crumpled_map/generated_atlas.png`의 SOURCE.md 매핑 누락으로 FAIL, 나머지5개는 exit0(13/11 Python tests, 카탈로그, 정책12시나리오, Steam SETUP_PASS/외부미완료15)이다. 같은 정책 기준의 별도 대조에서 미매핑144개를 목록화했다. 사용자 지시 “형식 외 문제가 나오면 중단·보고”에 따라 출처 관계를 임의로 추가하지 않고 커밋·push·gh pr edit·머지·main 갱신 전에 중단했다.
+[?? ? ?? ??](V133_ICON_0180C_2026-11-02.md). ??? ?? ?? 3 ??, AAB 417017881 bytes / SHA-256 `e573c7895faacaf72d2f6d784fe769bf53e9c18dcfc00735b1aea058e1ca1d4a`; ??? ? ???????? ? Windows QA ??? ??. ? 2? AAB ??. ?? ?? ??, 0180 ARM64 ?? ?? ???? ??. ?? ?? ??.
 
-기존 제품 검증은 e70e04c2의 역사적 TARGETED_PASS이며 이번 메타데이터 변경 head의 승인이 아니다. SOURCE.md를 커밋하면 검증 SHA 이후 docs/handoff/만 허용하는 정책에도 걸리므로, 출처 정합 범위와 변경/검증 후 인계 커밋 분리 여부를 헤드가 결정해야 한다. 로컬 HEAD/main/불변 v1.3.0 태그 대상 f048a2b2, origin/main 0ac9fdc7 유지. 미커밋9파일(인계3·SOURCE.md6), 이미지·코드·데이터·정책·workflow·보호 변경0, Godot/게임 실행0. Steam 배포·0135/0140 후속 개발·전체 검수는 이번 범위가 아니다. 아래 기록은 과거 세션 이력이다.
+---
+
+## 2026-11-01 0180 / V133 귀여운 앱 아이콘·정식 이름·서명 AAB / PARTIAL
+
+[0180 인계](V133_ICON_NAME_AAB_0180.md), [날짜별 기록](V133_ICON_NAME_AAB_0180_2026-11-01.md), [후보·OS 캡처·검증](../qa/ICON_NAME_AAB_0180.md). `codex/v133`, 시작 `1221c45d`, 최종 제품/QA `bd7a7cc39b5a035f7e0b189becba2706bc3f0226`. **0179·0179b를 포함한 1.3.3 / Android10303 / PE1.3.3.0.**
+
+GPT 내부 생성 후보4개 중 왕관 푸딩+작은 성(2번)을 앱 PNG/ICO·Android 일반/적응형·Play512에 적용했다. 악명 UI 그림은 그대로다. Android 이름을 정식 제목으로 바꾸고 en/zh 이름도 등록했다. 3언어 Play·Steam·게임 내 노트 준비.
+
+외부 `마왕성/release/Android-1.3.3-Test/mawangcastle-1.3.3-10303-release.aab`와 노트·Play 아이콘 준비. AAB 417,069,887bytes / SHA256 `6437054e674a50125f7dfea289f40bdd591e55dc7d0287aeb1d2b6ef37fe5f92`. DPAPI 메모리 서명, 실제 JKS/기존 업로드 인증서 일치, CRC·jarsigner·bundletool·split 서명/이름/아이콘 PASS. Windows QA 실제 EXE·새 창/작업표시줄 아이콘 확인, Windows PCK **30/30**, 동일 소스 x86_64 Android QA **30/30**, 런타임 오류0.
+
+**실제 ARM64 AAB는 x86 에뮬레이터 ARM 번역 환경에서 타이틀·새 게임·DAY1 관리 뒤 배치 조작 중 SIGSEGV. 원인은 미확정이며 AAB 실행 검수 PASS가 아니다.** x86 QA 통과는 대체 검수가 아니다. 다음은 헤드의 실제 ARM64 확인 또는 원인 해소. 순간 전투/업적 알림이 상세/설정 일부와 겹친 캡처도 인계에 남겼다. S23 미연결·읽기만, 사용자 세이브/기존 릴리스 보존. 로컬 영어 커밋만, push/태그/main/Steam/Play0. 전체 회귀/전체 플레이/전체 검수 NOT_REQUESTED. 미해결 필수 검수 때문에 최종 판정 **PARTIAL**.
+
+## 2026-10-31 0179b / V133 공통 글자 확대·3단계 설정 / TARGETED_PASS
+
+[구현·검증·보존 인계](V133_FONT_0179b.md), [실효 px 분포·전체 노드·대사 의미 조사·비교 6장](../qa/FONT_SIZE_0179b.md). `codex/v133`, 시작 `a20fc6bf` / 제품·도구·QA `1f3e4c378efa0a1e8b3250077cab499daf9c1f55`. **1.3.3 준비 작업이며 제품 1.3.2/10302 유지**.
+
+보조 22px·본문/숫자/버튼 26px 이상, 보통/크게1.15×/아주크게1.3×와 Android 추가1.15×. HUD·카드·명령·화자 이름·툴팁·설정·도감·업적 글자를 키우고 영역/줄바꿈/스크롤·대비를 함께 조정했다. 대화 본문은 PC40/Android56px 이상으로 유지·확대했다. 설정 저장/재로드·적용·취소 통과. 실제 스토리 의미 변경0, 합성 0179 시험 대사 1항목(3언어)만 매뉴얼 의미로 복원.
+
+Windows1920×1080 **52,512**, 1280×720 **52,512**, 실제 Android2340×1080 **50,691**: 각각3언어×3단계, 넘침/겹침/실패0. 기존 대사배치342조건 **132,480/넘침0**, 0179 정산·업적·입력 **3,471 PASS**, Python9/9. 캡처6장 모두960px이하. 원격 최신성 미조회, 로컬 main=origin/main d0e9436f. 전체 게임 회귀/전체 플레이/별도 전체 검수 NOT_REQUESTED.
+
+기존0178b 미커밋 인계1개 보존·커밋 제외. 사용자 세이브·릴리스 폴더·다른 프로젝트 보존, S23 미연결·설치/입력0. 소유 Godot 직렬최대1/종료0 및 전용 AVD 종료, 기존ADB5039 유지. 로컬 영어 커밋만, push/태그/main/Steam/Play0. **다음: 헤드가 비교 화면을 제시하고 피드백을 모은다. 버전 인상/묶음 빌드/실기기는 별도 지시 이후.**
+
+---
+
+## 2026-10-31 0179 / V133 텍스트·정산 알림 — TARGETED_PASS
+
+[구현·검수·보존·다음 작업](V133_TEXT_POPUP_0179.md), [전수 텍스트 표·비교 캡처4장](../qa/TEXT_QA_0179.md). 사용자 지정 최신 `codex/v132-ux=8967e674`에서 `codex/v133`을 만들었다. 제품·도구·QA `f05fb477a6a4ba1998d519091c7ae8d6630fbfbf`. **1.3.3 준비 작업이며 제품 버전1.3.2/10302 유지**다.
+
+식량 등식을 창고 적용 전 `30+15−3=42`로 바로잡고 한도30·보관30·12버려짐을 ko/en/zh에서 분리 표시했다. 꾸밈 평가의 `/10`도 상한 표기로 명확히 했다. 대화 정산은 초상 사이 상단 버튼→탭 상세/초상·자동 재생 복원, 6초 접힘·큰 본문·금색 숫자·불투명 배경·입력 분리를 적용했다. 업적 알림은 대화/대상 선택 중 보류·가변 높이, 트레이는 끝 페이드·이동 화살표와 마지막 카드 도달을 확인했다.
+
+258파일54,320문자열·번역 키/토큰17,288·실제 수식180·Python9검사 PASS. 확정 기계 오류0, 문체/길이 등1,432위치는 사용자 판단 표에 남겼다(완전한 언어 교정 보증 아님). 대사·관련UI117,432검사/228조건 넘침0. Windows1280×720창·1920×1080전체화면 **각2,535 PASS**, 실제 Android OS2340×1080 **2,548 PASS·오류0**; 3언어×글자1.0/1.15·전체 업적 이름100개 포함. 캡처4장 최대960px, 직접 열람5/15장. QA가상기기 셰이더 캐시 헤더 오류4건은 그 전용 패키지 캐시만 보존·분리한 최종 재실행에서0건이다.
+
+S23 지정5039/시리얼은 미연결로 설치·입력·저장 접근0. 기존0178b 미커밋 인계1개를 보존·커밋 제외했고 Steam/Android 릴리스 폴더·사용자 저장·동급생 미수정. 소유 Godot 직렬1/종료0·전용 AVD 종료. 로컬 main=origin/main d0e9436f이나 원격 최신성 미조회. 영어 로컬 커밋만, push/태그/main/Steam/Play0. 전체 게임 회귀·전체 플레이·별도 전체 검수 NOT_REQUESTED. **다음: 헤드가 비교 화면과 문체 후보를 제시하고 피드백을 모은 뒤, 별도 1.3.3 묶음 빌드 지시를 받는다.**
+
+---
+
+## 2026-10-30 0178 PC/Steam 1.3.2 / PARTIAL · 로컬 패키지 생성 · 실제 EXE 검증 잔여
+
+[패키지·축소 회귀·보존·미완료 인계](V132_STEAM_READY_2026-10-30.md). 사용자21:21 결정으로 **PC/Steam1.3.2 먼저, Android 지인 피드백은 이후1.3.3**. `codex/v132-ux`, 시작 `88232b68`, 제품·도구 `9745067be8fa6f6d356052e74dfc474fcfd26d52`. PC/PE1.3.2/1.3.2.0, Android10302/1.3.2 유지. 3언어 공지·게임 내 안내와 PC 배경 클릭·우클릭 대상 취소·구 저장 반환형을 수정했다.
+
+쉬움/어려움 각130401 DAY3 각51검사, 보통130401 DAY30·후기881검사와 별도 재시작14검사 PASS. 보통 첫 시도28승·DAY28 일반 재도전1승·DAY29 무전투. 1.3.1 QA 저장6종42·마우스 UX282·대화 클릭16·재사용237·새 안내46·대화입력41검사 PASS, 3언어228조건/117432검사 넘침0. API100/스탯20·Python6검사 통과. 새 외부 `release/Steam-1.3.2-Ready` Content10파일·PCK5355·PE·공식DLL·ZIP975844073bytes/전엔트리 검증과 Content EXE headless 부팅 종료0·오류0. 기존 Steam/Android948파일·사용자 저장708파일 해시 동일.
+
+**전체 STATUS partial**: Computer Use 네이티브 pipe os error2·브라우저 host unavailable이 대체 연결·새 실행 세션·최종 재조회에서도 지속되어 **실제 EXE의1920×1080창/전체화면·1280×720 조작과 PC 크기 판정 NOT_RUN**. 자동 입력/부팅을 네이티브 검증으로 대체하지 않는다. 직접 이미지0/15, 최종 소유 Godot/게임0·다른 프로젝트 미조작. 영어 로컬 커밋만, push·태그·main·Steam 로그인/업로드/Steamworks0. 전체 회귀·전체 플레이·별도 전체 검수 NOT_REQUESTED. **다음: 연결 복구 후 동일 Content의 필수 실제 EXE 검증→인계 판정 갱신. Steam 조작은 사용자 몫. Android 피드백은1.3.3에서.**
+
+---
+
+## 2026-10-27 Android 0177 / TARGETED_PASS ? Play ?? ??? AAB ?? ??
+
+[??????S23 ?? ????? ?? ??](ANDROID_0177_INTERNAL_TEST_2026-10-27.md). `codex/v132-ux`, ?? `8d78efe9`, ????? `521624235a59bf5bc02148a908885d190e219304`. Android? **1.3.2/10302**, PC/Steam ???Steam-1.3.1-Ready??? ??/???/?? ??. ??0173b PS1/DPAPI ??? ? release AAB? ????. ?? `release/Android-1.3.2-Test/mawangcastle-1.3.2-10302-release.aab` **416,901,346 bytes**, SHA256 `da43fa9949a4e28595d83c0dfb6228e2e51e44e817929e077a515a7f8e922fec`. ??? `cc29af5c?6aa232fc`?0173b? ??. jarsigner?bundletool validate?apksigner7??CRC/manifest PASS, S23 ?? ?? ?? ???? **414,643,687 bytes**. ??6/6???749????? ?? ko/en/zh-CN ?162/307/100? PASS. ?? ??? ??????Evidence ??.
+
+**STATUS success / ?? ?? TARGETED_PASS**. ?? ?? ???, push????main?Play ??/?????? ??0. ?? Godot ??1/??0, ?? ?? ?? ??; ??? Godot ???. ?? ??? ???, ?? ??/???/?? ?? NOT_REQUESTED. **??: ???? Play ?? ???? ???? ? S23?? ? ?? ?? Play ????? ?? ???? UI? ????.** ?? ? ?? ??? Play ??? ?? ???? ???. ??0176c ?? ???? ?? ?? debug ?? ??? ????, ?? AAB ??? ??? ?? ??? ???? ???.
+
+---
+
+## 2026-10-26~27 V132 UX-3 0176c / PARTIAL · S23 설치 서명 불일치
+
+[명령 알림 언어 수정·빌드·S23 인계](V132_UX_0176c_2026-10-26.md). `codex/v132-ux`, 기준 `9bac0564`, 제품 커밋 `207367d7ec85526d2b906b619358e0ede373ddd3`. 알림4종×3언어 고정 키와 언어 변경 신호로 중국어 잔류를 수정했다. 수정 전 언어 전환24실패 재현, 최종 실제 Windows EXE286·Windows 모바일 입력303검사 PASS, 신규237문자열 혼입0·3언어 넘침0. 일반 debug APK·EXE/PCK·QA/0172h 성능 측정 빌드는 `tmp/v132_ux_c/`에 생성했고 일반 APK 서명/CRC/QA 제외·519파일 양 플랫폼 소스 대조와 일반 EXE 부팅을 통과했다.
+
+S23 SM-S918N/API36은 `adb -P 5039 -s R3CW10TRNGK`만 사용한 1분 간격 대기60회/3543초(59분3초) 뒤 연결됐다. 홈/알림창이 전면이라 입력하지 않았다. 지정 게임의 기존1.3.1/10301 APK만 읽기 전용으로 가져와 서명을 비교했고 기존 `e38eda47…` 대 새 debug `f774ce90…` 불일치를 확인했다. 데이터 보존과 서명 불일치 중단 지시를 사전 적용해 **install-r 시도·삭제·기기 입력·저장 변경0**으로 중단했다. 실제 설치 실패를 실행한 결과가 아니다. 기존 배포용 앱은 run-as 접근 불가여서 사용자 저장 해시도 미측정이다.
+
+**전체 STATUS partial / 코드·PC 표적 검사 TARGETED_PASS**. S23 흐름·dp/mm·오터치·회귀·실기기 screencap5장·600초 FPS/발열·새 일반 APK 설치·타이틀 종료는 NOT_RUN이다. 기존 설치와 현재 화면을 보존했고 Godot/게임/대기 자식 프로세스0, 기존 adb5039 PID18376 유지. 영어 로컬 커밋만, push·태그·main·원격 변경0. 전체 회귀/전체 캠페인/별도 전체 검수 NOT_REQUESTED. **다음: 헤드가 기존 설치와 같은 서명으로 업데이트할 수 있는 검증 경로를 결정한다.** 삭제/재서명/스토어 작업으로 우회하지 않는다. 아래0176b 기록은 이전 완료 범위이며 S23 검증으로 해석하지 않는다.
+
+---
+
+## 2026-10-26 V132 UX-2 0176b·0176b2 / TARGETED_PASS · 요청 범위 완료
+
+[명령 4개·단계 UX 보완·실제 에뮬레이터·빌드·제한 인계](V132_UX_0176b_2026-10-26.md). 20:12 사용자 승인, 연결 오류로 중단된 미커밋14파일과 `tmp/v132_ux_b/`를 그대로 재개했다. `codex/v132-ux`, 기준 `d9d93058`, 최종 구현·검증 `7c97406f4808a9b32d9103b75226d2472f7905f4`. 모여/공격/지켜/후퇴의 상시 이름·설명·200×160(모바일×1.2) 명령, 차분한 금색·대상/즉시 표식, 대상 배너·지도 강조·취소·실제 Android Back, 6초 원형 타이머·지도 표식·알림·속도 분리 완료. CTA·단계 강조·지도 카메라·전체 배경·큰 고스트/배치 칸 보완. lure_retreat는 UI만 제거하고 내부 호환 유지, 동적 회복 둥지 후퇴 수정. Android 소개3언어 시설 가동 문구 제거·Steam 수정 제안만 작성.
+
+실제 Windows EXE **139 PASS**, 전용 Android OS **144 PASS**, 양쪽 건설→배치→전투/네 명령·취소→정산→저장·재로드, 3언어 넘침0. 구 저장 사본30검사 재사용·원본6개/사본6개 초기 해시 보존, Python4검사·diff/문법 통과. Windows5장960×540·Android 실제2340×1080의 사본3장960×443. 일반 EXE/PCK·debug APK **471,262,207bytes** export/서명/CRC/부팅 정상, 양 플랫폼 런타임458파일 소스 일치·자동QA 제거. 산출물 `tmp/v132_ux_b/MawangCastle-UX0176b.exe`·동명PCK·동명APK, `Run_UX0176b.cmd`로 격리 실행.
+
+**STATUS success / 요청 범위 TARGETED_PASS**. 공개1.3.1/10301 유지, 영어 로컬 커밋만. push/fetch/PR/태그/main/Steam/Play/사용자 저장 변경0. 기존 main/origin/main은 d0e9436f로 일치하지만 원격 최신성 미조회. 작업 소유 Godot/게임/전용 AVD5582/adb5047 최종0, 기존 adb5039 PID18376 보존. **S23·실기기FPS는 사용자 지시로 다음 작업**, 전체 회귀·전체 캠페인·별도 전체 검수 NOT_REQUESTED. 외부 Store의 기존 Privacy EN/KO checksum2건은 별도 잔여이며 전체 Store package PASS가 아니다. 다음은 사용자 확인 후 지정한 S23 작업이며 임의 배포하지 않는다. 아래0176의 Android OS 미검증 제한은 이번 에뮬레이터 증거로 해소됐고 실기기 제한은 유지한다.
+
+---
+
+## 2026-10-26 V132 UX-1 0176 / PARTIAL · Android OS 검증 잔여
+
+[단계 CTA·공통 카드 트레이·빌드·예상도 비교·제한](V132_UX_0176_2026-10-26.md). 사용자10/26 12:51 승인. `codex/v131-android2=518b3e86`에서 새 `codex/v132-ux`, 최종 코드/도구 `5acab02d1bf96929f8191156e7f09a6d505fdae6` (게임 코드62ed8a9a). 우하단 단계·큰 CTA, 양 플랫폼 큰 카드/가로 관성·스냅/탭·드래그 배치, 위 고스트·유효 칸, 상단 우측 미니맵·안전 영역·튜토리얼 연결. 기존 GPT UI·NEXON Maplestory, 새 이미지/스토리/밸런스/저장 형식 변경0.
+
+실제 QA EXE PC84·모바일 입력96, DAY1→DAY2 특화/전투/저장, 변경 UI3언어 넘침0·사본v1~v6 30검사 PASS. 일반 EXE/PCK와 debug APK471,249,493bytes(arm64+x86_64/target36/서명·CRC정상), 정규화263스크립트 일치·원본6저장 해시 보존. Windows4장+모바일 **미리보기**3장960px, 직접12/15장. **Android OS 에뮬레이터 실행/캡처 NOT_RUN**: adb모든호출 실기기시리얼 제한의 예외 미응답. S23미연결/FPS NOT_TESTED. 전체 회귀/전체 캠페인/별도 전체 검수 NOT_REQUESTED. **STATUS partial / 최종 종료1**, 전체 PASS 아님.
+
+산출물 `tmp/v132_ux/MawangCastle-UX0176.exe`·동명PCK·동명APK. 로컬 영어 커밋만, push/PR/태그/main/Steam Ready/PC브랜치/동급생/기존 에뮬레이터 변경0, 최종 작업소유 Godot0. 다음은 헤드의 전용 에뮬레이터 adb시리얼 예외 결정→실제 Android 검증; 폰 연결 시에만 S23 확인. 기존 아래 기록은 역사 자료로 보존한다.
+
+---
+
+## 2026-10-24 Android 0173b release AAB / TARGETED_PASS · 사용자 확인 대기
+
+[설치·서명·용량·Play 업로드 안내 인계](ANDROID_0173b_AAB_2026-10-24.md). `codex/v131-android2`, 시작 `a05a1a59`, 구현·검증 `8a4ac27fa16bff1d02b2ba3b3b3746b21d9e9445`. 사용자10/24 00:51 승인과0173b 명세로 NDK29.0.14206865·SDK 라이선스·공식 bundletool1.18.3 설치를 완료했다. 사용자 입력용 새 콘솔만 띄우고 입력하지 않았다. 키/DPAPI 존재 여부를5분 간격으로 확인해10분째 준비 완료, 비밀번호는 기존 DPAPI→메모리 경로만 사용했다. 키 복사·이동·삭제·재생성0.
+
+0172h 최종 게임 코드를 유지해 `1.3.1/10301`, min24/target36·arm64 AAB를 Gradle로 빌드하고 업로드 키로 서명했다. 최종 `release/Android-1.3.1-Store/AAB/mawangcastle-1.3.1-release.aab` **416,879,070bytes**, SHA256 `1a434b1fa737528298af2ef20b44a064da6d598c258c6d957795190f1107e48e`. 업로드 인증서 SHA256 `cc29af5c2a59b1eec1da2e031d6ea4ed20c4ca33e001dfea48aa61296aa232fc`. jarsigner·bundletool validate·분할 APK7개 apksigner·CRC/manifest 검증 PASS. 대표420dpi→xxhdpi/API36/arm64/한·영·중 기준 다운로드 **base26,702,164 / 자산팩387,920,942 / 전체414,623,106bytes**, base ZIP압축26,662,565bytes. base500MB 미만·기존 install-time 자산팩 유지.
+
+실제 bundletool CLI가 지원하지 않는 `env:` 인자를 공식 Java API의 메모리 비밀번호 공급 방식으로 수정하고 자산팩 값의 base 중복 계산을 교정했다. 관련6검사·Java/PS1·등록 자료 checksum PASS. 외부 AAB START_HERE에 최종 로그·지문·Play 내부 테스트 순서·짧은 재서명 명령을 정리했다. S23은 지정5039/serial 전후 미연결로 설치/타이틀 SKIPPED. 소유 Godot 최대1/종료0, 기존ADB 서버2개 유지·다른 작업 미조작. 영어 로컬 커밋만, push·태그·main·Play 로그인/업로드0. 전체 회귀/플레이/별도 검수 NOT_REQUESTED, **host exit0. 다음: 사용자 확인 대기.**
+
+---
+
+## 2026-10-23~24 Android 0174 Play 등록 자료 / TARGETED_PASS · 사용자 확인 대기
+
+[문구·그래픽·양식·방침·검증 인계](ANDROID_0174_STORE_2026-10-23.md). `codex/v131-android2`, 시작 `88a2f1aa`, 자료·검증 `535e6516b2a07cfabf4a3637c519d55984fa924b`. 사용자 지시로0173 PARTIAL과 독립적으로 진행했다. 외부 `release/Android-1.3.1-Store/START_HERE_KO.md`에 입력 순서를 정리했다. 한국어·영어·중국어 이름/짧은/상세 설명은 각17/57/834,28/79/1644,8/38/527자로 제한 통과. 아이콘512²·피처1024×500은 기존 그림 기반 GPT image_gen2호출, 폰한/영각6장·태블릿2장은 전용API36 에뮬레이터의 실제 게임 화면이다. 폰2340×1080 원본→좌우 여백만 잘라1920×1080 등록용, 태블릿2560×1600 원본 유지. 생성 원본·프롬프트·미채택 후보도 외부 폴더에 보존했다.
+
+기존 최종APK 권한0·백업false 및 통신·SDK·로컬 저장 조사로 데이터 보안 **수집/공유 없음 초안**, 판타지 폭력·약한 욕설을 반영한 IARC·대상13세 이상 제안·광고 없음·한/영 방침 초안을 작성했다. 이름/진행/설정/업적/첫 플레이 관찰의 기기 저장을 명시했다. **운영자·이메일·시행일·문의 보관 기준·방침 URL과 앱내 연결·최종 등급/연령은 사용자 확인 필요**, 중국어 그래픽은 기본 한국어 세트 사용 초안이다.0173의NDK/bundletool/AAB 미생성 차단은 유지한다.
+
+등록 PNG16개 규격·장수·알파/용량·화면비·원본 크롭 픽셀·73개 체크섬 검증 PASS/exit0, validator 구문 PASS. 촬영 fixture의 날짜 갱신/영어 번역 경로를 교정해 해당7장을 재촬영했고 제품 코드 변경0. 최종 영어 대화는 제품 표시 문자열·OCR 일치, 런타임 오류0. 직접 이미지15/15장·모두960px 이하. 소유 Godot/에뮬레이터0, 다른 작업 Godot2개 미조작·기존ADB5039/PID22412 유지·폰/삭제/서버 재시작0. 자료·도구/인계만 영어 로컬 커밋, 캡처/빌드 Git 미포함. push·태그·main·Steam·STOVE·Play 로그인/입력/제출0. 전체 회귀·전체 플레이·별도 전체 검수 NOT_REQUESTED. **다음: 사용자 확인 대기. 이번 완료는 등록 자료 제작 범위이며 공개/심사/AAB 완료가 아니다.**
+
+---
+
+## 2026-10-23 Android 0173 AAB·내부 테스트 준비 / PARTIAL · 사용자 확인 대기
+
+[도구·차단 근거·재개 명령·사용자 체크리스트](ANDROID_0173_AAB_2026-10-23.md). `codex/v131-android2`, 시작 `ce902e97`, 구현/검증 `e55056199a0990658a1fe3c44db8c14db27bd80a`. 0172h 최종 TARGETED_PASS/exit0 확인 후 사용자 지시로 진행했다. Android 프리셋을 Gradle/AAB·min24/target36·arm64·1.3.1/10301로 준비하고 업로드 키 경로/별칭만 설정했다. `_orchestra/ANDROID_서명키_만들기.bat`와 PS1 사본은 작성만 했으며 **미실행/키 생성0**. 사용자 숨김 입력·RSA4096/10000일·기존 파일 보호·DPAPI 저장·인증서 지문/백업 안내를 준비했다.
+
+빌드 스크립트는 무서명 export 뒤 DPAPI 비밀번호를 환경변수로만 전달해 jarsigner 서명·bundletool 분할/다운로드 크기·APK apksigner 확인으로 이어진다. **실제 선행 검사는 NDK29.0.14206865 부재로 exit3**. SDK/NDK 설치·라이선스 동의0, 독립 bundletool-all JAR도 준비 필요. **현재 AAB/분할 APK 미생성·서명 미실행·base500MB/다운로드 크기 미판정**이며 도구 구문/단위 통과를 AAB 성공으로 해석하지 않는다. 설치 템플릿의 install-time pack 구성은 확인했다. 신규 검사6/6·기존3+1 PASS, PS 구문·외부 사본 일치·인자 왕복 PASS. 이번 Godot 실행0/작업 소유 최종0·기존 debug 키2개 해시 불변. 영어 로컬 커밋만, push/태그/main/Play/다른 작업/ADB 조작0. **다음: 사용자 확인 대기. 사용자의 NDK/bundletool 준비 뒤 시험 AAB 실측, 사용자 키 생성/백업 뒤 release, Console 조작은 전부 사용자 몫.**
+
+---
+
+## 2026-10-23 Android 0172h 최적화·깜빡임·대화 터치 / TARGETED_PASS
+
+[최종 원인·실기기·APK·검증 인계](ANDROID_0172h_OPT_2026-10-23.md). `codex/v131-android2`, 제품/검수 `0c091d82ad653e467c3f7270a41d9e74c585f655`. S23 Ultra DAY1 **59.97FPS**, DAY27 **60.03FPS**, 활성600초 **57.77FPS/p95 23.88ms**, 이후30초 **53.28FPS/p95 28.33ms**, 두 지속 구간50FPS 이상. 기존0172f는10분50.22/이후34.75였다. 정리39회 노드/CanvasLayer/GPU 증가0·효과/Tween/전투루트0. 부하 온도36.3→39.2°C/열0→1.
+
+모바일 중단 풀/라벨/루트와 정상/중단 컷인 계층 정리, 셰이더 실제 알파·프레임 동기화·중복 uniform 생략·효과16개 제한, HP 외곽선 계산·배치30Hz를 적용했다. 자원 누적 제거만으로49.44/이후38.46FPS였던 실패 후보를 보존하고 CPU 계산 절감 뒤600초를 다시 통과했다. 최종20초 1177프레임/26368표본에서 불일치·플래시·숨김·알파0·누락 전부0, GPU 알파5709 유지. FPS와 깜빡임 원인을 구분했다.
+
+실제 Android OS 탭·버튼/홀드/드래그 분리·공통 여백·툴팁·정상 결과·셰이더 캐시 **28/28 PASS**, 글자1.35배·한/영/중+최장149문자 대표4장 확인. Windows 최종 EXE 기본Vulkan 대화·전투·8검사 PASS/오류0. 일반 debug APK **471,241,122bytes**, `tmp/android_0172h/mawangcastle-1.3.1-0172h-debug.apk`; arm64/CRC·측정 코드 제외·install-r 복구·실제 타이틀 확인 뒤 종료 완료. 사용자 캠페인6/설정/업적2/배치, 총10파일 해시 불변. 직접 열람15/15장·모두960px 이하, 소유 Godot/EXE/기기 앱0. 원본 자산·PC 브랜치·Steam Ready·main·태그·push·다른 작업·ADB 서버 변경0. 영어 로컬 커밋만; 전체 회귀/별도 검수 에이전트 NOT_REQUESTED. **다음: 사용자 실사용 확인. 0173 자동 시작 없음.**
+
+---
+
+## 2026-10-23 Android 0172f S23 Ultra 실기기 / TARGETED_PASS · 사용자 확인 대기
+
+[실기기 성능·메모리·발열·화면 인계](ANDROID_0172b_DEVICE_2026-10-23.md). `codex/v131-android2`, 제품 기준 `e23a871ca7b93b6335e16a6161afa4fd19a207d3`. 5043의 unauthorized 기기가 인증 뒤5039에서 나타나, 이후 전부 `-P 5039 -s R3CW10TRNGK`로 측정했다. adb 서버 종료·재시작0. S23 Ultra 국내형 SM-S918N / Android16 / SM8550 / MemTotal10.79GiB / 설정1080×2316·120Hz, 앱 상한60FPS다.
+
+DAY1 **60.07FPS / p95 21.11ms**, 초기 DAY27급 **59.09FPS / p95 20.78ms**, 각 활성30초 이상. 초기만 보면「성능 작업 불필요」지만 DAY27급 반복 부하 활성600.029초 후 **34.75FPS / p95 40.37ms(-41.18%)**로, **지속 부하 기준 최종 권고는「가벼운 최적화 권장」**다. 배터리 설치 전29.1°C→부하 시작31.9°C→종료37.3°C, OS 열 상태0→1. 그리기 호출1490→2083·PSS1940.98→2215.23MiB도 늘어 발열과 반복 fixture 누적의 원인 분리가 필요하다. 단일 웨이브10분이 아닌 반복 전투의 활성 프레임 누적이며 재진입은 FPS에서 제외했다. 일반 APK 첫 Activity 시작1.121초와 probe 타이틀 준비6.172초를 구분했다. 메모리·홈 복귀·gfxinfo·4장 캡처는 인계에 기록했다.
+
+타이틀·배치·DAY27 핀치 확대·길게 누르기 설명 **4장 직접 확인/960×448**, tooltip 실제 표시. 전면 조회 첫 실패는 Android16 조회 대체로 해결하고 최종 exit0. 기존 arm64 APK 재사용·Godot 실행0/소유0, 일반 APK 복구 설치·앱 종료 완료. 원본 자산·PC·Steam Ready·다른 앱/설정/파일·서명키·Play·main·태그·원격 변경0, uninstall/데이터 초기화0. 대상 인계2개만 영어 로컬 커밋. 전체 회귀/전체 플레이/별도 검수 에이전트 NOT_REQUESTED. **사용자 확인 대기. 0173 자동 시작 없음.**
+
+---
+
+## 2026-10-23 Android 0172 성능·용량 / TARGETED_PASS · 사용자 확인 대기
+
+[구현·전후 상위20·API36 성능·화질·제한 인계](ANDROID_0172_PERF_2026-10-23.md). 사용자10/23 09:53 「진행해」 승인으로 `codex/v131-android2`의0171 최종 `6367139f` 이후 진행했다. 구현/표적 검증 `0aa5fdc099983f802c002f4b180b0f369162fbf4`. 고정173개를 실제 목록 계산(현재201개)으로 바꾸고 산출물/README를1.3.1로 갱신했다. Android 사본에서만 큰 지도10개 ETC2, PNG796개 손실 압축 및 일러스트/타이틀 긴 변1280을 적용했다. 자산 추가 제외0·텍스처2110개 보존·원본/PC 설정8342파일 해시 불변이다.
+
+일반 debug APK `tmp/android_0172/mawangcastle-1.3.1-0172-after_debug.apk` **471,237,026bytes(449.41MiB)**, 기존824,447,344bytes 대비 **42.84% 감소/500MB 이하**. 서명·CRC·16KB ZIP 정렬·일반 부팅 PASS. 기존 모바일 unittest3/3 및 Android 프로필 검사 PASS. 두 probe의 코드·데이터·씬744항목 동일, 일반 APK741항목 동일. API36 2340×1080/420dpi의 DAY1 평균32.57→33.86FPS, DAY27급19.72→20.73FPS·VRAM1562.05→1468.37MiB. **첫 타이틀 준비7.782→8.013초, DAY27 PSS424.01→430.37MiB로 로딩/PSS는 줄지 않았고 60FPS 달성도 아니다.** 독립 일일 편성 비교이며 캠페인 정상 진행/실기기 성능 검증으로 세지 않는다.
+
+지도·전투·대화 초상·타이틀4쌍 직접 비교에서960px 기준 눈에 띄는 텍스처 열화 미발견. 일반 APK 실제 타이틀 포함 직접 열람9/15장/모두960px 이하. OGG131개/73.64MB·96~224kbps 점검, 재인코딩0. **초기 소유 Godot2개 중첩1회는 인계에 명시했고 신규 소유 엔진만 종료·빌드 잠금 추가 후 직렬화했다.** 최종 소유 Godot/앱/에뮬레이터0, 동급생 작업 간섭0·Computer Use0. 원본 사용자 세이브·PC 브랜치·Steam Ready·release 키·Play·원격 Git 변경0. 전체 회귀/전체 플레이/검수 에이전트 NOT_REQUESTED, 실기기/AAB/새 Windows export 미실행. **다음: 사용자 확인 대기. 0173 자동 시작 없음.** 아래는 이전 세션 기록이다.
+
+---
+
+## 2026-10-23 Android 0171 터치·화면 비율 / TARGETED_PASS · 사용자 확인 대기
+
+[구현·검증·APK·캡처·제한 인계](ANDROID_0171_TOUCH_2026-10-23.md). 사용자10/23 06:42 「진행해」 승인으로 `codex/v131-android2`의 `06c0658a` 이후 구현했다. 제품/표적 검증 `32bc237374fd1f12361d03b74615d9c6aae7db59`. Android/mobile_touch_ui에 두 손가락 확대·축소/이동, 0.45초 누르기 설명, 48dp 판정·간격, 안전 영역, 배치 취소/입구 방향 회전/확정, 명령 취소·뒤로가기를 연결했다. 4:3 가로 입력 차단과 모바일 TextureButton 효과음 오류도 수정했다.
+
+API36 2340×1080·2400×1080·2560×1600·2048×1536 각43개/총172개 PASS, 3언어 1.35배 측정 미달/세로 넘침0. 일반 APK 새 게임→DAY1 배치→전투의 실제 OS 두 포인터102개, 길게 누르기, 홈/복귀/뒤로가기, 안전 체크포인트 보존·게임 오류0. Windows 실제 EXE/Vulkan25개·관전 카메라 PC66/모바일69개 PASS. 기존 컷씬 on Tween 오류1개는 시작점에서도 재현돼 별도 인계했고 PC 코드는 보존했다.
+
+일반 debug APK `tmp/android_0171/mawangcastle-1.3.1-0171-android_debug.apk` 824,447,344bytes, arm64+x86_64/API36/debug 서명·CRC·제외 경로 PASS. `tmp/android_0171/evidence/` 캡처7장. 직접 열람15장/긴 변960px 이하. 전용 AVD의 해상도·밀도4구성이며 실기기는 미검증이다. 기존173/201 계약과 성능/AAB/서명/스토어 준비는 후속 범위다.
+
+영어 로컬 커밋만, push/태그/main/PC브랜치/Steam Ready/원본 사용자 세이브 변경0. 소유 Godot/EXE/Android 게임0, 전용 에뮬레이터만 종료. 동급생 작업 간섭0·Computer Use0. 전체 회귀/전체 플레이/검수 에이전트 NOT_REQUESTED. **다음: 사용자 확인 대기. 0172 자동 시작 없음.**
+
+---
+
+## 2026-10-22 Android 0170 현황 점검 / PARTIAL · 사용자 확인 대기
+
+[환경·키·APK/PCK·출시 점검표·0171~0174 추정](ANDROID_0170_STATUS_2026-10-22.md). 최신 `codex/v131`의 `61045eaf`에서 별도 `codex/v131-android2` 작업트리를 만들었다. **사용자10/22 10:13: 보통 DAY27 실패 시드 수용·추가 밸런스 조정 없음, Steam-1.3.1-Ready 완성본 수정 금지.** 이번 Android 조사에서는 패키지/제품을 변경하지 않았다.
+
+임시 사본 debug APK **796,266,544 bytes(759.38MiB)**, 비교 PCK **780,126,072 bytes(743.99MiB)** 생성 성공. API36/min24/arm64/debug 서명·CRC·ELF64/16KB 정렬·제외 경로 검사 통과. 기존 도구의 고정173개와 현재201개가 달라 모바일 unittest **2PASS/1FAIL**; 사본 빌드 프로세스에서만 실제201개를 적용했고 제품/테스트 수정0. SDK 라이선스 조회7/8 미수락·동의0, release keystore 미발견(새로 만들어야 함·사용자 결정), 기존 debug 키 위치/해시 보존. 과거 AAB는 무서명이며 install-time asset pack 구성 확인. 현재 AAB/실기기/화면비·터치·성능은 미검증이며 과거0063/0065 증거와 구분한다.
+
+0171~0174 초기7~13작업일 및 계정/등록비/키/테스트/스토어 사용자 항목을 인계했다. 코드/자산/저장/Steam 변경0, 설치·로그인·업로드·제출·push·태그·main0. Godot 직렬1/최종0, 직접 이미지0/15, Computer Use0·동급생 작업 간섭0. 실제 실패를 보존해 **PARTIAL/종료1**. **다음: 사용자 확인 대기. 0171 자동 시작 금지.** 아래는 이전 세션 기록이다.
+
+---
+
+## 2026-10-22 V131 출시 점검·Steam 0137 / PARTIAL · 로컬 패키지 준비 · 사용자 확인 대기
+
+[최종 인계·실행 범위·제한](V131_STEAM_READY_2026-10-20.md). `codex/v131`, 세션기준`70dddaaa`, 제품/준비 도구`372522a052d04ba8dedf5ceac1b9b1b1cd2f98ca`. 버전1.3.1/PE1.3.1.0과3언어 패치노트·게임 내 안내를 갱신했다. 새 `release/Steam-1.3.1-Ready`의Content10파일·PCK5346항목·manifest·VerifyContent·Desc·Upload_1.3.1.cmd·안내·ZIP을 생성/대조했다. Steam 실행·로그인·업로드·Steamworks0, 기존Steam-1.3.0-Ready수정0.
+
+3난이도 각130401의30일·DAY29무전투·후기 저장/별도 재시작은 모두통과(쉬움843+14/보통881+14/어려움914+14, 일반재도전0/1/2회). 직접 회귀·en/zh228조건 넘침0·로컬 API100/스탯20 통과. **0121c 보통3시드도 실행했으나130403이DAY27에서첫시도·일반재도전모두패배했다(799검사중완주실패1·exit1). 합계5회차시도중4완주·147일관측·143전투일·DAY29무전투4건·후기별도재시작56검사/동일대조통과. 실패시드DAY28~30·후기는미도달.**
+
+실제Content EXE 기본Vulkan/Forward+에서 Computer Use로 새게임·보통선택→DAY1승리→성장선택/확인→DAY2특화팝업·Pudding특화→전투→전체화면1920×1080→수동저장→저장하고종료0 확인. v6DAY2/dialogue·normal·slime_gate_keeper·fullscreen설정 보존, 원본 사용자 저장 수정0. 직접열람15장/모두960px 이하, 추가관찰은OCR만. 오류0/기존guardian경고1, EXE창종료0개. 새export는오류0/UID재생성경고137, 새메타145개정리·기존surface UID보존.
+
+보통0135곡선11/27 PARTIAL·G01출시저장출처·G02실계정업적 미검증은 유지한다. 과거1.3.0 원문/해시 검증기36건FAIL을 현행 데이터의 분기/넘침 통과와 구분한다. 원격최신성미확정·영어로컬커밋만·push/태그/main0. **최종: 회귀 실행·실제EXE·로컬패키지 증빙을 보존하되 전체 판정 PARTIAL과 비0 종료를 유지한다. 정책 검사 결과·최종 문서HEAD·소유Godot/EXE0은 패키지 Evidence/final-head-checks.json 참조. 다음: 사용자 확인 대기. 공개 배포·다른 작업 자동 시작 금지.**
+
+---
+
+## 2026-10-22 V131 난이도 0136 / TARGETED_PASS · 사용자 확인 대기
+
+[최종 인계](V131_DIFFICULTY_2026-10-20.md). 제품·검증 `4533fc838e429e8de29094fb276f9054bd354b4d`, 브랜치 `codex/v131`. 쉬움1차10/10 무재도전·최종/승리전투최저HP100% 보존. 어려움1차1/10·재도전8/10에서 한 차례만 조정해 **2차 무재도전4/10·재도전7/10**으로 목표 충족(8,948검사 실패0). 마지막 중단 시드는 DAY24 RNG 복원으로 이어가 기존 측정을 반복하지 않았다. 보통0135의9/10·무재도전4/10·곡선11/27 PARTIAL과 보호26파일·중립배율6개를 그대로 유지한다.
+
+최종 실제3언어/글자1.5배 포함 직접597·업적2682/긍정300·구v1~v6저장48·웨이브177·0121b228조건 넘침0·HP계산6검사 통과. Windows release EXE export 후 Computer Use로 어려움 선택→DAY1 승리→저장/정상종료→재시작/이어하기→설정 `난이도 · 어려움` 확인, 필수900×506캡처3장과 대응JSON 보관. 두 실행 오류0/종료0·작업Godot최종0. 직접 이미지 누적15장 한도, 실제 사용자 프로필9파일 해시 불변. 생성 메타데이터143개만 정리하고 원래surface UID는 보존했다. 정책 `-BaseRef main` PASS(2,916파일·121커밋). 영어 로컬 커밋만, push/태그/main/Steam/보호 출시 폴더 변경0. 전체 검수 NOT_REQUESTED. **다음: 사용자 확인 대기. 0137 자동 진행 금지.**
+
+---
+
+### 과거 체크포인트 — 아래 난이도 진행 기록은 위 최종 결과로 대체됨
+
+## 2026-10-21 V131 난이도 0136 / 진행 중 · 사용자 확인 대기
+
+쉬움1차10/10 무재도전 완주·최종/승리전투최저HP100%·DAY29무전투10/10으로 목표PASS. 어려움1차10시드 실행 중이며 전체0136 완료 판정은 아직 보류한다.
+
+재부팅 후 재개: 기존 완료4시드 보존·5번째DAY23 정확RNG복구·6번째새게임완주, 쉬움6/10 무재도전·최종HP100%. 시드별 엔진 종료로 자원 누적을 제한한다. 다음회차고정·설정표시·한줄설명 보완 후 직접597·업적2682/긍정300·구저장48·웨이브·0121b228조건 넘침0 통과. 남은 쉬움4/어려움10과 최종EXE3장·정책·최종커밋은 진행 중이다. 아래 초기 체크포인트와 역사적 실패는 보존한다.
+
+[진행 인계](V131_DIFFICULTY_2026-10-20.md). 중앙 배율·새 게임 선택·설정/일시정지 표시·v1~v6 저장 호환·3언어 구현. 직접381·구세이브48·업적1698·0121b228조건 넘침0 통과. 표시 보완 후 직접 검사 재실행 필요. 1차10시드×쉬움/어려움 측정 중이며 미판정이다. 실제 EXE는 난이도 화면/이름 입력까지 확인했고 Computer Use 시간 초과로 DAY1 전투·저장·재시작 미완료다. 보통0135 미달 상태는 보존한다. 구현 체크포인트 `d9400471`, 최종 완료/PASS가 아니다. push/main/태그/Steam/사용자 세이브/보호 출시 폴더 변경0. 진행 중 Godot1개, 종료 전0개 확인 필요. **사용자 확인 대기.**
+
+---
+
+## 2026-10-21 V131 보통 밸런스 0135 / PARTIAL · 사용자 확인 대기
+
+[인계](V131_BALANCE_BASE_2026-10-20.md), [증거JSON](V131_BALANCE_BASE_EVIDENCE_2026-10-21.json), [변경25경로](V131_BALANCE_BASE_FILES_2026-10-21.txt).
+
+두 조정 라운드 완료. 재제작54종·1.4배 유닛·최종 타격감 기준 새 게임10시드에서 **완주9/10(무재도전4/10), 곡선11/27로 목표24일 미달**이다. DAY30 추천8/9·HP82.69%=집중8/9·HP82.69%, 전열/최종선 몰아넣기0/9다. DAY30 목표60~80%·HP35~55%보다 쉬우므로 보통 기준은 미확정이다.
+
+정산 전HP/당일 순피해 분리, 퐁당 판정 구분(18전투 실제 무응답/몸체 관통0), DAY30 합법 추천, 0136용1배 불변 배율 접점을 적용했다. 저장·B01 두 시드·명령24전투·교전18전투 및 실제EXE 조작을 확인했다. 실제EXE는 승패/HP/148.45초가 같으나 스킬66 대67 차이를 남겼다. 코드 SHA `72a22d55fd4e7119dc5bf6f9fdd8b7b5e206559a` 이후 인계 문서만 변경한다.
+
+저장소 정책 `-BaseRef main` PASS/exit0(06a4c895 기준2,891파일·116커밋). 이는 밸런스 목표 FAIL을 대체하지 않는다. 한글 인코딩은 인계 문서만 UTF-8로 수정했다.
+
+**NEXT: 추가 조정 또는 목표 변경을 헤드가 결정. 사용자 확인 대기. 0136/0137 자동 시작 보류. 전체 PARTIAL/최종 목표 판정exit1.** 로컬 커밋만 사용했고 push/Steam/main/태그/사용자 세이브/보호 출시 폴더 변경0. DAY29 전투없음, 보호 데이터·글꼴24파일 불변, 종료 Godot/EXE0개. 별도 전체 검수는NOT_REQUESTED.
+
+---
+
+## 2026-10-21 V131 타격감 단계5 최종 / 사용자 확인 대기
+
+[최종 인계](V131_COMBAT_FEEL_FINAL_2026-10-20.md), [0135 수치·순서 전달 JSON](V131_COMBAT_FEEL_FINAL_EVIDENCE_2026-10-21.json).
+효과 우선순위/공간·동시 상한,180ms 같은 종류 숫자 묶기,3언어 타격 효과 강도(끄기/보통/강하게)·접근성 우선·설정 복원/취소를 적용했다. 그림/음원/수치/쿨다운 변경0. 같은 DAY30 C 단계5 전후173.3500초·HP845·승리·14개 down 목록/시각/순서 동일. 제품·도구 SHA `584b395c52b258bf86683a75d4562d1c433ddee3` 이후 인계 문서만 변경한다.
+직접·관련1721 PASS, 최종 import 오류/경고0. 실제 EXE DAY27 D/C·DAY30 D/C에서 전체 추적과 같은 최대 적11/10/11/8을 측정했다. 기본 Vulkan DAY30 C60.029/D59.997FPS, p95 17.628/17.055ms. DAY30 D 동기화 해제144.370FPS/p95 11.166ms로 처리 여유 확인.0134 DAY27 문서59.89FPS/p95 36.96ms는 다른 조건/원시 부재를 명시했다.
+같은 DAY30 C 튜닝 전→후 효과26→10·숫자18→13·번쩍임5→4·몸 중심 효과 사각형 최대16→4층.1.3.0 f048a2b2 대비 일반/대규모 GIF2개는 `tmp/v131_feel/final/`에 있다. 실제 EXE 설정 목록·강하게 미리보기·취소 복귀 확인, 직접 이미지10장/960px 이하. 자연 C30 외 D/27일은 QA 부하 장면이며 밸런스 성적으로 쓰지 않는다.
+정책 main 기준 PASS/exit0(2871파일·112커밋), 출처 오류0. 검사 후 인계 문서만 변경했다. 로컬 커밋만, main/태그/push/Steam/사용자 세이브 수정0. 전체 검수 NOT_REQUESTED. 기존 surface UID 보존·종료 Godot0 확인. 다음: **사용자 확인 대기**, 이후0135는 헤드 명시 투입.
+
+---
+
+## 2026-10-21 V131 푸딩 채도 0.87 / 사용자 확인 대기
+
+[최신 푸딩 조정·검증](V131_PUDDING_SATURATION_2026-10-21.md), [0147d 인계 추가 11절](V131_REDRAW_CONNECT_2026-10-21.md).
+사용자 08:42 명시 예외로 푸딩 재제작 프로필만 런타임 채도 0.87. 원본 PNG·모리·다른 유닛 보존. 실제 EXE 0147d 동일 조건: 푸딩 72.059%→62.617%, 주변 47.041%, 차이 +15.576%p. 모리 62.087% 불변·캡처 픽셀 동일.
+전후 캡처 각960×540은 tmp/v131_redraw/final/pudding_sat/before.png·after.png. 직접 열람·관련11,637+816검사·HSV/알파/형상·PNG해시 PASS. 구현/검증 SHA d29d280b347a8f77531672b9f10839993fd309a9, 이후 문서만 변경. 전체 검수 NOT_REQUESTED.
+main 기준 저장소 정책 PASS/exit0(2,862파일·108커밋), Godot/Mawang 종료0개. 로컬 커밋만, push/main/태그/Steam 없음. 기존 surface UID 보존, 원격 최신성 미확정. 다음: 사용자 확인 대기.
+
+---
+
+## 2026-10-21 V131 Claude 폭 교체·통합 정책 PASS / 사용자 확인 대기
+
+[최신 결과 11절](V131_DIALOGUE_CLAUDE_APPLY_2026-10-21.md), [입력·검증 증거 width_fix](V131_DIALOGUE_CLAUDE_EVIDENCE_2026-10-21.json).
+지정 width_fix.json 7문장을 UTF-8 바이트 그대로 적용하고 미러 4개 동기화, provenance=claude_width_fix. Codex 대사 작성·수정 0자, Gemini/외부 API 0회.
+verify 오류 0, 실제 원문 대비 폭 188,848배치 초과 0·0121b 넘침 0, 분기 216장면/768경우/19,469확인·Python 20개 PASS. 이전 0160e와 0147d의 대사 폭 차단은 해소됐다.
+텍스트 제품·도구 `41045536`, 텍스트 최종 `2ecdbc83`을 0147d `37c80003` 위 codex/v131에 병합했다. 통합 검증 SHA `e9b34367d005d2b367b5a2695cf1c4a4ba7423fa`.
+`./tools/ci/ValidateRepositoryPolicy.ps1 -BaseRef main`: PASS/exit 0, 2,859파일·103커밋. 이후 인계 문서만 수정했다. Final review result: TARGETED_PASS, 전체 검수 NOT_REQUESTED.
+기존 text .import 3개와 v131 미추적 surface UID 보존. Godot 종료 0개. 로컬 커밋만, push/main/태그/Steam 조치 없음. 원격 최신성은 조회하지 않았다.
+다음: 사용자 확인 대기. 아래 이전 PARTIAL 기록은 역사적 결과이며 최신 폭·정책 상태는 이 절을 따른다. 0147d 아트/GIF의 사용자 취향 확인까지 대신 완료한 의미는 아니다.
+
+---
+
+
+---
+
+## 2026-10-21 V131 ??? 54? ????? ?? / PARTIAL ? ??? ?? ??
+
+[??????EXE??????? ??](V131_REDRAW_CONNECT_2026-10-21.md), [?? ?? GIF](../../tmp/v131_redraw/final/comparison.gif), [?? ?? ??](V131_REDRAW_CONNECT_FILES_2026-10-21.txt). `codex/v131`, ??108b8c53, ??/?? `ec32476899e30283a29674bdae5a24a74612e7e4`. art7117a474? text68afd138? merge commit?? ????. batch3 completion-index?54?+???3?=57?/114?? ??, ??57????enabled ?? ??. ???c3 ??5? ????? ?? skill2? ?? ??? ????. ?? ?? ??? ??/?? ??? ?? ??? ????.
+
+??12??14,996?????DAY1/10/20/30 ??8?746?? PASS. ?? ?? JSON ?? ??, DAY30 FPS60.1584?60.1862/p95 17.075?17.225ms. ?? EXE ?? ??124???/??0, GIF14,667,296bytes?60?????? ?? ?? ??. ?? ?? EXE2?/??0??1?, ??72.059%???62.087%???47.041%? +25.018/+15.046%p, ? ?? ??0. ???989??SOURCE58? ? ??114??? ?? ??0.
+
+**?? ??179 UTF-8 ???Python20???19,469 PASS??, ?? ? ??7 UID/??5 UID68??(??11px)? ?? ???? ?? PARTIAL??.** ?? ??0. ?? ??? ?? UI? ?? CSV? ??54?? ?? SHA? ??? ?? ????. ?? ?????? ??0. PARTIAL? TARGETED_PASS? ??? ??? ?? ??? ??? ??? ???. ?? ?? ??/?? ?? ??/?? ?? ??? ?? ?? ObjectDB ??? ?? ??? ????.
+
+?? surface UID???? ?? ??, ?? ??1/??0. ?? ?? ????push/fetch/PR/main/??/Steam0, ?? ??? ???. ?? ??/?? ?? ???/?? ???? NOT_REQUESTED. **??: ??7? ?? ?? ? GIF??? ?? ??? ?? ??.**
+
+---
+
+## 2026-10-21 V131 스프라이트 재제작 배치3 / TARGETED_PASS
+
+[배치3 인계](V131_REDRAW_BATCH3_2026-10-21.md): 신규 적 후반부·보스·특수17종과 앞 배치 미완료5종을 제작했다. 비활성 후보22종·44시트·264줄·1,232프레임, 제작 미달0줄이다. 비파일럿54종·108시트의 최신 채택 위치는 `assets/source/imagegen/v131_redraw_batch3/completion-index.json`에 모았다. Godot·런타임 연결·다른 worktree 수정·push 없음. 직접 열람15장, 최대변960px. 포자 인형 교체 스킬2줄은 수치 크기 검사에 통과했으며 열람 한도로 헤드의 최종 시각 확인이 필요하다. 다음은 헤드 검토 후0147d 연결·게임 검증이다. 아트 SHA `7a08a4c704bfd9bf698ccaebe6641b8a6297d4a5`.
+
+종료 저장소 정책도 PASS/exit0(783파일·3커밋)이다. 관련12테스트, 원본303개·프레임1232개·보호51파일 검사 통과. 검증 SHA 이후 변경은 핸드오프 문서뿐이며 기존 미커밋 파일은 보존했다.
+
+---
+
+## 2026-10-21 V131 스프라이트 재제작 배치2 / PARTIAL · 적14종 완성 / 2종2줄 인계
+
+[배치2 제작·검증·제약 인계](V131_REDRAW_BATCH2_2026-10-21.md), [원작/바이블16종 묶음](../../tmp/v131_redraw/batch/batch2/bibles-review.png), [로컬 검토 안내](../../tmp/v131_redraw/batch/batch2/REVIEW.md), [비활성 프로필 초안](../../assets/source/imagegen/v131_redraw_batch2/profile-draft.json). `codex/v131-art`에서 로컬 v131 최신108b8c53을482077d5로 먼저 병합했다. 아트·도구·검증 SHA `7c6e0e7b4a940e56855f778acc5047c25b55872d`. 원본244장·줄 후보228개 중190줄/884프레임 통과, 적14종 양방향 완성·후보시트30장/840프레임. 기존 라이브 JSON 유지, 신규 연결0·Godot0·v131 worktree 수정0. 연결은0147d다.
+
+미달은 explorer SE attack(높이19.8675%>12%)과 royal_scout SE skill(몸체에서20px 넘게 떨어진 조각), 각각 초기1+재생성3회 소진이다. 두 종의 NE 시트만 보관하고 incomplete_profiles의 등록 적격을 false로 뒀다. 장부 SE공격 몸체 축소는 첫 후보를 영구 미채택하고 attempt2를 확대 확인해 해결했다. SOURCE16종·관련12테스트·원본244해시/알파·초안/시트 검증 PASS, 발 오차·셀 경계·저알파 잡음0. 직접열람14장/모두960px 이하. 실제 게임·전체 회귀/플레이/별도 전체 검수는 미실행이다.
+
+영어 로컬 커밋만, push/fetch/PR/태그/main/Steam0, 원격 최신성 미확정. 기존 font import·배치1 찍찍단 미커밋 원본 등51파일 해시 보존. 이번 배치 새 원본은 모두 커밋했다. **다음: 헤드 검토·0147d 연결 검증, 배치3 적17종과 이번 미달2줄. 기존 배치1 미달3종4줄은 별도 이월이며 재시도하지 않았다.**
+
+---
+
+## 2026-10-21 V131 스프라이트 재제작 배치1 / PARTIAL · 18종 완성 / 3종4줄 인계
+
+[배치1 제작·검증·제약 인계](V131_REDRAW_BATCH1_2026-10-21.md), [원작/바이블 묶음](../../tmp/v131_redraw/batch/batch1/bibles-review.png), [로컬 검토 안내](../../tmp/v131_redraw/batch/batch1/REVIEW.md), [비활성 프로필 초안](../../assets/source/imagegen/v131_redraw_batch1/profile-draft.json). `codex/v131-art`에서 사용자10/20 22:21 지시에 따라 `codex/v131`의7623ad83을 fast-forward 병합하고 동료21종 제작을 시도했다. 콘텐츠/도구 검증 SHA `82b30522b5ea16e084135ecc6a5b27c4d4089cd5`. 원본352장·줄 후보330개 중248줄/1,156프레임 통과, 완성18종·후보 시트38장. 기존 live JSON·게임 코드·데이터 동일, 신규 프로필 연결0·Godot0·v131 worktree 수정0. 연결은0147d다.
+
+미달은 미미SE대기·찍찍단SE/NE공격·푸딩SE대기4줄이며 각 초기1+재생성3회 소진했다. 다음 배치로 넘기고 기준을 낮추거나 미달 포즈를 채택하지 않았다. 출처20종·Python12·통과 줄/시트 검증 PASS, 전체 배치 판정은PARTIAL이다. 쉿 SE대기 마지막 프레임의 뒷모습 오류는 마지막 허용 후보로 수정·직접 확인했다. 직접 열람15장 중 초기가이드1장1536px 크기 이탈을 기록했고 이후14장은960px 이하. 실제 게임 재생·flip·크기/타이밍·전체 플레이/전체 검수는 미실행이다.
+
+영어 로컬 커밋만, push/fetch/PR/태그/main/Steam0. 기존 font import 변경 보존. 완성 방향 시트가 없는 찍찍단22원본은 허위 Runtime 출처를 붙이지 않고 이 worktree에 미커밋 보존하며 `rat-union-carryover.json`으로 인계한다. 적33종은 배치2 일반16 / 배치3 17(보스·특수 포함) 명세만 준비했다. **다음: 헤드의18종 검토·0147d 연결 검증, 미달3종4줄 다음 배치 재설계.**
+---
+
+## 2026-10-20 V131 0147b 캡처 비율 교정 / TARGETED_PASS · 사용자 확인 대기
+
+[원인·단계별 측정표·일반 EXE·이전 자료 영향 인계](V131_CAPTURE_ASPECT_2026-10-20.md), [수정 비교 GIF](../../tmp/v131_redraw/pilot2/comparison_fixed.gif), [원작 정지](../../tmp/v131_redraw/pilot2/still_fixed_before.png) / [재제작 정지](../../tmp/v131_redraw/pilot2/still_fixed_after.png). `codex/v131`, 시작 `7623ad83`, 구현·검증 `2679dd96372daffddf8ece23a2e1a2ce1ae82c8a`. 0147b가 별도 공격 객체를 만들어 실제 유닛의 시계는 -1인 채 옛 찌그러짐/회전을 재적용한 것이 원인이다. 기존 고브 비율 최대 원작1.337/재제작1.339배, 수정 후1.000배. 900×506→899×506의 약0.062% 캡처 비율 차이는 부차적이었다.
+
+실제 유닛 시계로 촬영하고 창1280×720·비율 유지 축소를 적용했다. 일반 Main/GameRoot release EXE에 계측 관찰 노드만 부착해 **1280×720 창·1920×1080 전체화면, 원작/재제작 모두 시트 비율1.000000** 확인. 게임 유닛/프로필/셰이더/쿼터뷰 코드 수정0. 직접876+기존599 PASS, 11개 스크립트 파싱PASS, 최종 export2종·EXE8조건 종료0/오류·경고0, 1,152개 측정. GIF960×294·48프레임·10,535,119bytes, 같은 장면 정지2장960×540. 이전 stage1~4/color_a2/scale은 작은 캡처 반올림 영향만 공유하며 재촬영하지 않았다. **기존0147b GIF의 형태 판단은 새 GIF로 대체한다.**
+
+초기 계측 실패와 일반 EXE 관찰자 시작 실패는 인계에 분리 기록했다. 직접 열람4장/최대960px·엔진 직렬1/최종0. 기존 미추적 shader UID 보존, 영어 로컬 커밋만. push/fetch/PR/태그/main/Steam·사용자 저장 수정0, 원격 최신성 미확정. 전체 회귀/전체 플레이/전체검수 NOT_REQUESTED. **다음: 새 GIF·정지2장으로 파일럿 사용자 확인 대기. 54종·다른 패킷·출시 자동 진행 금지.**
+
+---
+
+## 2026-10-20 V131 스프라이트 재제작 파일럿2 / TARGETED_PASS · 사용자 확인 대기
+
+[완료·검증·출처·54종 추정 인계](V131_REDRAW_PILOT_ANIM_2026-10-20.md), [실제 EXE 원작/재제작 GIF](../../tmp/v131_redraw/pilot2/comparison.gif), [제작 규격](../../assets/source/imagegen/v131_redraw/PILOT2.md). 사용자 바이블 승인 17:23을 적용해 고브·핀·다리 트롤 36줄/168프레임·SE/NE 시트6장을 연결했다. art `c5ab283e` → v131 merge `21f5e1f7`, 최종 제품/도구/검증 `1caaee984232f19d547573291c604b9d2287dce9`. 알파 연결 영역 분할·256칸·발232·원본/프롬프트/출처·원작6시트 보존·종별 enabled 한 줄 복귀. 트롤은 판자 내려치기, 43후보/최종 미달0. 0147a의 승인대기·분할/출처 실패는 이번 파일럿에서 해소했다.
+
+직접599·관련 회귀2,539·Python12 PASS. 실제 전후 Windows EXE 각12검사·48캡처·종료0·오류/경고0, 3종 능력치/쿨다운/사거리/160ms 타격/420ms 공격 구간/1.4배 높이 동일. 동일 시드 DAY1/10/20/30 총8회 완주, 시간·단계·승패 전후 완전 일치. 시간 도구의 종료 ObjectDB 경고는 DAY1/20/30 전후 각1건으로 별도 기록했다. 전체 플레이/전체 캠페인/별도 전체검수 NOT_REQUESTED. 직접 열람10장/최대960px, 이 작업 엔진 직렬1/종료0.
+
+저장소 정책 PASS(163 final files/10 commits)·출처 오류0. 로컬 영어 커밋만, push/fetch/PR/태그/main·Steam·사용자 저장 수정0. 기존 v131 미추적 shader UID와 art의 기존 font import 변경 보존. 원격 최신성 미확정. 나머지54종은648줄·약774호출(계획700~900)/3~5근무일 추정이며 자동 제작하지 않는다. **다음: 사용자 확인 대기.** [검토 안내](../../tmp/v131_redraw/pilot2/REVIEW.md)의 비교 GIF와3종 전 애니 접촉 시트를 보고 헤드가 수용·54종 착수를 결정한다.
+
+---
+
+## 2026-10-20 V131 캐릭터 바이블 파일럿(0147a) / PARTIAL · 사용자 확인 대기
+
+[바이블·공격 줄·측정·미해결 인계](V131_REDRAW_BIBLE_PILOT_2026-10-20.md), [원작 비교](../../tmp/v131_redraw/pilot/original-vs-pilot.png), [공격 원본3줄](../../tmp/v131_redraw/pilot/attack-original-review.png). 별도 `codex/v131-art` / `mawangseong-v131-art`, 기준 `5e3906d9`, 아트·검증 `76990108fd6c38f4f6d406368ee01ee8d9944b8a`. 고브·핀·다리 트롤의 원작 외형 기반 정면/SE/NE 바이블3종·7색·특징·크기, 256칸 가이드, SE 공격6프레임 한 줄3종을 GPT 내부 image_gen으로 만들었다. 바이블3+핀 방향/채도 수정1+공격3=7호출, 전부 native transparent alpha. 공격은 종당1회만 생성했다.
+
+필수 검토본7장·직접 열람13회/최대960px, 원본7해시·알파10PNG·단일 출처10이미지·18칸 측정 무결성PASS. 높이 편차8.955/5.442/5.509%, 발 대리값 범위3/2/3px. 그러나 원본 등분선 점유396/648/759px로 **고정6칸 분할3종 모두FAIL**이며 조립 시험에는 이웃 프레임 조각이 보인다. 해당 시험 시트는 미채택·연결 금지. SOURCE.md는 실제 런타임이 없어N/A를 기록했고 현행 정책은 source-only를 지원하지 않는다. 전체 상태partial, 보관 무결성만TARGETED_PASS. Godot·게임·런타임/scripts/data·push/fetch/PR/태그/Steam0. **사용자 확인 대기.** 바이블 승인 뒤 헤드가0147b를 투입하며 분할 실패·정책 제약을 먼저 해결한다. 다른 진행 작업은 자동 재개하지 않는다.
+
+---
+## 2026-10-21 V131 ?? ?? ?? ?? ?? / PARTIAL ? ??? ?? ??
+
+[????? UID???](V131_DIALOGUE_CLAUDE_APPLY_2026-10-21.md), [?? CSV](V131_DIALOGUE_FULL_COMPARISON_2026-10-21.csv), [????? ? ??](V131_DIALOGUE_CLAUDE_EVIDENCE_2026-10-21.json), [? ?? 7 UID](V131_DIALOGUE_CLAUDE_ISSUES_2026-10-21.json).
+
+??? 10/21 ??? ?? ??? ?????? ??? ????. **Gemini/?? API ??, ??? ?? ??, Codex ?? ????? 0?.** ?? 46??? 169??? argon_fix 10??? ??? ????. ?? 11,076? ??? ?? ??? ?? 2,790?? ????. ??? pending 7,042?? reviewed_keep, ?? ? ?? ?? 3,855?? reviewed_ok. ?? ?? 528?? ?? 10?? ??? ??? ??? 518??. ?? ? ?? 28?? ??? ?? ???? ????.
+
+????? SHA `e22ed301e8f686fe4c2083820171e747a2ffb267`, ?? `72ca0f43664c5f6e25927289b2dabfca47a0eb79`. ?? 179 UTF-8 ?????/??/???/ID ?? ? ??? ?? ?? ??. Python 20????? 216??/768??/19,469????? EXE 37?? PASS, 960?540 ? ?? 2? ?? ??. **0121b 188,848?? ? 5 UID/68???? ?? ?? ? ??(?? 11px), ?? 0. ?? ???? 7 UID ??? ?? PARTIAL. ?? ????? TARGETED_PASS ??.** ?? ??? FAIL/??1: ? ?? ??? PARTIAL? ????? ??? PASS/TARGETED_PASS ?? ??? ???? ???. ?? ?? ????? ?? ?? ????2? ???.
+
+?? ???. ?? import 3? ??, Godot ?? ?? 1/?? 0. ?? ??? ?? ?? ??. push/main/??/Steam/codex/v131 ?? ??. **?? ?? ?? ??. ??? ?? UID? ? ??? ????, ??? 0147d?? ?? ????. ??? ?? ??.**
+
+---
+
+## 2026-10-21 V131 대사 전체 적용 / PARTIAL · 크레딧 충전·사용자 확인 대기
+
+[전체 결과·장면별 비교](V131_DIALOGUE_FULL_2026-10-21.md), [전체 대조 CSV](V131_DIALOGUE_FULL_COMPARISON_2026-10-21.csv), [응답 원문·해시 증거](V131_DIALOGUE_FULL_EVIDENCE_2026-10-21.json), [남은 7,211개](V131_DIALOGUE_FULL_REMAINING_2026-10-21.csv).
+
+`codex/v131-text`, 시작 `4d8dd2176b1fcdc5975f2e65597161dbaaaea0b3`, 최종 제품·도구/검증 `6a4ab18b2bec6ec472b8f6e75d9737453a26df32`. 사용자 10/21 00:20 승인대로 `models/gemini-4-argon`만 작성, Codex 대사 작성·편집 0자. 최초 인벤토리 보충 포함 11,076개 중 **3,865개 적용 / 7,211개 미처리**. 변경 528개·원문 유지 3,337개(처리분 13.66%/86.34%). 0160a2 원문 복원 후 승인 0160d 30개 전부 적용. 316회 호출·7,759,292토큰, 캐시 할인 반영 추정 **$17.505651**.
+
+최종 적용분 길이·토큰·용어·원문 응답 SHA 오류 0, 실제 0121b 188,848배치/폭 초과·넘침 0, 스토리 216장면/768분기 19,469확인·대화 소유권 172확인·Python 20검사 PASS. 실제 Windows EXE 25확인/오류 0·960×540 캡처6장 직접 열람. 전체 자연 캠페인 완주는 미확인: 동일 자동 배치/시드로 변경 전·후 모두 DAY5 두 번 패배했고 승패/HP투영이 같다. 기존 통합 검사 58단언은 양쪽 PASS이나 종료 리소스 1개 경고/오류도 양쪽 동일하다.
+
+**전체 완료 아님.** HTTP 402 선불 크레딧 소진이 8회 지수 재시도 후 지속됐다. 실제 글꼴 폭이 늘어난 간체 6개는 원문으로 복원했고, 재요청 여유가 남은 3개는 미처리에 포함했다. 충전 확인 후 남은 범위를 같은 작성자로 재개하고 추가 적용 후 관련 검증을 갱신한다. 처리분만 TARGETED_PASS이며 위 SHA에만 유효하다. 기존 import 3개 보존. 로컬 커밋만 수행했으며 push/병합/태그/Steam/개인 저장 변경 0. 전체 회귀·전체 실플레이·별도 전체 검수는 NOT_REQUESTED. **사용자 확인 대기.** 병합은 헤드 별도 지시.
+
+---
+
+## 2026-10-20 V131 대사 파일럿 3차 — 아르곤 단독 / 사용자 확인 대기
+
+[한국어 20줄·영어/중국어 각 5줄의 원문/3차 비교](V131_DIALOGUE_PILOT3_2026-10-20.md),
+[실제 프롬프트·생성 응답 원문·각 줄 SHA-256·사용량](V131_DIALOGUE_PILOT3_EVIDENCE_2026-10-20.json).
+`codex/v131-text`, 기준 `ecd1a7bad28ea12989db346a86c655363b25bc18`.
+사용자 10/20 23:50 결정에 따라 자연스러움 1순위·위트 2순위, 모든 대사 문장은 `models/gemini-4-argon` 출력 그대로다.
+Codex 대사 수정 0자. 이전 0160c의 Codex 재편집과 B 추천은 이번 결정으로 대체한다.
+
+세 장면 전체 문맥·캐릭터 성격·0160c 아르곤 초안의 좋은 예/editorial 나쁜 예를 프롬프트에 제공했다.
+장면 단위 3회 호출, 자동 실패 0·재요청 0·실패 후 원문 대체 0. 원문 그대로 반환한 7줄도 그대로 채택했다.
+30키 동일·각 언어 길이 제한·숫자·고유명·토큰·개행 검사와 실제 응답/보고서 문자열·SHA-256 대조 통과.
+입력 51,793/출력 1,368/합계 53,161토큰, 공식 단가 기반 추정 $0.117266 (청구서 확인값 아님).
+
+Godot·게임·빌드 실행 0, 게임 데이터 적용 0. 전체 회귀·전체 플레이·별도 전체 검수 NOT_REQUESTED.
+이번 docs/handoff 3파일만 로컬 커밋, 기존 import3개 보존. push/fetch/PR/main/태그/Steam 변경 없음.
+로컬 main=origin/main만 확인했으며 원격 최신성은 미확정이다.
+**사용자 확인 대기. 전체 적용 0160b는 사용자 확인 후.**
+
+---
+
+## 2026-10-20 V131 대사 파일럿 2차 — 개그 강화 / 사용자 확인 대기
+
+[한국어 20줄 원문·1차·A·B 비교와 5줄 선택 요약](V131_DIALOGUE_GAG_PILOT_2026-10-20.md),
+[캐릭터 개그 성격표](../design/v131/character_comedy.md),
+[후보 50개·정적 글꼴 폭 검증](V131_DIALOGUE_GAG_CHECKS_2026-10-20.json).
+codex/v131-text, 시작 d554202cf8d4219c54174ae2bcd640de7423f131,
+구현·표적 검증 bfd782ee28ac88a617207661f56809ccbb22fc0e.
+DAY1 첫 회의 8줄·니아 첫 등장 6줄·퐁당 연못/월세 6줄을 A(보통)/B(강하게)로 작성했고 영어·간체 B 각 5줄을 포함했다.
+지정 Gemini 4 Argon 초안을 Codex가 새 펀치라인과 장면 안 되받아치기로 편집했다.
+기본 추천 B. 한국어 “첫 도난은 내가. 넌 피해자.”, “내 위엄은 방수다!”→망토 반격처럼 변화가 보이는 후보를 비교한다.
+
+글자 수·고유명·숫자·토큰·개행·지원 문자·기존 원문 출처 검사, 동봉 글꼴 18~46px 1,450비교 초과0,
+Python 직접 검사13개 PASS. 정적 글꼴 폭만 확인했고 Godot 조판·실제 UI는 미검수다.
+**Godot 실행0, 빌드0, 2차 게임 데이터 적용0. 사용자 A/B 선택 전 0160b는 헤드 투입 대기.**
+로컬 구현·문서 커밋만, push/PR/main/태그/Steam 변경 없음. 기존 import3개 보존.
+이 항목은 지정 로컬 분기의 파일럿 기록이다. main=origin/main은 로컬 참조만 같으며 원격 최신 조회는 하지 않았다.
+전체 회귀·전체 플레이·별도 검수 에이전트 NOT_REQUESTED. **사용자 확인 대기.**
+
+---
+
+
+## 2026-10-20 V131 ?? ??? ??? / TARGETED_PASS ? ??? ?? ??
+
+[3?? ????????? ??](V131_DIALOGUE_PILOT_2026-10-20.md), [?? ??](V131_DIALOGUE_PILOT_CHECKS_2026-10-20.json). codex/v131-text, ?? 0031361f6452540a25307df854601c19ed05b71f, ????? 82364ab461d4ef2129da323fd7de1a454c711518. ?? ??104? ????? ??0. ?? ??400? role ????? ??, ?? ?? ?? ??? ?? ? ??(156/156). ??115%??1px ??? ??1??? ?? ??, ??103??/53?? ??. 3??????2,388?0121b ??912/??0?Python9??? ??156??? ??, Windows release EXE12??/??3?960?540/??0. ?????59,114? ???????????/??/?? ??, ? ??0. ?? ?? ????push/PR/??/Steam/???? ??0, ?? import3?? ??. ?? ????? ?????? ?? NOT_REQUESTED. **??? ?? ??. ?? ??0160b? ?? ? ??? ??.**
+
+---
+
+## 2026-10-20 V131 타격감 단계4 / TARGETED_PASS · 사용자 확인 대기
+
+[스킬·결정타 연출과 검증 인계](V131_COMBAT_FEEL_STAGE4_2026-10-20.md), [실제 EXE 대표 GIF](../../tmp/v131_feel/stage4/after-showcase.gif), [DAY30 GIF](../../tmp/v131_feel/stage4/after-day30.gif). `codex/v131`, 시작 `2d46f32d`, 최종 제품·출처 `d4406f8b612dc4fdac9d7d39ce3ae7ece01dbc46`(기능·검증 `c89e4e5a`). 스킬50ID·바닥/140ms 차징·추가 표시 히트스톱·3%/120ms 지도 줌·400ms 표시 슬로모션·옥좌 붉은 경고/기존 경보음/1.25초 제한·650ms 특수 적 표시와 reduce를 연결했다. 새 GPT 투명 아틀라스1장과 원본/정확한 프롬프트/SOURCE.md/알파1~8 정리 전후 감사를 보존했다.
+
+직접155·관련2,000 PASS, 동일 저장/시드 DAY1·10·20·30 비교373개씩 PASS. 전투 기록 시간·옥좌HP·승패 차이0, 결과 화면 추가 대기 실측406.903ms. 즉시 스킬의 판정은 유지하고 추가 효과만140ms 뒤 표시한다. 바닥 원은 장식용이며 기존 대상 미리보기가 권위다. 실제 EXE 전후125/127검사·export·정상 종료는 오류/경고0. 최종 DAY30 FPS 전60.2376→후60.1623, p95 전17.146→후17.167ms. 자연 전투 FPS와 별도 대표 장면을 분리했고 촬영용 정지 때문에 길게 남은 번쩍임은 촬영 시계 수정 후 양쪽 EXE를 다시 기록했다.
+
+출처 문서의 버전 접두사 형식과 인계 한국어 인코딩을 정정했다. 지정 범위 출처 정책 **PASS·오류0**. 영어 로컬 커밋만, push/태그/main/Steam/사용자 세이브 변경0, 작업트리 clean·Godot 직렬1/종료0. 전체 회귀·전체 플레이·전체 검수는 NOT_REQUESTED. **다음: 사용자 확인 대기.** 단계5·밸런스·난이도·출시는 자동 진행하지 않는다. 이전 단계3 기록은 아래에 보존한다.
+
+---
+
+## 2026-10-20 V131 타격감 단계3 / TARGETED_PASS · 사용자 확인 대기
+
+[시각 프로필 엔진·57종 이관·검증 인계](V131_COMBAT_FEEL_STAGE3_2026-10-20.md), [스키마와 도구](../design/v131/UNIT_VISUAL_PROFILES.md), [전 캡처](../../tmp/v131_feel/stage3/before.png) / [후 캡처](../../tmp/v131_feel/stage3/after.png). `codex/v131`, 시작 `3119da15`, 제품·검증 `ff8553dde03610783b663ec257200b1c55a01bf9`. 사용자10/20 15:39·15:45 지시에 따라 그림 없는 엔진 준비를 완료했다. 57종·81방향·1,296프레임의 시트/애니/타격·발사/pivot/표시 높이/HP·이름 선언, 미등록 하위 호환, hit/death/vanish 선택 슬롯, 새192/256 규격의 가상 종을 지원한다. 기존1.4배·강화 A·160ms 타격/420ms 공격 창·120ms 투사체 도착·피해/쿨다운/세이브는 불변이다. 새 그림·기존 그림 보강·타격 프레임 재판독0.
+
+직접 **68,500 PASS**, 요청 범위 회귀 **2,318 PASS**, Python **8 PASS**. 12,960자세의 최대 좌표 차이는5.12e-13px(허용0.0001px), 기존 프레임 바이트 일치. 실제 EXE 전후124검사씩·오류/경고0, 원시79픽셀·최대1/255 차이지만 채널 허용1/255 초과0·앵커22개 일치다. 동일 변경 전 EXE 재실행에도 최대2/255 차이가 있어 원시 차이를0이라고 주장하지 않는다. FPS60.1745→60.1532(별도10초). 프로필 경로는 선언 형상/커버리지를 사용하고 텍스처 알파 추출은 미등록 대체에만 남는다. 구형 HP 위치 보존 자료로 현재 JSON은22.3MB이며 재제작 프로필에서는 해당 자료를 생략할 수 있다.
+
+QA 표/접촉 시트/선택 알파 정리와 SOURCE.md 생성·실제 정책 자가 검증 도구를 완료했다. 기존 자산에는 알파 정리를 적용하지 않았다. 지정 범위 정책 **PASS·출처 오류0**. 영어 로컬 커밋만, 전체 회귀/전체 플레이/전체 검수·push/PR/태그/main/Steam/사용자 저장 수정0, Godot0. 계획서3장 완료 표시용 요약은 인계8절이다. **사용자 확인 대기**. 다음 몬스터·적 전체 재제작은 별도 작업이며 자동 시작하지 않는다.
+
+---
+
+## 2026-10-20 V131 타격감 단계2(0142) / TARGETED_PASS · 사용자 확인 대기
+
+[이펙트·출처·검사·실제 EXE/FPS 인계](V131_COMBAT_FEEL_STAGE2_2026-10-20.md), [접촉 시트](../../tmp/v131_feel/stage2/contact-sheet.png), [전 GIF](../../tmp/v131_feel/stage2/before.gif) / [후 GIF](../../tmp/v131_feel/stage2/after.gif). `codex/v131`, 시작 `5e3906d9`, 제품·검증 `8aeedd12d985d739c09f527d42ec0543bd329e8d`. 사용자 지정 **유닛1.4배·강화 A** 기준으로 GPT 네이티브 투명10종×4프레임을 생성해 원본/정확한 프롬프트/SOURCE20개 path 필드·런타임10시트를 함께 커밋했다. 무기군·원소·재질·강타/막힘/사망 단일 데이터, 큰 강타 스파크, 핀 꼬리, 다운2프레임→적 연기/페이드·아군 회복형 몸체 유지. 고정 풀48/꼬리12·재사용·reduce 크기65%/밝기 기여55%. 판정/피해/쿨다운/120ms 투사체 도착/게임 난수/세이브 변경0.
+
+직접812+기존708=**1,520 PASS**. 전후 실제 Windows release EXE/Computer Use F6·124/127검사·정상 종료0·최종 오류/경고0. DAY30 같은 위치·배율·최대 적9/관측17종, 캡처 없는10초 FPS **60.155→60.185**, p95 **17.426→17.315ms**. 새 효과 최대19·누락0, 별도48효과 부하10초 **60.177 FPS**. 짧은 표본이며 모든 장면의60FPS 보장은 아니다. 전후 GIF 각60프레임960×540·접촉 시트960×800, 실제EXE 사망/축소 확인. 초기 QA 컴파일/프로필 가드 수정·간헐 기존 접촉 검사 종료 자원 경고와 재실행 내역은 인계에 기록했다. 직접6회/960px 이하·Godot직렬1/종료0. **정책 검사 PASS·출처 오류0**, 최초 문서 커밋 `dfbbe72e`에서208 final files/20 commits 검사. 이후에는 정책 결과 문서만 갱신했다.
+
+영어 로컬 커밋만, push/fetch/PR/태그/main/Steam/사용자 세이브 수정0. main/origin 로컬 기록은 둘 다 `d0e9436f`, 원격 직접 조회는 없음. 전체 회귀/전체 플레이/별도 전체 검수 NOT_REQUESTED. **다음: 사용자 확인 대기. 0143 이후·0135/0136/0137·출시/Steam 자동 진행 금지.**
+
+---
+
+## 2026-10-20 V131 색 조화 A 강화 / TARGETED_PASS · 사용자 확인 대기
+
+[강화 A 구현·검증·제한](V131_COLOR_A_STRONG_2026-10-20.md), [4분할](../../tmp/v131_color_a2/comparison.png), [DAY27 혼전](../../tmp/v131_color_a2/day27-strong/scale-scene.png). 사용자 **15:04 “A 강화”**가 이전 방식 선택 대기를 대체한다. `codex/v131`, 시작 `97c1ce1a`, 제품·검증 `2b0e8f434ae59acafa6e4aefebb89344536d3a3f`. 원본 그림 그대로 환경색/채도/대비/감마·하이라이트 압축·횃불 방향 림광·강화 접지 그림자·상위10종 단일 표. **기본 ON**, 설정 **그래픽: 색 조화 켜기/끄기** 3언어·미리보기/취소/초기화/저장/로드. UI/숫자/VFX/0141 흰 플래시 제외. 판정·피해·쿨다운·캠페인 저장 변경0. B 제품 미연결.
+
+직접3,014·크기/타격642·DAY1 OFF/ON 각4·EXE 비교974/각DAY27 3 PASS. 최종 EXE3회 종료0/오류·경고0. 원본/약A/강A/B 화면 채도·밝기 **55.79/42.31 → 50.21/39.00 → 47.54/35.80 / B45.75/36.46%**. GPU15종 실루엣100%, 대표6종 색 판별6/6. 15종 원본 팔레트 최근접13/15(녹녹/파파 기울기), 최소 분리 .529→1.946. 사람의 전종 인식 검증은 아니며 취향 확인 대기. 흰 플래시 합성 핵심99.948% RGB245이상·최대차4/255. DAY1 둘 다19.233333초·1,154틱·승리, DAY27 같은20초 HP/능력치/좌표 일치. DAY27 FPS59.829→59.773, p95 20.663→21.716ms, 최대 적9. 전체 검수 NOT_REQUESTED.
+
+초기 전수 GPU fixture 네이티브 종료2회는 fixture 분리 후 최종3회 정상 종료로 재확인했고 인계에 기록했다. 정책 검사 PASS·출처 오류0. 직접 열람8회/960px 이하·Godot 직렬1/종료0. 영어 로컬 커밋만, 본 세션 push/fetch/PR/태그/main/Steam/사용자 세이브 수정0. 시작 main/origin 불일치였으나 종료 시 외부 동기화로 둘 다 `d0e9436f`를 가리킨다(본 작업 기준 유지·직접 원격 조회 없음). **다음: 사용자 확인 대기. 다른 작업·출시 자동 진행 금지.**
+
+---
+
+## 2026-10-20 V131 B ?? ?? ???(0146b) / ?? TARGETED_PASS ? ??0/144 ? ??partial ? ??? ?? ??
+
+[??? ???????????51???](V131_COLOR_B_PILOT_2026-10-20.md). ???14:19 ?? **?? ??1.4 ???? ??B(?? ???) ??**? ?? ???? ????. ??0146a? A/B/C ?? ??? ? ???? ????. `codex/v131`, ??`9cebd76b`, ???????SHA `d6c73e41b314692fce2854cddae289f0c9d41b0e`, ????SHA `17953073df59dd4d91e3153c4bd05d304b21ec15`(?? ??SOURCE.md ??????? ????).
+
+6?? ???SE/NE6??+???3??=144???????. ?? ??? ??? image_gen ????RGBA ???27??(???3?), ??????????????????? ??? ????. **432?? ?????, ??0/144?????144/144**. IoU??69?? ?????? ???? ???. ??9????27????????27?SOURCE?????1:1?????CSV? `assets/source/imagegen/v131_color_b_pilot/`? ?? ????. ?? PNG9/import? ????????????? ????. B ??? ????? A? ?? ????? ???.
+
+??7???????144???1294?????/??642???WindowsEXE1306 PASS. EXE????/1.4/??ON ??/B2??? ???1????? `tmp/v131_color_b/`. **B ??? ?????? ??? ???? ??? ???.** ??13????960px, Godot??1/??0, EXE/export????0. import? ????UID??123(????????UID124???). ??????PASS??????????0. ???? NOT_REQUESTED. ???????, push/PR/??/main/Steam/????????0?????????.
+
+??51??71??/72????, ??213~216????3~6?? ????. ???????100%? ????? ????? ???? ??? ???? ???. **??: ??? ?? ??. ???? ??? ??/??? ?? ?? ?? ?? ??? ?? ??? ?51?/0142??/Steam ???? ??.**
+
+---
+
+## 2026-10-20 V131 캐릭터–배경 색 조화 시제품(0146a) / A TARGETED_PASS · B/C 미채택 · 사용자 확인 대기
+
+[색 조화 인계·제한·검증](V131_COLOR_HARMONY_PROTO_2026-10-20.md), [57종 팔레트 순위](V131_COLOR_HARMONY_PALETTE_2026-10-20.csv), [원본/A/B/C 비교](../../tmp/v131_color/comparison.png). `codex/v131`, 시작 `b3f02296`, 제품·검증 `b747f48ba2441f5693fd07d491b5fd062d3894f2`. 전체 적용 전 시제품이므로 A는 기본OFF(`debug/v131_color_harmony_prototype`). 원본 이미지 그대로 공통 ambient·채도/대비·래스터 접지 투영·추정 횃불 방향 림광을 조립했다. 해제 시 원래 재질로 복원한다. 게임 수치·판정·쿨다운·저장·원화 변경0.
+
+0140 GIF의256색 양자화는 유닛 주변 채도를 약5%p 줄였다. 최종6종 비교의 평균 채도는 원본55.79→A50.21%, 색상 대리 판별6/6 유지. GPT 네이티브 투명 B6종은 `tmp/v131_color/`에만 보관하며 제품 미연결. **B/C 실루엣 겹침 평균78.24%(고브52.76·푸딩64.64)로 외형 보존 조건 미달, C 색상 판별5/6. 전체 요청은partial이며 B/C는 미채택 후보다.**
+
+직접981·기존 크기/타격642·실제 Windows EXE 비교1,789검사 PASS. 원본/A DAY1은 모두19.233333초·1,154틱·승리. 정지6종2초 표본 FPS는 원본61.175/A61.384이며 밀집 성능 보장은 아니다. 최종export/EXE 오류·경고0/정상 종료0. 캡처960×540·합본960×640, 보수적 직접15장 이하·Godot직렬1/종료0. 영어 로컬 커밋만, push/fetch/PR/태그/main/Steam·사용자 세이브 수정0. main/origin 불일치·원격 최신성 미확정. 전체 회귀/전체 캠페인/별도 전체 검수 NOT_REQUESTED.
+
+**다음: 사용자 확인 대기. 헤드가 A/B/C·강도를 선택한 뒤0146b 전체 적용을 별도 투입한다. B/C 선택 시 외형·알파·NE 재생성/검수가 먼저다. 이번 후보를 제품에 연결하거나0142/0135 이후·Steam을 자동 진행하지 않는다.**
+
+---
+
+## 2026-10-20 V131 유닛 크기·전투 카메라 단계1.5(0141s) / TARGETED_PASS · 사용자 확인 대기
+
+[구현·비교 EXE·FPS/시간·회귀·가림 인계](V131_UNIT_SCALE_2026-10-20.md), [57종 원본 해상도 목록](V131_UNIT_SCALE_RESOLUTION_2026-10-20.csv), [1.3/1.5배 각2장 비교](../../tmp/v131_scale/REVIEW.md). `codex/v131`, 시작 `d8ca3ee8`, 제품·QA `87e4d9c9ff10e6a02fb3ed406904b78c6b726dc7`. 전투 표시만 기본1.4배/상수1곳, 일반·대형·보스 비율/목표 높이 상한192, 근접 군중 표시 분산·머리 HP/이름표의 화면 내 배치·확대 몸체 클릭·첫 교전 중심 최소0.86 시작 줌을 구현했다. 관리 크기·충돌32/48·경로·능력치/피해/쿨다운 데이터·수동 줌/미니맵/전체보기·세이브·그림/음원은 유지한다. 새 원화·필터0.
+
+직접70·공용 타격/접촉/음향647=717검사 PASS. 기존 Step4 전투385검사 중4실패는 수정 전 원본에서도 동일 재현했다. 네 배율 Windows release export/총8장면 실행·종료0/오류·경고0. 기본1.4 평균 FPS DAY1 **59.960**, DAY27 최대 적9명 **59.828**, p95 **22.097ms**; 같은 배치의 기존 크기 대조군59.705/p95 21.033ms. 대조군에도 약100ms 단발 지연이 있어 전 프레임60fps를 보장하지 않는다. 같은 시점 HP/능력치/위치는 네 배율 모두 일치, 실제 DAY1 완료는 대조군/1.4 모두 **19.233333초·승리**다. 1.4 EXE의 아군 선택·집중 공격 대상·휠 줌·전체보기·문/다리 정지 배치 확인, 표시 바 화면 이탈/상호·몸체 사각형 겹침0. 캡처960×540·직접15장 이하·Godot직렬1/최종0.
+
+영어 로컬 커밋만, push/fetch/PR/태그/main/Steam/사용자 세이브 조작0. main/origin 불일치·원격 최신성 미확정. 전체 회귀·전체 캠페인·별도 전체 검수 NOT_REQUESTED. 기본 줌의 소폭 원본 확대 후보7종은 목록만 남겼다. **다음: 사용자 확인 대기. 헤드가1.3/1.5 비교 후 기본1.4 유지/조정을 결정한다. 0146/0142/0143·0135/0136/0137·Steam 자동 진행 금지.**
+
+---
+
+## 2026-10-20 V131 공용 타격 시스템 단계1(0141) / TARGETED_PASS · 사용자 확인 대기
+
+[57종 타격 프레임·구현·40쌍 시간표·실제 EXE/FPS 인계](V131_COMBAT_FEEL_STAGE1_2026-10-20.md). `codex/v131`, 시작 `4c92d67a`, 제품 `4ea5c36d`, 최종 QA/검증 `22679912706fbeed981d39f88f240bfef1512694`. 0140 사용자 승인(11:03) 뒤 전 종 공용 F3·임프 발사 동기·70/110ms 지역 정지/최대8유닛·현재 프레임 알파 흰색·찌그러짐/복귀·완주 VFX·분산 숫자/강타·막힘·회복·무기군 누락·지도 카메라를 연결했다. 은신 기본 공격 대체·왕관 연쇄도 실제 접촉과 동기화했다. 능력치/피해 계산/사거리/쿨다운 데이터·웨이브·세이브 스키마·그래픽/음원 파일 변경0. 원화 미판독55종은 명시적 F3 기본값이다.
+
+관련3,301검사(직접572·교전244·저장1912+구42·B01 172+48·명령236·접촉/음향75) PASS. 10시드×DAY1/10/20/30 전후80전투 완료·오류/시간 초과0, 원본 시각 계산 대조8전투 일치. x1 평균초는 DAY1 **21.52→19.23**, DAY10 **145.57→158.17**, DAY20 **117.01→128.61**, DAY30 **182.83→180.88**. DAY30 승리4/10→8/10 등 결과도 바뀌므로 밸런스 불변/완료를 뜻하지 않는다. 0135 자료만 남겼다.
+
+전후 Windows release EXE 실제 Computer Use F6 재생·종료0·오류/경고0. DAY30 적 최대8→9·관측 종16→17, 별도10초 FPS **60.140→60.172**, p95 **20.734→18.548ms**. 서로 다른 교전 중심의 짧은 표본이며 전역 성능 보장은 아니다. 전후 각60프레임 GIF와 원시 JSON은 `tmp/v131_feel/stage1/`에 있다. 직접8장/최대960px, 엔진 직렬1/종료0. [전 GIF](../../tmp/v131_feel/stage1/before.gif) · [후 GIF](../../tmp/v131_feel/stage1/after.gif).
+
+영어 로컬 커밋만. push/fetch/PR/태그/main/Steam/사용자 세이브 조작0, 0135 잔여·다른 작업트리 보존. main/origin 불일치로 원격 권위 미확정. 전체 회귀·전체 캠페인·별도 전체 검수 NOT_REQUESTED. **다음: 사용자 확인 대기. 헤드 승인 뒤0141s→0146a 사용자 선택→0146b→0142 이후 투입. 0135/0136/0137·Steam 자동 진행 금지.**
+
+---
+
+## 2026-10-20 V131 전투 타격감 단계0(0140) / TARGETED_PASS · 사용자 확인 대기
+
+[진단57종·수치 사양](V131_COMBAT_FEEL_AUDIT_2026-10-20.md), [실제 EXE·FPS·GIF·전체 변경 목록/인계](V131_COMBAT_FEEL_HANDOFF_2026-10-20.md), [전수 CSV](V131_COMBAT_FEEL_AUDIT_2026-10-20.csv). 사용자 지정 `codex/v130-final f048a2b2`에서 새 `codex/v131` / `task-2/mawangseong-v131` 생성. 제품·검증 `3825a030426fae39b1f032ad1c090e491e994c9c`. 고브 `mon_core_gob`와 일반 탐험가 `explorer` 상호 기본 공격만160ms F3판정·70ms양자지역정지·흰색GPT래스터·찌그러짐/7px밀림·1종접촉시트·숫자팝을 플래그로 분리했다. 기존 피해계산/쿨다운 값/충돌좌표/사용자 세이브 변경0.
+
+몬스터24·적33종 실제 SpriteFrames 조회,직접/접촉/음향101검사 PASS. 전후 Windows release EXE에서 Computer Use F6 재생·정상 종료0/오류0,같은 통제된 DAY1 두 유닛 장면 FPS59.995→59.998·피해15/4동일. `tmp/v131_feel/before.gif`, `after.gif`,각12장PNG/간격약96~104ms·JSON. 짧은 두 유닛 측정으로 밀집 성능이나 자연 전투시간 검수를 대신하지 않는다. 직접열람14개/모두960px이하,Godot직렬1/종료0. 전체57종 그림 타격 위치와 전용 스킬·사망 확대는 미완료로 명시했다.
+
+원래 v131-patch0135잔여·v130-final·Steam Ready·action혼합 작업트리 보존. 영어 로컬 커밋만,push/fetch/PR/태그/main/Steam0. 로컬 main부재·원격최신성미확정. 전체 회귀/전체 플레이/별도 전체 검수 NOT_REQUESTED. **다음: 사용자 확인 대기. 사용자 확인 후 헤드가0141~ 투입하며0135/0136/0137 자동 진행 금지.**
 
 ---
 
@@ -1126,3 +1632,52 @@ git show main:docs/handoff/CURRENT.md
 - Windows export 생성·Steam DLL2종·EXE 타이틀/메뉴 확인. 사용자가 Esc로 Computer Use 중단; EXE 새 게임·전투·저장·정상 종료는 미검수. 이후 UI 제어 재개 없음.
 - 저장3형식 사본 진행, 3언어18화면, E/D/C 실제1080p 측정, 데이터/오류/인계23문서 조사. 제품703·개인 원본5·시험 원본5 해시 불변. 미도달 DAY4~30·최소 사양·Steam 실계정·추가 표시 검수는 미완료.
 - 다음: 헤드의 차단 수정 범위 결정 후 재검수. push·main·태그·Steam 미실행. 이번 결과는 PASS/TARGETED_PASS가 아닌 FAIL이며 출시 승인 아님.
+
+
+---
+
+## Historical main-only 1.3.0 provenance recovery (preserved verbatim)
+
+The following records describe the historical PR #110 recovery, not the active 1.3.3 state. The associated PR #111/main-only files are retained by the merge.
+
+## 2026-10-20 PR #110 ?? ???Step7 ?? / ??6?? PASS ? ?? push/?? ??
+
+[?? ?? ??](V130_PR110_MERGE_2026-10-20.md), [?? ?? ?? ??](V130_PR110_MERGE_FILES_2026-10-20.csv). ??? ???? Step7 ?? PNG2?? ??? SOURCE.md? ?? ????? ????. ??2?? ?? v1.3.0/f048a2b2? Git ??? ???? SHA-256? ??? ????. ????? ?? ?? ??, ?? ?? ??? Step8 ??. ??491+30? ?? ?? PASS, ??22?? ??53? ???? ??6?? ?? ??? ????. ?? ??? ??4??? ??? _mockup? ?? ??10?? ?? ??? ??? ??? ????? ?? ?? CSV? ????. ???????????tools/ci?.github?????? ??0, Godot ??0. ?? workflow6??? PR/push ?? ?? ?? PASS(4246??/315???552??/3??). ?? push?PR ????? ????? merge commit??? main update-ref? ????. ?? PARTIAL ??? ?? ??? ???? ?? ???? Step7 ?? ??? ????.
+
+---
+
+## 2026-10-20 PR #110 원본 30개 SHA-256 복원 / PARTIAL · Step7 결정 필요
+
+[복원 결과와 Step7 정책 판단](V130_PR110_SHA_RECOVERY_2026-10-20.md), [30개 전체 경로·해시 명세](V130_PR110_SHA_RECOVERED_FILES_2026-10-20.csv). 지정 Desktop `_mockup/monsters_v130r`에서 초상 원본 30/30개를 인계 표 SHA-256과 정확히 대조해 각 SOURCE 폴더에 원래 파일명으로 복원했다(52,377,109 bytes). 미발견 0개. 이전 복원 491개도 CSV 해시와 전부 일치해 보존됐다. 기존 SOURCE.md는 변경하지 않았다.
+
+Step7 역사적 원본만 있는 SOURCE.md는 현재 검사기의 필수 런타임 필드를 사실대로 채울 수 없다. 두 PNG는 이미 `f048a2b2`와 유지할 `v1.3.0` 태그에 포함돼 있어 스테이징 제외만으로 해결되지 않는다. 새 삭제 커밋의 최종 D 상태는 매핑 대상에서 빠지지만 원본 보존·역사 기록 정합 판단이 필요하며, 태그의 원본은 그대로 남는다. 사용자 지시대로 제외 가능 여부만 확인했고 삭제·이동·허위 런타임·중복 소유는 추가하지 않았다.
+
+정책 재실행은 Step7 generated_atlas.png 미매핑으로 FAIL/exit1(445행). Step7 미해결로 커밋·push·PR 수정·원격 검사 대기·머지·main update-ref 없음. 런타임·코드·데이터·tools/ci·.github·보호 규칙·태그 변경 및 Godot 실행 없음. HEAD/로컬 main/태그 대상 `f048a2b2`, 원격 main `0ac9fdc7` 유지. 다음은 Step7 원본 보존/제외 방식 결정 후 출처 경로 정합과 workflow 전체 검증이다. 이전 기록은 아래에 보존한다.
+
+---
+
+## 2026-10-20 PR #110 ?? ?? / PARTIAL ? ?? ?? ?? ??
+
+[?? ???57????? ??30???? ??](V130_PR110_RESTORE_2026-10-20.md), [???491?? ??](V130_PR110_RESTORED_FILES_2026-10-20.csv). d8648efc?? ?? ??57???491??(252,377,941blob bytes, PNG198??SOURCE.md41?)? ????. ??7??? ??? ? quarter/Step8 ?? ? crumpled_map ??? ????. ?? ?? ?? Git ???PNG???? ???? ?? ??SOURCE? ????? ??? ????. ??0141t/0141u?11??? ??? ????.
+
+**d8648efc? ??? ??? ?? ??? ??? ???? ???.** ??2696?????/2316??blob? SHA-256(LFS????oid) ???? ?? ??50?? ??? ??30?? ?????. ?? ??? ???? ? ?? ???, ?????? PNG? ??. final4?? raw?mockup?? ??SOURCE???? ???? ????. Step7????/????2????Step8??????????????. ??????+?????? ?? ?? ??? ??????????????????. ?????????????????.
+
+??6?? ?5?PASS(13/11Python tests???????????12?????Steam SETUP_PASS/???????15), repository-policy FAIL/exit1/445?(Step7 generated_atlas.png ????). ????????????????????????. ?????????data/?tools/ci?.github????????0, Godot????. ??PASS???????commit/push/PR????/merge/main update-ref0. v1.3.0?HEAD???main?f048a2b2, origin/main?0ac9fdc7 ??. ??: ???????30??????????????????????. ??????????????.
+
+---
+
+## 2026-10-20 PR #110 출처 144개 증거 분류 / PARTIAL · 머지 중단
+
+[0141t 후속: 전체144개 분류·추가 커밋·해시·출처 소유 문서](V130_PR110_PROVENANCE_2026-10-20.md). (a) 현재 원본·정확한 프롬프트 보존2개, (b) 정책용 원본·프롬프트 미반입142개, (c) 비생성물 정책 예외0개다. (b)142개는 모두 d8648efc의 동일 경로 blob 및 import_provenance.json의 SHA-256과 일치하며 역사적 SOURCE.md도 각각 하나 확인했다. 출처가 전혀 불명하거나 외부 원본이 소실됐다는 뜻이 아니다. 해당 정책용 원본·출처34폴더가 현재 출시 브랜치에 미반입돼 있다.
+
+(a) 꼬깃 원본2개만 사실 근거로 SOURCE.md에 기록했다. 미채택/대체된 역사 자료라 현재 런타임의 원본으로 선언하지 않았다. 현행 정책은 원본만 기록한 SOURCE.md를 허용하지 않아 이2개도 정책 해결 완료가 아니다. 이미지 변경 금지 범위에서 원본을 추가하거나 런타임 소유권을 중복 선언하지 않았다. 최종 로컬 repository-policy는 exit1/445행으로 원래 generated_atlas.png 매핑 누락에서 실패했다(새 미추적 문서는 공식 후보 목록 밖). 144행·144해시·142개 원본 blob/목록 대조와 문서 변경 범위 검사는 PASS다. 따라서 커밋·push·PR 본문 갱신·원격 검사 대기·머지·main 갱신 없이 중단한다. HEAD/main/불변v1.3.0은 f048a2b2, fetch 후 origin/main은 0ac9fdc7 유지. 초기9파일 보존 + 새 문서2파일, 총11파일 미커밋. Godot·이미지·코드·데이터·tools/ci·.github·보호 변경0. 다음: 헤드가 원본 반입 및 역사적 원본의 보관 구조를 사용자와 결정한다. 아래는 이전 세션 기록이다.
+
+---
+
+## 2026-10-20 PR #110 GitHub main 반영 / PARTIAL · 출처 매핑 누락으로 중단
+
+[PR #110 정책 검사·미매핑144개·후속 결정](V130_PR110_POLICY_2026-10-20.md). 0141r 후속으로 SOURCE.md6파일의 메타데이터14줄 형식만 정정했다(v 접두사·목록 표기). 지정6개 검사를 모두 실행했으며 repository-policy는 `assets/source/imagegen/v130r_step7_crumpled_map/generated_atlas.png`의 SOURCE.md 매핑 누락으로 FAIL, 나머지5개는 exit0(13/11 Python tests, 카탈로그, 정책12시나리오, Steam SETUP_PASS/외부미완료15)이다. 같은 정책 기준의 별도 대조에서 미매핑144개를 목록화했다. 사용자 지시 “형식 외 문제가 나오면 중단·보고”에 따라 출처 관계를 임의로 추가하지 않고 커밋·push·gh pr edit·머지·main 갱신 전에 중단했다.
+
+기존 제품 검증은 e70e04c2의 역사적 TARGETED_PASS이며 이번 메타데이터 변경 head의 승인이 아니다. SOURCE.md를 커밋하면 검증 SHA 이후 docs/handoff/만 허용하는 정책에도 걸리므로, 출처 정합 범위와 변경/검증 후 인계 커밋 분리 여부를 헤드가 결정해야 한다. 로컬 HEAD/main/불변 v1.3.0 태그 대상 f048a2b2, origin/main 0ac9fdc7 유지. 미커밋9파일(인계3·SOURCE.md6), 이미지·코드·데이터·정책·workflow·보호 변경0, Godot/게임 실행0. Steam 배포·0135/0140 후속 개발·전체 검수는 이번 범위가 아니다. 아래 기록은 과거 세션 이력이다.
+
+---

@@ -567,6 +567,10 @@ func _ready() -> void:
 	_refresh_campaign_save_status()
 	_set_screen(Constants.SCREEN_TITLE)
 	set_process_input(true)
+	if OS.get_name()=="Android" or OS.has_feature("mobile_touch_ui") or OS.get_cmdline_user_args().has("--mobile-touch-ui"):
+		var touch_ui := preload("res://scripts/core/MobileTouchUI.gd").new()
+		add_child(touch_ui)
+		touch_ui.setup(self)
 	if OS.has_feature("android"):
 		var lifecycle := preload("res://scripts/core/AndroidLifecycle.gd").new()
 		add_child(lifecycle)
@@ -1563,6 +1567,10 @@ func _suspended_interface_tick(delta: float) -> void:
 	if not combat_scene.skill_actions.is_active(): _story_tick_auto(delta)
 
 func _input(event: InputEvent) -> void:
+	if start_flow != null and start_flow.difficulty_open and event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+		start_flow.cancel_difficulty()
+		get_viewport().set_input_as_handled()
+		return
 	if start_flow.input(event):
 		get_viewport().set_input_as_handled()
 		return
@@ -4598,7 +4606,11 @@ func _on_ui_button_audio(button: BaseButton) -> void:
 		return
 	if bool(button.get_meta("ui_audio_silent", false)):
 		return
-	var lowered_text := str(button.text).to_lower()
+	var lowered_text: String
+	if UISettings.is_mobile_input() and not button is Button:
+		lowered_text = button.tooltip_text.to_lower()
+	else:
+		lowered_text = str(button.text).to_lower()
 	var action_id := "click"
 	var semantic_state := str(button.get_meta("ui_semantic_state", "default"))
 	var grade := str(button.get_meta("ui_button_grade", "legacy"))
@@ -4679,7 +4691,7 @@ func _show_combat_command_feedback(accepted: bool, title: String, recovery: Stri
 		title_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		title_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		title_label.add_theme_font_override("font", UIFontScript.font_for_role(UIFontScript.ROLE_EMPHASIS))
-		title_label.add_theme_font_size_override("font_size", 20)
+		title_label.add_theme_font_size_override("font_size", UISettings.scaled_font_size(20))
 		title_label.add_theme_color_override("font_color", accent)
 		toast.add_child(title_label)
 		if recovery != "":
@@ -4690,7 +4702,7 @@ func _show_combat_command_feedback(accepted: bool, title: String, recovery: Stri
 			recovery_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			recovery_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			recovery_label.add_theme_font_override("font", UIFontScript.font_for_role(UIFontScript.ROLE_BODY))
-			recovery_label.add_theme_font_size_override("font_size", 18)
+			recovery_label.add_theme_font_size_override("font_size", UISettings.scaled_font_size(18))
 			recovery_label.add_theme_color_override("font_color", Color("#f4eee6"))
 			toast.add_child(recovery_label)
 		var toast_tween := toast.create_tween()
@@ -4709,7 +4721,7 @@ func _show_combat_command_feedback(accepted: bool, title: String, recovery: Stri
 	marker.z_index = 3200
 	marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	marker.add_theme_font_override("font", UIFontScript.font_for_role(UIFontScript.ROLE_EMPHASIS))
-	marker.add_theme_font_size_override("font_size", 30)
+	marker.add_theme_font_size_override("font_size", UISettings.scaled_font_size(30))
 	marker.add_theme_color_override("font_color", accent)
 	marker.add_theme_color_override("font_outline_color", Color("#180f17"))
 	marker.add_theme_constant_override("outline_size", 5)
@@ -4739,7 +4751,7 @@ func _refresh_touch_orientation_notice(viewport_size: Vector2 = Vector2.ZERO) ->
 		physical_size = Vector2(window_size.x, window_size.y)
 	if physical_size.x <= 0.0 or physical_size.y <= 0.0:
 		return
-	if physical_size.y <= physical_size.x and physical_size.x / physical_size.y >= 1.45:
+	if physical_size.y <= physical_size.x and (UISettings.is_mobile_input() or physical_size.x / physical_size.y >= 1.45):
 		return
 	var notice = hud.panel(Rect2(0, 0, 1920, 1080), Color("#050308fc"), Color("#00000000"), "", "flat")
 	notice.name = "TouchPortraitOrientationNotice"
@@ -5415,9 +5427,10 @@ func _build_settings_display_category(parent: Control) -> void:
 	_build_layout_setting_row(parent, 284.0)
 	if UISettings.supports_window_mode():
 		_build_window_mode_setting_row(parent, 420.0)
-
-
-	for entry in [[148,"info"],[284,"settings"],[420,"encyclopedia"]]: settings_workspace.field_card(parent,entry[0],124,entry[1])
+	hud.label(parent,continuity.localized("그래픽: 색 조화","Graphics: Color harmony","图形：色彩协调"),Vector2(40,556),Vector2(450,36),22,Color("#f3eadc"))
+	hud.option_button(parent,Rect2(520,550,362,54),[{"label":continuity.localized("켜기","On","开启"),"value":"on"},{"label":continuity.localized("끄기","Off","关闭"),"value":"off"}],"on" if UISettings.color_harmony_enabled else "off",func(value): UISettings.set_color_harmony_enabled(value=="on",false),20,"ColorHarmonyOption")
+	hud.label(parent,continuity.localized("캐릭터 색과 그림자를 배경에 맞춥니다.","Blends character colors and shadows with the environment.","让角色色彩与阴影融入环境。"),Vector2(40,610),Vector2(842,54),20,Color("#bdb3c6"),HORIZONTAL_ALIGNMENT_LEFT,"",UIFontScript.ROLE_BODY,VERTICAL_ALIGNMENT_TOP,TextServer.AUTOWRAP_WORD_SMART,2)
+	for entry in [[148,"info"],[284,"settings"],[420,"encyclopedia"],[556,"settings"]]: settings_workspace.field_card(parent,entry[0],124,entry[1])
 
 func _build_settings_combat_category(parent: Control) -> void:
 	hud.label(parent, continuity.localized("전투 연출", "Combat effects", "战斗演出"), Vector2(40, 28), Vector2(850, 44), 26, Color("#f3eadc"), HORIZONTAL_ALIGNMENT_LEFT, "", UIFontScript.ROLE_EMPHASIS)
@@ -5431,20 +5444,29 @@ func _build_settings_combat_category(parent: Control) -> void:
 	hud.label(parent, continuity.localized("한번만: 첫 완료 기억 · 계속: 매번 표시\n끄기: 숫자와 기본 타격 효과 유지", "Once: remembers first completion. Every time: each activation.\nOff: keeps damage numbers and basic hit effects.", "一次：记住首次完成 · 每次：每次发动都显示\n关闭：保留伤害数字和基本打击效果"), Vector2(40, 240), Vector2(842, 95), 20, Color("#bdb3c6"), HORIZONTAL_ALIGNMENT_LEFT, "", UIFontScript.ROLE_BODY, VERTICAL_ALIGNMENT_TOP, TextServer.AUTOWRAP_WORD_SMART, 4)
 	hud.button(parent, continuity.localized("본 기록 초기화", "Reset viewed history", "重置观看记录"), Rect2(40, 340, 350, 46), Callable(self, "_reset_skill_cutscene_history_preview"), 20, "SkillCutsceneHistoryResetButton")
 	hud.label(parent, continuity.localized("기억한 스킬: ", "Remembered actions: ", "已记住动作：") + str(UISettings.skill_cutscene_seen.size()), Vector2(435, 344), Vector2(390, 36), 18, Color("#a99fba"))
-	hud.label(parent, continuity.localized("효과 줄이기", "Reduced effects", "减少效果"), Vector2(40, 394), Vector2(450, 36), 22, Color("#f3eadc"))
+	hud.label(parent, continuity.localized("번쩍임·흔들림 줄이기", "Reduce flashes & shake", "减少闪光与震动"), Vector2(40, 394), Vector2(450, 36), 22, Color("#f3eadc"))
 	hud.option_button(parent, Rect2(520, 388, 362, 54), [
-		{"label": continuity.localized("기본", "Normal", "默认"), "value": "normal"},
-		{"label": continuity.localized("줄이기", "Reduced", "减少"), "value": "reduced"}
+		{"label": continuity.localized("끄기", "Off", "关闭"), "value": "normal"},
+		{"label": continuity.localized("켜기", "On", "开启"), "value": "reduced"}
 	], "reduced" if UISettings.reduce_combat_effects else "normal", Callable(self, "_on_combat_effects_preview_changed"), 20, "CombatReducedEffectsOption")
 	hud.label(parent, continuity.localized("캐릭터 액션은 유지하면서 번쩍임과 화면 흔들림을 줄입니다. 숫자와 기본 전투 효과도 유지합니다.", "Keeps character actions while reducing flashes and camera shake. Damage numbers and basic effects remain.", "保留角色动作，同时减少闪光和画面震动，伤害数字及基本效果也会保留。"), Vector2(40, 466), Vector2(842, 116), 20, Color("#a99fba"), HORIZONTAL_ALIGNMENT_LEFT, "", UIFontScript.ROLE_BODY, VERTICAL_ALIGNMENT_TOP, TextServer.AUTOWRAP_WORD_SMART, 4)
 
-	_build_combat_speed_setting_row(parent,604.0)
-	hud.label(parent,continuity.localized("관전 자동 카메라","Automatic spectator camera","观战自动镜头"),Vector2(40,820),Vector2(460,40),22)
-	hud.option_button(parent,Rect2(520,814,362,54),[{"label":continuity.localized("켜기","On","开启"),"value":"on"},{"label":continuity.localized("끄기","Off","关闭"),"value":"off"}],"on" if UISettings.spectator_auto_camera else "off",func(value): UISettings.set_spectator_auto_camera(value=="on",false),20,"SpectatorAutoCameraOption")
-	hud.label(parent,continuity.localized("비전투 유닛 HP바 숨김","Hide idle unit HP bars","隐藏非战斗单位血条"),Vector2(40,922),Vector2(460,40),22)
-	hud.option_button(parent,Rect2(520,916,362,54),[{"label":continuity.localized("끄기","Off","关闭"),"value":"off"},{"label":continuity.localized("켜기","On","开启"),"value":"on"}],"on" if UISettings.hide_noncombat_hp_bars else "off",func(value): UISettings.set_hide_noncombat_hp_bars(value=="on",false),20,"HideNoncombatHPBarsOption")
-	settings_workspace.field_card(parent,922,76,"hp")
-	for entry in [[170,"tactics"],[394,"hp"],[604,"speed"],[820,"auto_play"]]: settings_workspace.field_card(parent,entry[0],200 if entry[0]==170 else (76 if entry[0]==820 else 184),entry[1])
+	hud.label(parent,continuity.localized("타격 효과 강도","Hit effect intensity","打击效果强度"),Vector2(40,604),Vector2(450,36),22,Color("#f3eadc"))
+	hud.option_button(parent,Rect2(520,598,362,54),[
+		{"label":continuity.localized("끄기","Off","关闭"),"value":"off"},
+		{"label":continuity.localized("보통","Normal","普通"),"value":"normal"},
+		{"label":continuity.localized("강하게","Strong","强烈"),"value":"strong"}
+	],UISettings.combat_effect_intensity,func(value): UISettings.set_combat_effect_intensity(value,false),20,"CombatEffectIntensityOption")
+	hud.label(parent,continuity.localized("끄기: 숫자·공격 동작 유지. 줄이기 설정이 강도보다 우선합니다.","Off keeps numbers and attack animations. Reduce flashes & shake takes priority.","关闭仍保留数字和攻击动作。减少闪光与震动优先于强度。"),Vector2(40,660),Vector2(842,62),20,Color("#a99fba"),HORIZONTAL_ALIGNMENT_LEFT,"",UIFontScript.ROLE_BODY,VERTICAL_ALIGNMENT_TOP,TextServer.AUTOWRAP_WORD_SMART,2)
+	settings_workspace.field_card(parent,604,124,"tactics")
+
+	_build_combat_speed_setting_row(parent,736.0)
+	hud.label(parent,continuity.localized("관전 자동 카메라","Automatic spectator camera","观战自动镜头"),Vector2(40,952),Vector2(460,40),22)
+	hud.option_button(parent,Rect2(520,946,362,54),[{"label":continuity.localized("켜기","On","开启"),"value":"on"},{"label":continuity.localized("끄기","Off","关闭"),"value":"off"}],"on" if UISettings.spectator_auto_camera else "off",func(value): UISettings.set_spectator_auto_camera(value=="on",false),20,"SpectatorAutoCameraOption")
+	hud.label(parent,continuity.localized("비전투 유닛 HP바 숨김","Hide idle unit HP bars","隐藏非战斗单位血条"),Vector2(40,1054),Vector2(460,40),22)
+	hud.option_button(parent,Rect2(520,1048,362,54),[{"label":continuity.localized("끄기","Off","关闭"),"value":"off"},{"label":continuity.localized("켜기","On","开启"),"value":"on"}],"on" if UISettings.hide_noncombat_hp_bars else "off",func(value): UISettings.set_hide_noncombat_hp_bars(value=="on",false),20,"HideNoncombatHPBarsOption")
+	settings_workspace.field_card(parent,1054,76,"hp")
+	for entry in [[170,"tactics"],[394,"hp"],[736,"speed"],[952,"auto_play"]]: settings_workspace.field_card(parent,entry[0],200 if entry[0]==170 else (76 if entry[0]==952 else 184),entry[1])
 
 func _build_settings_access_toggle(parent: Control, y: float, id: String, caption: String, key: String) -> void:
 	var toggle := CheckBox.new()
@@ -5454,7 +5476,7 @@ func _build_settings_access_toggle(parent: Control, y: float, id: String, captio
 	toggle.disabled = not settings_accessibility_persistable
 	toggle.tooltip_text = caption
 	toggle.theme = settings_workspace.kit_theme()
-	toggle.add_theme_font_size_override("font_size",26)
+	toggle.add_theme_font_size_override("font_size",UISettings.scaled_font_size(26))
 	toggle.toggled.connect(func(value: bool): _preview_settings_accessibility(key,value))
 	parent.add_child(toggle)
 
@@ -5496,8 +5518,8 @@ func _on_combat_effects_preview_changed(value: String) -> void:
 func _build_combat_speed_setting_row(parent: Control, y: float) -> void:
 	hud.label(parent, LanguageSettings.text("settings.display.remember_speed"), Vector2(40, y), Vector2(450, 34), 20, Color("#f3eadc"))
 	hud.option_button(parent, Rect2(520, y - 8, 362, 52), [
-		{"label": LanguageSettings.text("settings.display.speed_reset"), "value": "reset"},
-		{"label": LanguageSettings.text("settings.display.speed_remember"), "value": "remember"}
+		{"label": continuity.localized("항상 1배", "Reset to 1×", "总是1倍"), "value": "reset"},
+		{"label": continuity.localized("최근 속도 유지", "Remember", "记住速度"), "value": "remember"}
 	], "remember" if UISettings.remember_combat_speed else "reset", Callable(self, "_on_combat_speed_preview_changed"), 20, "RememberCombatSpeedOption")
 	hud.label(parent, LanguageSettings.text("settings.display.remember_speed_help"), Vector2(40, y + 54), Vector2(842, 60), 20, Color("#a99fba"), HORIZONTAL_ALIGNMENT_LEFT, "", UIFontScript.ROLE_BODY, VERTICAL_ALIGNMENT_TOP, TextServer.AUTOWRAP_WORD_SMART, 2)
 	hud.label(parent,continuity.localized("기본 전투 속도","Default battle speed","默认战斗速度"),Vector2(40,y+125),Vector2(450,38),22)
@@ -5535,11 +5557,14 @@ func _build_settings_preview(parent: Control) -> void:
 	var column: VBoxContainer = settings_workspace.card(parent,"SettingsPreviewCard",22)
 	var pane: PanelContainer = column.get_parent()
 	pane.position = Vector2(24,82); pane.size = Vector2(parent.size.x-48,310)
+	var preview_scroll := ScrollContainer.new()
+	preview_scroll.name = "SettingsPreviewScroll"; preview_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	preview_scroll.follow_focus = true; pane.add_child(preview_scroll); column.reparent(preview_scroll)
 	var title: String = LanguageSettings.text("settings.preview.tutorial") if settings_category == "general" else continuity.localized("변경 미리보기","Changes preview","更改预览")
 	settings_workspace.kit_line(column,title,"",Color("#f3eadc"))
 	var message: String = _tutorial_guidance_preview_text() if settings_category == "general" else continuity.localized("적용하면 변경한 값을 저장합니다. 취소하면 열기 전의 값으로 돌아갑니다.","Apply saves your changes. Cancel restores the values from when this screen opened.","应用会保存更改。取消会恢复打开此画面前的设置。")
 	if not settings_accessibility_persistable and settings_category in ["accessibility","audio","general"]:
-		settings_workspace.kit_copy(parent,continuity.localized("새 게임 후 캠페인 접근성을 조절할 수 있습니다.","Start a new game to edit campaign accessibility.","开始新游戏后可调整战役辅助设置。"),Rect2(26,502,368,130),24,Color("#bdb3c6"),"SettingsCampaignAccessNotice")
+		message += "\n\n"+continuity.localized("새 게임 후 캠페인 접근성을 조절할 수 있습니다.","Start a new game to edit campaign accessibility.","开始新游戏后可调整战役辅助设置。")
 	if settings_category == "display": message = LanguageSettings.text("settings.preview.room_body")
 	settings_text_preview_label = settings_workspace.kit_line(column,message,"SettingsPreviewText",Color("#c0b2c6"))
 	settings_text_preview_label.add_theme_font_size_override("font_size",preload("res://scripts/ui/UIStandard.gd").text_size(24))
@@ -5571,8 +5596,14 @@ func _on_audio_slider_changed(value: float, setting_id: String, value_label: Lab
 
 func _build_ui_setting_row(parent: Control, y: float) -> void:
 	hud.label(parent, LanguageSettings.text("settings.display.text_size"), Vector2(40, y), Vector2(520, 34), 20, Color("#f3eadc"), HORIZONTAL_ALIGNMENT_LEFT, "", UIFontScript.ROLE_EMPHASIS)
-	var value_label = hud.label(parent, "%d%%" % int(round(UISettings.text_scale * 100.0)), Vector2(742, y), Vector2(140, 34), 20, HUDController.COLOR_INFORMATION, HORIZONTAL_ALIGNMENT_RIGHT, "", UIFontScript.ROLE_EMPHASIS)
-	hud.slider(parent, Rect2(40, y + 50, 842, 36), UISettings.text_scale * 100.0, Callable(self, "_on_ui_scale_changed").bind(value_label), UISettings.MIN_TEXT_SCALE * 100.0, UISettings.MAX_TEXT_SCALE * 100.0, 5.0)
+	var options := [
+		{"label":continuity.localized("보통", "Normal", "标准"),"value":"1.0"},
+		{"label":continuity.localized("크게", "Large", "大"),"value":"1.15"},
+		{"label":continuity.localized("아주 크게", "Extra large", "特大"),"value":"1.3"}]
+	hud.option_button(parent,Rect2(520,y-8,362,58),options,str(UISettings.text_scale),func(value):
+		UISettings.set_text_scale(float(value),false)
+		_rebuild_settings_screen(),26,"TextSizePresetOption")
+	hud.label(parent,continuity.localized("기본 글자도 더 크게 · Android 추가 15%", "Larger base text · Android adds 15%", "增大基础字号 · Android另加15%"),Vector2(40,y+60),Vector2(842,46),22,Color("#c9bda8"))
 
 func _build_language_setting_row(parent: Control, y: float) -> void:
 	hud.label(parent, LanguageSettings.text("settings.language.label"), Vector2(40, y), Vector2(240, 34), 20, Color("#f3eadc"), HORIZONTAL_ALIGNMENT_LEFT, "", UIFontScript.ROLE_EMPHASIS)
@@ -5702,9 +5733,9 @@ func _build_layout_setting_row(parent: Control, y: float) -> void:
 		parent,
 		Rect2(520, y - 8, 362, 52),
 		[
-			{"label": LanguageSettings.text("settings.display.layout_auto"), "value": UISettings.LAYOUT_AUTO},
-			{"label": LanguageSettings.text("settings.display.layout_standard"), "value": UISettings.LAYOUT_STANDARD},
-			{"label": LanguageSettings.text("settings.display.layout_compact"), "value": UISettings.LAYOUT_COMPACT}
+			{"label": continuity.localized("자동", "Automatic", "自动"), "value": UISettings.LAYOUT_AUTO},
+			{"label": continuity.localized("표준", "Standard", "标准"), "value": UISettings.LAYOUT_STANDARD},
+			{"label": continuity.localized("간결", "Compact", "紧凑"), "value": UISettings.LAYOUT_COMPACT}
 		],
 		UISettings.layout_mode,
 		Callable(self, "_on_layout_mode_preview_changed"),
@@ -5731,6 +5762,7 @@ func _reset_settings_category() -> void:
 		"combat":
 			UISettings.set_skill_cutscene_policy(UISettings.DEFAULT_SKILL_CUTSCENE_POLICY, false)
 			UISettings.set_reduce_combat_effects(false, false)
+			UISettings.set_combat_effect_intensity(UISettings.DEFAULT_COMBAT_EFFECT_INTENSITY,false)
 			UISettings.set_hide_noncombat_hp_bars(false, false)
 			UISettings.set_remember_combat_speed(false, false)
 			UISettings.set_preferred_combat_speed(1.0,false)
@@ -5738,6 +5770,7 @@ func _reset_settings_category() -> void:
 			AudioSettings.reset_defaults(false)
 			settings_accessibility_draft.objective_alert_volume = CouncilChronicleScript.default_accessibility().objective_alert_volume
 		"display":
+			UISettings.set_color_harmony_enabled(true,false)
 			UISettings.set_text_scale(UISettings.DEFAULT_TEXT_SCALE, false)
 			UISettings.set_layout_mode(UISettings.DEFAULT_LAYOUT_MODE, false)
 			UISettings.set_window_mode(UISettings.DEFAULT_WINDOW_MODE, false)
@@ -5757,6 +5790,7 @@ func _rebuild_settings_screen() -> void:
 	hud.clear()
 	tutorial_targets.clear()
 	_build_settings_ui()
+	call_deferred("_wire_ui_audio_tree")
 
 func _apply_settings_changes() -> void:
 	# Keep each established writer and schema; undo partial writes if a later writer fails.
@@ -7217,13 +7251,15 @@ func _onboarding_name_screen_comment() -> String:
 		return LanguageSettings.text("name.comment.fallback")
 	return _onboarding_line_text(entries[0])
 
-func _onboarding_start_new_game() -> void:
+func _onboarding_start_new_game(difficulty_id: String = "normal") -> void:
+	start_flow.selected_difficulty = difficulty_id
 	if _title_reset_confirmation_required("new"):
 		return
 	if not _delete_campaign_save():
 		_set_screen(Constants.SCREEN_TITLE)
 		return
 	_onboarding_reset_game()
+	GameState.start_difficulty(difficulty_id)
 	_start_first_play_observation("new")
 	start_flow.start_prologue()
 
@@ -7246,9 +7282,12 @@ func _onboarding_start_quick_game() -> void:
 
 func _onboarding_reset_game(preserve_story_read_state: bool = false) -> void:
 	AchievementService.fresh_campaign()
+	var preserved_difficulty: String = GameState.difficulty
 	var preserved_story_cues: Array[String] = story_director.seen_cue_ids.duplicate()
 	var preserved_story_auto: bool = bool(story_director.auto_enabled)
 	GameState.reset()
+	if preserve_story_read_state:
+		GameState.start_difficulty(preserved_difficulty)
 	if has_meta(preload("res://scripts/map_builder/ApprovedGradeProgression.gd").SESSION):
 		remove_meta(preload("res://scripts/map_builder/ApprovedGradeProgression.gd").SESSION)
 	_reset_run_metrics()
@@ -9064,14 +9103,21 @@ func _show_update3_event_choice_overlay() -> void:
 	overlay.z_index = 700
 	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
 	var card = hud.child_panel(overlay, Rect2(460, 170, 1000, 740), Color("#17131ff8"), Color("#d7b45a"), 2)
-	hud.label(card, "성광 전선 사건 · DAY %02d" % GameState.day, Vector2(70, 48), Vector2(860, 36), 20, Color("#d7b45a"), HORIZONTAL_ALIGNMENT_CENTER, "", UIFontScript.ROLE_EMPHASIS)
-	hud.label(card, str(event.get("display_name", event_id)), Vector2(70, 104), Vector2(860, 64), 34, Color("#f7efe1"), HORIZONTAL_ALIGNMENT_CENTER, "", UIFontScript.ROLE_EMPHASIS, VERTICAL_ALIGNMENT_CENTER, TextServer.AUTOWRAP_WORD_SMART, 2)
-	hud.rich_label(card, str(event.get("text", "")), Vector2(100, 190), Vector2(800, 128), 21, Color("#ddd5e5"), UIFontScript.ROLE_DIALOGUE, TextServer.AUTOWRAP_WORD_SMART, VERTICAL_ALIGNMENT_CENTER)
+	hud.label(card, "성광 전선 사건 · DAY %02d" % GameState.day, Vector2(70, 40), Vector2(860, 60), 26, Color("#d7b45a"), HORIZONTAL_ALIGNMENT_CENTER, "", UIFontScript.ROLE_EMPHASIS)
+	hud.label(card, str(event.get("display_name", event_id)), Vector2(70, 122), Vector2(860, 152), 34, Color("#f7efe1"), HORIZONTAL_ALIGNMENT_CENTER, "", UIFontScript.ROLE_EMPHASIS, VERTICAL_ALIGNMENT_CENTER, TextServer.AUTOWRAP_WORD_SMART, 2)
+	hud.rich_label(card, str(event.get("text", "")), Vector2(100, 286), Vector2(800, 100), 26, Color("#ddd5e5"), UIFontScript.ROLE_DIALOGUE, TextServer.AUTOWRAP_WORD_SMART, VERTICAL_ALIGNMENT_CENTER)
+	var choice_scroll := ScrollContainer.new()
+	choice_scroll.name = "EventChoiceScroll"; choice_scroll.position = Vector2(100,410); choice_scroll.size = Vector2(800,228)
+	choice_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED; choice_scroll.follow_focus = true
+	card.add_child(choice_scroll)
+	var choice_column := VBoxContainer.new(); choice_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	choice_column.add_theme_constant_override("separation",16); choice_scroll.add_child(choice_column)
 	var choices: Array = event.get("choices", [])
 	for index in range(mini(choices.size(), 3)):
 		var choice: Dictionary = choices[index]
 		var choice_id := str(choice.get("id", ""))
-		var button = hud.button(card, str(choice.get("label", choice_id)), Rect2(130, 350 + index * 96, 740, 68), Callable(self, "_choose_update3_event").bind(event_id, choice_id), 20, "Update3EventChoiceButton_%d" % index)
+		var button = hud.button(choice_column, str(choice.get("label", choice_id)), Rect2(0,0,740,68), Callable(self, "_choose_update3_event").bind(event_id, choice_id), 26, "Update3EventChoiceButton_%d" % index)
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.tooltip_text = _update3_event_effect_label(choice.get("effects", {}))
 	hud.label(card, "선택은 이번 회차에 저장되며 다시 고를 수 없습니다.", Vector2(100, 660), Vector2(800, 34), 16, Color("#aaa2b6"), HORIZONTAL_ALIGNMENT_CENTER)
 

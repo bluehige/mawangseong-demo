@@ -15,6 +15,9 @@ static func enabled() -> bool:
 static func initial(game: Node, grade: String = "E") -> Dictionary:
 	var plan := Layout.read(grade)
 	var state := {"grade":grade,"size":Vector2i(plan.size[0],plan.size[1]),"buildings":[],"traps":[],"water":{},"catalog":{},"stage":1 if grade=="F" else 3,"day":1 if grade=="F" else 7,"resources":{"gold":1245,"mana":320,"food":18},"serial":0}
+	if grade == "F" and GameState.difficulty != "normal":
+		for key in state.resources:
+			state.resources[key] = GameState.Difficulty.amount(int(state.resources[key]), GameState.difficulty, "starting_resources")
 	state["stage_rules"] = JSON.parse_string(FileAccess.get_file_as_string("res://data/castle_evolution_stages.json"))
 	state["plan_defense"] = {}
 	for t in plan.traps: state.traps.append({"kind":str(t.kind),"cell":[int(t.cell[0]),int(t.cell[1])]})

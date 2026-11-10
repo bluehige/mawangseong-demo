@@ -134,6 +134,48 @@ static func auto_place(layout: Dictionary, members: Dictionary, unlocked: Array,
 			if placed: break
 	return next
 
+static func recommend(layout: Dictionary, members: Dictionary, unlocked: Array, limit: int, progression: Dictionary) -> Dictionary:
+	if layout.get("grade","")!="C" or int(layout.get("day",0))!=30:
+		return auto_place(layout,members,unlocked,limit)
+	# The last siege needs mutually supporting anchors rather than isolated
+	# watchtower/recovery defenders. Retain both throne guards and use only
+	# companions actually owned by this campaign, ranked by their earned level.
+	var owned: Array=unlocked.filter(func(id): return progression.has(members[id].species_id))
+	var ranked: Array=owned.duplicate()
+	ranked.sort_custom(func(a,b):
+		var la := int(progression[members[a].species_id].level)
+		var lb := int(progression[members[b].species_id].level)
+		return la>lb or (la==lb and members.keys().find(a)<members.keys().find(b)))
+	var trained := {}
+	for id in ranked: trained[id]=members[id]
+	var restricted: Dictionary=layout.duplicate(true)
+	var slots := {}
+	for building in restricted.defense_points:
+		var kind: String=Buildings.building(layout,building).kind
+		slots[building]=range(restricted.defense_points[building].size()) if kind in ["barracks","ward_core","throne"] else []
+		if slots[building].is_empty(): restricted.defense_points[building]=[]
+	var assigned := auto_place(restricted,trained,owned,limit)
+	var remaining := owned.filter(func(id): return not assigned.has(id))
+	remaining.sort_custom(func(a,b):
+		var la := int(progression[members[a].species_id].level)
+		var lb := int(progression[members[b].species_id].level)
+		return la>lb if la!=lb else str(a)<str(b))
+	for id in remaining:
+		if upkeep(assigned,members)+int(members[id].upkeep)>limit: continue
+		var placed := false
+		for building in slots:
+			var used := 0
+			for target in assigned.values():
+				if target.building==building: used+=1
+			if used>=int(Buildings.building(layout,building).capacity): continue
+			for slot in slots[building]:
+				var target := {"building":building,"slot":slot}
+				if occupant(assigned,target)!="": continue
+				var result := put(layout,assigned,id,target,members,owned)
+				assigned=result.assignments; placed=true; break
+			if placed: break
+	return assigned
+
 static func sanitize(layout: Dictionary, assignments: Dictionary, members: Dictionary) -> Dictionary:
 	var clean := {}; var used := {}
 	for id in assignments:

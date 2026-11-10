@@ -1,0 +1,12 @@
+{
+  "species": "official_paladin_selen",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 829042,
+  "sha256": "e56f986420101c14e338aad001fb7d6f58770220d71e9907104eb0c1c1e65a8b",
+  "pass_all": true
+}

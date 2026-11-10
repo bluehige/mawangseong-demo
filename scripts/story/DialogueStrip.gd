@@ -3,6 +3,16 @@ extends "res://scripts/ui/kit/KitPanel.gd"
 
 var raster_only := false
 
+func apply_dialogue_frame() -> void:
+	# Battle settlement can restyle the whole screen AFTER the presenter runs.
+	# Own the artwork and its content inset here so that pass is idempotent.
+	var frame := preload("res://scripts/ui/ObsidianStyleBox.gd").new()
+	frame.texture = preload("res://assets/ui/uiux/obsidian_panel.png")
+	for side in [SIDE_LEFT,SIDE_RIGHT]: frame.set_content_margin(side,80 if UISettings.is_mobile_input() else 64)
+	for side in [SIDE_TOP,SIDE_BOTTOM]: frame.set_content_margin(side,32)
+	add_theme_stylebox_override("panel",frame)
+	content.clip_contents = true
+
 func _draw() -> void:
 	if raster_only: return
 	super()

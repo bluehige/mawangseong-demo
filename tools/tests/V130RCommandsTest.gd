@@ -16,6 +16,9 @@ func run() -> void:
 	stack_days="5,15,27,30"; stack_seeds="130401,130402,130403"
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("label="): label=arg.get_slice("=",1)
+		if arg.begins_with("sample_source="): stack_source=arg.get_slice("=",1)
+		if arg.begins_with("sample_days="): stack_days=arg.get_slice("=",1)
+		if arg.begins_with("seeds="): stack_seeds=arg.get_slice("=",1)
 		if arg=="unit=true": unit_only=true
 		if arg=="capture=true": capture_mode=true
 	expect(OS.get_user_data_dir().replace("\\","/").contains("v130r_commands"),"isolated command test profile")
@@ -89,6 +92,7 @@ func battle_day() -> Dictionary:
 		return {}
 	var hp_start := GameState.demon_lord_hp
 	var max_hp_start := GameState.demon_lord_max_hp
+	var battle_view := view()
 	var assignments: Dictionary=view().monster_ui.assignments.duplicate(true)
 	command_events=[]
 	var steps := 0
@@ -141,6 +145,10 @@ func battle_day() -> Dictionary:
 		var coverage := {"seed":run_seed,"day":GameState.day,"status":status,"orders":command_events.size()}
 		command_coverage.append(coverage); result.command_coverage=coverage
 		if held: expect(command_events.size()==2,"triggered crisis records both issued orders")
+	var settle_started := Time.get_ticks_msec()
+	while is_instance_valid(battle_view) and battle_view.finish_pending and Time.get_ticks_msec()-settle_started<10000:
+		await get_tree().create_timer(.01).timeout
+	expect(not is_instance_valid(battle_view) or not battle_view.finish_pending,"command replay waits for deferred result")
 	await frames(5); await drain(); await frames(2)
 	return result
 
@@ -191,14 +199,17 @@ func test_commands(b) -> void:
 		game.combat_time=15.99
 		expect(b.command_remaining()>0,id+" persists until deadline")
 		view().battle_ui.refresh()
-		expect(view().battle_ui.command_timers[id].visible and view().battle_ui.command_timers[id].text!="",id+" visible remaining seconds")
+		if id in view().battle_ui.TACTICS:
+			expect(view().battle_ui.command_timers[id].visible and view().battle_ui.command_timers[id].text!="",id+" visible remaining seconds")
+		else: expect(not view().battle_ui.command_buttons.has(id),id+" compatibility path is hidden from the four-command bar")
 		game.combat_time=16.0
 		# Exercise real expiry on the next simulation tick, including the exact boundary.
 		b.physics_process(1.0/60.0)
 		expect(b.command=="" and b.command_target==null and b.command_point==Vector2.ZERO and b.command_remaining()==0,id+" clears expired target and movement")
 		expect(game.global_directive==Constants.DIRECTIVE_DEFENSE and b._directive_attack_multiplier(unit)==1.0 and b._apply_directive_damage_taken_modifier(unit,1000)==500,id+" returns to defense multipliers")
 		view().battle_ui.refresh()
-		expect(not view().battle_ui.command_timers[id].visible,id+" timer disappears after expiry")
+		if id in view().battle_ui.TACTICS:
+			expect(not view().battle_ui.command_timers[id].visible,id+" timer disappears after expiry")
 		unit.position=b.home(unit); unit.stop_navigation(); b.update_monster_path(unit)
 		expect(b.command_target==null,id+" leaves ordinary target selection")
 		expect(b._combat_action_target(unit,[other,target],100)==other,id+" ordinary attacks stop preferring the former focus")
@@ -207,8 +218,9 @@ func test_commands(b) -> void:
 		expect(not unit.path_points.is_empty() and unit.path_points.back().distance_to(b.home(unit))<80,id+" expired movement returns to defense post")
 		for enemy in game.enemy_units: enemy.down=false
 		unit_rows.append({"id":id,"active_attack":atk,"active_taken_per_1000":taken,"expired_attack":b._directive_attack_multiplier(unit),"expired_taken_per_1000":b._apply_directive_damage_taken_modifier(unit,1000)})
-	target._physics_process(4.1)
-	expect(target.forced_attack_target(game.monster_units,260)==null,"lure forced target expires with the original four-second status")
+	# Local hitstop pauses the actor clock; advance normal 60 Hz ticks.
+	for i in 258: target._physics_process(1.0/60.0)
+	expect(target.forced_attack_target(game.monster_units,260)==null,"lure expires after four simulation seconds plus bounded local hitstop")
 	b.issue_command("focus_attack",target.position,target)
 	var deadline: float=b.command_until
 	expect(not b.issue_command("focus_attack") and b.command_until==deadline,"invalid focus preserves existing command")

@@ -1,0 +1,79 @@
+{
+  "bible_identity_review": "Original equipment, color family, anatomy, front/SE/NE and pilot chibi style reviewed on three 960px boards; production accepted, final user taste approval pending.",
+  "direct_views_so_far": 14,
+  "max_view_dimension": 960,
+  "input_views": [
+    "originals-review.png",
+    "approved-style-reference.png",
+    "gutter-guide-preview.png"
+  ],
+  "bible_views": [
+    "bible-initial-qa-1.png",
+    "bible-initial-qa-2.png",
+    "bible-initial-qa-3.png"
+  ],
+  "godot_executed": false,
+  "animation_groups": [
+    {
+      "path": "animation-qa-1.png",
+      "species": [
+        "anti_magic_archer",
+        "bounty_tracker",
+        "bronze_automaton"
+      ],
+      "result": "PASS: front/back direction, equipment identity, attack contact F3 and grounded collapse reviewed; actual in-game timing not tested"
+    },
+    {
+      "path": "animation-qa-2.png",
+      "species": [
+        "choir_exorcist",
+        "coal_spark",
+        "combat_alchemist"
+      ],
+      "result": "PASS: staff/book, green potion bottles, connected fire silhouettes, front/back direction, attack contact and collapse reviewed"
+    },
+    {
+      "path": "animation-qa-3.png",
+      "species": [
+        "dusk_courier",
+        "engineer",
+        "explorer"
+      ],
+      "result": "PASS for accepted rows: winged courier, engineer tools/helmet, explorer sword/shield, front/back and collapse reviewed. Explorer SE attack remains missing, four candidates exhausted."
+    },
+    {
+      "path": "animation-qa-4.png",
+      "species": [
+        "investigator",
+        "ledger_binder",
+        "monster_binder"
+      ],
+      "result": "Investigator and monster binder identity/directions/contact/collapse accepted. Ledger SE attack attempt1 visually rejected for torso shrink; remaining rows accepted.",
+      "ledger_resolution": "SE attack attempt2 accepted in enlarged sheet; attempt1 remains persistently rejected."
+    },
+    {
+      "path": "animation-qa-5.png",
+      "species": [
+        "reliquary_guard",
+        "root_tender",
+        "royal_field_medic"
+      ],
+      "result": "PASS: lantern shield/mace, bark/leaves/hook staff, green medical orb/satchel, relative large tree size, front/back, contact and grounded collapse reviewed."
+    },
+    {
+      "path": "animation-qa-6.png",
+      "species": [
+        "royal_scout"
+      ],
+      "result": "PASS for accepted rows: blue hood/cape, bow/quiver, front/back, bow-string release contact and collapse reviewed. SE skill remains missing after four candidates."
+    }
+  ],
+  "additional_views": [
+    "ledger_binder-SE-all-animations.png (initial, torso shrink identified)",
+    "ledger_binder-SE-all-animations.png (attempt2 confirmation, compact ribbon and torso accepted)"
+  ],
+  "direct_view_limit": 15,
+  "all_direct_views_at_most_960px": true,
+  "final_user_taste_approval": "PENDING",
+  "actual_game_render": "NOT_RUN_USER_FORBIDS_GODOT"
+}

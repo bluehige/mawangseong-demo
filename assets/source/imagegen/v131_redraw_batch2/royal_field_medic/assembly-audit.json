@@ -1,0 +1,2430 @@
+{
+  "status": "complete",
+  "missing": [],
+  "selected_rows": [
+    {
+      "frames": [
+        {
+          "slot": "idle",
+          "frame": 0,
+          "cell": 0,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 27.498519615551825,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.6578947368421053,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 1,
+          "cell": 1,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 27.674910754603395,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.6578947368421053,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 2,
+          "cell": 2,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 27.80153683873047,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.6578947368421053,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 3,
+          "cell": 3,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 27.732617804202672,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.6578947368421053,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch2\\royal_field_medic\\SE\\idle\\attempt1.png",
+      "source_sha256": "bd0d42898b5c0f8561116d33ccafff27623b89967b24c5ce9bcd6dc45d5a94bc",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 38928,
+        "after_resize": 2503
+      },
+      "component_gutters": [
+        220.1317787144782,
+        220.1317787144782,
+        219.20310216782974,
+        219.20310216782974
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            77,
+            147,
+            453,
+            649
+          ],
+          "destination": [
+            71,
+            81
+          ],
+          "scale": 0.30158730158730157,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            615,
+            145,
+            994,
+            649
+          ],
+          "destination": [
+            71,
+            80
+          ],
+          "scale": 0.30158730158730157,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1160,
+            148,
+            1536,
+            649
+          ],
+          "destination": [
+            71,
+            81
+          ],
+          "scale": 0.30158730158730157,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1703,
+            148,
+            2076,
+            649
+          ],
+          "destination": [
+            72,
+            81
+          ],
+          "scale": 0.30158730158730157,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "royal_field_medic",
+      "direction": "SE",
+      "slot": "idle",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "move",
+          "frame": 0,
+          "cell": 0,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.43819652248948,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.9736842105263157,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 1,
+          "cell": 1,
+          "height": 149,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.89305757220078,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.9736842105263157,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 2,
+          "cell": 2,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.391444723998013,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.9736842105263157,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 3,
+          "cell": 3,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.411505906481423,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.9736842105263157,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 4,
+          "cell": 4,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.3813414285376,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.9736842105263157,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 5,
+          "cell": 5,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.549160607773455,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.9736842105263157,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch2\\royal_field_medic\\SE\\move\\attempt1.png",
+      "source_sha256": "28a8ab2a33606877ace888f9a1b6d43ce1b5f10cbdfd74b1f7ffbf304b24c0b0",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 43160,
+        "after_resize": 3569
+      },
+      "component_gutters": [
+        128.01562404644207,
+        128.01562404644207,
+        128.0,
+        128.0,
+        129.07362240210043,
+        148.0
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            53,
+            251,
+            311,
+            619
+          ],
+          "destination": [
+            75,
+            81
+          ],
+          "scale": 0.40970350404312667,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            399,
+            255,
+            678,
+            620
+          ],
+          "destination": [
+            71,
+            83
+          ],
+          "scale": 0.40970350404312667,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            765,
+            251,
+            1032,
+            622
+          ],
+          "destination": [
+            73,
+            80
+          ],
+          "scale": 0.40970350404312667,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1124,
+            252,
+            1398,
+            621
+          ],
+          "destination": [
+            72,
+            82
+          ],
+          "scale": 0.40970350404312667,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1491,
+            249,
+            1758,
+            620
+          ],
+          "destination": [
+            73,
+            80
+          ],
+          "scale": 0.40970350404312667,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1866,
+            251,
+            2124,
+            621
+          ],
+          "destination": [
+            75,
+            81
+          ],
+          "scale": 0.40970350404312667,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "royal_field_medic",
+      "direction": "SE",
+      "slot": "move",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "attack",
+          "frame": 0,
+          "cell": 0,
+          "height": 149,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.679895744758376,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.3245033112582782,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 1,
+          "cell": 1,
+          "height": 149,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.27688923024679,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.3245033112582782,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 2,
+          "cell": 2,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.256896142230424,
+          "strike_frame": true,
+          "empty": false,
+          "height_spread_percent": 1.3245033112582782,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 3,
+          "cell": 3,
+          "height": 149,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.646305298273962,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.3245033112582782,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 4,
+          "cell": 4,
+          "height": 149,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.527613387813698,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.3245033112582782,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 5,
+          "cell": 5,
+          "height": 149,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.54797529281665,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.3245033112582782,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": true,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch2\\royal_field_medic\\SE\\attack\\attempt2.png",
+      "source_sha256": "be47eabf5e5edcf40fb1dd6e6b4560fa7f5554ad8c0ebb71b435516e5e2e03c5",
+      "source_size": [
+        2169,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 48467,
+        "after_resize": 3703
+      },
+      "component_gutters": [
+        96.15092303249095,
+        82.34682750416071,
+        47.07440918375928,
+        47.07440918375928,
+        60.60528029800704,
+        117.0
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            42,
+            201,
+            336,
+            575
+          ],
+          "destination": [
+            69,
+            82
+          ],
+          "scale": 0.4021164021164021,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            406,
+            201,
+            691,
+            575
+          ],
+          "destination": [
+            70,
+            82
+          ],
+          "scale": 0.4021164021164021,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            740,
+            197,
+            1130,
+            575
+          ],
+          "destination": [
+            49,
+            80
+          ],
+          "scale": 0.4021164021164021,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1126,
+            201,
+            1467,
+            575
+          ],
+          "destination": [
+            59,
+            82
+          ],
+          "scale": 0.4021164021164021,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1499,
+            201,
+            1764,
+            575
+          ],
+          "destination": [
+            74,
+            82
+          ],
+          "scale": 0.4021164021164021,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1863,
+            201,
+            2151,
+            575
+          ],
+          "destination": [
+            70,
+            82
+          ],
+          "scale": 0.4021164021164021,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "royal_field_medic",
+      "direction": "SE",
+      "slot": "attack",
+      "attempt": 2
+    },
+    {
+      "frames": [
+        {
+          "slot": "skill",
+          "frame": 0,
+          "cell": 0,
+          "height": 117,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 26.123996008573897,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 29.801324503311257,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 1,
+          "cell": 1,
+          "height": 120,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 26.346277952875894,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 29.801324503311257,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 2,
+          "cell": 2,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 26.455463620321016,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 29.801324503311257,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 3,
+          "cell": 3,
+          "height": 116,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 26.04139943316596,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 29.801324503311257,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 4,
+          "cell": 4,
+          "height": 106,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 26.13180322155563,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 29.801324503311257,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 5,
+          "cell": 5,
+          "height": 118,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 26.270891788652804,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 29.801324503311257,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch2\\royal_field_medic\\SE\\skill\\attempt1.png",
+      "source_sha256": "aa794c19add5dcb55746c5628d61980662163e59dc337c5ce0b19b0130e44d5c",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 38057,
+        "after_resize": 2855
+      },
+      "component_gutters": [
+        159.3988707613702,
+        129.00387591076478,
+        86.57944328765345,
+        86.57944328765345,
+        119.50732195141852,
+        125.60254774486066
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            89,
+            259,
+            323,
+            598
+          ],
+          "destination": [
+            87,
+            115
+          ],
+          "scale": 0.34467120181405897,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            440,
+            247,
+            714,
+            596
+          ],
+          "destination": [
+            81,
+            112
+          ],
+          "scale": 0.34467120181405897,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            784,
+            155,
+            1059,
+            596
+          ],
+          "destination": [
+            80,
+            80
+          ],
+          "scale": 0.34467120181405897,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1127,
+            259,
+            1429,
+            598
+          ],
+          "destination": [
+            76,
+            115
+          ],
+          "scale": 0.34467120181405897,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1513,
+            285,
+            1769,
+            596
+          ],
+          "destination": [
+            84,
+            125
+          ],
+          "scale": 0.34467120181405897,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1868,
+            257,
+            2094,
+            598
+          ],
+          "destination": [
+            89,
+            114
+          ],
+          "scale": 0.34467120181405897,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "royal_field_medic",
+      "direction": "SE",
+      "slot": "skill",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "hit",
+          "frame": 0,
+          "cell": 0,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 26.549057778674687,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.3157894736842106,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "hit",
+          "frame": 1,
+          "cell": 1,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 27.04266718307054,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.3157894736842106,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch2\\royal_field_medic\\SE\\hit\\attempt1.png",
+      "source_sha256": "fdce3c40b004db930aba1e855b67168a4389e9c690ca842e10f7da4d375cd236",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 12990,
+        "after_resize": 1412
+      },
+      "component_gutters": [
+        440.0,
+        440.0
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            429,
+            206,
+            866,
+            666
+          ],
+          "destination": [
+            56,
+            82
+          ],
+          "scale": 0.3261802575107296,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1279,
+            201,
+            1679,
+            667
+          ],
+          "destination": [
+            63,
+            80
+          ],
+          "scale": 0.3261802575107296,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "royal_field_medic",
+      "direction": "SE",
+      "slot": "hit",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "death",
+          "frame": 0,
+          "cell": 0,
+          "height": 135,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 26.633675706757632,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 50.666666666666664,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 1,
+          "cell": 1,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.839633691784723,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 50.666666666666664,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 2,
+          "cell": 2,
+          "height": 138,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.73728124543052,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 50.666666666666664,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 3,
+          "cell": 3,
+          "height": 74,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 26.443974411117924,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 50.666666666666664,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch2\\royal_field_medic\\SE\\death\\attempt1.png",
+      "source_sha256": "f755d8a3e06a99b8623c6af9f833d3cc7f87920cdd177d6fa827c38de2df5e7f",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 29505,
+        "after_resize": 2518
+      },
+      "component_gutters": [
+        247.1639132235934,
+        163.21764610482532,
+        118.0,
+        118.0
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            126,
+            284,
+            466,
+            599
+          ],
+          "destination": [
+            55,
+            96
+          ],
+          "scale": 0.43059490084985835,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            651,
+            245,
+            1060,
+            598
+          ],
+          "destination": [
+            40,
+            81
+          ],
+          "scale": 0.43059490084985835,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1129,
+            278,
+            1547,
+            600
+          ],
+          "destination": [
+            38,
+            93
+          ],
+          "scale": 0.43059490084985835,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1661,
+            430,
+            2119,
+            604
+          ],
+          "destination": [
+            29,
+            157
+          ],
+          "scale": 0.43059490084985835,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "royal_field_medic",
+      "direction": "SE",
+      "slot": "death",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "idle",
+          "frame": 0,
+          "cell": 0,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 26.68230628627171,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.0,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 1,
+          "cell": 1,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 26.501325747037185,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.0,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 2,
+          "cell": 2,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 26.566944061929092,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.0,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 3,
+          "cell": 3,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 26.398874478750642,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.0,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch2\\royal_field_medic\\NE\\idle\\attempt1.png",
+      "source_sha256": "daaf037164150f5b7bb266f20b791077c084d1b3a483d3f505c42cf74f8c7541",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 32833,
+        "after_resize": 2656
+      },
+      "component_gutters": [
+        259.9326835932719,
+        259.64976410541954,
+        259.64976410541954,
+        262.32232081925474
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            130,
+            174,
+            433,
+            620
+          ],
+          "destination": [
+            76,
+            80
+          ],
+          "scale": 0.34080717488789236,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            669,
+            174,
+            979,
+            620
+          ],
+          "destination": [
+            75,
+            80
+          ],
+          "scale": 0.34080717488789236,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1216,
+            175,
+            1519,
+            620
+          ],
+          "destination": [
+            76,
+            80
+          ],
+          "scale": 0.34080717488789236,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1756,
+            174,
+            2063,
+            620
+          ],
+          "destination": [
+            75,
+            80
+          ],
+          "scale": 0.34080717488789236,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "royal_field_medic",
+      "direction": "NE",
+      "slot": "idle",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "move",
+          "frame": 0,
+          "cell": 0,
+          "height": 149,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 26.91530063917231,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.9867549668874172,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 1,
+          "cell": 1,
+          "height": 148,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 26.746326766447623,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.9867549668874172,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 2,
+          "cell": 2,
+          "height": 149,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 26.838818724420207,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.9867549668874172,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 3,
+          "cell": 3,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 26.643375849825325,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.9867549668874172,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 4,
+          "cell": 4,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 26.8770226066542,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.9867549668874172,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 5,
+          "cell": 5,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 27.10626411239833,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.9867549668874172,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch2\\royal_field_medic\\NE\\move\\attempt1.png",
+      "source_sha256": "8b856635398fd63006d97b84b3a1b6b2506af7db649e56af211959f214c295aa",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 57894,
+        "after_resize": 3695
+      },
+      "component_gutters": [
+        162.4438364481706,
+        150.08331019803634,
+        143.28293687665675,
+        143.28293687665675,
+        142.79005567615695,
+        142.79005567615695
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            54,
+            228,
+            294,
+            584
+          ],
+          "destination": [
+            77,
+            83
+          ],
+          "scale": 0.4222222222222222,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            432,
+            226,
+            672,
+            580
+          ],
+          "destination": [
+            77,
+            83
+          ],
+          "scale": 0.4222222222222222,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            797,
+            225,
+            1043,
+            579
+          ],
+          "destination": [
+            76,
+            83
+          ],
+          "scale": 0.4222222222222222,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1166,
+            226,
+            1405,
+            584
+          ],
+          "destination": [
+            77,
+            81
+          ],
+          "scale": 0.4222222222222222,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1518,
+            224,
+            1767,
+            584
+          ],
+          "destination": [
+            75,
+            80
+          ],
+          "scale": 0.4222222222222222,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1889,
+            225,
+            2126,
+            581
+          ],
+          "destination": [
+            78,
+            82
+          ],
+          "scale": 0.4222222222222222,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "royal_field_medic",
+      "direction": "NE",
+      "slot": "move",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "attack",
+          "frame": 0,
+          "cell": 0,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.710370783506228,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.0,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 1,
+          "cell": 1,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.68088539861182,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.0,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 2,
+          "cell": 2,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.820050610985366,
+          "strike_frame": true,
+          "empty": false,
+          "height_spread_percent": 0.0,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 3,
+          "cell": 3,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.48765180945488,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.0,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 4,
+          "cell": 4,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.46832499381144,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.0,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 5,
+          "cell": 5,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.291669239505996,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.0,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": true,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch2\\royal_field_medic\\NE\\attack\\attempt2.png",
+      "source_sha256": "024f523b69294f52db90de8d006f92201832db053da8035f43ed3c1c85e2521e",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 40922,
+        "after_resize": 3933
+      },
+      "component_gutters": [
+        131.7269904006009,
+        97.49358953285082,
+        97.49358953285082,
+        78.40918313565064,
+        78.40918313565064,
+        131.0
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            60,
+            244,
+            302,
+            564
+          ],
+          "destination": [
+            70,
+            80
+          ],
+          "scale": 0.475,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            396,
+            244,
+            692,
+            564
+          ],
+          "destination": [
+            57,
+            80
+          ],
+          "scale": 0.475,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            760,
+            244,
+            1098,
+            564
+          ],
+          "destination": [
+            47,
+            80
+          ],
+          "scale": 0.475,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1161,
+            244,
+            1478,
+            564
+          ],
+          "destination": [
+            52,
+            80
+          ],
+          "scale": 0.475,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1526,
+            244,
+            1784,
+            564
+          ],
+          "destination": [
+            66,
+            80
+          ],
+          "scale": 0.475,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1891,
+            244,
+            2116,
+            564
+          ],
+          "destination": [
+            74,
+            80
+          ],
+          "scale": 0.475,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "royal_field_medic",
+      "direction": "NE",
+      "slot": "attack",
+      "attempt": 2
+    },
+    {
+      "frames": [
+        {
+          "slot": "skill",
+          "frame": 0,
+          "cell": 0,
+          "height": 105,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.995511311791585,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 30.4635761589404,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 1,
+          "cell": 1,
+          "height": 123,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.453505774441396,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 30.4635761589404,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 2,
+          "cell": 2,
+          "height": 141,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.706460165545764,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 30.4635761589404,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 3,
+          "cell": 3,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.18340939077687,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 30.4635761589404,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 4,
+          "cell": 4,
+          "height": 113,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.51131168971738,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 30.4635761589404,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 5,
+          "cell": 5,
+          "height": 105,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.651291331247624,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 30.4635761589404,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch2\\royal_field_medic\\NE\\skill\\attempt1.png",
+      "source_sha256": "86fdc354903087c587efbd4145b3576390e744cffa642c8bea717176621ff05d",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 48166,
+        "after_resize": 2711
+      },
+      "component_gutters": [
+        186.0,
+        158.39823231336896,
+        138.3979768638256,
+        138.3979768638256,
+        156.8948692596415,
+        156.8948692596415
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            67,
+            300,
+            274,
+            595
+          ],
+          "destination": [
+            91,
+            126
+          ],
+          "scale": 0.35933806146572106,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            443,
+            255,
+            657,
+            597
+          ],
+          "destination": [
+            89,
+            109
+          ],
+          "scale": 0.35933806146572106,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            796,
+            204,
+            1028,
+            598
+          ],
+          "destination": [
+            86,
+            90
+          ],
+          "scale": 0.35933806146572106,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1144,
+            174,
+            1351,
+            597
+          ],
+          "destination": [
+            91,
+            80
+          ],
+          "scale": 0.35933806146572106,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1504,
+            284,
+            1763,
+            598
+          ],
+          "destination": [
+            81,
+            119
+          ],
+          "scale": 0.35933806146572106,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1906,
+            303,
+            2096,
+            595
+          ],
+          "destination": [
+            94,
+            127
+          ],
+          "scale": 0.35933806146572106,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "royal_field_medic",
+      "direction": "NE",
+      "slot": "skill",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "hit",
+          "frame": 0,
+          "cell": 0,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.819530352083913,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 9.868421052631579,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "hit",
+          "frame": 1,
+          "cell": 1,
+          "height": 137,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.455366168287522,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 9.868421052631579,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch2\\royal_field_medic\\NE\\hit\\attempt1.png",
+      "source_sha256": "073d3776b34eca59d30b707f09926b183fb4f1b0ad16434072b6039cd0dd2ff8",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 14666,
+        "after_resize": 1316
+      },
+      "component_gutters": [
+        320.8254977398149,
+        320.8254977398149
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            533,
+            157,
+            989,
+            653
+          ],
+          "destination": [
+            58,
+            80
+          ],
+          "scale": 0.3064516129032258,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1276,
+            205,
+            1701,
+            653
+          ],
+          "destination": [
+            63,
+            95
+          ],
+          "scale": 0.3064516129032258,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "royal_field_medic",
+      "direction": "NE",
+      "slot": "hit",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "death",
+          "frame": 0,
+          "cell": 0,
+          "height": 142,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 25.005886478401532,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 40.140845070422536,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 1,
+          "cell": 1,
+          "height": 125,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.274899967605393,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 40.140845070422536,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 2,
+          "cell": 2,
+          "height": 96,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.646422952199202,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 40.140845070422536,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 3,
+          "cell": 3,
+          "height": 85,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.807197921253287,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 40.140845070422536,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch2\\royal_field_medic\\NE\\death\\attempt1.png",
+      "source_sha256": "462e96ad9518cf80e93ec264da011c806fb91b8ed84bd27fa6a97c6c7a32722c",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 23503,
+        "after_resize": 2358
+      },
+      "component_gutters": [
+        276.8483339303309,
+        185.77943912069495,
+        145.16542288024377,
+        145.16542288024377
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            137,
+            308,
+            413,
+            596
+          ],
+          "destination": [
+            60,
+            90
+          ],
+          "scale": 0.4933920704845815,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            639,
+            347,
+            973,
+            605
+          ],
+          "destination": [
+            45,
+            106
+          ],
+          "scale": 0.4933920704845815,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1118,
+            408,
+            1541,
+            605
+          ],
+          "destination": [
+            23,
+            135
+          ],
+          "scale": 0.4933920704845815,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1663,
+            430,
+            2117,
+            605
+          ],
+          "destination": [
+            16,
+            146
+          ],
+          "scale": 0.4933920704845815,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "royal_field_medic",
+      "direction": "NE",
+      "slot": "death",
+      "attempt": 1
+    }
+  ]
+}

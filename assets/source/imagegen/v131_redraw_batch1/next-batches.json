@@ -1,0 +1,61 @@
+{
+  "carryover_batch1": [
+    {
+      "species": "mimic_porter",
+      "missing": [
+        "SE/idle"
+      ]
+    },
+    {
+      "species": "rat_union",
+      "missing": [
+        "SE/attack",
+        "NE/attack"
+      ]
+    },
+    {
+      "species": "slime",
+      "missing": [
+        "SE/idle"
+      ]
+    }
+  ],
+  "batch2_enemies": [
+    "anti_magic_archer",
+    "bounty_tracker",
+    "bronze_automaton",
+    "choir_exorcist",
+    "coal_spark",
+    "combat_alchemist",
+    "dusk_courier",
+    "engineer",
+    "explorer",
+    "investigator",
+    "ledger_binder",
+    "monster_binder",
+    "reliquary_guard",
+    "root_tender",
+    "royal_field_medic",
+    "royal_scout"
+  ],
+  "batch3_enemies": [
+    "seal_chainbearer",
+    "shadow_duelist",
+    "shieldbearer",
+    "spore_doll",
+    "supply_raider",
+    "thief",
+    "ward_breaker",
+    "guild_commissioner_roman",
+    "official_hero_leon",
+    "official_paladin_selen",
+    "rival_brassa_council_champion",
+    "rival_mirella_council_champion",
+    "rival_vesper_council_champion",
+    "roman",
+    "royal_strategist_evelyn",
+    "selen_trainee_paladin",
+    "trainee_hero"
+  ],
+  "rule": "All bosses and special characters reserved for batch3; 16/17 split."
+}

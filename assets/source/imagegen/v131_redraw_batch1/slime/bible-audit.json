@@ -1,0 +1,12 @@
+{
+  "species": "slime",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 980499,
+  "sha256": "e5dabc7f5302351c327a15f96ab4ed08ac0e88741b6a9ba67eebde6e047a5637",
+  "pass_all": true
+}

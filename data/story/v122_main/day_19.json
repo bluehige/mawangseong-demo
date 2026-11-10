@@ -116,7 +116,7 @@
           "id": "STORY_D19_MANAGEMENT_012",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "맞습니다. 초반 전열에 힘을 다 쓰지 않는 것이 중요합니다.",
+          "text_ko": "맞습니다. 초반 전열에 힘을 다 빼지 마십시오.",
           "emotion_direction": "고개를 끄덕임",
           "portrait_emotion": "stern",
           "source_line": 1466
@@ -262,7 +262,7 @@
           "id": "STORY_D19_COMBAT_01_001",
           "speaker_id": "CHR_ROLO",
           "speaker_label": "로로",
-          "text_ko": "초반 선발대 진입! 어제 남긴 흔적대로 구성이 달라졌어!",
+          "text_ko": "선발대 진입! 어제 남긴 흔적대로 구성이 바뀌었어!",
           "emotion_direction": "보고",
           "portrait_emotion": "briefing",
           "source_line": 1485

@@ -304,6 +304,8 @@ static func validate_payload(payload: Dictionary, summary: Dictionary) -> String
 		return story_validation_error
 
 	var game_state: Dictionary = payload.get("game_state", {})
+	if not preload("res://scripts/systems/Difficulty.gd").valid(game_state.get("difficulty", "normal")):
+		return "Invalid campaign difficulty"
 	for required_key in REQUIRED_GAME_STATE_KEYS:
 		if not game_state.has(required_key):
 			return "게임 진행 정보가 누락되었습니다: %s" % required_key

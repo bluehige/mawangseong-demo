@@ -1,0 +1,12 @@
+{
+  "species": "stone_sentinel",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 852181,
+  "sha256": "c693a164286340a9912c6693846d1eed237fcaf218ba5d25c62436064610d227",
+  "pass_all": true
+}

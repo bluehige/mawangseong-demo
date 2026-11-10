@@ -1,0 +1,157 @@
+{
+  "targetSpecies": "kobold_scout",
+  "speciesIndex": 1,
+  "phase": "bible",
+  "directionIndex": 0,
+  "slotIndex": 0,
+  "attempt": 1,
+  "done": true,
+  "history": [
+    {
+      "species": "kobold_scout",
+      "phase": "bible",
+      "dir": "SE",
+      "slot": "idle",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/kobold_scout/bible-original.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-c57de066-94bf-4765-bcd2-da6fcba5f449.png"
+    },
+    {
+      "species": "kobold_scout",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "idle",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/kobold_scout/SE/idle/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-908b1792-418f-4367-85b9-b20f134140c6.png"
+    },
+    {
+      "species": "kobold_scout",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "move",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/kobold_scout/SE/move/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-bcd8fa0e-6a79-460c-8a6f-e57c930d7a67.png"
+    },
+    {
+      "species": "kobold_scout",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "attack",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/kobold_scout/SE/attack/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-9cccec2d-67a5-4691-b211-a3cdb77ef268.png"
+    },
+    {
+      "species": "kobold_scout",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "skill",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/kobold_scout/SE/skill/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-084312b1-ffa4-4433-9ad2-ed4731672738.png"
+    },
+    {
+      "species": "kobold_scout",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "hit",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/kobold_scout/SE/hit/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-5bf8c18c-6f1d-4973-9177-a09a0d91764a.png"
+    },
+    {
+      "species": "kobold_scout",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "death",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/kobold_scout/SE/death/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-4a8457a3-09d4-4416-9a66-90543069762f.png"
+    },
+    {
+      "species": "kobold_scout",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "idle",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/kobold_scout/NE/idle/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-ff6f6f4d-58a4-4a33-99e0-29e5408cfce1.png"
+    },
+    {
+      "species": "kobold_scout",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "move",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/kobold_scout/NE/move/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-4fb1fec9-5182-45ad-a90d-373213fd4b43.png"
+    },
+    {
+      "species": "kobold_scout",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "attack",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/kobold_scout/NE/attack/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-f5fb6c85-6ec1-4736-914d-6b873447b4cf.png"
+    },
+    {
+      "species": "kobold_scout",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "skill",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/kobold_scout/NE/skill/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-d9b48902-1daf-46ef-ab68-81dc45c3c32f.png"
+    },
+    {
+      "species": "kobold_scout",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "hit",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/kobold_scout/NE/hit/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-4873161c-b818-4033-ba50-752fd26d1ff3.png"
+    },
+    {
+      "species": "kobold_scout",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "death",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/kobold_scout/NE/death/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-5bf04156-453f-4f14-a434-c29b09795d2a.png"
+    }
+  ],
+  "calls": 13,
+  "idleAttempt": {},
+  "lastFailure": ""
+}

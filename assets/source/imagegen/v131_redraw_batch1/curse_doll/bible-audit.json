@@ -1,0 +1,12 @@
+{
+  "species": "curse_doll",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 739542,
+  "sha256": "d75fb4d96ef559f27495fc1eae0b870a68fdb3fc2037adefe9f35f9f8c298ebb",
+  "pass_all": true
+}

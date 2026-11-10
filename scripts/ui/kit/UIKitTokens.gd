@@ -44,7 +44,7 @@ const SHADOW_OFFSET := Vector2(0, 3)
 const GLOW_SIZE := 8
 const TITLE_SIZE := 36
 const BODY_SIZE := 26
-const SUPPORT_SIZE := 24
+const SUPPORT_SIZE := 26
 const NUMBER_SIZE := 28
 const BUTTON_SIZE := 28
 const BUTTON_HEIGHT := 70
@@ -59,7 +59,7 @@ const ICON_BUTTON_SIZE := 84
 const PORTRAIT_SIZE := 240
 const TOOLTIP_SIZE := 26
 const TOOLTIP_WIDTH := 560
-const TOUCH_SCALE := 1.35
+const TOUCH_SCALE := 1.15
 const RESOURCE_COLORS := {"gold": GOLD, "mana": MANA, "food": FOOD, "infamy": INFAMY}
 # Legacy palette aliases preserve existing screens until their U5 migration.
 const LEGACY_INK := Color("#17121f")
@@ -69,7 +69,8 @@ const LEGACY_MUTED := Color("#c0b2c6")
 const LEGACY_GOLD := Color("#e8bd76")
 
 static func font_size(base: int, text_scale: float = 1.0, touch: bool = false) -> int:
-	return maxi(SUPPORT_SIZE, roundi(base * clampf(text_scale, 0.9, 1.15) * (TOUCH_SCALE if touch else 1.0)))
+	var minimum := 22 if base <= 22 else BODY_SIZE
+	return ceili(maxi(minimum,base) * clampf(text_scale, 1.0, 1.3) * (TOUCH_SCALE if touch else 1.0))
 
 static func geometry_scale(text_scale: float = 1.0, touch: bool = false) -> float:
 	return maxf(1.0, text_scale) * (TOUCH_SCALE if touch else 1.0)

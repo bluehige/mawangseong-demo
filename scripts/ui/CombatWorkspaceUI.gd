@@ -119,7 +119,7 @@ func build_core() -> void:
 		b.pressed.connect(spec[3]); rail.add_child(b)
 		if spec[0]=="CombatMenu": root.register_tutorial_target_control("CommonGameMenuButton",b)
 	Kit.inherit_theme(header,kit_theme())
-	for label in header.find_children("*","Label",true,false): label.add_theme_font_size_override("font_size",22)
+	for label in header.find_children("*","Label",true,false): label.add_theme_font_size_override("font_size",UISettings.scaled_font_size(22))
 	for icon in header.find_children("*","TextureRect",true,false): icon.custom_minimum_size=Vector2(32,32)
 	for b in header.find_children("*","Button",true,false):
 		b.custom_minimum_size = Vector2(40,40)
@@ -130,7 +130,7 @@ func build_core() -> void:
 	var policy_y := 1010.0
 	for spec in [["castle","CombatTacticsToggle","watch_post_range"],["room","CombatRoomTacticsToggle","spikes"]]:
 		var chip := kit_button(root.ui_layer,"",Rect2(16 if spec[0]=="castle" else 218,policy_y,194,64),Callable(self,"toggle_tactics"),spec[1],"utility",spec[2])
-		chip.set_meta("u5c_hud",true); chip.add_theme_font_size_override("font_size",20)
+		chip.set_meta("u5c_hud",true); chip.add_theme_font_size_override("font_size",UISettings.scaled_font_size(20))
 		chip.icon=Kit.Icons.combat_icon(spec[2])
 		chip.expand_icon=true; chip.add_theme_constant_override("icon_max_width",28)
 		chip.add_theme_constant_override("h_separation",4)
@@ -242,7 +242,7 @@ func build_speed() -> void:
 	for b in speed_buttons.values()+[pause_button]: b.custom_minimum_size=Vector2(72,56)
 	if UISettings.is_touch_ui():
 		for b in speed_buttons.values()+[pause_button]:
-			b.add_theme_font_size_override("font_size",22)
+			b.add_theme_font_size_override("font_size",UISettings.scaled_font_size(22))
 			b.add_theme_constant_override("icon_max_width",28)
 	var mode := kit_button(root.ui_layer,l("자동","Auto","自动"),Rect2(1394,936,190,56),Callable(root.spectator_camera,"toggle"),"CombatCameraMode")
 	mode.tooltip_text=l("자동/수동 전환 · 드래그/휠 후 5초 무조작 시 자동 복귀","Auto/manual · Returns after 5 seconds without drag/wheel input","自动/手动 · 拖动或滚轮停止5秒后恢复自动")
@@ -280,7 +280,7 @@ func build_inspector() -> void:
 		inspector_skill.custom_minimum_size=Vector2(168,168); inspector_skill.size=Vector2(168,168)
 		inspector_skill.position=Vector2((width-168)/2,382)
 	var details := kit_button(panel,l("상세 접기" if inspector_details else "상세 보기","Hide details" if inspector_details else "Details","收起详情" if inspector_details else "详情"),Rect2(18,560,width-36,36),Callable(self,"toggle_unit_details"),"CombatUnitDetailsToggle")
-	details.custom_minimum_size.y=36; details.add_theme_font_size_override("font_size",24)
+	details.custom_minimum_size.y=36; details.add_theme_font_size_override("font_size",UISettings.scaled_font_size(24))
 	if inspector_details:
 		# Expand the panel upward; all detailed stats stay below the fixed summary.
 		panel.position.y=112; panel.size.y=692 if UISettings.is_touch_ui() else 712

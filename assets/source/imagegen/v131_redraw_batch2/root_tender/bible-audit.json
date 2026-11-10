@@ -1,0 +1,12 @@
+{
+  "species": "root_tender",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 679174,
+  "sha256": "639e919ded65fcaeeb7274eea2a7f6f993265379887d90543ad0031c7debf1a1",
+  "pass_all": true
+}

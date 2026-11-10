@@ -38,6 +38,7 @@ func build_monster() -> void:
 	for scope in [["owned",loc("보유","Owned","持有")],["codex",loc("도감","Codex","图鉴")]]:
 		var b := kit_button(scopes,scope[1],Rect2(),_scope.bind(scope[0]),"MonsterScope_"+scope[0])
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.set_meta("readable_compact_padding",true); b._sync_surface()
 		b.set_meta("kit_selected",list_mode == scope[0])
 		b.theme_type_variation = "KitPrimary" if list_mode == scope[0] else "Button"
 		b.surface.sync(b)
@@ -142,7 +143,7 @@ func build_monster() -> void:
 	for key in tabs._buttons:
 		var tab: Button = tabs._buttons[key]
 		tab.name = "MonsterTab_"+key
-		tab.add_theme_font_size_override("font_size",24)
+		tab.add_theme_font_size_override("font_size",UISettings.scaled_font_size(24))
 		tab.add_theme_constant_override("icon_max_width",32)
 	var body_scroll := ScrollContainer.new()
 	body_scroll.name = "MonsterGrowthScroll"
@@ -268,7 +269,7 @@ func _training(parent: Control, id: String, roster: Dictionary, current: Diction
 	elif reason == "" and not GameState.can_pay(root.MONSTER_TRAINING_COST): reason = loc("금화 부족","Not enough gold","金币不足")
 	var preview := card(parent,"TrainingPreviewCard")
 	kit_line(preview,loc("훈련 미리보기","Training preview","训练预览"),"",GOLD)
-	kit_line(preview,"Lv.%d → Lv.%d" % [int(roster.level),int(after.level)],"TrainingExpPreview",GOLD).add_theme_font_size_override("font_size",32)
+	kit_line(preview,"Lv.%d → Lv.%d" % [int(roster.level),int(after.level)],"TrainingExpPreview",GOLD).add_theme_font_size_override("font_size",UISettings.scaled_font_size(32))
 	_bar(preview,loc("현재","Current","当前"),int(roster.exp),int(roster.level),"TrainingBeforeBar")
 	_bar(preview,loc("훈련 후","After","训练后"),int(after.exp),int(after.level),"TrainingAfterBar")
 	var row := kit_flow(parent)
@@ -308,7 +309,7 @@ func _training(parent: Control, id: String, roster: Dictionary, current: Diction
 	var button_words := kit_content(b,10)
 	var caption := kit_line(button_words,loc("훈련하기","Train","训练"),"TrainingButtonCaption",MUTED if b.disabled else PAPER)
 	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	caption.add_theme_font_size_override("font_size",30)
+	caption.add_theme_font_size_override("font_size",UISettings.scaled_font_size(30))
 	if reason != "":
 		var blocked := kit_line(button_words,LanguageSettings.ui_text(reason),"TrainingBlockReason",MUTED)
 		blocked.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -485,7 +486,7 @@ func _codex() -> void:
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_art(row,id,Vector2(560,560),not owned)
 	var details := card(row,"CodexIdentityCard",28)
-	kit_line(details,root._monster_companion_name(id) if owned else "???","CodexIdentity",GOLD).add_theme_font_size_override("font_size",42)
+	kit_line(details,root._monster_companion_name(id) if owned else "???","CodexIdentity",GOLD).add_theme_font_size_override("font_size",UISettings.scaled_font_size(42))
 	chip(details,LanguageSettings.ui_text(str(contract.get("role",DataRegistry.monster(id).get("role","")))),"CodexRole",PAPER,"monster")
 	chip(details,loc("이미 만난 동료","Companion met","已结识的伙伴") if owned else loc("만나는 조건 · 다음 회차 계약 후보에서 선택","Encounter condition · Select from next cycle contracts","相遇条件 · 在下周目契约候选中选择"),"CodexCondition",MUTED,"lock" if not owned else "check")
 	kit_line(details,loc("다음 회차에서도 새 동료를 만나 보세요.","Meet new companions in future cycles.","在下周目结识新伙伴。"),"",MUTED)

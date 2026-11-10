@@ -5,6 +5,9 @@ func run() -> void:
 	stack_days="1,5,15,20,27,30"; stack_seeds="130401,130402,130403"
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("label="): label=arg.get_slice("=",1)
+		if arg.begins_with("sample_source="): stack_source=arg.get_slice("=",1)
+		if arg.begins_with("sample_days="): stack_days=arg.get_slice("=",1)
+		if arg.begins_with("seeds="): stack_seeds=arg.get_slice("=",1)
 	expect(OS.get_user_data_dir().replace("\\","/").contains("v130r_engage"),"isolated engagement sample")
 	if not failures.is_empty(): get_tree().quit(1); return
 	cosmetic_controller=load("res://tools/tests/V130RB04FastController.gd")

@@ -1,0 +1,101 @@
+{
+  "pool_limit": 48,
+  "trail_limit": 12,
+  "trail_interval": 0.025,
+  "reduce": {
+    "size": 0.65,
+    "brightness": 0.55
+  },
+  "death": {
+    "frame_seconds": 0.1,
+    "fade_seconds": 0.35
+  },
+  "sheets": {
+    "slash": {
+      "path": "res://assets/sprites/effects/v131_stage2/slash.png",
+      "seconds": 0.28,
+      "body_width": 1.1
+    },
+    "blunt": {
+      "path": "res://assets/sprites/effects/v131_stage2/blunt.png",
+      "seconds": 0.28,
+      "body_width": 1.1
+    },
+    "claw_bite": {
+      "path": "res://assets/sprites/effects/v131_stage2/claw_bite.png",
+      "seconds": 0.28,
+      "body_width": 1.1
+    },
+    "magic": {
+      "path": "res://assets/sprites/effects/v131_stage2/magic.png",
+      "seconds": 0.3,
+      "body_width": 1.1
+    },
+    "fire": {
+      "path": "res://assets/sprites/effects/v131_stage2/fire.png",
+      "seconds": 0.3,
+      "body_width": 1.1
+    },
+    "ice": {
+      "path": "res://assets/sprites/effects/v131_stage2/ice.png",
+      "seconds": 0.32,
+      "body_width": 1.1
+    },
+    "poison": {
+      "path": "res://assets/sprites/effects/v131_stage2/poison.png",
+      "seconds": 0.36,
+      "body_width": 1.1
+    },
+    "spark": {
+      "path": "res://assets/sprites/effects/v131_stage2/spark.png",
+      "seconds": 0.25,
+      "body_width": 0.9
+    },
+    "dust": {
+      "path": "res://assets/sprites/effects/v131_stage2/dust.png",
+      "seconds": 0.36,
+      "body_width": 1.1
+    },
+    "smoke": {
+      "path": "res://assets/sprites/effects/v131_stage2/smoke.png",
+      "seconds": 0.48,
+      "body_width": 1.4
+    }
+  },
+  "families": {
+    "blade": "slash",
+    "blunt_shield": "blunt",
+    "claw_bite": "claw_bite",
+    "fire_magic": "magic"
+  },
+  "elements": {
+    "imp": "fire",
+    "candle_wisp": "fire",
+    "coal_spark": "fire",
+    "under_bed_shadow": "fire",
+    "glue_snail": "poison",
+    "combat_alchemist": "poison",
+    "spore_doll": "poison",
+    "acid_zone": "poison"
+  },
+  "contact_elements": {
+    "ice": "ice",
+    "frost": "ice",
+    "freeze": "ice",
+    "poison": "poison",
+    "acid": "poison",
+    "fire": "fire"
+  },
+  "materials": {
+    "body": "",
+    "metal": "spark",
+    "stone": "dust"
+  },
+  "outcomes": {
+    "blocked": "spark",
+    "strong": "spark",
+    "death": "smoke",
+    "monster_down": "dust",
+    "projectile_tail": "fire"
+  }
+}

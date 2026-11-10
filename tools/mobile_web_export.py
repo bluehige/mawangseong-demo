@@ -22,8 +22,6 @@ MOBILE_ILLUSTRATION_PREFIXES = (
 )
 MOBILE_LOSSY_QUALITY = 0.90
 MOBILE_ILLUSTRATION_SIZE_LIMIT = 1280
-# Current 1.3.0 illustration set (portraits/endings/regions/onboarding/backgrounds).
-EXPECTED_IMPORT_COUNT = 173
 ROOT_COPY_EXCLUDES = {
     ".git",
     ".godot",
@@ -41,6 +39,11 @@ def discover_mobile_imports(project_root: Path) -> list[Path]:
     for relative_prefix in MOBILE_ILLUSTRATION_PREFIXES:
         imports.extend((project_root / relative_prefix).rglob("*.png.import"))
     return sorted(imports)
+
+
+# Compatibility for callers reporting the current repository's scope.
+# Staging validates against its supplied source root, including newly added art.
+EXPECTED_IMPORT_COUNT = len(discover_mobile_imports(Path(__file__).resolve().parents[1]))
 
 
 def apply_mobile_import_overrides(project_root: Path) -> int:
@@ -93,13 +96,14 @@ def _replace_directory(path: Path, allowed_parent: Path) -> None:
 
 
 def prepare_staging_project(project_root: Path, staging_root: Path) -> int:
+    expected = len(discover_mobile_imports(project_root))
     tmp_root = project_root / "tmp"
     _replace_directory(staging_root, tmp_root)
     shutil.copytree(project_root, staging_root, ignore=_copy_ignore(project_root))
     changed = apply_mobile_import_overrides(staging_root)
-    if changed != EXPECTED_IMPORT_COUNT:
+    if changed != expected:
         raise ValueError(
-            f"expected {EXPECTED_IMPORT_COUNT} mobile illustration imports, found {changed}"
+            f"expected {expected} mobile illustration imports, found {changed}"
         )
     return changed
 

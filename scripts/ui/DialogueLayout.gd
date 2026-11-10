@@ -1,7 +1,16 @@
 extends RefCounted
 ## Plain-text layout shared by dialogue surfaces. Never rewrites authored copy.
 const Fonts = preload("res://scripts/ui/UIFont.gd")
-const MIN_FONT_SIZE := 18
+const MIN_FONT_SIZE := 26
+
+static func inner_text_bounds(panel: Control, bounds: Rect2) -> Rect2:
+	# Obsidian artwork ends its nine-slice corner at 18px; keep 32px beyond it.
+	# Preserve an already larger authored inset and never enlarge a text slot.
+	var inset := minf(50,panel.size.x*0.25)
+	var right := minf(bounds.end.x,panel.size.x-inset)
+	bounds.position.x = maxf(bounds.position.x,inset)
+	bounds.size.x = maxf(1,right-bounds.position.x)
+	return bounds
 
 static func paragraph(text: String, font: Font, pixels: int, width: float, gap: float = 0.0) -> TextParagraph:
 	var result := TextParagraph.new()
@@ -36,6 +45,8 @@ static func pages(text: String, font: Font, pixels: int, bounds: Vector2, gap: f
 	return result
 
 static func fit_label(label: Label, bounds: Rect2, minimum: int = MIN_FONT_SIZE) -> void:
+	if label.get_parent() is Panel or label.get_parent() is PanelContainer:
+		bounds = inner_text_bounds(label.get_parent(),bounds)
 	label.set_meta("dialogue_layout_managed",true)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
@@ -43,7 +54,15 @@ static func fit_label(label: Label, bounds: Rect2, minimum: int = MIN_FONT_SIZE)
 	label.clip_text = true
 	label.position = bounds.position
 	label.size = bounds.size
-	var pixels := label.get_theme_font_size("font_size")
+	minimum = maxi(minimum, UISettings.scaled_font_size(MIN_FONT_SIZE))
+	var pixels := maxi(minimum,label.get_theme_font_size("font_size"))
+	label.add_theme_font_size_override("font_size",pixels)
+	if label.get_parent() is Control and not label.get_parent() is Container:
+		var available: float = label.get_parent().size.y-bounds.position.y-24
+		for sibling in label.get_parent().get_children():
+			if sibling is Control and sibling!=label and sibling.position.y>bounds.position.y and sibling.position.x<bounds.end.x and sibling.position.x+sibling.size.x>bounds.position.x:
+				available = minf(available,sibling.position.y-bounds.position.y-12)
+		bounds.size.y = maxf(bounds.size.y,minf(available,label_height(label,bounds.size.x)+4))
 	while pixels > minimum and label_height(label,bounds.size.x) > bounds.size.y-2:
 		pixels -= 1
 		label.add_theme_font_size_override("font_size",pixels)
@@ -63,7 +82,16 @@ static func label_height(label: Label, width: float) -> float:
 
 static func grow_feed(panel: Control, speaker: Label, body: Label) -> void:
 	# Battle reactions stay nonmodal, with a bounded width and measured height.
-	var right := 24.0
+	var right := 50.0
+	speaker.position.x = maxf(speaker.position.x,right)
+	body.position.x = maxf(body.position.x,right)
+	if UISettings.is_mobile_input():
+		right = 64.0
+		if not panel.get_meta("mobile_text_inset",false):
+			speaker.position.x = maxf(speaker.position.x+20,right)
+			body.position.x = maxf(body.position.x+20,right)
+			panel.set_meta("mobile_text_inset",true)
+		panel.clip_contents = true
 	var width := minf(panel.size.x,1920.0-48.0)
 	panel.size.x = width
 	var name_height := maxf(36,label_height(speaker,width-speaker.position.x-right)+4)

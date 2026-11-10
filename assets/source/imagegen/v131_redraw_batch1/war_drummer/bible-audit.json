@@ -1,0 +1,12 @@
+{
+  "species": "war_drummer",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 884945,
+  "sha256": "060b04e2593bba3264c8db0ebad2f73a4847b751a746bf3165e8f99254bf2df6",
+  "pass_all": true
+}

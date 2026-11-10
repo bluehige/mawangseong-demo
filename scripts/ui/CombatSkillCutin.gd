@@ -124,12 +124,17 @@ func _protected_rects() -> Array[Rect2]:
 		if row.has("screen_rect") and row.label.visible: result.append(row.screen_rect)
 	return result
 
-func _choose_rect(mode: String) -> Rect2:
+func _choose_rect(mode: String, packet: Dictionary = {}) -> Rect2:
 	var font := UIFontScript.font_for_role(UIFontScript.ROLE_EMPHASIS)
 	var height := maxf(94.0, font.get_height(UISettings.scaled_font_size(20)) * 2.0 + 24.0)
-	var candidates := [Rect2(1320, 112, 520, 250), Rect2(710, 112, 520, 250), Rect2(710, 520, 520, 250)] if mode == "full" else [Rect2(740, 112, 420, height), Rect2(1410, 120, 420, height), Rect2(740, 740, 420, height)]
+	if not packet.is_empty():
+		var pixels := UISettings.scaled_font_size(27 if mode=="full" else 26)
+		var shaped := preload("res://scripts/ui/DialogueLayout.gd").paragraph(str(packet.name)+"\n"+str(packet.skill_name),font,pixels,268 if mode=="full" else 320)
+		height = maxf(250 if mode=="full" else 94,shaped.get_line_count()*font.get_height(pixels)+(80 if mode=="full" else 32))
+	var candidates := [Rect2(1320,112,520,height),Rect2(710,112,520,height),Rect2(710,520,520,height)] if mode=="full" else [Rect2(740,112,420,height),Rect2(1410,120,420,height),Rect2(740,740,420,height)]
 	var protected_rects := _protected_rects()
 	for candidate in candidates:
+		if not Rect2(0,0,1920,1080).encloses(candidate): continue
 		var blocked := false
 		for rect in protected_rects:
 			if Rect2(candidate.position, candidate.size + Vector2(36, 0)).intersects(rect): blocked = true; break
@@ -137,15 +142,15 @@ func _choose_rect(mode: String) -> Rect2:
 	return Rect2()
 
 func _show(packet: Dictionary, mode: String) -> void:
-	var rect := _choose_rect(mode)
+	var rect := _choose_rect(mode,packet)
 	if rect.size == Vector2.ZERO and mode == "full":
 		mode = "simple"
-		rect = _choose_rect(mode)
+		rect = _choose_rect(mode,packet)
 	if rect.size == Vector2.ZERO: dropped += 1; return
 	var portrait: Texture2D = root._onboarding_portrait_texture(packet.portrait) if mode == "full" and packet.portrait != "" else null
 	if mode == "full" and portrait == null:
 		mode = "simple"
-		rect = _choose_rect(mode)
+		rect = _choose_rect(mode,packet)
 		if rect.size == Vector2.ZERO: dropped += 1; return
 	panel = Panel.new()
 	panel.name = "CombatSkillCutin"
@@ -173,11 +178,9 @@ func _show(packet: Dictionary, mode: String) -> void:
 	label.name = "SkillCutinText"
 	label.text = "%s\n%s" % [packet.name, packet.skill_name]
 	label.position = Vector2(234, 55) if mode == "full" else Vector2(84, 10)
-	label.size = Vector2(268, 170) if mode == "full" else Vector2(320, rect.size.y - 24.0)
+	label.size = Vector2(268, rect.size.y-80) if mode == "full" else Vector2(320, rect.size.y - 24.0)
 	var font := UIFontScript.font_for_role(UIFontScript.ROLE_EMPHASIS)
 	var font_size := UISettings.scaled_font_size(27 if mode == "full" else 20)
-	while font_size > 18 and maxf(font.get_string_size(packet.name, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x, font.get_string_size(packet.skill_name, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x) > label.size.x:
-		font_size -= 1
 	label.add_theme_font_override("font", font)
 	label.add_theme_font_size_override("font_size", font_size)
 	label.add_theme_color_override("font_color", Color("#ffe9b1"))

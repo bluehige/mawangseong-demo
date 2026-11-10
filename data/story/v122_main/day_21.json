@@ -289,7 +289,7 @@
           "id": "STORY_D21_COMBAT_01_001",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "셀렌의 지휘 표식이 켜졌습니다. 왕국군 전체 속도가 상승합니다.",
+          "text_ko": "셀렌의 지휘 표식이 켜져, 왕국군 전체가 빨라집니다.",
           "emotion_direction": "경고",
           "portrait_emotion": "stern",
           "source_line": 1651
@@ -307,7 +307,7 @@
           "id": "STORY_D21_COMBAT_01_003",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "곱, 셀렌을 물어. 푸딩은 방패병을 붙잡고, 핀은 방패 뒤를 쏴.",
+          "text_ko": "곱, 셀렌을 물어! 푸딩은 방패병을 잡고, 핀은 방패 뒤를 쏴!",
           "emotion_direction": "명령",
           "portrait_emotion": "command",
           "source_line": 1653
@@ -316,7 +316,7 @@
           "id": "STORY_D21_COMBAT_01_004",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "드디어 전부 신나도 되는 시간이네!",
+          "text_ko": "진짜 깨물어도 되는 거야?!",
           "emotion_direction": "환호",
           "portrait_emotion": "eager",
           "source_line": 1654
@@ -497,7 +497,7 @@
           "id": "STORY_D21_COMBAT_05_001",
           "speaker_id": "CHR_INVESTIGATOR_IRIS",
           "speaker_label": "아이리스",
-          "text_ko": "셀렌의 지휘가 남아 있다면 기록 회수도 빨라집니다.",
+          "text_ko": "셀렌의 지휘가 남아 있으면 기록 회수도 빨라집니다.",
           "emotion_direction": "냉정",
           "portrait_emotion": "stern",
           "source_line": 1667

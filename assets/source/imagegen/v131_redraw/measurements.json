@@ -1,0 +1,401 @@
+{
+  "goblin_bible": {
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA",
+    "alpha_min": 0,
+    "alpha_max": 254,
+    "transparent_pct": 55.782,
+    "sha256": "ad7c5c21e32117e505be59d6ecda9952d24f2fec845b5ef84930271ceef738ad"
+  },
+  "goblin_attack": {
+    "size": [
+      2172,
+      724
+    ],
+    "mode": "RGBA",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 66.106,
+    "sha256": "ae2b9e56d0a9c0459c06b1a9e4b0b69fa5aa392195e239f3adf2cdba82e62826"
+  },
+  "goblin": {
+    "assembly": {
+      "source_cell_width": 362.0,
+      "common_source_y": [
+        155,
+        577
+      ],
+      "shared_scale": 0.36018957345971564,
+      "target_cell": [
+        256,
+        256
+      ],
+      "baseline_exclusive_y": 232,
+      "per_frame_alignment": false,
+      "per_frame_scaling": false,
+      "alpha_threshold": 8,
+      "raw_alpha_pixels_cleared": 44721
+    },
+    "height_variation_pct": 8.955,
+    "height_limit_pct": 12,
+    "height_pass": true,
+    "foot_proxy_range_px": 3,
+    "foot_proxy_pass": true,
+    "boundary_proxy_pass": false,
+    "frames": [
+      {
+        "species": "goblin",
+        "frame": 1,
+        "phase": "anticipation",
+        "height_px": 146,
+        "foot_proxy_y": 228,
+        "foot_error_px": -3,
+        "top_margin_px": 83,
+        "cell_edge_opaque_px": 0,
+        "source_split_edge_px": 59,
+        "tiny_islands_le3px": 0,
+        "tiny_island_pixels": 0,
+        "soft_alpha_pct": 4.483
+      },
+      {
+        "species": "goblin",
+        "frame": 2,
+        "phase": "anticipation",
+        "height_px": 148,
+        "foot_proxy_y": 228,
+        "foot_error_px": -3,
+        "top_margin_px": 81,
+        "cell_edge_opaque_px": 0,
+        "source_split_edge_px": 105,
+        "tiny_islands_le3px": 0,
+        "tiny_island_pixels": 0,
+        "soft_alpha_pct": 4.408
+      },
+      {
+        "species": "goblin",
+        "frame": 3,
+        "phase": "strike",
+        "height_px": 135,
+        "foot_proxy_y": 230,
+        "foot_error_px": -1,
+        "top_margin_px": 96,
+        "cell_edge_opaque_px": 0,
+        "source_split_edge_px": 67,
+        "tiny_islands_le3px": 0,
+        "tiny_island_pixels": 0,
+        "soft_alpha_pct": 4.563
+      },
+      {
+        "species": "goblin",
+        "frame": 4,
+        "phase": "recovery",
+        "height_px": 147,
+        "foot_proxy_y": 231,
+        "foot_error_px": 0,
+        "top_margin_px": 85,
+        "cell_edge_opaque_px": 0,
+        "source_split_edge_px": 55,
+        "tiny_islands_le3px": 0,
+        "tiny_island_pixels": 0,
+        "soft_alpha_pct": 4.18
+      },
+      {
+        "species": "goblin",
+        "frame": 5,
+        "phase": "recovery",
+        "height_px": 147,
+        "foot_proxy_y": 229,
+        "foot_error_px": -2,
+        "top_margin_px": 83,
+        "cell_edge_opaque_px": 0,
+        "source_split_edge_px": 76,
+        "tiny_islands_le3px": 0,
+        "tiny_island_pixels": 0,
+        "soft_alpha_pct": 4.057
+      },
+      {
+        "species": "goblin",
+        "frame": 6,
+        "phase": "recovery",
+        "height_px": 148,
+        "foot_proxy_y": 229,
+        "foot_error_px": -2,
+        "top_margin_px": 82,
+        "cell_edge_opaque_px": 0,
+        "source_split_edge_px": 34,
+        "tiny_islands_le3px": 0,
+        "tiny_island_pixels": 0,
+        "soft_alpha_pct": 4.277
+      }
+    ]
+  },
+  "imp_bible": {
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGBA",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 51.443,
+    "sha256": "d96982bbd5daa4d10a8598d515a0ebee6773e589ef345a5e5a8f36817e58b49f"
+  },
+  "imp_attack": {
+    "size": [
+      2172,
+      724
+    ],
+    "mode": "RGBA",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 68.239,
+    "sha256": "bcd532fd829fec937ccc9dab794de56e4f2cf95ece03f72d5732a84e71a313f7"
+  },
+  "imp": {
+    "assembly": {
+      "source_cell_width": 362.0,
+      "common_source_y": [
+        163,
+        551
+      ],
+      "shared_scale": 0.3917525773195876,
+      "target_cell": [
+        256,
+        256
+      ],
+      "baseline_exclusive_y": 232,
+      "per_frame_alignment": false,
+      "per_frame_scaling": false,
+      "alpha_threshold": 8,
+      "raw_alpha_pixels_cleared": 52042
+    },
+    "height_variation_pct": 5.442,
+    "height_limit_pct": 12,
+    "height_pass": true,
+    "foot_proxy_range_px": 2,
+    "foot_proxy_pass": true,
+    "boundary_proxy_pass": false,
+    "frames": [
+      {
+        "species": "imp",
+        "frame": 1,
+        "phase": "anticipation",
+        "height_px": 149,
+        "foot_proxy_y": 230,
+        "foot_error_px": -1,
+        "top_margin_px": 82,
+        "cell_edge_opaque_px": 0,
+        "source_split_edge_px": 87,
+        "tiny_islands_le3px": 0,
+        "tiny_island_pixels": 0,
+        "soft_alpha_pct": 5.152
+      },
+      {
+        "species": "imp",
+        "frame": 2,
+        "phase": "anticipation",
+        "height_px": 147,
+        "foot_proxy_y": 229,
+        "foot_error_px": -2,
+        "top_margin_px": 83,
+        "cell_edge_opaque_px": 0,
+        "source_split_edge_px": 200,
+        "tiny_islands_le3px": 0,
+        "tiny_island_pixels": 0,
+        "soft_alpha_pct": 5.288
+      },
+      {
+        "species": "imp",
+        "frame": 3,
+        "phase": "strike",
+        "height_px": 144,
+        "foot_proxy_y": 231,
+        "foot_error_px": 0,
+        "top_margin_px": 88,
+        "cell_edge_opaque_px": 0,
+        "source_split_edge_px": 140,
+        "tiny_islands_le3px": 0,
+        "tiny_island_pixels": 0,
+        "soft_alpha_pct": 4.427
+      },
+      {
+        "species": "imp",
+        "frame": 4,
+        "phase": "recovery",
+        "height_px": 142,
+        "foot_proxy_y": 231,
+        "foot_error_px": 0,
+        "top_margin_px": 90,
+        "cell_edge_opaque_px": 0,
+        "source_split_edge_px": 63,
+        "tiny_islands_le3px": 0,
+        "tiny_island_pixels": 0,
+        "soft_alpha_pct": 5.382
+      },
+      {
+        "species": "imp",
+        "frame": 5,
+        "phase": "recovery",
+        "height_px": 150,
+        "foot_proxy_y": 231,
+        "foot_error_px": 0,
+        "top_margin_px": 82,
+        "cell_edge_opaque_px": 0,
+        "source_split_edge_px": 91,
+        "tiny_islands_le3px": 0,
+        "tiny_island_pixels": 0,
+        "soft_alpha_pct": 5.574
+      },
+      {
+        "species": "imp",
+        "frame": 6,
+        "phase": "recovery",
+        "height_px": 150,
+        "foot_proxy_y": 231,
+        "foot_error_px": 0,
+        "top_margin_px": 82,
+        "cell_edge_opaque_px": 0,
+        "source_split_edge_px": 67,
+        "tiny_islands_le3px": 1,
+        "tiny_island_pixels": 2,
+        "soft_alpha_pct": 5.59
+      }
+    ]
+  },
+  "bridge_troll_bible": {
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGBA",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 41.857,
+    "sha256": "97a06fc78565abd2262669e12525b8ca4a390c8160c5a6336635b183483cd5cc"
+  },
+  "bridge_troll_attack": {
+    "size": [
+      2172,
+      724
+    ],
+    "mode": "RGBA",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pct": 59.474,
+    "sha256": "760d178c0ca905e49bdc806181be2bb6ab03093e6216f116ae30fea6466a3f11"
+  },
+  "bridge_troll": {
+    "assembly": {
+      "source_cell_width": 362.0,
+      "common_source_y": [
+        162,
+        580
+      ],
+      "shared_scale": 0.49760765550239233,
+      "target_cell": [
+        256,
+        256
+      ],
+      "baseline_exclusive_y": 232,
+      "per_frame_alignment": false,
+      "per_frame_scaling": false,
+      "alpha_threshold": 8,
+      "raw_alpha_pixels_cleared": 44302
+    },
+    "height_variation_pct": 5.509,
+    "height_limit_pct": 12,
+    "height_pass": true,
+    "foot_proxy_range_px": 3,
+    "foot_proxy_pass": true,
+    "boundary_proxy_pass": false,
+    "frames": [
+      {
+        "species": "bridge_troll",
+        "frame": 1,
+        "phase": "anticipation",
+        "height_px": 205,
+        "foot_proxy_y": 228,
+        "foot_error_px": -3,
+        "top_margin_px": 24,
+        "cell_edge_opaque_px": 0,
+        "source_split_edge_px": 69,
+        "tiny_islands_le3px": 0,
+        "tiny_island_pixels": 0,
+        "soft_alpha_pct": 2.297
+      },
+      {
+        "species": "bridge_troll",
+        "frame": 2,
+        "phase": "anticipation",
+        "height_px": 198,
+        "foot_proxy_y": 228,
+        "foot_error_px": -3,
+        "top_margin_px": 31,
+        "cell_edge_opaque_px": 0,
+        "source_split_edge_px": 95,
+        "tiny_islands_le3px": 0,
+        "tiny_island_pixels": 0,
+        "soft_alpha_pct": 2.466
+      },
+      {
+        "species": "bridge_troll",
+        "frame": 3,
+        "phase": "strike",
+        "height_px": 200,
+        "foot_proxy_y": 229,
+        "foot_error_px": -2,
+        "top_margin_px": 30,
+        "cell_edge_opaque_px": 0,
+        "source_split_edge_px": 114,
+        "tiny_islands_le3px": 0,
+        "tiny_island_pixels": 0,
+        "soft_alpha_pct": 2.43
+      },
+      {
+        "species": "bridge_troll",
+        "frame": 4,
+        "phase": "recovery",
+        "height_px": 194,
+        "foot_proxy_y": 231,
+        "foot_error_px": 0,
+        "top_margin_px": 38,
+        "cell_edge_opaque_px": 0,
+        "source_split_edge_px": 201,
+        "tiny_islands_le3px": 0,
+        "tiny_island_pixels": 0,
+        "soft_alpha_pct": 2.634
+      },
+      {
+        "species": "bridge_troll",
+        "frame": 5,
+        "phase": "recovery",
+        "height_px": 200,
+        "foot_proxy_y": 230,
+        "foot_error_px": -1,
+        "top_margin_px": 31,
+        "cell_edge_opaque_px": 0,
+        "source_split_edge_px": 191,
+        "tiny_islands_le3px": 0,
+        "tiny_island_pixels": 0,
+        "soft_alpha_pct": 2.5
+      },
+      {
+        "species": "bridge_troll",
+        "frame": 6,
+        "phase": "recovery",
+        "height_px": 201,
+        "foot_proxy_y": 230,
+        "foot_error_px": -1,
+        "top_margin_px": 30,
+        "cell_edge_opaque_px": 0,
+        "source_split_edge_px": 89,
+        "tiny_islands_le3px": 0,
+        "tiny_island_pixels": 0,
+        "soft_alpha_pct": 2.485
+      }
+    ]
+  }
+}

@@ -34,7 +34,7 @@
           "id": "STORY_D05_MANAGEMENT_ENTRY_003",
           "speaker_id": "CHR_ROLO",
           "speaker_label": "로로",
-          "text_ko": "사실 복도 지도도 조금 틀려서 우리 정찰대도 어제 두 번 길을 잃었습니다.",
+          "text_ko": "다만 복도 지도도 좀 틀려서 어제 우리 정찰대도 두 번이나 헤맸습니다.",
           "emotion_direction": "솔직",
           "portrait_emotion": "flustered",
           "source_line": 350
@@ -43,7 +43,7 @@
           "id": "STORY_D05_MANAGEMENT_ENTRY_004",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "그건 적에게 말하지 마라. 고등 전술의 신비가 사라진다.",
+          "text_ko": "적에겐 절대 말 마라! 고등 전술의 신비가 다 깨진다.",
           "emotion_direction": "작게",
           "portrait_emotion": "flustered",
           "source_line": 351
@@ -52,7 +52,7 @@
           "id": "STORY_D05_MANAGEMENT_ENTRY_005",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "오늘 보급 상자에 마왕성 도장을 찍는 원정도 선택할 수 있습니다.",
+          "text_ko": "오늘은 보급 상자에 마왕성 도장만 찍고 오는 원정도 있습니다.",
           "emotion_direction": "설명",
           "portrait_emotion": "accounting",
           "source_line": 352
@@ -70,7 +70,7 @@
           "id": "STORY_D05_MANAGEMENT_ENTRY_007",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "상자를 훔치지는 않습니다. 잉크값이 약탈 예상 수익보다 싸기 때문입니다.",
+          "text_ko": "상자는 안 훔칩니다. 약탈 예상 수익보다 도장 잉크값이 더 싸거든요.",
           "emotion_direction": "담담",
           "portrait_emotion": "accounting",
           "source_line": 354
@@ -79,7 +79,7 @@
           "id": "STORY_D05_MANAGEMENT_ENTRY_008",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "우리 침공이 자꾸 문구점 규모로 진행되는데 괜찮은 거 맞아?",
+          "text_ko": "우리 침공이 자꾸 문구점 예산으로 돌아가는데 괜찮은 거지?",
           "emotion_direction": "웃음",
           "portrait_emotion": "proud",
           "source_line": 355
@@ -220,7 +220,7 @@
           "id": "STORY_D05_COMBAT_TIME_02_001",
           "speaker_id": "CHR_EXPLORER_MILO",
           "speaker_label": "밀로",
-          "text_ko": "기억은 하는데 반가운 상황은 아닌 것 같아요!",
+          "text_ko": "기억은 나는데 반가워할 분위기는 아닌데요!",
           "emotion_direction": "당황",
           "portrait_emotion": "panic",
           "source_line": 372
@@ -295,7 +295,7 @@
           "id": "STORY_D05_COMBAT_TIME_04_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "이제 알겠나. 이 성에서는 길 하나에도 이야기가 있다!",
+          "text_ko": "이제 알겠나? 이 성에선 길 하나에도 레시피가 있다!",
           "emotion_direction": "우쭐",
           "portrait_emotion": "proud",
           "source_line": 377

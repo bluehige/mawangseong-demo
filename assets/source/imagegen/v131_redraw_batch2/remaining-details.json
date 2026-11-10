@@ -1,0 +1,114 @@
+[
+  {
+    "species": "explorer",
+    "row": "SE/attack",
+    "initial_generation": 1,
+    "regenerations": 3,
+    "budget_exhausted": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "failures": [
+          "geometry/noise frame 0",
+          "geometry/noise frame 1",
+          "geometry/noise frame 2",
+          "geometry/noise frame 3",
+          "geometry/noise frame 4",
+          "geometry/noise frame 5"
+        ],
+        "height_spread_percent": 18.543046357615893,
+        "source": "assets\\source\\imagegen\\v131_redraw_batch2\\explorer\\SE\\attack\\attempt1.png",
+        "source_sha256": "9b00b2ec4a404fbb4e2aba2ea14b4d292ba6a55d7677dcf1163cd2c791ee9f0a"
+      },
+      {
+        "attempt": 2,
+        "failures": [
+          "geometry/noise frame 0",
+          "geometry/noise frame 1",
+          "geometry/noise frame 2",
+          "geometry/noise frame 3",
+          "geometry/noise frame 4",
+          "geometry/noise frame 5"
+        ],
+        "height_spread_percent": 20.394736842105264,
+        "source": "assets\\source\\imagegen\\v131_redraw_batch2\\explorer\\SE\\attack\\attempt2.png",
+        "source_sha256": "5f172f3f1d30a20bcbf0e1cc0e724a17fce8e98a455dc72737ac9fd2b279cbe8"
+      },
+      {
+        "attempt": 3,
+        "failures": [
+          "geometry/noise frame 0",
+          "geometry/noise frame 1",
+          "geometry/noise frame 2",
+          "geometry/noise frame 3",
+          "geometry/noise frame 4",
+          "geometry/noise frame 5"
+        ],
+        "height_spread_percent": 22.516556291390728,
+        "source": "assets\\source\\imagegen\\v131_redraw_batch2\\explorer\\SE\\attack\\attempt3.png",
+        "source_sha256": "d04af0a3c46c5913edf096bd6d92b1b1678d4fa5fb2118071cda129c7f006e08"
+      },
+      {
+        "attempt": 4,
+        "failures": [
+          "geometry/noise frame 0",
+          "geometry/noise frame 1",
+          "geometry/noise frame 2",
+          "geometry/noise frame 3",
+          "geometry/noise frame 4",
+          "geometry/noise frame 5"
+        ],
+        "height_spread_percent": 19.867549668874172,
+        "source": "assets\\source\\imagegen\\v131_redraw_batch2\\explorer\\SE\\attack\\attempt4.png",
+        "source_sha256": "9e4d26cc8a2acbcd2a1aaf158b4f92ae941bc687430d00da27d336a1fb328f32"
+      }
+    ],
+    "next_design": "Chest-level horizontal sword action; NE attempt2 demonstrates a passing design"
+  },
+  {
+    "species": "royal_scout",
+    "row": "SE/skill",
+    "initial_generation": 1,
+    "regenerations": 3,
+    "budget_exhausted": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "failures": [
+          "Detached visible component more than 20px from a body"
+        ],
+        "height_spread_percent": null,
+        "source": null,
+        "source_sha256": null
+      },
+      {
+        "attempt": 2,
+        "failures": [
+          "Detached visible component more than 20px from a body"
+        ],
+        "height_spread_percent": null,
+        "source": null,
+        "source_sha256": null
+      },
+      {
+        "attempt": 3,
+        "failures": [
+          "Detached visible component more than 20px from a body"
+        ],
+        "height_spread_percent": null,
+        "source": null,
+        "source_sha256": null
+      },
+      {
+        "attempt": 4,
+        "failures": [
+          "Detached visible component more than 20px from a body"
+        ],
+        "height_spread_percent": null,
+        "source": null,
+        "source_sha256": null
+      }
+    ],
+    "next_design": "Empty bow, no visible arrow, firm opaque glove/forearm/bow junction; NE skill attempt1 demonstrates a passing design"
+  }
+]

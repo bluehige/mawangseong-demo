@@ -33,7 +33,8 @@ def verify(root=None):
     content = root / 'Content'
     manifest = json.loads((content / 'steam-build-manifest.json').read_text(encoding='utf-8'))
     expected = json.loads((root / 'Scripts/package_identity.json').read_text(encoding='utf-8'))
-    if manifest['version'] != '1.3.0' or manifest['source_commit'] != expected['source_commit']:
+    version = expected.get('version', '1.3.0')
+    if version not in ('1.3.0', '1.3.1', '1.3.2', '1.3.3') or manifest['version'] != version or manifest['source_commit'] != expected['source_commit']:
         raise ValueError('Wrong version/source commit')
     if not re.fullmatch('[0-9a-f]{40}', manifest['source_commit']):
         raise ValueError('Invalid source SHA')
@@ -61,12 +62,12 @@ def verify(root=None):
     if any(p.lower().endswith(('steam_appid.txt', '.pdb', '.log', '.save')) for p in listed):
         raise ValueError('Non-depot file found')
     versions = pe_version(content / 'MawangCastle.exe')
-    if versions != ('1.3.0.0', '1.3.0.0'):
+    if versions != (version + '.0', version + '.0'):
         raise ValueError('Wrong PE version: ' + str(versions))
     for name, digest in manifest['vendor_dll_sha256'].items():
         if next(r['sha256'] for r in manifest['artifacts'] if r['path'] == name) != digest:
             raise ValueError('Vendor DLL differs: ' + name)
-    print('CONTENT_INTEGRITY: PASS v1.3.0 / ' + manifest['source_commit'][:12])
+    print('CONTENT_INTEGRITY: PASS v' + version + ' / ' + manifest['source_commit'][:12])
     print('Files: %d; PE file/product: %s; official Steam DLLs present.' % (len(actual), versions[0]))
     return manifest
 

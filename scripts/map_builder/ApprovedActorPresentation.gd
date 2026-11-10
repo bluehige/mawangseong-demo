@@ -1,6 +1,9 @@
 extends RefCounted
 ## Alpha body HEIGHT, never a width-limited fit. At .75: 72 screen pixels.
 const BODY_HEIGHT := 96.0
+## Combat-only display tuning. Management thumbnails and simulation stay unchanged.
+const BATTLE_DISPLAY_SCALE := 1.4
+const BATTLE_MAX_HEIGHT := 192.0
 const LARGE_MULTIPLIER := 1.15
 const BOSS_MULTIPLIER := 1.35
 const BOSSES := ["official_hero_leon","selen_trainee_paladin","official_paladin_selen","guild_commissioner_roman"]
@@ -40,6 +43,12 @@ static func visible_bounds(texture: Texture2D) -> Rect2:
 
 static func body_scale(bounds: Rect2, id: String = "") -> float:
 	return BODY_HEIGHT/maxf(1,bounds.size.y)*multiplier(id)
+
+static func battle_height(id: String = "") -> float:
+	return minf(BODY_HEIGHT*multiplier(id)*BATTLE_DISPLAY_SCALE,BATTLE_MAX_HEIGHT)
+
+static func battle_body_scale(bounds: Rect2, id: String = "") -> float:
+	return battle_height(id)/maxf(1,bounds.size.y)
 
 static func visible_outline(texture: Texture2D) -> PackedVector2Array:
 	var key := texture.get_instance_id()

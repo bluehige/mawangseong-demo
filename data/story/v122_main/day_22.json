@@ -80,7 +80,7 @@
           "id": "STORY_D22_MANAGEMENT_008",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "조사관 아이리스는 감시초소의 사각과 병력 교대 시간을 함께 기록하고 있습니다.",
+          "text_ko": "조사관 아이리스는 감시초소의 사각과 병력 교대 시간을 함께 적고 있습니다.",
           "emotion_direction": "설명",
           "portrait_emotion": "tutorial",
           "source_line": 1705
@@ -125,7 +125,7 @@
           "id": "STORY_D22_MANAGEMENT_013",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "조사관은 길을 읽고 공병은 시설을 멈춥니다. 둘을 붙게 두면 도둑이 보물실로 빠질 틈이 생깁니다.",
+          "text_ko": "조사관은 길을 읽고 공병은 시설을 멈춥니다. 둘이 붙으면 도둑이 보물실로 빠질 틈이 생깁니다.",
           "emotion_direction": "지시",
           "portrait_emotion": "stern",
           "source_line": 1710
@@ -463,7 +463,7 @@
           "id": "STORY_D22_COMBAT_04_002",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "공병 뒤로 늦은 탐험가가 하나 더 합류합니다. 도둑은 그 다음에 보물실로 향합니다.",
+          "text_ko": "공병 뒤로 늦은 탐험가가 하나 더 붙고, 도둑은 그 틈에 보물실로 갑니다.",
           "emotion_direction": "경고",
           "portrait_emotion": "stern",
           "source_line": 1745
@@ -481,7 +481,7 @@
           "id": "STORY_D22_COMBAT_04_004",
           "speaker_id": "CHR_THIEF_NIA",
           "speaker_label": "니아",
-          "text_ko": "발소리 가볍고 오른쪽으로 치우쳤어. 후배네. 금고까지 가기 전에 두 번 망설일 거야.",
+          "text_ko": "발소리 가볍고 오른쪽으로 쏠렸어. 내 후배네. 금고 가기 전에 두 번은 망설일걸.",
           "emotion_direction": "관찰",
           "portrait_emotion": "focused",
           "source_line": 1747

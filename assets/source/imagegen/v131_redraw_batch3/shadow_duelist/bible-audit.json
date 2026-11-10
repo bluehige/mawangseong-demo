@@ -1,0 +1,12 @@
+{
+  "species": "shadow_duelist",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 816411,
+  "sha256": "31863c9e0f7f9872a4eccf8cd1330c83583ef7adf393d5958781b97ca72e731d",
+  "pass_all": true
+}

@@ -244,7 +244,7 @@ func _add_button(parent: Control, text_value: String, rect: Rect2, callback: Cal
 	button.text = text_value
 	button.disabled = disabled
 	button.add_theme_font_override("font", UIFontScript.font_for_role(UIFontScript.ROLE_EMPHASIS))
-	button.add_theme_font_size_override("font_size", 18)
+	button.add_theme_font_size_override("font_size", UISettings.scaled_font_size(26))
 	button.add_theme_color_override("font_color", Color("#fff2cf"))
 	button.add_theme_stylebox_override("normal", _style(Color("#251730f4"), Color("#9b6a27"), 2, 8))
 	button.add_theme_stylebox_override("hover", _style(Color("#3a2348f8"), Color("#ffd36a"), 2, 8))

@@ -1,0 +1,12 @@
+{
+  "species": "official_hero_leon",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 759836,
+  "sha256": "b8f0c6580654f269b4b1c1e769ffe836bc61c0c554625f98fe0e190d50d1bcfe",
+  "pass_all": true
+}

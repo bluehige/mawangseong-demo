@@ -263,16 +263,19 @@ func _build_shared_frame(parent: Control, speaker_id: String, speaker_name: Stri
 	speaker_label = speaker
 	speaker.name = "DialogueSpeakerLabel" if legacy else "StorySpeakerLabel"
 	speaker.add_theme_color_override("font_color", Kit.Tokens.HIGHLIGHT)
-	speaker.add_theme_font_size_override("font_size", maxi(26, Kit.Tokens.font_size(28, UISettings.text_scale, UISettings.is_touch_ui())))
+	speaker.add_theme_font_override("font",UIFontScript.font_for_role(UIFontScript.ROLE_EMPHASIS))
+	speaker.add_theme_font_size_override("font_size", UISettings.scaled_font_size(34 if UISettings.is_mobile_input() else 32))
 	# Wrapped names must not impose their unwrapped minimum width on the frame.
 	speaker.clip_text = true
+	if UISettings.is_mobile_input(): speaker.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	heading.add_child(speaker)
 	var counter := Kit.label("", "support")
 	counter.name = "DialoguePageCounter"
 	counter.size_flags_horizontal = Control.SIZE_SHRINK_END
-	counter.add_theme_font_size_override("font_size",20)
+	counter.add_theme_font_size_override("font_size",UISettings.scaled_font_size(20))
 	heading.add_child(counter)
 	var row := HBoxContainer.new()
+	if UISettings.is_mobile_input(): row.add_theme_constant_override("separation",32)
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	strip.content.add_child(row)
 	var body := RichTextLabel.new()
@@ -285,7 +288,8 @@ func _build_shared_frame(parent: Control, speaker_id: String, speaker_name: Stri
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	body.custom_minimum_size.y = 116
 	body.add_theme_font_override("normal_font", UIFontScript.font_for_role(UIFontScript.ROLE_DIALOGUE))
-	body.add_theme_font_size_override("normal_font_size", maxi(32, Kit.Tokens.font_size(40, UISettings.text_scale, UISettings.is_touch_ui())))
+	# Preserve Android's previous 54px normal body while adding the new presets.
+	body.add_theme_font_size_override("normal_font_size", UISettings.scaled_font_size(48 if UISettings.is_mobile_input() else 40))
 	body.add_theme_color_override("default_color", Kit.Tokens.TEXT)
 	body.add_theme_constant_override("line_separation", 6)
 	body.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
@@ -303,6 +307,9 @@ func _build_shared_frame(parent: Control, speaker_id: String, speaker_name: Stri
 		advance = Callable(root, "_set_screen").bind(root.onboarding_dialogue_return_screen)
 	next.pressed.connect(advance)
 	root._connect_dialogue_click(strip, body, advance)
+	if not UISettings.is_mobile_input():
+		parent.mouse_filter = Control.MOUSE_FILTER_STOP
+		parent.gui_input.connect(root._on_dialogue_panel_input.bind(parent, advance))
 	Kit.apply_scale(strip, UISettings.text_scale, UISettings.is_touch_ui())
 	# Override only this surface instance; shared kit panels remain unchanged.
 	var top_color := Kit.Tokens.PANEL_RAISED
@@ -315,13 +322,8 @@ func _build_shared_frame(parent: Control, speaker_id: String, speaker_name: Stri
 	if raster_only:
 		strip.surface.hide()
 		preload("res://scripts/ui/ApprovedBattleUI.gd").prepare_result_controls(parent)
-		# Preserve the GPT artwork's corners instead of stretching its bevel
-		# underneath the copy. Only this dialogue instance receives these margins.
-		var frame := preload("res://scripts/ui/ObsidianStyleBox.gd").new()
-		frame.texture = preload("res://assets/ui/uiux/obsidian_panel.png")
-		for side in [SIDE_LEFT,SIDE_RIGHT]: frame.set_content_margin(side,48)
-		for side in [SIDE_TOP,SIDE_BOTTOM]: frame.set_content_margin(side,28)
-		strip.add_theme_stylebox_override("panel",frame)
+	strip.apply_dialogue_frame()
+	body.clip_contents = true
 	var key := "%s:%s:%s:%s" % [legacy,root.onboarding_dialogue_index if legacy else root.story_director.current_cue_id,LanguageSettings.locale,text]
 	speaker.custom_minimum_size.y = ceilf(speaker.get_theme_font("font").get_height(speaker.get_theme_font_size("font_size")))+4
 	page_body = body; page_counter = counter; source_text = text; source_key = key
@@ -375,6 +377,14 @@ func advance_page(manual: bool) -> bool:
 	root._story_reset_auto_timer()
 	if manual: root._story_refresh_dialogue_ui()
 	return true
+
+func mobile_advance() -> void:
+	if not is_instance_valid(page_body): return
+	if page_body.visible_characters>=0 and page_body.visible_characters<page_body.get_total_character_count():
+		page_body.visible_characters = -1
+		return
+	if frame_legacy: root._onboarding_advance_dialogue()
+	else: root._story_advance_dialogue(true)
 
 func _update_participants(speaker: String, emotion: String, legacy: bool) -> void:
 	var key: String = "legacy:%s" % root.onboarding_dialogue_queue.hash() if legacy else "story:" + root.story_director.current_scene_id
@@ -465,6 +475,7 @@ func _layout_monster_standing(image: TextureRect, slot: int, combat: bool) -> vo
 func _toolbar(parent: Control, legacy: bool) -> void:
 	var margin := MarginContainer.new()
 	margin.name = "DialogueToolbar"
+	if not UISettings.is_mobile_input(): margin.mouse_filter = Control.MOUSE_FILTER_STOP
 	parent.add_child(margin)
 	margin.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	margin.grow_horizontal = Control.GROW_DIRECTION_BEGIN
@@ -498,7 +509,7 @@ func _refresh_toolbar(parent: Control, legacy: bool) -> void:
 	auto.tooltip_text = root.continuity.localized("자동 재생 · 현재 %s\n클릭하여 켜기/끄기 · 마지막 대사에서 멈춤", "Auto · currently %s\nClick to toggle · stops at the final line", "自动播放 · 当前%s\n点击切换 · 在最后一句停止") % status
 	auto.set_pressed_no_signal(automatic)
 	auto.set_variant(icon_button_script.VariantStyle.PRIMARY if automatic else icon_button_script.VariantStyle.BASIC)
-	auto.get_meta("caption_label").text = root.continuity.localized("자동 · %s", "Auto · %s", "自动 · %s") % status
+	auto.get_meta("caption_label").text = root.continuity.localized("자동 켬", "Auto On", "自动开") if automatic else root.continuity.localized("자동 끔", "Auto Off", "自动关")
 	auto.get_node("DialogueAutoActiveMarker").visible = automatic
 	auto.disabled = not auto_allowed(legacy)
 	if auto.disabled: auto.tooltip_text = root.continuity.localized("자동 재생 · 현재 꺼짐 · 사용 불가\n오프닝/관리 진입/전투 직전/승리 후 긴 묶음에서 사용", "Auto · currently Off · unavailable\nAvailable for long opening/management/precombat/victory groups", "自动播放 · 当前关闭 · 不可用\n用于开场、管理开始、战斗前及胜利后的长对白")
@@ -521,6 +532,10 @@ func _icon(parent: Control, icon: String, help: String, callback: Callable, id: 
 	var label := Kit.label(caption, "support")
 	label.name = id + "Caption"
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	# Captions size their column to one full line. The generic readability pass
+	# must not wrap them back to the narrower icon's width after settlement.
+	label.set_meta("dialogue_layout_managed",true)
+	label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	group.add_child(label)
 	button.set_meta("caption_label", label)
 	button.pressed.connect(callback)

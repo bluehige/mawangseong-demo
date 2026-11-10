@@ -1,0 +1,12 @@
+{
+  "species": "glue_snail",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 890428,
+  "sha256": "19f52a5248e49990a3630ec8f244a1a09d2d2f61faac5b506e4d36fe62e818c2",
+  "pass_all": true
+}

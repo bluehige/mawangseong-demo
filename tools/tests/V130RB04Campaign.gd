@@ -6,6 +6,7 @@ const RandomState = preload("res://tools/tests/V130RB04RandomState.gd")
 var game: Node
 var mode := "b04"
 var run_seed := 130401
+var difficulty_id := "normal"
 var locale := "ko"
 var started := 0
 var label := "baseline"
@@ -37,7 +38,7 @@ func _physics_process(_delta: float) -> void:
 			if is_instance_valid(unit): unit.set_physics_process(false)
 func capture(_id: String) -> void: pass
 func placement_value(layout: Dictionary, v: Node) -> int:
-	var assigned := Members.auto_place(layout,v.monster_ui.members,v.monster_ui.unlocked(),v.monster_ui.food_income)
+	var assigned := Members.recommend(layout,v.monster_ui.members,v.monster_ui.unlocked(),v.monster_ui.food_income,game.monster_roster)
 	var value := assigned.size()*1000
 	for id in assigned:
 		var preferred := Members.preferences(v.monster_ui.members[id].species_id,str(layout.grade),int(layout.day))
@@ -141,6 +142,7 @@ func battle_day() -> Dictionary:
 	v.set_physics_process(false)
 	for unit in game.monster_units+game.enemy_units: unit.set_physics_process(false)
 	var hp_start := GameState.demon_lord_hp
+	var max_hp_start := GameState.demon_lord_max_hp
 	var steps := 0
 	var captured := false
 	var battle_started := Time.get_ticks_msec()
@@ -166,8 +168,9 @@ func battle_day() -> Dictionary:
 				captured=true
 		if steps%300==0: await frames(1)
 	var result: Dictionary=b.last_result.duplicate(true)
-	result.merge({"seed":run_seed,"day":GameState.day,"grade":battle_grade,"layout":layout_mode,"assignments":assignments,"roster_before":roster,"wallet_before":wallet,"hp_start":hp_start,"hp":GameState.demon_lord_hp,"max_hp":GameState.demon_lord_max_hp,"timeout":b.running,"simulation_hz":60,"steps":steps})
+	result.merge({"seed":run_seed,"day":GameState.day,"grade":battle_grade,"difficulty":GameState.difficulty,"layout":layout_mode,"assignments":assignments,"roster_before":roster,"wallet_before":wallet,"hp_start":hp_start,"hp":GameState.demon_lord_hp,"max_hp":GameState.demon_lord_max_hp,"timeout":b.running,"simulation_hz":60,"steps":steps})
 	result["units_after"]=[]
+	result["max_hp_start"]=max_hp_start
 	for unit in game.monster_units+game.enemy_units:
 		if is_instance_valid(unit): result.units_after.append({"id":unit.unit_id,"faction":unit.faction,"hp":unit.hp,"down":unit.down,"position":[unit.position.x,unit.position.y],"goal":unit.goal_room})
 	result["schedule"]=game.wave_manager.schedule.duplicate(true)
@@ -176,8 +179,16 @@ func battle_day() -> Dictionary:
 	result["speed"]=game.combat_speed
 	if b.has_method("engagement_report"): result["engagement"]=b.engagement_report()
 	expect(not result.get("win",false) or result.spawned==game.wave_manager.total_to_spawn,"a victory spawns the complete active campaign schedule")
+	# Decisive-hit presentation can defer settlement by 400 ms of real time.
+	# Fast headless frames must wait for the actual result, not advance DAY early.
+	var settle_started := Time.get_ticks_msec()
+	while is_instance_valid(v) and v.finish_pending and Time.get_ticks_msec()-settle_started<10000:
+		await get_tree().create_timer(.01).timeout
+	expect(not is_instance_valid(v) or not v.finish_pending,"deferred combat result settles before campaign advance")
 	await frames(5); await drain(); await frames(2)
 	result["settlement"]=game.result_summary.duplicate(true)
+	result["settled_hp"]=GameState.demon_lord_hp
+	result["settled_max_hp"]=GameState.demon_lord_max_hp
 	result["roster_after"]=game.monster_roster.duplicate(true)
 	result["wallet_after"]={"gold":GameState.gold,"mana":GameState.mana,"food":GameState.food}
 	expect(not result.timeout,"battle completes before timeout")
@@ -310,6 +321,7 @@ func campaign() -> void:
 		var result := await battle_day()
 		result.merge({"seed":run_seed,"day":day},false)
 		rows.append(result); write_json("days",rows); write_json("purchases",purchases)
+		write_json("checks",{"checks":checks,"failures":failures,"elapsed_msec":Time.get_ticks_msec()-started,"complete":false})
 		print("B04_DAY ",run_seed," D",day," win=",result.get("win",false)," HP=",result.get("hp",-1),"/",result.get("max_hp",-1)," roster=",game.monster_roster.size()," gold=",GameState.gold)
 		if result.get("preparation_only",false):
 			expect(result.advanced and game.current_screen=="result","DAY29 normal preparation result")
@@ -339,6 +351,7 @@ func run() -> void:
 	started=Time.get_ticks_msec()
 	var seeds := "130401"
 	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("difficulty="): difficulty_id=arg.get_slice("=",1)
 		if arg.begins_with("label="): label=arg.get_slice("=",1)
 		if arg.begins_with("seeds="): seeds=arg.get_slice("=",1)
 		if arg.begins_with("last_day="): last_day=int(arg.get_slice("=",1))
@@ -424,6 +437,9 @@ func new_game() -> void:
 	await press("TitleStartButton")
 	await capture("menu")
 	await press("CampaignNewGameButton")
+	await press("Difficulty_"+difficulty_id)
+	await press("DifficultyStartButton")
+	expect(GameState.difficulty==difficulty_id,"selected campaign difficulty is applied")
 	await capture("prologue")
 	for i in 7: await press("PrologueNext")
 	await press("NamingNext"); await press("NamingNext")

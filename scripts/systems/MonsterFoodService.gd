@@ -35,10 +35,10 @@ static func migrate(value, day: int) -> Dictionary:
 	if value.get("last") is Dictionary: state.last = value.last.duplicate(true)
 	return state
 
-static func settle(food: int, day: int, deployed: Array, state_value: Dictionary, bonus: int = 0) -> Dictionary:
+static func settle(food: int, day: int, deployed: Array, state_value: Dictionary, bonus: int = 0, income_scale: float = 1.0) -> Dictionary:
 	var state := migrate(state_value,day)
 	if int(state.last_day)>=day: return {"food":food,"state":state,"ledger":state.last,"already_settled":true}
-	var gained := maxi(0,income(day)+bonus)
+	var gained := maxi(0,roundi((income(day)+bonus)*income_scale))
 	var available := maxi(0,food)+gained
 	var due := 0; var paid := 0; var rows: Array = []; var hungry: Array = []
 	# Stable catalog order is also the published allocation priority.
@@ -58,7 +58,9 @@ static func settle(food: int, day: int, deployed: Array, state_value: Dictionary
 static func lines(ledger: Dictionary) -> Array[String]:
 	var result: Array[String] = []
 	if ledger.is_empty(): return result
-	result.append(LanguageSettings.text("map.food_d_income_d_upkeep_d_d_storage_d") % [ledger.before,ledger.income,ledger.paid,ledger.after,ledger.capacity])
+	# The equation ends BEFORE the storage cap; never equate 30+15-3 with 30.
+	var subtotal := maxi(0,int(ledger.before))+int(ledger.income)-int(ledger.paid)
+	result.append(LanguageSettings.text("map.food_d_income_d_upkeep_d_d_storage_d") % [ledger.before,ledger.income,ledger.paid,subtotal,ledger.capacity,ledger.after])
 	var names: Array[String] = []
 	for row in ledger.rows:
 		var definition: Dictionary = DataRegistry.monster(row.species)

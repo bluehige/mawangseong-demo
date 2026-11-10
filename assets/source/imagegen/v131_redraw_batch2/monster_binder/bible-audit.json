@@ -1,0 +1,12 @@
+{
+  "species": "monster_binder",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 787149,
+  "sha256": "0fc6a33ea9af7013556f9482f072a48aabc67718d76d91474f62ece93e25b8c2",
+  "pass_all": true
+}

@@ -1,0 +1,12 @@
+{
+  "species": "royal_field_medic",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 827286,
+  "sha256": "cc1656f8399b822779d5700dad976148e999e9c76aa035d247a4f4b10855676e",
+  "pass_all": true
+}

@@ -60,7 +60,7 @@ func build_defense_start_ui(snapshot: Dictionary, seconds: float) -> void:
 	var column := workspace_ui.kit_content(strip,20)
 	var row := workspace_ui.kit_flow(column)
 	defense_start_countdown_label = workspace_ui.kit_line(row,str(maxi(1,ceili(seconds))),"DefenseStartCountdownLabel",workspace_ui.GOLD)
-	defense_start_countdown_label.add_theme_font_size_override("font_size",48)
+	defense_start_countdown_label.add_theme_font_size_override("font_size",UISettings.scaled_font_size(48))
 	defense_start_status_label = workspace_ui.kit_line(row,"현재 배치를 고정했습니다","DefenseStartStatusLabel")
 	workspace_ui.kit_line(column,"DAY %02d · 침입 %d명 · 배치 변경 잠금" % [int(snapshot.get("day",GameState.day)),snapshot.get("schedule",[]).size()],"",workspace_ui.MUTED)
 	workspace_ui.kit_button(column,"취소 · ESC",Rect2(),Callable(root,"_cancel_defense_start"),"CancelDefenseStartButton","utility","close")

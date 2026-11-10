@@ -12,6 +12,7 @@ var map := BattleMap.new()
 var view: Control
 var actors: Node2D
 var visuals: Node2D
+var color_harmony: Node
 var assignments := {}
 var members := {}
 var homes := {}
@@ -19,6 +20,7 @@ const COMMAND_SECONDS := 6.0
 const OBJECTIVE_ROLES := ["thief","engineer"]
 const BODY_BLOCK_RADIUS := 32.0
 const INTERCEPT_RADIUS := 48.0
+const BATTLE_START_ZOOM := .86
 var command := ""
 var command_point := Vector2.ZERO
 var command_target: Node
@@ -44,6 +46,33 @@ var monster_skills = preload("res://scripts/combat/V130RMonsterSkills.gd").new()
 const Ach = preload("res://scripts/achievements/AchievementGameplay.gd")
 var achievement_state := {}
 var duos = preload("res://scripts/combat/V130RDuoRuntime.gd").new()
+## Shared presentation setting; independent of campaign save data.
+var combat_feel_enabled := true
+var _feel_contact_target: Node
+const MAX_LOCAL_STOPS := 8
+var number_slots: Array[Dictionary] = []
+var numbers_merged := 0
+var numbers_dropped := 0
+var number_peak := 0
+var contact_number_kind := "normal"
+var camera_shake_left := 0.0
+var camera_shake_offset := Vector2.ZERO
+var camera_shake_amount := 0.0
+var combat_effects: RefCounted
+var skill_presentation: Node
+var _effect_contact := {}
+
+func set_combat_feel_enabled(enabled: bool) -> void:
+	combat_feel_enabled = enabled
+	for unit in root.monster_units+root.enemy_units:
+		if not enabled and crown_command.owned(unit): crown_command.cancel(unit)
+		_configure_combat_feel(unit)
+
+func _configure_combat_feel(unit: Node) -> void:
+	unit.enable_combat_feel(combat_feel_enabled)
+
+func _feel_pair(attacker: Node, target: Node) -> bool:
+	return combat_feel_enabled and is_instance_valid(attacker) and is_instance_valid(target) and attacker.get("combat_feel")!=null and target.get("combat_feel")!=null
 
 func activate_v130r_duo(id: String) -> bool:
 	return duos.activate(id)
@@ -92,10 +121,17 @@ func begin(map_view: Control) -> void:
 	actors = Node2D.new(); actors.name = "LiveBattleSimulation"; root.unit_root.add_child(actors)
 	visuals = Node2D.new(); visuals.name = "LiveBattleActors"; view.world.add_child(visuals)
 	occlusion = Occlusion.new(); occlusion.build(view,visuals)
+	color_harmony = preload("res://scripts/combat/V131ColorHarmony.gd").new()
+	visuals.add_child(color_harmony); color_harmony.setup(view)
 	# VFX share the same world transform as live units and map pieces.
 	effects_home = root.effect_root.get_parent(); root.effect_root.reparent(view.world,false)
 	root.effect_root.position = Vector2.ZERO; root.effect_root.z_index = 3501
 	root.effect_root.show()
+	combat_effects = preload("res://scripts/combat/V131CombatEffects.gd").new()
+	combat_effects.setup(root.effect_root)
+	skill_presentation = preload("res://scripts/combat/V131SkillPresentation.gd").new()
+	view.add_child(skill_presentation)
+	skill_presentation.setup(self)
 	prepare_battle_systems()
 	spawn_monsters()
 	root._prepare_update4_council_battle()
@@ -114,11 +150,33 @@ func begin(map_view: Control) -> void:
 	root.wave_manager.schedule.sort_custom(func(a,b): return float(a.time)<float(b.time))
 	achievement_state = Ach.begin(self)
 	running = true
+	focus_opening_engagement()
+
+func focus_opening_engagement() -> void:
+	# A one-time opening view; subsequent user zoom/pan and overview stay manual.
+	if root.monster_units.is_empty(): return
+	var entrance: Vector2 = map.center("entrance")
+	var defenders: Array = root.monster_units.duplicate()
+	defenders.sort_custom(func(a,b): return a.position.distance_squared_to(entrance)<b.position.distance_squared_to(entrance))
+	var focus := Vector2.ZERO
+	var first_distance: float = defenders[0].position.distance_to(entrance)
+	var count := 0
+	for defender in defenders:
+		if count>=3 or defender.position.distance_to(entrance)>first_distance+200.0: break
+		focus += defender.position; count += 1
+	focus /= count
+	focus.y -= Presentation.battle_height(defenders[0].unit_id)*.5
+	# Leave space for the roster on the left and battle commands below.
+	var zoom := maxf(view.camera_scale,BATTLE_START_ZOOM*view.ui_unit)
+	var workspace: Vector2 = Vector2(1120,530)*view.ui_unit
+	view.set_camera(focus+(view.size/2-workspace)/zoom,zoom)
 
 func make_unit(id: String, stats: Dictionary, faction: String, room_id: String) -> Node:
 	var unit = BattleUnit.new(); unit.battle_map = map; unit.battle_runtime = self
 	actors.add_child(unit); unit.setup(id,stats,faction,room_id)
 	unit.attach_map_visuals(visuals)
+	color_harmony.bind(unit)
+	_configure_combat_feel(unit)
 	root._connect_combat_unit(unit)
 	return unit
 
@@ -134,6 +192,7 @@ func spawn_monsters() -> void:
 			unit.activate_growth_preparation(root._growth_preparation_combat_name(species),root._result_growth_preparation_preview(species))
 		unit.display_name = row.display_name; unit.name_label.text = LanguageSettings.ui_text(row.display_name)+(LanguageSettings.text("map.hungry") if GameState.is_hungry(species) else "")
 		unit.set_meta("instance_id",id); unit.set_meta("base_attack_range",unit.attack_range)
+		_configure_combat_feel(unit)
 		unit.position = defense_home(assignments[id])
 		homes[unit.get_instance_id()] = unit.position
 		root.monster_roster[species] = root.monster_roster.get(species,{"level":1,"exp":0}).duplicate(true)
@@ -176,6 +235,7 @@ func spawn_enemy(enemy_id: String, wave_entry: Dictionary = {}) -> void:
 	unit.set_meta("base_attack_range",unit.attack_range)
 	unit.set_path(route_path(unit,goal_point(unit)))
 	root.enemy_units.append(unit); root.spawned_count += 1
+	if skill_presentation!=null: skill_presentation.arrival(unit,stats)
 	root._update3_refresh_enemy_heart_control(unit)
 	council_objectives.spawn(unit)
 	if enemy_id=="thief": root.thieves_spawned_this_battle += 1
@@ -198,8 +258,10 @@ func route_path(unit: Node, desired: Vector2) -> Array:
 
 func physics_process(delta: float) -> void:
 	if not running or root.current_screen!=Constants.SCREEN_COMBAT or root.combat_paused: return
+	_tick_map_shake(delta)
 	Ach.tick(self)
 	var sim_delta: float = delta*root.combat_speed
+	combat_effects.tick(sim_delta*(skill_presentation.visual_scale() if skill_presentation!=null else 1.0))
 	root.combat_time += sim_delta
 	if command!="" and command_remaining()<=0: reset_command()
 	root._tick_update3_heart(sim_delta)
@@ -399,6 +461,7 @@ func _hold_attack_position(unit: Node, target: Node) -> bool:
 	return true
 
 func try_attack(attacker: Node, opponents: Array) -> void:
+	if attacker.combat_feel!=null and attacker.combat_feel.locked(): return
 	if attacker.faction==Constants.FACTION_ENEMY and enemy_engagement_target(attacker)==null: return
 	if attacker==direct_unit and not attacker.path_points.is_empty(): return
 	if attacker.faction==Constants.FACTION_MONSTER and root.combat_time<command_until and command in ["rally","emergency_retreat","lure_retreat"] and not attacker.path_points.is_empty(): return
@@ -455,9 +518,14 @@ func update_room_effects(delta: float) -> void:
 		if enemy_engagement_target(enemy)!=null: continue
 		var throne_open := true
 		if enemy.goal_room=="throne" and enemy.attack_cooldown<=0 and throne_open:
+			if enemy.combat_feel!=null and enemy.combat_feel.locked(): continue
 			var damage: int = maxi(8,enemy.effective_atk())
 			if not root.monster_units.any(func(u): return u.is_alive()): damage *= 3
-			GameState.damage_throne(damage); enemy.attack_cooldown = enemy.effective_attack_interval()
+			enemy.attack_cooldown = enemy.effective_attack_interval()
+			if enemy.combat_feel!=null:
+				enemy.play_attack(goal_point(enemy))
+				enemy.combat_feel.begin_attack(_finish_throne_hit.bind(enemy,damage))
+			else: _finish_throne_hit(enemy,damage)
 		elif enemy.unit_id=="thief": tick_theft(enemy,delta)
 		elif str(enemy.get_meta("goal_type",""))=="facility" and (map.layout.get("grade","") not in ["D","C"] or enemy.goal_room not in ["entrance","throne","vault"]) and enemy.attack_cooldown<=0 and enemy.action_interrupt_timer<=0:
 			achievement_state.facility_disabled = int(achievement_state.facility_disabled)+1
@@ -465,6 +533,12 @@ func update_room_effects(delta: float) -> void:
 			enemy.attack_cooldown = enemy.effective_attack_interval()
 			enemy.goal_room = "throne"
 			move_unit_to_room(enemy,"throne")
+
+func _finish_throne_hit(enemy: Node, damage: int) -> void:
+	if not running or not is_instance_valid(enemy) or not enemy.is_alive(): return
+	GameState.damage_throne(damage)
+	if damage>0 and skill_presentation!=null: skill_presentation.throne_hit()
+	camera_kick(4.0)
 
 func tick_theft(enemy: Node, delta: float) -> void:
 	if enemy.goal_room=="entrance":
@@ -541,6 +615,7 @@ func rebuild_trap_tags() -> void:
 
 func request_unit_skill(unit: Node, slot: int, notify_ai: bool = false) -> bool:
 	if not is_instance_valid(unit) or not running or root.combat_paused: return false
+	if unit.combat_feel!=null and unit.combat_feel.locked(): return false
 	var slots: Array = skill_slots_for(unit)
 	if slot>=0 and slot<slots.size() and monster_skills.definitions.has(str(slots[slot])):
 		return monster_skills.cast(unit,str(slots[slot]),notify_ai)
@@ -555,13 +630,22 @@ func request_unit_skill(unit: Node, slot: int, notify_ai: bool = false) -> bool:
 
 func _commit_and_notify_skill(intent: Dictionary) -> bool:
 	var applied := super._commit_and_notify_skill(intent)
-	if applied: duos.skill(intent.caster,str(intent.skill_id))
+	if applied:
+		duos.skill(intent.caster,str(intent.skill_id))
+		var recipients: Array = intent.get("zone_targets",[]).duplicate()
+		if recipients.is_empty(): recipients.append(intent.get("target"))
+		present_skill(intent.caster,str(intent.skill_id),recipients)
 	return applied
 
 func _commit_specialist_action(unit, target, target_id: int, effect: Callable, requested_target, requested_target_id: int, skill_id: String = "") -> bool:
 	var applied := super._commit_specialist_action(unit,target,target_id,effect,requested_target,requested_target_id,skill_id)
-	if applied: duos.skill(unit,skill_id)
+	if applied:
+		duos.skill(unit,skill_id)
+		present_skill(unit,skill_id,[target])
 	return applied
+
+func present_skill(caster: Node, id: String, recipients: Array = []) -> void:
+	if skill_presentation!=null: skill_presentation.skill(caster,id,recipients)
 
 func _flame_zone_targets() -> Array:
 	return root.enemy_units.filter(func(u): return u.is_alive() and map.tags_for(u).defense_line=="1")
@@ -585,6 +669,20 @@ func set_pause_state(paused: bool, _emit_log: bool = true) -> void:
 		if is_instance_valid(unit.sprite): unit.sprite.speed_scale = 0 if paused else root.combat_speed
 
 func spawn_projectile(from_position: Vector2, to_position: Vector2, on_arrival: Callable = Callable(), impact_on_arrival: bool = true) -> void:
+	if combat_feel_enabled and combat_effects!=null:
+		var projectile: AnimatedSprite2D = combat_effects.emit("fire",from_position,presentation_height(from_position),.48,0,4)
+		var flight := _create_combat_tween()
+		if projectile!=null:
+			projectile.rotation = from_position.angle_to_point(to_position)
+			combat_effects.trail(projectile,presentation_height(from_position))
+			flight.tween_property(projectile,"position",to_position,_visual_seconds(PROJECTILE_TRAVEL_SECONDS))
+		else:
+			# A full visual pool must never cancel or accelerate a damage callback.
+			flight.tween_interval(_visual_seconds(PROJECTILE_TRAVEL_SECONDS))
+		if on_arrival.is_valid(): flight.tween_callback(on_arrival)
+		if impact_on_arrival: flight.tween_callback(spawn_impact.bind(to_position))
+		if projectile!=null: flight.tween_callback(combat_effects.release.bind(projectile))
+		return
 	var sprite = _make_effect_sprite("fireball",true,0)
 	if sprite==null:
 		if on_arrival.is_valid(): on_arrival.call()
@@ -622,10 +720,20 @@ func spawn_slash(point: Vector2, delay: float = 0.0) -> void:
 	if delay>0:
 		_create_combat_tween().tween_interval(_visual_seconds(delay)).finished.connect(spawn_slash.bind(point))
 		return
-	spawn_contact_effect("slash",point,.10,1.25)
+	if combat_feel_enabled and combat_effects!=null:
+		if is_instance_valid(_feel_contact_target) and not _effect_contact.is_empty():
+			combat_effects.contact(_feel_contact_target,_effect_contact.attacker,_effect_contact.outcome,_effect_contact.kind,_effect_contact.source)
+		else: combat_effects.emit("slash",point+Vector2(0,-presentation_height(point)/2),presentation_height(point))
+		return
+	spawn_contact_effect("slash",point,4.0/18.0,1.25)
 
 func spawn_impact(point: Vector2) -> void:
-	spawn_contact_effect("impact",point,.16,1.333333)
+	if combat_feel_enabled and combat_effects!=null:
+		if is_instance_valid(_feel_contact_target) and not _effect_contact.is_empty():
+			combat_effects.contact(_feel_contact_target,_effect_contact.attacker,_effect_contact.outcome,_effect_contact.kind,_effect_contact.source)
+		else: combat_effects.emit("spark",point+Vector2(0,-presentation_height(point)/2),presentation_height(point))
+		return
+	spawn_contact_effect("impact",point,4.0/16.0,1.333333)
 
 func spawn_contact_effect(id: String, point: Vector2, seconds: float, growth: float) -> void:
 	var sprite = _make_effect_sprite(id,false,0)
@@ -634,6 +742,11 @@ func spawn_contact_effect(id: String, point: Vector2, seconds: float, growth: fl
 	sprite.position = point+Vector2(0,-presentation_height(point)/2)
 	_apply_vfx_profile(sprite,id,Vector2(.72,.72),false)
 	root.effect_root.add_child(sprite)
+	# Include every frame duration; never retire a sheet on a shorter caller TTL.
+	var duration := 0.0
+	for i in sprite.sprite_frames.get_frame_count(sprite.animation): duration += sprite.sprite_frames.get_frame_duration(sprite.animation,i)/sprite.sprite_frames.get_animation_speed(sprite.animation)
+	seconds = maxf(seconds,duration)
+	sprite.set_meta("sheet_lifetime",seconds)
 	var tween = _create_combat_tween().bind_node(sprite)
 	tween.tween_property(sprite,"scale",sprite.scale*growth,_visual_seconds(seconds))
 	tween.tween_callback(_finish_cosmetic_vfx.bind(sprite))
@@ -642,23 +755,143 @@ func presentation_height(point: Vector2) -> float:
 	var closest := nearest_visible_unit(point)
 	return closest.idle_bounds.size.y*closest.body_factor if closest!=null else Presentation.BODY_HEIGHT
 
-func spawn_damage_number(point: Vector2, damage: int, faction: String, _anchor_target = null) -> void:
-	if damage<=0 or not running: return
-	var number := Label.new(); number.text = "−%d" % damage
-	number.add_theme_font_override("font",preload("res://assets/fonts/NEXON_Maplestory_Bold.otf"))
-	number.add_theme_font_size_override("font_size",22)
-	var closest := nearest_visible_unit(point)
-	number.scale = Vector2.ONE*Presentation.ui_scale(closest.unit_id if closest!=null else "")
-	number.add_theme_color_override("font_color",Color("ff9c9c") if faction=="monster" else Color("ffe795"))
-	number.position = point+Vector2(-12,-presentation_height(point)); number.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.effect_root.add_child(number)
-	var tween := _create_combat_tween()
-	tween.tween_property(number,"position:y",number.position.y-30,.6)
-	tween.parallel().tween_property(number,"modulate:a",0,.6)
-	tween.tween_callback(number.queue_free)
+func spawn_damage_number(point: Vector2, damage: int, faction: String, anchor_target = null) -> void:
+	if not running: return
+	var target: Node = anchor_target if is_instance_valid(anchor_target) else nearest_visible_unit(point)
+	_spawn_feel_damage_number(target,damage,"blocked" if damage==0 else "heal" if damage<0 else "strong" if damage>=30 else "normal",point,faction)
 
 func _spawn_contact_damage_number(target: Node, damage: int, _attacker, _attacker_id: String, _contact_kind: String) -> void:
-	spawn_damage_number(target.position,damage,target.faction,target)
+	_spawn_feel_damage_number(target,damage,contact_number_kind,target.position,target.faction)
+
+func _spawn_feel_damage_number(target: Node, damage: int, kind: String = "normal", point: Vector2 = Vector2.ZERO, faction: String = "enemy") -> void:
+	if not running: return
+	number_slots = number_slots.filter(func(slot): return is_instance_valid(slot.label) and not slot.label.is_queued_for_deletion())
+	var key: int = target.get_instance_id() if is_instance_valid(target) else 0
+	for slot in number_slots:
+		if key==0 or slot.target!=key or slot.kind!=kind or root.combat_time-float(slot.born)>.18: continue
+		slot.total+=damage; slot.count+=1; numbers_merged+=1
+		slot.label.text=_feel_number_text(int(slot.total),kind)+" ×%d" % int(slot.count)
+		return
+	var priority := 2 if kind in ["strong","heal"] else 1
+	var limit := 12 if UISettings.reduce_combat_effects else 24 if UISettings.combat_effect_intensity=="strong" else 16
+	if number_slots.size()>=limit:
+		var victim := -1
+		for i in number_slots.size():
+			if int(number_slots[i].priority)<priority: victim=i; break
+		if victim<0: numbers_dropped+=1; return
+		number_slots[victim].label.queue_free(); number_slots.remove_at(victim)
+	var number := Label.new()
+	number.name = "V131DamagePop"
+	number.text = _feel_number_text(damage,kind)
+	number.set_meta("damage_kind",kind)
+	number.add_theme_font_override("font",UIFontScript.font_for_role(UIFontScript.ROLE_DAMAGE))
+	number.add_theme_font_size_override("font_size",30 if kind=="strong" else 24)
+	var color := Color("8bffc0") if kind=="heal" else Color("bdc8df") if kind=="blocked" else Color("ffcf65") if kind=="strong" else Color("ffb9ad") if faction=="monster" else Color("fff0b1")
+	number.add_theme_color_override("font_color",color)
+	number.add_theme_color_override("font_outline_color",Color("241823"))
+	number.add_theme_constant_override("outline_size",5)
+	var anchor: Vector2 = target.position+target.combat_anchor_local("head") if is_instance_valid(target) else point
+	var scale := Vector2.ONE*Presentation.ui_scale(target.unit_id if is_instance_valid(target) else "")
+	# Place against the actual current rectangles, including the peak pop scale.
+	var lane := 0
+	var side := -1.0
+	var extent := number.get_minimum_size()*scale*1.42
+	while lane<limit:
+		side = -1.0 if lane%2==0 else 1.0
+		var offset := Vector2(side*42.0,-28.0)/maxf(.1,view.camera_scale)-Vector2(extent.x/2,float(lane/2)*(extent.y+8.0))
+		number.position = anchor+offset
+		var bounds := Rect2(number.position,extent).grow(5.0/maxf(.1,view.camera_scale))
+		var occupied := false
+		for slot in number_slots:
+			var other: Label = slot.label
+			if bounds.intersects(Rect2(other.position,other.get_minimum_size()*other.scale*1.42)): occupied=true; break
+		if not occupied: break
+		lane += 1
+	number.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.effect_root.add_child(number)
+	number_slots.append({"label":number,"lane":lane,"anchor":anchor,"target":key,"kind":kind,"total":damage,"count":1,"born":root.combat_time,"priority":priority})
+	number_peak=maxi(number_peak,number_slots.size())
+	number.pivot_offset = number.get_minimum_size()/2
+	var strength := UISettings.combat_effect_strength()
+	number.scale = scale*(.72 if strength>0 else 1.0)
+	var tween := _create_combat_tween().bind_node(number)
+	tween.tween_property(number,"scale",scale*((1.42 if kind=="strong" else 1.28) if strength>0 and not UISettings.reduce_combat_effects else 1.0),_visual_seconds(.065)).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.parallel().tween_property(number,"position",number.position+Vector2(side*8,-14),_visual_seconds(.10))
+	tween.tween_property(number,"scale",scale,_visual_seconds(.085))
+	tween.tween_property(number,"position",number.position+Vector2(side*12,-32),_visual_seconds(.34))
+	tween.parallel().tween_property(number,"modulate:a",0.0,_visual_seconds(.34)).set_delay(_visual_seconds(.08))
+	tween.tween_callback(number.queue_free)
+
+func _feel_number_text(damage: int, kind: String) -> String:
+	return root.continuity.localized("막힘","Block","格挡") if kind=="blocked" else "+%d" % absi(damage) if kind=="heal" else root.continuity.localized("강타 −%d","Heavy −%d","重击 −%d") % damage if kind=="strong" else "−%d" % damage
+
+func _admit_local_stop(attacker: Node, target: Node, strong: bool) -> void:
+	var stopped := 0
+	for actor in root.monster_units+root.enemy_units:
+		if is_instance_valid(actor) and actor.is_alive() and actor.combat_feel!=null and actor.combat_feel.stop_left>0: stopped += 1
+	for actor in [target,attacker]:
+		if not is_instance_valid(actor) or not actor.is_alive() or actor.get("combat_feel")==null or actor.combat_feel.stop_left>0: continue
+		if stopped>=MAX_LOCAL_STOPS: break
+		actor.combat_feel.stop(.11 if strong else .07); stopped += 1
+
+func _show_combat_hit_feedback(source_position: Vector2, attacker_id: String, target, damage: int, force_camera_kick: bool, contact_kind: String = "melee", attacker = null, contact_token: String = "") -> void:
+	if not is_instance_valid(target) or (contact_token!="" and contact_feedback_tokens.has(contact_token)): return
+	contact_number_kind = "strong" if force_camera_kick or damage>=30 else "blocked" if damage<=0 else "normal"
+	_feel_contact_target = target
+	_effect_contact = {"attacker":attacker_id,"outcome":contact_number_kind,"kind":contact_kind,"source":source_position}
+	if combat_feel_enabled and target.get("combat_feel")!=null:
+		if damage>0:
+			_admit_local_stop(attacker,target,contact_number_kind=="strong")
+			target.combat_feel.hit()
+			_feel_contact_target = target
+		else:
+			if contact_token!="": contact_feedback_tokens[contact_token]=true
+			_admit_local_stop(attacker,target,false)
+			target.combat_feel.hit()
+			_spawn_contact_damage_number(target,0,attacker,attacker_id,contact_kind)
+			_play_contact_attack_sfx(attacker,attacker_id,contact_kind)
+			var material_id := CombatAudioProfileScript.impact_material(target.unit_id)
+			_play_profile_event(CombatAudioProfileScript.impact_event(material_id),SFX_SHIELD_BASH,"impact_"+material_id,-10.5,.045,.94,1.07)
+			spawn_impact(target.position)
+	super._show_combat_hit_feedback(source_position,attacker_id,target,damage,force_camera_kick,contact_kind,attacker,contact_token)
+	if damage>0 and skill_presentation!=null:
+		skill_presentation.impact(target,contact_number_kind=="strong",contact_kind.begins_with("skill") or contact_kind in ["fireball","flame_zone"])
+	if is_instance_valid(target): target._apply_visual_pose()
+	_feel_contact_target = null
+	_effect_contact = {}
+	contact_number_kind = "normal"
+
+func camera_kick(amount: float) -> void:
+	if UISettings.reduce_combat_effects or UISettings.combat_effect_strength()==0 or view==null or camera_shake_left>0.0: return
+	camera_shake_left = .11; camera_shake_amount = amount*UISettings.combat_effect_strength()
+
+func _tick_map_shake(delta: float) -> void:
+	if camera_shake_left<=0.0: return
+	# Remove only our last offset, preserving user pan/zoom. No gameplay RNG.
+	var center: Vector2 = view.camera_center-camera_shake_offset
+	camera_shake_left = maxf(0,camera_shake_left-delta)
+	var weight := camera_shake_left/.11 if not UISettings.reduce_combat_effects and UISettings.combat_effect_strength()>0 else 0.0
+	var phase := (.11-camera_shake_left)*180.0
+	camera_shake_offset = Vector2(sin(phase),cos(phase*1.3))*camera_shake_amount*weight/maxf(.1,view.camera_scale)
+	view.set_camera(center+camera_shake_offset,view.camera_scale)
+	camera_shake_offset = view.camera_center-center # Preserve clamped edge cameras too.
+
+func _launch_damage_projectile(attacker: Node, target: Node, damage: int, kick: bool, kind: String) -> void:
+	if kind=="basic" and _feel_pair(attacker,target):
+		attacker.combat_feel.begin_attack(_finish_feel_projectile.bind(attacker,target,damage,kick,kind))
+	else:
+		if combat_feel_enabled: _play_contact_attack_sfx(attacker,attacker.unit_id,"launch")
+		super._launch_damage_projectile(attacker,target,damage,kick,kind)
+
+func _finish_feel_projectile(attacker: Node, target: Node, damage: int, kick: bool, kind: String) -> void:
+	if not running or not is_instance_valid(attacker) or not is_instance_valid(target) or not attacker.is_alive() or not target.is_alive(): return
+	_play_contact_attack_sfx(attacker,attacker.unit_id,"launch")
+	super._launch_damage_projectile(attacker,target,damage,kick,kind)
+
+func _play_contact_attack_sfx(attacker, attacker_id: String, contact_kind: String) -> void:
+	# Launch owns the weapon layer; arrival retains the material/outcome layer.
+	if combat_feel_enabled and contact_kind=="projectile": return
+	super._play_contact_attack_sfx(attacker,attacker_id,contact_kind)
 
 func issue_command(id: String, point: Vector2 = Vector2.INF, target: Node = null) -> bool:
 	if id not in ["rally","focus_attack","emergency_retreat","hold_ground","lure_retreat"] or not running: return false
@@ -666,6 +899,20 @@ func issue_command(id: String, point: Vector2 = Vector2.INF, target: Node = null
 	reset_command()
 	command = id; command_target = target if id=="focus_attack" else null; command_until = root.combat_time+COMMAND_SECONDS
 	command_point = map.clamp_to_walkable(point) if point!=Vector2.INF else map.center("recovery_nest" if map.layout.doors.has("recovery_nest") else "throne")
+	if id=="emergency_retreat" and point==Vector2.INF:
+		# Player-built nests have instance IDs (e.g. recovery_nest_3).
+		# Resolve their actual door rather than silently falling back to the throne.
+		var nearest := INF
+		var origin := Vector2.ZERO
+		var alive := 0
+		for unit in root.monster_units:
+			if unit.is_alive(): origin += unit.position; alive += 1
+		origin = origin/maxi(1,alive) if alive>0 else command_point
+		for building in map.layout.buildings:
+			if building.kind!="recovery_nest" or not map.layout.doors.has(building.id): continue
+			var destination: Vector2 = map.center(str(building.id))
+			var distance := origin.distance_squared_to(destination)
+			if distance<nearest: nearest = distance; command_point = destination
 	root.global_directive = Constants.DIRECTIVE_DEFENSE
 	if id=="emergency_retreat": root.global_directive = Constants.DIRECTIVE_SURVIVAL
 	elif id=="focus_attack": root.global_directive = Constants.DIRECTIVE_ALL_OUT
@@ -702,20 +949,47 @@ func finish_combat(win: bool, reason: String) -> void:
 		for unit in root.monster_units: root.v130r_story.bark(root,unit,"victory")
 	Ach.finish(self,win)
 	reset_command()
+	if camera_shake_left>0:
+		view.set_camera(view.camera_center-camera_shake_offset,view.camera_scale)
+		camera_shake_left = 0; camera_shake_offset = Vector2.ZERO
 	running = false
 	set_pause_state(true,false)
 	spec_effects.refund_tolls()
-	last_result = {"win":win,"reason":reason,"duration":root.combat_time,"spawned":root.spawned_count,"trap_hits":trap_events.size(),"skills":skill_events.size(),"gold_stolen":root.treasure_gold_stolen_this_battle}
+	last_result = {"win":win,"reason":reason,"duration":root.combat_time,"spawned":root.spawned_count,"trap_hits":trap_events.size(),"skills":skill_events.size(),"gold_stolen":root.treasure_gold_stolen_this_battle,"combat_end_hp":GameState.demon_lord_hp,"combat_max_hp":GameState.demon_lord_max_hp}
 	# Restore the campaign graph before existing result/settlement services run.
 	# All campaign save flags remain disabled by the isolated preview entry.
 	root.graph = original_graph; root.rooms = original_rooms
-	root.effect_root.reparent(effects_home,false); root.effect_root.position = Vector2.ZERO
 	view.finish_pending = true
 	call_deferred_result(win,reason)
 
 func call_deferred_result(win: bool, reason: String) -> void:
 	# View owns the deferred boundary so it is not freed in the physics callback.
+	if skill_presentation!=null and skill_presentation.slow_left>0:
+		# Settlement time is already frozen. Only the visual tail lasts 400ms.
+		skill_presentation.finishing = true
+		await view.get_tree().create_timer(skill_presentation.slow_left).timeout
+		if not is_instance_valid(view): return
+	if skill_presentation!=null: skill_presentation.dispose(); skill_presentation = null
+	if combat_effects!=null: combat_effects.dispose()
+	if UISettings.is_mobile_input(): _dispose_mobile_cutins()
+	root.effect_root.reparent(effects_home,false); root.effect_root.position = Vector2.ZERO
 	view.show_battle_result.bind(win,reason).call_deferred()
+
+func dispose_mobile_presentation() -> void:
+	# Abandon/retry kills lifetimes as well as tweens. EffectRoot survives screens.
+	_dispose_mobile_cutins()
+	if is_instance_valid(skill_presentation): skill_presentation.dispose(); skill_presentation = null
+	if combat_effects!=null: combat_effects.dispose(); combat_effects = null
+	for child in root.effect_root.get_children():
+		if not child.is_queued_for_deletion(): child.queue_free()
+	number_slots.clear()
+	if is_instance_valid(actors): actors.queue_free()
+	if is_instance_valid(visuals): visuals.queue_free()
+
+func _dispose_mobile_cutins() -> void:
+	skill_cutins.reset()
+	if is_instance_valid(skill_cutins.layer): skill_cutins.layer.queue_free()
+	skill_cutins.layer = null
 
 func settle_result(win: bool, reason: String) -> void:
 	# The map view forwards keys only while in combat. Result dialogue and
@@ -737,15 +1011,36 @@ func try_auto_monster_skill(unit: Node) -> bool:
 
 func _perform_standard_attack(attacker: Node, target: Node, fighting_retreat: bool = false, contact_callback: Callable = Callable()) -> Dictionary:
 	var stealth_attack: bool = attacker.unit_id=="under_bed_shadow" and attacker.stealthed()
+	attacker.set_meta("feel_basic_stealth",stealth_attack and combat_feel_enabled)
 	if stealth_attack and monster_skills.cast(attacker,"peekaboo",true):
+		attacker.remove_meta("feel_basic_stealth")
 		attacker.attack_cooldown = attacker.effective_attack_interval()
 		return {"applied":true}
+	attacker.remove_meta("feel_basic_stealth")
 	var result := super._perform_standard_attack(attacker,target,fighting_retreat,contact_callback)
+	if result.get("queued",false): return result
 	if result.get("applied",false): monster_skills.on_hit(attacker,target)
 	duos.hit(attacker,target,result.get("applied",false))
 	return result
 
+func _defer_standard_melee_contact(attacker: Node, target: Node, damage: int, impact: Dictionary, callback: Callable) -> bool:
+	if not _feel_pair(attacker,target): return false
+	attacker.combat_feel.begin_attack(_finish_feel_contact.bind(attacker,target,damage,impact,callback))
+	return true
+
+func _finish_feel_contact(attacker: Node, target: Node, damage: int, impact: Dictionary, callback: Callable) -> void:
+	if not running or not is_instance_valid(attacker) or not is_instance_valid(target) or not attacker.is_alive() or not target.is_alive() or not target.is_targetable_by(attacker):
+		impact["applied"] = false
+		if callback.is_valid(): callback.call(impact)
+		return
+	# Keep the committed target and original damage computation/cooldown values.
+	_resolve_standard_melee_contact(attacker,target,damage,impact,callback)
+	monster_skills.on_hit(attacker,target)
+	duos.hit(attacker,target,true)
+
 func on_unit_downed(unit: Node) -> void:
+	if combat_feel_enabled and combat_effects!=null: combat_effects.down(unit)
+	if skill_presentation!=null: skill_presentation.last_enemy(unit)
 	monster_skills.on_downed(unit)
 	if unit.faction=="monster":
 		for ally in root.monster_units: root.v130r_story.bark(root,ally,"ally_downed")

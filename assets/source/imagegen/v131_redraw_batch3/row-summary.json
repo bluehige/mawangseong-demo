@@ -1,0 +1,2325 @@
+[
+  {
+    "species": "mimic_porter",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "geometry/noise frame 0",
+      "geometry/noise frame 1",
+      "geometry/noise frame 2",
+      "geometry/noise frame 3"
+    ]
+  },
+  {
+    "species": "mimic_porter",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 2,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "mimic_porter",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "mimic_porter",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "mimic_porter",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "mimic_porter",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "mimic_porter",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "mimic_porter",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "mimic_porter",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "mimic_porter",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "mimic_porter",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "mimic_porter",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "mimic_porter",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rat_union",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rat_union",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rat_union",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rat_union",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rat_union",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rat_union",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rat_union",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rat_union",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rat_union",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "geometry/noise frame 0",
+      "geometry/noise frame 1",
+      "geometry/noise frame 2",
+      "geometry/noise frame 3",
+      "geometry/noise frame 4",
+      "geometry/noise frame 5"
+    ]
+  },
+  {
+    "species": "rat_union",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 2,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rat_union",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rat_union",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rat_union",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "slime",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "geometry/noise frame 0",
+      "geometry/noise frame 1",
+      "geometry/noise frame 2",
+      "geometry/noise frame 3"
+    ]
+  },
+  {
+    "species": "slime",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 2,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "slime",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "slime",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "slime",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "slime",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "slime",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "slime",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "slime",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "slime",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "slime",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "slime",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "slime",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "explorer",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "explorer",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "explorer",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "geometry/noise frame 0",
+      "geometry/noise frame 1",
+      "geometry/noise frame 2",
+      "geometry/noise frame 3",
+      "geometry/noise frame 4",
+      "geometry/noise frame 5"
+    ]
+  },
+  {
+    "species": "explorer",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 2,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "explorer",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "explorer",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "explorer",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "explorer",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "explorer",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "explorer",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "explorer",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "explorer",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "explorer",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_scout",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_scout",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_scout",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_scout",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "Detached visible component more than 20px from a body"
+    ]
+  },
+  {
+    "species": "royal_scout",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 2,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_scout",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_scout",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_scout",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_scout",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_scout",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_scout",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_scout",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_scout",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "seal_chainbearer",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "seal_chainbearer",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "seal_chainbearer",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "seal_chainbearer",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "seal_chainbearer",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "seal_chainbearer",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "seal_chainbearer",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "seal_chainbearer",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "seal_chainbearer",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "seal_chainbearer",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "seal_chainbearer",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "seal_chainbearer",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "shadow_duelist",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "shadow_duelist",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "shadow_duelist",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "shadow_duelist",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "shadow_duelist",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "shadow_duelist",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "shadow_duelist",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "shadow_duelist",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "Source frame touches image border"
+    ]
+  },
+  {
+    "species": "shadow_duelist",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 2,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "shadow_duelist",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "shadow_duelist",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "shadow_duelist",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "shadow_duelist",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "shieldbearer",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "shieldbearer",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "shieldbearer",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "shieldbearer",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "shieldbearer",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "shieldbearer",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "shieldbearer",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "shieldbearer",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "shieldbearer",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "shieldbearer",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "shieldbearer",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "shieldbearer",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "spore_doll",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "spore_doll",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "spore_doll",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "geometry/noise frame 0",
+      "geometry/noise frame 1",
+      "geometry/noise frame 2",
+      "geometry/noise frame 3",
+      "geometry/noise frame 4",
+      "geometry/noise frame 5"
+    ]
+  },
+  {
+    "species": "spore_doll",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 2,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "spore_doll",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "Visual QA: Mushroom cap/body scale shrinks relative to idle; blue cap width ratios [0.657, 0.648, 0.651, 0.579, 0.68, 0.666]"
+    ]
+  },
+  {
+    "species": "spore_doll",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 2,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "spore_doll",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "spore_doll",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "spore_doll",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "spore_doll",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "spore_doll",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "geometry/noise frame 0",
+      "geometry/noise frame 1",
+      "geometry/noise frame 2",
+      "geometry/noise frame 3",
+      "geometry/noise frame 4",
+      "geometry/noise frame 5"
+    ]
+  },
+  {
+    "species": "spore_doll",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 2,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "spore_doll",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "Visual QA: Mushroom cap/body scale shrinks relative to idle; blue cap width ratios [0.611, 0.531, 0.502, 0.45, 0.563, 0.6]"
+    ]
+  },
+  {
+    "species": "spore_doll",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 2,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "spore_doll",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "spore_doll",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "supply_raider",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "supply_raider",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "supply_raider",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "geometry/noise frame 0",
+      "geometry/noise frame 1",
+      "geometry/noise frame 2",
+      "geometry/noise frame 3",
+      "geometry/noise frame 4",
+      "geometry/noise frame 5"
+    ]
+  },
+  {
+    "species": "supply_raider",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 2,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "supply_raider",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "supply_raider",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "supply_raider",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "supply_raider",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "supply_raider",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "supply_raider",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "geometry/noise frame 0",
+      "geometry/noise frame 1",
+      "geometry/noise frame 2",
+      "geometry/noise frame 3",
+      "geometry/noise frame 4",
+      "geometry/noise frame 5"
+    ]
+  },
+  {
+    "species": "supply_raider",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 2,
+    "pass_all": false,
+    "failures": [
+      "geometry/noise frame 0",
+      "geometry/noise frame 1",
+      "geometry/noise frame 2",
+      "geometry/noise frame 3",
+      "geometry/noise frame 4",
+      "geometry/noise frame 5"
+    ]
+  },
+  {
+    "species": "supply_raider",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 3,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "supply_raider",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "supply_raider",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "supply_raider",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "thief",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "thief",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "thief",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "thief",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "thief",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "thief",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "thief",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "thief",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "thief",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "thief",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "thief",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "thief",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "ward_breaker",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "ward_breaker",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "ward_breaker",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "ward_breaker",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "ward_breaker",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "ward_breaker",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "ward_breaker",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "ward_breaker",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "ward_breaker",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "ward_breaker",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "ward_breaker",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "ward_breaker",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "guild_commissioner_roman",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "guild_commissioner_roman",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "guild_commissioner_roman",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "guild_commissioner_roman",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "guild_commissioner_roman",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "guild_commissioner_roman",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "guild_commissioner_roman",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "guild_commissioner_roman",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "guild_commissioner_roman",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "guild_commissioner_roman",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "guild_commissioner_roman",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "guild_commissioner_roman",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "official_hero_leon",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "official_hero_leon",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "official_hero_leon",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "official_hero_leon",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "official_hero_leon",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "official_hero_leon",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "official_hero_leon",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "official_hero_leon",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "official_hero_leon",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "official_hero_leon",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "official_hero_leon",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "official_hero_leon",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "official_paladin_selen",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "official_paladin_selen",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "official_paladin_selen",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "official_paladin_selen",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "official_paladin_selen",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "official_paladin_selen",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "official_paladin_selen",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "official_paladin_selen",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "official_paladin_selen",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "official_paladin_selen",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "official_paladin_selen",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "official_paladin_selen",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rival_brassa_council_champion",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rival_brassa_council_champion",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rival_brassa_council_champion",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rival_brassa_council_champion",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rival_brassa_council_champion",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rival_brassa_council_champion",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rival_brassa_council_champion",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rival_brassa_council_champion",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rival_brassa_council_champion",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rival_brassa_council_champion",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rival_brassa_council_champion",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rival_brassa_council_champion",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rival_mirella_council_champion",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rival_mirella_council_champion",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "Detached visible component more than 20px from a body"
+    ]
+  },
+  {
+    "species": "rival_mirella_council_champion",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 2,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rival_mirella_council_champion",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rival_mirella_council_champion",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rival_mirella_council_champion",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rival_mirella_council_champion",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rival_mirella_council_champion",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rival_mirella_council_champion",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rival_mirella_council_champion",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rival_mirella_council_champion",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rival_mirella_council_champion",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "Detached visible component more than 20px from a body"
+    ]
+  },
+  {
+    "species": "rival_mirella_council_champion",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 2,
+    "pass_all": false,
+    "failures": [
+      "Detached visible component more than 20px from a body"
+    ]
+  },
+  {
+    "species": "rival_mirella_council_champion",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 3,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rival_mirella_council_champion",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rival_vesper_council_champion",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rival_vesper_council_champion",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rival_vesper_council_champion",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rival_vesper_council_champion",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rival_vesper_council_champion",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rival_vesper_council_champion",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rival_vesper_council_champion",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rival_vesper_council_champion",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rival_vesper_council_champion",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rival_vesper_council_champion",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rival_vesper_council_champion",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": false,
+    "failures": [
+      "Detached visible component more than 20px from a body"
+    ]
+  },
+  {
+    "species": "rival_vesper_council_champion",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 2,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "rival_vesper_council_champion",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "roman",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "roman",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "roman",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "roman",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "roman",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "roman",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "roman",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "roman",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "roman",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "roman",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "roman",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "roman",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_strategist_evelyn",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_strategist_evelyn",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_strategist_evelyn",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_strategist_evelyn",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_strategist_evelyn",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_strategist_evelyn",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_strategist_evelyn",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_strategist_evelyn",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_strategist_evelyn",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_strategist_evelyn",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_strategist_evelyn",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "royal_strategist_evelyn",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "selen_trainee_paladin",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "selen_trainee_paladin",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "selen_trainee_paladin",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "selen_trainee_paladin",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "selen_trainee_paladin",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "selen_trainee_paladin",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "selen_trainee_paladin",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "selen_trainee_paladin",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "selen_trainee_paladin",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "selen_trainee_paladin",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "selen_trainee_paladin",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "selen_trainee_paladin",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "trainee_hero",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "trainee_hero",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "trainee_hero",
+    "direction": "SE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "trainee_hero",
+    "direction": "SE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "trainee_hero",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "trainee_hero",
+    "direction": "SE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "trainee_hero",
+    "direction": "NE",
+    "slot": "idle",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "trainee_hero",
+    "direction": "NE",
+    "slot": "move",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "trainee_hero",
+    "direction": "NE",
+    "slot": "attack",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "trainee_hero",
+    "direction": "NE",
+    "slot": "skill",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "trainee_hero",
+    "direction": "NE",
+    "slot": "hit",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  },
+  {
+    "species": "trainee_hero",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "pass_all": true,
+    "failures": []
+  }
+]

@@ -664,7 +664,7 @@
   "day_15": [
     {
       "enemy_id": "explorer",
-      "count": 4,
+      "count": 5,
       "spawn_delay": 0.0,
       "spawn_interval": 1.26,
       "hp_scale": 4.428,
@@ -740,7 +740,7 @@
   "day_16": [
     {
       "enemy_id": "explorer",
-      "count": 4,
+      "count": 5,
       "spawn_delay": 0.0,
       "spawn_interval": 1.512,
       "hp_scale": 5.8117,
@@ -803,7 +803,7 @@
   "day_17": [
     {
       "enemy_id": "explorer",
-      "count": 4,
+      "count": 5,
       "spawn_delay": 0.0,
       "spawn_interval": 1.512,
       "hp_scale": 9.504,
@@ -867,7 +867,7 @@
   "day_18": [
     {
       "enemy_id": "explorer",
-      "count": 4,
+      "count": 5,
       "spawn_delay": 0.0,
       "spawn_interval": 1.512,
       "hp_scale": 9.6255,
@@ -931,7 +931,7 @@
   "day_19": [
     {
       "enemy_id": "explorer",
-      "count": 4,
+      "count": 5,
       "spawn_delay": 0.0,
       "spawn_interval": 1.512,
       "hp_scale": 6.3,
@@ -1023,7 +1023,7 @@
       "enemy_id": "explorer",
       "count": 2,
       "spawn_delay": 0.0,
-      "spawn_interval": 4.4,
+      "spawn_interval": 8.8,
       "hp_scale": 16.2288,
       "atk_scale": 3.0461,
       "objective_priority": 0,
@@ -1121,7 +1121,7 @@
     },
     {
       "enemy_id": "explorer",
-      "count": 2,
+      "count": 1,
       "spawn_delay": 0.0,
       "spawn_interval": 4.0,
       "hp_scale": 20.097,
@@ -1197,7 +1197,7 @@
   "day_22": [
     {
       "enemy_id": "explorer",
-      "count": 4,
+      "count": 5,
       "spawn_delay": 0.0,
       "spawn_interval": 1.26,
       "hp_scale": 10.332,
@@ -1281,7 +1281,7 @@
   "day_23": [
     {
       "enemy_id": "explorer",
-      "count": 4,
+      "count": 5,
       "spawn_delay": 0.0,
       "spawn_interval": 1.26,
       "hp_scale": 11.3006,
@@ -1380,7 +1380,7 @@
   "day_24": [
     {
       "enemy_id": "explorer",
-      "count": 4,
+      "count": 5,
       "spawn_delay": 0.0,
       "spawn_interval": 1.26,
       "hp_scale": 8.4971,
@@ -1480,7 +1480,7 @@
   "day_25": [
     {
       "enemy_id": "explorer",
-      "count": 4,
+      "count": 5,
       "spawn_delay": 0.0,
       "spawn_interval": 1.26,
       "hp_scale": 7.0265,
@@ -1566,7 +1566,7 @@
   "day_26": [
     {
       "enemy_id": "explorer",
-      "count": 4,
+      "count": 5,
       "spawn_delay": 0.0,
       "spawn_interval": 1.26,
       "hp_scale": 8.4341,
@@ -1687,7 +1687,7 @@
     },
     {
       "enemy_id": "explorer",
-      "count": 2,
+      "count": 1,
       "spawn_delay": 0.0,
       "spawn_interval": 4.0,
       "hp_scale": 12.1788,
@@ -1789,7 +1789,7 @@
     },
     {
       "enemy_id": "explorer",
-      "count": 2,
+      "count": 1,
       "spawn_delay": 0.0,
       "spawn_interval": 4.0,
       "hp_scale": 12.384,
@@ -1917,11 +1917,8 @@
           "attack_throne": true,
           "attack_throne_lane": 1.0,
           "hp_scale": 10.344525,
-          "waypoint_room_id": "watchtower_2",
-          "waypoint_room_ids": [
-            "watchtower",
-            "recovery_nest"
-          ]
+          "waypoint_room_id": "",
+          "waypoint_room_ids": []
         }
       }
     },

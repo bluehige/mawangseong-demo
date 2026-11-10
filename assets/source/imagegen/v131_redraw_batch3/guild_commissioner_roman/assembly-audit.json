@@ -1,0 +1,2430 @@
+{
+  "status": "complete",
+  "missing": [],
+  "selected_rows": [
+    {
+      "frames": [
+        {
+          "slot": "idle",
+          "frame": 0,
+          "cell": 0,
+          "height": 183,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.835439491771897,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.0869565217391304,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 1,
+          "cell": 1,
+          "height": 184,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.97974839641952,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.0869565217391304,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 2,
+          "cell": 2,
+          "height": 182,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 19.171007699600878,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.0869565217391304,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 3,
+          "cell": 3,
+          "height": 184,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.833153062698006,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.0869565217391304,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\guild_commissioner_roman\\SE\\idle\\attempt1.png",
+      "source_sha256": "a5a4f3d071b76587c41d6febfa2a426286b8ca18a60e4bf16b7be9f49ff9c0d4",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 27066,
+        "after_resize": 2583
+      },
+      "component_gutters": [
+        182.0686683644388,
+        182.0686683644388,
+        184.09236811991963,
+        188.0
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            129,
+            74,
+            493,
+            662
+          ],
+          "destination": [
+            71,
+            49
+          ],
+          "scale": 0.311336717428088,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            663,
+            71,
+            1017,
+            662
+          ],
+          "destination": [
+            73,
+            48
+          ],
+          "scale": 0.311336717428088,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1186,
+            76,
+            1544,
+            659
+          ],
+          "destination": [
+            72,
+            50
+          ],
+          "scale": 0.311336717428088,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1728,
+            72,
+            2084,
+            662
+          ],
+          "destination": [
+            72,
+            48
+          ],
+          "scale": 0.311336717428088,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "guild_commissioner_roman",
+      "direction": "SE",
+      "slot": "idle",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "move",
+          "frame": 0,
+          "cell": 0,
+          "height": 182,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 17.505557785538585,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.6304347826086956,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 1,
+          "cell": 1,
+          "height": 182,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 17.179842126087284,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.6304347826086956,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 2,
+          "cell": 2,
+          "height": 181,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 16.827442374219043,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.6304347826086956,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 3,
+          "cell": 3,
+          "height": 181,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 17.045822943065943,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.6304347826086956,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 4,
+          "cell": 4,
+          "height": 184,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 17.2187622407536,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.6304347826086956,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 5,
+          "cell": 5,
+          "height": 183,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 16.887891103380376,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.6304347826086956,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\guild_commissioner_roman\\SE\\move\\attempt1.png",
+      "source_sha256": "68f161162a04796bb43310aa4034ffcd880849c62e3fd5f5f6cc380023b82c01",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 33290,
+        "after_resize": 3736
+      },
+      "component_gutters": [
+        101.0,
+        101.0,
+        101.0,
+        124.32618388738553,
+        135.50645741070792,
+        152.029602380589
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            78,
+            202,
+            337,
+            621
+          ],
+          "destination": [
+            71,
+            49
+          ],
+          "scale": 0.43601895734597157,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            427,
+            202,
+            666,
+            620
+          ],
+          "destination": [
+            76,
+            50
+          ],
+          "scale": 0.43601895734597157,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            759,
+            200,
+            1017,
+            620
+          ],
+          "destination": [
+            72,
+            50
+          ],
+          "scale": 0.43601895734597157,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1117,
+            201,
+            1369,
+            620
+          ],
+          "destination": [
+            73,
+            50
+          ],
+          "scale": 0.43601895734597157,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1481,
+            197,
+            1715,
+            619
+          ],
+          "destination": [
+            77,
+            48
+          ],
+          "scale": 0.43601895734597157,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1854,
+            201,
+            2097,
+            620
+          ],
+          "destination": [
+            75,
+            49
+          ],
+          "scale": 0.43601895734597157,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "guild_commissioner_roman",
+      "direction": "SE",
+      "slot": "move",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "attack",
+          "frame": 0,
+          "cell": 0,
+          "height": 180,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.46277596993038,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.639344262295082,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 1,
+          "cell": 1,
+          "height": 181,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.043500377551158,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.639344262295082,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 2,
+          "cell": 2,
+          "height": 183,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.190622399710062,
+          "strike_frame": true,
+          "empty": false,
+          "height_spread_percent": 1.639344262295082,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 3,
+          "cell": 3,
+          "height": 181,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.635108775701628,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.639344262295082,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 4,
+          "cell": 4,
+          "height": 180,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.433663231346955,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.639344262295082,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 5,
+          "cell": 5,
+          "height": 183,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.784882828676462,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.639344262295082,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": true,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\guild_commissioner_roman\\SE\\attack\\attempt1.png",
+      "source_sha256": "6ec3e906a94e27d557a24568152cc001cdbc3e46d29a036772762d461d0546c8",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 33495,
+        "after_resize": 4216
+      },
+      "component_gutters": [
+        94.00531899844816,
+        68.18357573492314,
+        68.18357573492314,
+        85.09406559801923,
+        85.09406559801923,
+        116.27553482998907
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            61,
+            198,
+            322,
+            571
+          ],
+          "destination": [
+            65,
+            52
+          ],
+          "scale": 0.48293963254593175,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            394,
+            196,
+            694,
+            572
+          ],
+          "destination": [
+            55,
+            50
+          ],
+          "scale": 0.48293963254593175,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            754,
+            192,
+            1057,
+            573
+          ],
+          "destination": [
+            55,
+            48
+          ],
+          "scale": 0.48293963254593175,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1133,
+            192,
+            1438,
+            568
+          ],
+          "destination": [
+            54,
+            50
+          ],
+          "scale": 0.48293963254593175,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1513,
+            200,
+            1779,
+            574
+          ],
+          "destination": [
+            64,
+            51
+          ],
+          "scale": 0.48293963254593175,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1891,
+            195,
+            2126,
+            573
+          ],
+          "destination": [
+            71,
+            49
+          ],
+          "scale": 0.48293963254593175,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "guild_commissioner_roman",
+      "direction": "SE",
+      "slot": "attack",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "skill",
+          "frame": 0,
+          "cell": 0,
+          "height": 183,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.018969472827177,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.6304347826086956,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 1,
+          "cell": 1,
+          "height": 181,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.182723111186803,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.6304347826086956,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 2,
+          "cell": 2,
+          "height": 181,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.058128869011117,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.6304347826086956,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 3,
+          "cell": 3,
+          "height": 182,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.078577664451437,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.6304347826086956,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 4,
+          "cell": 4,
+          "height": 183,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 17.83267609694493,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.6304347826086956,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 5,
+          "cell": 5,
+          "height": 184,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 17.96104886211307,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.6304347826086956,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\guild_commissioner_roman\\SE\\skill\\attempt1.png",
+      "source_sha256": "f861b7bf6a396732a562ff2748aabf42c03064d7a502142881ef9dadbc0a6bb9",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 27023,
+        "after_resize": 4049
+      },
+      "component_gutters": [
+        120.0,
+        120.0,
+        94.92101980067429,
+        94.92101980067429,
+        111.0,
+        111.0
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            85,
+            194,
+            341,
+            617
+          ],
+          "destination": [
+            72,
+            49
+          ],
+          "scale": 0.431924882629108,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            432,
+            194,
+            701,
+            618
+          ],
+          "destination": [
+            70,
+            50
+          ],
+          "scale": 0.431924882629108,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            793,
+            196,
+            1058,
+            618
+          ],
+          "destination": [
+            71,
+            50
+          ],
+          "scale": 0.431924882629108,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1123,
+            195,
+            1398,
+            618
+          ],
+          "destination": [
+            68,
+            50
+          ],
+          "scale": 0.431924882629108,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1497,
+            192,
+            1760,
+            618
+          ],
+          "destination": [
+            71,
+            49
+          ],
+          "scale": 0.431924882629108,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1862,
+            192,
+            2112,
+            617
+          ],
+          "destination": [
+            74,
+            48
+          ],
+          "scale": 0.431924882629108,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "guild_commissioner_roman",
+      "direction": "SE",
+      "slot": "skill",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "hit",
+          "frame": 0,
+          "cell": 0,
+          "height": 176,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.90049069554223,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 4.3478260869565215,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "hit",
+          "frame": 1,
+          "cell": 1,
+          "height": 184,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.999506398147354,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 4.3478260869565215,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\guild_commissioner_roman\\SE\\hit\\attempt1.png",
+      "source_sha256": "3efac75c951b2ef23229d13634fc1d85d8d83af3de44377dd635defc932bb171",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 13129,
+        "after_resize": 1497
+      },
+      "component_gutters": [
+        308.3650434144571,
+        308.3650434144571
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            523,
+            119,
+            916,
+            640
+          ],
+          "destination": [
+            61,
+            56
+          ],
+          "scale": 0.3382352941176471,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1221,
+            95,
+            1642,
+            639
+          ],
+          "destination": [
+            57,
+            48
+          ],
+          "scale": 0.3382352941176471,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "guild_commissioner_roman",
+      "direction": "SE",
+      "slot": "hit",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "death",
+          "frame": 0,
+          "cell": 0,
+          "height": 143,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.08996812717061,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 47.55244755244755,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 1,
+          "cell": 1,
+          "height": 138,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 16.907886239290438,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 47.55244755244755,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 2,
+          "cell": 2,
+          "height": 102,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 17.207694254819714,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 47.55244755244755,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 3,
+          "cell": 3,
+          "height": 75,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 17.533114613732263,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 47.55244755244755,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\guild_commissioner_roman\\SE\\death\\attempt1.png",
+      "source_sha256": "40130e2fbdc2026d8168bb751c1e2032d86927566c9aa002fb1d81b421d52bbf",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 16333,
+        "after_resize": 2192
+      },
+      "component_gutters": [
+        155.283611498445,
+        112.08925015361643,
+        70.83078426785913,
+        70.83078426785913
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            124,
+            281,
+            450,
+            600
+          ],
+          "destination": [
+            55,
+            89
+          ],
+          "scale": 0.4471057884231537,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            594,
+            294,
+            1025,
+            603
+          ],
+          "destination": [
+            31,
+            94
+          ],
+          "scale": 0.4471057884231537,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1092,
+            369,
+            1562,
+            597
+          ],
+          "destination": [
+            23,
+            130
+          ],
+          "scale": 0.4471057884231537,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1628,
+            442,
+            2129,
+            613
+          ],
+          "destination": [
+            16,
+            156
+          ],
+          "scale": 0.4471057884231537,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "guild_commissioner_roman",
+      "direction": "SE",
+      "slot": "death",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "idle",
+          "frame": 0,
+          "cell": 0,
+          "height": 182,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.481157986279385,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.0869565217391304,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 1,
+          "cell": 1,
+          "height": 183,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.382493375628247,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.0869565217391304,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 2,
+          "cell": 2,
+          "height": 182,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.49183246842069,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.0869565217391304,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 3,
+          "cell": 3,
+          "height": 184,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.5387594487938,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.0869565217391304,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\guild_commissioner_roman\\NE\\idle\\attempt1.png",
+      "source_sha256": "3c611bf61793cdd2a90e82be30b82c471f930dd027cf6b60bc861c53f5b2e3e7",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 20913,
+        "after_resize": 2568
+      },
+      "component_gutters": [
+        275.0654467576762,
+        260.4035330021465,
+        256.236219141635,
+        256.236219141635
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        1,
+        2,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            142,
+            119,
+            431,
+            642
+          ],
+          "destination": [
+            77,
+            50
+          ],
+          "scale": 0.3484848484848485,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            688,
+            114,
+            987,
+            640
+          ],
+          "destination": [
+            76,
+            49
+          ],
+          "scale": 0.3484848484848485,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1226,
+            119,
+            1522,
+            642
+          ],
+          "destination": [
+            76,
+            50
+          ],
+          "scale": 0.3484848484848485,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1766,
+            115,
+            2054,
+            643
+          ],
+          "destination": [
+            78,
+            48
+          ],
+          "scale": 0.3484848484848485,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "guild_commissioner_roman",
+      "direction": "NE",
+      "slot": "idle",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "move",
+          "frame": 0,
+          "cell": 0,
+          "height": 180,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 17.22399314586861,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.260869565217391,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 1,
+          "cell": 1,
+          "height": 184,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 17.138924894670883,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.260869565217391,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 2,
+          "cell": 2,
+          "height": 179,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 17.246195730238878,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.260869565217391,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 3,
+          "cell": 3,
+          "height": 179,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 16.956207629214042,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.260869565217391,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 4,
+          "cell": 4,
+          "height": 178,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 17.50744307503455,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.260869565217391,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 5,
+          "cell": 5,
+          "height": 180,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 17.36937110438778,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.260869565217391,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\guild_commissioner_roman\\NE\\move\\attempt1.png",
+      "source_sha256": "8ed3f81324807dbb82fbd2c3c8f429f0f493d00eef9284edfb259f2f92227fd7",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 27789,
+        "after_resize": 3696
+      },
+      "component_gutters": [
+        137.0,
+        124.67958934805648,
+        111.0,
+        111.0,
+        133.06013678032951,
+        133.06013678032951
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            69,
+            169,
+            309,
+            612
+          ],
+          "destination": [
+            79,
+            52
+          ],
+          "scale": 0.40618101545253865,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            437,
+            164,
+            676,
+            617
+          ],
+          "destination": [
+            79,
+            48
+          ],
+          "scale": 0.40618101545253865,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            763,
+            168,
+            1020,
+            608
+          ],
+          "destination": [
+            76,
+            53
+          ],
+          "scale": 0.40618101545253865,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1105,
+            173,
+            1372,
+            617
+          ],
+          "destination": [
+            74,
+            53
+          ],
+          "scale": 0.40618101545253865,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1473,
+            169,
+            1731,
+            608
+          ],
+          "destination": [
+            75,
+            54
+          ],
+          "scale": 0.40618101545253865,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1846,
+            170,
+            2102,
+            614
+          ],
+          "destination": [
+            76,
+            52
+          ],
+          "scale": 0.40618101545253865,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "guild_commissioner_roman",
+      "direction": "NE",
+      "slot": "move",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "attack",
+          "frame": 0,
+          "cell": 0,
+          "height": 182,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 17.375130807388246,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 2.1739130434782608,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 1,
+          "cell": 1,
+          "height": 183,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 17.422374040772457,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 2.1739130434782608,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 2,
+          "cell": 2,
+          "height": 180,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 17.869293427807026,
+          "strike_frame": true,
+          "empty": false,
+          "height_spread_percent": 2.1739130434782608,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 3,
+          "cell": 3,
+          "height": 180,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 17.63141540913646,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 2.1739130434782608,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 4,
+          "cell": 4,
+          "height": 183,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 17.616766117773643,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 2.1739130434782608,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 5,
+          "cell": 5,
+          "height": 184,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 17.5541784422802,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 2.1739130434782608,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": true,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\guild_commissioner_roman\\NE\\attack\\attempt1.png",
+      "source_sha256": "68be42901c000bcc53512823122efb36dcc39f96cbc45362e0e69cb189622778",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 30050,
+        "after_resize": 4467
+      },
+      "component_gutters": [
+        104.0,
+        90.4267659490264,
+        90.4267659490264,
+        99.12618221237011,
+        102.0,
+        115.0
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            33,
+            208,
+            269,
+            589
+          ],
+          "destination": [
+            71,
+            50
+          ],
+          "scale": 0.4791666666666667,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            369,
+            207,
+            658,
+            590
+          ],
+          "destination": [
+            59,
+            49
+          ],
+          "scale": 0.4791666666666667,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            716,
+            213,
+            1074,
+            589
+          ],
+          "destination": [
+            42,
+            52
+          ],
+          "scale": 0.4791666666666667,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1142,
+            211,
+            1458,
+            589
+          ],
+          "destination": [
+            52,
+            51
+          ],
+          "scale": 0.4791666666666667,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1537,
+            207,
+            1816,
+            589
+          ],
+          "destination": [
+            61,
+            49
+          ],
+          "scale": 0.4791666666666667,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1903,
+            207,
+            2138,
+            591
+          ],
+          "destination": [
+            71,
+            48
+          ],
+          "scale": 0.4791666666666667,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "guild_commissioner_roman",
+      "direction": "NE",
+      "slot": "attack",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "skill",
+          "frame": 0,
+          "cell": 0,
+          "height": 183,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 19.005138456244055,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.546448087431694,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 1,
+          "cell": 1,
+          "height": 182,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 19.557885841276818,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.546448087431694,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 2,
+          "cell": 2,
+          "height": 183,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 20.267131521597438,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.546448087431694,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 3,
+          "cell": 3,
+          "height": 182,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 19.90711744147881,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.546448087431694,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 4,
+          "cell": 4,
+          "height": 182,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 19.811976689102437,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.546448087431694,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 5,
+          "cell": 5,
+          "height": 182,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 19.21630246219377,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.546448087431694,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\guild_commissioner_roman\\NE\\skill\\attempt1.png",
+      "source_sha256": "80bf62c8c5784853c518a65aa58eb5c4c632cb30eba6aeff98f93d68bd414fc6",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 29291,
+        "after_resize": 4013
+      },
+      "component_gutters": [
+        155.0,
+        98.08159868191383,
+        98.08159868191383,
+        106.23088063270491,
+        127.01181047445942,
+        127.01181047445942
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            66,
+            207,
+            276,
+            604
+          ],
+          "destination": [
+            79,
+            49
+          ],
+          "scale": 0.4623115577889447,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            414,
+            206,
+            696,
+            604
+          ],
+          "destination": [
+            63,
+            49
+          ],
+          "scale": 0.4623115577889447,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            765,
+            207,
+            1044,
+            604
+          ],
+          "destination": [
+            63,
+            49
+          ],
+          "scale": 0.4623115577889447,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1126,
+            206,
+            1410,
+            604
+          ],
+          "destination": [
+            62,
+            49
+          ],
+          "scale": 0.4623115577889447,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1526,
+            206,
+            1794,
+            604
+          ],
+          "destination": [
+            66,
+            49
+          ],
+          "scale": 0.4623115577889447,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1902,
+            206,
+            2105,
+            604
+          ],
+          "destination": [
+            81,
+            49
+          ],
+          "scale": 0.4623115577889447,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "guild_commissioner_roman",
+      "direction": "NE",
+      "slot": "skill",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "hit",
+          "frame": 0,
+          "cell": 0,
+          "height": 184,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.568167306248643,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 11.956521739130435,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "hit",
+          "frame": 1,
+          "cell": 1,
+          "height": 162,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.528010275247574,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 11.956521739130435,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\guild_commissioner_roman\\NE\\hit\\attempt1.png",
+      "source_sha256": "020d9028b54d80956527bf479a28df0417919d23ef762d123a486d80c2e09389",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 10323,
+        "after_resize": 1277
+      },
+      "component_gutters": [
+        267.01685340067957,
+        267.01685340067957
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            611,
+            116,
+            998,
+            640
+          ],
+          "destination": [
+            60,
+            48
+          ],
+          "scale": 0.3511450381679389,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1253,
+            186,
+            1632,
+            648
+          ],
+          "destination": [
+            61,
+            70
+          ],
+          "scale": 0.3511450381679389,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "guild_commissioner_roman",
+      "direction": "NE",
+      "slot": "hit",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "death",
+          "frame": 0,
+          "cell": 0,
+          "height": 168,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.234652411232137,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 51.19047619047619,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 1,
+          "cell": 1,
+          "height": 143,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.08183407429556,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 51.19047619047619,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 2,
+          "cell": 2,
+          "height": 119,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.22657794076199,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 51.19047619047619,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 3,
+          "cell": 3,
+          "height": 82,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 18.461868671080016,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 51.19047619047619,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\guild_commissioner_roman\\NE\\death\\attempt1.png",
+      "source_sha256": "ab6ea73d4495752910b78b4ee872f7e576a03f1bb0b8e03fe2ace384c776193f",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 17865,
+        "after_resize": 2173
+      },
+      "component_gutters": [
+        271.773803005367,
+        252.67568145747623,
+        150.0,
+        150.0
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            79,
+            232,
+            348,
+            601
+          ],
+          "destination": [
+            66,
+            64
+          ],
+          "scale": 0.45807770961145194,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            592,
+            299,
+            902,
+            612
+          ],
+          "destination": [
+            57,
+            89
+          ],
+          "scale": 0.45807770961145194,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1092,
+            355,
+            1474,
+            615
+          ],
+          "destination": [
+            40,
+            113
+          ],
+          "scale": 0.45807770961145194,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1621,
+            438,
+            2110,
+            621
+          ],
+          "destination": [
+            16,
+            149
+          ],
+          "scale": 0.45807770961145194,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "guild_commissioner_roman",
+      "direction": "NE",
+      "slot": "death",
+      "attempt": 1
+    }
+  ]
+}

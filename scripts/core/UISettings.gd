@@ -3,12 +3,14 @@ extends Node
 signal text_scale_changed(value: float)
 signal layout_mode_changed(requested_mode: String, effective_mode: String)
 signal tutorial_guidance_level_changed(value: String)
+signal color_harmony_changed(value: bool)
 
 const SETTINGS_PATH = "user://settings.cfg"
 const SETTINGS_SECTION = "interface"
 const DEFAULT_TEXT_SCALE = 1.0
-const MIN_TEXT_SCALE = 0.9
-const MAX_TEXT_SCALE = 1.15
+const MIN_TEXT_SCALE = 1.0
+const MAX_TEXT_SCALE = 1.3
+const TEXT_SCALES = [1.0, 1.15, 1.3]
 const LAYOUT_AUTO = "auto"
 const LAYOUT_STANDARD = "standard"
 const LAYOUT_COMPACT = "compact"
@@ -29,7 +31,7 @@ const TUTORIAL_GUIDANCE_LEVELS = [
 const DEFAULT_TUTORIAL_GUIDANCE_LEVEL = TUTORIAL_GUIDANCE_FULL
 const COMPACT_BREAKPOINT_WIDTH = 1440
 const MOBILE_TOUCH_ARGUMENT = "--mobile-touch-ui"
-const MOBILE_TEXT_SCALE = 1.35
+const MOBILE_TEXT_SCALE = 1.15
 const BACKGROUND_MAX_FPS := 30
 
 var text_scale := DEFAULT_TEXT_SCALE
@@ -44,6 +46,10 @@ const DEFAULT_SKILL_CUTSCENE_POLICY := "once"
 var skill_cutscene_policy := DEFAULT_SKILL_CUTSCENE_POLICY
 var skill_cutscene_seen: Dictionary = {}
 var reduce_combat_effects := false
+const COMBAT_EFFECT_INTENSITIES := ["off", "normal", "strong"]
+const DEFAULT_COMBAT_EFFECT_INTENSITY := "normal"
+var combat_effect_intensity := DEFAULT_COMBAT_EFFECT_INTENSITY
+var color_harmony_enabled := true
 var spectator_auto_camera := true
 var hide_noncombat_hp_bars := false
 var remember_combat_speed := DEFAULT_REMEMBER_COMBAT_SPEED
@@ -55,6 +61,7 @@ var _foreground_max_fps := 0
 
 func _ready() -> void:
 	_load_settings()
+	ThemeDB.fallback_font_size = scaled_font_size(26)
 	_apply_window_mode()
 	_last_effective_layout_mode = effective_layout_mode()
 	if not get_tree().root.size_changed.is_connected(_on_root_size_changed):
@@ -74,13 +81,20 @@ func _on_window_focus_exited() -> void:
 	Engine.max_fps = BACKGROUND_MAX_FPS if _foreground_max_fps == 0 else mini(BACKGROUND_MAX_FPS, _foreground_max_fps)
 
 func set_text_scale(value: float, persist: bool = true) -> void:
-	var next_value := clampf(value, MIN_TEXT_SCALE, MAX_TEXT_SCALE)
+	var next_value := normalize_text_scale(value)
 	if is_equal_approx(text_scale, next_value):
 		return
 	text_scale = next_value
+	ThemeDB.fallback_font_size = scaled_font_size(26)
 	if persist:
 		_save_settings()
 	text_scale_changed.emit(text_scale)
+
+func normalize_text_scale(value: float) -> float:
+	var nearest := DEFAULT_TEXT_SCALE
+	for preset in TEXT_SCALES:
+		if absf(preset-value)<absf(nearest-value): nearest = preset
+	return nearest
 
 func set_layout_mode(value: String, persist: bool = true) -> void:
 	var next_value := value if value in LAYOUT_MODES else DEFAULT_LAYOUT_MODE
@@ -144,12 +158,15 @@ func set_preferred_combat_speed(value: float, persist: bool = true) -> void:
 		_save_settings()
 
 func reset_defaults(persist: bool = true) -> void:
+	set_color_harmony_enabled(true,false)
 	combat_cutin_mode = DEFAULT_COMBAT_CUTIN_MODE
 	skill_cutscene_policy = DEFAULT_SKILL_CUTSCENE_POLICY
 	reduce_combat_effects = false
+	combat_effect_intensity = DEFAULT_COMBAT_EFFECT_INTENSITY
 	spectator_auto_camera = true
 	hide_noncombat_hp_bars = false
 	text_scale = DEFAULT_TEXT_SCALE
+	ThemeDB.fallback_font_size = scaled_font_size(26)
 	layout_mode = DEFAULT_LAYOUT_MODE
 	window_mode = DEFAULT_WINDOW_MODE
 	remember_combat_speed = DEFAULT_REMEMBER_COMBAT_SPEED
@@ -173,6 +190,8 @@ func snapshot() -> Dictionary:
 		"skill_cutscene_policy": skill_cutscene_policy,
 		"skill_cutscene_seen": skill_cutscene_seen.duplicate(true),
 		"reduce_combat_effects": reduce_combat_effects,
+		"combat_effect_intensity": combat_effect_intensity,
+		"color_harmony_enabled": color_harmony_enabled,
 		"spectator_auto_camera": spectator_auto_camera,
 		"hide_noncombat_hp_bars": hide_noncombat_hp_bars,
 		"tutorial_guidance_level": tutorial_guidance_level
@@ -182,11 +201,8 @@ func apply_snapshot(value: Dictionary, persist: bool = false) -> void:
 	var previous_text_scale := text_scale
 	var previous_layout_mode := layout_mode
 	var previous_tutorial_guidance_level := tutorial_guidance_level
-	text_scale = clampf(
-		float(value.get("text_scale", DEFAULT_TEXT_SCALE)),
-		MIN_TEXT_SCALE,
-		MAX_TEXT_SCALE
-	)
+	text_scale = normalize_text_scale(float(value.get("text_scale", DEFAULT_TEXT_SCALE)))
+	ThemeDB.fallback_font_size = scaled_font_size(26)
 	var requested_layout := str(value.get("layout_mode", DEFAULT_LAYOUT_MODE))
 	layout_mode = requested_layout if requested_layout in LAYOUT_MODES else DEFAULT_LAYOUT_MODE
 	set_window_mode(str(value.get("window_mode", DEFAULT_WINDOW_MODE)), false)
@@ -196,6 +212,8 @@ func apply_snapshot(value: Dictionary, persist: bool = false) -> void:
 	set_skill_cutscene_policy(str(value.get("skill_cutscene_policy", DEFAULT_SKILL_CUTSCENE_POLICY)), false)
 	skill_cutscene_seen = Dictionary(value.get("skill_cutscene_seen", {})).duplicate(true)
 	set_reduce_combat_effects(bool(value.get("reduce_combat_effects", false)), false)
+	set_combat_effect_intensity(str(value.get("combat_effect_intensity", DEFAULT_COMBAT_EFFECT_INTENSITY)), false)
+	set_color_harmony_enabled(bool(value.get("color_harmony_enabled",true)),false)
 	set_spectator_auto_camera(bool(value.get("spectator_auto_camera",true)),false)
 	set_hide_noncombat_hp_bars(bool(value.get("hide_noncombat_hp_bars",false)),false)
 	tutorial_guidance_level = normalize_tutorial_guidance_level(str(value.get(
@@ -226,6 +244,21 @@ func set_spectator_auto_camera(value: bool, persist: bool = true) -> void:
 func set_reduce_combat_effects(value: bool, persist: bool = true) -> void:
 	reduce_combat_effects = value
 	if persist: _save_settings()
+
+func set_combat_effect_intensity(value: String, persist: bool = true) -> void:
+	combat_effect_intensity = value if value in COMBAT_EFFECT_INTENSITIES else DEFAULT_COMBAT_EFFECT_INTENSITY
+	if persist: _save_settings()
+
+func combat_effect_strength() -> float:
+	if combat_effect_intensity == "off": return 0.0
+	# Accessibility always takes precedence over the chosen intensity.
+	return 1.2 if combat_effect_intensity == "strong" and not reduce_combat_effects else 1.0
+
+func set_color_harmony_enabled(value: bool, persist: bool = true) -> void:
+	var changed := color_harmony_enabled!=value
+	color_harmony_enabled = value
+	if persist: _save_settings()
+	if changed: color_harmony_changed.emit(value)
 
 func set_skill_cutscene_policy(value: String, persist: bool = true) -> void:
 	skill_cutscene_policy = value if value in SKILL_CUTSCENE_POLICIES else DEFAULT_SKILL_CUTSCENE_POLICY
@@ -261,14 +294,18 @@ func is_compact_layout(viewport_width: int = -1) -> bool:
 
 func scaled_font_size(value: int) -> int:
 	var platform_scale := MOBILE_TEXT_SCALE if is_touch_ui() else 1.0
-	return maxi(1, int(round(float(value) * text_scale * platform_scale)))
+	var minimum := 22 if value <= 18 else 26
+	return maxi(1, int(ceil(float(maxi(value, minimum)) * text_scale * platform_scale)))
 
 func is_touch_ui() -> bool:
-	if OS.has_feature("mobile_touch_ui"):
+	if OS.get_name()=="Android" or OS.has_feature("mobile_touch_ui"):
 		return true
 	if DisplayServer.is_touchscreen_available():
 		return true
 	return OS.get_cmdline_args().has(MOBILE_TOUCH_ARGUMENT) or OS.get_cmdline_user_args().has(MOBILE_TOUCH_ARGUMENT)
+
+func is_mobile_input() -> bool:
+	return OS.get_name()=="Android" or OS.has_feature("mobile_touch_ui") or OS.get_cmdline_user_args().has(MOBILE_TOUCH_ARGUMENT)
 
 func touch_font_size(value: int, minimum: int = 24) -> int:
 	return maxi(value, minimum) if is_touch_ui() else value
@@ -277,11 +314,8 @@ func _load_settings() -> void:
 	var config := ConfigFile.new()
 	if config.load(SETTINGS_PATH) != OK:
 		return
-	text_scale = clampf(
-		float(config.get_value(SETTINGS_SECTION, "text_scale", DEFAULT_TEXT_SCALE)),
-		MIN_TEXT_SCALE,
-		MAX_TEXT_SCALE
-	)
+	text_scale = normalize_text_scale(float(config.get_value(SETTINGS_SECTION, "text_scale", DEFAULT_TEXT_SCALE)))
+	ThemeDB.fallback_font_size = scaled_font_size(26)
 	var requested_layout := str(config.get_value(SETTINGS_SECTION, "layout_mode", DEFAULT_LAYOUT_MODE))
 	layout_mode = requested_layout if requested_layout in LAYOUT_MODES else DEFAULT_LAYOUT_MODE
 	var requested_window := str(config.get_value(SETTINGS_SECTION, "window_mode", DEFAULT_WINDOW_MODE))
@@ -294,6 +328,8 @@ func _load_settings() -> void:
 	var stored_seen = config.get_value(SETTINGS_SECTION, "skill_cutscene_seen", {})
 	skill_cutscene_seen = stored_seen.duplicate(true) if stored_seen is Dictionary else {}
 	set_reduce_combat_effects(bool(config.get_value(SETTINGS_SECTION, "reduce_combat_effects", false)), false)
+	set_combat_effect_intensity(str(config.get_value(SETTINGS_SECTION, "combat_effect_intensity", DEFAULT_COMBAT_EFFECT_INTENSITY)), false)
+	set_color_harmony_enabled(bool(config.get_value(SETTINGS_SECTION,"color_harmony_enabled",true)),false)
 	set_spectator_auto_camera(bool(config.get_value(SETTINGS_SECTION,"spectator_auto_camera",true)),false)
 	set_hide_noncombat_hp_bars(bool(config.get_value(SETTINGS_SECTION,"hide_noncombat_hp_bars",false)),false)
 	tutorial_guidance_level = normalize_tutorial_guidance_level(str(config.get_value(
@@ -314,6 +350,8 @@ func _save_settings() -> bool:
 	config.set_value(SETTINGS_SECTION, "skill_cutscene_policy", skill_cutscene_policy)
 	config.set_value(SETTINGS_SECTION, "skill_cutscene_seen", skill_cutscene_seen)
 	config.set_value(SETTINGS_SECTION, "reduce_combat_effects", reduce_combat_effects)
+	config.set_value(SETTINGS_SECTION, "combat_effect_intensity", combat_effect_intensity)
+	config.set_value(SETTINGS_SECTION, "color_harmony_enabled", color_harmony_enabled)
 	config.set_value(SETTINGS_SECTION,"spectator_auto_camera",spectator_auto_camera)
 	config.set_value(SETTINGS_SECTION,"hide_noncombat_hp_bars",hide_noncombat_hp_bars)
 	config.set_value(SETTINGS_SECTION, "tutorial_guidance_level", tutorial_guidance_level)

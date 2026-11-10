@@ -1,0 +1,95 @@
+﻿{
+  "note": "Rounds 2 and 3 elapsed tool request time, including concurrent queueing. Do not sum as wall clock time. Round 1 was not timed.",
+  "samples": [
+    {
+      "key": "goblin-SE",
+      "seconds": 427.225,
+      "source_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a157c0-5f52-7f32-b584-af56ea7a9c29\\exec-6d6db017-f8f7-4779-83ac-b593353d1cab.png"
+    },
+    {
+      "key": "goblin-NE",
+      "seconds": 427.235,
+      "source_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a157c0-5f52-7f32-b584-af56ea7a9c29\\exec-d9487f6c-39f0-4a33-8180-aad4e911ff11.png"
+    },
+    {
+      "key": "slime-SE",
+      "seconds": 427.251,
+      "source_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a157c0-5f52-7f32-b584-af56ea7a9c29\\exec-fb60ae53-3480-4daa-a651-72d5ec478377.png"
+    },
+    {
+      "key": "slime-NE",
+      "seconds": 145.944,
+      "source_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a157c0-5f52-7f32-b584-af56ea7a9c29\\exec-71d92523-e226-4085-809d-a079556b53d4.png"
+    },
+    {
+      "key": "imp-SE",
+      "seconds": 186.426,
+      "source_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a157c0-5f52-7f32-b584-af56ea7a9c29\\exec-75819e8b-3562-4349-9b2b-af20708d1e17.png"
+    },
+    {
+      "key": "imp-NE",
+      "seconds": 232.181,
+      "source_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a157c0-5f52-7f32-b584-af56ea7a9c29\\exec-537d1a93-1ad1-4b2a-8bf6-ef35abf5c667.png"
+    },
+    {
+      "key": "explorer-SE",
+      "seconds": 275.196,
+      "source_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a157c0-5f52-7f32-b584-af56ea7a9c29\\exec-5483d32a-3ec4-439e-80b3-c230ee6bc3ce.png"
+    },
+    {
+      "key": "thief-SE",
+      "seconds": 320.118,
+      "source_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a157c0-5f52-7f32-b584-af56ea7a9c29\\exec-bd746c09-a463-4265-bd38-7fed126248d7.png"
+    },
+    {
+      "key": "selen_trainee_paladin-SE",
+      "seconds": 621.886,
+      "source_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a157c0-5f52-7f32-b584-af56ea7a9c29\\exec-b0dfd88d-2ae5-4aae-8ab8-15c3a2b16c3d.png"
+    },
+    {
+      "key": "slime-NE",
+      "seconds": 215.719,
+      "source_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a157c0-5f52-7f32-b584-af56ea7a9c29\\exec-dd750064-c1c4-4f28-9164-6784daf15a32.png"
+    },
+    {
+      "key": "imp-SE",
+      "seconds": 215.75,
+      "source_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a157c0-5f52-7f32-b584-af56ea7a9c29\\exec-5ac0d7e5-caa1-4435-abb7-d6bc0a6369fa.png"
+    },
+    {
+      "key": "imp-NE",
+      "seconds": 127.327,
+      "source_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a157c0-5f52-7f32-b584-af56ea7a9c29\\exec-885f4fdd-21bc-4bc1-8377-d367040d50e3.png"
+    },
+    {
+      "key": "explorer-SE",
+      "seconds": 170.576,
+      "source_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a157c0-5f52-7f32-b584-af56ea7a9c29\\exec-b17ecbd4-84d6-495b-a448-65301292f11b.png"
+    },
+    {
+      "key": "thief-SE",
+      "seconds": 323.432,
+      "source_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a157c0-5f52-7f32-b584-af56ea7a9c29\\exec-0504bc1c-6c98-4aef-8bb0-1a2499968d26.png"
+    },
+    {
+      "key": "goblin-SE",
+      "seconds": 119.656,
+      "source_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a157c0-5f52-7f32-b584-af56ea7a9c29\\exec-da0ea3e1-ce3a-495c-8cfa-7a800f1d63a2.png"
+    },
+    {
+      "key": "goblin-NE",
+      "seconds": 119.684,
+      "source_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a157c0-5f52-7f32-b584-af56ea7a9c29\\exec-3f86c21d-a0b6-42fe-b913-e01a634ecf94.png"
+    },
+    {
+      "key": "slime-SE",
+      "seconds": 119.713,
+      "source_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a157c0-5f52-7f32-b584-af56ea7a9c29\\exec-372d5f6b-29d1-4c41-ab1b-3b0eaa7d1eec.png"
+    },
+    {
+      "key": "selen_trainee_paladin-SE",
+      "seconds": 43.661,
+      "source_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a157c0-5f52-7f32-b584-af56ea7a9c29\\exec-3ae11f7d-42aa-4b6a-a526-e557dcda4aab.png"
+    }
+  ]
+}

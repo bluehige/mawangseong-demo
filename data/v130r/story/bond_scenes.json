@@ -49,9 +49,9 @@
           "speaker_label": "마왕",
           "emotion_direction": "다정",
           "portrait_emotion": "base",
-          "text": "저 돌더미에서 손을 먼저 내민 건 나보다 너였다.",
+          "text": "그 돌더미에서 먼저 손 내민 건 너였다.",
           "id": "V130R_BOND_SLIME_1_003",
-          "line": "[마왕|다정]: 저 돌더미에서 손을 먼저 내민 건 나보다 너였다."
+          "line": "[마왕|다정]: 그 돌더미에서 먼저 손 내민 건 너였다."
         },
         {
           "speaker_id": "CHR_PUDDING",
@@ -158,9 +158,9 @@
           "speaker_label": "푸딩",
           "emotion_direction": "기쁨",
           "portrait_emotion": "base",
-          "text": "나누어 먹으면 전리품도 식구의 맛이 난다.",
+          "text": "나눠 먹으면 전리품도 집밥 맛이 나.",
           "id": "V130R_BOND_SLIME_3_002",
-          "line": "[푸딩|기쁨]: 나누어 먹으면 전리품도 식구의 맛이 난다."
+          "line": "[푸딩|기쁨]: 나눠 먹으면 전리품도 집밥 맛이 나."
         },
         {
           "speaker_id": "CHR_DARKLORD_PLAYER",
@@ -639,9 +639,9 @@
           "speaker_label": "마왕",
           "emotion_direction": "다정",
           "portrait_emotion": "base",
-          "text": "틀린 보고보다 돌아온 네 목소리가 낫다. 사실대로 계속 말해라.",
+          "text": "숨김없는 보고가 제일 쓸모 있다. 앞으로도 그렇게 해.",
           "id": "V130R_BOND_KOBOLD_SCOUT_2_003",
-          "line": "[마왕|다정]: 틀린 보고보다 돌아온 네 목소리가 낫다. 사실대로 계속 말해라."
+          "line": "[마왕|다정]: 숨김없는 보고가 제일 쓸모 있다. 앞으로도 그렇게 해."
         },
         {
           "speaker_id": "CHR_ROLO",
@@ -934,9 +934,9 @@
           "speaker_label": "마왕",
           "emotion_direction": "다정",
           "portrait_emotion": "base",
-          "text": "왕좌까지 하루 기다린 보람이 있다. 네 인사는 끝까지 들었다.",
+          "text": "하루를 기다린 보람이 있군. 네 인사, 끝까지 잘 들었다.",
           "id": "V130R_BOND_GLUE_SNAIL_1_003",
-          "line": "[마왕|다정]: 왕좌까지 하루 기다린 보람이 있다. 네 인사는 끝까지 들었다."
+          "line": "[마왕|다정]: 하루를 기다린 보람이 있군. 네 인사, 끝까지 잘 들었다."
         },
         {
           "speaker_id": "CHR_NEURIT",
@@ -993,9 +993,9 @@
           "speaker_label": "마왕",
           "emotion_direction": "다정",
           "portrait_emotion": "base",
-          "text": "까치발이 좀 우스워도 네 흔적을 남겨두겠다.",
+          "text": "까치발은 좀 우습지만, 네 흔적은 남기마.",
           "id": "V130R_BOND_GLUE_SNAIL_2_003",
-          "line": "[마왕|다정]: 까치발이 좀 우스워도 네 흔적을 남겨두겠다."
+          "line": "[마왕|다정]: 까치발은 좀 우습지만, 네 흔적은 남기마."
         },
         {
           "speaker_id": "CHR_NEURIT",
@@ -1229,9 +1229,9 @@
           "speaker_label": "마왕",
           "emotion_direction": "다정",
           "portrait_emotion": "base",
-          "text": "팻말은 고맙다. 하지만 네가 다리가 되기 전 우리가 받치겠다.",
+          "text": "팻말은 고맙다. 그래도 네가 다리가 되기 전에 우리가 받친다.",
           "id": "V130R_BOND_BRIDGE_TROLL_3_003",
-          "line": "[마왕|다정]: 팻말은 고맙다. 하지만 네가 다리가 되기 전 우리가 받치겠다."
+          "line": "[마왕|다정]: 팻말은 고맙다. 그래도 네가 다리가 되기 전에 우리가 받친다."
         },
         {
           "speaker_id": "CHR_BEONGBEONG",
@@ -1288,9 +1288,9 @@
           "speaker_label": "마왕",
           "emotion_direction": "당황",
           "portrait_emotion": "flustered",
-          "text": "망토 먼지가 사라졌다. 정면 인사보다 더 자세히 알아들었다.",
+          "text": "망토가 깨끗해졌군. 정면 인사보다 더 잘 알아들었다.",
           "id": "V130R_BOND_UNDER_BED_SHADOW_1_003",
-          "line": "[마왕|당황]: 망토 먼지가 사라졌다. 정면 인사보다 더 자세히 알아들었다."
+          "line": "[마왕|당황]: 망토가 깨끗해졌군. 정면 인사보다 더 잘 알아들었다."
         },
         {
           "speaker_id": "CHR_SHH",
@@ -1524,9 +1524,9 @@
           "speaker_label": "마왕",
           "emotion_direction": "다정",
           "portrait_emotion": "base",
-          "text": "녹을 닦는 손이 있어도 용사는 용사다. 혼자일 필요는 없다.",
+          "text": "녹 닦아 주는 식구가 있어도 용사는 용사다.",
           "id": "V130R_BOND_HOLLOW_ARMOR_2_003",
-          "line": "[마왕|다정]: 녹을 닦는 손이 있어도 용사는 용사다. 혼자일 필요는 없다."
+          "line": "[마왕|다정]: 녹 닦아 주는 식구가 있어도 용사는 용사다."
         },
         {
           "speaker_id": "CHR_TEONGTEONG",
@@ -1701,9 +1701,9 @@
           "speaker_label": "마왕",
           "emotion_direction": "다정",
           "portrait_emotion": "base",
-          "text": "네 위 양동이보다 침대 위부터 옮긴 걸 봤다. 무서워도 용감했다.",
+          "text": "네 머리 위보다 침대 위 양동이부터 옮기더군. 겁나도 용감했다.",
           "id": "V130R_BOND_CANDLE_WISP_2_003",
-          "line": "[마왕|다정]: 네 위 양동이보다 침대 위부터 옮긴 걸 봤다. 무서워도 용감했다."
+          "line": "[마왕|다정]: 네 머리 위보다 침대 위 양동이부터 옮기더군. 겁나도 용감했다."
         },
         {
           "speaker_id": "CHR_NOKNOK",
@@ -1878,9 +1878,9 @@
           "speaker_label": "마왕",
           "emotion_direction": "다정",
           "portrait_emotion": "base",
-          "text": "이 작은 표시가 식구 수만큼 있군. 누구도 빠뜨리지 않았구나.",
+          "text": "표시가 딱 식구 수만큼이군. 한 명도 안 빠뜨렸구나.",
           "id": "V130R_BOND_MOLE_DIGGER_2_003",
-          "line": "[마왕|다정]: 이 작은 표시가 식구 수만큼 있군. 누구도 빠뜨리지 않았구나."
+          "line": "[마왕|다정]: 표시가 딱 식구 수만큼이군. 한 명도 안 빠뜨렸구나."
         },
         {
           "speaker_id": "CHR_PAPA",
@@ -1946,9 +1946,9 @@
           "speaker_label": "파파",
           "emotion_direction": "기쁨",
           "portrait_emotion": "happy",
-          "text": "안전 장비에는 은혜를 깎아 넣지 않습니다!",
+          "text": "고마운 사람한텐 안전 장비 안 아낍니다!",
           "id": "V130R_BOND_MOLE_DIGGER_3_004",
-          "line": "[파파|기쁨]: 안전 장비에는 은혜를 깎아 넣지 않습니다!"
+          "line": "[파파|기쁨]: 고마운 사람한텐 안전 장비 안 아낍니다!"
         }
       ]
     },
@@ -2468,9 +2468,9 @@
           "speaker_label": "마왕",
           "emotion_direction": "다정",
           "portrait_emotion": "base",
-          "text": "우리 바늘땀이 늘었군. 네가 혼자 아프게 두지 않겠다.",
+          "text": "우리 바늘땀이 늘었군. 혼자 아프게 두진 않겠다.",
           "id": "V130R_BOND_CURSE_DOLL_3_003",
-          "line": "[마왕|다정]: 우리 바늘땀이 늘었군. 네가 혼자 아프게 두지 않겠다."
+          "line": "[마왕|다정]: 우리 바늘땀이 늘었군. 혼자 아프게 두진 않겠다."
         },
         {
           "speaker_id": "CHR_NUBI",
@@ -2704,9 +2704,9 @@
           "speaker_label": "마왕",
           "emotion_direction": "다정",
           "portrait_emotion": "base",
-          "text": "아무도 못 빼낸 돌이 문지기가 됐군. 이제는 네가 선택해 서는 자리다.",
+          "text": "못 빼낸 돌이 문지기가 됐군. 이젠 네가 골라서 선 자리다.",
           "id": "V130R_BOND_STONE_SENTINEL_1_003",
-          "line": "[마왕|다정]: 아무도 못 빼낸 돌이 문지기가 됐군. 이제는 네가 선택해 서는 자리다."
+          "line": "[마왕|다정]: 못 빼낸 돌이 문지기가 됐군. 이젠 네가 골라서 선 자리다."
         },
         {
           "speaker_id": "CHR_DOLKONG",
@@ -3412,9 +3412,9 @@
           "speaker_label": "마왕",
           "emotion_direction": "다정",
           "portrait_emotion": "base",
-          "text": "네가 문을 통과해도 우리를 위해 열어 두는 걸 봤다.",
+          "text": "넌 문을 그냥 통과하면서도 우릴 위해 열어 두더군.",
           "id": "V130R_BOND_GHOST_HOUSEMAID_1_003",
-          "line": "[마왕|다정]: 네가 문을 통과해도 우리를 위해 열어 두는 걸 봤다."
+          "line": "[마왕|다정]: 넌 문을 그냥 통과하면서도 우릴 위해 열어 두더군."
         },
         {
           "speaker_id": "CHR_BEBE",
@@ -3471,9 +3471,9 @@
           "speaker_label": "마왕",
           "emotion_direction": "다정",
           "portrait_emotion": "base",
-          "text": "초대 마왕의 단추를 쓰레기와 구분했구나. 나도 조심히 두마.",
+          "text": "초대 마왕의 단추를 용케 골라냈구나. 잘 간직하마.",
           "id": "V130R_BOND_GHOST_HOUSEMAID_2_003",
-          "line": "[마왕|다정]: 초대 마왕의 단추를 쓰레기와 구분했구나. 나도 조심히 두마."
+          "line": "[마왕|다정]: 초대 마왕의 단추를 용케 골라냈구나. 잘 간직하마."
         },
         {
           "speaker_id": "CHR_BEBE",
@@ -3589,9 +3589,9 @@
           "speaker_label": "마왕",
           "emotion_direction": "다정",
           "portrait_emotion": "base",
-          "text": "묘지기의 약속이었구나. 배가 고파도 안 건드리는 이유를 알았다.",
+          "text": "묘지기와의 약속이었구나. 배고파도 안 무는 이유가 있었군.",
           "id": "V130R_BOND_GRAVEYARD_HOUND_1_003",
-          "line": "[마왕|다정]: 묘지기의 약속이었구나. 배가 고파도 안 건드리는 이유를 알았다."
+          "line": "[마왕|다정]: 묘지기와의 약속이었구나. 배고파도 안 무는 이유가 있었군."
         },
         {
           "speaker_id": "CHR_KOKO",
@@ -3648,9 +3648,9 @@
           "speaker_label": "마왕",
           "emotion_direction": "다정",
           "portrait_emotion": "base",
-          "text": "잘못된 냄새에서 스스로 돌아왔군. 내 손은 여기 있다.",
+          "text": "엉뚱한 냄새에서 잘 돌아왔군. 내 손은 여기 있다.",
           "id": "V130R_BOND_GRAVEYARD_HOUND_2_003",
-          "line": "[마왕|다정]: 잘못된 냄새에서 스스로 돌아왔군. 내 손은 여기 있다."
+          "line": "[마왕|다정]: 엉뚱한 냄새에서 잘 돌아왔군. 내 손은 여기 있다."
         },
         {
           "speaker_id": "CHR_KOKO",
@@ -3766,9 +3766,9 @@
           "speaker_label": "마왕",
           "emotion_direction": "다정",
           "portrait_emotion": "base",
-          "text": "좋은 판금을 내 갑옷에 먼저 줬군. 다음 장은 네 등을 위한 것이다.",
+          "text": "제일 좋은 판금을 나한테 먼저 줬군. 다음 장은 네 등에 붙이자.",
           "id": "V130R_BOND_ARMORED_BEETLE_1_003",
-          "line": "[마왕|다정]: 좋은 판금을 내 갑옷에 먼저 줬군. 다음 장은 네 등을 위한 것이다."
+          "line": "[마왕|다정]: 제일 좋은 판금을 나한테 먼저 줬군. 다음 장은 네 등에 붙이자."
         },
         {
           "speaker_id": "CHR_TOKTOK",
@@ -3834,9 +3834,9 @@
           "speaker_label": "톡톡",
           "emotion_direction": "기쁨",
           "portrait_emotion": "happy",
-          "text": "고장 없어도 손이 와도 되는구나. 톡톡.",
+          "text": "고장 안 나도 챙겨 주는구나. 톡톡.",
           "id": "V130R_BOND_ARMORED_BEETLE_2_004",
-          "line": "[톡톡|기쁨]: 고장 없어도 손이 와도 되는구나. 톡톡."
+          "line": "[톡톡|기쁨]: 고장 안 나도 챙겨 주는구나. 톡톡."
         }
       ]
     },
@@ -4128,18 +4128,18 @@
           "speaker_label": "마왕",
           "emotion_direction": "다정",
           "portrait_emotion": "base",
-          "text": "의회 초청장이 나보다 예의가 빠르군.",
+          "text": "초청장이 나보다 먼저 왔군.",
           "id": "V130R_BOND_BAT_COURIER_1_003",
-          "line": "[마왕|다정]: 의회 초청장이 나보다 예의가 빠르군."
+          "line": "[마왕|다정]: 초청장이 나보다 먼저 왔군."
         },
         {
           "speaker_id": "CHR_POPO",
           "speaker_label": "포포",
           "emotion_direction": "기쁨",
           "portrait_emotion": "happy",
-          "text": "다음엔 펼치는 안내도 같이 배달할게!",
+          "text": "다음엔 펴는 법도 같이 배달할게!",
           "id": "V130R_BOND_BAT_COURIER_1_004",
-          "line": "[포포|기쁨]: 다음엔 펼치는 안내도 같이 배달할게!"
+          "line": "[포포|기쁨]: 다음엔 펴는 법도 같이 배달할게!"
         }
       ]
     },
@@ -4250,18 +4250,18 @@
           "speaker_label": "마왕",
           "emotion_direction": "다정",
           "portrait_emotion": "base",
-          "text": "실키의 약칭 자수가 붙으면 직함보다 수령인을 먼저 보자.",
+          "text": "실키가 줄임말로 수놓아 주면, 이름 쓸 자리는 남겠지.",
           "id": "V130R_BOND_BAT_COURIER_3_003",
-          "line": "[마왕|다정]: 실키의 약칭 자수가 붙으면 직함보다 수령인을 먼저 보자."
+          "line": "[마왕|다정]: 실키가 줄임말로 수놓아 주면, 이름 쓸 자리는 남겠지."
         },
         {
           "speaker_id": "CHR_POPO",
           "speaker_label": "포포",
           "emotion_direction": "기쁨",
           "portrait_emotion": "happy",
-          "text": "좋아! 내 직함보다 식구 이름이 우선 배달!",
+          "text": "좋아! 내 직함보다 식구 이름 먼저!",
           "id": "V130R_BOND_BAT_COURIER_3_004",
-          "line": "[포포|기쁨]: 좋아! 내 직함보다 식구 이름이 우선 배달!"
+          "line": "[포포|기쁨]: 좋아! 내 직함보다 식구 이름 먼저!"
         }
       ]
     }

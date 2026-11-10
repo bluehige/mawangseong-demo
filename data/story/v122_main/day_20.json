@@ -17,7 +17,7 @@
           "id": "STORY_D20_MANAGEMENT_001",
           "speaker_id": "CHR_INVESTIGATOR_IRIS",
           "speaker_label": "아이리스",
-          "text_ko": "왕좌 공격 기록보다 병영과 감시초소 작동 시간을 먼저 조사했습니다.",
+          "text_ko": "왕좌 공격 기록보다 병영과 감시초소 가동 시간부터 조사했습니다.",
           "emotion_direction": "냉정함",
           "portrait_emotion": "stern",
           "source_line": 1536
@@ -26,7 +26,7 @@
           "id": "STORY_D20_MANAGEMENT_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "남의 집 시설 사용 시간까지 적어갔어?",
+          "text_ko": "남의 성 시설 쓰는 시간까지 적어갔어?",
           "emotion_direction": "못마땅",
           "portrait_emotion": "serious",
           "source_line": 1537
@@ -80,7 +80,7 @@
           "id": "STORY_D20_MANAGEMENT_008",
           "speaker_id": "CHR_ROMAN",
           "speaker_label": "로만",
-          "text_ko": "왕국 보급 책임자 로만입니다. 기존 현장 보고 양식에 오류가 많아 직접 확인하러 왔습니다.",
+          "text_ko": "왕국 보급 책임자 로만입니다. 현장 보고 양식에 오류가 많아 직접 확인하러 왔습니다.",
           "emotion_direction": "공손함",
           "portrait_emotion": "formal",
           "source_line": 1543
@@ -89,7 +89,7 @@
           "id": "STORY_D20_MANAGEMENT_009",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "보스가 싸우러 오면서 양식부터 따져?",
+          "text_ko": "보스가 싸우러 와서 양식부터 따져?",
           "emotion_direction": "황당",
           "portrait_emotion": "serious",
           "source_line": 1544
@@ -98,7 +98,7 @@
           "id": "STORY_D20_MANAGEMENT_010",
           "speaker_id": "CHR_ROMAN",
           "speaker_label": "로만",
-          "text_ko": "칼은 휘두르면 끝나지만 잘못된 양식은 부서 전체에 남습니다.",
+          "text_ko": "칼은 휘두르면 끝나지만 틀린 양식은 부서 전체에 남습니다.",
           "emotion_direction": "진지",
           "portrait_emotion": "formal",
           "source_line": 1545
@@ -116,7 +116,7 @@
           "id": "STORY_D20_MANAGEMENT_012",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "글자로 공격하는 보스면 나는 어떡하지?",
+          "text_ko": "글자로 때리는 보스면 난 뭘로 막지?",
           "emotion_direction": "속삭임",
           "portrait_emotion": "eager",
           "source_line": 1547
@@ -341,7 +341,7 @@
           "id": "STORY_D20_COMBAT_02_004",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "지금 전열을 살리는 시설부터 지켜! 놓친 쪽은 작동이 돌아올 때까지 버틴다!",
+          "text_ko": "전열 살리는 시설부터 지켜! 놓친 쪽은 다시 돌아갈 때까지 몸으로 버텨라!",
           "emotion_direction": "즉시 판단",
           "portrait_emotion": "serious",
           "source_line": 1573

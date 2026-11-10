@@ -1,0 +1,169 @@
+{
+  "result": "PASS",
+  "scope": "Store materials only; not AAB, IARC submission, or Play approval",
+  "lengths": {
+    "ko-KR": {
+      "title": 17,
+      "short_description": 57,
+      "full_description": 834
+    },
+    "en-US": {
+      "title": 28,
+      "short_description": 79,
+      "full_description": 1644
+    },
+    "zh-CN": {
+      "title": 8,
+      "short_description": 38,
+      "full_description": 527
+    }
+  },
+  "images": [
+    {
+      "path": "Graphics/common/app_icon.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "bytes": 427001
+    },
+    {
+      "path": "Graphics/common/feature_graphic.png",
+      "size": [
+        1024,
+        500
+      ],
+      "mode": "RGB",
+      "bytes": 1136450
+    },
+    {
+      "path": "Graphics/phone/en/01_title.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "bytes": 3368045
+    },
+    {
+      "path": "Graphics/phone/en/02_defense_plan.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "bytes": 3301301
+    },
+    {
+      "path": "Graphics/phone/en/03_companion.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "bytes": 3186828
+    },
+    {
+      "path": "Graphics/phone/en/04_castle_map.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "bytes": 3242291
+    },
+    {
+      "path": "Graphics/phone/en/05_battle.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "bytes": 3208688
+    },
+    {
+      "path": "Graphics/phone/en/06_story.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "bytes": 1719999
+    },
+    {
+      "path": "Graphics/phone/ko/01_title.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "bytes": 3314090
+    },
+    {
+      "path": "Graphics/phone/ko/02_defense_plan.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "bytes": 3288002
+    },
+    {
+      "path": "Graphics/phone/ko/03_companion.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "bytes": 3154927
+    },
+    {
+      "path": "Graphics/phone/ko/04_castle_map.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "bytes": 3228592
+    },
+    {
+      "path": "Graphics/phone/ko/05_battle.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "bytes": 3194924
+    },
+    {
+      "path": "Graphics/phone/ko/06_story.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "bytes": 1713174
+    },
+    {
+      "path": "Graphics/tablet/ko/04_castle_map.png",
+      "size": [
+        2560,
+        1600
+      ],
+      "mode": "RGB",
+      "bytes": 5168036
+    },
+    {
+      "path": "Graphics/tablet/ko/05_battle.png",
+      "size": [
+        2560,
+        1600
+      ],
+      "mode": "RGB",
+      "bytes": 5106461
+    }
+  ],
+  "manifest_files": 73,
+  "errors": []
+}

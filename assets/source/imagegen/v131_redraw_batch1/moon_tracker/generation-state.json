@@ -1,0 +1,183 @@
+{
+  "targetSpecies": "moon_tracker",
+  "speciesIndex": 1,
+  "phase": "bible",
+  "directionIndex": 0,
+  "slotIndex": 0,
+  "attempt": 1,
+  "done": true,
+  "history": [
+    {
+      "species": "moon_tracker",
+      "phase": "bible",
+      "dir": "SE",
+      "slot": "idle",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/moon_tracker/bible-original.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-00a2b189-e0d4-45cc-84d9-98d1805e234e.png"
+    },
+    {
+      "species": "moon_tracker",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "idle",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/moon_tracker/SE/idle/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-3c85a6d7-42e8-4bd8-99ae-2fa3edf3cd5b.png"
+    },
+    {
+      "species": "moon_tracker",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "move",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/moon_tracker/SE/move/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-beb9dcc4-6eda-4579-b9a5-48bd53a9739c.png"
+    },
+    {
+      "species": "moon_tracker",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "attack",
+      "attempt": 1,
+      "passed": false,
+      "failures": [
+        "Detached visible component more than 20px from a body"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/moon_tracker/SE/attack/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-b64c6186-df8d-4517-ac7f-833ef6556ee7.png"
+    },
+    {
+      "species": "moon_tracker",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "attack",
+      "attempt": 2,
+      "passed": false,
+      "failures": [
+        "Detached visible component more than 20px from a body"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/moon_tracker/SE/attack/attempt2.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-b9f426fd-7da5-41e9-bc60-d88785140a67.png"
+    },
+    {
+      "species": "moon_tracker",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "attack",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/moon_tracker/SE/attack/attempt3.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-0dbcf7f1-c0fb-4748-ada0-e7904d9eae47.png"
+    },
+    {
+      "species": "moon_tracker",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "skill",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/moon_tracker/SE/skill/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-288efa62-d6cc-473e-bb5e-2bd701af3fec.png"
+    },
+    {
+      "species": "moon_tracker",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "hit",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/moon_tracker/SE/hit/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-cd4adaa5-c087-459e-a1a6-c8746fd78797.png"
+    },
+    {
+      "species": "moon_tracker",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "death",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/moon_tracker/SE/death/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-c9ccab19-2fe7-41be-b2e8-b95a2b6d6482.png"
+    },
+    {
+      "species": "moon_tracker",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "idle",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/moon_tracker/NE/idle/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-b5e4857d-abda-452f-b9b9-cd9b249e94de.png"
+    },
+    {
+      "species": "moon_tracker",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "move",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/moon_tracker/NE/move/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-e3802d48-0a15-441d-b996-6f8f65d80f2f.png"
+    },
+    {
+      "species": "moon_tracker",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "attack",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/moon_tracker/NE/attack/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-6c10e3e8-60a7-4cf2-b8b7-f9d7815333ea.png"
+    },
+    {
+      "species": "moon_tracker",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "skill",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/moon_tracker/NE/skill/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-d611b2f0-a8ee-4c97-8810-1b2b8c3b445b.png"
+    },
+    {
+      "species": "moon_tracker",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "hit",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/moon_tracker/NE/hit/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-54328936-a3ca-43fd-a2d3-c54ba8f06449.png"
+    },
+    {
+      "species": "moon_tracker",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "death",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/moon_tracker/NE/death/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-1fe7440d-f3ef-4f35-8d09-75ea12cedd52.png"
+    }
+  ],
+  "calls": 15,
+  "idleAttempt": {},
+  "lastFailure": ""
+}

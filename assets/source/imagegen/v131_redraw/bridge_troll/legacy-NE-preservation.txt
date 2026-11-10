@@ -1,0 +1,1 @@
+No generation. Existing game sheet preserved byte-for-byte for rollback. Original runtime path: res://assets/sprites/v130r/quarter_final/bridge_troll/bridge_troll_sheet_ne.png

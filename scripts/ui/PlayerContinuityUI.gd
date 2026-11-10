@@ -15,7 +15,7 @@ var promotion_notice_remaining := 0.0
 var support_notice_remaining:=0.0
 var support_notice_deadline:=0.0
 var prototype_ambush_enabled := false
-const UPDATE_ID := "1.3.0"
+const UPDATE_ID := "1.3.3"
 
 func setup(value: Node) -> void:
 	root = value
@@ -195,7 +195,7 @@ func build_menu() -> void:
 	panel.add_child(surface); surface.sync(panel)
 	surface._material.set_shader_parameter("top_color",Color(0.16,0.10,0.23,0.88))
 	surface._material.set_shader_parameter("bottom_color",Color(0.05,0.03,0.09,0.88))
-	root.hud.label(panel, checkpoint_text() + "\n" + loss_text(), Vector2(44, 110), Vector2(1112, 150), 22, Color("#d5c9df"), HORIZONTAL_ALIGNMENT_LEFT, "MenuCheckpoint", "body", VERTICAL_ALIGNMENT_TOP, TextServer.AUTOWRAP_WORD_SMART, 5)
+	root.hud.label(panel, checkpoint_text() + "\n" + GameState.Difficulty.current(GameState.difficulty,LanguageSettings.locale) + "\n" + loss_text(), Vector2(44, 110), Vector2(1112, 150), 22, Color("#d5c9df"), HORIZONTAL_ALIGNMENT_LEFT, "MenuCheckpoint", "body", VERTICAL_ALIGNMENT_TOP, TextServer.AUTOWRAP_WORD_SMART, 5)
 	var actions := [
 		[localized("계속", "Resume", "继续"), Callable(root, "_close_pause_menu"), "PauseResumeButton"],
 		[localized("저장", "Save", "保存"), Callable(self, "save_now"), "PauseSaveButton"],
@@ -293,7 +293,7 @@ func show_update() -> void:
 	update_open = true
 	var version := str(ProjectSettings.get_setting("application/config/version", ""))
 	var panel := modal("UpdateNotesOverlay", localized("업데이트 내역 · ", "Update notes · ", "更新记录 · ") + version)
-	var notes := localized("• 건물을 자유롭게 배치·회전하고 길을 자동으로 연결합니다.\n\n• 성장에 따라 1층 부지가 확장됩니다. 장식은 표시 평가에만 반영되며 전투 능력을 바꾸지 않습니다.\n\n• 소마왕성 승격은 금화 720·악명 720의 보유 조건입니다. 심사 시 차감하지 않습니다.\n\n• 관리·관전 카메라와 미니맵, 주요 화면을 새롭게 정리했습니다.\n\n• 의회 방어 목표를 1층 확장 구역으로 옮기고 기존 저장의 이관을 연결했습니다.", "• Place and rotate buildings freely. Roads connect automatically.\n\n• Growth expands first-floor grounds. Decorations affect appraisal only.\n\n• Castle review: hold 720 gold and 720 Infamy. No resources are spent.\n\n• Refreshed screens, cameras, unit tracking and minimap controls.\n\n• Council defense uses first-floor expansion areas. Older saves can migrate.", "• 自由放置、旋转建筑，自动连接道路。\n\n• 城堡成长会扩展一层地块。装饰仅影响显示评价，不改变战斗能力。\n\n• 小魔王城晋级审查要求持有720金币和720恶名，审查时均不扣除。\n\n• 更新主要界面、管理与观战镜头及小地图。\n\n• 议会防守目标移至一层扩展区域，并接入旧存档迁移。")
+	var notes := localized("• 전투 후 정산 표시와 상세 내역의 위치·문구를 개선했습니다.\n\n• 기본 글자를 키우고 글자 크기 설정(보통/크게/아주 크게)을 추가했습니다.\n\n• 한국어·영어·중국어 텍스트 오류와 표시 문제를 수정했습니다.\n\n• 카드 트레이의 넘기기 표시를 개선했습니다.\n\n• 귀여운 새 앱 아이콘을 적용했습니다.\n\n• 앱 이름을 ‘마왕님, 마왕성은 누가 지켜요?’로 바꿨습니다.", "• Improved post-battle settlement text, details, and placement.\n\n• Larger default text and Normal/Large/Extra Large text size settings.\n\n• Fixed Korean, English, and Simplified Chinese text and display issues.\n\n• Clearer paging indicators in the card tray.\n\n• A cute new app icon.\n\n• Updated the app name to “Who Guards the Demon Castle?”.", "• 优化战斗后的结算文字、详情与显示位置。\n\n• 增大默认字体，新增普通／大／超大三档字体大小设置。\n\n• 修正韩语、英语、简体中文的文字与显示问题。\n\n• 改善卡牌栏的翻页提示。\n\n• 换上可爱的新应用图标。\n\n• 应用名称更新为《谁来守护魔王城？》。")
 	root.hud.label(panel, notes, Vector2(64, 132), Vector2(1072, 500), 26, Color("#eee1d2"), HORIZONTAL_ALIGNMENT_LEFT, "UpdateNotesText", "body", VERTICAL_ALIGNMENT_TOP, TextServer.AUTOWRAP_WORD_SMART, 16)
 	root.hud.button(panel, localized("확인", "OK", "确定"), Rect2(340, 680, 520, 60), Callable(self, "acknowledge_update"), 24, "UpdateNotesConfirm")
 
