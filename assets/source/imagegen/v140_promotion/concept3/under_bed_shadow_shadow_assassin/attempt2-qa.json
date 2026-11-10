@@ -1,0 +1,70 @@
+{
+  "asset": "under_bed_shadow_shadow_assassin",
+  "attempt": 2,
+  "source": "assets/source/imagegen/v140_promotion/concept3/under_bed_shadow_shadow_assassin/attempt2.png",
+  "sha256": "6f0c6c73b94bbcde81fa5c798775cd1df00d49aa1a71bde9244e649d2b16f546",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-ada30697-8fad-499c-aa95-e209996f5b09.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.5168583340328493,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/concept3/under_bed_shadow_shadow_assassin/assembled/attempt2-cell.png",
+  "assembly": {
+    "source_bbox": [
+      49,
+      148,
+      1198,
+      1148
+    ],
+    "common_scale": 0.19019019019019018,
+    "destination": [
+      18,
+      42
+    ],
+    "body_foot_target": 232,
+    "alpha_cleanup_before": 47933,
+    "alpha_cleanup_after": 963
+  },
+  "tile_bbox": [
+    18,
+    42,
+    235,
+    232
+  ],
+  "opaque_area_ratio": 1.2705387461355229,
+  "black_iou_with_base": 0.7535619226553938,
+  "inspection": {
+    "frames": [
+      {
+        "slot": "concept",
+        "frame": 0,
+        "cell": 0,
+        "height": 190,
+        "foot_y": 232,
+        "foot_delta": 0.0,
+        "foot_exempt": false,
+        "edge_pixels": 0,
+        "overflow": "NO_EDGE_CONTACT",
+        "border_noise_pixels": 0,
+        "fringe_noise_pixels": 0,
+        "palette_distance": null,
+        "strike_frame": false,
+        "empty": false,
+        "height_spread_percent": 0.0,
+        "height_limit_percent": null,
+        "height_check": "N/A",
+        "foot_check": "PASS"
+      }
+    ],
+    "has_strike_frame": false,
+    "native_alpha": true,
+    "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+    "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+  },
+  "pass_all": true
+}

@@ -2,7 +2,7 @@
   "task": "0183b",
   "target_version": "1.4.0",
   "runtime_connection": false,
-  "status": "CONCEPTS_READY_USER_SELECTION_PENDING",
+  "status": "TIER2_SELECTED_0183C",
   "units": {
     "spore_healer_rescue_lantern": {
       "species": "spore_healer",
@@ -54,5 +54,20 @@
     "bridge_troll_shelter_plank_tier3": "assets/source/imagegen/v140_promotion/concept2/bridge_troll_shelter_plank_tier3/attempt1.png"
   },
   "missing": [],
-  "actual_generation_count": 9
+  "actual_generation_count": 9,
+  "selection_date": "2026-11-10",
+  "selected_intensity": 2,
+  "selected_concepts": [
+    "spore_healer_rescue_lantern_tier2",
+    "spore_healer_shelter_cap_tier2",
+    "bridge_troll_queue_plank_tier2",
+    "bridge_troll_shelter_plank_tier2"
+  ],
+  "unselected_reuse_forbidden": [
+    "spore_healer_rescue_lantern_tier3",
+    "spore_healer_shelter_cap_tier3",
+    "bridge_troll_queue_plank_tier3",
+    "bridge_troll_shelter_plank_tier3"
+  ],
+  "chosen_note": "chosen preserves historical technical-QA candidates at BOTH tiers; current user selection is selected_concepts only."
 }

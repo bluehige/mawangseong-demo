@@ -1,0 +1,70 @@
+{
+  "asset": "rat_union_cheese_knights",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/concept3/rat_union_cheese_knights/attempt1.png",
+  "sha256": "afab4e0319f793a4443fc4cbf3c198c83fd6f3d182b8c64f5b84789bd62e25bc",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-a3694a33-8e96-4bdf-94b0-fcd38ed9470c.png",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.6115613450038028,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/concept3/rat_union_cheese_knights/assembled/attempt1-cell.png",
+  "assembly": {
+    "source_bbox": [
+      157,
+      115,
+      1069,
+      1108
+    ],
+    "common_scale": 0.19153225806451613,
+    "destination": [
+      40,
+      42
+    ],
+    "body_foot_target": 232,
+    "alpha_cleanup_before": 55974,
+    "alpha_cleanup_after": 1206
+  },
+  "tile_bbox": [
+    40,
+    45,
+    215,
+    232
+  ],
+  "opaque_area_ratio": 1.6506925922739395,
+  "black_iou_with_base": 0.542455191749274,
+  "inspection": {
+    "frames": [
+      {
+        "slot": "concept",
+        "frame": 0,
+        "cell": 0,
+        "height": 187,
+        "foot_y": 232,
+        "foot_delta": 0.0,
+        "foot_exempt": false,
+        "edge_pixels": 0,
+        "overflow": "NO_EDGE_CONTACT",
+        "border_noise_pixels": 0,
+        "fringe_noise_pixels": 0,
+        "palette_distance": null,
+        "strike_frame": false,
+        "empty": false,
+        "height_spread_percent": 0.0,
+        "height_limit_percent": null,
+        "height_check": "N/A",
+        "foot_check": "PASS"
+      }
+    ],
+    "has_strike_frame": false,
+    "native_alpha": true,
+    "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+    "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+  },
+  "pass_all": true,
+  "generated_date": "2026-11-10"
+}

@@ -1,3 +1,9 @@
+## 0183c 사용자 선택 확정 — 2026-11-10
+
+- Disposition: 선택(사용자 2026-11-10: 2단계 선택)
+- Reuse allowed: true (concept reference only; runtime remains disabled)
+- 삭제 금지. 아래 생성 당시의 선택 대기 기록은 역사 자료이다.
+
 # GPT image generation provenance
 
 - Generation model: GPT internal image generation

@@ -1,0 +1,70 @@
+{
+  "asset": "moon_tracker_constellation_guide",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/concept3/moon_tracker_constellation_guide/attempt1.png",
+  "sha256": "3eea1590a1d0228d53b5cee9f81e3fc998f3b7ba868a68b4ccde181a37f780c7",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-3d5b50b1-fac7-4f4d-9d4e-6a615e3c59b2.png",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.5844614617593716,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/concept3/moon_tracker_constellation_guide/assembled/attempt1-cell.png",
+  "assembly": {
+    "source_bbox": [
+      131,
+      119,
+      1114,
+      1103
+    ],
+    "common_scale": 0.19328585961342828,
+    "destination": [
+      33,
+      42
+    ],
+    "body_foot_target": 232,
+    "alpha_cleanup_before": 50172,
+    "alpha_cleanup_after": 1494
+  },
+  "tile_bbox": [
+    33,
+    42,
+    223,
+    232
+  ],
+  "opaque_area_ratio": 1.8280835543766578,
+  "black_iou_with_base": 0.4987041511091588,
+  "inspection": {
+    "frames": [
+      {
+        "slot": "concept",
+        "frame": 0,
+        "cell": 0,
+        "height": 190,
+        "foot_y": 232,
+        "foot_delta": 0.0,
+        "foot_exempt": false,
+        "edge_pixels": 0,
+        "overflow": "NO_EDGE_CONTACT",
+        "border_noise_pixels": 0,
+        "fringe_noise_pixels": 0,
+        "palette_distance": null,
+        "strike_frame": false,
+        "empty": false,
+        "height_spread_percent": 0.0,
+        "height_limit_percent": null,
+        "height_check": "N/A",
+        "foot_check": "PASS"
+      }
+    ],
+    "has_strike_frame": false,
+    "native_alpha": true,
+    "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+    "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+  },
+  "pass_all": true,
+  "generated_date": "2026-11-10"
+}

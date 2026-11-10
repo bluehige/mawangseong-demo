@@ -1,0 +1,70 @@
+{
+  "asset": "glue_snail_castle_snail",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/concept3/glue_snail_castle_snail/attempt1.png",
+  "sha256": "04def6bdaed1a542d8fd5ad64e9ae0b7f76436d4c5cd5f0388b4c2f58315db06",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-9630f93b-8059-4050-b68a-409dfc997f56.png",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.5866782913496588,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/concept3/glue_snail_castle_snail/assembled/attempt1-cell.png",
+  "assembly": {
+    "source_bbox": [
+      184,
+      68,
+      1158,
+      1153
+    ],
+    "common_scale": 0.1752767527675277,
+    "destination": [
+      42,
+      42
+    ],
+    "body_foot_target": 232,
+    "alpha_cleanup_before": 33372,
+    "alpha_cleanup_after": 1038
+  },
+  "tile_bbox": [
+    42,
+    42,
+    210,
+    232
+  ],
+  "opaque_area_ratio": 1.244951534733441,
+  "black_iou_with_base": 0.5930737998566993,
+  "inspection": {
+    "frames": [
+      {
+        "slot": "concept",
+        "frame": 0,
+        "cell": 0,
+        "height": 190,
+        "foot_y": 232,
+        "foot_delta": 0.0,
+        "foot_exempt": false,
+        "edge_pixels": 0,
+        "overflow": "NO_EDGE_CONTACT",
+        "border_noise_pixels": 0,
+        "fringe_noise_pixels": 0,
+        "palette_distance": null,
+        "strike_frame": false,
+        "empty": false,
+        "height_spread_percent": 0.0,
+        "height_limit_percent": null,
+        "height_check": "N/A",
+        "foot_check": "PASS"
+      }
+    ],
+    "has_strike_frame": false,
+    "native_alpha": true,
+    "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+    "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+  },
+  "pass_all": true,
+  "generated_date": "2026-11-10"
+}

@@ -1283,7 +1283,7 @@
       "rejection_reason": "미채택(사용자 2026-11-10: 변화가 약함)"
     }
   },
-  "status": "0183_ART_REJECTED_USER_2026_11_10",
+  "status": "DRAFT_0183C_USER_CONCEPT_REVIEW_PENDING",
   "reuse_allowed": false,
   "concept_candidates": {
     "spore_healer_rescue_lantern_tier2": {
@@ -1305,7 +1305,9 @@
       "source_image": "assets/source/imagegen/v140_promotion/concept2/spore_healer_rescue_lantern_tier2/attempt1.png",
       "concept_cell": "assets/source/imagegen/v140_promotion/concept2/spore_healer_rescue_lantern_tier2/assembled/attempt1-cell.png",
       "geometry_qa": "PASS",
-      "user_approval": false
+      "user_approval": false,
+      "reuse_allowed": true,
+      "selection_status": "SELECTED_TIER2_2026-11-10"
     },
     "spore_healer_rescue_lantern_tier3": {
       "monster_id": "spore_healer",
@@ -1326,7 +1328,9 @@
       "source_image": "assets/source/imagegen/v140_promotion/concept2/spore_healer_rescue_lantern_tier3/attempt2.png",
       "concept_cell": "assets/source/imagegen/v140_promotion/concept2/spore_healer_rescue_lantern_tier3/assembled/attempt2-cell.png",
       "geometry_qa": "PASS",
-      "user_approval": false
+      "user_approval": false,
+      "reuse_allowed": false,
+      "selection_status": "UNSELECTED_TIER3_REUSE_FORBIDDEN_2026-11-10"
     },
     "spore_healer_shelter_cap_tier2": {
       "monster_id": "spore_healer",
@@ -1347,7 +1351,9 @@
       "source_image": "assets/source/imagegen/v140_promotion/concept2/spore_healer_shelter_cap_tier2/attempt1.png",
       "concept_cell": "assets/source/imagegen/v140_promotion/concept2/spore_healer_shelter_cap_tier2/assembled/attempt1-cell.png",
       "geometry_qa": "PASS",
-      "user_approval": false
+      "user_approval": false,
+      "reuse_allowed": true,
+      "selection_status": "SELECTED_TIER2_2026-11-10"
     },
     "spore_healer_shelter_cap_tier3": {
       "monster_id": "spore_healer",
@@ -1368,7 +1374,9 @@
       "source_image": "assets/source/imagegen/v140_promotion/concept2/spore_healer_shelter_cap_tier3/attempt1.png",
       "concept_cell": "assets/source/imagegen/v140_promotion/concept2/spore_healer_shelter_cap_tier3/assembled/attempt1-cell.png",
       "geometry_qa": "PASS",
-      "user_approval": false
+      "user_approval": false,
+      "reuse_allowed": false,
+      "selection_status": "UNSELECTED_TIER3_REUSE_FORBIDDEN_2026-11-10"
     },
     "bridge_troll_queue_plank_tier2": {
       "monster_id": "bridge_troll",
@@ -1389,7 +1397,9 @@
       "source_image": "assets/source/imagegen/v140_promotion/concept2/bridge_troll_queue_plank_tier2/attempt1.png",
       "concept_cell": "assets/source/imagegen/v140_promotion/concept2/bridge_troll_queue_plank_tier2/assembled/attempt1-cell.png",
       "geometry_qa": "PASS",
-      "user_approval": false
+      "user_approval": false,
+      "reuse_allowed": true,
+      "selection_status": "SELECTED_TIER2_2026-11-10"
     },
     "bridge_troll_queue_plank_tier3": {
       "monster_id": "bridge_troll",
@@ -1410,7 +1420,9 @@
       "source_image": "assets/source/imagegen/v140_promotion/concept2/bridge_troll_queue_plank_tier3/attempt1.png",
       "concept_cell": "assets/source/imagegen/v140_promotion/concept2/bridge_troll_queue_plank_tier3/assembled/attempt1-cell.png",
       "geometry_qa": "PASS",
-      "user_approval": false
+      "user_approval": false,
+      "reuse_allowed": false,
+      "selection_status": "UNSELECTED_TIER3_REUSE_FORBIDDEN_2026-11-10"
     },
     "bridge_troll_shelter_plank_tier2": {
       "monster_id": "bridge_troll",
@@ -1431,7 +1443,9 @@
       "source_image": "assets/source/imagegen/v140_promotion/concept2/bridge_troll_shelter_plank_tier2/attempt1.png",
       "concept_cell": "assets/source/imagegen/v140_promotion/concept2/bridge_troll_shelter_plank_tier2/assembled/attempt1-cell.png",
       "geometry_qa": "PASS",
-      "user_approval": false
+      "user_approval": false,
+      "reuse_allowed": true,
+      "selection_status": "SELECTED_TIER2_2026-11-10"
     },
     "bridge_troll_shelter_plank_tier3": {
       "monster_id": "bridge_troll",
@@ -1452,7 +1466,619 @@
       "source_image": "assets/source/imagegen/v140_promotion/concept2/bridge_troll_shelter_plank_tier3/attempt1.png",
       "concept_cell": "assets/source/imagegen/v140_promotion/concept2/bridge_troll_shelter_plank_tier3/assembled/attempt1-cell.png",
       "geometry_qa": "PASS",
-      "user_approval": false
+      "user_approval": false,
+      "reuse_allowed": false,
+      "selection_status": "UNSELECTED_TIER3_REUSE_FORBIDDEN_2026-11-10"
+    }
+  },
+  "promotion_concept_profiles": {
+    "kobold_scout_expedition_captain": {
+      "monster_id": "kobold_scout",
+      "enabled": false,
+      "runtime_connection": false,
+      "pivot": [
+        128,
+        232
+      ],
+      "cell_size": [
+        256,
+        256
+      ],
+      "size_class": "SMALL",
+      "scale_draft": 1.23,
+      "intensity": 2,
+      "selection_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "source_image": "assets/source/imagegen/v140_promotion/concept3/kobold_scout_expedition_captain/attempt1.png",
+      "concept_cell": "assets/source/imagegen/v140_promotion/concept3/kobold_scout_expedition_captain/assembled/attempt1-cell.png"
+    },
+    "kobold_scout_thousand_tracks": {
+      "monster_id": "kobold_scout",
+      "enabled": false,
+      "runtime_connection": false,
+      "pivot": [
+        128,
+        232
+      ],
+      "cell_size": [
+        256,
+        256
+      ],
+      "size_class": "SMALL",
+      "scale_draft": 1.23,
+      "intensity": 2,
+      "selection_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "source_image": "assets/source/imagegen/v140_promotion/concept3/kobold_scout_thousand_tracks/attempt1.png",
+      "concept_cell": "assets/source/imagegen/v140_promotion/concept3/kobold_scout_thousand_tracks/assembled/attempt1-cell.png"
+    },
+    "spore_healer_rescue_lantern": {
+      "monster_id": "spore_healer",
+      "enabled": false,
+      "runtime_connection": false,
+      "pivot": [
+        128,
+        232
+      ],
+      "cell_size": [
+        256,
+        256
+      ],
+      "size_class": "SMALL",
+      "scale_draft": 1.2,
+      "intensity": 2,
+      "selection_status": "TIER2_SELECTED_0183C",
+      "source_image": "assets/source/imagegen/v140_promotion/concept2/spore_healer_rescue_lantern_tier2/attempt1.png",
+      "concept_cell": "assets/source/imagegen/v140_promotion/concept2/spore_healer_rescue_lantern_tier2/assembled/attempt1-cell.png"
+    },
+    "spore_healer_shelter_cap": {
+      "monster_id": "spore_healer",
+      "enabled": false,
+      "runtime_connection": false,
+      "pivot": [
+        128,
+        232
+      ],
+      "cell_size": [
+        256,
+        256
+      ],
+      "size_class": "SMALL",
+      "scale_draft": 1.2,
+      "intensity": 2,
+      "selection_status": "TIER2_SELECTED_0183C",
+      "source_image": "assets/source/imagegen/v140_promotion/concept2/spore_healer_shelter_cap_tier2/attempt1.png",
+      "concept_cell": "assets/source/imagegen/v140_promotion/concept2/spore_healer_shelter_cap_tier2/assembled/attempt1-cell.png"
+    },
+    "stone_sentinel_wall_colossus": {
+      "monster_id": "stone_sentinel",
+      "enabled": false,
+      "runtime_connection": false,
+      "pivot": [
+        128,
+        232
+      ],
+      "cell_size": [
+        256,
+        256
+      ],
+      "size_class": "LARGE",
+      "scale_draft": 1.18,
+      "intensity": 2,
+      "selection_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "source_image": "assets/source/imagegen/v140_promotion/concept3/stone_sentinel_wall_colossus/attempt1.png",
+      "concept_cell": "assets/source/imagegen/v140_promotion/concept3/stone_sentinel_wall_colossus/assembled/attempt1-cell.png"
+    },
+    "stone_sentinel_rolling_boulder": {
+      "monster_id": "stone_sentinel",
+      "enabled": false,
+      "runtime_connection": false,
+      "pivot": [
+        128,
+        232
+      ],
+      "cell_size": [
+        256,
+        256
+      ],
+      "size_class": "LARGE",
+      "scale_draft": 1.18,
+      "intensity": 2,
+      "selection_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "source_image": "assets/source/imagegen/v140_promotion/concept3/stone_sentinel_rolling_boulder/attempt1.png",
+      "concept_cell": "assets/source/imagegen/v140_promotion/concept3/stone_sentinel_rolling_boulder/assembled/attempt1-cell.png"
+    },
+    "war_drummer_marching_maestro": {
+      "monster_id": "war_drummer",
+      "enabled": false,
+      "runtime_connection": false,
+      "pivot": [
+        128,
+        232
+      ],
+      "cell_size": [
+        256,
+        256
+      ],
+      "size_class": "SMALL",
+      "scale_draft": 1.23,
+      "intensity": 2,
+      "selection_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "source_image": "assets/source/imagegen/v140_promotion/concept3/war_drummer_marching_maestro/attempt1.png",
+      "concept_cell": "assets/source/imagegen/v140_promotion/concept3/war_drummer_marching_maestro/assembled/attempt1-cell.png"
+    },
+    "war_drummer_thunder_drum": {
+      "monster_id": "war_drummer",
+      "enabled": false,
+      "runtime_connection": false,
+      "pivot": [
+        128,
+        232
+      ],
+      "cell_size": [
+        256,
+        256
+      ],
+      "size_class": "SMALL",
+      "scale_draft": 1.23,
+      "intensity": 2,
+      "selection_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "source_image": "assets/source/imagegen/v140_promotion/concept3/war_drummer_thunder_drum/attempt1.png",
+      "concept_cell": "assets/source/imagegen/v140_promotion/concept3/war_drummer_thunder_drum/assembled/attempt1-cell.png"
+    },
+    "moon_tracker_full_moon_sniper": {
+      "monster_id": "moon_tracker",
+      "enabled": false,
+      "runtime_connection": false,
+      "pivot": [
+        128,
+        232
+      ],
+      "cell_size": [
+        256,
+        256
+      ],
+      "size_class": "SMALL",
+      "scale_draft": 1.23,
+      "intensity": 2,
+      "selection_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "source_image": "assets/source/imagegen/v140_promotion/concept3/moon_tracker_full_moon_sniper/attempt1.png",
+      "concept_cell": "assets/source/imagegen/v140_promotion/concept3/moon_tracker_full_moon_sniper/assembled/attempt1-cell.png"
+    },
+    "moon_tracker_constellation_guide": {
+      "monster_id": "moon_tracker",
+      "enabled": false,
+      "runtime_connection": false,
+      "pivot": [
+        128,
+        232
+      ],
+      "cell_size": [
+        256,
+        256
+      ],
+      "size_class": "SMALL",
+      "scale_draft": 1.23,
+      "intensity": 2,
+      "selection_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "source_image": "assets/source/imagegen/v140_promotion/concept3/moon_tracker_constellation_guide/attempt1.png",
+      "concept_cell": "assets/source/imagegen/v140_promotion/concept3/moon_tracker_constellation_guide/assembled/attempt1-cell.png"
+    },
+    "mimic_porter_golden_vault": {
+      "monster_id": "mimic_porter",
+      "enabled": false,
+      "runtime_connection": false,
+      "pivot": [
+        128,
+        232
+      ],
+      "cell_size": [
+        256,
+        256
+      ],
+      "size_class": "SMALL",
+      "scale_draft": 1.23,
+      "intensity": 2,
+      "selection_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "source_image": "assets/source/imagegen/v140_promotion/concept3/mimic_porter_golden_vault/attempt1.png",
+      "concept_cell": "assets/source/imagegen/v140_promotion/concept3/mimic_porter_golden_vault/assembled/attempt1-cell.png"
+    },
+    "mimic_porter_surprise_box": {
+      "monster_id": "mimic_porter",
+      "enabled": false,
+      "runtime_connection": false,
+      "pivot": [
+        128,
+        232
+      ],
+      "cell_size": [
+        256,
+        256
+      ],
+      "size_class": "SMALL",
+      "scale_draft": 1.23,
+      "intensity": 2,
+      "selection_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "source_image": "assets/source/imagegen/v140_promotion/concept3/mimic_porter_surprise_box/attempt2.png",
+      "concept_cell": "assets/source/imagegen/v140_promotion/concept3/mimic_porter_surprise_box/assembled/attempt2-cell.png"
+    },
+    "rat_union_cheese_knights": {
+      "monster_id": "rat_union",
+      "enabled": false,
+      "runtime_connection": false,
+      "pivot": [
+        128,
+        232
+      ],
+      "cell_size": [
+        256,
+        256
+      ],
+      "size_class": "SMALL",
+      "scale_draft": 1.23,
+      "intensity": 2,
+      "selection_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "source_image": "assets/source/imagegen/v140_promotion/concept3/rat_union_cheese_knights/attempt1.png",
+      "concept_cell": "assets/source/imagegen/v140_promotion/concept3/rat_union_cheese_knights/assembled/attempt1-cell.png"
+    },
+    "rat_union_grand_union": {
+      "monster_id": "rat_union",
+      "enabled": false,
+      "runtime_connection": false,
+      "pivot": [
+        128,
+        232
+      ],
+      "cell_size": [
+        256,
+        256
+      ],
+      "size_class": "SMALL",
+      "scale_draft": 1.23,
+      "intensity": 2,
+      "selection_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "source_image": "assets/source/imagegen/v140_promotion/concept3/rat_union_grand_union/attempt1.png",
+      "concept_cell": "assets/source/imagegen/v140_promotion/concept3/rat_union_grand_union/assembled/attempt1-cell.png"
+    },
+    "crumpled_map_labyrinth_blueprint": {
+      "monster_id": "crumpled_map",
+      "enabled": false,
+      "runtime_connection": false,
+      "pivot": [
+        128,
+        232
+      ],
+      "cell_size": [
+        256,
+        256
+      ],
+      "size_class": "SMALL",
+      "scale_draft": 1.23,
+      "intensity": 2,
+      "selection_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "source_image": "assets/source/imagegen/v140_promotion/concept3/crumpled_map_labyrinth_blueprint/attempt1.png",
+      "concept_cell": "assets/source/imagegen/v140_promotion/concept3/crumpled_map_labyrinth_blueprint/assembled/attempt1-cell.png"
+    },
+    "crumpled_map_paper_crane_flight": {
+      "monster_id": "crumpled_map",
+      "enabled": false,
+      "runtime_connection": false,
+      "pivot": [
+        128,
+        232
+      ],
+      "cell_size": [
+        256,
+        256
+      ],
+      "size_class": "SMALL",
+      "scale_draft": 1.23,
+      "intensity": 2,
+      "selection_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "source_image": "assets/source/imagegen/v140_promotion/concept3/crumpled_map_paper_crane_flight/attempt3.png",
+      "concept_cell": "assets/source/imagegen/v140_promotion/concept3/crumpled_map_paper_crane_flight/assembled/attempt3-cell.png"
+    },
+    "river_frog_pond_king": {
+      "monster_id": "river_frog",
+      "enabled": false,
+      "runtime_connection": false,
+      "pivot": [
+        128,
+        232
+      ],
+      "cell_size": [
+        256,
+        256
+      ],
+      "size_class": "SMALL",
+      "scale_draft": 1.23,
+      "intensity": 2,
+      "selection_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "source_image": "assets/source/imagegen/v140_promotion/concept3/river_frog_pond_king/attempt1.png",
+      "concept_cell": "assets/source/imagegen/v140_promotion/concept3/river_frog_pond_king/assembled/attempt1-cell.png"
+    },
+    "river_frog_monsoon_singer": {
+      "monster_id": "river_frog",
+      "enabled": false,
+      "runtime_connection": false,
+      "pivot": [
+        128,
+        232
+      ],
+      "cell_size": [
+        256,
+        256
+      ],
+      "size_class": "SMALL",
+      "scale_draft": 1.23,
+      "intensity": 2,
+      "selection_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "source_image": "assets/source/imagegen/v140_promotion/concept3/river_frog_monsoon_singer/attempt1.png",
+      "concept_cell": "assets/source/imagegen/v140_promotion/concept3/river_frog_monsoon_singer/assembled/attempt1-cell.png"
+    },
+    "glue_snail_castle_snail": {
+      "monster_id": "glue_snail",
+      "enabled": false,
+      "runtime_connection": false,
+      "pivot": [
+        128,
+        232
+      ],
+      "cell_size": [
+        256,
+        256
+      ],
+      "size_class": "SMALL",
+      "scale_draft": 1.23,
+      "intensity": 2,
+      "selection_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "source_image": "assets/source/imagegen/v140_promotion/concept3/glue_snail_castle_snail/attempt1.png",
+      "concept_cell": "assets/source/imagegen/v140_promotion/concept3/glue_snail_castle_snail/assembled/attempt1-cell.png"
+    },
+    "glue_snail_rainbow_trail": {
+      "monster_id": "glue_snail",
+      "enabled": false,
+      "runtime_connection": false,
+      "pivot": [
+        128,
+        232
+      ],
+      "cell_size": [
+        256,
+        256
+      ],
+      "size_class": "SMALL",
+      "scale_draft": 1.23,
+      "intensity": 2,
+      "selection_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "source_image": "assets/source/imagegen/v140_promotion/concept3/glue_snail_rainbow_trail/attempt1.png",
+      "concept_cell": "assets/source/imagegen/v140_promotion/concept3/glue_snail_rainbow_trail/assembled/attempt1-cell.png"
+    },
+    "under_bed_shadow_nightmare_captain": {
+      "monster_id": "under_bed_shadow",
+      "enabled": false,
+      "runtime_connection": false,
+      "pivot": [
+        128,
+        232
+      ],
+      "cell_size": [
+        256,
+        256
+      ],
+      "size_class": "SMALL",
+      "scale_draft": 1.23,
+      "intensity": 2,
+      "selection_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "source_image": "assets/source/imagegen/v140_promotion/concept3/under_bed_shadow_nightmare_captain/attempt1.png",
+      "concept_cell": "assets/source/imagegen/v140_promotion/concept3/under_bed_shadow_nightmare_captain/assembled/attempt1-cell.png"
+    },
+    "under_bed_shadow_shadow_assassin": {
+      "monster_id": "under_bed_shadow",
+      "enabled": false,
+      "runtime_connection": false,
+      "pivot": [
+        128,
+        232
+      ],
+      "cell_size": [
+        256,
+        256
+      ],
+      "size_class": "SMALL",
+      "scale_draft": 1.23,
+      "intensity": 2,
+      "selection_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "source_image": "assets/source/imagegen/v140_promotion/concept3/under_bed_shadow_shadow_assassin/attempt2.png",
+      "concept_cell": "assets/source/imagegen/v140_promotion/concept3/under_bed_shadow_shadow_assassin/assembled/attempt2-cell.png"
+    },
+    "bridge_troll_queue_plank": {
+      "monster_id": "bridge_troll",
+      "enabled": false,
+      "runtime_connection": false,
+      "pivot": [
+        128,
+        232
+      ],
+      "cell_size": [
+        256,
+        256
+      ],
+      "size_class": "LARGE",
+      "scale_draft": 1.15,
+      "intensity": 2,
+      "selection_status": "TIER2_SELECTED_0183C",
+      "source_image": "assets/source/imagegen/v140_promotion/concept2/bridge_troll_queue_plank_tier2/attempt1.png",
+      "concept_cell": "assets/source/imagegen/v140_promotion/concept2/bridge_troll_queue_plank_tier2/assembled/attempt1-cell.png"
+    },
+    "bridge_troll_shelter_plank": {
+      "monster_id": "bridge_troll",
+      "enabled": false,
+      "runtime_connection": false,
+      "pivot": [
+        128,
+        232
+      ],
+      "cell_size": [
+        256,
+        256
+      ],
+      "size_class": "LARGE",
+      "scale_draft": 1.15,
+      "intensity": 2,
+      "selection_status": "TIER2_SELECTED_0183C",
+      "source_image": "assets/source/imagegen/v140_promotion/concept2/bridge_troll_shelter_plank_tier2/attempt1.png",
+      "concept_cell": "assets/source/imagegen/v140_promotion/concept2/bridge_troll_shelter_plank_tier2/assembled/attempt1-cell.png"
+    },
+    "candle_wisp_chandelier": {
+      "monster_id": "candle_wisp",
+      "enabled": false,
+      "runtime_connection": false,
+      "pivot": [
+        128,
+        232
+      ],
+      "cell_size": [
+        256,
+        256
+      ],
+      "size_class": "SMALL",
+      "scale_draft": 1.23,
+      "intensity": 2,
+      "selection_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "source_image": "assets/source/imagegen/v140_promotion/concept3/candle_wisp_chandelier/attempt1.png",
+      "concept_cell": "assets/source/imagegen/v140_promotion/concept3/candle_wisp_chandelier/assembled/attempt1-cell.png"
+    },
+    "candle_wisp_blue_soulflame": {
+      "monster_id": "candle_wisp",
+      "enabled": false,
+      "runtime_connection": false,
+      "pivot": [
+        128,
+        232
+      ],
+      "cell_size": [
+        256,
+        256
+      ],
+      "size_class": "SMALL",
+      "scale_draft": 1.23,
+      "intensity": 2,
+      "selection_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "source_image": "assets/source/imagegen/v140_promotion/concept3/candle_wisp_blue_soulflame/attempt1.png",
+      "concept_cell": "assets/source/imagegen/v140_promotion/concept3/candle_wisp_blue_soulflame/assembled/attempt1-cell.png"
+    },
+    "curse_doll_curse_seamstress": {
+      "monster_id": "curse_doll",
+      "enabled": false,
+      "runtime_connection": false,
+      "pivot": [
+        128,
+        232
+      ],
+      "cell_size": [
+        256,
+        256
+      ],
+      "size_class": "SMALL",
+      "scale_draft": 1.23,
+      "intensity": 2,
+      "selection_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "source_image": "assets/source/imagegen/v140_promotion/concept3/curse_doll_curse_seamstress/attempt1.png",
+      "concept_cell": "assets/source/imagegen/v140_promotion/concept3/curse_doll_curse_seamstress/assembled/attempt1-cell.png"
+    },
+    "curse_doll_plush_guardian": {
+      "monster_id": "curse_doll",
+      "enabled": false,
+      "runtime_connection": false,
+      "pivot": [
+        128,
+        232
+      ],
+      "cell_size": [
+        256,
+        256
+      ],
+      "size_class": "SMALL",
+      "scale_draft": 1.23,
+      "intensity": 2,
+      "selection_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "source_image": "assets/source/imagegen/v140_promotion/concept3/curse_doll_plush_guardian/attempt1.png",
+      "concept_cell": "assets/source/imagegen/v140_promotion/concept3/curse_doll_plush_guardian/assembled/attempt1-cell.png"
+    },
+    "mole_digger_drill_foreman": {
+      "monster_id": "mole_digger",
+      "enabled": false,
+      "runtime_connection": false,
+      "pivot": [
+        128,
+        232
+      ],
+      "cell_size": [
+        256,
+        256
+      ],
+      "size_class": "SMALL",
+      "scale_draft": 1.23,
+      "intensity": 2,
+      "selection_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "source_image": "assets/source/imagegen/v140_promotion/concept3/mole_digger_drill_foreman/attempt1.png",
+      "concept_cell": "assets/source/imagegen/v140_promotion/concept3/mole_digger_drill_foreman/assembled/attempt1-cell.png"
+    },
+    "mole_digger_tunnel_railway": {
+      "monster_id": "mole_digger",
+      "enabled": false,
+      "runtime_connection": false,
+      "pivot": [
+        128,
+        232
+      ],
+      "cell_size": [
+        256,
+        256
+      ],
+      "size_class": "SMALL",
+      "scale_draft": 1.23,
+      "intensity": 2,
+      "selection_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "source_image": "assets/source/imagegen/v140_promotion/concept3/mole_digger_tunnel_railway/attempt1.png",
+      "concept_cell": "assets/source/imagegen/v140_promotion/concept3/mole_digger_tunnel_railway/assembled/attempt1-cell.png"
+    },
+    "hollow_armor_throne_paladin": {
+      "monster_id": "hollow_armor",
+      "enabled": false,
+      "runtime_connection": false,
+      "pivot": [
+        128,
+        232
+      ],
+      "cell_size": [
+        256,
+        256
+      ],
+      "size_class": "LARGE",
+      "scale_draft": 1.18,
+      "intensity": 2,
+      "selection_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "source_image": "assets/source/imagegen/v140_promotion/concept3/hollow_armor_throne_paladin/attempt1.png",
+      "concept_cell": "assets/source/imagegen/v140_promotion/concept3/hollow_armor_throne_paladin/assembled/attempt1-cell.png"
+    },
+    "hollow_armor_ghost_swordmaster": {
+      "monster_id": "hollow_armor",
+      "enabled": false,
+      "runtime_connection": false,
+      "pivot": [
+        128,
+        232
+      ],
+      "cell_size": [
+        256,
+        256
+      ],
+      "size_class": "LARGE",
+      "scale_draft": 1.18,
+      "intensity": 2,
+      "selection_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "source_image": "assets/source/imagegen/v140_promotion/concept3/hollow_armor_ghost_swordmaster/attempt2.png",
+      "concept_cell": "assets/source/imagegen/v140_promotion/concept3/hollow_armor_ghost_swordmaster/assembled/attempt2-cell.png"
     }
   }
 }

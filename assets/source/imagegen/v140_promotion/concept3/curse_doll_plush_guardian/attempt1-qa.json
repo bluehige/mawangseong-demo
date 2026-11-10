@@ -1,0 +1,70 @@
+{
+  "asset": "curse_doll_plush_guardian",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/concept3/curse_doll_plush_guardian/attempt1.png",
+  "sha256": "0dfab35b6b664a597f9f56cab041336d5ffa473cadd03daf886cdca83f9064a0",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-dd6de92b-bffc-429f-8e5c-1aaee2ebd31c.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.453867560012108,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/concept3/curse_doll_plush_guardian/assembled/attempt1-cell.png",
+  "assembly": {
+    "source_bbox": [
+      77,
+      112,
+      1197,
+      1160
+    ],
+    "common_scale": 0.18147086914995225,
+    "destination": [
+      26,
+      42
+    ],
+    "body_foot_target": 232,
+    "alpha_cleanup_before": 48515,
+    "alpha_cleanup_after": 976
+  },
+  "tile_bbox": [
+    26,
+    42,
+    229,
+    232
+  ],
+  "opaque_area_ratio": 1.8529328421649192,
+  "black_iou_with_base": 0.5063400037404152,
+  "inspection": {
+    "frames": [
+      {
+        "slot": "concept",
+        "frame": 0,
+        "cell": 0,
+        "height": 190,
+        "foot_y": 232,
+        "foot_delta": 0.0,
+        "foot_exempt": false,
+        "edge_pixels": 0,
+        "overflow": "NO_EDGE_CONTACT",
+        "border_noise_pixels": 0,
+        "fringe_noise_pixels": 0,
+        "palette_distance": null,
+        "strike_frame": false,
+        "empty": false,
+        "height_spread_percent": 0.0,
+        "height_limit_percent": null,
+        "height_check": "N/A",
+        "foot_check": "PASS"
+      }
+    ],
+    "has_strike_frame": false,
+    "native_alpha": true,
+    "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+    "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+  },
+  "pass_all": true
+}
