@@ -1,5 +1,12 @@
 # GPT image generation provenance
 
+## 현재 채택 상태
+
+**미채택(사용자 2026-11-10: 변화가 약함). 바이블·시트·초상 모두 재사용 금지.** 기술 QA 기록과 원본은 역사 자료로 보존한다. 0183b 새 콘셉트는 ../concept2/에 있다.
+
+- Disposition: rejected-user-2026-11-10
+- Reuse allowed: false
+
 - Generation model: GPT internal image generation
 - Generated date: 2026-11-10
 - Target version: 1.4.0

@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "concepts": 8,
+  "generation_count": 9,
+  "images_mapped_once": 17,
+  "old_png_changes": [],
+  "prohibited_changes": [],
+  "remaining28_marked": true,
+  "profiles_inactive": true,
+  "source_policy": "UNSUPPORTED_SOURCE_ONLY",
+  "godot": "NOT_RUN",
+  "full_review": "NOT_REQUESTED"
+}

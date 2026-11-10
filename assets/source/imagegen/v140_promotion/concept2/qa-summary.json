@@ -1,0 +1,131 @@
+{
+  "status": "success",
+  "generation_count": 9,
+  "missing": [],
+  "concepts": [
+    {
+      "id": "spore_healer_rescue_lantern_tier2",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_area_ratio": 1.2596976871243855,
+      "black_iou_with_base": 0.6120566454462778,
+      "tile_bbox": [
+        31,
+        50,
+        225,
+        232
+      ],
+      "foot_delta": 0.0,
+      "edge_pixels": 0
+    },
+    {
+      "id": "spore_healer_rescue_lantern_tier3",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_area_ratio": 1.6622958781035635,
+      "black_iou_with_base": 0.5224605984864265,
+      "tile_bbox": [
+        27,
+        35,
+        228,
+        232
+      ],
+      "foot_delta": 0.0,
+      "edge_pixels": 0
+    },
+    {
+      "id": "spore_healer_shelter_cap_tier2",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_area_ratio": 1.373095368178231,
+      "black_iou_with_base": 0.661650939386211,
+      "tile_bbox": [
+        34,
+        50,
+        222,
+        232
+      ],
+      "foot_delta": 0.0,
+      "edge_pixels": 0
+    },
+    {
+      "id": "spore_healer_shelter_cap_tier3",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_area_ratio": 1.6980513567656164,
+      "black_iou_with_base": 0.563148454260894,
+      "tile_bbox": [
+        27,
+        34,
+        228,
+        232
+      ],
+      "foot_delta": 0.0,
+      "edge_pixels": 0
+    },
+    {
+      "id": "bridge_troll_queue_plank_tier2",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_area_ratio": 1.5930950746977774,
+      "black_iou_with_base": 0.603479793693282,
+      "tile_bbox": [
+        22,
+        20,
+        233,
+        232
+      ],
+      "foot_delta": 0.0,
+      "edge_pixels": 0
+    },
+    {
+      "id": "bridge_troll_queue_plank_tier3",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_area_ratio": 1.9065617906350631,
+      "black_iou_with_base": 0.5134830534099343,
+      "tile_bbox": [
+        14,
+        8,
+        241,
+        232
+      ],
+      "foot_delta": 0.0,
+      "edge_pixels": 0
+    },
+    {
+      "id": "bridge_troll_shelter_plank_tier2",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_area_ratio": 1.7636593992503826,
+      "black_iou_with_base": 0.5534718100890208,
+      "tile_bbox": [
+        12,
+        38,
+        244,
+        232
+      ],
+      "foot_delta": 0.0,
+      "edge_pixels": 0
+    },
+    {
+      "id": "bridge_troll_shelter_plank_tier3",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_area_ratio": 2.0100828802196062,
+      "black_iou_with_base": 0.4935303054114935,
+      "tile_bbox": [
+        12,
+        11,
+        244,
+        232
+      ],
+      "foot_delta": 0.0,
+      "edge_pixels": 0
+    }
+  ],
+  "visual_review": "PASS_FOR_CONCEPT_PRESENTATION",
+  "runtime_connection": false,
+  "full_review": "NOT_REQUESTED",
+  "user_approval": false
+}

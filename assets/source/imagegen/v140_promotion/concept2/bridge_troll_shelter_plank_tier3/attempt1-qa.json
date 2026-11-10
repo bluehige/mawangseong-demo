@@ -1,0 +1,66 @@
+{
+  "source": "assets/source/imagegen/v140_promotion/concept2/bridge_troll_shelter_plank_tier3/attempt1.png",
+  "sha256": "b8f2c9674e6463c46007f88464f90006a54e19ec53af6771e3769507070dfdb0",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.276820076870442,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/concept2/bridge_troll_shelter_plank_tier3/assembled/attempt1-cell.png",
+  "assembly": {
+    "source_bbox": [
+      7,
+      5,
+      1247,
+      1184
+    ],
+    "common_scale": 0.1870967741935484,
+    "destination": [
+      12,
+      11
+    ],
+    "body_foot_target": 232,
+    "alpha_cleanup_before": 37724,
+    "alpha_cleanup_after": 1058,
+    "post_resize_foot_correction": -1
+  },
+  "tile_bbox": [
+    12,
+    11,
+    244,
+    232
+  ],
+  "opaque_area_ratio": 2.0100828802196062,
+  "inspection": {
+    "frames": [
+      {
+        "slot": "concept",
+        "frame": 0,
+        "cell": 0,
+        "height": 221,
+        "foot_y": 232,
+        "foot_delta": 0.0,
+        "foot_exempt": false,
+        "edge_pixels": 0,
+        "overflow": "NO_EDGE_CONTACT",
+        "border_noise_pixels": 0,
+        "fringe_noise_pixels": 0,
+        "palette_distance": null,
+        "strike_frame": false,
+        "empty": false,
+        "height_spread_percent": 0.0,
+        "height_limit_percent": null,
+        "height_check": "N/A",
+        "foot_check": "PASS"
+      }
+    ],
+    "has_strike_frame": false,
+    "native_alpha": true,
+    "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+    "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+  },
+  "pass_all": true
+}

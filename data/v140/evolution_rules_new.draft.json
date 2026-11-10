@@ -35,11 +35,12 @@
       "신규 원정/지원 규칙: 귀환 판정에서 부상 동료 한 명의 엄호를 우선한다.",
       "실패로 귀환 대기가 생길 때 전투당 1회 대기 1일 감소 초안; 원정 위험 수치·악명 보상률은 바꾸지 않는다."
     ],
-    "appearance_direction": "녹갈색 비늘·긴 주둥이·뿔·초록 망토·횃불을 유지. 뒤로 묶은 짧은 망토 꼬리와 허리의 둥근 귀환 밧줄을 추가. 포인트는 횃불 손잡이의 크림색 매듭.",
+    "appearance_direction": "기준 미달 — 다음 작업에서 재작성",
     "nominal_join_day_draft": 1,
     "unlock_day": 12,
     "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
-    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다.",
+    "appearance_status": "REWRITE_REQUIRED_0183B"
   },
   "kobold_scout_watch_letter": {
     "id": "kobold_scout_watch_letter",
@@ -77,12 +78,13 @@
       "신규 원정/지원 규칙: 복귀 보고에서 다음 침공의 첫 진입 방향을 준비 화면에 1회 표시한다.",
       "단순 위험·보상 증가와 구분하며 기존 정찰 시설 정보와 중복 표시하지 않는다."
     ],
-    "appearance_direction": "녹갈색 비늘·주둥이·초록 망토·횃불 유지. 등 뒤로 높게 보이는 접은 편지통과 어깨의 네모난 우편 가방을 추가. 포인트는 황토색 봉인끈. A의 둥근 밧줄과 구분.",
+    "appearance_direction": "기준 미달 — 다음 작업에서 재작성",
     "required_bond": 25,
     "nominal_join_day_draft": 1,
     "unlock_day": 12,
     "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
-    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다.",
+    "appearance_status": "REWRITE_REQUIRED_0183B"
   },
   "spore_healer_rescue_lantern": {
     "id": "spore_healer_rescue_lantern",
@@ -120,12 +122,13 @@
       "기존 ally_guard의 배치3칸 내 HP70% 미만 최저 아군 선택을 재사용하되 같은 방에서도 호위 이동을 허용한다.",
       "선택 아군의 가까운 빈 위치를 목표로 하며 방어/정화 역할은 적을 향한 쪽, 후퇴 지원은 배치점 쪽을 우선한다. 기존 적 교전·스킬 시전이 이동을 영구 차단하지 않도록 우선순위를 정한다."
     ],
-    "appearance_direction": "붉은 흰점 버섯갓·베이지 몸·올리브 망토·갈색 가방·금빛 등불 지팡이를 유지한다. 갓 뒤에 짧게 묶은 두 갈래 올리브 두건과 몸 옆에 두툼한 왕진 가방을 더한다. 등불은 앞으로 굽은 갈고리형, 포인트는 꿀빛 노랑이다.",
+    "appearance_direction": "빨간 점박이 갓·주조색·얼굴형만 정체성으로 남긴다. 크게 자란 갓 테두리에 여러 포자 등불, 금색 십자 자수의 흰 구급 망토, 큰 약초 배낭과 약병 탄띠, 긴 랜턴 창, 치유 포자 무리로 머리·의상·도구·등·동반 소품을 함께 바꾼다. 자신 있게 달려 나가는 구조대장. 흰색·금색 보조색, 위로 자라는 실루엣.",
     "required_bond": 25,
     "nominal_join_day_draft": 7,
     "unlock_day": 12,
     "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
-    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다.",
+    "appearance_status": "CONCEPT_SELECTION_PENDING_0183B"
   },
   "spore_healer_shelter_cap": {
     "id": "spore_healer_shelter_cap",
@@ -163,11 +166,12 @@
       "기본 AI를 유지하되 스킬 대기 중 적 추격 대신 배치점 복귀를 우선한다.",
       "같은 방의 부상 또는 약화 아군이 있을 때만 기존 정화 개화를 사용한다."
     ],
-    "appearance_direction": "붉은 흰점 버섯갓·베이지 몸·올리브 망토·갈색 가방·금빛 등불 지팡이를 유지한다. 갓 양옆을 낮고 넓게 편 우산 실루엣과 종아리까지 내려오는 둥근 올리브 망토를 더한다. 등불은 몸 가까이 든 둥근 고리형, 포인트는 갓 아래 크림색 물결 테두리다.",
+    "appearance_direction": "빨간 점박이 갓·주조색·얼굴형만 정체성으로 남긴다. 갓은 두 배로 펼친 성소 지붕, 아래는 빛나는 포자 비 커튼, 위는 작은 버섯 탑·이끼 정원·등불이다. 몸은 긴 청록 사제 로브, 도구는 뿌리 달린 큰 종으로 교체한다. 청록·연두 발광, 옆으로 넓고 듬직한 성소 실루엣.",
     "nominal_join_day_draft": 7,
     "unlock_day": 12,
     "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
-    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다.",
+    "appearance_status": "CONCEPT_SELECTION_PENDING_0183B"
   },
   "stone_sentinel_family_pillar": {
     "id": "stone_sentinel_family_pillar",
@@ -205,12 +209,13 @@
       "기존 ally_guard의 배치3칸 내 HP70% 미만 최저 아군 선택을 재사용하되 같은 방에서도 호위 이동을 허용한다.",
       "선택 아군의 가까운 빈 위치를 목표로 하며 방어/정화 역할은 적을 향한 쪽, 후퇴 지원은 배치점 쪽을 우선한다. 기존 적 교전·스킬 시전이 이동을 영구 차단하지 않도록 우선순위를 정한다."
     ],
-    "appearance_direction": "차콜 바위·두 뿔·접힌 돌날개·호박눈 유지. 양어깨를 낮고 넓게 편 받침돌 실루엣과 가슴의 작은 집 모양 석각. 포인트는 기존 호박빛 균열.",
+    "appearance_direction": "기준 미달 — 다음 작업에서 재작성",
     "required_bond": 25,
     "nominal_join_day_draft": 9,
     "unlock_day": 13,
     "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
-    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다.",
+    "appearance_status": "REWRITE_REQUIRED_0183B"
   },
   "stone_sentinel_last_pebble": {
     "id": "stone_sentinel_last_pebble",
@@ -245,11 +250,12 @@
     "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
     "needs_new_ai": false,
     "minimal_ai_rules": [],
-    "appearance_direction": "차콜 바위·두 뿔·날개·호박눈 유지. 한쪽 앞팔만 굵은 둥근 마침표 주먹과 위로 모은 짧은 어깨석. 포인트는 주먹의 호박 균열. A의 넓은 받침돌과 구분.",
+    "appearance_direction": "기준 미달 — 다음 작업에서 재작성",
     "nominal_join_day_draft": 9,
     "unlock_day": 13,
     "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
-    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다.",
+    "appearance_status": "REWRITE_REQUIRED_0183B"
   },
   "war_drummer_first_aid_beat": {
     "id": "war_drummer_first_aid_beat",
@@ -287,12 +293,13 @@
       "기존 ally_guard의 배치3칸 내 HP70% 미만 최저 아군 선택을 재사용하되 같은 방에서도 호위 이동을 허용한다.",
       "선택 아군의 가까운 빈 위치를 목표로 하며 방어/정화 역할은 적을 향한 쪽, 후퇴 지원은 배치점 쪽을 우선한다. 기존 적 교전·스킬 시전이 이동을 영구 차단하지 않도록 우선순위를 정한다."
     ],
-    "appearance_direction": "해골 얼굴·붉은 터번과 긴 목도리·금빛 배북·북채 둘 유지. 옆으로 묶은 짧은 터번 매듭과 둥근 구급 북주머니. 포인트는 주머니의 크림색 박음질.",
+    "appearance_direction": "기준 미달 — 다음 작업에서 재작성",
     "required_bond": 25,
     "nominal_join_day_draft": 12,
     "unlock_day": 16,
     "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
-    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다.",
+    "appearance_status": "REWRITE_REQUIRED_0183B"
   },
   "war_drummer_vault_cheer": {
     "id": "war_drummer_vault_cheer",
@@ -327,11 +334,12 @@
     "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
     "needs_new_ai": false,
     "minimal_ai_rules": [],
-    "appearance_direction": "해골·붉은 터번·배북·북채 둘 유지. 짧고 높은 깃 장식과 각진 금고 문양 북테를 추가. 포인트는 낡은 금빛 북테. A의 둥근 가방과 구분.",
+    "appearance_direction": "기준 미달 — 다음 작업에서 재작성",
     "nominal_join_day_draft": 12,
     "unlock_day": 16,
     "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
-    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다.",
+    "appearance_status": "REWRITE_REQUIRED_0183B"
   },
   "moon_tracker_tail_star": {
     "id": "moon_tracker_tail_star",
@@ -366,11 +374,12 @@
     "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
     "needs_new_ai": false,
     "minimal_ai_rules": [],
-    "appearance_direction": "짙은 보라 동물 얼굴·큰 귀·남색 후드·초승달·활과 화살통 유지. 뒤로 길게 모인 짧은 두갈래 망토와 가는 초승달 활끝. 포인트는 은보라 매듭.",
+    "appearance_direction": "기준 미달 — 다음 작업에서 재작성",
     "nominal_join_day_draft": 16,
     "unlock_day": 20,
     "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
-    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다.",
+    "appearance_status": "REWRITE_REQUIRED_0183B"
   },
   "moon_tracker_moon_kite": {
     "id": "moon_tracker_moon_kite",
@@ -408,12 +417,13 @@
       "기존 ally_guard의 배치3칸 내 HP70% 미만 최저 아군 선택을 재사용하되 같은 방에서도 호위 이동을 허용한다.",
       "선택 아군의 가까운 빈 위치를 목표로 하며 방어/정화 역할은 적을 향한 쪽, 후퇴 지원은 배치점 쪽을 우선한다. 기존 적 교전·스킬 시전이 이동을 영구 차단하지 않도록 우선순위를 정한다."
     ],
-    "appearance_direction": "짙은 보라 얼굴·큰 귀·남색 후드·초승달·활 유지. 낮고 넓은 연 모양 반망토와 활 중앙의 크림 초승달 덮개. 포인트는 은보라 테두리. 활을 방패로 교체하지 않는다.",
+    "appearance_direction": "기준 미달 — 다음 작업에서 재작성",
     "required_bond": 25,
     "nominal_join_day_draft": 16,
     "unlock_day": 20,
     "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
-    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다.",
+    "appearance_status": "REWRITE_REQUIRED_0183B"
   },
   "mimic_porter_safe_crate": {
     "id": "mimic_porter_safe_crate",
@@ -451,11 +461,12 @@
       "기존 기본 방어 AI에 안전 배치점 고정을 추가한다.",
       "부상 아군 회수 스킬 대기 중에는 적을 따라 배치점에서 이탈하지 않는다."
     ],
-    "appearance_direction": "황갈색 나무상자·황금 모서리·흰 이빨·빨간 혀·짧은 발 유지. 옆으로 넓게 접힌 짐 받침과 둥근 크림 완충천을 추가. 포인트는 황금 버클.",
+    "appearance_direction": "기준 미달 — 다음 작업에서 재작성",
     "nominal_join_day_draft": 17,
     "unlock_day": 21,
     "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
-    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다.",
+    "appearance_status": "REWRITE_REQUIRED_0183B"
   },
   "mimic_porter_welcome_crate": {
     "id": "mimic_porter_welcome_crate",
@@ -493,12 +504,13 @@
       "기존 ally_guard의 배치3칸 내 HP70% 미만 최저 아군 선택을 재사용하되 같은 방에서도 호위 이동을 허용한다.",
       "선택 아군의 가까운 빈 위치를 목표로 하며 방어/정화 역할은 적을 향한 쪽, 후퇴 지원은 배치점 쪽을 우선한다. 기존 적 교전·스킬 시전이 이동을 영구 차단하지 않도록 우선순위를 정한다."
     ],
-    "appearance_direction": "황갈색 상자·황금 모서리·이빨·혀·짧은 발 유지. 뒤로 높게 올라온 굵은 운반 멜빵과 뚜껑 위 접은 갈색 담요. 포인트는 크림 끈. A의 넓은 받침과 구분.",
+    "appearance_direction": "기준 미달 — 다음 작업에서 재작성",
     "required_bond": 25,
     "nominal_join_day_draft": 17,
     "unlock_day": 21,
     "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
-    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다.",
+    "appearance_status": "REWRITE_REQUIRED_0183B"
   },
   "rat_union_cheese_checkpoint": {
     "id": "rat_union_cheese_checkpoint",
@@ -536,11 +548,12 @@
       "우르르의 최근접 대상 선택을 사거리 내 도둑 우선으로 맞추고 도둑이 없으면 기존 최근접 적을 고른다.",
       "이동은 기존 thief_hunter를 재사용하며 배치3칸 제한을 유지한다."
     ],
-    "appearance_direction": "회색 쥐 셋·분홍 귀와 꼬리·빨간 머리띠·치즈 팻말 유지. 세 마리를 가로로 낮게 모으고 팻말을 넓은 검문 가로대로. 포인트는 치즈 노랑.",
+    "appearance_direction": "기준 미달 — 다음 작업에서 재작성",
     "nominal_join_day_draft": 4,
     "unlock_day": 12,
     "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
-    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다.",
+    "appearance_status": "REWRITE_REQUIRED_0183B"
   },
   "rat_union_family_escort": {
     "id": "rat_union_family_escort",
@@ -578,12 +591,13 @@
       "기존 ally_guard의 배치3칸 내 HP70% 미만 최저 아군 선택을 재사용하되 같은 방에서도 호위 이동을 허용한다.",
       "선택 아군의 가까운 빈 위치를 목표로 하며 방어/정화 역할은 적을 향한 쪽, 후퇴 지원은 배치점 쪽을 우선한다. 기존 적 교전·스킬 시전이 이동을 영구 차단하지 않도록 우선순위를 정한다."
     ],
-    "appearance_direction": "회색 쥐 셋·빨간 머리띠·치즈 팻말 유지. 세 마리를 높은 삼각형으로 밀착하고 짧은 빨간 공동 어깨천. 포인트는 중앙 작은 치즈 방패모양 팻말. 쥐 수를 바꾸지 않는다.",
+    "appearance_direction": "기준 미달 — 다음 작업에서 재작성",
     "required_bond": 25,
     "nominal_join_day_draft": 4,
     "unlock_day": 12,
     "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
-    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다.",
+    "appearance_status": "REWRITE_REQUIRED_0183B"
   },
   "crumpled_map_retreat_sketch": {
     "id": "crumpled_map_retreat_sketch",
@@ -621,12 +635,13 @@
       "기존 ally_guard의 배치3칸 내 HP70% 미만 최저 아군 선택을 재사용하되 같은 방에서도 호위 이동을 허용한다.",
       "선택 아군의 가까운 빈 위치를 목표로 하며 방어/정화 역할은 적을 향한 쪽, 후퇴 지원은 배치점 쪽을 우선한다. 기존 적 교전·스킬 시전이 이동을 영구 차단하지 않도록 우선순위를 정한다."
     ],
-    "appearance_direction": "황금 양피지·말린 끝·붉은 지도표식·작은 종이 얼굴 유지. 낮고 넓게 접힌 양쪽 종이 날개와 붉은 귀환 화살표 접힘. 포인트는 기존 붉은 잉크.",
+    "appearance_direction": "기준 미달 — 다음 작업에서 재작성",
     "required_bond": 25,
     "nominal_join_day_draft": 5,
     "unlock_day": 12,
     "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
-    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다.",
+    "appearance_status": "REWRITE_REQUIRED_0183B"
   },
   "crumpled_map_shift_schedule": {
     "id": "crumpled_map_shift_schedule",
@@ -664,11 +679,12 @@
       "기본 배치점에 머물며 사거리 내 아군 중 현재 교전 대상이 없고 배치점으로 복귀 중인 아군을 확인한다.",
       "조건 대상이 한 명 이상 있을 때만 지도 펼치기 사용. 새 스킬이나 전장 전체 이동 명령은 추가하지 않는다."
     ],
-    "appearance_direction": "양피지·말린 끝·종이 얼굴·붉은 표식 유지. 세로로 높게 두 번 접은 병풍 실루엣과 작은 접힌 시간표 탭. 포인트는 붉은 사각 도장. 다리나 인간 몸을 추가하지 않는다.",
+    "appearance_direction": "기준 미달 — 다음 작업에서 재작성",
     "nominal_join_day_draft": 5,
     "unlock_day": 12,
     "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
-    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다.",
+    "appearance_status": "REWRITE_REQUIRED_0183B"
   },
   "river_frog_cheese_fisher": {
     "id": "river_frog_cheese_fisher",
@@ -706,11 +722,12 @@
       "혀 낚시의 물가/다리 후보 조건은 유지하고 그 후보 중 도둑을 먼저 고른다.",
       "이동은 기존 thief_hunter를 재사용하며 배치3칸 제한을 유지한다."
     ],
-    "appearance_direction": "청록 개구리·졸린 큰 얼굴·크림 배·수련잎 모자·젖은 청원서 유지. 한쪽으로 짧게 접힌 수련잎 챙과 허리의 작은 둥근 종이통. 포인트는 기존 금빛 장식.",
+    "appearance_direction": "기준 미달 — 다음 작업에서 재작성",
     "nominal_join_day_draft": 6,
     "unlock_day": 12,
     "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
-    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다.",
+    "appearance_status": "REWRITE_REQUIRED_0183B"
   },
   "river_frog_family_puddle": {
     "id": "river_frog_family_puddle",
@@ -748,12 +765,13 @@
       "기존 ally_guard의 배치3칸 내 HP70% 미만 최저 아군 선택을 재사용하되 같은 방에서도 호위 이동을 허용한다.",
       "선택 아군의 가까운 빈 위치를 목표로 하며 방어/정화 역할은 적을 향한 쪽, 후퇴 지원은 배치점 쪽을 우선한다. 기존 적 교전·스킬 시전이 이동을 영구 차단하지 않도록 우선순위를 정한다."
     ],
-    "appearance_direction": "청록 개구리·졸린 눈·크림 배·청원서 유지. 양옆으로 낮고 둥글게 편 수련잎 모자와 어깨의 작은 잎 매듭. 포인트는 크림색 잎맥. A의 비대칭 챙과 구분.",
+    "appearance_direction": "기준 미달 — 다음 작업에서 재작성",
     "required_bond": 25,
     "nominal_join_day_draft": 6,
     "unlock_day": 12,
     "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
-    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다.",
+    "appearance_status": "REWRITE_REQUIRED_0183B"
   },
   "glue_snail_home_sign": {
     "id": "glue_snail_home_sign",
@@ -791,12 +809,13 @@
       "기존 ally_guard의 배치3칸 내 HP70% 미만 최저 아군 선택을 재사용하되 같은 방에서도 호위 이동을 허용한다.",
       "점액 자국은 기존 입구 쪽 길칸 대신 보호 아군과 배치점 사이의 가장 가까운 유효 길칸에 놓는다. 후보가 없으면 기존 길칸 규칙으로 돌아간다."
     ],
-    "appearance_direction": "연보라 달팽이·처진 더듬이·금빛 집껍질·작은 창과 굴뚝 유지. 집껍질 옆 낮고 넓은 지붕 챙과 붙어 있는 짧은 귀가 표찰. 포인트는 보라 테두리.",
+    "appearance_direction": "기준 미달 — 다음 작업에서 재작성",
     "required_bond": 25,
     "nominal_join_day_draft": 8,
     "unlock_day": 12,
     "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
-    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다.",
+    "appearance_status": "REWRITE_REQUIRED_0183B"
   },
   "glue_snail_backdoor_keeper": {
     "id": "glue_snail_backdoor_keeper",
@@ -831,11 +850,12 @@
     "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
     "needs_new_ai": false,
     "minimal_ai_rules": [],
-    "appearance_direction": "연보라 몸·집모양 황금 나선껍질·창·굴뚝 유지. 껍질 정면에 높고 둥근 문틀과 작은 문빗장 소품. 포인트는 보라 문틀. 무기나 사람 팔은 추가하지 않는다.",
+    "appearance_direction": "기준 미달 — 다음 작업에서 재작성",
     "nominal_join_day_draft": 8,
     "unlock_day": 12,
     "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
-    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다.",
+    "appearance_status": "REWRITE_REQUIRED_0183B"
   },
   "under_bed_shadow_heel_whisper": {
     "id": "under_bed_shadow_heel_whisper",
@@ -873,11 +893,12 @@
       "까꿍의 최근접 대상 선택을 사거리 내 최저 HP 비율 적 우선으로 맞춘다.",
       "이동은 기존 wounded_hunter를 재사용하며 배치3칸 제한을 유지한다."
     ],
-    "appearance_direction": "짙은 보라 그림자·자주빛 눈·해진 흰 이불 유지. 뒤로 좁게 길어진 천꼬리와 짧은 한쪽 매듭. 포인트는 기존 보라 눈. 얼굴이나 해골을 넣지 않는다.",
+    "appearance_direction": "기준 미달 — 다음 작업에서 재작성",
     "nominal_join_day_draft": 10,
     "unlock_day": 14,
     "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
-    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다.",
+    "appearance_status": "REWRITE_REQUIRED_0183B"
   },
   "under_bed_shadow_family_blanket": {
     "id": "under_bed_shadow_family_blanket",
@@ -915,12 +936,13 @@
       "기존 ally_guard의 배치3칸 내 HP70% 미만 최저 아군 선택을 재사용하되 같은 방에서도 호위 이동을 허용한다.",
       "보호 아군을 쫓는 사거리 내 적이 있으면 기존 까꿍을 우선 사용해 공포로 추격을 끊는다. 이불 속으로는 자신의 재기습 준비이며 아군 보호막이 아니다."
     ],
-    "appearance_direction": "그림자·보라 눈·흰 이불 유지. 양옆이 낮고 넓은 덮개와 앞쪽의 둥근 이중 이불자락. 포인트는 크림 천에 작은 보라 박음질. A의 좁은 꼬리와 구분.",
+    "appearance_direction": "기준 미달 — 다음 작업에서 재작성",
     "required_bond": 25,
     "nominal_join_day_draft": 10,
     "unlock_day": 14,
     "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
-    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다.",
+    "appearance_status": "REWRITE_REQUIRED_0183B"
   },
   "bridge_troll_queue_plank": {
     "id": "bridge_troll_queue_plank",
@@ -958,11 +980,12 @@
       "배치 범위 3칸 안 후보 지점 중 기존 통행금지 반경에 들어오는 적이 가장 많은 지점을 우선한다.",
       "적이 없으면 배치점으로 복귀하고, 방/진입금지 경계는 기존 규칙을 유지한다."
     ],
-    "appearance_direction": "청회색 돌 피부·처진 귀·작은 엄니·이끼 머리·갈색 앞치마와 목수건·맨발을 유지한다. 통행 판자를 가로로 넓힌 이중 가로대와 양쪽의 짧은 밧줄 고리를 더한다. 어깨는 낮고 넓은 실루엣, 포인트는 낡은 황토색 판자 끝이다.",
+    "appearance_direction": "푸른 돌 피부·이끼 머리·순한 얼굴형만 정체성으로 남긴다. 통행 판자는 쇠로 보강한 거대한 성문 문짝, 어깨는 다리 난간 돌기둥 견갑, 머리는 다리 아치 돌 왕관, 허리는 통행 종과 쇠사슬로 바꾼다. 문짝의 주황 룬이 빛나고 당당히 버티는 위로 큰 관문지기.",
     "nominal_join_day_draft": 13,
     "unlock_day": 17,
     "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
-    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다.",
+    "appearance_status": "CONCEPT_SELECTION_PENDING_0183B"
   },
   "bridge_troll_shelter_plank": {
     "id": "bridge_troll_shelter_plank",
@@ -1000,12 +1023,13 @@
       "기존 ally_guard의 배치3칸 내 HP70% 미만 최저 아군 선택을 재사용하되 같은 방에서도 호위 이동을 허용한다.",
       "선택 아군의 가까운 빈 위치를 목표로 하며 방어/정화 역할은 적을 향한 쪽, 후퇴 지원은 배치점 쪽을 우선한다. 기존 적 교전·스킬 시전이 이동을 영구 차단하지 않도록 우선순위를 정한다."
     ],
-    "appearance_direction": "청회색 돌 피부·처진 귀·작은 엄니·이끼 머리·갈색 앞치마와 목수건·맨발을 유지한다. 통행 판자를 세로로 세운 둥근 등받이형 나무 방패와 한쪽 어깨의 접힌 이끼 천을 더한다. 높고 한쪽으로 치우친 실루엣, 포인트는 방패의 크림색 둥근 나무못이다.",
+    "appearance_direction": "푸른 돌 피부·이끼 머리·순한 얼굴형만 정체성으로 남긴다. 양팔에 다리 아치 모양 탑방패 두 개, 등과 몸에 이끼 꽃·발광 수정, 목수건은 긴 붉은 망토로 바꾼다. 뒤에 동료를 숨길 넓은 등, 푸른 수정 발광, 옆으로 큰 수호 석상.",
     "required_bond": 25,
     "nominal_join_day_draft": 13,
     "unlock_day": 17,
     "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
-    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다.",
+    "appearance_status": "CONCEPT_SELECTION_PENDING_0183B"
   },
   "candle_wisp_chasing_flame": {
     "id": "candle_wisp_chasing_flame",
@@ -1043,11 +1067,12 @@
       "촛농 뚝뚝의 최근접 대상 선택을 사거리 내 도둑 우선으로 맞추고 도둑이 없으면 기존 최근접 적을 고른다.",
       "이동은 기존 thief_hunter를 재사용하며 배치3칸 제한을 유지한다."
     ],
-    "appearance_direction": "크림 촛농몸·늘어진 얼굴·주황 심지 불꽃·촛농 발 유지. 뒤로 좁게 기운 불꽃과 짧은 앞쪽 촛농 챙. 포인트는 기존 주황. 분리된 불티나 무기는 금지.",
+    "appearance_direction": "기준 미달 — 다음 작업에서 재작성",
     "nominal_join_day_draft": 15,
     "unlock_day": 19,
     "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
-    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다.",
+    "appearance_status": "REWRITE_REQUIRED_0183B"
   },
   "candle_wisp_night_lantern": {
     "id": "candle_wisp_night_lantern",
@@ -1085,12 +1110,13 @@
       "기존 ally_guard의 배치3칸 내 HP70% 미만 최저 아군 선택을 재사용하되 같은 방에서도 호위 이동을 허용한다.",
       "선택 아군의 가까운 빈 위치를 목표로 하며 방어/정화 역할은 적을 향한 쪽, 후퇴 지원은 배치점 쪽을 우선한다. 기존 적 교전·스킬 시전이 이동을 영구 차단하지 않도록 우선순위를 정한다."
     ],
-    "appearance_direction": "크림 촛농·늘어진 얼굴·주황 불꽃 유지. 양옆이 넓고 낮은 촛농 받침과 위로 곧게 선 짧은 심지 불꽃. 포인트는 크림색 두꺼운 물결 테두리. A의 뒤로 기운 불꽃과 구분.",
+    "appearance_direction": "기준 미달 — 다음 작업에서 재작성",
     "required_bond": 25,
     "nominal_join_day_draft": 15,
     "unlock_day": 19,
     "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
-    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다.",
+    "appearance_status": "REWRITE_REQUIRED_0183B"
   },
   "curse_doll_last_knot": {
     "id": "curse_doll_last_knot",
@@ -1128,11 +1154,12 @@
       "기존 약한 적 우선 이동은 재사용한다.",
       "바느질 저주 시전 대상만 기존 보스 우선 대신 사거리 내 최저 HP 비율 적 우선으로 바꾼다. 동률이면 기존 보스 우선."
     ],
-    "appearance_direction": "베이지 헝겊몸·자주색 조각 후드·짝짝이 단추눈·천 팔다리 유지. 머리 한쪽의 높은 짧은 실매듭과 몸에 닿은 작은 바늘꽂이. 포인트는 기존 자주색 실.",
+    "appearance_direction": "기준 미달 — 다음 작업에서 재작성",
     "nominal_join_day_draft": 18,
     "unlock_day": 22,
     "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
-    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다.",
+    "appearance_status": "REWRITE_REQUIRED_0183B"
   },
   "curse_doll_neighbor_seat": {
     "id": "curse_doll_neighbor_seat",
@@ -1170,12 +1197,13 @@
       "기존 ally_guard의 배치3칸 내 HP70% 미만 최저 아군 선택을 재사용하되 같은 방에서도 호위 이동을 허용한다.",
       "선택 아군의 가까운 빈 위치를 목표로 하며 방어/정화 역할은 적을 향한 쪽, 후퇴 지원은 배치점 쪽을 우선한다. 기존 적 교전·스킬 시전이 이동을 영구 차단하지 않도록 우선순위를 정한다."
     ],
-    "appearance_direction": "베이지 헝겊·자주 후드·짝짝이 단추눈·바느질 유지. 양옆으로 둥글게 덧댄 작은 누빔 어깨천과 가슴의 크림색 주머니. 포인트는 굵은 자주 박음질. A의 위로 선 실매듭과 구분.",
+    "appearance_direction": "기준 미달 — 다음 작업에서 재작성",
     "required_bond": 25,
     "nominal_join_day_draft": 18,
     "unlock_day": 22,
     "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
-    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다.",
+    "appearance_status": "REWRITE_REQUIRED_0183B"
   },
   "mole_digger_repair_route": {
     "id": "mole_digger_repair_route",
@@ -1213,11 +1241,12 @@
       "기존 굴 이동 후보 중 피해받는 시설과 가까운 빈 수비점을 먼저 고른다.",
       "후보가 없으면 기존 굴 목적지 규칙으로 돌아가고, 진입금지/도착 겹침 검사를 유지한다."
     ],
-    "appearance_direction": "갈색 두더지·노란 안전모와 램프·검은 고글·큰 은색 굴착발톱·작업복 유지. 한쪽 옆으로 넓은 접힌 보수천과 둥근 공구주머니. 포인트는 안전모 황금색.",
+    "appearance_direction": "기준 미달 — 다음 작업에서 재작성",
     "nominal_join_day_draft": 20,
     "unlock_day": 24,
     "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
-    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다.",
+    "appearance_status": "REWRITE_REQUIRED_0183B"
   },
   "mole_digger_empty_post": {
     "id": "mole_digger_empty_post",
@@ -1255,12 +1284,13 @@
       "기존 같은/다음 방어선 후보 중 살아 있는 아군 수가 가장 적은 차선의 빈 수비점을 먼저 고른다.",
       "동률이면 현재 적 접근이 가까운 차선, 없으면 기존 목적지로 결정한다."
     ],
-    "appearance_direction": "갈색 두더지·노란 안전모·램프·고글·은 발톱 유지. 위로 짧고 네모난 당번 표찰과 세로로 접은 작업 앞치마. 포인트는 크림 표찰 테두리. 곡괭이 추가 금지.",
+    "appearance_direction": "기준 미달 — 다음 작업에서 재작성",
     "required_bond": 25,
     "nominal_join_day_draft": 20,
     "unlock_day": 24,
     "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
-    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다.",
+    "appearance_status": "REWRITE_REQUIRED_0183B"
   },
   "hollow_armor_family_knight": {
     "id": "hollow_armor_family_knight",
@@ -1298,12 +1328,13 @@
       "기존 ally_guard의 배치3칸 내 HP70% 미만 최저 아군 선택을 재사용하되 같은 방에서도 호위 이동을 허용한다.",
       "선택 아군의 가까운 빈 위치를 목표로 하며 방어/정화 역할은 적을 향한 쪽, 후퇴 지원은 배치점 쪽을 우선한다. 기존 적 교전·스킬 시전이 이동을 영구 차단하지 않도록 우선순위를 정한다."
     ],
-    "appearance_direction": "빈 은회색 철갑옷·검은 투구속·작은 빛눈·붉은 깃과 해진 망토·짧은 금속무기 유지. 낮고 넓은 한쪽 누빔 어깨판과 둥근 붉은 반망토. 포인트는 기존 붉은 천.",
+    "appearance_direction": "기준 미달 — 다음 작업에서 재작성",
     "required_bond": 25,
     "nominal_join_day_draft": 25,
     "unlock_day": 29,
     "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
-    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다.",
+    "appearance_status": "REWRITE_REQUIRED_0183B"
   },
   "hollow_armor_last_duelist": {
     "id": "hollow_armor_last_duelist",
@@ -1338,10 +1369,11 @@
     "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
     "needs_new_ai": false,
     "minimal_ai_rules": [],
-    "appearance_direction": "빈 은회색 갑옷·검은 투구속·붉은 깃·짧은 무기 유지. 위로 모은 가느다란 붉은 깃과 세로로 긴 작은 흉갑 덧판. 포인트는 가죽 갈색 고정끈. A의 넓은 어깨와 구분.",
+    "appearance_direction": "기준 미달 — 다음 작업에서 재작성",
     "nominal_join_day_draft": 25,
     "unlock_day": 29,
     "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
-    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다.",
+    "appearance_status": "REWRITE_REQUIRED_0183B"
   }
 }

@@ -1,0 +1,573 @@
+[
+  {
+    "asset": "spore_healer_rescue_lantern",
+    "tier": 2,
+    "attempt": 1,
+    "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-9a956135-cc95-4fb9-8fd0-a57272653ae0.png",
+    "source": "assets/source/imagegen/v140_promotion/concept2/spore_healer_rescue_lantern_tier2/attempt1.png",
+    "sha256": "03c57a2ab577a4e1167f24eb4c21b1568eceaae0a500825dab33f48ef4ea70dd",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_fraction": 0.376705229072391,
+    "failures": [],
+    "assembled": "assets/source/imagegen/v140_promotion/concept2/spore_healer_rescue_lantern_tier2/assembled/attempt1-cell.png",
+    "assembly": {
+      "source_bbox": [
+        8,
+        49,
+        1245,
+        1213
+      ],
+      "common_scale": 0.15649183147033535,
+      "destination": [
+        31,
+        50
+      ],
+      "body_foot_target": 232,
+      "alpha_cleanup_before": 102886,
+      "alpha_cleanup_after": 1278
+    },
+    "tile_bbox": [
+      31,
+      50,
+      225,
+      232
+    ],
+    "opaque_area_ratio": 1.2596976871243855,
+    "inspection": {
+      "frames": [
+        {
+          "slot": "concept",
+          "frame": 0,
+          "cell": 0,
+          "height": 182,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": null,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.0,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+    },
+    "pass_all": true
+  },
+  {
+    "asset": "spore_healer_shelter_cap",
+    "tier": 2,
+    "attempt": 1,
+    "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-19f9c7e3-c9b1-4e9f-8416-0036eccff9d4.png",
+    "source": "assets/source/imagegen/v140_promotion/concept2/spore_healer_shelter_cap_tier2/attempt1.png",
+    "sha256": "60e6b1275f335efff694c73094481052eb81a5dcd54c340be4f94d75bc0ad432",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_fraction": 0.39919848192323637,
+    "failures": [],
+    "assembled": "assets/source/imagegen/v140_promotion/concept2/spore_healer_shelter_cap_tier2/assembled/attempt1-cell.png",
+    "assembly": {
+      "source_bbox": [
+        32,
+        41,
+        1189,
+        1162
+      ],
+      "common_scale": 0.1623550401427297,
+      "destination": [
+        34,
+        50
+      ],
+      "body_foot_target": 232,
+      "alpha_cleanup_before": 59018,
+      "alpha_cleanup_after": 1054
+    },
+    "tile_bbox": [
+      34,
+      50,
+      222,
+      232
+    ],
+    "opaque_area_ratio": 1.373095368178231,
+    "inspection": {
+      "frames": [
+        {
+          "slot": "concept",
+          "frame": 0,
+          "cell": 0,
+          "height": 182,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": null,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.0,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+    },
+    "pass_all": true
+  },
+  {
+    "asset": "bridge_troll_queue_plank",
+    "tier": 2,
+    "attempt": 1,
+    "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-dce1701f-029d-45cc-8222-0868bf9433b4.png",
+    "source": "assets/source/imagegen/v140_promotion/concept2/bridge_troll_queue_plank_tier2/attempt1.png",
+    "sha256": "8065c3f5283d32b2e7fe84702eeda59fafb78ed6ca2a45fc986ca993e58625fd",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_fraction": 0.3199967440712845,
+    "failures": [],
+    "assembled": "assets/source/imagegen/v140_promotion/concept2/bridge_troll_queue_plank_tier2/assembled/attempt1-cell.png",
+    "assembly": {
+      "source_bbox": [
+        15,
+        15,
+        1223,
+        1230
+      ],
+      "common_scale": 0.17462932454695224,
+      "destination": [
+        22,
+        20
+      ],
+      "body_foot_target": 232,
+      "alpha_cleanup_before": 49672,
+      "alpha_cleanup_after": 1047
+    },
+    "tile_bbox": [
+      22,
+      20,
+      233,
+      232
+    ],
+    "opaque_area_ratio": 1.5930950746977774,
+    "inspection": {
+      "frames": [
+        {
+          "slot": "concept",
+          "frame": 0,
+          "cell": 0,
+          "height": 212,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": null,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.0,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+    },
+    "pass_all": true
+  },
+  {
+    "asset": "bridge_troll_shelter_plank",
+    "tier": 2,
+    "attempt": 1,
+    "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-dc8620f8-be1b-402f-8488-8e6fa100316c.png",
+    "source": "assets/source/imagegen/v140_promotion/concept2/bridge_troll_shelter_plank_tier2/attempt1.png",
+    "sha256": "34b53594e07497359aae7d50e76978f800c7cd715b2769f64e23885ec6485a62",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_fraction": 0.35522754617441094,
+    "failures": [],
+    "assembled": "assets/source/imagegen/v140_promotion/concept2/bridge_troll_shelter_plank_tier2/assembled/attempt1-cell.png",
+    "assembly": {
+      "source_bbox": [
+        16,
+        121,
+        1238,
+        1142
+      ],
+      "common_scale": 0.18985270049099837,
+      "destination": [
+        12,
+        38
+      ],
+      "body_foot_target": 232,
+      "alpha_cleanup_before": 65022,
+      "alpha_cleanup_after": 1116
+    },
+    "tile_bbox": [
+      12,
+      38,
+      244,
+      232
+    ],
+    "opaque_area_ratio": 1.7636593992503826,
+    "inspection": {
+      "frames": [
+        {
+          "slot": "concept",
+          "frame": 0,
+          "cell": 0,
+          "height": 194,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": null,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.0,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+    },
+    "pass_all": true
+  },
+  {
+    "asset": "spore_healer_rescue_lantern",
+    "tier": 3,
+    "attempt": 1,
+    "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-5d5c08cf-1aef-45de-b0ed-0b0c05a06394.png",
+    "source": "assets/source/imagegen/v140_promotion/concept2/spore_healer_rescue_lantern_tier3/attempt1.png",
+    "sha256": "56fd5a28d6654e09b90dfbd636b13ef87133d3a715f6a27b9ef9d5e6d3b7ea9f",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_fraction": 0.2324917520712031,
+    "failures": [
+      "Source touches image boundary"
+    ],
+    "pass_all": false
+  },
+  {
+    "asset": "spore_healer_shelter_cap",
+    "tier": 3,
+    "attempt": 1,
+    "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-4da80ffe-0409-4951-bb1c-f2aa484ddce7.png",
+    "source": "assets/source/imagegen/v140_promotion/concept2/spore_healer_shelter_cap_tier3/attempt1.png",
+    "sha256": "9de83b5e91690f7473341568472e6a9a67aaac0eb7c8a404447b04628f90709c",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_fraction": 0.27073746785406316,
+    "failures": [],
+    "assembled": "assets/source/imagegen/v140_promotion/concept2/spore_healer_shelter_cap_tier3/assembled/attempt1-cell.png",
+    "assembly": {
+      "source_bbox": [
+        4,
+        5,
+        1252,
+        1233
+      ],
+      "common_scale": 0.16123778501628663,
+      "destination": [
+        27,
+        34
+      ],
+      "body_foot_target": 232,
+      "alpha_cleanup_before": 52152,
+      "alpha_cleanup_after": 1210
+    },
+    "tile_bbox": [
+      27,
+      34,
+      228,
+      232
+    ],
+    "opaque_area_ratio": 1.6980513567656164,
+    "inspection": {
+      "frames": [
+        {
+          "slot": "concept",
+          "frame": 0,
+          "cell": 0,
+          "height": 198,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": null,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.0,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+    },
+    "pass_all": true
+  },
+  {
+    "asset": "bridge_troll_queue_plank",
+    "tier": 3,
+    "attempt": 1,
+    "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-cac3f460-7041-46d8-8916-d6af76ed3a31.png",
+    "source": "assets/source/imagegen/v140_promotion/concept2/bridge_troll_queue_plank_tier3/attempt1.png",
+    "sha256": "b5cc20f2c3c4c51ecbb9dca4a1cd2fe1d3184238afb4c327f55713f2129abd98",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_fraction": 0.2634834876083932,
+    "failures": [],
+    "assembled": "assets/source/imagegen/v140_promotion/concept2/bridge_troll_queue_plank_tier3/assembled/attempt1-cell.png",
+    "assembly": {
+      "source_bbox": [
+        3,
+        1,
+        1248,
+        1233
+      ],
+      "common_scale": 0.18196588139723802,
+      "destination": [
+        14,
+        8
+      ],
+      "body_foot_target": 232,
+      "alpha_cleanup_before": 49640,
+      "alpha_cleanup_after": 1340
+    },
+    "tile_bbox": [
+      14,
+      8,
+      241,
+      232
+    ],
+    "opaque_area_ratio": 1.9065617906350631,
+    "inspection": {
+      "frames": [
+        {
+          "slot": "concept",
+          "frame": 0,
+          "cell": 0,
+          "height": 224,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": null,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.0,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+    },
+    "pass_all": true
+  },
+  {
+    "asset": "bridge_troll_shelter_plank",
+    "tier": 3,
+    "attempt": 1,
+    "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-655a875d-1329-4948-b2f8-5f0ff2a418fe.png",
+    "source": "assets/source/imagegen/v140_promotion/concept2/bridge_troll_shelter_plank_tier3/attempt1.png",
+    "sha256": "b8f2c9674e6463c46007f88464f90006a54e19ec53af6771e3769507070dfdb0",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_fraction": 0.276820076870442,
+    "failures": [],
+    "assembled": "assets/source/imagegen/v140_promotion/concept2/bridge_troll_shelter_plank_tier3/assembled/attempt1-cell.png",
+    "assembly": {
+      "source_bbox": [
+        7,
+        5,
+        1247,
+        1184
+      ],
+      "common_scale": 0.1870967741935484,
+      "destination": [
+        12,
+        12
+      ],
+      "body_foot_target": 232,
+      "alpha_cleanup_before": 37724,
+      "alpha_cleanup_after": 1058
+    },
+    "tile_bbox": [
+      12,
+      12,
+      244,
+      233
+    ],
+    "opaque_area_ratio": 2.0100828802196062,
+    "inspection": {
+      "frames": [
+        {
+          "slot": "concept",
+          "frame": 0,
+          "cell": 0,
+          "height": 221,
+          "foot_y": 233,
+          "foot_delta": 1.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": null,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.0,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+    },
+    "pass_all": true
+  },
+  {
+    "asset": "spore_healer_rescue_lantern",
+    "tier": 3,
+    "attempt": 2,
+    "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-2325cbd7-3d85-45ab-9e31-4462da67cd11.png",
+    "source": "assets/source/imagegen/v140_promotion/concept2/spore_healer_rescue_lantern_tier3/attempt2.png",
+    "sha256": "1a36ac6faace84a817b0dd66e00ff2cd21a7fb7028c1bc4b3fb08d4626340bcd",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_fraction": 0.2862056729470479,
+    "failures": [],
+    "assembled": "assets/source/imagegen/v140_promotion/concept2/spore_healer_rescue_lantern_tier3/assembled/attempt2-cell.png",
+    "assembly": {
+      "source_bbox": [
+        10,
+        22,
+        1252,
+        1239
+      ],
+      "common_scale": 0.16282894736842105,
+      "destination": [
+        27,
+        34
+      ],
+      "body_foot_target": 232,
+      "alpha_cleanup_before": 60186,
+      "alpha_cleanup_after": 1559
+    },
+    "tile_bbox": [
+      27,
+      35,
+      228,
+      232
+    ],
+    "opaque_area_ratio": 1.6622958781035635,
+    "inspection": {
+      "frames": [
+        {
+          "slot": "concept",
+          "frame": 0,
+          "cell": 0,
+          "height": 197,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": null,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.0,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+    },
+    "pass_all": true
+  }
+]
