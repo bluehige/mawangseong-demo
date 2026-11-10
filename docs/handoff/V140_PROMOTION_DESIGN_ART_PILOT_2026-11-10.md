@@ -1,6 +1,6 @@
 # 1.4.0 승급 설계·그림 파일럿 / 0183
 
-**STATUS: success. 사용자 확인 대기.** 16종 32형태 설계와 모리·벙벙 4형태의 source 전용 파일럿을 완성했다. 최종 48줄·224프레임과 초상12장이 오프라인 QA를 통과했다. 게임 연결·출시 승인이 아니다.
+**최신 상태: 0183b 시안 제작 success / 사용자 시안 선택 대기.** 아래1~10절은0183의 역사적 기술 QA 기록이다. 0183 그림4형태는 사용자2026-11-10 결정으로 **미채택·재사용 금지**다. 새 외형 기준과 시안8장·비교3장의 최신 결과는11절에 있다. 게임 연결·출시 승인이 아니다.
 
 ## 1. 메타데이터
 
@@ -137,3 +137,96 @@
 - [x] CURRENT.md 미수정 사용자 지시 준수
 - [x] 영어 로컬 커밋·push/태그/main 없음
 - [ ] 사용자 파일럿 확인 / 나머지28형태 투입
+
+## 11. 0183b — 미채택 후 과감한 승급 시안 재제작
+
+**STATUS: success / 사용자 시안 선택 대기.** 이번 작업은 SE 전신 콘셉트8장만 제작했다. 전체 애니메이션과 새 초상·게임 연결은 하지 않았다.
+
+### 메타데이터와 사용자 결정
+
+- 작업일: 2026-11-10 KST / 목표 버전1.4.0 / WORKSTREAM_ID: V140_PROMOTION_CONCEPT2_0183B
+- 브랜치/작업트리: codex/v140-art / worktrees/v140-art만 사용
+- 시작 SHA: 63d33861b8b536284c19e3e98b3aeb03eaf4159d
+- 최종 산출물·검증 SHA: f18e35d9ae941c535f72f523dc4e7db3e7e4b104
+- 산출물 커밋: Replace conservative promotion art with dramatic concept variants
+- 이후에는 본 인계만 영어 로컬 커밋한다. 종료 문서의 실제 SHA는 git log -1과 최종 대화 보고로 확인한다.
+- main/origin/main은 시작 시 모두 d0e9436ff030ac2b3df330d0f4b9e6cdd0532b67. 원격 조회·fetch 없이 서버 최신성은 미확정이다.
+- 사용자 미채택 사유: “이게 무슨 승급이야 좀 드라마틱하게 변해야지” — 0183 지시의 실루엣1~2개·원래 모습 대부분 유지라는 제한이 보수적이었다.
+- 그 제한을 폐기하고 기존 게임의 승급6종과 같거나 그 이상의 변화 폭을 새 기준으로 삼았다. 기본형은 대표 모티프·주조색·얼굴형2~3개만 정체성 앵커로 사용한다.
+- 사용자 제안의4방향을 유지했다. 3단계에서 약제탑·이중 성소 지붕·성탑 견갑·후방 석조 아치 등을 더 키웠고 방향 자체의 변경은 없다.
+
+### 새 외형 기준과 문서·데이터
+
+설계 문서 맨 위에 외형 기준7개를 기록했다. 머리·의상·도구·등/어깨·마법 소품 중4개 이상, 한 단계 큰 점유, 상위 재질과 발광, 성장한 태도, 정체성2~3개, 분기별 보조색/실루엣 축 구분, 귀엽고 따뜻한0147 화풍·채도·횃불 광원을 적용한다.
+
+- 모리·벙벙4형태의 외형 지시문을 새 방향으로 교체했다.
+- 나머지28형태는 “기준 미달 — 다음 작업에서 재작성” 표시만 했다. 지금 다시 설계하거나 그리지 않았다.
+- 기존32형태의 행동·스킬·비용·성장 수치는 그대로다. 변경 전 JSON과 외형/상태 필드를 제외한 값32/32 일치를 확인했다.
+- 기존 프로필은 rejected/reuse_allowed=false/enabled=false로 표시했다. 새 concept_candidates8개는 비활성이며 사용자 선택 대기다.
+- scale 초안: 모리2단계1.20/3단계1.30, 벙벙2단계1.15/3단계1.22. 256칸·발232를 유지하는 표시용 초안이고 실제 엔진 scale 검증은 아니다.
+- 2·3단계는 변화 강도 선택지이며 게임의 2차/3차 승급을 뜻하지 않는다.
+
+### 시안 목록
+
+모든 아래 경로는 assets/source/imagegen/v140_promotion/concept2 기준이며, 각 폴더에 원본·정확한 프롬프트·알파/배치 QA·SOURCE.md·assembled 컬러 시안이 있다.
+
+| 형태 | 2단계 폴더 | 3단계 폴더 | 방향 |
+|---|---|---|---|
+| 모리 A | spore_healer_rescue_lantern_tier2 | spore_healer_rescue_lantern_tier3 | 흰색·금색 야간 구조대장 |
+| 모리 B | spore_healer_shelter_cap_tier2 | spore_healer_shelter_cap_tier3 | 청록·연두 발광 버섯 성소 |
+| 벙벙 A | bridge_troll_queue_plank_tier2 | bridge_troll_queue_plank_tier3 | 쇠·주황 발광 관문지기 |
+| 벙벙 B | bridge_troll_shelter_plank_tier2 | bridge_troll_shelter_plank_tier3 | 붉은 망토·푸른 수정 수호 석상 |
+
+### 실제 생성·알파·조립
+
+- GPT internal image generation만 총9회: 시안8 + 모리 A 3단계 재생성1. 외부 생성기·유료 API·CLI 전환 없음.
+- 모든 호출 transparent_background=true. 선택8개 모두 실제 RGBA 알파 min0/max255다. 생성 원본9개 SHA가 복사 후 동일함을 검증했다.
+- 모리 A 3단계 첫 후보는 원본 가장자리 효과 접촉으로 미채택했다. 알파 자체는 있었지만 잘린 바깥 픽셀을 복원한 것으로 주장하지 않았다. 두 번째 후보가 통과했고 첫 후보도 보존했다.
+- 원본9개 + 파생 셀8개 = PNG17개를8개 SOURCE.md에서 각각 정확히1회 연결했다. exact-prompts.json은 실제9호출의 job 프롬프트와 일치했다.
+- 후처리는 균등 Lanczos 축소·배치·알파1~8 정리만 했다. 벙벙 B 3단계는 축소 후 생긴 접지점1px 차이를 위로1px 배치해 맞추고 기록했다.
+- 선택8개 전부 최종 발232·셀 경계0. 기본형 대비 불투명 면적은1.26~2.01배다. 검은 실루엣 비교는 검토판에만 표시하며 원본·컬러 셀에는 검게 칠하지 않았다.
+- 원본 재채색·형태 보정 필터·로컬 배경 제거 없음. 이번 콘셉트의 떠다니는 포자·수정·발광은 의도한 요소이며 과거 애니메이션의 단일 연결성 규칙을 강요하지 않았다.
+- Runtime image path: N/A. 현 정책의 source-only 미지원은 그대로이며 정책 PASS로 보고하지 않는다.
+
+### 비교 화면3장과 시각 확인
+
+- [모리 기본형/0183 미채택/새 A·B 2·3단계](../../tmp/v140_promotion/concept2/spore_healer-concept-comparison.png)
+- [벙벙 기본형/0183 미채택/새 A·B 2·3단계](../../tmp/v140_promotion/concept2/bridge_troll-concept-comparison.png)
+- [기존 승급6종 기본형→승급 기준선](../../tmp/v140_promotion/concept2/existing-six-before-after.png)
+- [선택 안내](../../tmp/v140_promotion/concept2/REVIEW.md)
+
+종별 비교판은 기본형 | 0183 미채택 A | 0183 미채택 B | A2 | A3 | B2 | B3 순서다. 아래에 같은 순서의128px 셀과 검은 실루엣을 뒀다. 기존 승급 기준선은 실제 기존 시트의 첫 칸을 크롭·균등 배치했으며 새로 그리지 않았다. 원본 초상 아틀라스와6개 전투 시트도 먼저 열어 확인했다.
+
+직접 이미지 열람은0183b에서 총12장, 모두 최대960px다. 참고5장 + 2단계 묶음2장 + 3단계 묶음2장 + 최종 비교3장. 기본형과의 실루엣 차이, 상위 재질·발광·표정, 2→3단계 변화 증가와 분기 구별을 확인했다. 사용자 취향 판단은 대기다.
+
+### 변경 파일과 검증
+
+| 경로/검사 | 결과 |
+|---|---|
+| docs/design/v140/V140_PROMOTION_DESIGN.md | 새 외형 기준·4지시 교체·28개 재작성 표시 |
+| data/v140/evolution_rules_new.draft.json | 외형·상태만 갱신, 행동/밸런스32/32 동일 |
+| data/v140/unit_visual_profiles_new.draft.json | 기존 자산 재사용 금지·새 scale/후보8개 비활성 |
+| assets/source/imagegen/v140_promotion/README.md 및 기존4개 SOURCE.md | 사용자 미채택·재사용 금지 표시 |
+| assets/source/imagegen/v140_promotion/concept2/ | 시안·출처8개·호출9개·선택/QA/시각 기록 |
+| tools/run_v140_promotion_concept2.py | 콘셉트 준비·배치·비교·출처·범위 검증 |
+| python tools/run_v140_promotion_concept2.py prepare/review/finish | 실행 PASS |
+| python tools/run_v140_promotion_concept2.py verify | 8시안/9원본/17이미지 단일 출처/비활성 프로필/범위 PASS |
+| Git 차이·스테이징 공백 검사 | PASS. 기존0183 PNG 변경·삭제0, 금지 경로 변경0 |
+| Godot·실제 UI·빌드·전체 애니메이션·새 초상 | NOT_RUN / 요청 범위 밖 또는 금지 |
+| 전체 회귀·전체 플레이·별도 검수 에이전트 | NOT_REQUESTED |
+
+이번 작업에는 하위 에이전트를 사용하지 않았다. 검증은 콘셉트 파일·문서·금지 경로에 한정한다. 기존0183 기술 QA 재실행이나 게임 연결 검수는 하지 않았다.
+
+- Review task ID: NOT_REQUESTED
+- Reviewed SHA: f18e35d9ae941c535f72f523dc4e7db3e7e4b104
+- Review range: 63d33861b8b536284c19e3e98b3aeb03eaf4159d..f18e35d9ae941c535f72f523dc4e7db3e7e4b104
+- Remaining P1/P2: N/A
+- Final review result: TARGETED_PASS
+
+### 보존·종료·다음 작업
+
+기존0183 PNG167개는 변경/삭제0이며 역사적 바이블·시트·초상을 보존했다. 원래 README의 깨진 한글 상태는 이번 요청의 미채택 설명으로 UTF-8 재작성했다. 옛 파일럿 도구로 미채택 자산을 다시 등록해서는 안 된다.
+
+시작 clean, 산출물 커밋 후 clean 확인. tmp 비교판·참조·job은 ignore 상태이고 tmp/.gdignore를 확인했다. 다른 v140 작업트리·런타임 assets·scripts·scenes·기존 루트 data/*.json·CURRENT.md 변경 없음. push·PR·태그·main 변경 없음. 종료 인계만 영어 로컬 커밋한다.
+
+**NEXT: 사용자 시안 선택 대기.** 각 분기에서2단계 또는3단계의 변화 강도를 고른 뒤 다음 작업에서 애니메이션을 제작한다. 남은28형태 외형은 새 기준으로 다시 작성해야 하며 이번에 선행 생성하지 않는다.
