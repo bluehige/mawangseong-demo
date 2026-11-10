@@ -29,3 +29,24 @@ static func skill_data(skill: Dictionary, multiplier: float) -> Dictionary:
 		if result[key] is float or result[key] is int:
 			result[key] = effect(float(result[key]), str(key), multiplier)
 	return result
+
+static func optional_defaults(roster: Dictionary) -> void:
+	if not roster.has("nickname"):
+		roster["nickname"] = ""
+	if not roster.has("personal_record"):
+		roster["personal_record"] = {} # No invented historical records.
+	if not roster.has("selected_traits"):
+		roster["selected_traits"] = []
+
+static func validate_optional(roster: Dictionary) -> String:
+	if not (roster.get("nickname", "") is String):
+		return "Invalid monster nickname"
+	if not (roster.get("personal_record", {}) is Dictionary):
+		return "Invalid monster personal record"
+	var traits = roster.get("selected_traits", [])
+	if not (traits is Array):
+		return "Invalid monster selected traits"
+	for trait in traits:
+		if not (trait is String):
+			return "Invalid monster trait ID"
+	return ""

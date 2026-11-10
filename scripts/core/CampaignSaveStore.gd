@@ -304,7 +304,7 @@ static func validate_payload(payload: Dictionary, summary: Dictionary) -> String
 		return story_validation_error
 
 	var game_state: Dictionary = payload.get("game_state", {})
-	if not preload("res://scripts/systems/Difficulty.gd").valid(game_state.get("difficulty", "normal")):
+	if not preload("res://scripts/systems/Difficulty.gd").valid(game_state.get("difficulty", "normal")) or not preload("res://scripts/systems/Difficulty.gd").valid_history(game_state.get("difficulty_lowered_history", [])):
 		return "Invalid campaign difficulty"
 	for required_key in REQUIRED_GAME_STATE_KEYS:
 		if not game_state.has(required_key):
@@ -374,6 +374,9 @@ static func validate_payload(payload: Dictionary, summary: Dictionary) -> String
 	for monster_data in roster.values():
 		if not (monster_data is Dictionary):
 			return "손상된 몬스터 정보가 포함되어 있습니다."
+		var growth_error := preload("res://scripts/systems/monsters/MonsterGrowth.gd").validate_optional(monster_data)
+		if growth_error != "":
+			return growth_error
 		for numeric_key in ["level", "exp", "training_day", "training_count_today"]:
 			if not monster_data.has(numeric_key):
 				continue

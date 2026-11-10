@@ -939,6 +939,7 @@ func _campaign_checkpoint_label(checkpoint: String) -> String:
 			return "후일담 관리" if campaign_postgame_active else "성 관리"
 
 func _campaign_save_payload(checkpoint: String) -> Dictionary:
+	_normalize_monster_roster_legacy_fields()
 	AchievementService.observe_game(self)
 	return {
 		"checkpoint": checkpoint,
@@ -994,6 +995,7 @@ func _campaign_save_payload(checkpoint: String) -> Dictionary:
 			"summary": result_summary.duplicate(true),
 			"rewards_pending": rewards_pending.duplicate(true),
 			"last_growth_summary": last_growth_summary.duplicate(true),
+			"battle_experience": {"normal_budget": battle_shared_exp_budget, "shared_awarded": battle_shared_exp_applied, "mvp_id": battle_mvp_id},
 			"growth_reviewed": result_growth_reviewed,
 			"growth_choice_monster_id": result_growth_choice_monster_id,
 			"growth_choice_applied": result_growth_choice_applied,
@@ -1377,6 +1379,10 @@ func _restore_campaign_payload(payload: Dictionary) -> bool:
 	last_security_grade = str(campaign.get("last_security_grade", ""))
 
 	var result: Dictionary = payload.get("result", {})
+	var experience: Dictionary = result.get("battle_experience", {})
+	battle_shared_exp_budget = int(experience.get("normal_budget", 0))
+	battle_shared_exp_applied = bool(experience.get("shared_awarded", false))
+	battle_mvp_id = _legacy_species_reference(str(experience.get("mvp_id", "")))
 	result_summary = result.get("summary", {}).duplicate(true)
 	rewards_pending = result.get("rewards_pending", {}).duplicate(true)
 	last_growth_summary = result.get("last_growth_summary", []).duplicate(true)
@@ -1790,6 +1796,7 @@ func _normalize_monster_roster_legacy_fields() -> void:
 		if not (monster_roster.get(monster_id) is Dictionary):
 			continue
 		var roster: Dictionary = monster_roster.get(monster_id)
+		MonsterGrowth.optional_defaults(roster)
 		if not roster.has("bond"):
 			roster["bond"] = clampi((int(roster.get("level", 1)) - 1) * 12, 0, 70)
 		roster["bond"] = clampi(int(roster.get("bond", 0)), 0, 100)

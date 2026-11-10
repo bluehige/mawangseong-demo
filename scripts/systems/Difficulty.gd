@@ -40,3 +40,16 @@ static func name_for(id: String, locale: String) -> String:
 
 static func current(id: String, locale: String) -> String:
 	return text("current", locale) % name_for(id, locale)
+
+static func valid_history(history) -> bool:
+	if not (history is Array):
+		return false
+	for entry in history:
+		if not (entry is Dictionary) or not valid(entry.get("from")) or not valid(entry.get("to")):
+			return false
+		if IDS.find(entry["from"]) <= IDS.find(entry["to"]):
+			return false
+		var day = entry.get("day", 0)
+		if not (day is int or day is float) or int(day) < 1 or int(day) > 30:
+			return false
+	return true

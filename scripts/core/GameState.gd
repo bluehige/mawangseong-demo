@@ -6,6 +6,7 @@ const BASE_DEMON_LORD_MAX_HP := 1500
 
 const Difficulty = preload("res://scripts/systems/Difficulty.gd")
 var difficulty: String = "normal"
+var difficulty_lowered_history: Array = []
 
 var day: int = 1
 var max_day: int = TUTORIAL_FINAL_DAY
@@ -33,6 +34,7 @@ var onboarding_complete: bool = false
 
 func reset() -> void:
 	difficulty = "normal"
+	difficulty_lowered_history = []
 	day = 1
 	max_day = TUTORIAL_FINAL_DAY
 	gold = 1245
@@ -56,6 +58,7 @@ func reset() -> void:
 func campaign_snapshot() -> Dictionary:
 	return {
 		"difficulty": difficulty,
+		"difficulty_lowered_history": difficulty_lowered_history.duplicate(true),
 		"day": day,
 		"gold": gold,
 		"mana": mana,
@@ -76,7 +79,7 @@ func campaign_snapshot() -> Dictionary:
 	}
 
 func restore_campaign_snapshot(snapshot: Dictionary) -> bool:
-	if not Difficulty.valid(snapshot.get("difficulty", "normal")):
+	if not Difficulty.valid(snapshot.get("difficulty", "normal")) or not Difficulty.valid_history(snapshot.get("difficulty_lowered_history", [])):
 		return false
 	var numeric_keys := [
 		"day",
@@ -112,6 +115,7 @@ func restore_campaign_snapshot(snapshot: Dictionary) -> bool:
 		return false
 	if snapshot.get("victory") and snapshot.get("defeat"):
 		return false
+	difficulty_lowered_history = snapshot.get("difficulty_lowered_history", []).duplicate(true)
 	difficulty = str(snapshot.get("difficulty", "normal"))
 	day = restored_day
 	max_day = TUTORIAL_FINAL_DAY
