@@ -134,6 +134,7 @@ func begin(map_view: Control) -> void:
 	skill_presentation.setup(self)
 	prepare_battle_systems()
 	spawn_monsters()
+	root._capture_battle_deployment()
 	root._prepare_update4_council_battle()
 	for unit in root.monster_units: root._update3_refresh_monster_heart_position(unit)
 	monster_skills.setup(self)
@@ -234,6 +235,7 @@ func spawn_enemy(enemy_id: String, wave_entry: Dictionary = {}) -> void:
 	unit.set_meta("attack_throne",bool(wave_entry.get("attack_throne",false)) and int(wave_entry.get("attack_throne_lane",lane))==lane)
 	unit.set_meta("base_attack_range",unit.attack_range)
 	unit.set_path(route_path(unit,goal_point(unit)))
+	unit.set_meta("growth_exp_weight", root.battle_schedule_exp_weight if wave_entry.has("time") else 1.0)
 	root.enemy_units.append(unit); root.spawned_count += 1
 	if skill_presentation!=null: skill_presentation.arrival(unit,stats)
 	root._update3_refresh_enemy_heart_control(unit)

@@ -46,7 +46,7 @@ static func validate_optional(roster: Dictionary) -> String:
 	var traits = roster.get("selected_traits", [])
 	if not (traits is Array):
 		return "Invalid monster selected traits"
-	for trait in traits:
-		if not (trait is String):
+	for trait_id in traits:
+		if not (trait_id is String):
 			return "Invalid monster trait ID"
 	return ""

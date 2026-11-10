@@ -534,6 +534,7 @@ func start_combat(precombat_snapshot: Dictionary = {}) -> void:
 	prepare_battle_systems(precombat_snapshot)
 	_prepare_v122_combat_contract(precombat_snapshot)
 	spawn_monsters()
+	root._capture_battle_deployment()
 	if root.has_method("_prepare_update4_council_battle"):
 		root._prepare_update4_council_battle()
 	if root.has_method("_prepare_update3_duo_link_battle"):
@@ -1802,6 +1803,7 @@ func spawn_enemy(enemy_id: String, wave_entry: Dictionary = {}) -> void:
 			else _core_room()
 		)
 		unit.set_path(_path_from_world_to_room(unit.global_position, unit.goal_room))
+	unit.set_meta("growth_exp_weight", root.battle_schedule_exp_weight if wave_entry.has("time") else 1.0)
 	root.enemy_units.append(unit)
 	native_objectives.spawn(unit)
 	council_objectives.spawn(unit)
@@ -5998,6 +6000,7 @@ func on_unit_downed(unit: Node) -> void:
 	if unit.faction == "enemy" and (bool(DataRegistry.enemies.get(unit.unit_id,{}).get("boss",false)) or "selen" in str(unit.unit_id) or "roman" in str(unit.unit_id)):
 		AchievementService.record("boss_defeated",{"boss":"roman" if "roman" in str(unit.unit_id) else str(unit.unit_id),"direct_control":false})
 	if unit.faction == Constants.FACTION_ENEMY:
+		root._record_battle_enemy_experience(unit)
 		if str(unit.unit_id) == "ledger_binder":
 			var cleared := _clear_ledger_marks_from_source(unit)
 			for index in range(ledger_mark_casts.size() - 1, -1, -1):
@@ -7176,7 +7179,7 @@ func _living_enemy_count_in_room(room_id: String) -> int:
 func perform_bebe_broom(bebe: Node) -> Dictionary:
 	var skill: Dictionary = DataRegistry.skill("haunted_broom_whirl")
 	var targets := _bebe_broom_targets(bebe, float(skill.get("radius", 85.0)))
-	var damage_multiplier := float(skill.get("damage_multiplier", 0.9)) + _combat_skill_float(bebe.unit_id, "haunted_broom_whirl", "damage_multiplier_bonus", 0.0)
+	var damage_multiplier: float = (float(skill.get("damage_multiplier", 0.9)) + _combat_skill_float(bebe.unit_id, "haunted_broom_whirl", "damage_multiplier_bonus", 0.0)) * root._support_skill_multiplier(bebe.unit_id)
 	var damage := maxi(1, int(round(float(bebe.atk) * damage_multiplier + float(skill.get("damage_flat", 8.0)))))
 	var knockback := float(skill.get("knockback", 24.0)) + _combat_skill_float(bebe.unit_id, "haunted_broom_whirl", "knockback_bonus", 0.0)
 	var interrupted := 0

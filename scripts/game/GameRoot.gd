@@ -381,8 +381,12 @@ var room_directives: Dictionary = {}
 var monster_roster: Dictionary = {}
 const MonsterGrowth = preload("res://scripts/systems/monsters/MonsterGrowth.gd")
 var battle_shared_exp_budget: int = 0
+var battle_earned_shared_exp: float = -1.0
+var battle_schedule_exp_weight: float = 1.0
 var battle_shared_exp_applied: bool = false
 var battle_mvp_id: String = ""
+var battle_deployed_ids: Array[String] = []
+var battle_deployment_captured: bool = false
 var logs: Array[String] = []
 
 var unit_root: Node2D
@@ -995,7 +999,7 @@ func _campaign_save_payload(checkpoint: String) -> Dictionary:
 			"summary": result_summary.duplicate(true),
 			"rewards_pending": rewards_pending.duplicate(true),
 			"last_growth_summary": last_growth_summary.duplicate(true),
-			"battle_experience": {"normal_budget": battle_shared_exp_budget, "shared_awarded": battle_shared_exp_applied, "mvp_id": battle_mvp_id},
+			"battle_experience": {"normal_budget": battle_shared_exp_budget, "earned_budget": battle_earned_shared_exp, "shared_awarded": battle_shared_exp_applied, "mvp_id": battle_mvp_id, "deployed_ids": battle_deployed_ids.duplicate(), "deployment_captured": battle_deployment_captured},
 			"growth_reviewed": result_growth_reviewed,
 			"growth_choice_monster_id": result_growth_choice_monster_id,
 			"growth_choice_applied": result_growth_choice_applied,
@@ -1380,6 +1384,9 @@ func _restore_campaign_payload(payload: Dictionary) -> bool:
 
 	var result: Dictionary = payload.get("result", {})
 	var experience: Dictionary = result.get("battle_experience", {})
+	battle_deployed_ids.assign(experience.get("deployed_ids", []))
+	battle_deployment_captured = bool(experience.get("deployment_captured", false))
+	battle_earned_shared_exp = float(experience.get("earned_budget", -1.0))
 	battle_shared_exp_budget = int(experience.get("normal_budget", 0))
 	battle_shared_exp_applied = bool(experience.get("shared_awarded", false))
 	battle_mvp_id = _legacy_species_reference(str(experience.get("mvp_id", "")))
@@ -13465,8 +13472,32 @@ func _normal_wave_experience(waves: Dictionary, modifiers: Dictionary = {}) -> i
 	return total
 
 func _prepare_battle_experience(waves: Dictionary, modifiers: Dictionary = {}) -> void:
+	# Divide the neutral budget over the real schedule. Escapes earn nothing;
+	# unscheduled reinforcements keep their old reward. No per-kill roster grants.
 	battle_shared_exp_budget = _normal_wave_experience(waves, modifiers)
+	var actual_total := 0
+	for entry in wave_manager.schedule:
+		var stats: Dictionary = combat_scene._scaled_enemy_stats(str(entry.get("enemy_id", "")), entry)
+		actual_total += maxi(5, int(int(stats.get("exp", 0)) / 3))
+	battle_schedule_exp_weight = float(battle_shared_exp_budget) / actual_total if actual_total > 0 else 1.0
+	battle_earned_shared_exp = 0.0
 	battle_shared_exp_applied = false
+
+func _record_battle_enemy_experience(unit: Node) -> void:
+	if bool(unit.get_meta("growth_reward_recorded", false)):
+		return
+	unit.set_meta("growth_reward_recorded", true)
+	battle_earned_shared_exp = maxf(0.0, battle_earned_shared_exp) + maxi(5, int(unit.exp_reward / 3)) * float(unit.get_meta("growth_exp_weight", 1.0))
+
+func _capture_battle_deployment() -> void:
+	battle_deployed_ids.clear()
+	for unit in monster_units:
+		if is_instance_valid(unit):
+			battle_deployed_ids.append(str(unit.unit_id))
+	battle_deployment_captured = true
+
+func _battle_monster_was_deployed(monster_id: String) -> bool:
+	return battle_deployed_ids.has(monster_id) if battle_deployment_captured else _monster_deployed_for_defense(monster_id)
 
 func _battle_mvp() -> String:
 	var ids: Array = battle_contribution_stats.keys()
@@ -13475,7 +13506,7 @@ func _battle_mvp() -> String:
 	var best := 0.0
 	var weights: Dictionary = MonsterGrowth.catalog.reward.mvp_weights
 	for id in ids:
-		if not _monster_available_for_defense(str(id)) or not _monster_deployed_for_defense(str(id)):
+		if not _monster_available_for_defense(str(id)) or not _battle_monster_was_deployed(str(id)):
 			continue
 		var score := 0.0
 		for key in weights:
@@ -13490,14 +13521,15 @@ func _apply_battle_shared_exp() -> void:
 		return
 	battle_shared_exp_applied = true
 	battle_mvp_id = _battle_mvp()
-	var budget := battle_shared_exp_budget * GameState.Difficulty.growth(GameState.difficulty, "experience")
+	var earned := battle_earned_shared_exp if battle_earned_shared_exp >= 0.0 else float(battle_shared_exp_budget)
+	var budget := earned * GameState.Difficulty.growth(GameState.difficulty, "experience")
 	var reward: Dictionary = MonsterGrowth.catalog.reward
 	for id in monster_roster:
 		if not _monster_available_for_defense(str(id)):
 			continue
-		var rate := float(reward.deployed if _monster_deployed_for_defense(str(id)) else reward.reserve)
-		var amount := roundi(budget * rate)
-		var bonus := roundi(budget * float(reward.mvp_bonus)) if str(id) == battle_mvp_id else 0
+		var rate := float(reward.deployed if _battle_monster_was_deployed(str(id)) else reward.reserve)
+		var amount := roundi(snappedf(budget * rate, 0.000001))
+		var bonus := roundi(snappedf(budget * float(reward.mvp_bonus), 0.000001)) if str(id) == battle_mvp_id else 0
 		monster_roster[id]["exp"] = int(monster_roster[id].get("exp", 0)) + amount + bonus
 		_record_monster_contribution(str(id), "shared_exp", amount)
 		_record_monster_contribution(str(id), "mvp_exp", bonus)
@@ -13551,8 +13583,12 @@ func _capture_battle_growth_start() -> void:
 	last_growth_choice_summary.clear()
 	_reset_battle_contribution_stats()
 	battle_shared_exp_budget = 0
+	battle_earned_shared_exp = -1.0
+	battle_schedule_exp_weight = 1.0
 	battle_shared_exp_applied = false
 	battle_mvp_id = ""
+	battle_deployed_ids.clear()
+	battle_deployment_captured = false
 	for monster_id in monster_roster.keys():
 		if not _monster_available_for_defense(str(monster_id)):
 			continue
@@ -13694,7 +13730,7 @@ func _result_growth_lines() -> Array:
 	return lines
 
 func _result_growth_choice_bonus() -> int:
-	return RESULT_GROWTH_CHOICE_EXP_BONUS
+	return roundi(RESULT_GROWTH_CHOICE_EXP_BONUS * GameState.Difficulty.growth(GameState.difficulty, "experience"))
 
 func _result_growth_choice_required() -> bool:
 	if _is_regular_campaign_final_battle():
@@ -14031,7 +14067,7 @@ func _train_selected_monster() -> void:
 	if int(roster.get("training_day", 0)) != GameState.day:
 		roster["training_day"] = GameState.day
 		roster["training_count_today"] = 0
-	roster["exp"] = int(roster["exp"]) + MONSTER_TRAINING_EXP
+	roster["exp"] = int(roster["exp"]) + roundi(MONSTER_TRAINING_EXP * GameState.Difficulty.growth(GameState.difficulty, "experience"))
 	roster["training_count_today"] = int(roster.get("training_count_today", 0)) + 1
 	var gained_levels = _apply_monster_levelups(selected_monster_id)
 	if gained_levels > 0:

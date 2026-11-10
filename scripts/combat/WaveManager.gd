@@ -42,7 +42,7 @@ func setup(day: int, waves: Dictionary, defense_modifiers: Dictionary = {}, diff
 			scheduled_entry["time"] = float(modified_entry.get("spawn_delay", 0.0)) + float(i) * float(modified_entry.get("spawn_interval", 1.2))
 			schedule.append(scheduled_entry)
 	if difficulty_scales.get("count_mode", "legacy_entry") == "wave_total":
-		_reduce_total_count(float(difficulty_scales.get("count", 1.0)))
+		_reduce_total_count(float(difficulty_scales.get("count", 1.0)), difficulty_scales.get("protected_enemy_ids", []))
 	total_to_spawn = schedule.size()
 	schedule.sort_custom(func(a, b): return float(a["time"]) < float(b["time"]))
 
@@ -139,13 +139,14 @@ func is_done() -> bool:
 	return next_index >= schedule.size()
 
 
-func _reduce_total_count(multiplier: float) -> void:
+func _reduce_total_count(multiplier: float, protected_ids: Array = []) -> void:
 	if multiplier >= 1.0 or schedule.is_empty():
 		return
 	var protected: Array = []
 	var candidates: Array = []
 	for entry in schedule:
-		if bool(DataRegistry.enemies.get(str(entry.get("enemy_id", "")), {}).get("boss", false)):
+		var id := str(entry.get("enemy_id", ""))
+		if id in protected_ids or bool(DataRegistry.enemies.get(id, {}).get("boss", false)):
 			protected.append(entry)
 		else:
 			candidates.append(entry)

@@ -208,5 +208,13 @@
       "cancel": "返回",
       "current": "难度 · %s"
     }
-  }
+  },
+  "count_protected_enemy_ids": [
+    "trainee_hero",
+    "official_hero_leon",
+    "selen_trainee_paladin",
+    "roman",
+    "official_paladin_selen",
+    "guild_commissioner_roman"
+  ]
 }

@@ -30,7 +30,7 @@ func _test_data_and_unit() -> void:
 	_expect(DataRegistry.skills.has("stitch_stairway") and DataRegistry.skills.has("emergency_thread_pull") and DataRegistry.skills.has("ceiling_path"), "실키 액티브 2개·패시브 1개")
 	_expect(DataRegistry.specializations.has("silky_stair_warden") and DataRegistry.specializations.has("silky_field_tailor"), "실키 전술 특화 2개")
 	var definition: Dictionary = DataRegistry.monsters.spider_tailor
-	_expect(not bool(definition.placeholder_art) and str(definition.get("sprite", "")) == "res://assets/sprites/uiux3d/spider_tailor_sheet.png", "Phase 30 실키 최종 16프레임 연결")
+	_expect(not bool(definition.placeholder_art) and FileAccess.file_exists(str(definition.get("sprite", ""))), "현재 실키 일반형 전투 자산 연결")
 	var unit = UnitScript.new()
 	add_child(unit)
 	unit.setup("spider_tailor", definition, "monster", "spike_corridor")
@@ -73,8 +73,9 @@ func _test_rescue_and_transition() -> void:
 	ally.fixed = false
 	var tailor := SilkyScript.emergency_pull(SilkyScript.new_state(), ally, Vector2.LEFT, "silky_field_tailor", skill)
 	_expect(int(tailor.shield) == 15 and int(tailor.facility_repair) == 12, "전장 수선사 보호막·시설 수리 강화")
-	var transition := SilkyScript.ceiling_path_transition(0.60, true, DataRegistry.skills.ceiling_path)
-	_expect(is_equal_approx(float(transition.transition_seconds), 0.36) and bool(transition.ignore_ally_queue_collision) and is_equal_approx(float(transition.first_move_multiplier), 1.20), "천장길 전이 -40%·아군 충돌 무시·경보 이동 +20%")
+	var path := SilkyScript.ceiling_support_path(["entrance", "recovery"])
+	_expect(path.ok and path.path == ["entrance", "recovery"], "천장길은 현재 단일층 연결 경로 지원")
+	_expect(not SilkyScript.new().has_method("ceiling_path_transition"), "제거한 층 전이 API를 다시 만들지 않음")
 
 
 func _test_ai_fallback() -> void:

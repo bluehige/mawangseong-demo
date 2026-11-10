@@ -142,3 +142,10 @@
 - Project/update identifiers use 1.2.12; Windows file/product metadata use 1.2.12.0. The next source commit is frozen before export.
 - No change to App5267750, Depot5267751, user-data directory, save-format filenames or Cloud configuration.
 - No immutable Git tag is claimed created. A build manifest's v1.2.12 field records the intended release label, with explicit tag_state=not_created. Upload/default/announcement status is recorded separately in the handoff. Remote Git integration and two-PC Steam Cloud validation are not part of this local upload preparation.
+
+## 1.4.0 성장·난이도 뼈대 — 2026-11-11
+
+- 사용자 0184 지시: 프로젝트·설치 버전은 1.4.0, Windows 파일·제품 버전은 1.4.0.0. Android 버전 이름 1.4.0, 코드는 10400으로 구분한다.
+- 배포 manifest는 export 시 프로젝트 버전을 읽는 기존 생성 경로를 유지하며 이번에는 생성하지 않는다. 과거 출시 manifest·자산 출처 문서는 보존한다.
+- codex/v140에서 단계별 영어 로컬 커밋만 한다. 별도 승인된 로컬 main 병합 9201b526은 이 브랜치에 merge/rebase하지 않는다. 원격 최신성은 조회하지 않는다.
+- 저장 v1~v6의 파일명·경로·버전 번호를 유지하고 새 필드를 선택 필드로 추가한다. 패키지·push·태그·main 변경·업로드는 이번 범위가 아니다.

@@ -17,6 +17,7 @@ static func scales(id: String, day: int = 1) -> Dictionary:
 			result.merge(period.get("scales", {}), true)
 	if level.get("count_mode", "legacy_entry") == "wave_total":
 		result["count_mode"] = "wave_total"
+		result["protected_enemy_ids"] = catalog.get("count_protected_enemy_ids", []).duplicate()
 	result.merge(level.get("resources", {}), true)
 	return result
 

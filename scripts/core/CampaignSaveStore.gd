@@ -507,6 +507,14 @@ static func validate_payload(payload: Dictionary, summary: Dictionary) -> String
 		return "후일담 상태에 완료 기록이 없습니다."
 
 	var result: Dictionary = payload.get("result", {})
+	if result.has("battle_experience"):
+		var experience = result.get("battle_experience")
+		if not (experience is Dictionary):
+			return "Invalid battle experience record"
+		if not _is_number(experience.get("normal_budget", 0)) or int(experience.get("normal_budget", 0)) < 0 or not _is_number(experience.get("earned_budget", -1.0)):
+			return "Invalid normal experience budget"
+		if not (experience.get("shared_awarded", false) is bool) or not (experience.get("mvp_id", "") is String) or not _array_contains_only_type(experience.get("deployed_ids", []), TYPE_STRING) or not (experience.get("deployment_captured", false) is bool):
+			return "Invalid battle experience settlement"
 	for key in ["summary", "rewards_pending", "last_growth_choice_summary"]:
 		if not _dictionary_value_is(result, key, TYPE_DICTIONARY):
 			return "결산 정보 형식이 올바르지 않습니다: %s" % key
