@@ -15,7 +15,7 @@ var promotion_notice_remaining := 0.0
 var support_notice_remaining:=0.0
 var support_notice_deadline:=0.0
 var prototype_ambush_enabled := false
-const UPDATE_ID := "1.3.3"
+const UPDATE_ID := "1.4.0"
 
 func setup(value: Node) -> void:
 	root = value
