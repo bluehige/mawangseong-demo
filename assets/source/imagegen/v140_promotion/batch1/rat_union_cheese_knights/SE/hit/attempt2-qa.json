@@ -1,0 +1,24 @@
+{
+  "asset": "rat_union_cheese_knights",
+  "kind": "row",
+  "direction": "SE",
+  "slot": "hit",
+  "attempt": 2,
+  "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/SE/hit/attempt2.png",
+  "sha256": "28b3dad69f85b6568856ed05c51c7399b7f51d3e3dfee7494d0a4aa7e4dfb3e0",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-08ef9bdf-1a19-4959-b8bb-6133dc410844.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 253,
+  "transparent_fraction": 0.20170260879297539,
+  "native_alpha": true,
+  "failures": [
+    "Source frame boundary contact"
+  ],
+  "pass_all": false,
+  "qa_algorithm": "0183d island-owner-v2"
+}

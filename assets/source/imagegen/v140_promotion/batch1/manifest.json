@@ -568,7 +568,8 @@
   "generation_limit": 550,
   "row_retries": 3,
   "completed_species": [
-    "kobold_scout"
+    "kobold_scout",
+    "rat_union"
   ],
   "runtime_connection": false,
   "resume_utc": "2026-11-10T22:01:31+00:00",

@@ -1,0 +1,886 @@
+{
+  "selected_rows": [
+    {
+      "direction": "SE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/SE/idle/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            129,
+            259,
+            412,
+            591
+          ],
+          "scale": 0.5498489425981873,
+          "destination": [
+            50,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            676,
+            258,
+            952,
+            591
+          ],
+          "scale": 0.5498489425981873,
+          "destination": [
+            52,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1213,
+            259,
+            1499,
+            591
+          ],
+          "scale": 0.5498489425981873,
+          "destination": [
+            49,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1758,
+            259,
+            2042,
+            591
+          ],
+          "scale": 0.5498489425981873,
+          "destination": [
+            50,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/SE/move/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            96,
+            281,
+            321,
+            554
+          ],
+          "scale": 0.6715867158671587,
+          "destination": [
+            52,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            444,
+            281,
+            674,
+            554
+          ],
+          "scale": 0.6715867158671587,
+          "destination": [
+            51,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            803,
+            282,
+            1025,
+            554
+          ],
+          "scale": 0.6715867158671587,
+          "destination": [
+            53,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1151,
+            282,
+            1375,
+            553
+          ],
+          "scale": 0.6715867158671587,
+          "destination": [
+            53,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1498,
+            282,
+            1721,
+            553
+          ],
+          "scale": 0.6715867158671587,
+          "destination": [
+            53,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1848,
+            281,
+            2070,
+            553
+          ],
+          "scale": 0.6715867158671587,
+          "destination": [
+            53,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/SE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            52,
+            262,
+            277,
+            562
+          ],
+          "scale": 0.6190476190476191,
+          "destination": [
+            58,
+            47
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            401,
+            263,
+            680,
+            561
+          ],
+          "scale": 0.6190476190476191,
+          "destination": [
+            41,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            755,
+            264,
+            1069,
+            561
+          ],
+          "scale": 0.6190476190476191,
+          "destination": [
+            31,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1123,
+            262,
+            1409,
+            561
+          ],
+          "scale": 0.6190476190476191,
+          "destination": [
+            39,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1504,
+            264,
+            1739,
+            561
+          ],
+          "scale": 0.6190476190476191,
+          "destination": [
+            55,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1865,
+            264,
+            2089,
+            561
+          ],
+          "scale": 0.6190476190476191,
+          "destination": [
+            58,
+            48
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/SE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            65,
+            290,
+            297,
+            564
+          ],
+          "scale": 0.6666666666666666,
+          "destination": [
+            50,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            428,
+            290,
+            657,
+            564
+          ],
+          "scale": 0.6666666666666666,
+          "destination": [
+            51,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            790,
+            281,
+            1019,
+            564
+          ],
+          "scale": 0.6666666666666666,
+          "destination": [
+            51,
+            43
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1153,
+            285,
+            1381,
+            564
+          ],
+          "scale": 0.6666666666666666,
+          "destination": [
+            52,
+            46
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1514,
+            288,
+            1743,
+            564
+          ],
+          "scale": 0.6666666666666666,
+          "destination": [
+            51,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1877,
+            290,
+            2106,
+            564
+          ],
+          "scale": 0.6666666666666666,
+          "destination": [
+            51,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/SE/hit/attempt3.png",
+      "attempt": 3,
+      "transforms": [
+        {
+          "source_bbox": [
+            401,
+            226,
+            741,
+            646
+          ],
+          "scale": 0.46547314578005117,
+          "destination": [
+            49,
+            42
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1377,
+            262,
+            1751,
+            644
+          ],
+          "scale": 0.46547314578005117,
+          "destination": [
+            41,
+            55
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/SE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            127,
+            243,
+            402,
+            581
+          ],
+          "scale": 0.5416666666666666,
+          "destination": [
+            53,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            657,
+            268,
+            942,
+            581
+          ],
+          "scale": 0.5416666666666666,
+          "destination": [
+            51,
+            62
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1180,
+            295,
+            1490,
+            586
+          ],
+          "scale": 0.5416666666666666,
+          "destination": [
+            44,
+            74
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1697,
+            336,
+            2045,
+            591
+          ],
+          "scale": 0.5416666666666666,
+          "destination": [
+            34,
+            94
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/NE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            138,
+            313,
+            406,
+            642
+          ],
+          "scale": 0.5669781931464174,
+          "destination": [
+            52,
+            45
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            677,
+            313,
+            948,
+            642
+          ],
+          "scale": 0.5669781931464174,
+          "destination": [
+            51,
+            45
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1224,
+            315,
+            1493,
+            642
+          ],
+          "scale": 0.5669781931464174,
+          "destination": [
+            51,
+            47
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1766,
+            315,
+            2033,
+            642
+          ],
+          "scale": 0.5669781931464174,
+          "destination": [
+            52,
+            47
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/NE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            144,
+            303,
+            393,
+            624
+          ],
+          "scale": 0.5870967741935483,
+          "destination": [
+            55,
+            45
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            482,
+            302,
+            718,
+            625
+          ],
+          "scale": 0.5870967741935483,
+          "destination": [
+            58,
+            43
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            808,
+            303,
+            1044,
+            623
+          ],
+          "scale": 0.5870967741935483,
+          "destination": [
+            58,
+            44
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1137,
+            301,
+            1370,
+            623
+          ],
+          "scale": 0.5870967741935483,
+          "destination": [
+            59,
+            43
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1467,
+            303,
+            1700,
+            624
+          ],
+          "scale": 0.5870967741935483,
+          "destination": [
+            59,
+            45
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1785,
+            300,
+            2031,
+            623
+          ],
+          "scale": 0.5870967741935483,
+          "destination": [
+            56,
+            42
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/NE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            137,
+            317,
+            350,
+            588
+          ],
+          "scale": 0.6973180076628352,
+          "destination": [
+            53,
+            44
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            461,
+            317,
+            689,
+            583
+          ],
+          "scale": 0.6973180076628352,
+          "destination": [
+            48,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            792,
+            325,
+            1055,
+            582
+          ],
+          "scale": 0.6973180076628352,
+          "destination": [
+            36,
+            54
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1128,
+            317,
+            1380,
+            585
+          ],
+          "scale": 0.6973180076628352,
+          "destination": [
+            40,
+            46
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1457,
+            317,
+            1677,
+            586
+          ],
+          "scale": 0.6973180076628352,
+          "destination": [
+            51,
+            45
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1814,
+            319,
+            2023,
+            587
+          ],
+          "scale": 0.6973180076628352,
+          "destination": [
+            55,
+            46
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/NE/skill/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            123,
+            367,
+            308,
+            591
+          ],
+          "scale": 0.7982456140350878,
+          "destination": [
+            54,
+            54
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            469,
+            365,
+            655,
+            591
+          ],
+          "scale": 0.7982456140350878,
+          "destination": [
+            54,
+            53
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            814,
+            354,
+            1009,
+            591
+          ],
+          "scale": 0.7982456140350878,
+          "destination": [
+            50,
+            44
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1158,
+            351,
+            1357,
+            597
+          ],
+          "scale": 0.7982456140350878,
+          "destination": [
+            48,
+            42
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1510,
+            365,
+            1695,
+            591
+          ],
+          "scale": 0.7982456140350878,
+          "destination": [
+            54,
+            53
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1857,
+            367,
+            2041,
+            591
+          ],
+          "scale": 0.7982456140350878,
+          "destination": [
+            54,
+            54
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/NE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            399,
+            311,
+            686,
+            632
+          ],
+          "scale": 0.5617283950617284,
+          "destination": [
+            47,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1483,
+            300,
+            1759,
+            632
+          ],
+          "scale": 0.5617283950617284,
+          "destination": [
+            50,
+            46
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/NE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            137,
+            283,
+            407,
+            643
+          ],
+          "scale": 0.5384615384615384,
+          "destination": [
+            55,
+            39
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            653,
+            307,
+            956,
+            641
+          ],
+          "scale": 0.5384615384615384,
+          "destination": [
+            46,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1179,
+            344,
+            1514,
+            642
+          ],
+          "scale": 0.5384615384615384,
+          "destination": [
+            38,
+            72
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1699,
+            371,
+            2063,
+            641
+          ],
+          "scale": 0.5384615384615384,
+          "destination": [
+            30,
+            88
+          ],
+          "body_foot232": true
+        }
+      ]
+    }
+  ],
+  "simplifications": "exactly3 rats,3 cheese shields,3 short fork spears,one pennant; huddle touching",
+  "algorithm": "0183d whole-island-owner-v2; bay-group seeds for party/vehicle, same thresholds and common-row scale"
+}

@@ -215,7 +215,7 @@ def assemble(path,asset,slot):
  strip=Image.new('RGBA',(256*n,256));transforms=[];post_clean=0
  for i,crop in enumerate(crops):
   resized=crop.resize((max(1,round(crop.width*scale)),max(1,round(crop.height*scale))),Image.Resampling.LANCZOS);resized,post=qa.clean_alpha(resized,8);post_clean+=post
-  l,_=label(np.array(resized)[:,:,3]>=128,structure=np.ones((3,3)));s=np.bincount(l.ravel());s[0]=0;foot=int(np.nonzero(l)[0].max()+1) if r.get('group_bays',False) else find_objects(l)[int(np.argmax(s))-1][0].stop;x=(256-resized.width)//2;y=232-foot
+  l,_=label(np.array(resized)[:,:,3]>=128,structure=np.ones((3,3)));s=np.bincount(l.ravel());s[0]=0;foot=body_components(l,1,True)[0][0][0].stop if r.get('group_bays',False) else find_objects(l)[int(np.argmax(s))-1][0].stop;x=(256-resized.width)//2;y=232-foot
   if min(x,y)<4 or x+resized.width>252 or y+resized.height>252:raise ValueError('Frame exceeds padded cell')
   strip.paste(resized,(256*i+x,y));transforms.append(dict(source_bbox=boxes[i],scale=scale,destination=[x,y],body_foot232=True))
  spec=dict(frames=list(range(n)),fps=dict(idle=5,move=10,attack=12.5,skill=12,hit=1000/90,death=7)[slot],loop=slot in ('idle','move'))

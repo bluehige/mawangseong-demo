@@ -328,5 +328,273 @@
       }
     ],
     "utc": "2026-11-10T22:23:58.136222+00:00"
+  },
+  {
+    "species": "rat_union",
+    "stage": "bible",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Front/SE show compact three-knight squad versus crowned captain plus three companions in cheese cart. Silver/blue-gray versus teal/brass accents differ. NE shows backs with natural companion occlusion; group and vehicle masses remain, no retreat to base form.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/bible/attempt1.png",
+        "sha256": "05a6935fceaa8d564f28f3e362056090dc6c0e69658491b6089e420251835612",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/bible/attempt1.png",
+        "sha256": "6043a8a7cd2932bbb02890cbfd651d3ad5caf55d74b74913c608442d4484dbce",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/rat_union-bible-review-1.png",
+        "sha256": "95cc5f6ac1364cafc87491512347951fa95e61b65e02fbf8e4bca521d1e54558",
+        "size": [
+          960,
+          840
+        ]
+      }
+    ],
+    "utc": "2026-11-10T22:27:25.763709+00:00"
+  },
+  {
+    "species": "rat_union",
+    "stage": "idle",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "All four direction strips inspected. Three rat helmets/ears remain readable in NE, cart has two stable wheels and rear cape. Knight SE attempt2 removes broad white sticker aura; gold glow is compact at pennant. Both branch masses and material colors stable.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/SE/idle/attempt2.png",
+        "sha256": "c55ebd8125f7bf4d15f60da9f65562d31c85df7c87d9349ac8ccfdb9648699b1",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/NE/idle/attempt1.png",
+        "sha256": "ecf95779400d6b7b1053f4f3061ea72057f3eab78a8700fa4e1c44b5a1ec9ec6",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/SE/idle/attempt1.png",
+        "sha256": "c34a7a3ea243a6d1ddfcaed0a8bb9703c23ac260b9999b8a68b173096e18e1e3",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/NE/idle/attempt1.png",
+        "sha256": "8cb3b627e6b9596e282f5060db5bbb09fdef5eeac059131095be9953dd2720c6",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/rat_union-idle-review-1.png",
+        "sha256": "af9ded8dfef0712cf69704e88829743646ff555deaaad65a44b6a6afa4aeaf74",
+        "size": [
+          960,
+          720
+        ]
+      }
+    ],
+    "utc": "2026-11-10T22:31:12.091033+00:00"
+  },
+  {
+    "species": "rat_union",
+    "stage": "combat",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Eight selected attack/skill rows inspected. F3 fork poke/cart bump distinct, squad and cart remain complete in both views. Knight shield/flag gold light and cart wheel teal cores visibly intensify at F3/F4. Rear views stay rear-facing; no broad connecting halos in accepted rows.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/SE/attack/attempt1.png",
+        "sha256": "ca6179dcee8938ef16b4fb8c629c4c031f508153ef3efb6912365fb054bf9c13",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/NE/attack/attempt1.png",
+        "sha256": "97add3f207fbabadfb431d626d064c06f3b4f2c3e291aad387eafe69e6694d2a",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/SE/skill/attempt1.png",
+        "sha256": "4e3938f9c0ed0b1caaabbc9bc08e2c965c44797bdcfd1d307298e283cddeb7b6",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/NE/skill/attempt2.png",
+        "sha256": "00d72e9f58687b319aabab126aac2be4c636fb682bd8ffcefb1f90833ee21fe0",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/SE/attack/attempt1.png",
+        "sha256": "e69b48fd56b045936f87cda5f832a03ff5cdcacc103414afcc5980a52b0042e0",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/NE/attack/attempt1.png",
+        "sha256": "b991a4bb8f3365ce56f063da8d3bf7309fbc9aeec873339e590559ca55df1c6f",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/SE/skill/attempt2.png",
+        "sha256": "4eaaf195d1569b337c3e926f1a87282829e8b3c70b2f2c3be407899211ea325d",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/NE/skill/attempt1.png",
+        "sha256": "df2a456123dcf707d6c891b488b5ba08f7ef0e7af6effd04f86b94403e5d122f",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/rat_union-combat-review-1.png",
+        "sha256": "13b4192388ae9081d4e5c4b02bdae964fe49983e3fc455a4d3d0e1ec8f8c10f8",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/rat_union-combat-review-2.png",
+        "sha256": "52d60f14b6b900be42c295f97336f8261d727b1f70d734feb30c20c749ce55f1",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-10T22:37:04.126219+00:00"
+  },
+  {
+    "species": "rat_union",
+    "stage": "rest",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Initial four contact sheets plus corrected SE move attempt2, SE hit attempt3 and cart portrait attempt2 trio inspected. All gear/group retained during walk/recoil/collapse; accepted squad edges have no broad white sticker halo. Portraits now show large captain/companion faces and upper cart rim, no wheels, expressions neutral/joy/tired differ.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/SE/move/attempt2.png",
+        "sha256": "b589024b82b037f8fe8fff053a014e80c6faa10f0d155f6f706af59ae251d02f",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/NE/move/attempt1.png",
+        "sha256": "444f6da12454ba3f8acdb637268587a7099128825c8f003e1d1ba3f6ea96e9b4",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/SE/hit/attempt3.png",
+        "sha256": "c531226eb1dd32403dcd7e8d11266fc43e573fbf8811e4f7670011236d82ae3c",
+        "attempt": 3
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/NE/hit/attempt1.png",
+        "sha256": "8efb439c04ab749917d187886e56f8a2d1f78abed049712db9c755c96bfa92fb",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/SE/death/attempt1.png",
+        "sha256": "e4e3d52d0e790af22687c0778e72975f0621bcea56c75d42d061739a6a371209",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/NE/death/attempt1.png",
+        "sha256": "6a27a8635cc6e32b683b9a519ee2b6777e61f984cf531ff5c9f1b9a69b8d7ed0",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/portrait_base/attempt1.png",
+        "sha256": "a79b13f2806fe453ad2a825af3a5d7c14f88f42cdd1e13304fa8072e5cf56f39",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/portrait_victory/attempt1.png",
+        "sha256": "74b5128e4bd0114cf7935491cf405820210d3bc7dee8eec6c7ce00a415bfb20d",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/portrait_wounded/attempt1.png",
+        "sha256": "0192cd9adfa28601e06b805b32bfd59f5e0882a7f7cbc4a97043fb1200515eb4",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/SE/move/attempt1.png",
+        "sha256": "8cd41f6447740705b0a416f0cec2d865f32bccbb63cf9ea813ed7e5656f2a0fc",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/NE/move/attempt1.png",
+        "sha256": "eba259175ffb0cb3e90e9bf5862f57c2180e3ee4edc0a7afa97e4bc60ee19a78",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/SE/hit/attempt1.png",
+        "sha256": "b39f0eabad0ccadddbb011e0ee8245f058e7e0472d8fc463dc5869fa5b7dfa94",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/NE/hit/attempt1.png",
+        "sha256": "9c7af9d7f8c1077a738b8188c0e8252d9ad72a5f277b41db743713546d02be24",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/SE/death/attempt1.png",
+        "sha256": "8aeecab59898c9620798f3601ebba1e94c398f2cce24d24f3ab85da352910331",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/NE/death/attempt1.png",
+        "sha256": "ad6d9074e21cd0b6f8fcd94ee349ba1a249a71c54e352f17a3916e5c4ce27490",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/portrait_base/attempt2.png",
+        "sha256": "a2e1155cf0cc8e31300833aa062f869cbd96fb5c9589c059be916814e70fb6f6",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/portrait_victory/attempt2.png",
+        "sha256": "ad6cb75fc14847952bd4a2c44f5d6f7039b4a890509bbd6300969636e71ed0f7",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/portrait_wounded/attempt2.png",
+        "sha256": "fb9655965db958503c9c58c0429b9be8c689ad9d2b58e057e30e07610038335d",
+        "attempt": 2
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/rat_union-rest-review-1.png",
+        "sha256": "3c2d50b88e6af7932d237ec24ad83e9618f024d477ed6a7e3dbbfe10c69d6e04",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/rat_union-rest-review-2.png",
+        "sha256": "a7c52f69c7fe904b1615fed00dce15d769da1f5d47e27a9b86941f2d7fb22d3b",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/rat_union-rest-review-3.png",
+        "sha256": "c5ab599eec43605dcc0edfa43d25195d825da3027ff2093426236e34441aa8f9",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/rat_union-rest-review-4.png",
+        "sha256": "a300eb666048a60be15b9cc5fe67479691d97cda783d67361a988f60976ab59d",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-10T22:51:53.141263+00:00"
   }
 ]

@@ -1,0 +1,24 @@
+{
+  "asset": "rat_union_grand_union",
+  "kind": "row",
+  "direction": "SE",
+  "slot": "skill",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/SE/skill/attempt1.png",
+  "sha256": "431bd617e4afda73745b243ece5302486ed3cafaea6d80d3971b6c45c4900cfe",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-260fe3c8-c0c3-4b9b-8e09-f740dfe36ef9.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.6972371875095388,
+  "native_alpha": true,
+  "failures": [
+    "Detached glow exceeds owner-bay radius"
+  ],
+  "pass_all": false,
+  "qa_algorithm": "0183d island-owner-v2"
+}

@@ -5,3 +5,4 @@
 | 종 | 생성 횟수 | 거절 후보/재생성 | 최종 미달 | 남은 종 |
 |---|---:|---:|---:|---|
 | kobold_scout | 36 | 4/4 | 0 | rat_union, crumpled_map, river_frog, glue_snail, under_bed_shadow, candle_wisp, curse_doll, mole_digger, hollow_armor |
+| rat_union | 41 | 9/9 | 0 | crumpled_map, river_frog, glue_snail, under_bed_shadow, candle_wisp, curse_doll, mole_digger, hollow_armor |

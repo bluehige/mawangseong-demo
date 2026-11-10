@@ -1,0 +1,27 @@
+{
+  "asset": "rat_union_grand_union",
+  "kind": "portrait_victory",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 2,
+  "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/portrait_victory/attempt2.png",
+  "sha256": "ad6cb75fc14847952bd4a2c44f5d6f7039b4a890509bbd6300969636e71ed0f7",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-a47ced56-73df-490a-a841-eb277201de0c.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.2074815137016094,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/assembled/portrait_victory-attempt2.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 27508,
+    "after_resize": 2724
+  },
+  "pass_all": true
+}

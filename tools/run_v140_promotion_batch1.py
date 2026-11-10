@@ -9,6 +9,10 @@ import run_v140_promotion_pilot2 as p
 ROOT=p.ROOT;SOURCE=ROOT/'assets/source/imagegen/v140_promotion/batch1';OUT=ROOT/'tmp/v140_promotion/batch1'
 START='045f3926d5db1d7bec94edc804b418fc5152d6d2';SPECIES=['kobold_scout','rat_union','crumpled_map','river_frog','glue_snail','under_bed_shadow','candle_wisp','curse_doll','mole_digger','hollow_armor']
 dump,load,sha,font,fit=p.dump,p.load,p.sha,p.font,p.fit_paste
+def dump(path,value):
+ path=Path(path);path.parent.mkdir(parents=True,exist_ok=True);pending=path.with_name(path.name+'.writing')
+ pending.write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n');pending.replace(path)
+p.dump=dump
 # Accent changes are user-authorized; preserve concept geometry, original species color and face.
 CONFIG=[
  ('kobold_scout_expedition_captain','초록갈색','남색·아이보리','556C43 263F66 E5D8B5 BD9B51 70513D 9CA9AF 353B39','Navy coat, ivory trim; gold limited to buttons/telescope.','flag1, map tube1, large buttons3, no fine embroidery','short forward telescope baton thrust','raise expedition flag; three existing buttons and telescope lens flare locally','coat',1),
@@ -80,11 +84,17 @@ def job(asset,kind,direction='SE',slot='idle',attempt=1):
   prompt+=' Material colors stay identical in ALL frames. Stronger skill light is limited to existing accent cores and compact halos, together UNDER10% of body area; never whitewash the body or costume. A rear-visible existing crest/tool tip may carry the same local magic light when the front lens is occluded. '
   if attempt>1:
    prev=p.selected(asset,'row',direction,slot,True);prompt+='Correct previous QA rejection without reducing promoted grandeur: '+str(prev.get('failures'))+'. Keep identical unit extent/gear color anchors, extra empty borders, ALL solid bodies separated by native alpha0. '
+   human=[load(f).get('human_review_rejection') for f in folder.glob('attempt*-qa.json')];prompt+=' Keep ALL prior human corrections: '+'; '.join(h for h in human if h)+'. '
+   if any('boundary' in f.lower() or 'exceeds' in f.lower() for f in prev.get('failures',[])):prompt+=' Outer10% border of the ENTIRE raw canvas must be completely alpha0, not just visually empty. No speck, shadow, haze, cropping, guide line or ornament touches any canvas edge. Whole complete figures uniformly smaller; all gear stays full-proportion. '
    if any('color' in f for f in prev.get('failures',[])):prompt+=' COLOR REJECTION: all skin, coat, cape and armor materials must retain IDENTICAL base colors in EVERY frame. Brightness changes ONLY inside tiny existing lamp/lens/button/eye/glow accents, together UNDER10% of solid body area. No gold/white recoloring of body, no faded body or exposure bloom. F3/F4 accent cores brighter, compact halo no larger than the head; surrounding cloth remains dark. '
+   if any('Connected' in f or 'Detached' in f or 'ambiguous' in f for f in prev.get('failures',[])):prompt+=' ISOLATION REJECTION: zoom the WHOLE complete unit farther out to central25% of each bay, at least75% empty transparent bay width. Existing full-size gear stays proportional. Light only inside existing runes/flag-tip/crystal core; no detached sparks, dotted trails, connecting haze, white outline or glow film. ALL space beyond the compact equipment envelope must be native alpha0. Bright skill is visible core intensity, not larger effect radius. '
  else:
   assert kind.startswith('portrait_');b=p.selected(asset,'bible');assert b;refs=[ROOT/b['source'],OUT/'portrait-reference.png',raw_concept(asset)];state=kind.split('_',1)[1]
   expression=dict(base='calm expert confidence',victory='proud joyful warm smile',wounded='tired but brave, small cloth bandage, no blood')[state]
   prompt='Use case: stylized-concept. ONE square native transparent UI PORTRAIT. Reference1 production bible identity,reference2 existing promotion atlas framing only,reference3 approved bold concept. '+identity+style+'Centered FRONT3/4 BUST, same head scale and crop as existing promotion portraits; '+expression+'. Show face(s) and signature major promoted equipment/glow. For party show the compact squad faces; for vehicle/bear show rider and signature front. Bottom torso naturally cropped, transparent margin at top/sides. No full-body feet, frame, text, background, scenery, shadows or checkerboard. Final512x512.'
+ if kind.startswith('portrait_'):prompt+=' TIGHT UI CROP OVERRIDE: group heads and signature headgear occupy most of the square, shoulders fill the lower area. NOT a miniature full-body sprite or character sheet. Lower torso, vehicle wheels, legs and bear feet MUST be outside the crop. For a vehicle party, show captain/companion HEADS and upper cart rim only. Face readability takes priority over fitting an entire flag, tool or vehicle. '
+ if kind!='row' and attempt>1:
+  prev=p.selected(asset,kind,direction,slot,True);prompt+=' Previous rejection to correct: '+str(prev.get('failures'))+'. Preserve all approved identity features while fixing this composition issue. '
  dest.with_name(dest.stem+'-prompt.txt').write_text(prompt.rstrip()+'\n',encoding='utf-8',newline='\n');jp=OUT/'jobs'/f'{asset}-{kind}-{direction}-{slot}-{attempt}.json';j=dict(asset=asset,kind=kind,direction=direction,slot=slot,attempt=attempt,destination=str(dest),prompt=prompt,referenced_image_paths=[str(x) for x in refs],job_path=str(jp));dump(jp,j);return j
 
 def bible_reference(asset):
@@ -95,11 +105,26 @@ def accept(job_path,generated):
  dest=Path(j['destination']);report=dest.with_name(dest.stem+'-qa.json')
  if not report.exists():p.accept(job_path,generated)
  else:assert sha(dest)==sha(Path(generated))
+ # Repair interrupted QA->prompt-index->call-index writes idempotently.
+ rec=load(report);key=dest.relative_to(SOURCE/j['asset']).as_posix();exact=SOURCE/j['asset']/'exact-prompts.json';prompts=load(exact) if exact.exists() else {}
+ if key in prompts:assert prompts[key]==j['prompt']
+ else:prompts[key]=j['prompt'];dump(exact,prompts)
+ calls_path=SOURCE/'generation-calls.json';calls=load(calls_path) if calls_path.exists() else [];matches=[c for c in calls if c['source']==rec['source']]
+ if matches:assert len(matches)==1 and matches[0]['sha256']==rec['sha256']
+ else:calls.append(rec);assert len(calls)<=p.GENERATION_LIMIT;dump(calls_path,calls)
  dump(receipt,dict(job=j,generated_path=generated,status='RECORDED',source_sha256=sha(dest)))
+
+def recover_receipts():
+ for path in (SOURCE/'receipts').glob('*.json'):
+  receipt=load(path)
+  if receipt['status']=='RECORDED':continue
+  j=receipt['job'];job_path=Path(j['job_path']);assert Path(j['destination']).is_relative_to(SOURCE)
+  if not job_path.exists():dump(job_path,j)
+  accept(job_path,receipt['generated_path'])
 
 STAGES=dict(bible=[('bible','SE','idle')],idle=[('row',d,'idle') for d in ('SE','NE')],combat=[('row',d,s) for s in ('attack','skill') for d in ('SE','NE')],rest=[('row',d,s) for s in ('move','hit','death') for d in ('SE','NE')]+[(f'portrait_{s}','SE','idle') for s in ('base','victory','wounded')])
 def next_jobs(species,stage):
- result=[];manifest=load(SOURCE/'manifest.json');calls=load(SOURCE/'generation-calls.json') if (SOURCE/'generation-calls.json').exists() else []
+ recover_receipts();result=[];manifest=load(SOURCE/'manifest.json');calls=load(SOURCE/'generation-calls.json') if (SOURCE/'generation-calls.json').exists() else []
  elapsed=(datetime.now(timezone.utc)-datetime.fromisoformat(manifest['started_utc'])).total_seconds()/60
  if elapsed>=600:raise ValueError('600 minute hard limit; preserve completed work and report partial')
  if elapsed>=540 and stage=='bible' and not any(c['asset'].startswith(species+'_') for c in calls):raise ValueError('540 minute boundary: do not start a new species')
@@ -171,10 +196,10 @@ def finish(species):
    prompts.append(pr)
   dates=[c['generated_date'] for c in calls if c['asset']==asset]
   dest,content,_=p.provenance.render(images,prompts,[],folder/'SOURCE.md','1.4.0',dates[0],'0183g batch1. GPT internal native transparency requested on every call. Originals byte-preserved, including rejected sources. No runtime assets. Same 0183d QA thresholds, group-aware alpha ownership, common-row uniform resize/placement, only alpha1..8 cleanup. Equipment color proxies require human confirmation. Simplification: '+r['simplify'],source_only=True);dest.write_text(content,encoding='utf-8')
- dump(ROOT/'data/v140/unit_visual_profiles_batch1.draft.json',dict(target_version='1.4.0',runtime_connection=False,status='DRAFT_USER_REVIEW_PENDING',profiles=profiles));comparisons(profiles);summarize()
+ dump(ROOT/'data/v140/unit_visual_profiles_batch1.draft.json',dict(target_version='1.4.0',runtime_connection=False,status='DRAFT_USER_REVIEW_PENDING',profiles=profiles));p.retention(profiles);comparisons(profiles);summarize()
 
 def summarize():
- calls=load(SOURCE/'generation-calls.json') if (SOURCE/'generation-calls.json').exists() else [];rows=[];units={};missing=[]
+ calls=load(SOURCE/'generation-calls.json') if (SOURCE/'generation-calls.json').exists() else [];rows=[];units={};missing=[];history=load(SOURCE/'visual-review.json') if (SOURCE/'visual-review.json').exists() else [];reviewed={(h['stage'],s['source'],s['sha256']) for h in history if h['status']=='TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING' for s in h['sources']}
  for a,r in UNITS.items():
   selected=[];miss=[]
   for stage,items in STAGES.items():
@@ -183,6 +208,7 @@ def summarize():
     if rec:
      selected.append(rec)
      if kind=='row':rows.append(rec)
+     if (stage,rec['source'],rec['sha256']) not in reviewed:miss.append('visual_review/'+kind+'/'+d+'/'+s)
     else:miss.append(kind+'/'+d+'/'+s)
   c=[v for v in calls if v['asset']==a];frames=sum(p.COUNTS[v['slot']] for v in selected if v['kind']=='row');units[a]=dict(title=r['title'],species=r['species'],status='PASS' if not miss else 'PARTIAL',frames=frames,rows=sum(v['kind']=='row' for v in selected),generation_count=len(c),rejected=sum(not v['pass_all'] for v in c),retries=sum(v['attempt']>1 for v in c),missing=miss);missing.extend(a+'/'+m for m in miss)
  first=[v for v in calls if v['kind']=='row' and v['attempt']==1];summary=dict(task='0183g',status='success' if not missing else 'partial',generation_count=len(calls),first_row_candidates=len(first),first_row_failures=sum(not v['pass_all'] for v in first),first_row_failure_rate=sum(not v['pass_all'] for v in first)/max(1,len(first)),selected_rows=len(rows),selected_frames=sum(p.COUNTS[v['slot']] for v in rows),units=units,missing=missing,runtime_connection=False)
@@ -232,25 +258,41 @@ def progress(species):
  print(json.dumps(dict(species=species,units=u,remaining=remaining),ensure_ascii=False))
 
 def verify():
- s=summarize();calls=load(SOURCE/'generation-calls.json');assert len(calls)+load(SOURCE/'manifest.json').get('interrupted_before_output',0)<=550;owners={};profiles=load(ROOT/'data/v140/unit_visual_profiles_batch1.draft.json')['profiles']
+ s=summarize();calls=load(SOURCE/'generation-calls.json');assert len(calls)+load(SOURCE/'manifest.json').get('interrupted_before_output',0)<=550;owners={};profiles=load(ROOT/'data/v140/unit_visual_profiles_batch1.draft.json')['profiles'];assembly_missing=[a+'/profile' for a in UNITS if a not in profiles]
  for c in calls:
   raw=ROOT/c['source'];assert sha(raw)==c['sha256'];assert c['attempt']<=4;assert c['source'] not in owners;owners[c['source']]=1
   prompts=load(SOURCE/c['asset']/'exact-prompts.json');assert raw.with_name(raw.stem+'-prompt.txt').read_text(encoding='utf-8').rstrip()==prompts[raw.relative_to(SOURCE/c['asset']).as_posix()].rstrip()
  for a,profile in profiles.items():
   assert not profile['enabled'] and not profile['runtime_connection'];text=(SOURCE/a/'SOURCE.md').read_text(encoding='utf-8')
+  assert set(profile['directions'])=={'SE','NE'}
   for field in ('Generation model: GPT internal image generation','Target version: 1.4.0','Runtime image path: N/A'):assert field in text
   import re
   mapped=re.findall(r'^- Source image path: (.+)$',text,re.M);assert len(mapped)==len(set(mapped))
   assert set(mapped)=={im.relative_to(ROOT).as_posix() for im in (SOURCE/a).rglob('*.png')}
-  for entry in profile['directions'].values():
+  for direction,entry in profile['directions'].items():
+   assert entry['grid']==dict(columns=6,rows=6,cell_size=[256,256]) and entry['pivot']==[128,232]
+   for row,(slot,n) in enumerate(p.COUNTS.items()):
+    if not p.selected(a,'row',direction,slot):continue
+    assert slot in entry['animations'] and entry['animations'][slot]['frames']==[row*6+i for i in range(n)]
+    if slot=='attack':assert entry['animations'][slot]['strike_frame']==2 and entry['animations'][slot]['frame_seconds']==[.08,.08,.06,.06,.06,.08]
    q=p.qa.inspect(Image.open(ROOT/entry['sheet']),entry)
    for f in q['frames']:assert f['foot_check']=='PASS' and f['height_check']!='REVIEW' and f['edge_pixels']==0 and f['fringe_noise_pixels']==0 and f['palette_distance']<=75
+  for state in ('base','victory','wounded'):
+   if p.selected(a,'portrait_'+state):assert state in profile['portraits']
   for path in profile['portraits'].values():assert Image.open(ROOT/path).size==(512,512)
+ for species in SPECIES:
+  if not all(a in profiles for a,r in UNITS.items() if r['species']==species):continue
+  for suffix in ('concept-vs-idle','SE-animations'):
+   if not (OUT/f'{species}-{suffix}.png').exists():assembly_missing.append('comparison/'+species+'/'+suffix)
+ for prefix,count in [('overview',(len(profiles)+9)//10),('portraits',(len(profiles)+6)//7)]:
+  for page in range(1,count+1):
+   if not (OUT/f'{prefix}-{page}.png').exists():assembly_missing.append(f'comparison/{prefix}-{page}')
+ if not (OUT/'REVIEW.md').exists():assembly_missing.append('comparison/REVIEW.md')
  for im in OUT.glob('*.png'):assert max(Image.open(im).size)<=960
  changed=subprocess.check_output(['git','diff','--name-only',START],cwd=ROOT,text=True).splitlines()+subprocess.check_output(['git','ls-files','--others','--exclude-standard'],cwd=ROOT,text=True).splitlines()
  allowed={'tools/run_v140_promotion_pilot2.py','tools/run_v140_promotion_batch1.py','tools/test_v140_promotion_batch1.py','data/v140/unit_visual_profiles_batch1.draft.json','assets/source/imagegen/v140_promotion/README.md','docs/handoff/V140_PROMOTION_DESIGN_ART_PILOT_2026-11-10.md'}
  assert all(v in allowed or v.startswith(SOURCE.relative_to(ROOT).as_posix()+'/') for v in changed),changed
- result=dict(status='PASS' if not s['missing'] else 'PARTIAL',generation_count=len(calls),frames=s['selected_frames'],missing=s['missing'],godot='NOT_RUN',full_review='NOT_REQUESTED',source_policy='UNSUPPORTED_SOURCE_ONLY');dump(SOURCE/'verification.json',result);print(json.dumps(result,ensure_ascii=False))
+ missing=s['missing']+assembly_missing;result=dict(status='PASS' if not missing else 'PARTIAL',generation_count=len(calls),profiles=len(profiles),frames=s['selected_frames'],missing=missing,godot='NOT_RUN',full_review='NOT_REQUESTED',source_policy='UNSUPPORTED_SOURCE_ONLY');dump(SOURCE/'verification.json',result);print(json.dumps({**{k:v for k,v in result.items() if k!='missing'},'missing_count':len(missing)},ensure_ascii=False))
 
 if __name__=='__main__':
  parser=argparse.ArgumentParser();parser.add_argument('mode',choices=['prepare','next','accept','review','mark','reject','finish','progress','verify']);parser.add_argument('--species');parser.add_argument('--stage');parser.add_argument('--asset');parser.add_argument('--kind',default='row');parser.add_argument('--direction',default='SE');parser.add_argument('--slot',default='idle');parser.add_argument('--reason');parser.add_argument('--job');parser.add_argument('--generated');a=parser.parse_args()

@@ -1,0 +1,27 @@
+{
+  "asset": "rat_union_cheese_knights",
+  "kind": "portrait_victory",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/portrait_victory/attempt1.png",
+  "sha256": "74b5128e4bd0114cf7935491cf405820210d3bc7dee8eec6c7ce00a415bfb20d",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-2fb0fda0-df87-4383-9d12-f5fd6e1b40f2.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.4280706841774583,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/assembled/portrait_victory-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 77266,
+    "after_resize": 3240
+  },
+  "pass_all": true
+}

@@ -1,0 +1,21 @@
+{
+  "job": {
+    "asset": "rat_union_cheese_knights",
+    "kind": "row",
+    "direction": "SE",
+    "slot": "move",
+    "attempt": 2,
+    "destination": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch1\\rat_union_cheese_knights\\SE\\move\\attempt2.png",
+    "prompt": "Use case: stylized-concept. ONE HORIZONTAL STRIP of EXACTLY 6 separated complete unit poses in equal-width bays, native transparent RGBA. APPROVED BOLD TIER2 DESIGN: ONE compact unit of EXACTLY THREE cute gray RAT KNIGHTS with pink ears: three simple silver helmets and plate tabards, triangular yellow cheese shields, fork lances and one short shared glowing golden cheese pennant. Tight triangular formation, tall upright knight silhouette. Each rat face readable at tiny scale, no crowd, no separate ground tiles. COLOR DIRECTION: Silver armor and muted cheese yellow, blue-gray tabards. Fixed production simplification: exactly3 rats,3 cheese shields,3 short fork spears,one pennant; huddle touching. 0147 remake clean soft-painted modeled2D chibi, warm cute noble tone, restrained saturation, upper-left key light, cool ambient. SE: FRONT3/4 facing bottomRIGHT, face visible. ACTION move: 6 grounded walking/rolling/gliding phases appropriate to species. No bounce, under2% height variation, same scale. Each bay contains exactly ONE complete promoted unit, even if unit has multiple rats or rider. Each unit stays compact and all of its companions remain in its own bay. FIRST CALL PRODUCTION RULE: match COMPACT gutter guide, ZOOM FAR OUT. Entire figure INCLUDING all full-size equipment, companions, particles and glow is at most40% of its bay width and about15-18% of TOTAL canvas height. At least60% empty transparent width between complete silhouettes. Shared bottom-contact line88%canvas height. ALL raw figures are uniformly small; final assembly restores cell size. Never shrink only promotion gear. No bobbing or per-frame scaling. Preserve major silhouette, equipment counts and local luminous points in EVERY frame including death. All particles close above body bottom and within10%bay width from owner. No broad haze, floor shadows, connected glows, trails across bays, drawn checkerboard, text, numbering, layout marks, panels, ground scenery or cropping. Native alpha0 empty pixels between and outside every pose. Hands touch held tools. True rear view throughout NE. LAST reference is approved SAME-DIRECTION idle; lock its camera, body/gear proportions and simplified motifs.  Material colors stay identical in ALL frames. Stronger skill light is limited to existing accent cores and compact halos, together UNDER10% of body area; never whitewash the body or costume. A rear-visible existing crest/tool tip may carry the same local magic light when the front lens is occluded. Correct previous QA rejection without reducing promoted grandeur: ['Human style rejection: remove the white sticker outline and broad white aura around helmets/body/feet, as corrected approved SE idle attempt2. Preserve three knights and all gear; glow ONLY at pennant tip.']. Keep identical unit extent/gear color anchors, extra empty borders, ALL solid bodies separated by native alpha0. ",
+    "referenced_image_paths": [
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch1\\rat_union_cheese_knights\\bible\\attempt1.png",
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch1\\gutter-6-compact.png",
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\concept3\\rat_union_cheese_knights\\attempt1.png",
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch1\\rat_union_cheese_knights\\SE\\idle\\attempt2.png"
+    ],
+    "job_path": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch1\\jobs\\rat_union_cheese_knights-row-SE-move-2.json"
+  },
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-c99ff3cc-7733-4d04-9865-fc2d4c6bd91a.png",
+  "status": "RECORDED",
+  "source_sha256": "b589024b82b037f8fe8fff053a014e80c6faa10f0d155f6f706af59ae251d02f"
+}
