@@ -1,0 +1,180 @@
+{
+  "asset": "river_frog_monsoon_singer",
+  "kind": "row",
+  "direction": "SE",
+  "slot": "hit",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/SE/hit/attempt1.png",
+  "sha256": "6e94a4d3555760f5d0756aed00fd19738b05677951ca841c8caf3021b449b7b7",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-e4a339ae-dd44-4b6e-8554-05e0150e9a81.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 254,
+  "transparent_fraction": 0.6866148011354964,
+  "native_alpha": true,
+  "failures": [
+    "Human style rejection: broad luminous WHITE STICKER AURA surrounds the entire frog/robe/feet in both hit frames. Remove whole-body perimeter glow. Preserve natural blue cloth, umbrella, cloud, microphone and two tadpoles. Only existing cloud drops/microphone may glow locally; small recoil and close tiny impact ticks are enough, no white flash outline."
+  ],
+  "frames": [
+    {
+      "slot": "hit",
+      "frame": 0,
+      "cell": 0,
+      "height": 168,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 49.0578727524973,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.591715976331361,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "hit",
+      "frame": 1,
+      "cell": 1,
+      "height": 169,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 47.80510095147176,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.591715976331361,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": false,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "consistency": {
+    "silhouette_area": [
+      23689,
+      25103
+    ],
+    "area_spread_fraction": 0.05796032136415806,
+    "area_cv": 0.02898016068207903,
+    "mean_rgb": [
+      [
+        161.60719305683543,
+        157.02626045128923,
+        130.1379574736231
+      ],
+      [
+        158.0521475542824,
+        154.475249377263,
+        129.49791299030576
+      ]
+    ],
+    "max_pairwise_mean_rgb_distance": 4.422178531634814,
+    "body_centroids": [
+      [
+        122.53493182489763,
+        152.86183460677952
+      ],
+      [
+        124.82213281281122,
+        151.12679759391307
+      ]
+    ],
+    "equipment_proxies": {
+      "raincoat": {
+        "frames": [
+          {
+            "pixels": 5045,
+            "centroid": [
+              106.33994053518335,
+              160.27730426164518
+            ]
+          },
+          {
+            "pixels": 5418,
+            "centroid": [
+              109.6015134736065,
+              160.11517165005537
+            ]
+          }
+        ],
+        "presence_proxy": [
+          1,
+          1
+        ],
+        "presence_fraction": 1.0,
+        "min_to_median_area_ratio": 0.9643505686705534,
+        "max_centroid_shift_px": 3.26560025361268
+      }
+    },
+    "glow_bright_color_pixels": [
+      4778,
+      4996
+    ],
+    "limits": {
+      "area_spread": 0.4,
+      "mean_rgb_delta": 35,
+      "equipment_centroid_px": null
+    },
+    "limitations": "Equipment is COLOR+REGION proxy, not semantic detection. Presence/occlusion and skill brighter-glow require human contact-sheet confirmation. Death silhouette/position changes are intentional and reported, not forced equal.",
+    "failures": [],
+    "pass_all": true
+  },
+  "transforms": [
+    {
+      "source_bbox": [
+        329,
+        226,
+        725,
+        583
+      ],
+      "scale": 0.5771144278606966,
+      "destination": [
+        13,
+        44
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1466,
+        216,
+        1868,
+        581
+      ],
+      "scale": 0.5771144278606966,
+      "destination": [
+        12,
+        39
+      ],
+      "body_foot232": true
+    }
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 256563,
+    "after_resize": 1643
+  },
+  "visible_islands": 12,
+  "island_owner_conflicts": 0,
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "particle_ownership": "whole connected visible islands: contained body seed owns entire fringe; seedless particles require unique nearest-body owner; touching bodies rejected; max distance30% source bay; bbox within own bay plus15% angled-equipment allowance",
+  "pass_all": false,
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/assembled/rows/SE/hit/attempt1.png",
+  "human_review_rejection": "Human style rejection: broad luminous WHITE STICKER AURA surrounds the entire frog/robe/feet in both hit frames. Remove whole-body perimeter glow. Preserve natural blue cloth, umbrella, cloud, microphone and two tadpoles. Only existing cloud drops/microphone may glow locally; small recoil and close tiny impact ticks are enough, no white flash outline."
+}

@@ -1,0 +1,27 @@
+{
+  "asset": "river_frog_pond_king",
+  "kind": "portrait_wounded",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/portrait_wounded/attempt1.png",
+  "sha256": "6366149f8833882e38c93c8628ca1cd4fae51e6abefa235a8a8f0a713a41e1a2",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-84d3f48f-ad50-4606-ba98-099eed4d80be.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.2504158940195203,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/assembled/portrait_wounded-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 28043,
+    "after_resize": 2879
+  },
+  "pass_all": true
+}

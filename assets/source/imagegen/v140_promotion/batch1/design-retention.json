@@ -383,8 +383,134 @@
       "glow_metric_note": "Saturated bright-pixel proxy, not proof of emission; manually inspect actual lantern/rune/crystal glow."
     }
   },
-  "river_frog_pond_king": {},
-  "river_frog_monsoon_singer": {},
+  "river_frog_pond_king": {
+    "SE": {
+      "concept_area_ratio": 0.968990732413092,
+      "row_sizes": {
+        "idle": {
+          "max_height": 181,
+          "mean_area": 24764.75
+        },
+        "move": {
+          "max_height": 183,
+          "mean_area": 24047.5
+        },
+        "attack": {
+          "max_height": 155,
+          "mean_area": 17943.333333333332
+        },
+        "skill": {
+          "max_height": 178,
+          "mean_area": 23602.0
+        },
+        "hit": {
+          "max_height": 167,
+          "mean_area": 20432.0
+        },
+        "death": {
+          "max_height": 163,
+          "mean_area": 17550.25
+        }
+      },
+      "skill_peak_bright_color_fraction_vs_idle": 1.3514670919945324,
+      "glow_metric_note": "Saturated bright-pixel proxy, not proof of emission; manually inspect actual lantern/rune/crystal glow."
+    },
+    "NE": {
+      "concept_area_ratio": 0.8890235795565635,
+      "row_sizes": {
+        "idle": {
+          "max_height": 182,
+          "mean_area": 22811.5
+        },
+        "move": {
+          "max_height": 182,
+          "mean_area": 20628.0
+        },
+        "attack": {
+          "max_height": 182,
+          "mean_area": 22125.0
+        },
+        "skill": {
+          "max_height": 181,
+          "mean_area": 22614.833333333332
+        },
+        "hit": {
+          "max_height": 176,
+          "mean_area": 24581.0
+        },
+        "death": {
+          "max_height": 181,
+          "mean_area": 20954.75
+        }
+      },
+      "skill_peak_bright_color_fraction_vs_idle": 1.0868750209270108,
+      "glow_metric_note": "Saturated bright-pixel proxy, not proof of emission; manually inspect actual lantern/rune/crystal glow."
+    }
+  },
+  "river_frog_monsoon_singer": {
+    "SE": {
+      "concept_area_ratio": 0.8401186115471829,
+      "row_sizes": {
+        "idle": {
+          "max_height": 181,
+          "mean_area": 24007.75
+        },
+        "move": {
+          "max_height": 183,
+          "mean_area": 24171.0
+        },
+        "attack": {
+          "max_height": 182,
+          "mean_area": 22424.833333333332
+        },
+        "skill": {
+          "max_height": 182,
+          "mean_area": 23763.166666666668
+        },
+        "hit": {
+          "max_height": 182,
+          "mean_area": 21846.5
+        },
+        "death": {
+          "max_height": 182,
+          "mean_area": 22146.5
+        }
+      },
+      "skill_peak_bright_color_fraction_vs_idle": 0.9207755286372428,
+      "glow_metric_note": "Saturated bright-pixel proxy, not proof of emission; manually inspect actual lantern/rune/crystal glow."
+    },
+    "NE": {
+      "concept_area_ratio": 0.7746380603523461,
+      "row_sizes": {
+        "idle": {
+          "max_height": 182,
+          "mean_area": 22214.0
+        },
+        "move": {
+          "max_height": 182,
+          "mean_area": 21173.5
+        },
+        "attack": {
+          "max_height": 182,
+          "mean_area": 19801.833333333332
+        },
+        "skill": {
+          "max_height": 183,
+          "mean_area": 20870.0
+        },
+        "hit": {
+          "max_height": 183,
+          "mean_area": 22477.5
+        },
+        "death": {
+          "max_height": 183,
+          "mean_area": 19670.25
+        }
+      },
+      "skill_peak_bright_color_fraction_vs_idle": 0.915654426515384,
+      "glow_metric_note": "Saturated bright-pixel proxy, not proof of emission; manually inspect actual lantern/rune/crystal glow."
+    }
+  },
   "glue_snail_castle_snail": {},
   "glue_snail_rainbow_trail": {},
   "under_bed_shadow_nightmare_captain": {},

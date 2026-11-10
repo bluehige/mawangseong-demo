@@ -1,0 +1,18 @@
+{
+  "job": {
+    "asset": "river_frog_pond_king",
+    "kind": "bible",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "destination": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch1\\river_frog_pond_king\\bible\\attempt1.png",
+    "prompt": "Use case: stylized-concept. ONE transparent RGBA CHARACTER BIBLE. Reference is approved concept, preserve its drastic promoted shape and all large equipment, never revert to base. APPROVED BOLD TIER2 DESIGN: A majestic plump teal BULLFROG POND KING with sleepy kind eyes and cream belly, large gold-and-lotus jewel crown, long layered lotus-leaf royal cape, gold-edged breastplate and oversized softly glowing pink lotus scepter. Tall proud crowned silhouette with stout frog feet. Warm cute royal dignity, no human proportions. COLOR DIRECTION: Teal skin, green leaf cape, pink lotus; gold only crown edge. Fixed production simplification: crown3 points,one lotus scepter,3 large leaf panels. 0147 remake clean soft-painted modeled2D chibi, warm cute noble tone, restrained saturation, upper-left key light, cool ambient. EXACTLY THREE separated full-body equal-scale views in equal thirds: FRONT, SE FRONT3/4 toward bottomRIGHT, NE BACK3/4 toward upperRIGHT. REAR view must show back of helmet/hood/cape/vehicle, not second front face. Each party/vehicle is ONE complete unit per third. Below views:7 color swatches ['57978A', '829754', 'CC9CA7', 'D4BD72', 'E0D4AE', '4F685F', '3A4C4D'] and concise English feature list, SIZE SMALL. Transparent margins, no background panel/paper/ground/shadow/checkerboard. All major shapes and local glow visible. Keep each entire view within central70% of its third.",
+    "referenced_image_paths": [
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\concept3\\river_frog_pond_king\\attempt1.png"
+    ],
+    "job_path": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch1\\jobs\\river_frog_pond_king-bible-SE-idle-1.json"
+  },
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-16878441-bb9d-4f1f-8121-6a27400106c1.png",
+  "status": "RECORDED",
+  "source_sha256": "8086afe9af80f7c52ce1f80f86d8ef21b86424fed01d891042c336731a08498f"
+}

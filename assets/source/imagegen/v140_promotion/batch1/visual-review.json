@@ -864,5 +864,273 @@
       }
     ],
     "utc": "2026-11-10T23:15:55.211900+00:00"
+  },
+  {
+    "species": "river_frog",
+    "stage": "bible",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Selected A1/B2 bibles inspected. A leaf royal cape/lotus crown/scepter and B broad umbrella/blue robe/cloud/microphone/two tadpoles retain tier2 grandeur. B2 removes whole-body white sticker glow; local cloud/drop/music light remains. Three views include true rear gear/cape.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/bible/attempt1.png",
+        "sha256": "8086afe9af80f7c52ce1f80f86d8ef21b86424fed01d891042c336731a08498f",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/bible/attempt2.png",
+        "sha256": "c884367b13a58dafa71c50d7c8c8a9f41e640167eddcbb094502b9d15ddec401",
+        "attempt": 2
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/river_frog-bible-review-1.png",
+        "sha256": "9290866f89b53e244fcb539f7803e0465372220bae441792efd2c11185f4170b",
+        "size": [
+          960,
+          840
+        ]
+      }
+    ],
+    "utc": "2026-11-10T23:19:39.545939+00:00"
+  },
+  {
+    "species": "river_frog",
+    "stage": "idle",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Four selected idle strips inspected. Crowned layered green leaf royal silhouette differs from broad umbrella/blue robe/cloud singer. Frog face and squat feet retained, NE shows backs, two small choir companions stay close with normal occlusion. Corrected singer SE isolated; no broad sticker aura.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/SE/idle/attempt1.png",
+        "sha256": "cdbbe8fcdcc2ed563eb13098d4b6ffea2eb38a842f4a90bf1272f53a936c8fa9",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/NE/idle/attempt1.png",
+        "sha256": "6ccd81b269f17124f480358415ce1fc2cc69f16266c12b5acd6702acb219c547",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/SE/idle/attempt2.png",
+        "sha256": "797954749631333920c657f203e86f52fe02b330f3133f6a0187f7cf4a734811",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/NE/idle/attempt1.png",
+        "sha256": "e3201408fdbe0cdfe11004d278099507fbc40f230f04f118841fb0e2d7d8e66c",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/river_frog-idle-review-1.png",
+        "sha256": "074056b42ee3e021160b7c72d1e1a077a4a0fa7e653575f2e212b93256f1f4e0",
+        "size": [
+          960,
+          720
+        ]
+      }
+    ],
+    "utc": "2026-11-10T23:23:57.622179+00:00"
+  },
+  {
+    "species": "river_frog",
+    "stage": "combat",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Seven original selected combat rows plus corrected king NE attack2 inspected. King staff remains screen-left as NE idle; F3 short bump visible. Pink lotus/crown cores and singer blue drop/microphone cores strengthen at F3/F4 while costumes/large leaf forms remain. Singer NE skill opaque candidate rejected; native-alpha retry accepted.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/SE/attack/attempt1.png",
+        "sha256": "e6dbd53a8b9da0602e1fc0734d756064ff68ba23c768e0b854fa318c3c702e2b",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/NE/attack/attempt2.png",
+        "sha256": "928ae4b0c4839ae99a0ee39e3aa5513383cd06aab70a32465228bafdb755ec54",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/SE/skill/attempt1.png",
+        "sha256": "5880737341444cd7b532ce42fc09f51bae3e755e5973f825171662572f4301cc",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/NE/skill/attempt1.png",
+        "sha256": "fbdb9c3b8b7d5b8578bdaade1af1b088e519c2e42ec6968c4e59b5a6cab5d44e",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/SE/attack/attempt1.png",
+        "sha256": "574c44f4a831fdb4d583ecac4f48495a9f24ee2fdf1f8a45c3561060b3834191",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/NE/attack/attempt1.png",
+        "sha256": "724e7698f8cbd8f842f961ae4be2b04537df5417862ac566288c8e28fe8c9ffa",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/SE/skill/attempt1.png",
+        "sha256": "971977de04294da4597096a1e36e5af1a84ef618b09b477fe8be6b238c45b069",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/NE/skill/attempt2.png",
+        "sha256": "aebd7b76137eb4056631afa4297c7eab86ff1b811ea3338c395253046eb81f1f",
+        "attempt": 2
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/river_frog-combat-review-1.png",
+        "sha256": "5c81e7ee46e7152d18c80ce68e61e901db6c979f7e21f50fdc1f8f2956dc4540",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/river_frog-combat-review-2.png",
+        "sha256": "b25111e4707479c74e3e4f6fe3953e7213e011327b3bb1a71f1cc77a5b15f90b",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-10T23:31:17.946217+00:00"
+  },
+  {
+    "species": "river_frog",
+    "stage": "rest",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Four original final sheets plus corrected king NE hit2 and singer SE hit2 inspected. King held staff now matches idle screen-left in rear actions. Singer hit has clean natural edges, no whole-unit white aura. Walk/recoil/collapse retain crown/leaf/umbrella/cloud/tadpole masses with normal occlusion. Portraits keep frog face and major gear, neutral/joy/tired states differ.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/SE/move/attempt2.png",
+        "sha256": "bb20e8e3d7a5e036a09fbc4f5335fae92f427ca8cf994cf87cdc55cb72b034c8",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/NE/move/attempt1.png",
+        "sha256": "884ac15f89f3c0848e01494d3a0676ca19f65e2f7692fee0f4b48b13fc11227e",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/SE/hit/attempt1.png",
+        "sha256": "e99d82f453cebce39a0ea727c368130e71036f5d56e2bda9dd59fa503a8e84eb",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/NE/hit/attempt2.png",
+        "sha256": "450c150438e38f6d04ccc1e4c457afc00657a91f1de3d6fb577674b049e39697",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/SE/death/attempt1.png",
+        "sha256": "31ca12290508b3c16b2cee546c1468c886babb4952f929082f1314f7bb13ab0b",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/NE/death/attempt1.png",
+        "sha256": "587bd5b98c0ad19b338261fd94e3055d9541a92f1fd7d078c96028b8548eae9b",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/portrait_base/attempt1.png",
+        "sha256": "823c535f788aaceb40abf5638b0f3eb7a6e20bf5ef8c3b3e61dae6485aa5081d",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/portrait_victory/attempt1.png",
+        "sha256": "28f186a11075aa845fe4151199d211c69a6f0e3dc517bf89e35d2be6fae9ea78",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/portrait_wounded/attempt1.png",
+        "sha256": "6366149f8833882e38c93c8628ca1cd4fae51e6abefa235a8a8f0a713a41e1a2",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/SE/move/attempt1.png",
+        "sha256": "b9767fbccaf59e9a7e403833dc75f50bb8643daa978434795ecf268db789d98d",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/NE/move/attempt1.png",
+        "sha256": "2e67f13beb6680ee8b580ad05a275f8806f0431ffc8177f700d7f5a02ae6764b",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/SE/hit/attempt2.png",
+        "sha256": "d08ead84732d03887d2e3ac5bcce25ef8e28857fbb8ca24e0b06d114eb3f3b54",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/NE/hit/attempt1.png",
+        "sha256": "7583ebeea87718a64c09cdf8309a71d00e827fd7c78bce2de421e202eab7c3fb",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/SE/death/attempt1.png",
+        "sha256": "3900a62f6eb1537fd51fbf2a86637c70166c35173153114ffe4d423e925323b6",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/NE/death/attempt2.png",
+        "sha256": "be3c6f6ed9a8279919bbec161f93c1fd83bafbc8da3cc3e5ef2235a2c49388ce",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/portrait_base/attempt1.png",
+        "sha256": "a7941248a9c482c6c920d3c816124c18e0e1a95e73454f40e6559fd400124749",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/portrait_victory/attempt1.png",
+        "sha256": "ed808fe53fda586e8c4676b3c010d9719b8f02c8ea7a86bf1918efb62194b2e9",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/portrait_wounded/attempt1.png",
+        "sha256": "2ef38bf62c8dd086d40616f1d3ca64f46302d2527577bc4ec7a257956b018603",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/river_frog-rest-review-1.png",
+        "sha256": "c6082b1bacc81f1b9d1ca19399343f13a6b5bb1dbb0f487024335c97f9f8019e",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/river_frog-rest-review-2.png",
+        "sha256": "90fff86474266af950476bd2dc63cb6aeb21e0debe1737f5a6d7c9349547bc8a",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/river_frog-rest-review-3.png",
+        "sha256": "9817a2737dacaecb444d84cfe7a2604c3cfcad30e2c3294931fbbeda2a0ad57d",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/river_frog-rest-review-4.png",
+        "sha256": "a4da06c5bac174d8ed45a105ebabacfa1361893d2b5a30528300dd6e2e11aa70",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-10T23:48:21.904150+00:00"
   }
 ]

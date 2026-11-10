@@ -1,0 +1,180 @@
+{
+  "asset": "river_frog_pond_king",
+  "kind": "row",
+  "direction": "NE",
+  "slot": "hit",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/NE/hit/attempt1.png",
+  "sha256": "c2f280245b8355203a436dd0f4057c820f997f94a0efd00c46e690e19092580a",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-036b5540-1cf1-4a53-9374-39867fcda2ed.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.8522010418892382,
+  "native_alpha": true,
+  "failures": [
+    "Human gear continuity rejection: NE idle and corrected NE attack have lotus scepter on SCREEN-LEFT, but this hit row mirrors it to RIGHT. Keep same true NE rear camera and SAME SCREEN-LEFT held staff in BOTH recoil frames. Small body recoil only, no mirror/hand swap, no change to crown/leaf cape."
+  ],
+  "frames": [
+    {
+      "slot": "hit",
+      "frame": 0,
+      "cell": 0,
+      "height": 163,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 50.208777065491404,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 10.43956043956044,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "hit",
+      "frame": 1,
+      "cell": 1,
+      "height": 182,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 47.06631434008349,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 10.43956043956044,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": false,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "consistency": {
+    "silhouette_area": [
+      21808,
+      23316
+    ],
+    "area_spread_fraction": 0.06683804627249357,
+    "area_cv": 0.033419023136246784,
+    "mean_rgb": [
+      [
+        158.2391672011202,
+        124.48139494603186,
+        78.02757688777288
+      ],
+      [
+        163.26049326189096,
+        132.36234812287015,
+        83.13206573139186
+      ]
+    ],
+    "max_pairwise_mean_rgb_distance": 10.647954955705046,
+    "body_centroids": [
+      [
+        126.10115553925165,
+        158.43818782098313
+      ],
+      [
+        125.37129010121805,
+        151.44617430090923
+      ]
+    ],
+    "equipment_proxies": {
+      "cape": {
+        "frames": [
+          {
+            "pixels": 9065,
+            "centroid": [
+              116.13259790402647,
+              167.41897407611694
+            ]
+          },
+          {
+            "pixels": 10716,
+            "centroid": [
+              118.07708100037327,
+              163.11011571481896
+            ]
+          }
+        ],
+        "presence_proxy": [
+          1,
+          1
+        ],
+        "presence_fraction": 1.0,
+        "min_to_median_area_ratio": 0.9165360699661291,
+        "max_centroid_shift_px": 4.727290438475929
+      }
+    },
+    "glow_bright_color_pixels": [
+      7770,
+      8847
+    ],
+    "limits": {
+      "area_spread": 0.4,
+      "mean_rgb_delta": 35,
+      "equipment_centroid_px": null
+    },
+    "limitations": "Equipment is COLOR+REGION proxy, not semantic detection. Presence/occlusion and skill brighter-glow require human contact-sheet confirmation. Death silhouette/position changes are intentional and reported, not forced equal.",
+    "failures": [],
+    "pass_all": true
+  },
+  "transforms": [
+    {
+      "source_bbox": [
+        313,
+        233,
+        785,
+        576
+      ],
+      "scale": 0.48148148148148145,
+      "destination": [
+        14,
+        68
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1410,
+        194,
+        1852,
+        576
+      ],
+      "scale": 0.48148148148148145,
+      "destination": [
+        21,
+        49
+      ],
+      "body_foot232": true
+    }
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 25193,
+    "after_resize": 1698
+  },
+  "visible_islands": 8,
+  "island_owner_conflicts": 0,
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "particle_ownership": "whole connected visible islands: contained body seed owns entire fringe; seedless particles require unique nearest-body owner; touching bodies rejected; max distance30% source bay; bbox within own bay plus15% angled-equipment allowance",
+  "pass_all": false,
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/assembled/rows/NE/hit/attempt1.png",
+  "human_review_rejection": "Human gear continuity rejection: NE idle and corrected NE attack have lotus scepter on SCREEN-LEFT, but this hit row mirrors it to RIGHT. Keep same true NE rear camera and SAME SCREEN-LEFT held staff in BOTH recoil frames. Small body recoil only, no mirror/hand swap, no change to crown/leaf cape."
+}

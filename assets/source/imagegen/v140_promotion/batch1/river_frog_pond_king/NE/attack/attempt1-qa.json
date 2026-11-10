@@ -1,0 +1,392 @@
+{
+  "asset": "river_frog_pond_king",
+  "kind": "row",
+  "direction": "NE",
+  "slot": "attack",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/NE/attack/attempt1.png",
+  "sha256": "a9a95694fe3234fe8d9118be9894d0dca851445c1c836fe9104b81add302aee6",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-0c95ec76-f142-4dac-9961-0d72cd6ace5f.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.8127689936204634,
+  "native_alpha": true,
+  "failures": [
+    "Human gear/camera continuity rejection: approved NE idle holds lotus scepter on SCREEN-LEFT, but this attack jumps it to SCREEN-RIGHT. Keep true NE back view and the SAME hand/screen-LEFT scepter throughout, especially F1 and F6 matching idle. F1/F2 pull staff closer, F3 short clear forward/left lotus-scepter bump below crown, F4/F5/F6 recover. No mirror flip or hand swap. Large crown/cape unchanged."
+  ],
+  "frames": [
+    {
+      "slot": "attack",
+      "frame": 0,
+      "cell": 0,
+      "height": 182,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 45.0531857620708,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 1.098901098901099,
+      "height_limit_percent": 12,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "attack",
+      "frame": 1,
+      "cell": 1,
+      "height": 181,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 44.890639528065236,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 1.098901098901099,
+      "height_limit_percent": 12,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "attack",
+      "frame": 2,
+      "cell": 2,
+      "height": 180,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 45.160321984289396,
+      "strike_frame": true,
+      "empty": false,
+      "height_spread_percent": 1.098901098901099,
+      "height_limit_percent": 12,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "attack",
+      "frame": 3,
+      "cell": 3,
+      "height": 180,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 45.2243089753054,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 1.098901098901099,
+      "height_limit_percent": 12,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "attack",
+      "frame": 4,
+      "cell": 4,
+      "height": 180,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 44.94253823108988,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 1.098901098901099,
+      "height_limit_percent": 12,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "attack",
+      "frame": 5,
+      "cell": 5,
+      "height": 180,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 45.10490184710738,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 1.098901098901099,
+      "height_limit_percent": 12,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": true,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "consistency": {
+    "silhouette_area": [
+      22013,
+      22306,
+      22213,
+      21339,
+      21776,
+      21717
+    ],
+    "area_spread_fraction": 0.04416735178587741,
+    "area_cv": 0.014904954657074879,
+    "mean_rgb": [
+      [
+        158.1265107034073,
+        127.99034819261372,
+        83.76040160032731
+      ],
+      [
+        158.36277829940047,
+        128.2465147870287,
+        83.82709813737715
+      ],
+      [
+        160.83354060849484,
+        129.83593127053933,
+        85.02152283542914
+      ],
+      [
+        158.4536666803089,
+        127.98153015270638,
+        83.61560003620072
+      ],
+      [
+        158.33176587499855,
+        128.05349050503327,
+        83.69957985512954
+      ],
+      [
+        158.64638667796808,
+        128.33310411871076,
+        83.548230917688
+      ]
+    ],
+    "max_pairwise_mean_rgb_distance": 3.51064304283253,
+    "body_centroids": [
+      [
+        126.2689774224322,
+        151.51101621768956
+      ],
+      [
+        122.54958307181924,
+        150.53859947996054
+      ],
+      [
+        115.05330212037995,
+        150.10174222302254
+      ],
+      [
+        128.63981442429355,
+        152.48858896855523
+      ],
+      [
+        127.32889419544452,
+        151.81475018368846
+      ],
+      [
+        127.95961688999401,
+        152.0995533453055
+      ]
+    ],
+    "equipment_proxies": {
+      "cape": {
+        "frames": [
+          {
+            "pixels": 11633,
+            "centroid": [
+              122.47227714261153,
+              161.26794464024758
+            ]
+          },
+          {
+            "pixels": 11646,
+            "centroid": [
+              116.61952601751675,
+              162.09668555727288
+            ]
+          },
+          {
+            "pixels": 11316,
+            "centroid": [
+              106.75715800636267,
+              162.37813715093674
+            ]
+          },
+          {
+            "pixels": 11179,
+            "centroid": [
+              124.71124429734323,
+              163.3807138384471
+            ]
+          },
+          {
+            "pixels": 11462,
+            "centroid": [
+              123.51928110277439,
+              162.44660617693248
+            ]
+          },
+          {
+            "pixels": 11361,
+            "centroid": [
+              124.476014435349,
+              163.02209312560515
+            ]
+          }
+        ],
+        "presence_proxy": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "presence_fraction": 1.0,
+        "min_to_median_area_ratio": 0.9796258160627437,
+        "max_centroid_shift_px": 17.982057016879775
+      }
+    },
+    "glow_bright_color_pixels": [
+      7451,
+      7532,
+      7912,
+      7247,
+      7356,
+      7384
+    ],
+    "limits": {
+      "area_spread": 0.5,
+      "mean_rgb_delta": 38,
+      "equipment_centroid_px": null
+    },
+    "limitations": "Equipment is COLOR+REGION proxy, not semantic detection. Presence/occlusion and skill brighter-glow require human contact-sheet confirmation. Death silhouette/position changes are intentional and reported, not forced equal.",
+    "failures": [],
+    "pass_all": true
+  },
+  "transforms": [
+    {
+      "source_bbox": [
+        87,
+        343,
+        338,
+        592
+      ],
+      "scale": 0.7489711934156379,
+      "destination": [
+        34,
+        47
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        432,
+        346,
+        702,
+        592
+      ],
+      "scale": 0.7489711934156379,
+      "destination": [
+        27,
+        49
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        780,
+        346,
+        1076,
+        592
+      ],
+      "scale": 0.7489711934156379,
+      "destination": [
+        17,
+        49
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1123,
+        346,
+        1362,
+        592
+      ],
+      "scale": 0.7489711934156379,
+      "destination": [
+        38,
+        49
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1467,
+        345,
+        1711,
+        592
+      ],
+      "scale": 0.7489711934156379,
+      "destination": [
+        36,
+        48
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1816,
+        346,
+        2058,
+        592
+      ],
+      "scale": 0.7489711934156379,
+      "destination": [
+        37,
+        49
+      ],
+      "body_foot232": true
+    }
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 45233,
+    "after_resize": 4587
+  },
+  "visible_islands": 12,
+  "island_owner_conflicts": 0,
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "particle_ownership": "whole connected visible islands: contained body seed owns entire fringe; seedless particles require unique nearest-body owner; touching bodies rejected; max distance30% source bay; bbox within own bay plus15% angled-equipment allowance",
+  "pass_all": false,
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/assembled/rows/NE/attack/attempt1.png",
+  "human_review_rejection": "Human gear/camera continuity rejection: approved NE idle holds lotus scepter on SCREEN-LEFT, but this attack jumps it to SCREEN-RIGHT. Keep true NE back view and the SAME hand/screen-LEFT scepter throughout, especially F1 and F6 matching idle. F1/F2 pull staff closer, F3 short clear forward/left lotus-scepter bump below crown, F4/F5/F6 recover. No mirror flip or hand swap. Large crown/cape unchanged."
+}
