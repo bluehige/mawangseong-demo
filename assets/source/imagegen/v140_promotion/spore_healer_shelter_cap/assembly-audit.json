@@ -1,0 +1,102 @@
+{
+  "selected": [
+    {
+      "direction": "SE",
+      "slot": "idle",
+      "attempt": "attempt1",
+      "source": "assets\\source\\imagegen\\v140_promotion\\spore_healer_shelter_cap\\SE\\idle\\attempt1.png",
+      "source_sha256": "05495a5b2496896240cdf5419ed92d5a6991c7014c51c4a5f0263f13e9f2b081",
+      "assembled": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/SE/idle/attempt1.png"
+    },
+    {
+      "direction": "SE",
+      "slot": "move",
+      "attempt": "attempt1",
+      "source": "assets\\source\\imagegen\\v140_promotion\\spore_healer_shelter_cap\\SE\\move\\attempt1.png",
+      "source_sha256": "56852975f76a22dce4546874b38087cad3e60f95dd2a4d65576471ff306cb419",
+      "assembled": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/SE/move/attempt1.png"
+    },
+    {
+      "direction": "SE",
+      "slot": "attack",
+      "attempt": "attempt1",
+      "source": "assets\\source\\imagegen\\v140_promotion\\spore_healer_shelter_cap\\SE\\attack\\attempt1.png",
+      "source_sha256": "a688aa22f4a0dc056262d8674c3664ad65b4fe4ed82a85492bb15eeb41763677",
+      "assembled": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/SE/attack/attempt1.png"
+    },
+    {
+      "direction": "SE",
+      "slot": "skill",
+      "attempt": "attempt1",
+      "source": "assets\\source\\imagegen\\v140_promotion\\spore_healer_shelter_cap\\SE\\skill\\attempt1.png",
+      "source_sha256": "dd7429f465dc9b089172edde6c4235e4d886884eb03aa2f0b6d2429859d6e673",
+      "assembled": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/SE/skill/attempt1.png"
+    },
+    {
+      "direction": "SE",
+      "slot": "hit",
+      "attempt": "attempt1",
+      "source": "assets\\source\\imagegen\\v140_promotion\\spore_healer_shelter_cap\\SE\\hit\\attempt1.png",
+      "source_sha256": "d34ab6b5670962f09ffb90a00a322f54a949df24074a2e9d62d73cd8dfe48adc",
+      "assembled": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/SE/hit/attempt1.png"
+    },
+    {
+      "direction": "SE",
+      "slot": "death",
+      "attempt": "attempt1",
+      "source": "assets\\source\\imagegen\\v140_promotion\\spore_healer_shelter_cap\\SE\\death\\attempt1.png",
+      "source_sha256": "1d827cda5c77251e0c8cad1f718a149b4700a7807e975de9d86a5780a024bc51",
+      "assembled": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/SE/death/attempt1.png"
+    },
+    {
+      "direction": "NE",
+      "slot": "idle",
+      "attempt": "attempt1",
+      "source": "assets\\source\\imagegen\\v140_promotion\\spore_healer_shelter_cap\\NE\\idle\\attempt1.png",
+      "source_sha256": "866e031f4bb02620c1bb94e8a58ca8e187616fdb86283e4559b0d940c09d33dc",
+      "assembled": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/NE/idle/attempt1.png"
+    },
+    {
+      "direction": "NE",
+      "slot": "move",
+      "attempt": "attempt1",
+      "source": "assets\\source\\imagegen\\v140_promotion\\spore_healer_shelter_cap\\NE\\move\\attempt1.png",
+      "source_sha256": "1c0b657bbaad2a441b6ea66e23c6736955318a6d70baf08d88320818c8a9280b",
+      "assembled": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/NE/move/attempt1.png"
+    },
+    {
+      "direction": "NE",
+      "slot": "attack",
+      "attempt": "attempt1",
+      "source": "assets\\source\\imagegen\\v140_promotion\\spore_healer_shelter_cap\\NE\\attack\\attempt1.png",
+      "source_sha256": "676907dc2dfd2412400581c8d27dea587aba7dbc22bc5852c143759f138aebc6",
+      "assembled": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/NE/attack/attempt1.png"
+    },
+    {
+      "direction": "NE",
+      "slot": "skill",
+      "attempt": "attempt2",
+      "source": "assets\\source\\imagegen\\v140_promotion\\spore_healer_shelter_cap\\NE\\skill\\attempt2.png",
+      "source_sha256": "87cbe93ce3027143b5733d198f7510db4d515517538e373f4c7fb3e8ffb3a548",
+      "assembled": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/NE/skill/attempt2.png"
+    },
+    {
+      "direction": "NE",
+      "slot": "hit",
+      "attempt": "attempt1",
+      "source": "assets\\source\\imagegen\\v140_promotion\\spore_healer_shelter_cap\\NE\\hit\\attempt1.png",
+      "source_sha256": "e13f1baac1c0bc5d37100bc1a363803052bfdf321f707638c1f8708a089e1601",
+      "assembled": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/NE/hit/attempt1.png"
+    },
+    {
+      "direction": "NE",
+      "slot": "death",
+      "attempt": "attempt2",
+      "source": "assets\\source\\imagegen\\v140_promotion\\spore_healer_shelter_cap\\NE\\death\\attempt2.png",
+      "source_sha256": "208e5f79494828723ee277d1501e79d18922c96caaaa075f7c4f2d78bda4ac08",
+      "assembled": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/NE/death/attempt2.png"
+    }
+  ],
+  "missing": [],
+  "operations": "0147 connected-alpha ownership; common row scale; individual cell centering and solid foot232; Lanczos; alpha1..8 cleanup only; no recoloring/background removal"
+}

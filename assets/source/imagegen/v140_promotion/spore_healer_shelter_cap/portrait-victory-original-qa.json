@@ -1,0 +1,20 @@
+{
+  "source": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/portrait-victory-original.png",
+  "sha256": "d9a9106c0e4f7934aa549f49712fd6a63cf99f7c9663277621e0ef94a9e6ba4c",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.5265803336818194,
+  "native_alpha": true,
+  "pass_all": true,
+  "failures": [],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 9056,
+    "after_resize": 1620
+  },
+  "assembled": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/portrait-victory.png"
+}

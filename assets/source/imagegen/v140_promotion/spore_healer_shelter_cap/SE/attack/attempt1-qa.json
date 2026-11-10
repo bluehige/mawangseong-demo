@@ -1,0 +1,255 @@
+{
+  "source": "assets\\source\\imagegen\\v140_promotion\\spore_healer_shelter_cap\\SE\\attack\\attempt1.png",
+  "sha256": "a688aa22f4a0dc056262d8674c3664ad65b4fe4ed82a85492bb15eeb41763677",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.7891834040474955,
+  "native_alpha": true,
+  "frames": [
+    {
+      "slot": "attack",
+      "frame": 0,
+      "cell": 0,
+      "height": 151,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 30.008479180276314,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 11.258278145695364,
+      "height_limit_percent": 12,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "attack",
+      "frame": 1,
+      "cell": 1,
+      "height": 147,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 29.8433848530802,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 11.258278145695364,
+      "height_limit_percent": 12,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "attack",
+      "frame": 2,
+      "cell": 2,
+      "height": 140,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 30.21926029859893,
+      "strike_frame": true,
+      "empty": false,
+      "height_spread_percent": 11.258278145695364,
+      "height_limit_percent": 12,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "attack",
+      "frame": 3,
+      "cell": 3,
+      "height": 134,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 30.46664986875511,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 11.258278145695364,
+      "height_limit_percent": 12,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "attack",
+      "frame": 4,
+      "cell": 4,
+      "height": 144,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 30.085184852343932,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 11.258278145695364,
+      "height_limit_percent": 12,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "attack",
+      "frame": 5,
+      "cell": 5,
+      "height": 151,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 29.916382828256204,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 11.258278145695364,
+      "height_limit_percent": 12,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": true,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "source_sha256": "a688aa22f4a0dc056262d8674c3664ad65b4fe4ed82a85492bb15eeb41763677",
+  "source_size": [
+    2172,
+    724
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 56607,
+    "after_resize": 2945
+  },
+  "component_gutters": [
+    112.0,
+    109.88175462741756,
+    109.88175462741756,
+    106.30145812734649,
+    106.07544484940895,
+    106.07544484940895
+  ],
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "source_solid_micro_islands": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "transforms": [
+    {
+      "source_bbox": [
+        68,
+        278,
+        317,
+        551
+      ],
+      "destination": [
+        58,
+        81
+      ],
+      "scale": 0.5567765567765568,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        425,
+        286,
+        678,
+        550
+      ],
+      "destination": [
+        57,
+        85
+      ],
+      "scale": 0.5567765567765568,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        782,
+        296,
+        1032,
+        550
+      ],
+      "destination": [
+        58,
+        91
+      ],
+      "scale": 0.5567765567765568,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        1145,
+        307,
+        1396,
+        550
+      ],
+      "destination": [
+        58,
+        97
+      ],
+      "scale": 0.5567765567765568,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        1498,
+        288,
+        1745,
+        548
+      ],
+      "destination": [
+        59,
+        87
+      ],
+      "scale": 0.5567765567765568,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        1849,
+        278,
+        2097,
+        550
+      ],
+      "destination": [
+        59,
+        81
+      ],
+      "scale": 0.5567765567765568,
+      "solid_foot": 232
+    }
+  ],
+  "palette_limit": 75,
+  "failures": [],
+  "pass_all": true,
+  "assembled": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/SE/attack/attempt1.png"
+}

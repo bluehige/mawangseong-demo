@@ -1,0 +1,20 @@
+{
+  "source": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/portrait-victory-original.png",
+  "sha256": "63f1a20f09bcffb8e5af9af4557dbc5dad75ccde6dfd30ad1f255a50a49d2d24",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.44621739937781235,
+  "native_alpha": true,
+  "pass_all": true,
+  "failures": [],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 28593,
+    "after_resize": 1936
+  },
+  "assembled": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/assembled/portrait-victory.png"
+}

@@ -1,0 +1,89 @@
+# GPT image generation provenance
+
+- Generation model: GPT internal image generation
+- Generated date: 2026-11-10
+- Target version: 1.4.0
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/portrait-base.png
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/portrait-victory.png
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/portrait-wounded.png
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/NE/attack/attempt1.png
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/NE/death/attempt1.png
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/NE/death/attempt2.png
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/NE/hit/attempt1.png
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/NE/idle/attempt1.png
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/NE/move/attempt1.png
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/NE/skill/attempt1.png
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/NE/skill/attempt2.png
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/SE/attack/attempt1.png
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/SE/death/attempt1.png
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/SE/hit/attempt1.png
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/SE/idle/attempt1.png
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/SE/move/attempt1.png
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/SE/skill/attempt1.png
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/spore_healer_shelter_cap_sheet.png
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/spore_healer_shelter_cap_sheet_ne.png
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/bible-original.png
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/NE/attack/attempt1.png
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/NE/death/attempt1.png
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/NE/death/attempt2.png
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/NE/hit/attempt1.png
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/NE/idle/attempt1.png
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/NE/move/attempt1.png
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/NE/skill/attempt1.png
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/NE/skill/attempt2.png
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/portrait-base-original.png
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/portrait-victory-original.png
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/portrait-wounded-original.png
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/SE/attack/attempt1.png
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/SE/death/attempt1.png
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/SE/hit/attempt1.png
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/SE/idle/attempt1.png
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/SE/move/attempt1.png
+- Source image path: assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/SE/skill/attempt1.png
+- Runtime image path: N/A
+- Runtime connection: false
+- Repository policy compatibility: source-only documents are not supported by the current checker
+
+## Exact prompts
+
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/portrait-base.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/portrait-base.processing.txt
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/portrait-victory.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/portrait-victory.processing.txt
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/portrait-wounded.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/portrait-wounded.processing.txt
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/NE/attack/attempt1.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/NE/attack/attempt1.processing.txt
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/NE/death/attempt1.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/NE/death/attempt1.processing.txt
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/NE/death/attempt2.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/NE/death/attempt2.processing.txt
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/NE/hit/attempt1.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/NE/hit/attempt1.processing.txt
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/NE/idle/attempt1.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/NE/idle/attempt1.processing.txt
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/NE/move/attempt1.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/NE/move/attempt1.processing.txt
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/NE/skill/attempt1.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/NE/skill/attempt1.processing.txt
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/NE/skill/attempt2.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/NE/skill/attempt2.processing.txt
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/SE/attack/attempt1.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/SE/attack/attempt1.processing.txt
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/SE/death/attempt1.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/SE/death/attempt1.processing.txt
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/SE/hit/attempt1.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/SE/hit/attempt1.processing.txt
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/SE/idle/attempt1.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/SE/idle/attempt1.processing.txt
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/SE/move/attempt1.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/SE/move/attempt1.processing.txt
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/SE/skill/attempt1.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/SE/skill/attempt1.processing.txt
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/spore_healer_shelter_cap_sheet.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/spore_healer_shelter_cap_sheet.processing.txt
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/spore_healer_shelter_cap_sheet_ne.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/spore_healer_shelter_cap_sheet_ne.processing.txt
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/bible-original.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/bible-original-prompt.txt
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/NE/attack/attempt1.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/NE/attack/attempt1-prompt.txt
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/NE/death/attempt1.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/NE/death/attempt1-prompt.txt
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/NE/death/attempt2.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/NE/death/attempt2-prompt.txt
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/NE/hit/attempt1.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/NE/hit/attempt1-prompt.txt
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/NE/idle/attempt1.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/NE/idle/attempt1-prompt.txt
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/NE/move/attempt1.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/NE/move/attempt1-prompt.txt
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/NE/skill/attempt1.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/NE/skill/attempt1-prompt.txt
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/NE/skill/attempt2.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/NE/skill/attempt2-prompt.txt
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/portrait-base-original.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/portrait-base-original-prompt.txt
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/portrait-victory-original.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/portrait-victory-original-prompt.txt
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/portrait-wounded-original.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/portrait-wounded-original-prompt.txt
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/SE/attack/attempt1.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/SE/attack/attempt1-prompt.txt
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/SE/death/attempt1.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/SE/death/attempt1-prompt.txt
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/SE/hit/attempt1.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/SE/hit/attempt1-prompt.txt
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/SE/idle/attempt1.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/SE/idle/attempt1-prompt.txt
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/SE/move/attempt1.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/SE/move/attempt1-prompt.txt
+- assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/SE/skill/attempt1.png → assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/SE/skill/attempt1-prompt.txt
+
+## Processing
+
+0183 source-only pilot. All generated originals are preserved byte-for-byte, including rejected candidates. Native alpha checked per original; failures remain rejected and are not cleaned into transparency. Derived files only: 0147 connected-alpha component ownership, common row scale, centered cells, solid foot y232; Lanczos resize; alpha1..8 ->0 before/after resize. Portraits uniformly contained in transparent512x512. No color correction, shape filter, local background removal, external generation or API. Bible visual acceptance is a pilot working choice, not user approval. Runtime connection is prohibited; all assembled PNGs remain below assets/source. NE direction corrections reference an exact crop of the bible rear view, plus the full bible and unchanged gutter guide; reference-crop-audit.json records those crops. Target version is 1.4.0 per user; current repository-policy requires v-prefix and real runtime paths, so policy compatibility is unsupported. Exact prompts are sibling *-prompt.txt. Per-image QA, raw hashes, selected attempts and transform audits are retained. Derived processing.txt is a transformation record, not a new generation prompt.

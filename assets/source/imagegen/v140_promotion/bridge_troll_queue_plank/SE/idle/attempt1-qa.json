@@ -1,0 +1,183 @@
+{
+  "source": "assets\\source\\imagegen\\v140_promotion\\bridge_troll_queue_plank\\SE\\idle\\attempt1.png",
+  "sha256": "d1c2018cfdf6376675bbc5ba8c090178f52203e61250d04d28cbd6058fc9ced6",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.6840666748064264,
+  "native_alpha": true,
+  "frames": [
+    {
+      "slot": "idle",
+      "frame": 0,
+      "cell": 0,
+      "height": 180,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 34.41481306970951,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 2.73224043715847,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "idle",
+      "frame": 1,
+      "cell": 1,
+      "height": 183,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 34.253240184076446,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 2.73224043715847,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "idle",
+      "frame": 2,
+      "cell": 2,
+      "height": 179,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 34.290059212521,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 2.73224043715847,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "idle",
+      "frame": 3,
+      "cell": 3,
+      "height": 178,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 34.15748310598961,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 2.73224043715847,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": false,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "source_sha256": "d1c2018cfdf6376675bbc5ba8c090178f52203e61250d04d28cbd6058fc9ced6",
+  "source_size": [
+    2172,
+    724
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 30567,
+    "after_resize": 2351
+  },
+  "component_gutters": [
+    132.45754036671525,
+    131.00381673829202,
+    130.09611831257686,
+    130.09611831257686
+  ],
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "source_solid_micro_islands": [
+    2,
+    1,
+    0,
+    0
+  ],
+  "transforms": [
+    {
+      "source_bbox": [
+        76,
+        166,
+        495,
+        588
+      ],
+      "destination": [
+        38,
+        51
+      ],
+      "scale": 0.4289044289044289,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        621,
+        159,
+        1036,
+        588
+      ],
+      "destination": [
+        39,
+        48
+      ],
+      "scale": 0.4289044289044289,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        1164,
+        165,
+        1579,
+        588
+      ],
+      "destination": [
+        39,
+        52
+      ],
+      "scale": 0.4289044289044289,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        1706,
+        170,
+        2122,
+        588
+      ],
+      "destination": [
+        39,
+        53
+      ],
+      "scale": 0.4289044289044289,
+      "solid_foot": 232
+    }
+  ],
+  "palette_limit": 75,
+  "failures": [],
+  "pass_all": true,
+  "assembled": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/assembled/rows/SE/idle/attempt1.png"
+}

@@ -1,0 +1,1347 @@
+{
+  "kobold_scout_return_guide": {
+    "id": "kobold_scout_return_guide",
+    "display_name": "귀갓길 횃불 로로",
+    "display_name_en": "Homeward Torch Roro",
+    "display_name_zh_CN": "归途火把洛洛",
+    "monster_id": "kobold_scout",
+    "stage": 1,
+    "branch": "return_guide",
+    "role_tag": "expedition_rescue",
+    "ai_behavior": "",
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 120,
+      "mana": 60,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.08,
+      "move_speed": 1.06
+    },
+    "role_summary": "원정에서 다친 동료가 먼저 돌아올 길을 확보한다.",
+    "skill_upgrade": {
+      "skill_id": "false_footprints",
+      "duration_bonus": 0.5,
+      "summary": "초안: 가짜 발자국 둔화 3→3.5초. 원정에서는 같은 스킬을 귀환 엄호에 사용한다."
+    },
+    "draft_status": "DRAFT_NOT_CONNECTED",
+    "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
+    "needs_new_ai": true,
+    "minimal_ai_rules": [
+      "신규 원정/지원 규칙: 귀환 판정에서 부상 동료 한 명의 엄호를 우선한다.",
+      "실패로 귀환 대기가 생길 때 전투당 1회 대기 1일 감소 초안; 원정 위험 수치·악명 보상률은 바꾸지 않는다."
+    ],
+    "appearance_direction": "녹갈색 비늘·긴 주둥이·뿔·초록 망토·횃불을 유지. 뒤로 묶은 짧은 망토 꼬리와 허리의 둥근 귀환 밧줄을 추가. 포인트는 횃불 손잡이의 크림색 매듭.",
+    "nominal_join_day_draft": 1,
+    "unlock_day": 12,
+    "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+  },
+  "kobold_scout_watch_letter": {
+    "id": "kobold_scout_watch_letter",
+    "display_name": "성문 편지 로로",
+    "display_name_en": "Gate Letter Roro",
+    "display_name_zh_CN": "城门信使洛洛",
+    "monster_id": "kobold_scout",
+    "stage": 1,
+    "branch": "watch_letter",
+    "role_tag": "expedition_intel",
+    "ai_behavior": "",
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 100,
+      "mana": 90,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.06,
+      "def": 1.08
+    },
+    "role_summary": "원정에서 본 침입자의 길을 다음 방어 준비에 알려 준다.",
+    "skill_upgrade": {
+      "skill_id": "rumor_boost",
+      "cooldown_reduction": 2,
+      "summary": "초안: 소문 부풀리기 CD18→16초; 지원 전용 시 다음 방어에 1회 정보 전달로 환산한다. 악명+8은 유지."
+    },
+    "draft_status": "DRAFT_NOT_CONNECTED",
+    "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
+    "needs_new_ai": true,
+    "minimal_ai_rules": [
+      "신규 원정/지원 규칙: 복귀 보고에서 다음 침공의 첫 진입 방향을 준비 화면에 1회 표시한다.",
+      "단순 위험·보상 증가와 구분하며 기존 정찰 시설 정보와 중복 표시하지 않는다."
+    ],
+    "appearance_direction": "녹갈색 비늘·주둥이·초록 망토·횃불 유지. 등 뒤로 높게 보이는 접은 편지통과 어깨의 네모난 우편 가방을 추가. 포인트는 황토색 봉인끈. A의 둥근 밧줄과 구분.",
+    "required_bond": 25,
+    "nominal_join_day_draft": 1,
+    "unlock_day": 12,
+    "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+  },
+  "spore_healer_rescue_lantern": {
+    "id": "spore_healer_rescue_lantern",
+    "display_name": "왕진 등불 모리",
+    "display_name_en": "Housecall Lantern Mori",
+    "display_name_zh_CN": "巡诊提灯茉莉",
+    "monster_id": "spore_healer",
+    "stage": 1,
+    "branch": "rescue_lantern",
+    "role_tag": "rescue_healer",
+    "ai_behavior": "ally_guard",
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 100,
+      "mana": 90,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.08,
+      "move_speed": 1.08
+    },
+    "role_summary": "배치 범위 안 위급한 아군에게 다가가 회복을 먼저 건넨다.",
+    "skill_upgrade": {
+      "skill_id": "spore_mend",
+      "cooldown_reduction": 1,
+      "summary": "초안: 포자 재생 CD7→6초, 회복46·기본 대상수 유지."
+    },
+    "draft_status": "DRAFT_NOT_CONNECTED",
+    "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
+    "needs_new_ai": true,
+    "minimal_ai_rules": [
+      "기존 ally_guard의 배치3칸 내 HP70% 미만 최저 아군 선택을 재사용하되 같은 방에서도 호위 이동을 허용한다.",
+      "선택 아군의 가까운 빈 위치를 목표로 하며 방어/정화 역할은 적을 향한 쪽, 후퇴 지원은 배치점 쪽을 우선한다. 기존 적 교전·스킬 시전이 이동을 영구 차단하지 않도록 우선순위를 정한다."
+    ],
+    "appearance_direction": "붉은 흰점 버섯갓·베이지 몸·올리브 망토·갈색 가방·금빛 등불 지팡이를 유지한다. 갓 뒤에 짧게 묶은 두 갈래 올리브 두건과 몸 옆에 두툼한 왕진 가방을 더한다. 등불은 앞으로 굽은 갈고리형, 포인트는 꿀빛 노랑이다.",
+    "required_bond": 25,
+    "nominal_join_day_draft": 7,
+    "unlock_day": 12,
+    "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+  },
+  "spore_healer_shelter_cap": {
+    "id": "spore_healer_shelter_cap",
+    "display_name": "쉼터 갓 모리",
+    "display_name_en": "Shelter Cap Mori",
+    "display_name_zh_CN": "庇护伞盖茉莉",
+    "monster_id": "spore_healer",
+    "stage": 1,
+    "branch": "shelter_cap",
+    "role_tag": "stationary_cleanser",
+    "ai_behavior": "",
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 120,
+      "mana": 60,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.12,
+      "def": 1.08
+    },
+    "role_summary": "배치 지점에 남아 몰려든 아군이 해로운 효과를 씻도록 돕는다.",
+    "skill_upgrade": {
+      "skill_id": "cleansing_bloom",
+      "cooldown_reduction": 2,
+      "summary": "초안: 정화 개화 CD12→10초, 회복24·정화1개 유지."
+    },
+    "draft_status": "DRAFT_NOT_CONNECTED",
+    "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
+    "needs_new_ai": true,
+    "minimal_ai_rules": [
+      "기본 AI를 유지하되 스킬 대기 중 적 추격 대신 배치점 복귀를 우선한다.",
+      "같은 방의 부상 또는 약화 아군이 있을 때만 기존 정화 개화를 사용한다."
+    ],
+    "appearance_direction": "붉은 흰점 버섯갓·베이지 몸·올리브 망토·갈색 가방·금빛 등불 지팡이를 유지한다. 갓 양옆을 낮고 넓게 편 우산 실루엣과 종아리까지 내려오는 둥근 올리브 망토를 더한다. 등불은 몸 가까이 든 둥근 고리형, 포인트는 갓 아래 크림색 물결 테두리다.",
+    "nominal_join_day_draft": 7,
+    "unlock_day": 12,
+    "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+  },
+  "stone_sentinel_family_pillar": {
+    "id": "stone_sentinel_family_pillar",
+    "display_name": "식구 받침돌 돌콩",
+    "display_name_en": "Family Pillar Dolkong",
+    "display_name_zh_CN": "伙伴基石石豆",
+    "monster_id": "stone_sentinel",
+    "stage": 1,
+    "branch": "family_pillar",
+    "role_tag": "support_blocker",
+    "ai_behavior": "ally_guard",
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 100,
+      "mana": 90,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.16,
+      "move_speed": 1.04
+    },
+    "role_summary": "다친 아군 곁으로 다가가 돌몸으로 길을 막는다.",
+    "skill_upgrade": {
+      "skill_id": "rooted_guard",
+      "duration_bonus": 1,
+      "summary": "초안: 뿌리내린 수호 8→9초. DEF+5·피해감소25% 유지."
+    },
+    "draft_status": "DRAFT_NOT_CONNECTED",
+    "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
+    "needs_new_ai": true,
+    "minimal_ai_rules": [
+      "기존 ally_guard의 배치3칸 내 HP70% 미만 최저 아군 선택을 재사용하되 같은 방에서도 호위 이동을 허용한다.",
+      "선택 아군의 가까운 빈 위치를 목표로 하며 방어/정화 역할은 적을 향한 쪽, 후퇴 지원은 배치점 쪽을 우선한다. 기존 적 교전·스킬 시전이 이동을 영구 차단하지 않도록 우선순위를 정한다."
+    ],
+    "appearance_direction": "차콜 바위·두 뿔·접힌 돌날개·호박눈 유지. 양어깨를 낮고 넓게 편 받침돌 실루엣과 가슴의 작은 집 모양 석각. 포인트는 기존 호박빛 균열.",
+    "required_bond": 25,
+    "nominal_join_day_draft": 9,
+    "unlock_day": 13,
+    "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+  },
+  "stone_sentinel_last_pebble": {
+    "id": "stone_sentinel_last_pebble",
+    "display_name": "마침표 돌콩",
+    "display_name_en": "Last Pebble Dolkong",
+    "display_name_zh_CN": "收尾石豆",
+    "monster_id": "stone_sentinel",
+    "stage": 1,
+    "branch": "last_pebble",
+    "role_tag": "finisher",
+    "ai_behavior": "wounded_hunter",
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 120,
+      "mana": 60,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "atk": 1.12,
+      "def": 1.08
+    },
+    "role_summary": "배치 범위 안 쓰러지기 직전인 적부터 마무리한다.",
+    "skill_upgrade": {
+      "skill_id": "stone_pulse",
+      "damage_bonus": 6,
+      "summary": "초안: 석맥 파동 피해32→38. 범위180·둔화2.5초 유지."
+    },
+    "draft_status": "DRAFT_NOT_CONNECTED",
+    "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
+    "needs_new_ai": false,
+    "minimal_ai_rules": [],
+    "appearance_direction": "차콜 바위·두 뿔·날개·호박눈 유지. 한쪽 앞팔만 굵은 둥근 마침표 주먹과 위로 모은 짧은 어깨석. 포인트는 주먹의 호박 균열. A의 넓은 받침돌과 구분.",
+    "nominal_join_day_draft": 9,
+    "unlock_day": 13,
+    "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+  },
+  "war_drummer_first_aid_beat": {
+    "id": "war_drummer_first_aid_beat",
+    "display_name": "구급 북잡이 두둠",
+    "display_name_en": "First Aid Beat Dudum",
+    "display_name_zh_CN": "急救鼓手咚咚",
+    "monster_id": "war_drummer",
+    "stage": 1,
+    "branch": "first_aid_beat",
+    "role_tag": "mobile_healer",
+    "ai_behavior": "ally_guard",
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 100,
+      "mana": 90,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.1,
+      "move_speed": 1.06
+    },
+    "role_summary": "다친 아군 가까이서 회복 장단을 이어 준다.",
+    "skill_upgrade": {
+      "skill_id": "steady_beat",
+      "cooldown_reduction": 1,
+      "summary": "초안: 버팀 박자 CD8→7초, 회복18 유지."
+    },
+    "draft_status": "DRAFT_NOT_CONNECTED",
+    "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
+    "needs_new_ai": true,
+    "minimal_ai_rules": [
+      "기존 ally_guard의 배치3칸 내 HP70% 미만 최저 아군 선택을 재사용하되 같은 방에서도 호위 이동을 허용한다.",
+      "선택 아군의 가까운 빈 위치를 목표로 하며 방어/정화 역할은 적을 향한 쪽, 후퇴 지원은 배치점 쪽을 우선한다. 기존 적 교전·스킬 시전이 이동을 영구 차단하지 않도록 우선순위를 정한다."
+    ],
+    "appearance_direction": "해골 얼굴·붉은 터번과 긴 목도리·금빛 배북·북채 둘 유지. 옆으로 묶은 짧은 터번 매듭과 둥근 구급 북주머니. 포인트는 주머니의 크림색 박음질.",
+    "required_bond": 25,
+    "nominal_join_day_draft": 12,
+    "unlock_day": 16,
+    "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+  },
+  "war_drummer_vault_cheer": {
+    "id": "war_drummer_vault_cheer",
+    "display_name": "금고 응원단 두둠",
+    "display_name_en": "Vault Cheer Dudum",
+    "display_name_zh_CN": "金库助威咚咚",
+    "monster_id": "war_drummer",
+    "stage": 1,
+    "branch": "vault_cheer",
+    "role_tag": "anti_thief_support",
+    "ai_behavior": "thief_hunter",
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 120,
+      "mana": 60,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.08,
+      "def": 1.12
+    },
+    "role_summary": "도둑을 막는 자리로 다가가 수비 장단을 보탠다.",
+    "skill_upgrade": {
+      "skill_id": "war_rhythm",
+      "duration_bonus": 1,
+      "summary": "초안: 진군 장단 7→8초, DEF+2·범위180 유지."
+    },
+    "draft_status": "DRAFT_NOT_CONNECTED",
+    "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
+    "needs_new_ai": false,
+    "minimal_ai_rules": [],
+    "appearance_direction": "해골·붉은 터번·배북·북채 둘 유지. 짧고 높은 깃 장식과 각진 금고 문양 북테를 추가. 포인트는 낡은 금빛 북테. A의 둥근 가방과 구분.",
+    "nominal_join_day_draft": 12,
+    "unlock_day": 16,
+    "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+  },
+  "moon_tracker_tail_star": {
+    "id": "moon_tracker_tail_star",
+    "display_name": "꼬리별 루미",
+    "display_name_en": "Tail Star Lumi",
+    "display_name_zh_CN": "追尾星露米",
+    "monster_id": "moon_tracker",
+    "stage": 1,
+    "branch": "tail_star",
+    "role_tag": "thief_chaser",
+    "ai_behavior": "thief_hunter",
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 120,
+      "mana": 60,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "atk": 1.1,
+      "move_speed": 1.08
+    },
+    "role_summary": "배치 범위에 든 도둑을 먼저 따라붙어 느리게 만든다.",
+    "skill_upgrade": {
+      "skill_id": "scent_pursuit",
+      "duration_bonus": 1,
+      "summary": "초안: 달향 추격 둔화2→3초, 배율.75·피해1.25배 유지."
+    },
+    "draft_status": "DRAFT_NOT_CONNECTED",
+    "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
+    "needs_new_ai": false,
+    "minimal_ai_rules": [],
+    "appearance_direction": "짙은 보라 동물 얼굴·큰 귀·남색 후드·초승달·활과 화살통 유지. 뒤로 길게 모인 짧은 두갈래 망토와 가는 초승달 활끝. 포인트는 은보라 매듭.",
+    "nominal_join_day_draft": 16,
+    "unlock_day": 20,
+    "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+  },
+  "moon_tracker_moon_kite": {
+    "id": "moon_tracker_moon_kite",
+    "display_name": "달빛 방패연 루미",
+    "display_name_en": "Moon Kite Lumi",
+    "display_name_zh_CN": "月光护鸢露米",
+    "monster_id": "moon_tracker",
+    "stage": 1,
+    "branch": "moon_kite",
+    "role_tag": "decoy_guard",
+    "ai_behavior": "ally_guard",
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 100,
+      "mana": 90,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.14,
+      "def": 1.08
+    },
+    "role_summary": "다친 아군 곁에서 표식으로 적의 시선을 자신에게 돌린다.",
+    "skill_upgrade": {
+      "skill_id": "moon_mark",
+      "taunt_duration_bonus": 1,
+      "summary": "초안: 달빛 표식 자기 도발6→7초, 피해1.65배 유지. 도발은 피해를 대신 흡수하는 보호막이 아니다."
+    },
+    "draft_status": "DRAFT_NOT_CONNECTED",
+    "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
+    "needs_new_ai": true,
+    "minimal_ai_rules": [
+      "기존 ally_guard의 배치3칸 내 HP70% 미만 최저 아군 선택을 재사용하되 같은 방에서도 호위 이동을 허용한다.",
+      "선택 아군의 가까운 빈 위치를 목표로 하며 방어/정화 역할은 적을 향한 쪽, 후퇴 지원은 배치점 쪽을 우선한다. 기존 적 교전·스킬 시전이 이동을 영구 차단하지 않도록 우선순위를 정한다."
+    ],
+    "appearance_direction": "짙은 보라 얼굴·큰 귀·남색 후드·초승달·활 유지. 낮고 넓은 연 모양 반망토와 활 중앙의 크림 초승달 덮개. 포인트는 은보라 테두리. 활을 방패로 교체하지 않는다.",
+    "required_bond": 25,
+    "nominal_join_day_draft": 16,
+    "unlock_day": 20,
+    "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+  },
+  "mimic_porter_safe_crate": {
+    "id": "mimic_porter_safe_crate",
+    "display_name": "안심 짐칸 미미",
+    "display_name_en": "Safe Crate Mimi",
+    "display_name_zh_CN": "安心货箱咪咪",
+    "monster_id": "mimic_porter",
+    "stage": 1,
+    "branch": "safe_crate",
+    "role_tag": "rescue_anchor",
+    "ai_behavior": "",
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 120,
+      "mana": 60,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.12,
+      "def": 1.08
+    },
+    "role_summary": "배치한 안전자리에서 위험한 아군을 상자 곁으로 데려온다.",
+    "skill_upgrade": {
+      "skill_id": "vault_swap",
+      "cooldown_reduction": 2,
+      "summary": "초안: 금고 바꿔치기 CD13→11초, 최저 아군 회복30·이동+24 유지."
+    },
+    "draft_status": "DRAFT_NOT_CONNECTED",
+    "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
+    "needs_new_ai": true,
+    "minimal_ai_rules": [
+      "기존 기본 방어 AI에 안전 배치점 고정을 추가한다.",
+      "부상 아군 회수 스킬 대기 중에는 적을 따라 배치점에서 이탈하지 않는다."
+    ],
+    "appearance_direction": "황갈색 나무상자·황금 모서리·흰 이빨·빨간 혀·짧은 발 유지. 옆으로 넓게 접힌 짐 받침과 둥근 크림 완충천을 추가. 포인트는 황금 버클.",
+    "nominal_join_day_draft": 17,
+    "unlock_day": 21,
+    "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+  },
+  "mimic_porter_welcome_crate": {
+    "id": "mimic_porter_welcome_crate",
+    "display_name": "마중 짐꾼 미미",
+    "display_name_en": "Welcome Crate Mimi",
+    "display_name_zh_CN": "接应搬运咪咪",
+    "monster_id": "mimic_porter",
+    "stage": 1,
+    "branch": "welcome_crate",
+    "role_tag": "mobile_rescuer",
+    "ai_behavior": "ally_guard",
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 100,
+      "mana": 90,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.08,
+      "move_speed": 1.08
+    },
+    "role_summary": "다친 아군 곁으로 가서 짧은 탈출 자리를 내준다.",
+    "skill_upgrade": {
+      "skill_id": "vault_swap",
+      "heal_bonus": 6,
+      "summary": "초안: 금고 바꿔치기 회복30→36. CD13·대상수1 유지."
+    },
+    "draft_status": "DRAFT_NOT_CONNECTED",
+    "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
+    "needs_new_ai": true,
+    "minimal_ai_rules": [
+      "기존 ally_guard의 배치3칸 내 HP70% 미만 최저 아군 선택을 재사용하되 같은 방에서도 호위 이동을 허용한다.",
+      "선택 아군의 가까운 빈 위치를 목표로 하며 방어/정화 역할은 적을 향한 쪽, 후퇴 지원은 배치점 쪽을 우선한다. 기존 적 교전·스킬 시전이 이동을 영구 차단하지 않도록 우선순위를 정한다."
+    ],
+    "appearance_direction": "황갈색 상자·황금 모서리·이빨·혀·짧은 발 유지. 뒤로 높게 올라온 굵은 운반 멜빵과 뚜껑 위 접은 갈색 담요. 포인트는 크림 끈. A의 넓은 받침과 구분.",
+    "required_bond": 25,
+    "nominal_join_day_draft": 17,
+    "unlock_day": 21,
+    "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+  },
+  "rat_union_cheese_checkpoint": {
+    "id": "rat_union_cheese_checkpoint",
+    "display_name": "치즈 검문단 찍찍단",
+    "display_name_en": "Cheese Checkpoint Trio",
+    "display_name_zh_CN": "奶酪检查鼠鼠团",
+    "monster_id": "rat_union",
+    "stage": 1,
+    "branch": "cheese_checkpoint",
+    "role_tag": "thief_blocker",
+    "ai_behavior": "thief_hunter",
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 120,
+      "mana": 60,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.08,
+      "move_speed": 1.06
+    },
+    "role_summary": "세 마리가 뭉쳐 도둑부터 붙들어 놓는다.",
+    "skill_upgrade": {
+      "skill_id": "swarm",
+      "slow_duration_bonus": 1,
+      "summary": "초안: 우르르 둔화2→3초. 기본3연타 유지; 야간조 타수와 독립."
+    },
+    "draft_status": "DRAFT_NOT_CONNECTED",
+    "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
+    "needs_new_ai": true,
+    "minimal_ai_rules": [
+      "우르르의 최근접 대상 선택을 사거리 내 도둑 우선으로 맞추고 도둑이 없으면 기존 최근접 적을 고른다.",
+      "이동은 기존 thief_hunter를 재사용하며 배치3칸 제한을 유지한다."
+    ],
+    "appearance_direction": "회색 쥐 셋·분홍 귀와 꼬리·빨간 머리띠·치즈 팻말 유지. 세 마리를 가로로 낮게 모으고 팻말을 넓은 검문 가로대로. 포인트는 치즈 노랑.",
+    "nominal_join_day_draft": 4,
+    "unlock_day": 12,
+    "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+  },
+  "rat_union_family_escort": {
+    "id": "rat_union_family_escort",
+    "display_name": "식구 호위조 찍찍단",
+    "display_name_en": "Family Escort Trio",
+    "display_name_zh_CN": "伙伴护卫鼠鼠团",
+    "monster_id": "rat_union",
+    "stage": 1,
+    "branch": "family_escort",
+    "role_tag": "escort_slow",
+    "ai_behavior": "ally_guard",
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 100,
+      "mana": 90,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.12,
+      "def": 1.08
+    },
+    "role_summary": "다친 아군을 따라 세 마리가 추격자의 발목을 잡는다.",
+    "skill_upgrade": {
+      "skill_id": "swarm",
+      "slow_multiplier_bonus": -0.05,
+      "summary": "초안: 우르르 이동배율.85→.80. 2초·기본3연타 유지."
+    },
+    "draft_status": "DRAFT_NOT_CONNECTED",
+    "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
+    "needs_new_ai": true,
+    "minimal_ai_rules": [
+      "기존 ally_guard의 배치3칸 내 HP70% 미만 최저 아군 선택을 재사용하되 같은 방에서도 호위 이동을 허용한다.",
+      "선택 아군의 가까운 빈 위치를 목표로 하며 방어/정화 역할은 적을 향한 쪽, 후퇴 지원은 배치점 쪽을 우선한다. 기존 적 교전·스킬 시전이 이동을 영구 차단하지 않도록 우선순위를 정한다."
+    ],
+    "appearance_direction": "회색 쥐 셋·빨간 머리띠·치즈 팻말 유지. 세 마리를 높은 삼각형으로 밀착하고 짧은 빨간 공동 어깨천. 포인트는 중앙 작은 치즈 방패모양 팻말. 쥐 수를 바꾸지 않는다.",
+    "required_bond": 25,
+    "nominal_join_day_draft": 4,
+    "unlock_day": 12,
+    "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+  },
+  "crumpled_map_retreat_sketch": {
+    "id": "crumpled_map_retreat_sketch",
+    "display_name": "돌아오는 약도 꼬깃",
+    "display_name_en": "Return Sketch Kkogit",
+    "display_name_zh_CN": "返程草图皱皱",
+    "monster_id": "crumpled_map",
+    "stage": 1,
+    "branch": "retreat_sketch",
+    "role_tag": "retreat_support",
+    "ai_behavior": "ally_guard",
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 100,
+      "mana": 90,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.1,
+      "move_speed": 1.08
+    },
+    "role_summary": "다친 아군 곁에서 펼쳐져 빠져나올 길을 돕는다.",
+    "skill_upgrade": {
+      "skill_id": "map_spread",
+      "duration_bonus": 1,
+      "summary": "초안: 지도 펼치기 이동 버프5→6초. 이속+15%·범위2칸 유지."
+    },
+    "draft_status": "DRAFT_NOT_CONNECTED",
+    "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
+    "needs_new_ai": true,
+    "minimal_ai_rules": [
+      "기존 ally_guard의 배치3칸 내 HP70% 미만 최저 아군 선택을 재사용하되 같은 방에서도 호위 이동을 허용한다.",
+      "선택 아군의 가까운 빈 위치를 목표로 하며 방어/정화 역할은 적을 향한 쪽, 후퇴 지원은 배치점 쪽을 우선한다. 기존 적 교전·스킬 시전이 이동을 영구 차단하지 않도록 우선순위를 정한다."
+    ],
+    "appearance_direction": "황금 양피지·말린 끝·붉은 지도표식·작은 종이 얼굴 유지. 낮고 넓게 접힌 양쪽 종이 날개와 붉은 귀환 화살표 접힘. 포인트는 기존 붉은 잉크.",
+    "required_bond": 25,
+    "nominal_join_day_draft": 5,
+    "unlock_day": 12,
+    "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+  },
+  "crumpled_map_shift_schedule": {
+    "id": "crumpled_map_shift_schedule",
+    "display_name": "교대 시간표 꼬깃",
+    "display_name_en": "Shift Schedule Kkogit",
+    "display_name_zh_CN": "换班时刻皱皱",
+    "monster_id": "crumpled_map",
+    "stage": 1,
+    "branch": "shift_schedule",
+    "role_tag": "rotation_support",
+    "ai_behavior": "",
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 120,
+      "mana": 60,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.08,
+      "def": 1.08
+    },
+    "role_summary": "자리를 지키며 교전을 마친 아군에게 복귀 길을 펼친다.",
+    "skill_upgrade": {
+      "skill_id": "map_spread",
+      "cooldown_reduction": 2,
+      "summary": "초안: 지도 펼치기 CD16→14초. 이속+15%·범위2칸 유지."
+    },
+    "draft_status": "DRAFT_NOT_CONNECTED",
+    "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
+    "needs_new_ai": true,
+    "minimal_ai_rules": [
+      "기본 배치점에 머물며 사거리 내 아군 중 현재 교전 대상이 없고 배치점으로 복귀 중인 아군을 확인한다.",
+      "조건 대상이 한 명 이상 있을 때만 지도 펼치기 사용. 새 스킬이나 전장 전체 이동 명령은 추가하지 않는다."
+    ],
+    "appearance_direction": "양피지·말린 끝·종이 얼굴·붉은 표식 유지. 세로로 높게 두 번 접은 병풍 실루엣과 작은 접힌 시간표 탭. 포인트는 붉은 사각 도장. 다리나 인간 몸을 추가하지 않는다.",
+    "nominal_join_day_draft": 5,
+    "unlock_day": 12,
+    "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+  },
+  "river_frog_cheese_fisher": {
+    "id": "river_frog_cheese_fisher",
+    "display_name": "치즈 낚시꾼 퐁당",
+    "display_name_en": "Cheese Fisher Pongdang",
+    "display_name_zh_CN": "奶酪钓手扑通",
+    "monster_id": "river_frog",
+    "stage": 1,
+    "branch": "cheese_fisher",
+    "role_tag": "water_thief_guard",
+    "ai_behavior": "thief_hunter",
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 120,
+      "mana": 60,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.1,
+      "atk": 1.08
+    },
+    "role_summary": "물가와 다리로 오는 도둑부터 혀로 붙든다.",
+    "skill_upgrade": {
+      "skill_id": "tongue_snag",
+      "cooldown_reduction": 1,
+      "summary": "초안: 혀 낚시 CD9→8초. 사거리3칸·속박1.5초 유지. 물가/다리 조건 유지."
+    },
+    "draft_status": "DRAFT_NOT_CONNECTED",
+    "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
+    "needs_new_ai": true,
+    "minimal_ai_rules": [
+      "혀 낚시의 물가/다리 후보 조건은 유지하고 그 후보 중 도둑을 먼저 고른다.",
+      "이동은 기존 thief_hunter를 재사용하며 배치3칸 제한을 유지한다."
+    ],
+    "appearance_direction": "청록 개구리·졸린 큰 얼굴·크림 배·수련잎 모자·젖은 청원서 유지. 한쪽으로 짧게 접힌 수련잎 챙과 허리의 작은 둥근 종이통. 포인트는 기존 금빛 장식.",
+    "nominal_join_day_draft": 6,
+    "unlock_day": 12,
+    "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+  },
+  "river_frog_family_puddle": {
+    "id": "river_frog_family_puddle",
+    "display_name": "식구 물장구 퐁당",
+    "display_name_en": "Family Puddle Pongdang",
+    "display_name_zh_CN": "伙伴水花扑通",
+    "monster_id": "river_frog",
+    "stage": 1,
+    "branch": "family_puddle",
+    "role_tag": "guard_singer",
+    "ai_behavior": "ally_guard",
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 100,
+      "mana": 90,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.12,
+      "def": 1.08
+    },
+    "role_summary": "다친 아군 곁에 앉아 수비 노래를 이어 준다.",
+    "skill_upgrade": {
+      "skill_id": "puddle_song",
+      "duration_bonus": 1,
+      "summary": "초안: 웅덩이 노래5→6초, 범위2칸·DEF+3 유지."
+    },
+    "draft_status": "DRAFT_NOT_CONNECTED",
+    "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
+    "needs_new_ai": true,
+    "minimal_ai_rules": [
+      "기존 ally_guard의 배치3칸 내 HP70% 미만 최저 아군 선택을 재사용하되 같은 방에서도 호위 이동을 허용한다.",
+      "선택 아군의 가까운 빈 위치를 목표로 하며 방어/정화 역할은 적을 향한 쪽, 후퇴 지원은 배치점 쪽을 우선한다. 기존 적 교전·스킬 시전이 이동을 영구 차단하지 않도록 우선순위를 정한다."
+    ],
+    "appearance_direction": "청록 개구리·졸린 눈·크림 배·청원서 유지. 양옆으로 낮고 둥글게 편 수련잎 모자와 어깨의 작은 잎 매듭. 포인트는 크림색 잎맥. A의 비대칭 챙과 구분.",
+    "required_bond": 25,
+    "nominal_join_day_draft": 6,
+    "unlock_day": 12,
+    "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+  },
+  "glue_snail_home_sign": {
+    "id": "glue_snail_home_sign",
+    "display_name": "귀갓길 이정표 느릿",
+    "display_name_en": "Home Sign Neurit",
+    "display_name_zh_CN": "归家路标慢慢",
+    "monster_id": "glue_snail",
+    "stage": 1,
+    "branch": "home_sign",
+    "role_tag": "retreat_slow",
+    "ai_behavior": "ally_guard",
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 100,
+      "mana": 90,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.12,
+      "move_speed": 1.04
+    },
+    "role_summary": "다친 아군 옆으로 가서 퇴로에 끈끈한 자국을 남긴다.",
+    "skill_upgrade": {
+      "skill_id": "slime_trail",
+      "duration_bonus": 1,
+      "summary": "초안: 점액 자국6→7초. 생성1칸·CD12 유지."
+    },
+    "draft_status": "DRAFT_NOT_CONNECTED",
+    "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
+    "needs_new_ai": true,
+    "minimal_ai_rules": [
+      "기존 ally_guard의 배치3칸 내 HP70% 미만 최저 아군 선택을 재사용하되 같은 방에서도 호위 이동을 허용한다.",
+      "점액 자국은 기존 입구 쪽 길칸 대신 보호 아군과 배치점 사이의 가장 가까운 유효 길칸에 놓는다. 후보가 없으면 기존 길칸 규칙으로 돌아간다."
+    ],
+    "appearance_direction": "연보라 달팽이·처진 더듬이·금빛 집껍질·작은 창과 굴뚝 유지. 집껍질 옆 낮고 넓은 지붕 챙과 붙어 있는 짧은 귀가 표찰. 포인트는 보라 테두리.",
+    "required_bond": 25,
+    "nominal_join_day_draft": 8,
+    "unlock_day": 12,
+    "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+  },
+  "glue_snail_backdoor_keeper": {
+    "id": "glue_snail_backdoor_keeper",
+    "display_name": "뒷문 문지기 느릿",
+    "display_name_en": "Backdoor Keeper Neurit",
+    "display_name_zh_CN": "后门守卫慢慢",
+    "monster_id": "glue_snail",
+    "stage": 1,
+    "branch": "backdoor_keeper",
+    "role_tag": "thief_delay",
+    "ai_behavior": "thief_hunter",
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 120,
+      "mana": 60,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.1,
+      "def": 1.12
+    },
+    "role_summary": "배치 범위 안 도둑이 오는 쪽을 지연하며 버틴다.",
+    "skill_upgrade": {
+      "skill_id": "shell_retreat",
+      "duration_bonus": 1,
+      "summary": "초안: 집으로 쏙4→5초. HP35% 발동·피해감소60% 유지."
+    },
+    "draft_status": "DRAFT_NOT_CONNECTED",
+    "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
+    "needs_new_ai": false,
+    "minimal_ai_rules": [],
+    "appearance_direction": "연보라 몸·집모양 황금 나선껍질·창·굴뚝 유지. 껍질 정면에 높고 둥근 문틀과 작은 문빗장 소품. 포인트는 보라 문틀. 무기나 사람 팔은 추가하지 않는다.",
+    "nominal_join_day_draft": 8,
+    "unlock_day": 12,
+    "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+  },
+  "under_bed_shadow_heel_whisper": {
+    "id": "under_bed_shadow_heel_whisper",
+    "display_name": "뒤꿈치 쉿",
+    "display_name_en": "Heel Whisper Shh",
+    "display_name_zh_CN": "脚跟悄悄",
+    "monster_id": "under_bed_shadow",
+    "stage": 1,
+    "branch": "heel_whisper",
+    "role_tag": "ambush_finisher",
+    "ai_behavior": "wounded_hunter",
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 120,
+      "mana": 60,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "atk": 1.14,
+      "move_speed": 1.06
+    },
+    "role_summary": "다친 적 뒤꿈치를 노려 짧은 기습으로 마무리한다.",
+    "skill_upgrade": {
+      "skill_id": "peekaboo",
+      "damage_multiplier_bonus": 0.15,
+      "summary": "초안: 까꿍 기습1.8→1.95배. 공포2.5초·대상수 유지."
+    },
+    "draft_status": "DRAFT_NOT_CONNECTED",
+    "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
+    "needs_new_ai": true,
+    "minimal_ai_rules": [
+      "까꿍의 최근접 대상 선택을 사거리 내 최저 HP 비율 적 우선으로 맞춘다.",
+      "이동은 기존 wounded_hunter를 재사용하며 배치3칸 제한을 유지한다."
+    ],
+    "appearance_direction": "짙은 보라 그림자·자주빛 눈·해진 흰 이불 유지. 뒤로 좁게 길어진 천꼬리와 짧은 한쪽 매듭. 포인트는 기존 보라 눈. 얼굴이나 해골을 넣지 않는다.",
+    "nominal_join_day_draft": 10,
+    "unlock_day": 14,
+    "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+  },
+  "under_bed_shadow_family_blanket": {
+    "id": "under_bed_shadow_family_blanket",
+    "display_name": "식구 뒤 이불 쉿",
+    "display_name_en": "Family Blanket Shh",
+    "display_name_zh_CN": "伙伴后毯悄悄",
+    "monster_id": "under_bed_shadow",
+    "stage": 1,
+    "branch": "family_blanket",
+    "role_tag": "stealth_escort",
+    "ai_behavior": "ally_guard",
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 100,
+      "mana": 90,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.12,
+      "def": 1.08
+    },
+    "role_summary": "다친 아군 뒤를 따라가 숨었다 나타나며 추격을 끊는다.",
+    "skill_upgrade": {
+      "skill_id": "blanket_hide",
+      "cooldown_reduction": 2,
+      "summary": "초안: 이불 속으로 CD15→13초. 은신3초 유지. 은신 자체가 아군 피해감소를 주지는 않는다."
+    },
+    "draft_status": "DRAFT_NOT_CONNECTED",
+    "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
+    "needs_new_ai": true,
+    "minimal_ai_rules": [
+      "기존 ally_guard의 배치3칸 내 HP70% 미만 최저 아군 선택을 재사용하되 같은 방에서도 호위 이동을 허용한다.",
+      "보호 아군을 쫓는 사거리 내 적이 있으면 기존 까꿍을 우선 사용해 공포로 추격을 끊는다. 이불 속으로는 자신의 재기습 준비이며 아군 보호막이 아니다."
+    ],
+    "appearance_direction": "그림자·보라 눈·흰 이불 유지. 양옆이 낮고 넓은 덮개와 앞쪽의 둥근 이중 이불자락. 포인트는 크림 천에 작은 보라 박음질. A의 좁은 꼬리와 구분.",
+    "required_bond": 25,
+    "nominal_join_day_draft": 10,
+    "unlock_day": 14,
+    "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+  },
+  "bridge_troll_queue_plank": {
+    "id": "bridge_troll_queue_plank",
+    "display_name": "줄서기 판자 벙벙",
+    "display_name_en": "Queue Plank Beongbeong",
+    "display_name_zh_CN": "排队横栏笨笨",
+    "monster_id": "bridge_troll",
+    "stage": 1,
+    "branch": "queue_plank",
+    "role_tag": "crowd_blocker",
+    "ai_behavior": "",
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 120,
+      "mana": 60,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.16,
+      "def": 1.08
+    },
+    "role_summary": "적이 모인 길목에 자리를 잡고 통행금지를 더 자주 외친다.",
+    "skill_upgrade": {
+      "skill_id": "no_passage",
+      "cooldown_reduction": 2,
+      "summary": "초안: 통행금지 CD10→8초. 범위1.5칸·도발3초 유지."
+    },
+    "draft_status": "DRAFT_NOT_CONNECTED",
+    "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
+    "needs_new_ai": true,
+    "minimal_ai_rules": [
+      "배치 범위 3칸 안 후보 지점 중 기존 통행금지 반경에 들어오는 적이 가장 많은 지점을 우선한다.",
+      "적이 없으면 배치점으로 복귀하고, 방/진입금지 경계는 기존 규칙을 유지한다."
+    ],
+    "appearance_direction": "청회색 돌 피부·처진 귀·작은 엄니·이끼 머리·갈색 앞치마와 목수건·맨발을 유지한다. 통행 판자를 가로로 넓힌 이중 가로대와 양쪽의 짧은 밧줄 고리를 더한다. 어깨는 낮고 넓은 실루엣, 포인트는 낡은 황토색 판자 끝이다.",
+    "nominal_join_day_draft": 13,
+    "unlock_day": 17,
+    "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+  },
+  "bridge_troll_shelter_plank": {
+    "id": "bridge_troll_shelter_plank",
+    "display_name": "등받이 방패 벙벙",
+    "display_name_en": "Backrest Shield Beongbeong",
+    "display_name_zh_CN": "靠背护盾笨笨",
+    "monster_id": "bridge_troll",
+    "stage": 1,
+    "branch": "shelter_plank",
+    "role_tag": "ally_taunt_guard",
+    "ai_behavior": "ally_guard",
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 100,
+      "mana": 90,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.12,
+      "move_speed": 1.04
+    },
+    "role_summary": "배치 범위 안 위급한 아군 앞에 서서 적의 시선을 끈다.",
+    "skill_upgrade": {
+      "skill_id": "no_passage",
+      "cooldown_reduction": 1,
+      "summary": "초안: 통행금지 CD10→9초. 범위1.5칸·도발3초 유지."
+    },
+    "draft_status": "DRAFT_NOT_CONNECTED",
+    "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
+    "needs_new_ai": true,
+    "minimal_ai_rules": [
+      "기존 ally_guard의 배치3칸 내 HP70% 미만 최저 아군 선택을 재사용하되 같은 방에서도 호위 이동을 허용한다.",
+      "선택 아군의 가까운 빈 위치를 목표로 하며 방어/정화 역할은 적을 향한 쪽, 후퇴 지원은 배치점 쪽을 우선한다. 기존 적 교전·스킬 시전이 이동을 영구 차단하지 않도록 우선순위를 정한다."
+    ],
+    "appearance_direction": "청회색 돌 피부·처진 귀·작은 엄니·이끼 머리·갈색 앞치마와 목수건·맨발을 유지한다. 통행 판자를 세로로 세운 둥근 등받이형 나무 방패와 한쪽 어깨의 접힌 이끼 천을 더한다. 높고 한쪽으로 치우친 실루엣, 포인트는 방패의 크림색 둥근 나무못이다.",
+    "required_bond": 25,
+    "nominal_join_day_draft": 13,
+    "unlock_day": 17,
+    "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+  },
+  "candle_wisp_chasing_flame": {
+    "id": "candle_wisp_chasing_flame",
+    "display_name": "쫓는 촛불 녹녹",
+    "display_name_en": "Chasing Candle Noknok",
+    "display_name_zh_CN": "追踪烛火融融",
+    "monster_id": "candle_wisp",
+    "stage": 1,
+    "branch": "chasing_flame",
+    "role_tag": "thief_slow",
+    "ai_behavior": "thief_hunter",
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 120,
+      "mana": 60,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "atk": 1.08,
+      "move_speed": 1.08
+    },
+    "role_summary": "도둑부터 따라붙어 촛농으로 발을 늦춘다.",
+    "skill_upgrade": {
+      "skill_id": "wax_drip",
+      "duration_bonus": 1,
+      "summary": "초안: 촛농 뚝뚝 둔화2→3초. 이동배율.8·피해1배 유지."
+    },
+    "draft_status": "DRAFT_NOT_CONNECTED",
+    "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
+    "needs_new_ai": true,
+    "minimal_ai_rules": [
+      "촛농 뚝뚝의 최근접 대상 선택을 사거리 내 도둑 우선으로 맞추고 도둑이 없으면 기존 최근접 적을 고른다.",
+      "이동은 기존 thief_hunter를 재사용하며 배치3칸 제한을 유지한다."
+    ],
+    "appearance_direction": "크림 촛농몸·늘어진 얼굴·주황 심지 불꽃·촛농 발 유지. 뒤로 좁게 기운 불꽃과 짧은 앞쪽 촛농 챙. 포인트는 기존 주황. 분리된 불티나 무기는 금지.",
+    "nominal_join_day_draft": 15,
+    "unlock_day": 19,
+    "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+  },
+  "candle_wisp_night_lantern": {
+    "id": "candle_wisp_night_lantern",
+    "display_name": "밤길 호롱 녹녹",
+    "display_name_en": "Night Lantern Noknok",
+    "display_name_zh_CN": "夜路烛灯融融",
+    "monster_id": "candle_wisp",
+    "stage": 1,
+    "branch": "night_lantern",
+    "role_tag": "escort_slow",
+    "ai_behavior": "ally_guard",
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 100,
+      "mana": 90,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.12,
+      "def": 1.08
+    },
+    "role_summary": "다친 아군 곁에서 추격자에게 촛농을 더 자주 떨어뜨린다.",
+    "skill_upgrade": {
+      "skill_id": "wax_drip",
+      "cooldown_reduction": 1,
+      "summary": "초안: 촛농 뚝뚝 CD8→7초. 둔화2초·공개반경 유지."
+    },
+    "draft_status": "DRAFT_NOT_CONNECTED",
+    "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
+    "needs_new_ai": true,
+    "minimal_ai_rules": [
+      "기존 ally_guard의 배치3칸 내 HP70% 미만 최저 아군 선택을 재사용하되 같은 방에서도 호위 이동을 허용한다.",
+      "선택 아군의 가까운 빈 위치를 목표로 하며 방어/정화 역할은 적을 향한 쪽, 후퇴 지원은 배치점 쪽을 우선한다. 기존 적 교전·스킬 시전이 이동을 영구 차단하지 않도록 우선순위를 정한다."
+    ],
+    "appearance_direction": "크림 촛농·늘어진 얼굴·주황 불꽃 유지. 양옆이 넓고 낮은 촛농 받침과 위로 곧게 선 짧은 심지 불꽃. 포인트는 크림색 두꺼운 물결 테두리. A의 뒤로 기운 불꽃과 구분.",
+    "required_bond": 25,
+    "nominal_join_day_draft": 15,
+    "unlock_day": 19,
+    "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+  },
+  "curse_doll_last_knot": {
+    "id": "curse_doll_last_knot",
+    "display_name": "마무리 매듭 누비",
+    "display_name_en": "Last Knot Nubi",
+    "display_name_zh_CN": "收尾线结缝缝",
+    "monster_id": "curse_doll",
+    "stage": 1,
+    "branch": "last_knot",
+    "role_tag": "curse_finisher",
+    "ai_behavior": "wounded_hunter",
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 120,
+      "mana": 60,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "atk": 1.08,
+      "max_hp": 1.08
+    },
+    "role_summary": "쓰러지기 직전인 적을 먼저 저주해 마무리를 돕는다.",
+    "skill_upgrade": {
+      "skill_id": "stitch_curse",
+      "cooldown_reduction": 1,
+      "summary": "초안: 바느질 저주 CD12→11초. 지속6초·받는피해1.2배·공격.85배 유지."
+    },
+    "draft_status": "DRAFT_NOT_CONNECTED",
+    "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
+    "needs_new_ai": true,
+    "minimal_ai_rules": [
+      "기존 약한 적 우선 이동은 재사용한다.",
+      "바느질 저주 시전 대상만 기존 보스 우선 대신 사거리 내 최저 HP 비율 적 우선으로 바꾼다. 동률이면 기존 보스 우선."
+    ],
+    "appearance_direction": "베이지 헝겊몸·자주색 조각 후드·짝짝이 단추눈·천 팔다리 유지. 머리 한쪽의 높은 짧은 실매듭과 몸에 닿은 작은 바늘꽂이. 포인트는 기존 자주색 실.",
+    "nominal_join_day_draft": 18,
+    "unlock_day": 22,
+    "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+  },
+  "curse_doll_neighbor_seat": {
+    "id": "curse_doll_neighbor_seat",
+    "display_name": "곁자리 누비",
+    "display_name_en": "Neighbor Seat Nubi",
+    "display_name_zh_CN": "身旁座位缝缝",
+    "monster_id": "curse_doll",
+    "stage": 1,
+    "branch": "neighbor_seat",
+    "role_tag": "damage_share_guard",
+    "ai_behavior": "ally_guard",
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 100,
+      "mana": 90,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.18,
+      "def": 1.08
+    },
+    "role_summary": "다친 아군 곁에 붙어 그 아군의 아픔을 나눠 받는다.",
+    "skill_upgrade": {
+      "skill_id": "proxy_pain",
+      "duration_bonus": 1,
+      "summary": "초안: 대신 아파 줄게5→6초. 대신피해30%·기본1명 유지."
+    },
+    "draft_status": "DRAFT_NOT_CONNECTED",
+    "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
+    "needs_new_ai": true,
+    "minimal_ai_rules": [
+      "기존 ally_guard의 배치3칸 내 HP70% 미만 최저 아군 선택을 재사용하되 같은 방에서도 호위 이동을 허용한다.",
+      "선택 아군의 가까운 빈 위치를 목표로 하며 방어/정화 역할은 적을 향한 쪽, 후퇴 지원은 배치점 쪽을 우선한다. 기존 적 교전·스킬 시전이 이동을 영구 차단하지 않도록 우선순위를 정한다."
+    ],
+    "appearance_direction": "베이지 헝겊·자주 후드·짝짝이 단추눈·바느질 유지. 양옆으로 둥글게 덧댄 작은 누빔 어깨천과 가슴의 크림색 주머니. 포인트는 굵은 자주 박음질. A의 위로 선 실매듭과 구분.",
+    "required_bond": 25,
+    "nominal_join_day_draft": 18,
+    "unlock_day": 22,
+    "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+  },
+  "mole_digger_repair_route": {
+    "id": "mole_digger_repair_route",
+    "display_name": "긴급 보수길 파파",
+    "display_name_en": "Repair Route Papa",
+    "display_name_zh_CN": "抢修通道啪啪",
+    "monster_id": "mole_digger",
+    "stage": 1,
+    "branch": "repair_route",
+    "role_tag": "facility_responder",
+    "ai_behavior": "",
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 120,
+      "mana": 60,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.12,
+      "def": 1.08
+    },
+    "role_summary": "시설이 위험한 수비점부터 굴로 건너가 빈틈을 메운다.",
+    "skill_upgrade": {
+      "skill_id": "tunnel_hop",
+      "cooldown_reduction": 2,
+      "summary": "초안: 굴 파기 CD14→12초. 기존 같은/다음 방어선 조건 유지."
+    },
+    "draft_status": "DRAFT_NOT_CONNECTED",
+    "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
+    "needs_new_ai": true,
+    "minimal_ai_rules": [
+      "기존 굴 이동 후보 중 피해받는 시설과 가까운 빈 수비점을 먼저 고른다.",
+      "후보가 없으면 기존 굴 목적지 규칙으로 돌아가고, 진입금지/도착 겹침 검사를 유지한다."
+    ],
+    "appearance_direction": "갈색 두더지·노란 안전모와 램프·검은 고글·큰 은색 굴착발톱·작업복 유지. 한쪽 옆으로 넓은 접힌 보수천과 둥근 공구주머니. 포인트는 안전모 황금색.",
+    "nominal_join_day_draft": 20,
+    "unlock_day": 24,
+    "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+  },
+  "mole_digger_empty_post": {
+    "id": "mole_digger_empty_post",
+    "display_name": "빈자리 당번 파파",
+    "display_name_en": "Empty Post Papa",
+    "display_name_zh_CN": "空岗值班啪啪",
+    "monster_id": "mole_digger",
+    "stage": 1,
+    "branch": "empty_post",
+    "role_tag": "lane_reinforcement",
+    "ai_behavior": "",
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 100,
+      "mana": 90,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.08,
+      "move_speed": 1.06
+    },
+    "role_summary": "아군이 비어 있는 차선으로 굴을 타고 가서 지킨다.",
+    "skill_upgrade": {
+      "skill_id": "tunnel_hop",
+      "cooldown_reduction": 1,
+      "summary": "초안: 굴 파기 CD14→13초. 방어력 오라나 행동방해 강화는 추가하지 않는다."
+    },
+    "draft_status": "DRAFT_NOT_CONNECTED",
+    "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
+    "needs_new_ai": true,
+    "minimal_ai_rules": [
+      "기존 같은/다음 방어선 후보 중 살아 있는 아군 수가 가장 적은 차선의 빈 수비점을 먼저 고른다.",
+      "동률이면 현재 적 접근이 가까운 차선, 없으면 기존 목적지로 결정한다."
+    ],
+    "appearance_direction": "갈색 두더지·노란 안전모·램프·고글·은 발톱 유지. 위로 짧고 네모난 당번 표찰과 세로로 접은 작업 앞치마. 포인트는 크림 표찰 테두리. 곡괭이 추가 금지.",
+    "required_bond": 25,
+    "nominal_join_day_draft": 20,
+    "unlock_day": 24,
+    "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+  },
+  "hollow_armor_family_knight": {
+    "id": "hollow_armor_family_knight",
+    "display_name": "식구 근위갑옷 텅텅",
+    "display_name_en": "Family Guard Teongteong",
+    "display_name_zh_CN": "伙伴近卫空空",
+    "monster_id": "hollow_armor",
+    "stage": 1,
+    "branch": "family_knight",
+    "role_tag": "reassembling_guard",
+    "ai_behavior": "ally_guard",
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 100,
+      "mana": 90,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.16,
+      "def": 1.08
+    },
+    "role_summary": "다친 아군 곁에 서서 한 번 더 조립하며 전선을 지킨다.",
+    "skill_upgrade": {
+      "skill_id": "reassemble",
+      "heal_ratio_bonus": 0.05,
+      "summary": "초안: 판금 재조립 회복 최대HP25→30%. 전투1회·HP30% 발동·3초90%감소 유지."
+    },
+    "draft_status": "DRAFT_NOT_CONNECTED",
+    "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
+    "needs_new_ai": true,
+    "minimal_ai_rules": [
+      "기존 ally_guard의 배치3칸 내 HP70% 미만 최저 아군 선택을 재사용하되 같은 방에서도 호위 이동을 허용한다.",
+      "선택 아군의 가까운 빈 위치를 목표로 하며 방어/정화 역할은 적을 향한 쪽, 후퇴 지원은 배치점 쪽을 우선한다. 기존 적 교전·스킬 시전이 이동을 영구 차단하지 않도록 우선순위를 정한다."
+    ],
+    "appearance_direction": "빈 은회색 철갑옷·검은 투구속·작은 빛눈·붉은 깃과 해진 망토·짧은 금속무기 유지. 낮고 넓은 한쪽 누빔 어깨판과 둥근 붉은 반망토. 포인트는 기존 붉은 천.",
+    "required_bond": 25,
+    "nominal_join_day_draft": 25,
+    "unlock_day": 29,
+    "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+  },
+  "hollow_armor_last_duelist": {
+    "id": "hollow_armor_last_duelist",
+    "display_name": "마지막 결투갑옷 텅텅",
+    "display_name_en": "Last Duel Teongteong",
+    "display_name_zh_CN": "终局决斗空空",
+    "monster_id": "hollow_armor",
+    "stage": 1,
+    "branch": "last_duelist",
+    "role_tag": "reassembling_finisher",
+    "ai_behavior": "wounded_hunter",
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 120,
+      "mana": 60,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "atk": 1.12,
+      "max_hp": 1.08
+    },
+    "role_summary": "다친 적부터 마무리하고 쓰러지기 전에 한 번 더 조립하며 버틴다.",
+    "skill_upgrade": {
+      "skill_id": "reassemble",
+      "trigger_hp_ratio_bonus": 0.05,
+      "summary": "초안: 판금 재조립 발동HP30→35%. 전투1회·회복25% 유지."
+    },
+    "draft_status": "DRAFT_NOT_CONNECTED",
+    "balance_note": "수치 초안 — 밸런스 미확정, 현재 게임 미연결",
+    "needs_new_ai": false,
+    "minimal_ai_rules": [],
+    "appearance_direction": "빈 은회색 갑옷·검은 투구속·붉은 깃·짧은 무기 유지. 위로 모은 가느다란 붉은 깃과 세로로 긴 작은 흉갑 덧판. 포인트는 가죽 갈색 고정끈. A의 넓은 어깨와 구분.",
+    "nominal_join_day_draft": 25,
+    "unlock_day": 29,
+    "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+    "integration_note": "초안 파일 미연결. skill_upgrade의 새 필드/기존 상수는 후속 구현에서 파라미터화·테스트 필요. 신규 AI 여부와 별개다."
+  }
+}

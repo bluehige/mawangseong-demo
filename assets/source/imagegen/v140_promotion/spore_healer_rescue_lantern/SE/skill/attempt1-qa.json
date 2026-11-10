@@ -1,0 +1,255 @@
+{
+  "source": "assets\\source\\imagegen\\v140_promotion\\spore_healer_rescue_lantern\\SE\\skill\\attempt1.png",
+  "sha256": "a15014e07cfd14bead8e5248eaf4a268bd8bae5a1777aa84070262a31875ad42",
+  "size": [
+    2170,
+    725
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.7610869219767996,
+  "native_alpha": true,
+  "frames": [
+    {
+      "slot": "skill",
+      "frame": 0,
+      "cell": 0,
+      "height": 149,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 28.642503913578796,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 13.333333333333334,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "skill",
+      "frame": 1,
+      "cell": 1,
+      "height": 148,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 28.962071885085106,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 13.333333333333334,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "skill",
+      "frame": 2,
+      "cell": 2,
+      "height": 139,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 28.613060158198305,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 13.333333333333334,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "skill",
+      "frame": 3,
+      "cell": 3,
+      "height": 130,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 28.762155274807384,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 13.333333333333334,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "skill",
+      "frame": 4,
+      "cell": 4,
+      "height": 149,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 28.849777528172265,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 13.333333333333334,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "skill",
+      "frame": 5,
+      "cell": 5,
+      "height": 150,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 28.559096612935278,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 13.333333333333334,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": false,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "source_sha256": "a15014e07cfd14bead8e5248eaf4a268bd8bae5a1777aa84070262a31875ad42",
+  "source_size": [
+    2170,
+    725
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 136102,
+    "after_resize": 4089
+  },
+  "component_gutters": [
+    98.00510190801293,
+    91.18113840043894,
+    85.0,
+    78.02563681252464,
+    78.02563681252464,
+    81.00617260431454
+  ],
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "source_solid_micro_islands": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "transforms": [
+    {
+      "source_bbox": [
+        73,
+        291,
+        323,
+        545
+      ],
+      "destination": [
+        53,
+        82
+      ],
+      "scale": 0.596078431372549,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        410,
+        295,
+        654,
+        546
+      ],
+      "destination": [
+        55,
+        83
+      ],
+      "scale": 0.596078431372549,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        732,
+        310,
+        1028,
+        546
+      ],
+      "destination": [
+        40,
+        92
+      ],
+      "scale": 0.596078431372549,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        1105,
+        323,
+        1435,
+        545
+      ],
+      "destination": [
+        29,
+        101
+      ],
+      "scale": 0.596078431372549,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        1506,
+        292,
+        1774,
+        546
+      ],
+      "destination": [
+        48,
+        82
+      ],
+      "scale": 0.596078431372549,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        1848,
+        290,
+        2098,
+        545
+      ],
+      "destination": [
+        53,
+        81
+      ],
+      "scale": 0.596078431372549,
+      "solid_foot": 232
+    }
+  ],
+  "palette_limit": 75,
+  "failures": [],
+  "pass_all": true,
+  "assembled": "assets/source/imagegen/v140_promotion/spore_healer_rescue_lantern/assembled/rows/SE/skill/attempt1.png"
+}

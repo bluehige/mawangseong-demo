@@ -1,0 +1,20 @@
+{
+  "source": "assets/source/imagegen/v140_promotion/bridge_troll_shelter_plank/portrait-wounded-original.png",
+  "sha256": "d9fc7e16b5426bf34dc26b6268a2a8d7110837d733c5f0c53a4057c0d4580a06",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.4325641201742939,
+  "native_alpha": true,
+  "pass_all": true,
+  "failures": [],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 20162,
+    "after_resize": 1980
+  },
+  "assembled": "assets/source/imagegen/v140_promotion/bridge_troll_shelter_plank/assembled/portrait-wounded.png"
+}

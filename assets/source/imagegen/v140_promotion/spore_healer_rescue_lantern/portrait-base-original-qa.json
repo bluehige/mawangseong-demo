@@ -1,0 +1,20 @@
+{
+  "source": "assets/source/imagegen/v140_promotion/spore_healer_rescue_lantern/portrait-base-original.png",
+  "sha256": "04af9bc7b0f45a9ede49275e3db12c6ff426ae4f06a4f18d0a077702c2af654f",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.4670254547489501,
+  "native_alpha": true,
+  "pass_all": true,
+  "failures": [],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 67571,
+    "after_resize": 2164
+  },
+  "assembled": "assets/source/imagegen/v140_promotion/spore_healer_rescue_lantern/assembled/portrait-base.png"
+}
