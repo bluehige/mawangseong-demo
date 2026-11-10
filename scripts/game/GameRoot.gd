@@ -379,6 +379,8 @@ var facility_upgrade_unlocked := false
 var global_directive: String = Constants.DIRECTIVE_DEFENSE
 var room_directives: Dictionary = {}
 var monster_roster: Dictionary = {}
+var battle_shared_exp_budget: int = 0
+var battle_shared_exp_applied: bool = false
 var logs: Array[String] = []
 
 var unit_root: Node2D
@@ -13443,10 +13445,37 @@ func _recent_monster_contribution_scores(window_seconds: float = 20.0) -> Dictio
 func _legacy_monster_species_id() -> String:
 	return str(inherited_legacy_monster.get("species_id", inherited_legacy_monster.get("monster_id", "")))
 
+func _normal_wave_experience(waves: Dictionary, modifiers: Dictionary = {}) -> int:
+	var normal_waves = preload("res://scripts/combat/WaveManager.gd").new()
+	normal_waves.setup(GameState.day, waves, modifiers)
+	var total := 0
+	for entry in normal_waves.schedule:
+		var stats: Dictionary = combat_scene._scaled_enemy_stats(str(entry.get("enemy_id", "")), entry)
+		total += maxi(5, int(int(stats.get("exp", 0)) / 3))
+	return total
+
+func _prepare_battle_experience(waves: Dictionary, modifiers: Dictionary = {}) -> void:
+	battle_shared_exp_budget = _normal_wave_experience(waves, modifiers)
+	battle_shared_exp_applied = false
+
+func _apply_battle_shared_exp() -> void:
+	if battle_shared_exp_applied:
+		return
+	battle_shared_exp_applied = true
+	var amount := roundi(battle_shared_exp_budget * GameState.Difficulty.growth(GameState.difficulty, "experience"))
+	for id in monster_roster:
+		if not _monster_available_for_defense(str(id)):
+			continue
+		monster_roster[id]["exp"] = int(monster_roster[id].get("exp", 0)) + amount
+		_record_monster_contribution(str(id), "shared_exp", amount)
+
 func _activity_exp_breakdown(stats: Dictionary) -> Dictionary:
+	var scales := GameState.Difficulty.scales(GameState.difficulty, GameState.day)
+	var hp_scale := maxf(0.01, float(scales.get("hp", 1.0)))
+	var attack_scale := maxf(0.01, float(scales.get("attack", 1.0)))
 	return {
-		"attack": mini(ACTIVITY_EXP_DAMAGE_MAX, int(floor(float(stats.get("damage_dealt", 0)) / ACTIVITY_EXP_DAMAGE_STEP))),
-		"defense": mini(ACTIVITY_EXP_ABSORB_MAX, int(floor(float(stats.get("damage_absorbed", 0)) / ACTIVITY_EXP_ABSORB_STEP))),
+		"attack": mini(ACTIVITY_EXP_DAMAGE_MAX, int(floor(float(stats.get("damage_dealt", 0)) / hp_scale / ACTIVITY_EXP_DAMAGE_STEP))),
+		"defense": mini(ACTIVITY_EXP_ABSORB_MAX, int(floor(float(stats.get("damage_absorbed", 0)) / attack_scale / ACTIVITY_EXP_ABSORB_STEP))),
 		"finisher": mini(ACTIVITY_EXP_FINISH_MAX, int(stats.get("finishing_blows", 0)) * ACTIVITY_EXP_FINISH_PER_BLOW),
 		"facility": mini(ACTIVITY_EXP_FACILITY_MAX, int(floor(float(stats.get("facility_value", 0)) / ACTIVITY_EXP_FACILITY_STEP)))
 	}
@@ -13467,6 +13496,7 @@ func _apply_battle_activity_exp() -> void:
 			+ int(breakdown.get("finisher", 0))
 			+ int(breakdown.get("facility", 0))
 		))
+		activity_exp = roundi(activity_exp * GameState.Difficulty.growth(GameState.difficulty, "experience"))
 		stats["activity_breakdown"] = breakdown
 		stats["activity_exp"] = activity_exp
 		battle_contribution_stats[monster_id] = stats
@@ -13487,6 +13517,8 @@ func _capture_battle_growth_start() -> void:
 	result_growth_choice_applied = false
 	last_growth_choice_summary.clear()
 	_reset_battle_contribution_stats()
+	battle_shared_exp_budget = 0
+	battle_shared_exp_applied = false
 	for monster_id in monster_roster.keys():
 		if not _monster_available_for_defense(str(monster_id)):
 			continue
@@ -13502,6 +13534,7 @@ func _capture_battle_growth_start() -> void:
 
 func _commit_or_rollback_battle_progress(win: bool) -> Array:
 	if win:
+		_apply_battle_shared_exp()
 		var summary := _finalize_battle_growth(true)
 		support_mastery.settle(true)
 		for row in summary:row["support_mastery"]=support_mastery.summary(str(row.get("monster_id","")))

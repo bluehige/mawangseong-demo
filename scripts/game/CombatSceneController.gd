@@ -669,6 +669,8 @@ func prepare_battle_systems(precombat_snapshot: Dictionary = {}) -> void:
 		root.wave_manager.setup(GameState.day, wave_catalog, defense_modifiers, GameState.Difficulty.scales(GameState.difficulty, GameState.day))
 	else:
 		root.wave_manager.setup_from_schedule(precombat_snapshot.get("schedule", []))
+	var experience_waves: Dictionary = root._active_wave_catalog(GameState.day)
+	root._prepare_battle_experience(experience_waves, defense_modifiers)
 	_warm_scheduled_enemy_animations()
 	if not defense_modifiers.is_empty():
 		for modifier in defense_modifiers.values():
@@ -6006,13 +6008,6 @@ func on_unit_downed(unit: Node) -> void:
 		root.rewards_pending["gold"] = int(root.rewards_pending.get("gold", 0)) + GameState.Difficulty.amount(60, GameState.difficulty, "kill_gold", GameState.day)
 		root.rewards_pending["mana"] = int(root.rewards_pending.get("mana", 0)) + 20
 		root.rewards_pending["infamy"] = int(root.rewards_pending.get("infamy", 0)) + unit.infamy_reward
-		for monster_id in root.monster_roster.keys():
-			if root.has_method("_monster_available_for_defense") and not root._monster_available_for_defense(str(monster_id)):
-				continue
-			var shared_exp = max(5, int(unit.exp_reward / 3))
-			root.monster_roster[monster_id]["exp"] = int(root.monster_roster[monster_id]["exp"]) + shared_exp
-			if root.has_method("_record_monster_contribution"):
-				root._record_monster_contribution(str(monster_id), "shared_exp", shared_exp)
 		root._log("%s 격퇴. 악명 +%d." % [unit.display_name, unit.infamy_reward])
 		if ROYAL_RALLY_DAYS.has(GameState.day) and unit.unit_id == "selen_trainee_paladin":
 			_update_royal_rally(0.0)
