@@ -26,8 +26,23 @@ def product_hashes():
     return {p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in paths if p}
 
 
+def wait_for_capacity(timeout=3600, interval=60):
+    """0182c: start with <3 PC processes; outside work never interrupts a run."""
+    assert not workspace_engines(), 'This worktree already owns a Godot process'
+    started = time.monotonic()
+    while True:
+        count = len(engines())
+        if count < 3: return True
+        elapsed = time.monotonic()-started
+        if elapsed >= timeout:
+            print(json.dumps(dict(capacity_timeout=True,wait_seconds=round(elapsed,2))),flush=True)
+            return False
+        print(json.dumps(dict(waiting_for_capacity=True,pc_godot=count,wait_seconds=round(elapsed,2))),flush=True)
+        time.sleep(min(interval,timeout-elapsed))
+
+
 def run(phase, difficulty, seed, last_day):
-    assert not engines(), 'Only one Godot process is allowed'
+    assert not workspace_engines(), 'Only one owned Godot process is allowed'
     assert (ROOT / 'tmp/.gdignore').exists()
     folder = OUT / ('import' if phase == 'import' else f'{difficulty}_{seed}')
     folder.mkdir(parents=True, exist_ok=True)
@@ -51,13 +66,19 @@ def run(phase, difficulty, seed, last_day):
                 f'last_day={last_day}', 'retries=1']
     started = time.monotonic()
     peak = 0
+    if not wait_for_capacity():
+        (folder/'capacity_wait.json').write_text(json.dumps(dict(timeout=True,max_wait_seconds=3600)),encoding='utf-8')
+        return 2
+    started = time.monotonic()
     with (folder / 'stdout.log').open('w', encoding='utf-8') as stdout, (folder / 'stderr.log').open('w', encoding='utf-8') as stderr:
         proc = subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=stdout, stderr=stderr, creationflags=subprocess.CREATE_NO_WINDOW)
         try:
             while proc.poll() is None:
                 peak = max(peak, len(engines()))
                 diagnostic = (folder / 'stderr.log').read_text(encoding='utf-8', errors='replace')
-                if peak > 1 or 'SCRIPT ERROR' in diagnostic or time.monotonic() - started > 7200:
+                # Outside processes may raise PC load after launch. Finish this
+                # campaign; capacity is checked again only before the next one.
+                if 'SCRIPT ERROR' in diagnostic or time.monotonic() - started > 7200:
                     proc.kill()
                     break
                 time.sleep(.3)
@@ -67,12 +88,14 @@ def run(phase, difficulty, seed, last_day):
                 proc.kill()
                 proc.wait()
     result = dict(command=cmd, exit_code=proc.returncode, seconds=round(time.monotonic()-started, 2),
-                  peak_godot=peak, godot_after=engines(), product_unchanged=before == product_hashes(),
+                  peak_godot=peak, godot_after=engines(), owned_godot_after=workspace_engines(),
+                  process_rule='owned<=1; start_pc<3; external_growth_does_not_abort',
+                  product_unchanged=before == product_hashes(),
                   product_file_count=len(before), stderr=(folder / 'stderr.log').read_text(encoding='utf-8', errors='replace'))
     (folder / 'product_hashes.json').write_text(json.dumps(before, indent=2), encoding='utf-8')
     (folder / 'run.json').write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
     print(json.dumps({k:v for k,v in result.items() if k != 'command'}, ensure_ascii=True), flush=True)
-    return int(proc.returncode != 0 or not result['product_unchanged'] or bool(result['godot_after']) or 'ERROR:' in result['stderr'])
+    return int(proc.returncode != 0 or not result['product_unchanged'] or bool(result['owned_godot_after']) or 'ERROR:' in result['stderr'])
 
 
 def restore_import_newlines():
@@ -100,7 +123,7 @@ def restore_import_newlines():
 
 
 def suite():
-    assert not engines(), 'Wait until other Godot work is finished; never terminate it here'
+    assert not workspace_engines(), 'Finish the owned Godot process first'
     restore_import_newlines()
     plan_path = OUT/'suite_plan.json'
     plan = json.loads(plan_path.read_text(encoding='utf-8')) if plan_path.exists() else dict(seeds=[130401,130402,130403],reduced=False)

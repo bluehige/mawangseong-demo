@@ -58,6 +58,30 @@ def static_expectations():
     return dict(assumption='No campaign modifiers, all enemies killed, one eligible monster receives all shared EXP; excludes activity/focus/training/retry/story rewards.',levels=result)
 
 
+EVENT_KEYS = ['levelups','specializations','promotions','joins','bond_ranks','memories']
+
+
+def growth_events(raw):
+    """Persistent day-to-day state, not reused preparation-day growth summaries."""
+    result = {}
+    previous = raw[0]['day_start']['roster']
+    for r in raw:
+        end = r.get('day_end',r['post_battle'])['roster']
+        counts = dict.fromkeys(EVENT_KEYS,0)
+        counts['joins'] = len(set(end)-set(previous))
+        for mid, monster in end.items():
+            old = previous.get(mid,r['day_start']['roster'].get(mid,r['entry']['roster'].get(mid,{})))
+            counts['levelups'] += max(0,int(monster.get('level',1))-int(old.get('level',1)))
+            counts['bond_ranks'] += max(0,int(monster.get('bond_rank',int(monster.get('bond',0))//25))-int(old.get('bond_rank',int(old.get('bond',0))//25)))
+            for key,field in [('specializations','specialization_id'),('promotions','promotion_id')]:
+                counts[key] += bool(monster.get(field)) and not bool(old.get(field))
+            counts['memories'] += len(set(monster.get('unlocked_memory_ids',[]))-set(old.get('unlocked_memory_ids',[])))
+        counts['total'] = sum(counts.values())
+        result[r['day']] = counts
+        previous = end
+    return result
+
+
 def normalize(folder):
     raw = read(folder / 'days.json')
     events = read(folder / 'resource_events.json')
@@ -69,6 +93,8 @@ def normalize(folder):
                 assert 'resource_event_start' in attempt, 'A failed attempt needs its rollback boundary'
                 rolled_back_events.update(range(attempt['resource_event_start'], attempt['resource_event_end']))
     rows = []
+    events_by_day = growth_events(raw)
+    previous_roster = raw[0]['day_start']['roster']
     for r in raw:
         day = r['day']
         prep = bool(r.get('preparation_only'))
@@ -97,7 +123,7 @@ def normalize(folder):
             assert training_count == 0, 'Bot policy changed: training needs explicit attribution'
             monsters.append(dict(id=mid, level=m.get('level', 1), exp_remaining=m.get('exp', 0),
                                  cumulative_exp=lifetime(m), bond=m.get('bond', 0),
-                                 deployed=mid in deployed, joined_today=old is None,
+                                 deployed=mid in deployed, joined_today=mid not in previous_roster,
                                  shared_exp=shared, activity_exp=activity, focus_exp=focus, training_exp=0,
                                  daily_exp=delta, unattributed_exp=delta-shared-activity-focus,
                                  bond_gain=int(m.get('bond', 0))-int((old or m).get('bond', 0))))
@@ -127,8 +153,10 @@ def normalize(folder):
                          specializations=sum(bool(m.get('specialization_id')) for m in roster.values()),
                          promotions=sum(bool(m.get('promotion_id')) for m in roster.values()),
                          monsters=monsters, cumulative_gold_income=income,
+                         growth_events=events_by_day[day],
                          cumulative_exp=sum(lifetime(m) for m in roster.values()),
                          facility_before=r['entry']['facility_stats'], facility_after=end['facility_stats']))
+        previous_roster = roster
     return rows
 
 
@@ -154,6 +182,50 @@ def summarize(rows):
         r['vs_normal_pct'] = {k:100*(r[k]/normal[r['day']][k]-1) if r[k] is not None and normal[r['day']][k] else None
                               for k in ['mean_level','max_level','mean_bond','cumulative_exp','cumulative_gold_income','first_win_pct','winning_hp_pct','duration']}
     return table
+
+
+def comparison_tables(rows):
+    index = {}
+    for r in rows:
+        history = [x for x in rows if x['difficulty']==r['difficulty'] and x['seed']==r['seed'] and x['day']<=r['day'] and x.get('battle',True)]
+        index[r['difficulty'],r['seed'],r['day']] = dict(r,checkpoint_first_win_pct=100*mean([int(x['first_win']) for x in history]) if history else None,checkpoint_retries=sum(x['retries'] for x in history))
+    seeds = sorted({r['seed'] for r in rows})
+    paired = []
+    lines = ['| 시드 | DAY | 쉬움: 초 / 피해% / 누적 첫승% / 누적 재도전 | 보통 | 어려움 | 어려움의 시간 차이% |',
+             '|---:|---:|---|---|---|---:|']
+    for seed in seeds:
+        for day in [10,20,30]:
+            values = []
+            for level in ['easy','normal','hard']:
+                r = index.get((level,seed,day))
+                values.append('미도달' if not r else f"{r['duration']:.2f} / "+('승리 없음' if r['winning_hp_pct'] is None else f"{100-r['winning_hp_pct']:.2f}")+f" / {r['checkpoint_first_win_pct']:.2f} / {r['checkpoint_retries']}")
+            n,h = index.get(('normal',seed,day)),index.get(('hard',seed,day))
+            delta = 100*(h['duration']/n['duration']-1) if n and h and n['duration'] else None
+            if n and h: paired.append((n,h))
+            lines.append('| '+' | '.join([str(seed),str(day)]+values+['—' if delta is None else f'{delta:+.2f}'])+' |')
+    conclusion = {}
+    for label,fn in [('duration',lambda r:r['duration']),('throne_damage',lambda r:None if r['winning_hp_pct'] is None else 100-r['winning_hp_pct']),('first_win',lambda r:r['checkpoint_first_win_pct']),('retries',lambda r:r['checkpoint_retries'])]:
+        valid = [(fn(n),fn(h)) for n,h in paired if fn(n) is not None and fn(h) is not None]
+        n,h = mean([x[0] for x in valid]),mean([x[1] for x in valid])
+        conclusion[label] = dict(pairs=len(valid),normal=n,hard=h,difference=None if n is None else h-n,percent=100*(h/n-1) if n else None)
+    lines += ['','| DAY | 보통 도달 | 레벨업 | 특화 | 승급 | 합류 | 유대 단계 | 추억 | 사건 합계 |',
+              '|---:|---:|---:|---:|---:|---:|---:|---:|---:|']
+    growth_table = []
+    for day in range(1,31):
+        cohort = [r for r in rows if r['difficulty']=='normal' and r['day']==day]
+        entry = dict(day=day,reached=len(cohort),**{k:mean([r['growth_events'][k] for r in cohort]) for k in EVENT_KEYS+['total']})
+        growth_table.append(entry)
+        lines.append('| '+' | '.join([str(day),str(len(cohort))]+['미도달' if entry[k] is None else f'{entry[k]:.2f}' for k in EVENT_KEYS+['total']])+' |')
+    gaps = []
+    for seed in seeds:
+        zero_days = sorted(r['day'] for r in rows if r['difficulty']=='normal' and r['seed']==seed and r['growth_events']['total']==0)
+        streaks = []
+        for day in zero_days:
+            if streaks and streaks[-1][-1]+1==day: streaks[-1].append(day)
+            else: streaks.append([day])
+        longest = max(map(len,streaks),default=0)
+        gaps.append(dict(seed=seed,zero_days=zero_days,longest=longest,longest_intervals=[s for s in streaks if len(s)==longest]))
+    return '\n'.join(lines)+'\n',dict(difficulty_pairs=conclusion,normal_growth=growth_table,gaps=gaps)
 
 
 def markdown(table):
@@ -189,7 +261,7 @@ def main():
             checks = read(folder / 'checks.json')
             if args.allow_incomplete and run['exit_code'] != 0:
                 continue
-            assert run['exit_code'] == 0 and run['product_unchanged'] and not run['godot_after'] and not run['stderr'].strip()
+            assert run['exit_code'] == 0 and run['product_unchanged'] and not run.get('owned_godot_after',run['godot_after']) and not run['stderr'].strip()
             assert not checks['failures']
             cohort = normalize(folder)
             assert [r['day'] for r in cohort] == list(range(1,len(cohort)+1))
@@ -214,6 +286,9 @@ def main():
     (OUT/'daily.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding='utf-8')
     (OUT/'summary.json').write_text(json.dumps(table,ensure_ascii=False,indent=2),encoding='utf-8')
     (OUT/'tables.md').write_text(markdown(table),encoding='utf-8')
+    extra,extra_json = comparison_tables(rows)
+    (OUT/'comparison_tables.md').write_text(extra,encoding='utf-8')
+    (OUT/'comparison.json').write_text(json.dumps(extra_json,indent=2),encoding='utf-8')
     with (OUT/'monsters.csv').open('w',newline='',encoding='utf-8-sig') as f:
         writer = csv.DictWriter(f, fieldnames=['difficulty','seed','day']+list(rows[0]['monsters'][0]))
         writer.writeheader()
