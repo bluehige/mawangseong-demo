@@ -382,6 +382,7 @@ var monster_roster: Dictionary = {}
 const MonsterGrowth = preload("res://scripts/systems/monsters/MonsterGrowth.gd")
 var battle_shared_exp_budget: int = 0
 var battle_shared_exp_applied: bool = false
+var battle_mvp_id: String = ""
 var logs: Array[String] = []
 
 var unit_root: Node2D
@@ -13460,16 +13461,39 @@ func _prepare_battle_experience(waves: Dictionary, modifiers: Dictionary = {}) -
 	battle_shared_exp_budget = _normal_wave_experience(waves, modifiers)
 	battle_shared_exp_applied = false
 
+func _battle_mvp() -> String:
+	var ids: Array = battle_contribution_stats.keys()
+	ids.sort() # Stable species-ID tie break, independent of insertion order.
+	var winner := ""
+	var best := 0.0
+	var weights: Dictionary = MonsterGrowth.catalog.reward.mvp_weights
+	for id in ids:
+		if not _monster_available_for_defense(str(id)) or not _monster_deployed_for_defense(str(id)):
+			continue
+		var score := 0.0
+		for key in weights:
+			score += maxf(0.0, float(battle_contribution_stats[id].get(key, 0))) * float(weights[key])
+		if score > best:
+			best = score
+			winner = str(id)
+	return winner
+
 func _apply_battle_shared_exp() -> void:
 	if battle_shared_exp_applied:
 		return
 	battle_shared_exp_applied = true
-	var amount := roundi(battle_shared_exp_budget * GameState.Difficulty.growth(GameState.difficulty, "experience"))
+	battle_mvp_id = _battle_mvp()
+	var budget := battle_shared_exp_budget * GameState.Difficulty.growth(GameState.difficulty, "experience")
+	var reward: Dictionary = MonsterGrowth.catalog.reward
 	for id in monster_roster:
 		if not _monster_available_for_defense(str(id)):
 			continue
-		monster_roster[id]["exp"] = int(monster_roster[id].get("exp", 0)) + amount
+		var rate := float(reward.deployed if _monster_deployed_for_defense(str(id)) else reward.reserve)
+		var amount := roundi(budget * rate)
+		var bonus := roundi(budget * float(reward.mvp_bonus)) if str(id) == battle_mvp_id else 0
+		monster_roster[id]["exp"] = int(monster_roster[id].get("exp", 0)) + amount + bonus
 		_record_monster_contribution(str(id), "shared_exp", amount)
+		_record_monster_contribution(str(id), "mvp_exp", bonus)
 
 func _activity_exp_breakdown(stats: Dictionary) -> Dictionary:
 	var scales := GameState.Difficulty.scales(GameState.difficulty, GameState.day)
@@ -13521,6 +13545,7 @@ func _capture_battle_growth_start() -> void:
 	_reset_battle_contribution_stats()
 	battle_shared_exp_budget = 0
 	battle_shared_exp_applied = false
+	battle_mvp_id = ""
 	for monster_id in monster_roster.keys():
 		if not _monster_available_for_defense(str(monster_id)):
 			continue
@@ -13618,6 +13643,8 @@ func _finalize_battle_growth(win: bool = false) -> Array:
 			"exp_gain": exp_gain,
 			"next_exp": _monster_exp_to_next(level_after),
 			"shared_exp": int(contribution.get("shared_exp", 0)),
+			"mvp_exp": int(contribution.get("mvp_exp", 0)),
+			"is_mvp": str(monster_id) == battle_mvp_id,
 			"activity_exp": int(contribution.get("activity_exp", 0)),
 			"activity_breakdown": contribution.get("activity_breakdown", {}).duplicate(true),
 			"damage_dealt": int(contribution.get("damage_dealt", 0)),
