@@ -1,0 +1,886 @@
+{
+  "selected_rows": [
+    {
+      "direction": "SE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/SE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            161,
+            257,
+            393,
+            522
+          ],
+          "scale": 0.6920152091254753,
+          "destination": [
+            47,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            703,
+            257,
+            934,
+            522
+          ],
+          "scale": 0.6920152091254753,
+          "destination": [
+            48,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1246,
+            259,
+            1479,
+            522
+          ],
+          "scale": 0.6920152091254753,
+          "destination": [
+            47,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1791,
+            258,
+            2023,
+            522
+          ],
+          "scale": 0.6920152091254753,
+          "destination": [
+            47,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/SE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            159,
+            258,
+            370,
+            502
+          ],
+          "scale": 0.7520661157024794,
+          "destination": [
+            48,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            489,
+            258,
+            701,
+            501
+          ],
+          "scale": 0.7520661157024794,
+          "destination": [
+            48,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            819,
+            258,
+            1026,
+            500
+          ],
+          "scale": 0.7520661157024794,
+          "destination": [
+            50,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1144,
+            259,
+            1354,
+            502
+          ],
+          "scale": 0.7520661157024794,
+          "destination": [
+            49,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1472,
+            258,
+            1681,
+            501
+          ],
+          "scale": 0.7520661157024794,
+          "destination": [
+            49,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1801,
+            258,
+            2010,
+            502
+          ],
+          "scale": 0.7520661157024794,
+          "destination": [
+            49,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/SE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            108,
+            250,
+            329,
+            517
+          ],
+          "scale": 0.6842105263157895,
+          "destination": [
+            52,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            440,
+            250,
+            692,
+            517
+          ],
+          "scale": 0.6842105263157895,
+          "destination": [
+            42,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            780,
+            250,
+            1075,
+            518
+          ],
+          "scale": 0.6842105263157895,
+          "destination": [
+            27,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1149,
+            250,
+            1393,
+            517
+          ],
+          "scale": 0.6842105263157895,
+          "destination": [
+            44,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1502,
+            250,
+            1724,
+            517
+          ],
+          "scale": 0.6842105263157895,
+          "destination": [
+            52,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1848,
+            250,
+            2067,
+            517
+          ],
+          "scale": 0.6842105263157895,
+          "destination": [
+            53,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/SE/skill/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            104,
+            261,
+            326,
+            526
+          ],
+          "scale": 0.5498489425981873,
+          "destination": [
+            67,
+            87
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            452,
+            260,
+            687,
+            526
+          ],
+          "scale": 0.5498489425981873,
+          "destination": [
+            63,
+            87
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            766,
+            191,
+            1060,
+            526
+          ],
+          "scale": 0.5498489425981873,
+          "destination": [
+            47,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1112,
+            180,
+            1411,
+            525
+          ],
+          "scale": 0.5498489425981873,
+          "destination": [
+            46,
+            42
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1484,
+            234,
+            1740,
+            525
+          ],
+          "scale": 0.5498489425981873,
+          "destination": [
+            57,
+            72
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1853,
+            259,
+            2086,
+            526
+          ],
+          "scale": 0.5498489425981873,
+          "destination": [
+            64,
+            86
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/SE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            318,
+            225,
+            683,
+            585
+          ],
+          "scale": 0.5083798882681564,
+          "destination": [
+            35,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1426,
+            241,
+            1761,
+            585
+          ],
+          "scale": 0.5083798882681564,
+          "destination": [
+            43,
+            58
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/SE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            160,
+            243,
+            425,
+            568
+          ],
+          "scale": 0.5634674922600619,
+          "destination": [
+            53,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            691,
+            245,
+            977,
+            566
+          ],
+          "scale": 0.5634674922600619,
+          "destination": [
+            47,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1188,
+            270,
+            1519,
+            566
+          ],
+          "scale": 0.5634674922600619,
+          "destination": [
+            34,
+            65
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1705,
+            287,
+            2047,
+            571
+          ],
+          "scale": 0.5634674922600619,
+          "destination": [
+            31,
+            73
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/NE/idle/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            133,
+            325,
+            396,
+            628
+          ],
+          "scale": 0.5928338762214984,
+          "destination": [
+            50,
+            53
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            677,
+            319,
+            947,
+            628
+          ],
+          "scale": 0.5928338762214984,
+          "destination": [
+            48,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1222,
+            325,
+            1486,
+            628
+          ],
+          "scale": 0.5928338762214984,
+          "destination": [
+            49,
+            53
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1762,
+            324,
+            2035,
+            628
+          ],
+          "scale": 0.5928338762214984,
+          "destination": [
+            47,
+            53
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/NE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            72,
+            337,
+            303,
+            618
+          ],
+          "scale": 0.6408450704225352,
+          "destination": [
+            54,
+            53
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            428,
+            333,
+            650,
+            619
+          ],
+          "scale": 0.6408450704225352,
+          "destination": [
+            57,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            775,
+            333,
+            1001,
+            618
+          ],
+          "scale": 0.6408450704225352,
+          "destination": [
+            55,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1129,
+            340,
+            1357,
+            620
+          ],
+          "scale": 0.6408450704225352,
+          "destination": [
+            55,
+            54
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1496,
+            336,
+            1719,
+            618
+          ],
+          "scale": 0.6408450704225352,
+          "destination": [
+            56,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1849,
+            337,
+            2072,
+            622
+          ],
+          "scale": 0.6408450704225352,
+          "destination": [
+            56,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/NE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            78,
+            342,
+            272,
+            627
+          ],
+          "scale": 0.6431095406360424,
+          "destination": [
+            65,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            432,
+            342,
+            658,
+            627
+          ],
+          "scale": 0.6431095406360424,
+          "destination": [
+            55,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            788,
+            342,
+            1071,
+            627
+          ],
+          "scale": 0.6431095406360424,
+          "destination": [
+            37,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1159,
+            341,
+            1387,
+            627
+          ],
+          "scale": 0.6431095406360424,
+          "destination": [
+            54,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1521,
+            342,
+            1723,
+            627
+          ],
+          "scale": 0.6431095406360424,
+          "destination": [
+            63,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1884,
+            342,
+            2080,
+            627
+          ],
+          "scale": 0.6431095406360424,
+          "destination": [
+            65,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/NE/skill/attempt3.png",
+      "attempt": 3,
+      "transforms": [
+        {
+          "source_bbox": [
+            90,
+            345,
+            319,
+            619
+          ],
+          "scale": 0.5634674922600619,
+          "destination": [
+            63,
+            79
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            441,
+            323,
+            674,
+            619
+          ],
+          "scale": 0.5634674922600619,
+          "destination": [
+            62,
+            66
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            766,
+            285,
+            1013,
+            619
+          ],
+          "scale": 0.5634674922600619,
+          "destination": [
+            58,
+            45
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1106,
+            280,
+            1353,
+            618
+          ],
+          "scale": 0.5634674922600619,
+          "destination": [
+            58,
+            43
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1462,
+            299,
+            1704,
+            619
+          ],
+          "scale": 0.5634674922600619,
+          "destination": [
+            60,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1813,
+            324,
+            2054,
+            619
+          ],
+          "scale": 0.5634674922600619,
+          "destination": [
+            60,
+            67
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/NE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            444,
+            279,
+            726,
+            617
+          ],
+          "scale": 0.5416666666666666,
+          "destination": [
+            51,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1423,
+            315,
+            1728,
+            617
+          ],
+          "scale": 0.5416666666666666,
+          "destination": [
+            45,
+            69
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/NE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            141,
+            324,
+            395,
+            627
+          ],
+          "scale": 0.610738255033557,
+          "destination": [
+            50,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            676,
+            342,
+            934,
+            634
+          ],
+          "scale": 0.610738255033557,
+          "destination": [
+            49,
+            56
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1203,
+            363,
+            1476,
+            634
+          ],
+          "scale": 0.610738255033557,
+          "destination": [
+            44,
+            68
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1721,
+            400,
+            2019,
+            632
+          ],
+          "scale": 0.610738255033557,
+          "destination": [
+            37,
+            90
+          ],
+          "body_foot232": true
+        }
+      ]
+    }
+  ],
+  "simplifications": "flag1, map tube1, large buttons3, no fine embroidery",
+  "algorithm": "0183d whole-island-owner-v2; bay-group seeds for party/vehicle, same thresholds and common-row scale"
+}

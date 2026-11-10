@@ -1,0 +1,332 @@
+[
+  {
+    "species": "kobold_scout",
+    "stage": "bible",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Bold captain tricorn/flag/coat and violet illusionist cloak/lantern-pole retained. Rear views show backs. Large shapes remain distinct; minor embroidery simplified.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/bible/attempt1.png",
+        "sha256": "e2d6824d0454f1429f6fe317793c175c76c402abcc798589138fc2e99784b8e3",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/bible/attempt1.png",
+        "sha256": "6191c00c10013c572641d403d6d0c87aab25d1281b31b27e593aa39dc90e6ec8",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/kobold_scout-bible-review-1.png",
+        "sha256": "019033fd2433a76f1da02933904064bb2d5e0cb9856ced5de4147a90cb449ac4",
+        "size": [
+          960,
+          840
+        ]
+      }
+    ],
+    "utc": "2026-11-10T22:10:52.000918+00:00"
+  },
+  {
+    "species": "kobold_scout",
+    "stage": "idle",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "All four selected direction strips inspected. Large gear maintained, NE rear-facing, body colors stable, both branch silhouettes distinct at small size.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/SE/idle/attempt1.png",
+        "sha256": "e0e45328cd48ab9dd51d924f2e1474915f2d1bce3a421184221f23e7ed4b0194",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/NE/idle/attempt2.png",
+        "sha256": "6259080bf9eff52e34753b7bbaabf0548b074695f483c98edde45e0643adf80b",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/SE/idle/attempt1.png",
+        "sha256": "378408fd55a2552f123ce40d24a358a3c96cc2c9462128f137dfbb49ff512da5",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/NE/idle/attempt1.png",
+        "sha256": "e823a848843c819e3d551fe27c8f0363030cdcbebb04ff51e6b971e876805887",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/kobold_scout-idle-review-1.png",
+        "sha256": "3503b1fbf372e0ebfe0d455b1a28860f24901e1398f3f0a0fe4fe71027ea978f",
+        "size": [
+          960,
+          720
+        ]
+      }
+    ],
+    "utc": "2026-11-10T22:10:52.551270+00:00"
+  },
+  {
+    "species": "kobold_scout",
+    "stage": "combat",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Attacks have visible F3 contact and preserve gear, illusionist skill has stronger localized teal glow. Captain rear skill rejected separately for weak visible glow; this record does not approve the missing row.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/SE/attack/attempt1.png",
+        "sha256": "205d9b56f338382ddc41990b34eccf284f2f1bb2435e115fecd633a6835841e5",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/NE/attack/attempt1.png",
+        "sha256": "bde51f5af39432e5f4911c69d8496cd4117fa202e60edc742b31b2b1e5bd466f",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/SE/skill/attempt2.png",
+        "sha256": "7169df753cafbbece5335a079f534ed7ab1679c6917a832ae2f41ff341058423",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/SE/attack/attempt1.png",
+        "sha256": "905f8f04edc185dc33a3864c584af3037681b99086552ce325f7fb6b47e99a53",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/NE/attack/attempt1.png",
+        "sha256": "22db3d5f543b6b8a8e1b2c66b0da34516f124737f72bf9e66acc59e467afabb2",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/SE/skill/attempt1.png",
+        "sha256": "5ca99955fcb30cb359bd32fff2752e27747803219c1953826297f63d020e43da",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/NE/skill/attempt1.png",
+        "sha256": "0d2c15044f0ba513610e2c37d0621bd6c30fe9a5c1bf9cbdd3969c0fbdd8eb93",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/kobold_scout-combat-review-1.png",
+        "sha256": "aef2f1e4037584245b439ca2574783c62d44bd30c604e33d4cf58311cd0869f8",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/kobold_scout-combat-review-2.png",
+        "sha256": "d67ad77e4949c691c51d215cc9bb9df49ea026ab53a0e9f4a6db13342099ebf0",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-10T22:12:27.717951+00:00"
+  },
+  {
+    "species": "kobold_scout",
+    "stage": "combat",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Previously reviewed seven rows plus captain NE skill attempt3 inspected directly. F3/F4 rear flag finial and lens now brighter, same material colors; all eight selected combat rows approved for targeted review.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/SE/attack/attempt1.png",
+        "sha256": "205d9b56f338382ddc41990b34eccf284f2f1bb2435e115fecd633a6835841e5",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/NE/attack/attempt1.png",
+        "sha256": "bde51f5af39432e5f4911c69d8496cd4117fa202e60edc742b31b2b1e5bd466f",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/SE/skill/attempt2.png",
+        "sha256": "7169df753cafbbece5335a079f534ed7ab1679c6917a832ae2f41ff341058423",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/NE/skill/attempt3.png",
+        "sha256": "be01e41616ce0862de4d3131c502551b7f39add02fd928f4464f2e09c7419c30",
+        "attempt": 3
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/SE/attack/attempt1.png",
+        "sha256": "905f8f04edc185dc33a3864c584af3037681b99086552ce325f7fb6b47e99a53",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/NE/attack/attempt1.png",
+        "sha256": "22db3d5f543b6b8a8e1b2c66b0da34516f124737f72bf9e66acc59e467afabb2",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/SE/skill/attempt1.png",
+        "sha256": "5ca99955fcb30cb359bd32fff2752e27747803219c1953826297f63d020e43da",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/NE/skill/attempt1.png",
+        "sha256": "0d2c15044f0ba513610e2c37d0621bd6c30fe9a5c1bf9cbdd3969c0fbdd8eb93",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/kobold_scout-combat-review-1.png",
+        "sha256": "e91961dc49540c7b3f4d33b0b895a339a94682e0a196144e94c3a59a7328fa2a",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/kobold_scout-combat-review-2.png",
+        "sha256": "d67ad77e4949c691c51d215cc9bb9df49ea026ab53a0e9f4a6db13342099ebf0",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-10T22:13:11.620644+00:00"
+  },
+  {
+    "species": "kobold_scout",
+    "stage": "rest",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "All remaining twelve animation rows and six portraits inspected in four contact sheets. Walking and recoil distinct, progressive collapse retains flag/hat/lantern pole and cloak. Neutral/victory/wounded expressions differ, portraits retain promoted gear, no gore.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/SE/move/attempt1.png",
+        "sha256": "4e66bcd7ea4329160f3500554be5cc069865f7a1b959398b6d3df9253eebd237",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/NE/move/attempt1.png",
+        "sha256": "0ec2fceb9bb77e8076044c540dda96470ecd8441d018cbed64d7c99e7ae98a4a",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/SE/hit/attempt1.png",
+        "sha256": "f1d086b695561166f030af55daaad0694e222a620d917888f8b73bbd34aedd6d",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/NE/hit/attempt1.png",
+        "sha256": "a3a6af4b5de8852e3e013934758712864a8b00a00babb8e0272a4eb8577783d6",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/SE/death/attempt1.png",
+        "sha256": "82feaa1469f9cb433b322527e0105350f3792556c049930ea2cd9c3485ed9e11",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/NE/death/attempt1.png",
+        "sha256": "2011725b9232c0c70cfe5ff63307278917e8a3df83069869bd23b22a177f4732",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/portrait_base/attempt1.png",
+        "sha256": "e5e2ee590fe9bed0f0f62426905eaec9452226636975819459d18a81eaafdc7e",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/portrait_victory/attempt1.png",
+        "sha256": "09b9e90d441fd5c61e5b84fed24f0cfd953ee283a43a4f6d03c222e298897821",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/portrait_wounded/attempt1.png",
+        "sha256": "238f6df7e25e21b6c7c3031ec7166d7054a3df6ee45a497059a36e7d180e4b97",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/SE/move/attempt1.png",
+        "sha256": "14ca1541600ac1f5d9f33cb289cdad8a9a38a7c918199077d1f59ca899321790",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/NE/move/attempt1.png",
+        "sha256": "a38dbb2dd3d281d7975aa84c31cb9d6483218c6ed4e3fc5adc9032465935c600",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/SE/hit/attempt1.png",
+        "sha256": "ae3375193299e196a21c9e6663a574a26de89be809ce331196dcab530b44af2d",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/NE/hit/attempt1.png",
+        "sha256": "d4cf1d0ad6d5ce6c54c774203d391cb44d6e84cb2357135dcf8633321f19480e",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/SE/death/attempt1.png",
+        "sha256": "c0af1fcfe42c0278fe355cd9253e1d83a5a22652b9c146e4b4f3aa83ce1e4ded",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/NE/death/attempt1.png",
+        "sha256": "e010d5d6b29be27529c658e3fdb4ef57c961eb183252835704a3f57e52ad4c74",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/portrait_base/attempt1.png",
+        "sha256": "8833212c03d4939426606f621564fec30e690c7038196c1f83641123663720f5",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/portrait_victory/attempt1.png",
+        "sha256": "2c7dace6d4438d6839cf87337ac3436721be96a516e955bee624395019a351eb",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/portrait_wounded/attempt1.png",
+        "sha256": "3808c28250f75d9a77b2cc5a7dfec1755d09026d86609badadd2f808ed978c71",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/kobold_scout-rest-review-1.png",
+        "sha256": "49d33ca154c10116fc0718c4dae51aeed32b9f564fddc0f7e56b772d5c8313cf",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/kobold_scout-rest-review-2.png",
+        "sha256": "02d0adca4db36033ecdb6155e5507ad5473f6658dbea47b233963dc495d39d0d",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/kobold_scout-rest-review-3.png",
+        "sha256": "f1221a440581090bbaadf24b42e1fce77176d00e13560ce165e4d15389bf0f5a",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/kobold_scout-rest-review-4.png",
+        "sha256": "ccd176087c2ce52d61fd8d0f08e0c8ac39097838adc35f59d3cca4e4a5f942cd",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-10T22:23:58.136222+00:00"
+  }
+]

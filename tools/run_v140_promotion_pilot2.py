@@ -15,6 +15,7 @@ SOURCE=ROOT/'assets/source/imagegen/v140_promotion/pilot2'
 OUT=ROOT/'tmp/v140_promotion/pilot2'
 START='5209bdef5314e3678af142511291b8583c8c533f'
 COUNTS=dict(idle=4,move=6,attack=6,skill=6,hit=2,death=4)
+GENERATION_LIMIT=200
 dump,load,sha,font,fit_paste=concept.dump,concept.load,concept.sha,concept.font,concept.fit_paste
 UNITS={
  'spore_healer_rescue_lantern':dict(species='spore_healer',title='야간 구조대장 모리',size='SMALL',height=182,scale=1.20,
@@ -160,13 +161,32 @@ def assert_island_ownership(visible,owners):
   if obj is not None and len(np.unique(owners[obj][visible_labels[obj]==component]))>1:raise ValueError('Connected visible island straddles frame owners')
  return int(count)
 
+def body_components(labs,n,group_bays=False):
+ sizes=np.bincount(labs.ravel());sizes[0]=0;objects=find_objects(labs)
+ if not group_bays:
+  ids=np.argsort(sizes)[-n:]
+  return sorted([(objects[i-1],int(sizes[i]),int(i)) for i in ids],key=lambda v:v[0][1].start)
+ # A party or rider+vehicle may contain several disconnected solid bodies.
+ # Group substantial seeds within each fixed source bay, without cutting pixels.
+ bay=labs.shape[1]/n;groups=[[] for _ in range(n)]
+ for i,obj in enumerate(objects,1):
+  if obj is None or sizes[i]<60:continue
+  center=(obj[1].start+obj[1].stop)/2;groups[min(n-1,int(center/bay))].append(i)
+ result=[]
+ for ids in groups:
+  if not ids:raise ValueError('Missing full-body group in source bay')
+  threshold=max(60,max(sizes[i] for i in ids)*.08);ids=[i for i in ids if sizes[i]>=threshold]
+  y=slice(min(objects[i-1][0].start for i in ids),max(objects[i-1][0].stop for i in ids));x=slice(min(objects[i-1][1].start for i in ids),max(objects[i-1][1].stop for i in ids))
+  result.append(((y,x),int(sum(sizes[i] for i in ids)),ids))
+ return result
+
 def assemble(path,asset,slot):
- r=UNITS[asset];im=Image.open(path).convert('RGBA');cleaned,removed=qa.clean_alpha(im,8);a=np.array(cleaned);labs,_=label(a[:,:,3]>=128,structure=np.ones((3,3)));sizes=np.bincount(labs.ravel());sizes[0]=0;n=COUNTS[slot];objects=find_objects(labs);ids=np.argsort(sizes)[-n:];main=sorted([(objects[i-1],int(sizes[i]),int(i)) for i in ids],key=lambda v:v[0][1].start)
+ r=UNITS[asset];im=Image.open(path).convert('RGBA');cleaned,removed=qa.clean_alpha(im,8);a=np.array(cleaned);labs,_=label(a[:,:,3]>=128,structure=np.ones((3,3)));n=COUNTS[slot];main=body_components(labs,n,r.get('group_bays',False))
  if len(main)!=n or min(v[1] for v in main)<500:raise ValueError('Missing full-body components')
  centers=[(v[0][1].start+v[0][1].stop)/2 for v in main];bay=im.width/n
  if len(set(min(n-1,int(x/bay)) for x in centers))!=n:raise ValueError('Ambiguous bodies / duplicate occupied bay')
  seeds=np.zeros(labs.shape,dtype=np.uint8)
- for i,(_,_,component) in enumerate(main):seeds[labs==component]=i+1
+ for i,(_,_,component) in enumerate(main):seeds[np.isin(labs,component)]=i+1
  distances,nearest=distance_transform_edt(seeds==0,return_indices=True);nearest_owners=seeds[nearest[0],nearest[1]];visible=a[:,:,3]>0
  # Own whole visible components. A body's soft fringe must not be sliced merely
  # because the neighboring body's seed is closer to one fringe pixel.
@@ -195,7 +215,7 @@ def assemble(path,asset,slot):
  strip=Image.new('RGBA',(256*n,256));transforms=[];post_clean=0
  for i,crop in enumerate(crops):
   resized=crop.resize((max(1,round(crop.width*scale)),max(1,round(crop.height*scale))),Image.Resampling.LANCZOS);resized,post=qa.clean_alpha(resized,8);post_clean+=post
-  l,_=label(np.array(resized)[:,:,3]>=128,structure=np.ones((3,3)));s=np.bincount(l.ravel());s[0]=0;foot=find_objects(l)[int(np.argmax(s))-1][0].stop;x=(256-resized.width)//2;y=232-foot
+  l,_=label(np.array(resized)[:,:,3]>=128,structure=np.ones((3,3)));s=np.bincount(l.ravel());s[0]=0;foot=int(np.nonzero(l)[0].max()+1) if r.get('group_bays',False) else find_objects(l)[int(np.argmax(s))-1][0].stop;x=(256-resized.width)//2;y=232-foot
   if min(x,y)<4 or x+resized.width>252 or y+resized.height>252:raise ValueError('Frame exceeds padded cell')
   strip.paste(resized,(256*i+x,y));transforms.append(dict(source_bbox=boxes[i],scale=scale,destination=[x,y],body_foot232=True))
  spec=dict(frames=list(range(n)),fps=dict(idle=5,move=10,attack=12.5,skill=12,hit=1000/90,death=7)[slot],loop=slot in ('idle','move'))
@@ -209,7 +229,12 @@ def assemble(path,asset,slot):
  return strip,profile,report
 
 def accept(job_path,generated):
- j=load(Path(job_path));dest=Path(j['destination']);assert not dest.exists();shutil.copyfile(generated,dest);assert sha(dest)==sha(Path(generated));im=Image.open(dest).convert('RGBA');a=np.array(im)[:,:,3]
+ j=load(Path(job_path));dest=Path(j['destination'])
+ if dest.exists():
+  assert not dest.with_name(dest.stem+'-qa.json').exists(),'Already recorded source'
+  assert sha(dest)==sha(Path(generated)),'Interrupted copy differs; never overwrite'
+ else:shutil.copyfile(generated,dest)
+ assert sha(dest)==sha(Path(generated));im=Image.open(dest).convert('RGBA');a=np.array(im)[:,:,3]
  report=dict(asset=j['asset'],kind=j['kind'],direction=j['direction'],slot=j['slot'],attempt=j['attempt'],source=dest.relative_to(ROOT).as_posix(),sha256=sha(dest),generated_path=generated,generated_date=datetime.fromtimestamp(Path(generated).stat().st_mtime,timezone(timedelta(hours=9))).date().isoformat(),size=list(im.size),alpha_min=int(a.min()),alpha_max=int(a.max()),transparent_fraction=float(np.mean(a==0)),native_alpha=bool(a.min()==0 and a.max()>=250),failures=[])
  if not report['native_alpha']:report['failures'].append('Missing genuine native alpha')
  elif j['kind']=='row':
@@ -221,7 +246,7 @@ def accept(job_path,generated):
   clean,removed=qa.clean_alpha(im,8);clean.thumbnail((512,512),Image.Resampling.LANCZOS);tile=Image.new('RGBA',(512,512));tile.paste(clean,((512-clean.width)//2,(512-clean.height)//2));tile,post=qa.clean_alpha(tile,8);out=SOURCE/j['asset']/'assembled'/f"{j['kind']}-attempt{j['attempt']}.png";out.parent.mkdir(parents=True,exist_ok=True);tile.save(out,optimize=True);report.update(assembled=out.relative_to(ROOT).as_posix(),alpha_cleanup=dict(threshold=8,before_resize=removed,after_resize=post))
  report['pass_all']=not report['failures'];dump(dest.with_name(dest.stem+'-qa.json'),report)
  exact=SOURCE/j['asset']/'exact-prompts.json';prompts=load(exact) if exact.exists() else {};prompts[dest.relative_to(SOURCE/j['asset']).as_posix()]=j['prompt'];dump(exact,prompts)
- p=SOURCE/'generation-calls.json';calls=load(p) if p.exists() else [];calls.append(report);assert len(calls)<=200;dump(p,calls)
+ p=SOURCE/'generation-calls.json';calls=load(p) if p.exists() else [];calls.append(report);assert len(calls)<=GENERATION_LIMIT;dump(p,calls)
  print(json.dumps({k:report[k] for k in ('asset','kind','direction','slot','attempt','pass_all','failures')},ensure_ascii=False))
 
 def bible_references():
@@ -338,7 +363,7 @@ def retention(profiles):
 
 def verify():
  summary=load(SOURCE/'qa-summary.json');calls=load(SOURCE/'generation-calls.json');profiles=load(ROOT/'data/v140/unit_visual_profiles_pilot2.draft.json')['profiles'];owners=Counter();missing=summary['missing']
- assert len(calls)<=200 and len({c['source'] for c in calls})==len(calls)
+ assert len(calls)<=GENERATION_LIMIT and len({c['source'] for c in calls})==len(calls)
  for c in calls:
   assert sha(ROOT/c['source'])==c['sha256'];assert c['attempt']<=4
   prompt=load(SOURCE/c['asset']/'exact-prompts.json')[Path(c['source']).relative_to(SOURCE.relative_to(ROOT)/c['asset']).as_posix()]

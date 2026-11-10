@@ -1,0 +1,7 @@
+# 0183g 진행 기록
+
+한 종 완료마다 기록하고 영어 로컬 커밋한다. 총한도550회,540분 이후 진행 종을 마무리한다.
+
+| 종 | 생성 횟수 | 거절 후보/재생성 | 최종 미달 | 남은 종 |
+|---|---:|---:|---:|---|
+| kobold_scout | 36 | 4/4 | 0 | rat_union, crumpled_map, river_frog, glue_snail, under_bed_shadow, candle_wisp, curse_doll, mole_digger, hollow_armor |

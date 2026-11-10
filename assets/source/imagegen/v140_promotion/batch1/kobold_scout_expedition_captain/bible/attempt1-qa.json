@@ -1,0 +1,21 @@
+{
+  "asset": "kobold_scout_expedition_captain",
+  "kind": "bible",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/bible/attempt1.png",
+  "sha256": "e2d6824d0454f1429f6fe317793c175c76c402abcc798589138fc2e99784b8e3",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-07a250fd-666e-4c3c-8b98-2508b20870ac.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.4625730034695726,
+  "native_alpha": true,
+  "failures": [],
+  "pass_all": true
+}
