@@ -1,13 +1,212 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "levels": {
-    "easy": {"scales": {"count": 0.85, "interval": 1.15, "hp": 0.8, "attack": 0.7, "starting_resources": 1.2, "income": 1.15}},
-    "normal": {"scales": {"count": 1.0, "interval": 1.0, "hp": 1.0, "attack": 1.0, "starting_resources": 1.0, "income": 1.0}},
-    "hard": {"scales": {"count": 1.0, "interval": 0.99, "hp": 1.01, "attack": 1.02, "starting_resources": 1.0, "income": 1.0}}
+    "easy": {
+      "scales": {
+        "count": 0.85,
+        "interval": 1.15,
+        "hp": 0.8,
+        "attack": 0.7,
+        "starting_resources": 1.2,
+        "income": 1.15
+      },
+      "growth": {
+        "experience": 1.25,
+        "bond": 1.25,
+        "training_cap_bonus": 1
+      },
+      "resources": {
+        "kill_gold": 1.15
+      },
+      "defeat": {
+        "unlimited_retries": true,
+        "penalty": false,
+        "retry_weakening": {
+          "enabled": false,
+          "hp_multiplier": null,
+          "attack_multiplier": null
+        }
+      },
+      "combat_rules": {
+        "extra_elite": {
+          "enabled": false,
+          "from_day": 6,
+          "count": 0
+        },
+        "thief_theft": {
+          "enabled": false,
+          "multiplier": null
+        },
+        "engineer_disable": {
+          "enabled": false,
+          "duration_multiplier": null
+        }
+      },
+      "date_ranges": [
+        {
+          "from_day": 1,
+          "to_day": 30,
+          "scales": {
+            "hp": 0.75,
+            "attack": 0.65
+          }
+        }
+      ],
+      "count_mode": "wave_total"
+    },
+    "normal": {
+      "scales": {
+        "count": 1.0,
+        "interval": 1.0,
+        "hp": 1.0,
+        "attack": 1.0,
+        "starting_resources": 1.0,
+        "income": 1.0
+      },
+      "growth": {
+        "experience": 1.0,
+        "bond": 1.0,
+        "training_cap_bonus": 0
+      },
+      "resources": {
+        "kill_gold": 1.0
+      },
+      "defeat": {
+        "unlimited_retries": true,
+        "penalty": false,
+        "retry_weakening": {
+          "enabled": false,
+          "hp_multiplier": null,
+          "attack_multiplier": null
+        }
+      },
+      "combat_rules": {
+        "extra_elite": {
+          "enabled": false,
+          "from_day": 6,
+          "count": 0
+        },
+        "thief_theft": {
+          "enabled": false,
+          "multiplier": null
+        },
+        "engineer_disable": {
+          "enabled": false,
+          "duration_multiplier": null
+        }
+      },
+      "date_ranges": [],
+      "count_mode": "legacy_entry"
+    },
+    "hard": {
+      "scales": {
+        "count": 1.0,
+        "interval": 0.99,
+        "hp": 1.01,
+        "attack": 1.02,
+        "starting_resources": 1.0,
+        "income": 0.9
+      },
+      "growth": {
+        "experience": 1.0,
+        "bond": 1.0,
+        "training_cap_bonus": 0
+      },
+      "resources": {
+        "kill_gold": 1.0
+      },
+      "defeat": {
+        "unlimited_retries": true,
+        "penalty": false,
+        "retry_weakening": {
+          "enabled": false,
+          "hp_multiplier": null,
+          "attack_multiplier": null
+        }
+      },
+      "combat_rules": {
+        "extra_elite": {
+          "enabled": false,
+          "from_day": 6,
+          "count": 1
+        },
+        "thief_theft": {
+          "enabled": false,
+          "multiplier": null
+        },
+        "engineer_disable": {
+          "enabled": false,
+          "duration_multiplier": null
+        }
+      },
+      "date_ranges": [
+        {
+          "from_day": 1,
+          "to_day": 10,
+          "scales": {
+            "hp": 1.25,
+            "attack": 1.2
+          }
+        },
+        {
+          "from_day": 11,
+          "to_day": 21,
+          "scales": {
+            "hp": 1.3,
+            "attack": 1.25
+          }
+        },
+        {
+          "from_day": 22,
+          "to_day": 30,
+          "scales": {
+            "hp": 1.12,
+            "attack": 1.1
+          }
+        }
+      ],
+      "count_mode": "legacy_entry"
+    }
   },
   "text": {
-    "ko": {"title": "난이도 선택", "easy": "쉬움", "normal": "보통", "hard": "어려움", "easy_desc": "약한 적과 넉넉한 자원", "normal_desc": "기본 전투와 자원", "hard_desc": "강한 적과 빠른 공세", "locked": "시작 후 변경할 수 없습니다. 모든 난이도에서 업적을 획득할 수 있습니다.", "start": "이 난이도로 시작", "cancel": "돌아가기", "current": "난이도 · %s"},
-    "en": {"title": "Choose difficulty", "easy": "Easy", "normal": "Normal", "hard": "Hard", "easy_desc": "Weaker foes, more resources", "normal_desc": "Standard combat and resources", "hard_desc": "Stronger foes, faster assaults", "locked": "Fixed for this campaign. Achievements are available on every difficulty.", "start": "Start campaign", "cancel": "Back", "current": "Difficulty · %s"},
-    "zh_CN": {"title": "选择难度", "easy": "简单", "normal": "普通", "hard": "困难", "easy_desc": "敌人较弱，资源充裕", "normal_desc": "标准战斗与资源", "hard_desc": "敌人更强，攻势更快", "locked": "开始后无法更改。所有难度均可解锁成就。", "start": "以此难度开始", "cancel": "返回", "current": "难度 · %s"}
+    "ko": {
+      "title": "난이도 선택",
+      "easy": "쉬움",
+      "normal": "보통",
+      "hard": "어려움",
+      "easy_desc": "약한 적과 넉넉한 자원",
+      "normal_desc": "기본 전투와 자원",
+      "hard_desc": "강한 적과 빠른 공세",
+      "locked": "시작 후 변경할 수 없습니다. 모든 난이도에서 업적을 획득할 수 있습니다.",
+      "start": "이 난이도로 시작",
+      "cancel": "돌아가기",
+      "current": "난이도 · %s"
+    },
+    "en": {
+      "title": "Choose difficulty",
+      "easy": "Easy",
+      "normal": "Normal",
+      "hard": "Hard",
+      "easy_desc": "Weaker foes, more resources",
+      "normal_desc": "Standard combat and resources",
+      "hard_desc": "Stronger foes, faster assaults",
+      "locked": "Fixed for this campaign. Achievements are available on every difficulty.",
+      "start": "Start campaign",
+      "cancel": "Back",
+      "current": "Difficulty · %s"
+    },
+    "zh_CN": {
+      "title": "选择难度",
+      "easy": "简单",
+      "normal": "普通",
+      "hard": "困难",
+      "easy_desc": "敌人较弱，资源充裕",
+      "normal_desc": "标准战斗与资源",
+      "hard_desc": "敌人更强，攻势更快",
+      "locked": "开始后无法更改。所有难度均可解锁成就。",
+      "start": "以此难度开始",
+      "cancel": "返回",
+      "current": "难度 · %s"
+    }
   }
 }

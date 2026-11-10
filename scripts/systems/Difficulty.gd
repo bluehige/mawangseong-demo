@@ -6,11 +6,30 @@ static var catalog: Dictionary = JSON.parse_string(FileAccess.get_file_as_string
 static func valid(id) -> bool:
 	return id is String and id in IDS
 
-static func scales(id: String) -> Dictionary:
-	return catalog.levels[id if valid(id) else "normal"].scales.duplicate(true)
+static func definition(id: String) -> Dictionary:
+	return catalog.levels[id if valid(id) else "normal"]
 
-static func amount(value: int, id: String, key: String) -> int:
-	var multiplier := float(scales(id).get(key, 1.0))
+static func scales(id: String, day: int = 1) -> Dictionary:
+	var level := definition(id)
+	var result: Dictionary = level.scales.duplicate(true)
+	for period in level.get("date_ranges", []):
+		if day >= int(period.get("from_day", 1)) and day <= int(period.get("to_day", 30)):
+			result.merge(period.get("scales", {}), true)
+	if level.get("count_mode", "legacy_entry") == "wave_total":
+		result["count_mode"] = "wave_total"
+	result.merge(level.get("resources", {}), true)
+	return result
+
+static func growth(id: String, key: String) -> float:
+	return float(definition(id).get("growth", {}).get(key, 0.0 if key == "training_cap_bonus" else 1.0))
+
+static func rules(id: String) -> Dictionary:
+	# Reserved rules are read here, but remain disabled until stage 5.
+	return {"combat": definition(id).get("combat_rules", {}).duplicate(true),
+		"defeat": definition(id).get("defeat", {"unlimited_retries": true, "penalty": false}).duplicate(true)}
+
+static func amount(value: int, id: String, key: String, day: int = 1) -> int:
+	var multiplier := float(scales(id, day).get(key, 1.0))
 	return value if multiplier == 1.0 else maxi(0, roundi(value * multiplier))
 
 static func text(key: String, locale: String) -> String:

@@ -414,7 +414,7 @@ func build_precombat_snapshot(allow_seed_initialization: bool = true) -> Diction
 	var defense_modifiers := _precombat_defense_modifiers(allow_seed_initialization)
 	var preview_wave_manager = WaveManagerScript.new()
 	var wave_catalog: Dictionary = root._active_wave_catalog(GameState.day) if root.has_method("_active_wave_catalog") else DataRegistry.waves
-	preview_wave_manager.setup(GameState.day, wave_catalog, defense_modifiers, GameState.Difficulty.scales(GameState.difficulty))
+	preview_wave_manager.setup(GameState.day, wave_catalog, defense_modifiers, GameState.Difficulty.scales(GameState.difficulty, GameState.day))
 	var battle_plan: Dictionary = (
 		root._v122_current_battle_plan()
 		if root.has_method("_v122_current_battle_plan")
@@ -666,7 +666,7 @@ func prepare_battle_systems(precombat_snapshot: Dictionary = {}) -> void:
 		roman_mercenary_call_max = mini(roman_mercenary_call_max, int(phase20_modifier.get("roman_mercenary_call_max", roman_mercenary_call_max)))
 	if precombat_snapshot.is_empty():
 		var wave_catalog: Dictionary = root._active_wave_catalog(GameState.day) if root.has_method("_active_wave_catalog") else DataRegistry.waves
-		root.wave_manager.setup(GameState.day, wave_catalog, defense_modifiers, GameState.Difficulty.scales(GameState.difficulty))
+		root.wave_manager.setup(GameState.day, wave_catalog, defense_modifiers, GameState.Difficulty.scales(GameState.difficulty, GameState.day))
 	else:
 		root.wave_manager.setup_from_schedule(precombat_snapshot.get("schedule", []))
 	_warm_scheduled_enemy_animations()
@@ -6003,7 +6003,7 @@ func on_unit_downed(unit: Node) -> void:
 					ledger_mark_casts.remove_at(index)
 			if cleared > 0:
 				root._log("장부 구속술사 격퇴로 부채 표식 %d개가 즉시 해제됐습니다." % cleared)
-		root.rewards_pending["gold"] = int(root.rewards_pending.get("gold", 0)) + 60
+		root.rewards_pending["gold"] = int(root.rewards_pending.get("gold", 0)) + GameState.Difficulty.amount(60, GameState.difficulty, "kill_gold", GameState.day)
 		root.rewards_pending["mana"] = int(root.rewards_pending.get("mana", 0)) + 20
 		root.rewards_pending["infamy"] = int(root.rewards_pending.get("infamy", 0)) + unit.infamy_reward
 		for monster_id in root.monster_roster.keys():

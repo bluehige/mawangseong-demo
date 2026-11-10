@@ -1901,7 +1901,8 @@ func _grant_monster_bond(monster_id: String, amount: int) -> Dictionary:
 	if not monster_roster.has(monster_id) or not (monster_roster.get(monster_id) is Dictionary):
 		return {}
 	var before := clampi(int(monster_roster[monster_id].get("bond", 0)), 0, 100)
-	var after := clampi(before + maxi(0, amount), 0, 100)
+	var scaled_amount := roundi(maxi(0, amount) * GameState.Difficulty.growth(GameState.difficulty, "bond"))
+	var after := clampi(before + scaled_amount, 0, 100)
 	var rank_before := _monster_bond_rank(before)
 	var rank_after := _monster_bond_rank(after)
 	monster_roster[monster_id]["bond"] = after
@@ -13971,11 +13972,8 @@ func _train_selected_monster() -> void:
 	_set_screen(Constants.SCREEN_MONSTER)
 
 func _training_level_cap() -> int:
-	if GameState.day <= 10:
-		return 3
-	if GameState.day <= 20:
-		return 5
-	return 8
+	var base := 3 if GameState.day <= 10 else (5 if GameState.day <= 20 else 8)
+	return base + int(GameState.Difficulty.growth(GameState.difficulty, "training_cap_bonus"))
 
 func _training_block_reason(monster_id: String) -> String:
 	if not monster_roster.has(monster_id):
