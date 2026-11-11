@@ -1,0 +1,886 @@
+{
+  "selected_rows": [
+    {
+      "direction": "SE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/SE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            90,
+            224,
+            464,
+            532
+          ],
+          "scale": 0.5947712418300654,
+          "destination": [
+            17,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            635,
+            224,
+            1007,
+            532
+          ],
+          "scale": 0.5947712418300654,
+          "destination": [
+            17,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1178,
+            224,
+            1551,
+            532
+          ],
+          "scale": 0.5947712418300654,
+          "destination": [
+            17,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1721,
+            224,
+            2093,
+            532
+          ],
+          "scale": 0.5947712418300654,
+          "destination": [
+            17,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/SE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            63,
+            262,
+            325,
+            483
+          ],
+          "scale": 0.8198198198198198,
+          "destination": [
+            20,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            423,
+            261,
+            683,
+            482
+          ],
+          "scale": 0.8198198198198198,
+          "destination": [
+            21,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            781,
+            260,
+            1046,
+            483
+          ],
+          "scale": 0.8198198198198198,
+          "destination": [
+            19,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1141,
+            260,
+            1403,
+            483
+          ],
+          "scale": 0.8198198198198198,
+          "destination": [
+            20,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1500,
+            260,
+            1760,
+            483
+          ],
+          "scale": 0.8198198198198198,
+          "destination": [
+            21,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1855,
+            261,
+            2116,
+            483
+          ],
+          "scale": 0.8198198198198198,
+          "destination": [
+            21,
+            51
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/SE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            84,
+            265,
+            337,
+            484
+          ],
+          "scale": 0.8272727272727273,
+          "destination": [
+            23,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            438,
+            263,
+            692,
+            484
+          ],
+          "scale": 0.8272727272727273,
+          "destination": [
+            23,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            788,
+            278,
+            1048,
+            484
+          ],
+          "scale": 0.8272727272727273,
+          "destination": [
+            20,
+            63
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1134,
+            263,
+            1392,
+            484
+          ],
+          "scale": 0.8272727272727273,
+          "destination": [
+            21,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1488,
+            262,
+            1745,
+            484
+          ],
+          "scale": 0.8272727272727273,
+          "destination": [
+            21,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1838,
+            264,
+            2092,
+            484
+          ],
+          "scale": 0.8272727272727273,
+          "destination": [
+            23,
+            51
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/SE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            46,
+            241,
+            344,
+            496
+          ],
+          "scale": 0.7165354330708661,
+          "destination": [
+            21,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            417,
+            241,
+            714,
+            496
+          ],
+          "scale": 0.7165354330708661,
+          "destination": [
+            21,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            765,
+            241,
+            1072,
+            496
+          ],
+          "scale": 0.7165354330708661,
+          "destination": [
+            18,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1092,
+            241,
+            1398,
+            497
+          ],
+          "scale": 0.7165354330708661,
+          "destination": [
+            18,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1452,
+            241,
+            1752,
+            496
+          ],
+          "scale": 0.7165354330708661,
+          "destination": [
+            20,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1819,
+            241,
+            2119,
+            496
+          ],
+          "scale": 0.7165354330708661,
+          "destination": [
+            20,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/SE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            348,
+            196,
+            755,
+            567
+          ],
+          "scale": 0.5395348837209303,
+          "destination": [
+            18,
+            32
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1416,
+            255,
+            1846,
+            567
+          ],
+          "scale": 0.5395348837209303,
+          "destination": [
+            12,
+            64
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/SE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            108,
+            242,
+            440,
+            526
+          ],
+          "scale": 0.6057441253263708,
+          "destination": [
+            27,
+            60
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            651,
+            256,
+            999,
+            526
+          ],
+          "scale": 0.6057441253263708,
+          "destination": [
+            22,
+            68
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1182,
+            290,
+            1530,
+            527
+          ],
+          "scale": 0.6057441253263708,
+          "destination": [
+            22,
+            88
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1702,
+            334,
+            2085,
+            527
+          ],
+          "scale": 0.6057441253263708,
+          "destination": [
+            12,
+            116
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/NE/idle/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            66,
+            192,
+            452,
+            518
+          ],
+          "scale": 0.5617283950617284,
+          "destination": [
+            19,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            609,
+            192,
+            998,
+            518
+          ],
+          "scale": 0.5617283950617284,
+          "destination": [
+            18,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1153,
+            194,
+            1536,
+            518
+          ],
+          "scale": 0.5617283950617284,
+          "destination": [
+            20,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1697,
+            194,
+            2084,
+            518
+          ],
+          "scale": 0.5617283950617284,
+          "destination": [
+            19,
+            51
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/NE/move/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            61,
+            239,
+            339,
+            476
+          ],
+          "scale": 0.7711864406779662,
+          "destination": [
+            21,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            415,
+            239,
+            690,
+            477
+          ],
+          "scale": 0.7711864406779662,
+          "destination": [
+            22,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            767,
+            240,
+            1043,
+            475
+          ],
+          "scale": 0.7711864406779662,
+          "destination": [
+            21,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1119,
+            240,
+            1399,
+            477
+          ],
+          "scale": 0.7711864406779662,
+          "destination": [
+            20,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1471,
+            237,
+            1750,
+            476
+          ],
+          "scale": 0.7711864406779662,
+          "destination": [
+            20,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1826,
+            239,
+            2104,
+            477
+          ],
+          "scale": 0.7711864406779662,
+          "destination": [
+            21,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/NE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            47,
+            238,
+            362,
+            501
+          ],
+          "scale": 0.6431095406360424,
+          "destination": [
+            26,
+            64
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            402,
+            227,
+            717,
+            501
+          ],
+          "scale": 0.6431095406360424,
+          "destination": [
+            26,
+            57
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            753,
+            216,
+            1071,
+            500
+          ],
+          "scale": 0.6431095406360424,
+          "destination": [
+            25,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1100,
+            231,
+            1418,
+            500
+          ],
+          "scale": 0.6431095406360424,
+          "destination": [
+            25,
+            59
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1456,
+            238,
+            1772,
+            501
+          ],
+          "scale": 0.6431095406360424,
+          "destination": [
+            26,
+            64
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1808,
+            238,
+            2125,
+            501
+          ],
+          "scale": 0.6431095406360424,
+          "destination": [
+            26,
+            64
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/NE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            32,
+            231,
+            334,
+            498
+          ],
+          "scale": 0.6791044776119403,
+          "destination": [
+            25,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            392,
+            228,
+            692,
+            498
+          ],
+          "scale": 0.6791044776119403,
+          "destination": [
+            26,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            745,
+            228,
+            1053,
+            498
+          ],
+          "scale": 0.6791044776119403,
+          "destination": [
+            23,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1108,
+            228,
+            1416,
+            498
+          ],
+          "scale": 0.6791044776119403,
+          "destination": [
+            23,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1478,
+            228,
+            1780,
+            498
+          ],
+          "scale": 0.6791044776119403,
+          "destination": [
+            25,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1840,
+            228,
+            2141,
+            498
+          ],
+          "scale": 0.6791044776119403,
+          "destination": [
+            26,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/NE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            371,
+            235,
+            772,
+            541
+          ],
+          "scale": 0.5785536159600998,
+          "destination": [
+            12,
+            56
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1425,
+            227,
+            1802,
+            537
+          ],
+          "scale": 0.5785536159600998,
+          "destination": [
+            19,
+            53
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/NE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            113,
+            233,
+            435,
+            515
+          ],
+          "scale": 0.6356164383561644,
+          "destination": [
+            25,
+            53
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            617,
+            245,
+            962,
+            515
+          ],
+          "scale": 0.6356164383561644,
+          "destination": [
+            18,
+            60
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1160,
+            273,
+            1518,
+            516
+          ],
+          "scale": 0.6356164383561644,
+          "destination": [
+            14,
+            78
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1691,
+            319,
+            2056,
+            516
+          ],
+          "scale": 0.6356164383561644,
+          "destination": [
+            12,
+            107
+          ],
+          "body_foot232": true
+        }
+      ]
+    }
+  ],
+  "simplifications": "one broad safe chest,one coin pile,2 dial eyes,one large key-lantern staff,3 teal gems,2 stout claw feet",
+  "algorithm": "0183d whole-island-owner-v2; bay-group seeds for party/vehicle, same thresholds and common-row scale"
+}

@@ -1,0 +1,18 @@
+{
+  "job": {
+    "asset": "mimic_porter_golden_vault",
+    "kind": "bible",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "destination": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch2\\mimic_porter_golden_vault\\bible\\attempt1.png",
+    "prompt": "Use case: stylized-concept. ONE transparent RGBA CHARACTER BIBLE. Reference is approved concept, preserve its drastic promoted shape and all large equipment, never revert to base. APPROVED BOLD TIER2 DESIGN: A huge GOLD-AND-JEWEL TREASURE VAULT MIMIC, squat wide reinforced golden chest body, heavy safe-door panels and dial-shaped eye ornaments, ornate crown-like gold hinges, stout metal claw feet, a compact pile of softly glowing gold coins and teal jewels rising from the open toothy lid. Friendly cheeky face, original red tongue. Broad stable cube silhouette, no human body. COLOR DIRECTION: One intentionally GOLDEN vault; muted brass-gold plates, strong teal jewels and dark iron base; red tongue only, no red cape. Fixed production simplification: one broad safe chest,one coin pile,2 dial eyes,one large key-lantern staff,3 teal gems,2 stout claw feet. 0147 remake clean soft-painted modeled2D chibi, warm cute noble tone, restrained saturation, upper-left key light, cool ambient. NO white sticker outline or glowing perimeter around the entire unit. Natural material highlights are allowed, magic light only at existing local points. EXACTLY THREE separated full-body equal-scale views in equal thirds: FRONT, SE FRONT3/4 toward bottomRIGHT, NE BACK3/4 toward upperRIGHT. REAR view must show back of helmet/hood/cape/vehicle, not second front face. Each party/vehicle is ONE complete unit per third. Below views:7 color swatches ['AF945D', '4F9691', '77664D', 'C8B87B', 'D1C8AD', '737E80', '343F45'] and concise English feature list, SIZE SMALL. Transparent margins, no background panel/paper/ground/shadow/checkerboard. All major shapes and local glow visible. Keep each entire view within central70% of its third. BATCH2 COLOR LOCK: One intentionally GOLDEN vault; muted brass-gold plates, strong teal jewels and dark iron base; red tongue only, no red cape.. Preserve all bold large equipment from approved concept. No whole-unit white sticker border, ground shadow or outer haze; actual native alpha0 outside opaque materials. Local glow only on existing small emitters.  MIMIC IDENTITY: face/eyes/teeth belong to the existing BOX, not a separate puppet, clown, humanoid head, neck or torso. No victim, no gore. Preserve broad safe or tall spring/star-lid geometry. ",
+    "referenced_image_paths": [
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\concept3\\mimic_porter_golden_vault\\attempt1.png"
+    ],
+    "job_path": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch2\\jobs\\mimic_porter_golden_vault-bible-SE-idle-1.json"
+  },
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-38229447-cb5c-4dfa-a7f7-ee00430e0cb7.png",
+  "status": "RECORDED",
+  "source_sha256": "59bca9beb60f8b834779df087f4fc6aae26cc568ad33899bfb64c212866f2ae7"
+}

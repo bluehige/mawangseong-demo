@@ -802,5 +802,273 @@
       }
     ],
     "utc": "2026-11-11T05:19:42.121969+00:00"
+  },
+  {
+    "species": "mimic_porter",
+    "stage": "bible",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed final front/SE/NE bible and approved concept board. Vault retains broad reinforced safe, coin/gem pile/crown hinges, dial ornaments, original toothy lid/tongue and large key lantern. Surprise box retains tall spring/star lid, large purple ribbon/base and star wand, no humanoid/clown head. True rear shows flat back panels/star lid and bow, no new rear face; both held tools SCREEN-LEFT. Distinct squat gold versus tall purple silhouettes, clean nonemissive edges/local glow.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/bible/attempt1.png",
+        "sha256": "59bca9beb60f8b834779df087f4fc6aae26cc568ad33899bfb64c212866f2ae7",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/bible/attempt1.png",
+        "sha256": "cc8f065bdc6a0a7627dbc0687408332115d448d760a85fb031539641b1529445",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch2/mimic_porter-bible-review-1.png",
+        "sha256": "a981933bd56114950d8eeee071cd211fc1cf032665093279687da68924fc28a3",
+        "size": [
+          960,
+          840
+        ]
+      }
+    ],
+    "utc": "2026-11-11T05:22:46.895588+00:00"
+  },
+  {
+    "species": "mimic_porter",
+    "stage": "idle",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed final four idle rows against bible. Vault remains broad reinforced gold/teal safe with crown/coins/key lantern; NE fixed top gem and tool layout fixes drift, no rear mouth/eyes. Surprise box remains tall spring/star lid/purple ribbon/star wand with restrained antique-brass native materials, no new humanoid head. Both NE tools LEFT and true rear panels/bow; clean edges no global white halo, no spring bob or large silhouette shrink.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/SE/idle/attempt1.png",
+        "sha256": "14ce974a724508cd8b0a5f886656166acd96b43ced6dd91e8e630c228ff31b03",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/NE/idle/attempt2.png",
+        "sha256": "57c6d2472b8a3877fe6234efadbe0292d2ef480be43722c0a34681831a111c35",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/SE/idle/attempt2.png",
+        "sha256": "1764471bebea4cf903694679914d71c37c5a8226c98f7adb26b8e962a15ca78d",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/NE/idle/attempt2.png",
+        "sha256": "e820a582b26406b0473f90d4878acd2ca80bc422f540ffad77e7520ed1bffc2d",
+        "attempt": 2
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch2/mimic_porter-idle-review-1.png",
+        "sha256": "436c6d35c364c9c9c13fd07ba89de5a3e4f3c575a8c2e90eb9dfd9caaa414390",
+        "size": [
+          960,
+          720
+        ]
+      }
+    ],
+    "utc": "2026-11-11T05:28:57.734872+00:00"
+  },
+  {
+    "species": "mimic_porter",
+    "stage": "combat",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed both final combat contact pages and updated surprise SE-attack retry. Vault short lid bite at F3 keeps reinforced safe/crown/coin pile/key lantern; rear lid hinge motion shows no invented rear face. Surprise keeps star lid/spring/purple ribbon/star wand with jaw snap at F3 and recovery, no victim or humanoid head. NE tools LEFT, rear panels/bow correct. Local gem/key-lantern or pink star cores intensify F3/F4 without material recoloring or full-body white halo; frame separation and restrained attack height fixed.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/SE/attack/attempt1.png",
+        "sha256": "1cdf1b604da5630b7a1dabfb973df94ec68c82cf9bfb0eaf526c52a6b7635127",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/NE/attack/attempt1.png",
+        "sha256": "50f25d987c59908cdf9aff10c5284f5f3e8d2e4d86ae0949d0addf10cc3bd445",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/SE/skill/attempt1.png",
+        "sha256": "bdff3f5174f3e4fcd8955e7080f6f9122f009aa2f4dd517d77f793355438578d",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/NE/skill/attempt1.png",
+        "sha256": "b5a4a974e6f3cc21fd807f27cc6ddee2a7fb579a05dea38bec5dc2922c8c8222",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/SE/attack/attempt3.png",
+        "sha256": "36b922955c38f66341bbb7cad731abbf5dd1e507f8c5eb317bbc01a72ca42fe3",
+        "attempt": 3
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/NE/attack/attempt1.png",
+        "sha256": "d9957f291d76f58e420eb91c17cbb5e5a0fb3c8980836ac84c2659ea30f39043",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/SE/skill/attempt1.png",
+        "sha256": "f68be52b950e924c169e10c97f9545814a5ee8e56fd30a20a6e4be1b29f915fc",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/NE/skill/attempt1.png",
+        "sha256": "b50cbfa06fa5645650817ab7ba1b9fba66139bf2021a862f9267484941b211a5",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch2/mimic_porter-combat-review-1.png",
+        "sha256": "c662f184d5b4e15866ca42afbc5ba748307f86fb708d6fcfce0118cf4e86b8cf",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch2/mimic_porter-combat-review-2.png",
+        "sha256": "728efd302c03ee6f45a4307953b84176dd2a02a6b10a8e4c684b3f77bd1bf606",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T05:36:33.060535+00:00"
+  },
+  {
+    "species": "mimic_porter",
+    "stage": "rest",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed all final rest contact pages and updated movement rows. Vault safe/crown/coins/key lantern stay through step/recoil/collapse; NE fixed gem/lantern positions and rear panels without mouth/eyes. Surprise full star lid/spring/purple ribbon/wand remain through small steps/recoil/collapse; NE flat star back and bow, no face. Native alpha movement replacements clean, no whole-body white halo. Portraits focus box lid/face and signature gear, no humanoid head/feet; wounded sagging lid/dial ornaments and box bandage differ from open-mouth neutral/victory.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/SE/move/attempt1.png",
+        "sha256": "f75a483e02a6ad4c2b24c31d841ca8ed15e9fa198a8547a4e05bc0459af8c001",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/NE/move/attempt2.png",
+        "sha256": "36c22a78e19765bb634cec4e6b628173f155a7f3771fe6174ce2f8b453f12762",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/SE/hit/attempt1.png",
+        "sha256": "81079556e3e78671a8bd2563eedd1c79e0cb6ed064d2c7521347efa187ba4121",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/NE/hit/attempt1.png",
+        "sha256": "9e9700fb6ef324d080abc1470ca81777ed785b8c85b7f69b4d56a382068b72fd",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/SE/death/attempt1.png",
+        "sha256": "a83cfe762d675d19baee8388a156e3ca2e4e5a9023a23528712f825ff5579285",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/NE/death/attempt1.png",
+        "sha256": "f86e4753e09707ddf217c0a2dab98bebfd7496ed6975e31fcd20cdf5cfecf359",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/portrait_base/attempt1.png",
+        "sha256": "2fb8ad4942961af6fc6dcf77f8868850e16fdda09fe51db9c580ef834908625b",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/portrait_victory/attempt1.png",
+        "sha256": "bba46c6b8449d60ab766767d568367b409cfea6e575f2e9e86f9c1113f3d0a39",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/portrait_wounded/attempt1.png",
+        "sha256": "001f17a91c3b2f0110319b879b34d9e43281cfd43b5598aadb524dcac456ab03",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/SE/move/attempt2.png",
+        "sha256": "b2b061a4835e1789bdb7efff7a0e33cceb2be12ebaea6d5a236e4b1b3233e817",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/NE/move/attempt1.png",
+        "sha256": "7253beba8eeea762d8ddf8e64042571af8a7b08bc600a0b38508331a4e1d17ec",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/SE/hit/attempt1.png",
+        "sha256": "1641c2ede196d6c9babf00bf71dc8e6a07a2c65ef2312d83d35e25d5124de1f9",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/NE/hit/attempt1.png",
+        "sha256": "cf4fcae96d57f12e34afc6505e7973dc7f7dee51b950206c025ec928357520a8",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/SE/death/attempt1.png",
+        "sha256": "91c014b079d81539f59852307a7654c8c4f2744cc90ec7f3a2f125166e49b51d",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/NE/death/attempt1.png",
+        "sha256": "7106bdc965dad9e6c728ccfe08bb3b49fb8e06264c3203e787f226ed4d36dd87",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/portrait_base/attempt1.png",
+        "sha256": "bfd4e99bc86497d704c56abbc7bac0ba1dd4236adefad26d6eadeb8ed2b5b271",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/portrait_victory/attempt1.png",
+        "sha256": "acd26b22c8e5dd82c57e7fa7c68fe6d91df31ac722c0b1aae9f9df1728b9727e",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/portrait_wounded/attempt1.png",
+        "sha256": "0f8412eb82c72578f81c009b66eb5cd28485516f16550f5335f8a44e840eddf0",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch2/mimic_porter-rest-review-1.png",
+        "sha256": "bc9c18e9589610f0b884d8e8c357f06f3f3517ace5574e60c55968072ea20af4",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch2/mimic_porter-rest-review-2.png",
+        "sha256": "fafc4a5196a6713536ae0c7773a0864f6fdad9e18fef05e465a4fca0f9fcf741",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch2/mimic_porter-rest-review-3.png",
+        "sha256": "c3830a9779677c7fd5483195475ea2506959665ae616581bb8086b3675e191a1",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch2/mimic_porter-rest-review-4.png",
+        "sha256": "d37873cfaade154a405bf9d927dca6bc4afb5be1171008683f382fb5e1f3166f",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T05:50:49.419376+00:00"
   }
 ]

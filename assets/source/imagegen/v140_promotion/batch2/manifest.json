@@ -234,7 +234,8 @@
   "completed_species": [
     "stone_sentinel",
     "war_drummer",
-    "moon_tracker"
+    "moon_tracker",
+    "mimic_porter"
   ],
   "runtime_connection": false,
   "instruction_start_utc": "2026-11-11T03:51:46+00:00"

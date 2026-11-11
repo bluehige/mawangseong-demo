@@ -7,3 +7,4 @@
 | stone_sentinel | 34 | 2/2 | 0 | war_drummer, moon_tracker, mimic_porter |
 | war_drummer | 40 | 8/8 | 0 | moon_tracker, mimic_porter |
 | moon_tracker | 36 | 4/4 | 0 | mimic_porter |
+| mimic_porter | 39 | 7/7 | 0 | 없음 |

@@ -1,0 +1,23 @@
+{
+  "asset": "mimic_porter_surprise_box",
+  "kind": "row",
+  "direction": "SE",
+  "slot": "move",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/SE/move/attempt1.png",
+  "sha256": "401f81e61da5744b3b6db384a0015bb5329a35a27f142064313e7b32e8d02c19",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-8e684944-f6da-4d0f-a5c6-5c5e6542fa9a.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 3,
+  "alpha_max": 253,
+  "transparent_fraction": 0.0,
+  "native_alpha": false,
+  "failures": [
+    "Missing genuine native alpha"
+  ],
+  "pass_all": false
+}
