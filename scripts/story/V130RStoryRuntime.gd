@@ -132,6 +132,12 @@ func first_battle(game: Node, deployed_species: Array) -> bool:
 func memory(game: Node, species: String, memory_id: String) -> bool:
 	for scene in scenes("bond_scenes"):
 		if scene.monster_id==species and scene.memory_id==memory_id and allowed(game,scene.conditions): return start(game,entries(scene),[scene.id])
+	var entry := DataRegistry.memory_entry(memory_id)
+	if not entry.is_empty() and str(entry.get("monster_id",""))==species and game.monster_roster.get(species,{}).get("unlocked_memory_ids",[]).has(memory_id):
+		var speaker := game._story_monster_character_id(species)
+		var lines: Array = [{"speaker":"NARRATOR","text":LanguageSettings.ui_text(str(entry.get("summary",""))),"dialogue_header":LanguageSettings.ui_text(str(entry.get("title","")))}]
+		if str(entry.get("quote",""))!="": lines.append({"speaker":speaker,"text":LanguageSettings.ui_text(str(entry.quote)),"dialogue_header":LanguageSettings.ui_text(str(entry.title))})
+		return start(game,lines,[])
 	return false
 
 func reset_battle() -> void:

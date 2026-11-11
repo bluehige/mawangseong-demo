@@ -1,0 +1,382 @@
+{
+  "bond_spore_healer_rank_4": {
+    "monster_id": "spore_healer",
+    "bond_rank": 4,
+    "title": {
+      "ko": "돌아올 자리의 꽃",
+      "en": "Flowers for Home",
+      "ja": "帰る場所の花"
+    },
+    "summary": {
+      "ko": "모리는 빈 침상에도 작은 꽃을 놓았다. 돌아올 식구의 자리를 미리 돌보는 것이란다.",
+      "en": "Mori left a flower on each empty bed, tending the places where our family would return.",
+      "ja": "モリは空いた寝床にも花を置いた。帰ってくる家族の場所を、先に世話しているのだ。"
+    },
+    "quote": {
+      "ko": "여기도 곧 따뜻해질 거예요.",
+      "en": "This place will be warm again.",
+      "ja": "ここも、もうすぐ温かくなります。"
+    }
+  },
+  "bond_stone_sentinel_rank_4": {
+    "monster_id": "stone_sentinel",
+    "bond_rank": 4,
+    "title": {
+      "ko": "모두 돌아오는 문",
+      "en": "The Homecoming Gate",
+      "ja": "皆が帰る門"
+    },
+    "summary": {
+      "ko": "돌콩은 마지막 발소리가 들릴 때까지 문을 지켰다. 오늘은 마왕도 옆에 서 있었다.",
+      "en": "Dolkong guarded the gate until the final footsteps returned. Tonight, the Dark Lord stood beside him.",
+      "ja": "ドルコンは最後の足音が戻るまで門を守った。今夜は魔王も隣に立っていた。"
+    },
+    "quote": {
+      "ko": "문 닫자, 콩. 다 왔다, 콩.",
+      "en": "Close it, kong. Everyone is home, kong.",
+      "ja": "閉めるコン。皆、帰ったコン。"
+    }
+  },
+  "bond_war_drummer_rank_4": {
+    "monster_id": "war_drummer",
+    "bond_rank": 4,
+    "title": {
+      "ko": "쉬어 가는 박자",
+      "en": "A Beat for Rest",
+      "ja": "休むための拍子"
+    },
+    "summary": {
+      "ko": "두둠의 북소리가 저녁에는 느려졌다. 모두가 한 숟갈씩 천천히 먹을 수 있는 장단이었다.",
+      "en": "Dudoom slowed his drum at supper, giving everyone time to savor another spoonful.",
+      "ja": "夕食時、ドゥドゥムの太鼓はゆっくりになった。皆が一口ずつ味わえる拍子だった。"
+    },
+    "quote": {
+      "ko": "쉬는 것도 합주야. 둥둥.",
+      "en": "Rest is part of our music. Doom-doom.",
+      "ja": "休むのも合奏だよ。ドンドン。"
+    }
+  },
+  "bond_moon_tracker_rank_4": {
+    "monster_id": "moon_tracker",
+    "bond_rank": 4,
+    "title": {
+      "ko": "집으로 향한 표식",
+      "en": "A Mark toward Home",
+      "ja": "家を示す目印"
+    },
+    "summary": {
+      "ko": "루미는 귀환길의 돌마다 달빛 표식을 남겼다. 이번에는 적이 아니라 식구의 길을 좇았다.",
+      "en": "Lumi marked the road home with moonlight, tracking the path of family instead of foes.",
+      "ja": "ルミは帰り道の石に月光の印を残した。今度は敵ではなく、家族の道を追った。"
+    },
+    "quote": {
+      "ko": "돌아오는 길은 놓치지 않아.",
+      "en": "I never lose the way home.",
+      "ja": "帰る道は、見失わない。"
+    }
+  },
+  "bond_mimic_porter_rank_4": {
+    "monster_id": "mimic_porter",
+    "bond_rank": 4,
+    "title": {
+      "ko": "비워 둔 한 칸",
+      "en": "One Empty Compartment",
+      "ja": "空けておいた一枠"
+    },
+    "summary": {
+      "ko": "미미의 짐칸에 빈자리가 생겼다. 더 좋은 보물이 아니라 지친 식구의 짐을 위한 자리였다.",
+      "en": "Mimi kept a compartment empty, ready for a tired companion’s burden rather than better treasure.",
+      "ja": "ミミの荷室に空きができた。もっと良い宝ではなく、疲れた家族の荷物のためだった。"
+    },
+    "quote": {
+      "ko": "이 칸은 안 팔아. 식구용이야.",
+      "en": "This space is not for sale. Family only.",
+      "ja": "ここは売らないよ。家族用だから。"
+    }
+  },
+  "bond_ghost_housemaid_rank_4": {
+    "monster_id": "ghost_housemaid",
+    "bond_rank": 4,
+    "title": {
+      "ko": "함께 닫는 마지막 문",
+      "en": "The Last Door Together",
+      "ja": "一緒に閉める最後の扉"
+    },
+    "summary": {
+      "ko": "베베가 청소를 마치자 모두가 문을 잡아 주었다. 혼자 남아 불을 끄는 밤은 끝났다.",
+      "en": "When Bebe finished cleaning, everyone held the door. Her nights of locking up alone were over.",
+      "ja": "ベベが掃除を終えると、皆が扉を押さえた。一人で明かりを消す夜は終わった。"
+    },
+    "quote": {
+      "ko": "마지막 문은 같이 닫아요.",
+      "en": "Let us close the last door together.",
+      "ja": "最後の扉は、一緒に閉めましょう。"
+    }
+  },
+  "bond_graveyard_hound_rank_4": {
+    "monster_id": "graveyard_hound",
+    "bond_rank": 4,
+    "title": {
+      "ko": "다시 찾은 집 냄새",
+      "en": "The Scent of Home",
+      "ja": "また見つけた家の匂い"
+    },
+    "summary": {
+      "ko": "코코는 마왕의 망토 냄새를 맡고 꼬리를 흔들었다. 긴 추적의 끝에 찾은 것은 집이었다.",
+      "en": "Koko sniffed the Dark Lord’s cloak and wagged his tail. His long trail had led him home.",
+      "ja": "ココは魔王のマントを嗅ぎ、尻尾を振った。長い追跡の先にあったのは家だった。"
+    },
+    "quote": {
+      "ko": "컹. 여기, 우리 냄새.",
+      "en": "Woof. Our scent. Here.",
+      "ja": "ワン。ここ、みんなの匂い。"
+    }
+  },
+  "bond_armored_beetle_rank_4": {
+    "monster_id": "armored_beetle",
+    "bond_rank": 4,
+    "title": {
+      "ko": "번갈아 받치는 껍질",
+      "en": "Taking Turns to Shelter",
+      "ja": "交代で支える殻"
+    },
+    "summary": {
+      "ko": "톡톡의 갑각을 식구들이 번갈아 닦았다. 늘 남을 받치던 등이 오늘은 손길을 받았다.",
+      "en": "The family took turns polishing Toktok’s shell. The back that sheltered others finally received some care.",
+      "ja": "皆が交代でトクトクの甲殻を磨いた。いつも人を支える背中が、今日は労われた。"
+    },
+    "quote": {
+      "ko": "다음엔 내가. 톡. 오늘은 고마워.",
+      "en": "My turn next. Tok. Thank you today.",
+      "ja": "次は僕が。トク。今日は、ありがとう。"
+    }
+  },
+  "bond_spider_tailor_rank_4": {
+    "monster_id": "spider_tailor",
+    "bond_rank": 4,
+    "title": {
+      "ko": "풀리지 않는 귀환 매듭",
+      "en": "The Homecoming Knot",
+      "ja": "ほどけない帰還の結び目"
+    },
+    "summary": {
+      "ko": "실키는 식구들의 소매 안쪽에 같은 매듭을 달았다. 멋보다 돌아올 곳을 잊지 말라는 뜻이었다.",
+      "en": "Silky sewed matching knots inside every cuff: less a decoration than a reminder of where to return.",
+      "ja": "シルキーは皆の袖の内側に同じ結び目を縫った。飾りより、帰る場所を忘れないためだ。"
+    },
+    "quote": {
+      "ko": "풀리면 와요. 다시 묶으면 되니까.",
+      "en": "Come back if it loosens. I can tie it again.",
+      "ja": "ほどけたらおいで。また結べばいいから。"
+    }
+  },
+  "bond_bat_courier_rank_4": {
+    "monster_id": "bat_courier",
+    "bond_rank": 4,
+    "title": {
+      "ko": "받는 이가 있는 편지",
+      "en": "A Letter with a Home",
+      "ja": "宛先のある手紙"
+    },
+    "summary": {
+      "ko": "포포는 자기 앞으로 편지를 한 통 보냈다. 성 주소만 적어도 모두가 받는 이를 알아보았다.",
+      "en": "Popo mailed himself a letter. The castle address was enough for everyone to know its recipient.",
+      "ja": "ポポは自分宛てに手紙を出した。城の住所だけで、皆に受取人が分かった。"
+    },
+    "quote": {
+      "ko": "반송 금지! 나 여기 살거든!",
+      "en": "No returns! I live here!",
+      "ja": "返送禁止！ここに住んでるんだから！"
+    }
+  },
+  "bond_river_frog_rank_4": {
+    "monster_id": "river_frog",
+    "bond_rank": 4,
+    "title": {
+      "ko": "함께 건너는 연못",
+      "en": "Crossing Together",
+      "ja": "一緒に渡る池"
+    },
+    "summary": {
+      "ko": "퐁당은 식구들이 건널 때만 연못의 널판을 잡았다. 혼자면 뛰면 된다면서도 끝까지 기다렸다.",
+      "en": "Pongdang held the pond’s planks steady for the family, waiting until the last one crossed.",
+      "ja": "ポンダンは家族が渡る間、池の板を押さえた。一人なら跳べると言いながら最後まで待った。"
+    },
+    "quote": {
+      "ko": "같이 가는 게 편한데요.",
+      "en": "Going together is easier, you know.",
+      "ja": "一緒のほうが楽なんですけど。"
+    }
+  },
+  "bond_glue_snail_rank_4": {
+    "monster_id": "glue_snail",
+    "bond_rank": 4,
+    "title": {
+      "ko": "기다려 주는 성문",
+      "en": "A Gate That Waits",
+      "ja": "待ってくれる城門"
+    },
+    "summary": {
+      "ko": "느릿이 도착할 때까지 성문은 열려 있었다. 오늘도 늦었지만 누구도 먼저 잠들지 않았다.",
+      "en": "The gate stayed open until Neurit arrived. Late again, yet no one had gone to bed without him.",
+      "ja": "ヌリが着くまで城門は開いていた。今日も遅れたが、誰も先には眠らなかった。"
+    },
+    "quote": {
+      "ko": "내일은… 조금… 일찍 올게요.",
+      "en": "Tomorrow… a little… earlier.",
+      "ja": "明日は…少し…早く来ます。"
+    }
+  },
+  "bond_bridge_troll_rank_4": {
+    "monster_id": "bridge_troll",
+    "bond_rank": 4,
+    "title": {
+      "ko": "퇴근 뒤에도 켜진 등",
+      "en": "A Light after Work",
+      "ja": "仕事の後も灯る明かり"
+    },
+    "summary": {
+      "ko": "벙벙이 퇴근하자 식탁의 등이 켜졌다. 일거리가 없어도 돌아와 앉을 자리가 있었다.",
+      "en": "When Beongbeong clocked out, a lamp lit the table. Even without a job, he still had a place here.",
+      "ja": "ボンボンが仕事を終えると食卓に灯がともった。仕事がなくても、帰って座る場所があった。"
+    },
+    "quote": {
+      "ko": "내일도… 밥은 같이 먹는 거죠?",
+      "en": "Tomorrow… we eat together again, right?",
+      "ja": "明日も…一緒にご飯を食べますよね？"
+    }
+  },
+  "bond_under_bed_shadow_rank_4": {
+    "monster_id": "under_bed_shadow",
+    "bond_rank": 4,
+    "title": {
+      "ko": "그림자 옆의 자리",
+      "en": "Beside the Shadow",
+      "ja": "影の隣の席"
+    },
+    "summary": {
+      "ko": "쉿이 숨은 의자 옆에도 그릇이 놓였다. 나오라고 재촉하는 목소리는 없었다.",
+      "en": "A bowl appeared beside the chair where Shh hid. Nobody hurried her into the light.",
+      "ja": "シーが隠れた椅子の隣にも器が置かれた。出ておいでと急かす声はなかった。"
+    },
+    "quote": {
+      "ko": "…옆에 있어도 돼?",
+      "en": "…May I stay beside you?",
+      "ja": "…隣に、いてもいい？"
+    }
+  },
+  "bond_hollow_armor_rank_4": {
+    "monster_id": "hollow_armor",
+    "bond_rank": 4,
+    "title": {
+      "ko": "오늘의 주군",
+      "en": "My Liege Today",
+      "ja": "今日の主君"
+    },
+    "summary": {
+      "ko": "텅텅은 멋진 맹세를 준비하다 투구를 떨어뜨렸다. 식구들의 웃음 속에서 다시 주워 썼다.",
+      "en": "Teongteong dropped his helm while rehearsing an oath, then put it back on amid the family’s laughter.",
+      "ja": "テンテンは誓いの練習中に兜を落とした。家族の笑い声の中で、拾ってかぶり直した。"
+    },
+    "quote": {
+      "ko": "주군이여! …밥부터 먹겠나이다.",
+      "en": "My liege! …Supper first, then.",
+      "ja": "我が主よ！…まずは食事にいたします。"
+    }
+  },
+  "bond_candle_wisp_rank_4": {
+    "monster_id": "candle_wisp",
+    "bond_rank": 4,
+    "title": {
+      "ko": "비 오는 밤의 불빛",
+      "en": "A Light on Rainy Nights",
+      "ja": "雨の夜の明かり"
+    },
+    "summary": {
+      "ko": "녹녹은 빗소리에 놀라면서도 식탁 위를 밝혔다. 떨리는 불빛 둘레로 식구들이 모였다.",
+      "en": "Noknok flinched at the rain yet kept the table lit. The family gathered around the trembling flame.",
+      "ja": "ノクノクは雨音に怯えながら食卓を照らした。震える灯の周りに家族が集まった。"
+    },
+    "quote": {
+      "ko": "무섭지만, 같이 있으면 덜 무서워!",
+      "en": "Still scared, but less scared together!",
+      "ja": "怖いけど、一緒なら少し平気！"
+    }
+  },
+  "bond_mole_digger_rank_4": {
+    "monster_id": "mole_digger",
+    "bond_rank": 4,
+    "title": {
+      "ko": "집까지 이어진 안전선",
+      "en": "A Safety Line Home",
+      "ja": "家まで続く安全線"
+    },
+    "summary": {
+      "ko": "파파는 숙소까지 안전선을 그었다. 위험한 곳만 표시하던 손이 돌아갈 길도 표시했다.",
+      "en": "Papa drew a safety line to the dormitory. Hands that marked danger now marked the way home too.",
+      "ja": "パパは宿舎まで安全線を引いた。危険を示していた手が、帰り道も示した。"
+    },
+    "quote": {
+      "ko": "귀가 확인까지가 안전 작업이다!",
+      "en": "Safety work ends when everyone is home!",
+      "ja": "帰宅確認までが安全作業だ！"
+    }
+  },
+  "bond_crumpled_map_rank_4": {
+    "monster_id": "crumpled_map",
+    "bond_rank": 4,
+    "title": {
+      "ko": "틀리지 않는 귀환로",
+      "en": "One Route Never Wrong",
+      "ja": "間違えない帰り道"
+    },
+    "summary": {
+      "ko": "꼬깃은 또 엉뚱한 길을 가리켰다. 그래도 식구들 방으로 가는 선만큼은 한 번도 틀리지 않았다.",
+      "en": "Kkogit pointed the wrong way again. Yet the lines to the family’s rooms were always right.",
+      "ja": "クギッはまた違う道を指した。それでも家族の部屋へ続く線だけは、一度も間違えなかった。"
+    },
+    "quote": {
+      "ko": "집은 이쪽! 이건 진짜 확실해!",
+      "en": "Home is this way! This time I am sure!",
+      "ja": "家はこっち！これは本当に確かだ！"
+    }
+  },
+  "bond_rat_union_rank_4": {
+    "monster_id": "rat_union",
+    "bond_rank": 4,
+    "title": {
+      "ko": "모두의 치즈 몫",
+      "en": "Everyone’s Cheese Share",
+      "ja": "みんなのチーズの分け前"
+    },
+    "summary": {
+      "ko": "찍찍단은 마지막 치즈를 셋이 아닌 식구 수대로 나눴다. 작은 조각에도 이름표를 붙였다.",
+      "en": "The union divided its last cheese by the whole family, labeling even the tiniest shares.",
+      "ja": "チッチ団は最後のチーズを三匹ではなく家族の数で分けた。小さな欠片にも名札を付けた。"
+    },
+    "quote": {
+      "ko": "전원 배분! 식구 몫은 보장한다!",
+      "en": "Shares for all! Family portions guaranteed!",
+      "ja": "全員配分！家族の分は保障する！"
+    }
+  },
+  "bond_curse_doll_rank_4": {
+    "monster_id": "curse_doll",
+    "bond_rank": 4,
+    "title": {
+      "ko": "서로 꿰매는 약속",
+      "en": "A Promise Sewn Together",
+      "ja": "互いを縫い直す約束"
+    },
+    "summary": {
+      "ko": "누비의 풀린 실을 마왕이 서툴게 꿰맸다. 남의 아픔을 받던 인형도 보살핌을 받았다.",
+      "en": "The Dark Lord clumsily mended Nubi’s loose thread. The doll that bore others’ pain was cared for too.",
+      "ja": "魔王はヌビのほつれを不器用に縫った。人の痛みを引き受ける人形も、大切にされた。"
+    },
+    "quote": {
+      "ko": "이 매듭… 풀리지 않게 저주할게.",
+      "en": "I will curse this knot… to never come loose.",
+      "ja": "この結び目…ほどけないよう呪うね。"
+    }
+  }
+}

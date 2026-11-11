@@ -35,7 +35,7 @@ func build_tab(parent: Control, id: String) -> void:
 	parent.add_child(locks)
 	for rank in range(1,5):
 		var custom: Dictionary = DataRegistry.monster(id).get("bond_memory_ids",{})
-		var memory_id := str(custom.get(str(rank),"")) if not custom.is_empty() else "bond_%s_rank_%d" % [id,rank]
+		var memory_id := str(custom.get(str(rank),"bond_%s_rank_%d" % [id,rank]))
 		if memory_id != "" and not ids.has(memory_id): ui.chip(locks,loc("미해금 · 유대 %d에서 기억 단계 %d","Locked · Bond %d for memory rank %d","未解锁 · 羁绊 %d开启第%d阶段记忆") % [rank*25,rank],"MemoryLocked%d" % rank,MUTED)
 	for value in ids:
 		var memory_id := str(value)

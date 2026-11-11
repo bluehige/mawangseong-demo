@@ -1,5 +1,13 @@
 extends RefCounted
 static var catalog: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/monster_bond.json"))
+static var memories: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/v140_bond_memories.json"))
+
+static func memory_entry(id: String, locale: String = "") -> Dictionary:
+	if not memories.has(id): return {}
+	if locale=="": locale = LanguageSettings.locale
+	var entry: Dictionary = memories[id].duplicate(true)
+	for key in ["title","summary","quote"]: entry[key] = str(entry[key].get(locale,entry[key].en))
+	return entry
 
 static func text(key: String, locale: String = "") -> String:
 	if locale == "": locale = LanguageSettings.locale
