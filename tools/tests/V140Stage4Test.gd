@@ -9,6 +9,8 @@ func run() -> void:
 	check_space()
 	check_refunds()
 	check_traps()
+	check_levels()
+	await check_facility_battle()
 	await release()
 	facility_proof["checks"]=checks; facility_proof["failures"]=failures
 	write_json("res://tmp/v140_stage1/stage4_checks.json",facility_proof)
@@ -72,3 +74,53 @@ func check_traps() -> void:
 			expect(not Facilities.Effects.trap_warning(s,c).is_empty(),"unused side branch warns")
 	expect(off_route>0,"F side-road warning is reachable")
 	expect(s.catalog.spikes.cost.gold==40 and s.catalog.sticky.cost.gold==60,"established trap prices retained")
+
+func check_levels() -> void:
+	var s:=Facilities.initial(game,"F")
+	for kind in Facilities.Effects.catalog.facilities:
+		var last: Dictionary={}
+		for level in range(1,5):
+			var b: Dictionary={"kind":kind,"level":level}
+			var e:=Facilities.Effects.effects(s,b)
+			expect(e.radius>=float(last.get("radius",0)),"level radius never decreases "+kind+str(level))
+			for locale in ["ko","en","ja","zh_CN"]:
+				var lines:=Facilities.Effects.description(s,b,locale)
+				expect(lines[0].contains("%.1f" % float(e.radius)),"description uses exact effect radius "+kind+str(level)+locale)
+			last=e
+	for level in range(1,5):
+		var e:=Facilities.Effects.effects(s,{"kind":"barracks","level":level})
+		expect(is_equal_approx(e.attack_bonus,.20+level*.05),"planned barracks level bonus "+str(level))
+	var nest: Dictionary={"kind":"recovery_nest","level":2}
+	var base:=Facilities.Effects.effects(s,nest)
+	s.stage=4
+	expect(is_equal_approx(Facilities.Effects.effects(s,nest).heal_fraction,base.heal_fraction*1.5),"existing recovery stage field connected")
+	expect(is_equal_approx(Facilities.Effects.effects(s,{"kind":"barracks","level":1}).attack_bonus,.25*1.25),"existing barracks stage field connected")
+
+func check_facility_battle() -> void:
+	quiet_new_game(); GameState.day=7
+	var original_controller=game.combat_scene
+	game._set_screen("management",false); await settle()
+	var view=game.ui_layer.find_child("ApprovedMapManagement",true,false)
+	view.set_physics_process(false)
+	view.placement=Facilities.initial(game,"E")
+	view.placement.day=7
+	view.monster_ui.set_mode("place"); view.monster_ui.auto_place()
+	view.battle=load("res://scripts/game/ApprovedBattleController.gd").new()
+	view.battle.begin(view); game.combat_paused=true
+	for unit in game.monster_units: unit.set_physics_process(false)
+	var actor=game.monster_units[0]
+	for level in range(1,5):
+		Facilities.building(view.placement,"barracks").level=level
+		view.placement=Facilities.rebuild(view.placement); view.battle.map.setup(view.placement)
+		actor.position=view.battle.map.world(view.placement.defense_points.barracks[0])
+		var e:=Facilities.Effects.effects(view.placement,Facilities.building(view.placement,"barracks"))
+		expect(is_equal_approx(view.battle._facility_attack_multiplier(actor,null),1.0+e.attack_bonus),"actual barracks upgrade effect "+str(level))
+	actor.position=view.battle.map.world(view.placement.defense_points.recovery_nest[0]); actor.hp=1
+	var before:=int(actor.hp)
+	view.battle.update_room_effects(1)
+	expect(actor.hp>before and game.facility_effect_stats.recovery_healing==actor.hp-before,"actual max-HP nest healing counted")
+	view.battle.finish_combat(true,"Stage4 facility effects")
+	await settle(); await settle()
+	expect(game.result_summary.metrics.facility_effects.recovery_healing>0,"nest contribution survives settlement")
+	game.combat_scene=original_controller
+	LanguageSettings.set_locale("ko",false)

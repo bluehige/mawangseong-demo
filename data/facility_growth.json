@@ -3,7 +3,20 @@
     "spikes": {"gold":40,"damage":14,"stage_scale":[1.0,1.25,1.5,1.75]},
     "sticky": {"gold":60,"seconds":2.0,"speed_factor":0.55}
   },
+  "facilities": {
+    "barracks":{"attack_bonus":[0.25,0.30,0.35,0.40],"radius":[3.0,3.5,4.0,4.5],"damage_reduction":[0.22,0.24,0.26,0.28]},
+    "recovery_nest":{"heal_fraction":[0.04,0.045,0.05,0.055],"radius":[2.5,3.0,3.5,4.0]},
+    "watchtower":{"damage_bonus":[0.08,0.10,0.12,0.14],"slow_fraction":[0.10,0.12,0.14,0.16],"range_bonus":[0.18,0.20,0.22,0.24],"radius":[4.0,4.5,5.0,5.5]},
+    "ward_core":{"global_reduction":[0.03,0.04,0.05,0.06],"local_reduction":[0.07,0.09,0.11,0.13],"radius":[3.0,3.5,4.0,4.5]},
+    "bait_treasure":{"radius":[0.0,0.0,0.0,0.0]}
+  },
   "text": {
+    "radius":{"ko":"범위 %.1f칸","en":"Radius %.1f tiles","ja":"範囲 %.1fマス","zh_CN":"范围 %.1f格"},
+    "barracks":{"ko":"공격 +%s%% · 피해 −%s%%","en":"Attack +%s%% · Damage taken −%s%%","ja":"攻撃 +%s%%・被ダメージ −%s%%","zh_CN":"攻击 +%s%% · 所受伤害 −%s%%"},
+    "recovery_nest":{"ko":"초당 최대 체력 %s%% 회복","en":"Heals %s%% of max HP per second","ja":"毎秒最大HPの%s%%回復","zh_CN":"每秒恢复最大生命的%s%%"},
+    "watchtower":{"ko":"적 둔화 %s%% · 피해 +%s%% · 사거리 +%s%%","en":"Enemy slow %s%% · Damage +%s%% · Range +%s%%","ja":"敵減速 %s%%・ダメージ +%s%%・射程 +%s%%","zh_CN":"敌人减速 %s%% · 伤害 +%s%% · 射程 +%s%%"},
+    "ward_core":{"ko":"성 전체 피해 −%s%% · 범위 내 총 −%s%%","en":"Castle damage taken −%s%% · Total in range −%s%%","ja":"城全体被ダメージ −%s%%・範囲内合計 −%s%%","zh_CN":"全城所受伤害 −%s%% · 范围内总计 −%s%%"},
+    "bait_treasure":{"ko":"도둑을 유인해 5초 지연","en":"Lures thieves and delays them for 5 seconds","ja":"盗賊を誘い5秒間足止め","zh_CN":"引诱盗贼并拖延5秒"},
     "off_route":{"ko":"기본 침공 경로 밖: 적이 지나가지 않을 수 있습니다","en":"Off the usual invasion route: enemies may bypass this trap","ja":"通常の侵攻経路外：敵が通らない場合があります","zh_CN":"位于常规入侵路线外：敌人可能绕过陷阱"}
   }
 }

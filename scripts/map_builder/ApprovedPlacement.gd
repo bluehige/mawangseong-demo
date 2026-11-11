@@ -96,6 +96,8 @@ static func clear_anchors(state: Dictionary, occ: Dictionary) -> Dictionary:
 
 static func rebuild(source: Dictionary) -> Dictionary:
 	var s := source.duplicate(true)
+	for b in s.buildings:
+		if Effects.catalog.facilities.has(b.kind): b.aura=Effects.effects(s,b).radius
 	s.merge({"ok":false,"errors":[],"road_cells":{},"anchor_network":{},"doors":{},"paths":[],"bridges":{},"defense_points":{},"influence":{}},true)
 	var occ := occupied(s.buildings)
 	for i in range(s.buildings.size()):

@@ -494,13 +494,21 @@ func _unit_in_facility_room(unit: Node, facility_id: String) -> bool:
 	return false
 
 func _facility_attack_multiplier(attacker: Node, _target: Node) -> float:
-	var base := BARRACKS_ATTACK_MULTIPLIER if attacker.faction==Constants.FACTION_MONSTER and _unit_in_facility_room(attacker,"barracks") else 1.0
+	var base := 1.0+facility_value(attacker,"barracks","attack_bonus") if attacker.faction==Constants.FACTION_MONSTER else 1.0
 	return base
+
+func facility_value(unit: Node, kind: String, key: String) -> float:
+	var strongest:=0.0
+	for id in map.tags_for(unit).aura:
+		if root.combat_time<float(map.rooms[id].get("disabled_until",0)): continue
+		var building: Dictionary=view.Placement.building(view.placement,id)
+		if building.get("kind")==kind: strongest=maxf(strongest,float(FacilityGrowth.effects(view.placement,building).get(key,0)))
+	return strongest
 
 func _apply_facility_damage_taken_modifier(_attacker: Node, target: Node, damage: int) -> int:
 	var factor := spec_effects.damage_multiplier(_attacker,target)
 	if target.faction==Constants.FACTION_MONSTER:
-		if _unit_in_facility_room(target,"barracks"): factor *= BARRACKS_DAMAGE_TAKEN_MULTIPLIER
+		factor *= 1.0-facility_value(target,"barracks","damage_reduction")
 		if _unit_in_facility_room(target,"ward_core"):
 			for stage in view.placement.stage_rules.values():
 				if int(stage.index)==int(view.placement.stage): factor *= float(stage.get("ward_damage_taken_scale",1.0))
@@ -510,11 +518,14 @@ func update_room_effects(delta: float) -> void:
 	tick_temporary_traps(delta)
 	for unit in root.monster_units:
 		if not unit.is_alive(): continue
-		unit.attack_range = float(unit.get_meta("base_attack_range",unit.attack_range))*(1.18 if _unit_in_facility_room(unit,"watch_post") else 1.0)
+		unit.attack_range = float(unit.get_meta("base_attack_range",unit.attack_range))*(1.0+facility_value(unit,"watchtower","range_bonus"))
 		if _unit_in_facility_room(unit,"recovery") and not bool(unit.get_meta("food_hungry",false)):
-			var key: int = unit.get_instance_id(); var carry := float(recovery_heal_accumulator.get(key,0))+8.0*delta
+			var key: int = unit.get_instance_id(); var carry := float(recovery_heal_accumulator.get(key,0))+float(unit.max_hp)*facility_value(unit,"recovery_nest","heal_fraction")*delta
 			var amount := floori(carry); recovery_heal_accumulator[key] = carry-amount
-			if amount>0: unit.heal(amount)
+			if amount>0:
+				var before:=int(unit.hp)
+				unit.heal(amount)
+				root._record_facility_effect_stat("recovery_healing",maxi(0,int(unit.hp)-before))
 	for enemy in root.enemy_units:
 		if not enemy.is_alive(): continue
 		apply_cell_traps(enemy)
