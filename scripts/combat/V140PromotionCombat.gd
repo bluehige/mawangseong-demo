@@ -55,8 +55,8 @@ func legal_points(unit: Node, radius: float) -> Array:
 	result.sort_custom(func(a,b): return a.distance_squared_to(unit.position)<b.distance_squared_to(unit.position))
 	return result
 
-func after_native_cast(unit: Node, id: String) -> void:
-	contracts.after_cast(unit,id)
+func after_native_cast(unit: Node, id: String,target: Node=null) -> void:
+	contracts.after_cast(unit,id,target)
 	if branch(unit)!="thousand_tracks" or id!="false_footprints": return
 	var points:=legal_points(unit,3)
 	if points.is_empty(): return
@@ -360,6 +360,8 @@ func stealth_released(unit: Node) -> void:
 func preferred_target(unit: Node) -> Node:
 	var opponent:=duel_target(unit)
 	if opponent!=null: return opponent
+	var contract_target: Node=contracts.priority(unit,unit.attack_range)
+	if contract_target!=null: return contract_target
 	if branch(unit)!="shadow_assassin" or not unit.stealthed(): return null
 	var victims: Array=enemies(unit,6).filter(func(u): return u.position.distance_to(battle.home(unit))<=3*CELL)
 	victims.sort_custom(func(a,b): return ambush_rank(a)<ambush_rank(b))

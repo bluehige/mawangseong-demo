@@ -526,6 +526,8 @@ func _combat_action_target(attacker: Node, opponents: Array, max_distance: float
 		return defender if defender!=null and attacker.position.distance_to(defender.position)<=max_distance else null
 	if attacker.faction==Constants.FACTION_MONSTER and command_remaining()>0 and command=="focus_attack" and is_instance_valid(command_target) and command_target in opponents and command_target.is_alive() and command_target.is_targetable_by(attacker):
 		if attacker.position.distance_to(command_target.position)<=max_distance: return command_target
+	var marked: Node=promotions.contracts.priority(attacker,max_distance)
+	if marked!=null: return marked if marked in opponents and marked.position.distance_to(attacker.position)<=max_distance else null
 	return super._combat_action_target(attacker,opponents,max_distance)
 
 func _path_from_world_to_room(from: Vector2, id: String, _unit: Node = null) -> Array: return map.path_to_point(from,map.center(id))
@@ -784,7 +786,7 @@ func _promotion_skill_effect(intent: Dictionary) -> bool:
 func _commit_and_notify_skill(intent: Dictionary) -> bool:
 	var applied := super._commit_and_notify_skill(intent)
 	if applied:
-		promotions.after_native_cast(intent.caster,str(intent.skill_id))
+		promotions.after_native_cast(intent.caster,str(intent.skill_id),intent.get("target"))
 		duos.skill(intent.caster,str(intent.skill_id))
 		var recipients: Array = intent.get("zone_targets",[]).duplicate()
 		if recipients.is_empty(): recipients.append(intent.get("target"))

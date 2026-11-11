@@ -124,8 +124,9 @@ func damage_multiplier(attacker: Node, victim: Node) -> float:
 	if not is_instance_valid(attacker) or not is_instance_valid(victim): return 1.0
 	var result := 1.0
 	if attacker.new_skill_clock<float(attacker.get_meta("spec_aura_until",0)): result *= float(attacker.get_meta("spec_aura_damage",1))
-	if victim.new_skill_clock<float(victim.get_meta("spec_mark_until",0)):
-		result *= float(rule(attacker).get("flags",{}).get("marked_damage_multiplier",1.0))
+	var mark:=float(rule(attacker).get("flags",{}).get("marked_damage_multiplier",1.0)) if victim.new_skill_clock<float(victim.get_meta("spec_mark_until",0)) else 1.0
+	var stars:=float(victim.get_meta("promotion_stars_multiplier",1.0)) if attacker.faction=="monster" and victim.new_skill_clock<float(victim.get_meta("promotion_stars_until",0)) else 1.0
+	result *= maxf(mark,stars)
 	if victim.new_skill_clock<float(victim.get_meta("spec_lured_until",0)) and int(victim.get_meta("spec_lured_by",0))==attacker.get_instance_id():
 		var multiplier := float(flag(rule(attacker),"lured_first_hit_multiplier",1.0))
 		if multiplier>1:

@@ -15,6 +15,7 @@ func check_contract_forms() -> void:
 	check_mori()
 	check_stone()
 	check_drummer()
+	check_lumi()
 
 func check_mori() -> void:
 	clear_kernel(); var unit:=form_actor("spore_healer_rescue_lantern"); var ally:=friend(); ally.hp=300
@@ -87,3 +88,29 @@ func check_drummer() -> void:
 	expect(foe.action_interrupt_timer>=.8 and boss.action_interrupt_timer<=.25 and boss.position==point,"thunder stops ordinary foes but caps boss interruption and never pushes bosses")
 	expect(GameState.mana==986 and unit.skill_cooldowns.war_rhythm==11,"thunder preserves native mana and cooldown")
 	prove_behavior(unit,"thunder_shock")
+
+func check_lumi() -> void:
+	clear_kernel(); var unit:=form_actor("moon_tracker_full_moon_sniper"); var ordinary:=enemy("explorer",Vector2(5,0)); var boss:=enemy("official_hero_leon",Vector2(50,0)); GameState.mana=1000
+	expect(native(unit,"moon_mark") and boss.hp<10000 and ordinary.hp==10000,"sniper native initial hit selects boss over nearer ordinary enemy")
+	expect(battle._combat_action_target(unit,game.enemy_units,unit.attack_range)==boss,"sniper actual basic evaluator keeps marked boss")
+	var boosted: Dictionary=battle._perform_standard_attack(unit,boss)
+	battle.promotions.contracts.sniper_marks.clear()
+	var plain: Dictionary=battle._perform_standard_attack(unit,boss)
+	expect(int(boosted.requested_damage)==roundi(int(plain.requested_damage)*1.3),"sniper thirty percent bonus reaches real basic attack only")
+	unit.skill_cooldowns.clear(); expect(native(unit,"moon_mark"),"sniper can evaluate next mark at next cooldown")
+	boss.position+=Vector2(500,0)
+	expect(battle.promotions.contracts.sniper_target(unit)==null,"sniper mark ends on range exit")
+	prove_behavior(unit,"sniper_mark")
+	clear_kernel(); unit=form_actor("moon_tracker_constellation_guide"); var ally:=friend(); var victims: Array=[]
+	for i in range(4): victims.append(enemy("explorer",Vector2(10+i*20,0)))
+	GameState.mana=1000
+	expect(native(unit,"moon_mark") and victims.filter(func(a): return a.hp<10000).size()==3,"constellation replaces single hit with three distinct lower damage contacts")
+	expect(GameState.mana==982 and unit.skill_cooldowns.moon_mark==8,"constellation uses native paid commit with mana18 cooldown8")
+	expect(victims.all(func(a): return not a.threat_forced),"constellation never adds self taunt")
+	victims[3].position=ally.position+Vector2(1,0)
+	var selected: Node=battle._combat_action_target(ally,game.enemy_units,ally.attack_range)
+	expect(selected!=victims[3] and selected!=null,"allied actual basic evaluator prefers in-range star over closer unmarked foe")
+	expect(is_equal_approx(battle.spec_effects.damage_multiplier(ally,victims[0]),1.1),"constellation increases ally damage by ten percent")
+	advance(6)
+	expect(battle.spec_effects.damage_multiplier(ally,victims[0])==1,"team mark expires without permanent cached stats")
+	prove_behavior(unit,"constellation_marks")

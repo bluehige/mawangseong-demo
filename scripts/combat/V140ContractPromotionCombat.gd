@@ -5,6 +5,7 @@ var owner_ref: WeakRef
 var walls: Array=[]
 var rolls: Array=[]
 var rhythms: Array=[]
+var sniper_marks: Dictionary={}
 var owner: RefCounted:
 	get: return owner_ref.get_ref() if owner_ref!=null else null
 var battle: RefCounted:
@@ -33,6 +34,18 @@ func prepare(intent: Dictionary) -> Dictionary:
 		intent.target=ally; intent.target_id=ally.get_instance_id()
 	if form=="shelter_cap" and intent.skill_id=="cleansing_bloom" and not needs_cleanse(unit): return {}
 	if form=="rolling_boulder" and intent.skill_id=="stone_pulse" and roll_path(unit).size()<2: return {}
+	if form=="full_moon_sniper" and intent.skill_id=="moon_mark":
+		var target:=sniper_target(unit)
+		if target==null:
+			var candidates: Array=owner.enemies(unit,360/CELL)
+			candidates.sort_custom(func(a,b): return mark_rank(a)<mark_rank(b))
+			target=candidates[0] if not candidates.is_empty() else null
+		if target==null: return {}
+		intent.target=target; intent.target_id=target.get_instance_id()
+	if form=="constellation_guide" and intent.skill_id=="moon_mark":
+		var candidates: Array=owner.enemies(unit,220/CELL).slice(0,int(p(unit,"max_targets",3)))
+		if candidates.is_empty(): return {}
+		intent.zone_targets=candidates; intent.target=candidates[0]; intent.target_id=intent.target.get_instance_id()
 	var parameters: Dictionary=owner.rule(unit).get("behavior_parameters",{})
 	if str(owner.rule(unit).get("skill_upgrade",{}).get("skill_id",""))==str(intent.skill_id):
 		intent.skill=intent.skill.duplicate(true)
@@ -54,6 +67,14 @@ func valid(intent: Dictionary) -> bool:
 
 func effect(intent: Dictionary) -> bool:
 	var unit: Node=intent.caster
+	if branch(unit)=="constellation_guide" and intent.skill_id=="moon_mark":
+		var victims: Array=intent.zone_targets.filter(func(a): return is_instance_valid(a) and a.is_alive() and a.is_targetable_by(unit) and a.position.distance_to(unit.position)<=220)
+		for victim in victims:
+			damage(unit,victim,preload("res://scripts/combat/DamageService.gd").compute(unit,victim,p(unit,"damage_multiplier",.65)),true)
+			victim.set_meta("promotion_stars_until",victim.new_skill_clock+p(unit,"mark_seconds",6))
+			victim.set_meta("promotion_stars_multiplier",p(unit,"team_damage_taken_multiplier",1.1))
+			victim.set_meta("spec_mark_until",victim.new_skill_clock+p(unit,"mark_seconds",6))
+		record(unit,"constellation_marks",{"targets":victims.size()}); return true
 	if branch(unit)=="thunder_drum" and intent.skill_id=="war_rhythm":
 		var victims: Array=owner.enemies(unit,p(unit,"shock_radius_px",200)/CELL)
 		for victim in victims:
@@ -70,7 +91,10 @@ func effect(intent: Dictionary) -> bool:
 		return true
 	return false
 
-func after_cast(unit: Node,id: String) -> void:
+func after_cast(unit: Node,id: String,target: Node=null) -> void:
+	if branch(unit)=="full_moon_sniper" and id=="moon_mark" and is_instance_valid(target):
+		sniper_marks[unit.get_instance_id()]={"owner":unit,"victim":target,"until":unit.new_skill_clock+p(unit,"mark_seconds",6)}
+		record(unit,"sniper_mark",{"target":target.unit_id})
 	if branch(unit)=="marching_maestro" and id=="war_rhythm":
 		for ally in rhythm_targets(unit):
 			ally.set_meta("promotion_tempo_until",maxf(float(ally.get_meta("promotion_tempo_until",0)),ally.new_skill_clock+7))
@@ -198,11 +222,31 @@ func rhythm_targets(unit: Node) -> Array:
 	var expanded: bool=battle._combat_skill_float(unit.unit_id,"war_rhythm","radius",0)>0
 	return battle.root.monster_units.filter(func(a): return a.is_alive() and (a.current_room==unit.current_room or (expanded and a.position.distance_to(unit.position)<=radius)))
 
-func basic_damage(unit: Node,_victim: Node,amount: int) -> int:
+func basic_damage(unit: Node,victim: Node,amount: int) -> int:
+	if sniper_target(unit)==victim: amount=roundi(amount*p(unit,"marked_basic_damage_multiplier",1.3))
 	if unit.new_skill_clock<float(unit.get_meta("promotion_beat_until",0)):
 		amount=roundi(amount*float(unit.get_meta("promotion_beat_multiplier",1.25)))
 		unit.remove_meta("promotion_beat_until")
 	return amount
+
+func mark_rank(unit: Node) -> int:
+	if battle.monster_skills.is_boss(unit): return 0
+	return 1 if bool(DataRegistry.enemy(unit.unit_id).get("elite",false)) else 2
+
+func sniper_target(unit: Node) -> Node:
+	if not sniper_marks.has(unit.get_instance_id()): return null
+	var state: Dictionary=sniper_marks[unit.get_instance_id()]
+	if not is_instance_valid(state.victim) or not state.victim.is_alive() or not state.victim.is_targetable_by(unit) or unit.new_skill_clock>=state.until or unit.position.distance_to(state.victim.position)>360:
+		sniper_marks.erase(unit.get_instance_id()); return null
+	return state.victim
+
+func priority(unit: Node,max_distance: float) -> Node:
+	if unit.faction!="monster" or unit.forced_attack_target(battle.root.enemy_units,max_distance)!=null: return null
+	if battle.command_remaining()>0 and battle.command=="focus_attack": return null
+	var victim:=sniper_target(unit)
+	if victim!=null: return victim
+	var candidates: Array=owner.enemies(unit,minf(max_distance,unit.attack_range)/CELL).filter(func(a): return a.new_skill_clock<float(a.get_meta("promotion_stars_until",0)) and owner.path_length(battle.map.path_to_point(unit.position,a.position))<=max_distance+CELL*.5)
+	return candidates[0] if not candidates.is_empty() else null
 
 func roll_hits(state: Dictionary,from: Vector2,to: Vector2,radius: float) -> void:
 	for victim in battle.root.enemy_units:
