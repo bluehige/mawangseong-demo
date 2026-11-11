@@ -11,6 +11,8 @@ var rear_guards: Array = []
 
 func setup(controller: RefCounted) -> void:
 	battle_ref=weakref(controller)
+	for unit in battle.root.monster_units:
+		if unit.stealthed(): unit.set_meta("promotion_stealth_since",unit.new_skill_clock)
 
 func rule(unit: Node) -> Dictionary:
 	return battle.root._monster_promotion_rule(str(unit.unit_id))
@@ -69,6 +71,16 @@ func false_path(unit: Node) -> bool:
 
 func cast(unit: Node, id: String, _automatic: bool) -> Dictionary:
 	var form:=branch(unit)
+	if id=="peekaboo" and form in ["nightmare_captain","shadow_assassin"]:
+		var victims:=enemies(unit,unit.attack_range/CELL)
+		if victims.is_empty() or not unit.stealthed(): return {"ok":false}
+		if form=="shadow_assassin" and stealth_seconds(unit)<parameter(unit,"charged_stealth_seconds",4): return {}
+		victims.sort_custom(func(a,b): return ambush_rank(a)<ambush_rank(b))
+		var victim: Node=victims[0]
+		battle.monster_skills.deal(unit,victim,parameter(unit,"charged_damage_multiplier",2.4) if form=="shadow_assassin" else 1.8)
+		unit.break_stealth()
+		record(unit,"charged_ambush" if form=="shadow_assassin" else "nightmare_strike",{"target":victim.unit_id})
+		return success(victim,[victim],parameter(unit,"cooldown_override",13) if form=="shadow_assassin" else 11)
 	if id=="shell_retreat" and form=="castle_snail":
 		if unit.hp>unit.max_hp*.35: return {"ok":false}
 		unit.activate_shield(4,battle.monster_skills.v(unit,id,"reduction",.6))
@@ -177,6 +189,31 @@ func behind(owner: Node, ally: Node) -> bool:
 	var offset: Vector2=ally.position-owner.position
 	return offset.length()<=parameter(owner,"rear_radius_cells",1.5)*CELL and offset.normalized().dot(-owner.facing.normalized())>=cos(deg_to_rad(parameter(owner,"rear_arc_degrees",120)/2))
 
+func stealth_seconds(unit: Node) -> float:
+	return maxf(0,unit.new_skill_clock-float(unit.get_meta("promotion_stealth_since",unit.new_skill_clock)))
+
+func ambush_rank(unit: Node) -> int:
+	var id: String=str(unit.unit_id)
+	if "medic" in id or "healer" in id or "tender" in id: return 0
+	if "mage" in id or "alchemist" in id or "exorcist" in id: return 1
+	return 2
+
+func stealth_released(unit: Node) -> void:
+	if not unit.has_meta("promotion_stealth_since"): return
+	var seconds:=stealth_seconds(unit)
+	unit.remove_meta("promotion_stealth_since")
+	if branch(unit)!="nightmare_captain" or seconds<parameter(unit,"armed_stealth_seconds",3) or not unit.skill_ready("peekaboo"): return
+	var victims: Array=enemies(unit,parameter(unit,"self_fear_radius_cells",1.5)).filter(func(u): return ordinary(u)).slice(0,int(parameter(unit,"fear_max_targets",4)))
+	for victim in victims: battle.monster_skills.false_goal(victim,"entrance",parameter(unit,"fear_seconds",2.5))
+	unit.set_skill_cooldown("peekaboo",11)
+	record(unit,"reveal_fear",{"targets":victims.size(),"hidden_seconds":seconds})
+
+func preferred_target(unit: Node) -> Node:
+	if branch(unit)!="shadow_assassin" or not unit.stealthed(): return null
+	var victims: Array=enemies(unit,6).filter(func(u): return u.position.distance_to(battle.home(unit))<=3*CELL)
+	victims.sort_custom(func(a,b): return ambush_rank(a)<ambush_rank(b))
+	return victims[0] if not victims.is_empty() else null
+
 func incoming(unit: Node, amount: int) -> int:
 	var reduction:=0.0
 	for guard in rear_guards:
@@ -217,6 +254,9 @@ func tick(delta: float) -> void:
 		if rear_guards[i].remaining<=0: rear_guards.remove_at(i)
 	for unit in battle.root.monster_units:
 		if not unit.is_alive(): continue
+		if unit.unit_id=="under_bed_shadow":
+			if unit.stealthed() and not unit.has_meta("promotion_stealth_since"): unit.set_meta("promotion_stealth_since",unit.new_skill_clock)
+			elif not unit.stealthed() and unit.has_meta("promotion_stealth_since"): stealth_released(unit)
 		if unit.new_skill_clock<float(unit.get_meta("promotion_trail_until",0)):
 			var cell: Vector2i=battle.map.cell(unit.position)
 			if cell!=unit.get_meta("promotion_trail_cell"):

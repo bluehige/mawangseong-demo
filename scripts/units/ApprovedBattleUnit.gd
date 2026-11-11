@@ -391,6 +391,7 @@ func stealthed() -> bool:
 	return unit_id=="under_bed_shadow" and (hidden_until>new_skill_clock or quiet_seconds>=5.0)
 
 func break_stealth() -> void:
+	if battle_runtime!=null: battle_runtime.promotions.stealth_released(self)
 	hidden_until = 0; quiet_seconds = 0; stealth_broken_at = new_skill_clock
 
 func is_targetable_by(observer: Node = null) -> bool:

@@ -337,6 +337,8 @@ func home(unit: Node) -> Vector2: return homes.get(unit.get_instance_id(),unit.p
 func leash_radius(_unit: Node) -> float: return 3.0*71.554175 # Three orthogonal cells.
 
 func local_target(unit: Node) -> Node:
+	var promoted_target: Node=promotions.preferred_target(unit)
+	if promoted_target!=null: return promoted_target
 	var candidates: Array = []
 	for enemy in root.enemy_units:
 		if enemy.is_alive() and enemy.position.distance_to(home(unit))<=leash_radius(unit): candidates.append(enemy)
