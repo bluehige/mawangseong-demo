@@ -266,6 +266,8 @@ func build_chrome() -> void:
 	else: image_button(tools,"place_clear_all",Vector2(20,138),44,func(): get_tree().quit(),LanguageSettings.text("map.close_test_window"))
 	if bool(ProjectSettings.get_setting("debug/start_flow14",false)):
 		var actions := [["records",root.continuity.localized("기록실","Records","记录室")]]
+		var pending_traits: int = root._pending_trait_choices().size()
+		actions.append(["traits",root.continuity.localized("특성", "Traits", "特性") + (" (%d)" % pending_traits if pending_traits > 0 else "")])
 		if root._raid_unlocked(): actions.append(["raid",root.continuity.localized("원정","Expedition","远征")])
 		if root._update4_council_mode_active(): actions.append(["council",root.continuity.localized("의회 결정","Council decision","议会决策")])
 		if root._campaign_final_declaration_pending(): actions.append(["declaration",root.continuity.localized("최후 선언","Final declaration","最终宣言")])
@@ -1048,6 +1050,7 @@ func sync_campaign_wallet() -> void:
 func open_campaign_action(action: String) -> void:
 	sync_campaign_wallet()
 	if action=="raid": root._open_raid_screen()
+	elif action=="traits": root._open_trait_choices()
 	elif action=="records": root._open_chronicle()
 	elif action=="council":
 		var setup: String = root._update4_management_only_setup_screen()

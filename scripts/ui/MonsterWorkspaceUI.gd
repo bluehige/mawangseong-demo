@@ -57,6 +57,8 @@ func build_monster() -> void:
 		var caption: String = root._monster_companion_name(id) if owned else "???"
 		var status: Dictionary = root._monster_roster_status(id) if owned else {}
 		var detail := "Lv.%d · %s" % [int(root.monster_roster[id].get("level",1)),LanguageSettings.ui_text({"reserve":"예비","support":"지원 전용","unavailable":"출전 불가"}.get(str(status.state),"출전"))] if owned else loc("다음 회차","Next cycle","下周目")
+		if owned and not root.MonsterGrowth.Traits.pending(id, root.monster_roster[id]).is_empty():
+			detail += " · " + loc("특성 미선택", "Traits pending", "特性待选")
 		var target: String = root.management_scene._tutorial_monster_target_id(id) if list_mode == "owned" and root._monster_available_for_defense(id) else "MonsterRoster_"+id
 		if target == "": target = "MonsterRoster_"+id
 		var row := kit_button(list,"",Rect2(),_select_owned.bind(id) if list_mode == "owned" else _select_codex.bind(id),target,"tactical")
@@ -135,7 +137,7 @@ func build_monster() -> void:
 	tabs.name = "MonsterTabs"
 	tools.add_child(tabs)
 	var entries: Array = []
-	for item in [["training",loc("훈련","Training","训练"),"experience"],["skills",loc("스킬","Skills","技能"),"tactics"],["promotion",loc("전직","Promotion","转职"),"tactics"],["duo",loc("합동기","Duo links","合击"),"monster"],["memory",loc("기억","Memories","记忆"),"log"]]:
+	for item in [["training",loc("훈련","Training","训练"),"experience"],["traits",loc("특성","Traits","特性"),"tactics"],["skills",loc("스킬","Skills","技能"),"tactics"],["promotion",loc("전직","Promotion","转职"),"tactics"],["duo",loc("합동기","Duo links","合击"),"monster"],["memory",loc("기억","Memories","记忆"),"log"]]:
 		entries.append({"id":item[0],"label":item[1],"icon":item[2]})
 	tabs.set_tabs(entries,active_tab)
 	tabs.tab_selected.connect(_tab)
@@ -156,11 +158,33 @@ func build_monster() -> void:
 	action_footer.name = "MonsterActionFooter"
 	match active_tab:
 		"training": _training(body,id,roster,root._scaled_monster_stats(id))
+		"traits": _traits(body,id,roster)
 		"skills": _skills(body,id); _specialization(body,id)
 		"promotion": _promotion(body,id)
 		"duo": _duo(body,id)
 		"memory": root.management_scene.memory_archive_ui.build_tab(body,id)
 	_preserve_layout(pane)
+
+func _traits(parent: Control, id: String, roster: Dictionary) -> void:
+	var service = root.MonsterGrowth.Traits
+	kit_line(parent,loc("지금 고르지 않아도 진행할 수 있습니다.", "Choose later without blocking progress.", "可以稍后选择，不影响进度。"),"TraitDeferNotice",MUTED)
+	kit_line(parent,loc("첫 선택 무료 · 변경할 때 금화 %d", "First choice free · Changing costs %d gold", "首次免费 · 更换花费%d金币") % int(service.catalog.respec_gold),"TraitRespecCost",GOLD)
+	var selected: Array = service.selected(id, int(roster.get("level",1)), roster.get("selected_traits",[]))
+	for tier in service.catalog.tiers:
+		var unlocked: bool = int(roster.get("level",1)) >= int(tier)
+		var group := card(parent,"TraitTier_"+str(int(tier)),12)
+		kit_line(group,"Lv.%d · %s" % [int(tier),loc("선택 가능", "Available", "可选择") if unlocked else loc("미도달", "Locked", "未达到")],"",GOLD)
+		for entry in service.choices(id,int(tier)):
+			var taken: bool = selected.has(entry)
+			kit_line(group,service.text(entry,"name")+(" ✓" if taken else ""),"TraitName_"+str(entry.id))
+			kit_line(group,service.text(entry,"description"),"TraitDescription_"+str(entry.id),MUTED)
+			var replace: bool = selected.any(func(value): return int(value.level)==int(tier))
+			var caption := loc("선택됨", "Selected", "已选") if taken else (loc("변경 · 금화 %d", "Change · %d gold", "更换 · %d金币") % int(service.catalog.respec_gold) if replace else loc("선택", "Choose", "选择"))
+			var choice := kit_button(group,caption,Rect2(),_choose_trait.bind(id,str(entry.id)),"TraitChoice_"+str(entry.id))
+			choice.disabled = not unlocked or taken or (replace and GameState.gold < int(service.catalog.respec_gold))
+
+func _choose_trait(id: String, trait_id: String) -> void:
+	if root._choose_monster_trait(id,trait_id): root._set_screen(Constants.SCREEN_MONSTER)
 
 func _background() -> void:
 	var art := TextureRect.new()

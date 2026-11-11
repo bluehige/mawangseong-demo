@@ -234,6 +234,10 @@ func _tabs() -> void:
 		if entry[0] == "monster": callback = Callable(root,"_open_monster_screen"); id = "MonsterManagementButton"
 		if entry[0] == "start": callback = Callable(root,"_request_combat_start"); id = "StartCombatButton"
 		var b := kit_button(items, entry[1],Rect2(),callback,id,"primary" if entry[0] == "start" else "tactical",entry[2])
+		if entry[0] == "monster" and not root._pending_trait_choices().is_empty():
+			b.text += " (%d)" % root._pending_trait_choices().size()
+			b.pressed.disconnect(callback)
+			b.pressed.connect(Callable(root,"_open_trait_choices"))
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.set_meta("kit_button_height",96)
 		b.custom_minimum_size.y = 96

@@ -13395,6 +13395,45 @@ func _combat_skill_float(monster_id: String, skill_id: String, key: String, fall
 		value += float(promotion_upgrade.get(key, 0.0))
 	return value
 
+func _pending_trait_choices() -> Array:
+	var result: Array = []
+	for id in monster_roster:
+		for tier in MonsterGrowth.Traits.pending(str(id), monster_roster[id]):
+			result.append({"monster_id":str(id), "level":tier})
+	return result
+
+func _choose_monster_trait(monster_id: String, trait_id: String) -> bool:
+	if current_screen not in [Constants.SCREEN_MANAGEMENT, Constants.SCREEN_MONSTER] or map_editor_active: return false
+	if not monster_roster.has(monster_id): return false
+	var roster: Dictionary = monster_roster[monster_id]
+	var chosen: Dictionary = {}
+	for entry in MonsterGrowth.Traits.catalog.traits:
+		if entry.id == trait_id: chosen = entry; break
+	if chosen.is_empty() or int(roster.get("level", 1)) < int(chosen.level): return false
+	if not chosen in MonsterGrowth.Traits.choices(monster_id, int(chosen.level)): return false
+	var selected := MonsterGrowth.Traits.selected(monster_id, int(roster.get("level", 1)), roster.get("selected_traits", []))
+	var ids: Array = []
+	var replacement := false
+	for entry in selected:
+		if entry.id == trait_id: return false
+		if int(entry.level) == int(chosen.level): replacement = true
+		else: ids.append(str(entry.id))
+	if replacement and not GameState.pay({"gold":int(MonsterGrowth.Traits.catalog.respec_gold)}): return false
+	ids.append(trait_id)
+	roster["selected_traits"] = ids
+	_schedule_campaign_autosave(current_screen)
+	return true
+
+func _open_trait_choices() -> void:
+	var pending := _pending_trait_choices()
+	var id: String = str(pending[0].monster_id) if not pending.is_empty() else selected_monster_id
+	var workspace = management_scene.monster_ui
+	workspace.inspected_id = id
+	workspace.list_mode = "owned"
+	workspace.active_tab = "traits"
+	if _monster_available_for_defense(id): selected_monster_id = id
+	_open_monster_screen()
+
 func _monster_trait_effects(monster_id: String) -> Dictionary:
 	var roster: Dictionary = monster_roster.get(monster_id, {})
 	return MonsterGrowth.Traits.effects(monster_id, int(roster.get("level", 1)), roster.get("selected_traits", []))
