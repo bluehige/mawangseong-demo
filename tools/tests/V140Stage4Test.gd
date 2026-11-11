@@ -10,6 +10,7 @@ func run() -> void:
 	check_refunds()
 	check_traps()
 	check_levels()
+	await check_daily_facilities()
 	await check_facility_battle()
 	await release()
 	facility_proof["checks"]=checks; facility_proof["failures"]=failures
@@ -108,9 +109,17 @@ func check_facility_battle() -> void:
 	view.placement=Facilities.initial(game,"E")
 	view.placement.day=7
 	view.monster_ui.set_mode("place"); view.monster_ui.auto_place()
+	view.monster_ui.assignments={"mon_core_pudding":{"building":"barracks","slot":0},"mon_core_gob":{"building":"recovery_nest","slot":0},"mon_core_pynn":{"building":"watchtower","slot":0}}
 	view.battle=load("res://scripts/game/ApprovedBattleController.gd").new()
 	view.battle.begin(view); game.combat_paused=true
 	for unit in game.monster_units: unit.set_physics_process(false)
+	for difficulty in ["normal","easy","hard"]:
+		GameState.difficulty=difficulty; game.battle_earned_shared_exp=100; game.battle_shared_exp_applied=false
+		game.battle_contribution_stats={}; game._apply_battle_shared_exp()
+		var scaled: float=100*GameState.Difficulty.growth(difficulty,"experience")
+		expect(game.battle_contribution_stats.slime.shared_exp==roundi(snappedf(scaled*1.15,.000001)),"actual barracks shared EXP with difficulty "+difficulty)
+		expect(game.battle_contribution_stats.goblin.shared_exp==roundi(scaled),"nest does not grant barracks EXP "+difficulty)
+	GameState.difficulty="normal"
 	var actor=game.monster_units[0]
 	for level in range(1,5):
 		Facilities.building(view.placement,"barracks").level=level
@@ -149,5 +158,36 @@ func check_facility_battle() -> void:
 	await settle(); await settle()
 	expect(game.result_summary.metrics.facility_effects.recovery_healing>0,"nest contribution survives settlement")
 	expect(game.result_summary.metrics.facility_effects.ward_damage_reduced>0,"ward contribution survives settlement")
+	expect(game.result_summary.metrics.facility_effects.decoy_income==8,"actual decoy income included in settlement")
+	var goblin_rows: Array=game.last_growth_summary.filter(func(row): return row.monster_id=="goblin")
+	expect(not goblin_rows.is_empty() and goblin_rows[0].bond_gain==4,"nest adds one bond to ordinary victory bond")
 	game.combat_scene=original_controller
 	LanguageSettings.set_locale("ko",false)
+
+func check_daily_facilities() -> void:
+	quiet_new_game(); await settle()
+	var s:=Facilities.initial(game,"E"); s.day=7
+	var members:=preload("res://scripts/map_builder/ApprovedMonsterPlacement.gd").roster(game)
+	var assigned: Dictionary={"mon_core_gob":{"building":"recovery_nest","slot":0}}
+	for difficulty in ["normal","easy","hard"]:
+		GameState.difficulty=difficulty
+		var layout:=s.duplicate(true)
+		var reward:=Facilities.Effects.claim_daily(layout,assigned,members)
+		expect(reward.nest_ids==["goblin"] and reward.gold==GameState.Difficulty.amount(8,difficulty,"income"),"daily income and nest ownership "+difficulty)
+		expect(Facilities.Effects.claim_daily(layout,assigned,members).is_empty(),"daily effects cannot be farmed "+difficulty)
+		var saved:=Facilities.restore(JSON.parse_string(JSON.stringify(Facilities.snapshot(layout))),s)
+		expect(saved.ok and Facilities.Effects.claim_daily(saved,assigned,members).is_empty(),"daily guard survives JSON reload "+difficulty)
+		preload("res://scripts/map_builder/ApprovedGradeProgression.gd").stash(game,s,assigned)
+		GameState.day=7; game.monster_roster.goblin.bond=10
+		game._settle_management_facilities()
+		expect(game.monster_roster.goblin.bond==10+roundi(GameState.Difficulty.growth(difficulty,"bond")),"actual management nest bond uses common grant "+difficulty)
+	GameState.difficulty="normal"; GameState.day=7
+	var forecast:=Facilities.Effects.forecast(game,s)
+	var count:=0
+	for group in forecast.groups: count+=int(group.count)
+	expect(forecast.day==7 and count==forecast.count and count>0,"forecast reuses full upcoming wave")
+	var view=game.ui_layer.find_child("ApprovedMapManagement",true,false)
+	view.placement=s; view.show_invasion_forecast(); await settle()
+	expect(game.ui_layer.find_child("FacilityForecastTitle",true,false)!=null and game.ui_layer.find_children("FacilityForecast_*","Label",true,false).size()==forecast.groups.size(),"watch forecast opens actual detail UI")
+	game.ui_layer.find_child("FacilityForecastClose",true,false).pressed.emit(); await settle()
+	expect(game.ui_layer.find_child("FacilityForecast",true,false)==null,"forecast returns to management")

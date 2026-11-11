@@ -62,6 +62,22 @@ var camera_shake_amount := 0.0
 var combat_effects: RefCounted
 var skill_presentation: Node
 var _effect_contact := {}
+var daily_nest_ids: Array=[]
+
+func facility_experience_multiplier(species: String) -> float:
+	return float(FacilityGrowth.catalog.daily.barracks_experience) if FacilityGrowth.stationed_kind(view.placement,assignments,members,species)=="barracks" else 1.0
+
+func settle_facility_day() -> void:
+	daily_nest_ids=[]
+	var reward:=FacilityGrowth.claim_daily(view.placement,assignments,members)
+	if reward.is_empty(): return
+	daily_nest_ids=reward.nest_ids
+	root.rewards_pending.gold=int(root.rewards_pending.get("gold",0))+int(reward.gold)
+	root._record_facility_effect_stat("decoy_income",int(reward.gold))
+	view.Grade.stash(root,view.placement,assignments)
+
+func facility_bond_bonus(species: String) -> int:
+	return int(FacilityGrowth.catalog.daily.nest_bond) if species in daily_nest_ids else 0
 
 func set_combat_feel_enabled(enabled: bool) -> void:
 	combat_feel_enabled = enabled

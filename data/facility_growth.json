@@ -10,7 +10,14 @@
     "ward_core":{"global_reduction":[0.03,0.04,0.05,0.06],"local_reduction":[0.07,0.09,0.11,0.13],"radius":[3.0,3.5,4.0,4.5]},
     "bait_treasure":{"radius":[0.0,0.0,0.0,0.0]}
   },
+  "daily":{"barracks_experience":1.15,"nest_bond":1,"decoy_gold":8},
   "text": {
+    "daily_barracks":{"ko":"주둔 공유 EXP +15%","en":"Stationed shared EXP +15%","ja":"駐屯共有EXP +15%","zh_CN":"驻守共享EXP +15%"},
+    "daily_nest":{"ko":"주둔 하루 유대 +%d","en":"Stationed daily bond +%d","ja":"駐屯・1日絆 +%d","zh_CN":"驻守每日羁绊 +%d"},
+    "daily_decoy":{"ko":"하루 금화 +%d (난이도 수입 배율 적용)","en":"Daily gold +%d (difficulty income scaling)","ja":"1日金貨 +%d（難易度収入倍率適用）","zh_CN":"每日金币 +%d（应用难度收入倍率）"},
+    "forecast":{"ko":"망루 침공 예고","en":"Watchtower invasion forecast","ja":"見張り塔の侵攻予告","zh_CN":"瞭望塔入侵预告"},
+    "forecast_row":{"ko":"%s ×%d · %.1f~%.1f초 · 목표 %s · HP %d~%d / 공격 %d~%d","en":"%s ×%d · %.1f–%.1fs · Target %s · HP %d–%d / ATK %d–%d","ja":"%s ×%d・%.1f～%.1f秒・目標 %s・HP %d～%d / 攻撃 %d～%d","zh_CN":"%s ×%d · %.1f~%.1f秒 · 目标 %s · HP %d~%d / 攻击 %d~%d"},
+    "forecast_note":{"ko":"현재 알려진 다음 침공 편성입니다. 이후 결정과 출현 오차에 따라 달라질 수 있습니다.","en":"The next known invasion. Later decisions and arrival jitter can change this forecast.","ja":"現在判明している次の侵攻です。以後の選択や出現時刻の誤差で変わります。","zh_CN":"当前已知的下次入侵。后续决策和出现时间浮动可能改变预告。"},
     "radius":{"ko":"범위 %.1f칸","en":"Radius %.1f tiles","ja":"範囲 %.1fマス","zh_CN":"范围 %.1f格"},
     "barracks":{"ko":"공격 +%s%% · 피해 −%s%%","en":"Attack +%s%% · Damage taken −%s%%","ja":"攻撃 +%s%%・被ダメージ −%s%%","zh_CN":"攻击 +%s%% · 所受伤害 −%s%%"},
     "recovery_nest":{"ko":"초당 최대 체력 %s%% 회복","en":"Heals %s%% of max HP per second","ja":"毎秒最大HPの%s%%回復","zh_CN":"每秒恢复最大生命的%s%%"},

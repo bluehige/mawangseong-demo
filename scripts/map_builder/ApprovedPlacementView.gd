@@ -266,6 +266,7 @@ func build_chrome() -> void:
 	else: image_button(tools,"place_clear_all",Vector2(20,138),44,func(): get_tree().quit(),LanguageSettings.text("map.close_test_window"))
 	if bool(ProjectSettings.get_setting("debug/start_flow14",false)):
 		var actions := [["records",root.continuity.localized("기록실","Records","记录室")]]
+		if placement.buildings.any(func(b): return b.kind=="watchtower"): actions.append(["forecast",Placement.Effects.text("forecast")])
 		var pending_traits: int = root._pending_trait_choices().size()
 		actions.append(["traits",root.continuity.localized("특성", "Traits", "特性") + (" (%d)" % pending_traits if pending_traits > 0 else "")])
 		if root._raid_unlocked(): actions.append(["raid",root.continuity.localized("원정","Expedition","远征")])
@@ -1051,7 +1052,8 @@ func sync_campaign_wallet() -> void:
 
 func open_campaign_action(action: String) -> void:
 	sync_campaign_wallet()
-	if action=="raid": root._open_raid_screen()
+	if action=="forecast": show_invasion_forecast()
+	elif action=="raid": root._open_raid_screen()
 	elif action=="traits": root._open_trait_choices()
 	elif action=="records": root._open_chronicle()
 	elif action=="council":
@@ -1064,6 +1066,28 @@ func open_campaign_action(action: String) -> void:
 			root.management_scene.monster_ui.active_tab = "skills"
 			root.management_scene.monster_ui.list_mode = "owned"
 		root._open_monster_screen()
+
+func show_invasion_forecast() -> void:
+	if is_instance_valid(battle_start_notice): return
+	var model:=Placement.Effects.forecast(root,placement)
+	if model.is_empty(): return
+	var overlay:=Control.new(); overlay.name="FacilityForecast"
+	overlay.size=size/ui_unit; overlay.mouse_filter=Control.MOUSE_FILTER_STOP; chrome.add_child(overlay); battle_start_notice=overlay
+	var panel:=panel_image(overlay,Rect2((overlay.size-Vector2(860,600))/2,Vector2(860,600)))
+	var heading:=label_at(panel,Placement.Effects.text("forecast")+" · DAY %d" % int(model.day),Vector2(24,18),26,true)
+	heading.name="FacilityForecastTitle"
+	var scroll:=ScrollContainer.new(); scroll.position=Vector2(24,86); scroll.size=Vector2(812,410)
+	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED; panel.add_child(scroll)
+	var list:=VBoxContainer.new(); list.size_flags_horizontal=Control.SIZE_EXPAND_FILL; list.add_theme_constant_override("separation",16); scroll.add_child(list)
+	for group in model.groups:
+		var line:=Label.new(); line.name="FacilityForecast_"+str(group.enemy_id)
+		line.text=Placement.Effects.text("forecast_row") % [LanguageSettings.ui_text(str(group.display_name)),int(group.count),float(group.first_arrival),float(group.last_arrival),LanguageSettings.ui_text(str(group.target_room_id)),int(group.min_hp),int(group.max_hp),int(group.min_atk),int(group.max_atk)]
+		line.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART; line.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		line.add_theme_font_size_override("font_size",UISettings.scaled_font_size(26)); line.add_theme_font_override("font",BODY_FONT); list.add_child(line)
+	var note:=Label.new(); note.text=Placement.Effects.text("forecast_note"); note.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	note.add_theme_font_size_override("font_size",UISettings.scaled_font_size(22)); list.add_child(note)
+	var close:=battle_notice_button(panel,LanguageSettings.text("map.close"),Vector2(234,520),close_battle_start_notice)
+	close.name="FacilityForecastClose"; close.grab_focus()
 
 func battle_block_reason(ready: Dictionary) -> String:
 	if ready.get("reason_code","")=="specialization":

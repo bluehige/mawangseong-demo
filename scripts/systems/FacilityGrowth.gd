@@ -40,6 +40,58 @@ static func description(s: Dictionary, b: Dictionary, locale: String = "") -> Ar
 		"ward_core": line=line % [percent(e.global_reduction),percent(1.0-(1.0-e.global_reduction)*e.local_multiplier)]
 	return [text("radius",locale) % float(e.radius),line]
 
+static func stationed_kind(s: Dictionary, assignments: Dictionary, members: Dictionary, species: String) -> String:
+	for id in assignments:
+		if str(members.get(id,{}).get("species_id",""))!=species: continue
+		for b in s.buildings:
+			if b.id==str(assignments[id].get("building","")): return str(b.kind)
+	return ""
+
+static func claim_daily(s: Dictionary, assignments: Dictionary, members: Dictionary) -> Dictionary:
+	var day:=int(s.day)
+	var state: Dictionary=s.get("facility_daily",{}).duplicate(true)
+	var days: Array=state.get("days",[])
+	if day in days: return {}
+	var nest_ids: Array=[]
+	for id in assignments:
+		var species:=str(members.get(id,{}).get("species_id",""))
+		if species!="" and species not in nest_ids and stationed_kind(s,assignments,members,species)=="recovery_nest": nest_ids.append(species)
+	var decoys: int=s.buildings.filter(func(b): return b.kind=="bait_treasure").size()
+	var gold:=GameState.Difficulty.amount(int(catalog.daily.decoy_gold)*decoys,GameState.difficulty,"income")
+	days.append(day); state["days"]=days
+	state["last"]={"day":day,"nest_ids":nest_ids,"gold":gold}
+	s["facility_daily"]=state
+	return state.last.duplicate(true)
+
+static func forecast(root: Node, s: Dictionary) -> Dictionary:
+	if not s.buildings.any(func(b): return b.kind=="watchtower"): return {}
+	var day:=int(s.day)
+	while day<=30 and not root._has_defense_wave_for_day(day): day+=1
+	if day>30: return {}
+	var waves:=preload("res://scripts/combat/WaveManager.gd").new()
+	var modifiers: Dictionary=root.combat_scene._precombat_defense_modifiers(false) if day==GameState.day else {}
+	waves.setup(day,root._active_wave_catalog(day),modifiers,GameState.Difficulty.scales(GameState.difficulty,day))
+	var groups: Array=root.combat_scene._precombat_enemy_groups(waves.schedule,[])
+	for group in groups:
+		group["min_hp"]=2147483647; group["max_hp"]=0; group["min_atk"]=2147483647; group["max_atk"]=0
+		for entry in waves.schedule:
+			if str(entry.enemy_id)!=str(group.enemy_id): continue
+			var effective: Dictionary=entry.duplicate(true)
+			effective.merge(entry.get("grade_routes",{}).get(str(s.grade),{}),true)
+			var stats: Dictionary=root.combat_scene._scaled_enemy_stats(str(group.enemy_id),effective)
+			group.min_hp=mini(group.min_hp,int(stats.max_hp)); group.max_hp=maxi(group.max_hp,int(stats.max_hp))
+			group.min_atk=mini(group.min_atk,int(stats.atk)); group.max_atk=maxi(group.max_atk,int(stats.atk))
+			group.target_room_id=str(effective.get("target_room_id",stats.get("goal_type","throne")))
+	return {"day":day,"count":waves.schedule.size(),"groups":groups}
+
+static func daily_description(kind: String) -> String:
+	match kind:
+		"barracks": return text("daily_barracks")
+		"recovery_nest": return text("daily_nest") % int(catalog.daily.nest_bond)
+		"bait_treasure": return text("daily_decoy") % int(catalog.daily.decoy_gold)
+		"watchtower": return text("forecast")
+	return ""
+
 static func enemy_route_cells(s: Dictionary) -> Dictionary:
 	# Preview reference routes only. Never changes the battle's roads or AI.
 	var grid:=AStarGrid2D.new()

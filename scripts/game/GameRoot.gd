@@ -9721,6 +9721,7 @@ func _confirm_management_only_day() -> void:
 			return
 		_set_update4_council_day_state(completed.get("state", {}))
 	last_growth_summary.clear()
+	last_growth_summary=_settle_management_facilities()
 	result_growth_reviewed = true
 	result_growth_choice_monster_id = ""
 	result_growth_choice_applied = false
@@ -9732,7 +9733,7 @@ func _confirm_management_only_day() -> void:
 		"management_only": true,
 		"rewards": {},
 		"lines": lines,
-		"growth": [],
+		"growth": last_growth_summary.duplicate(true),
 		"metrics": {
 			"management_only": true,
 			"day": GameState.day,
@@ -9741,6 +9742,22 @@ func _confirm_management_only_day() -> void:
 	}
 	_log("DAY %d 최종 준비를 확정했습니다. 전투 없이 결산으로 이동합니다." % GameState.day)
 	_set_screen(Constants.SCREEN_RESULT)
+
+func _settle_management_facilities() -> Array:
+	var grade=preload("res://scripts/map_builder/ApprovedGradeProgression.gd")
+	if not grade.enabled(): return []
+	var session: Dictionary=grade.load_session(self)
+	var reward:=preload("res://scripts/systems/FacilityGrowth.gd").claim_daily(session.layout,session.defenders,preload("res://scripts/map_builder/ApprovedMonsterPlacement.gd").roster(self))
+	if reward.is_empty(): return []
+	var rows: Array=[]
+	for id in reward.nest_ids:
+		var gain:=_grant_monster_bond(str(id),int(preload("res://scripts/systems/FacilityGrowth.gd").catalog.daily.nest_bond))
+		if gain.is_empty(): continue
+		rows.append({"monster_id":id,"bond_before":gain.before,"bond_after":gain.after,"bond_gain":gain.gain,"unlocked_memory_id":gain.unlocked_memory_id,"new_memory_ids":gain.unlocked_memory_ids})
+	GameState.add_rewards({"gold":int(reward.gold)})
+	session.layout.resources.gold=GameState.gold
+	grade.stash(self,session.layout,session.defenders)
+	return rows
 
 
 func _campaign_final_declaration_required() -> bool:
@@ -13688,6 +13705,8 @@ func _apply_battle_shared_exp() -> void:
 		if not _monster_available_for_defense(str(id)):
 			continue
 		var rate := float(reward.deployed if _battle_monster_was_deployed(str(id)) else reward.reserve)
+		if _battle_monster_was_deployed(str(id)) and combat_scene.has_method("facility_experience_multiplier"):
+			rate*=float(combat_scene.facility_experience_multiplier(str(id)))
 		var amount := roundi(snappedf(budget * rate, 0.000001))
 		var bonus := roundi(snappedf(budget * float(reward.mvp_bonus), 0.000001)) if str(id) == battle_mvp_id else 0
 		monster_roster[id]["exp"] = int(monster_roster[id].get("exp", 0)) + amount + bonus
@@ -13768,6 +13787,7 @@ func _capture_battle_growth_start() -> void:
 func _commit_or_rollback_battle_progress(win: bool) -> Array:
 	if win:
 		_apply_battle_shared_exp()
+		if combat_scene.has_method("settle_facility_day"): combat_scene.settle_facility_day()
 		var summary := _finalize_battle_growth(true)
 		var rolo_before: Dictionary=monster_roster.get(KOBOLD_SCOUT_ID,{}).duplicate(true)
 		var rolo_growth := _grant_rolo_activity_exp("support", str(GameState.day))
@@ -13874,6 +13894,7 @@ func _finalize_battle_growth(win: bool = false) -> Array:
 		var contribution: Dictionary = battle_contribution_stats.get(monster_id, {})
 		var bond_before := int(start.get("bond", roster.get("bond", 0)))
 		var bond_gain: int = (3 if win else 1) + mini(3, int(int(contribution.get("activity_exp", 0)) / 2))
+		if win and combat_scene.has_method("facility_bond_bonus"): bond_gain+=int(combat_scene.facility_bond_bonus(str(monster_id)))
 		if int(contribution.get("finishing_blows", 0)) > 0:
 			bond_gain += 1
 		var bond_result := _grant_monster_bond(str(monster_id), bond_gain)

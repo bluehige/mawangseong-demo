@@ -34,6 +34,7 @@ static func advance(game: Node, source: Dictionary, defenders: Dictionary, day: 
 	var changes: Array = []
 	if grade!=str(source.get("grade","E")):
 		next = Buildings.initial(game,grade)
+		next["facility_daily"]=source.get("facility_daily",{}).duplicate(true)
 		next["specializations"] = source.get("specializations",{}).duplicate(true)
 		next.resources = source.resources.duplicate(true); next.serial = source.serial
 		# Preserve fixed facility identity, upgrades and capacity at the new sockets.

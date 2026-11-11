@@ -439,7 +439,7 @@ static func snapshot(s: Dictionary) -> Dictionary:
 		var row: Dictionary = b.duplicate(true)
 		row.rect = [b.rect.position.x,b.rect.position.y,b.rect.size.x,b.rect.size.y]
 		rows.append(row)
-	return {"specializations":s.get("specializations",{}).duplicate(true),"food_state":s.get("food_state",{}).duplicate(true),"schema":"v130r_step2_placement_1","grade":s.get("grade","E"),"buildings":rows,"traps":s.traps,"resources":s.resources,"stage":s.stage,"day":s.day,"serial":s.serial}
+	return {"facility_daily":s.get("facility_daily",{}).duplicate(true),"specializations":s.get("specializations",{}).duplicate(true),"food_state":s.get("food_state",{}).duplicate(true),"schema":"v130r_step2_placement_1","grade":s.get("grade","E"),"buildings":rows,"traps":s.traps,"resources":s.resources,"stage":s.stage,"day":s.day,"serial":s.serial}
 
 static func restore(data: Variant, baseline: Dictionary) -> Dictionary:
 	# Legacy v5/v6 or a campaign JSON has no branch extension: safe baseline.
@@ -447,6 +447,13 @@ static func restore(data: Variant, baseline: Dictionary) -> Dictionary:
 	if str(data.get("grade","E"))!=str(baseline.get("grade","E")): return {"ok":false,"errors":[LanguageSettings.text("map.layout_grade_mismatch")]}
 	var s := baseline.duplicate(true)
 	s.serial=int(data.get("serial",baseline.serial))
+	s["facility_daily"]={}
+	if data.get("facility_daily") is Dictionary:
+		var days: Array=[]
+		if data.facility_daily.get("days") is Array:
+			for day in data.facility_daily.days:
+				if (day is int or day is float) and int(day)>=1 and int(day)<=30 and int(day) not in days: days.append(int(day))
+		s.facility_daily={"days":days}
 	s["specializations"] = preload("res://scripts/systems/SpecializationEffects.gd").valid_choices(data.get("specializations",{}))
 	if not data.get("buildings") is Array: return {"ok":false,"errors":[LanguageSettings.text("map.invalid_saved_layout_format")]}
 	s.buildings = []
