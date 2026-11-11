@@ -40,8 +40,7 @@ static func initial(game: Node, grade: String = "E") -> Dictionary:
 		if grade in ["D","C"] and not b.fixed: cap += 2 if grade=="D" else 3
 		if b.id=="throne": cap = 4
 		if b.id=="vault": cap = 2
-		var paid: Dictionary = state.catalog.get(kind,{}).get("cost",{}).duplicate()
-		var row := {"id":b.id,"kind":kind,"rect":Rect2i(r[0],r[1],r[2],r[3]),"fixed":b.fixed,"capacity":cap,"aura":float(state.catalog.get(kind,{}).get("aura",0.0)),"level":1,"preferred":b.door,"paid":paid}
+		var row := {"id":b.id,"kind":kind,"rect":Rect2i(r[0],r[1],r[2],r[3]),"fixed":b.fixed,"capacity":cap,"aura":float(state.catalog.get(kind,{}).get("aura",0.0)),"level":1,"preferred":b.door,"paid":{},"payment_recorded":true,"free_initial":true}
 		if grade in ["D","C"]:
 			row["capacity_bonus"] = 0 if b.fixed else 2 if grade=="D" else 3
 			row["plan_site_id"] = b.id
@@ -356,7 +355,7 @@ static func preview(s: Dictionary, kind: String, origin: Vector2i, moving: Strin
 		candidate.serial += 1
 		var capacity: int = int(rule.capacity)+int(stage_rule(s).get("facility_capacity_bonus",0))
 		var prefix := "_owned_" if s.get("grade","") in ["D","C"] else "_"
-		candidate.buildings.append({"id":kind+prefix+str(candidate.serial),"kind":kind,"rect":Rect2i(origin,rule.size),"fixed":false,"capacity":capacity,"aura":rule.aura,"level":1,"preferred":"S","paid":rule.cost.duplicate()})
+		candidate.buildings.append({"id":kind+prefix+str(candidate.serial),"kind":kind,"rect":Rect2i(origin,rule.size),"fixed":false,"capacity":capacity,"aura":rule.aura,"level":1,"preferred":"S","paid":rule.cost.duplicate(),"payment_recorded":true,"free_initial":false})
 		candidate.buildings[-1]["capacity_bonus"] = int(stage_rule(s).get("facility_capacity_bonus",0))
 		for site_id in s.get("plan_defense",{}):
 			var site: Dictionary = s.plan_defense[site_id]
@@ -373,11 +372,26 @@ static func construction_count(s: Dictionary) -> int:
 	return s.buildings.filter(func(row): return row.kind not in FIXED).size()
 
 static func refund(b: Dictionary, s: Dictionary) -> Dictionary:
-	# Existing game has no individual-building dismantle economy. Branch test:
-	# refund half the recorded purchase + upgrade cost, never more than paid.
 	var result := {}
-	for resource in b.paid: result[resource] = int(b.paid[resource])/2
+	var spent := effective_paid(b,s)
+	for resource in spent: result[resource] = int(spent[resource])/2
 	return result
+
+static func initial_grant(b: Dictionary, s: Dictionary) -> bool:
+	if b.has("free_initial"): return bool(b.free_initial)
+	# Initial authored IDs survive movement and castle expansion. Purchased
+	# buildings use serial IDs (or _owned_ IDs in D/C), not bare kind IDs.
+	if str(b.id)==str(b.kind): return true
+	for original in Layout.read(str(s.get("grade","E"))).buildings:
+		if str(b.id)==str(original.id) and str(b.kind)==str(original.get("kind",original.id)): return true
+	return false
+
+static func effective_paid(b: Dictionary, s: Dictionary) -> Dictionary:
+	var spent := integer_values(b.get("paid",{}))
+	if not bool(b.get("payment_recorded",false)) and initial_grant(b,s):
+		for key in s.catalog.get(b.kind,{}).get("cost",{}):
+			spent[key]=maxi(0,int(spent.get(key,0))-int(s.catalog[b.kind].cost[key]))
+	return spent
 
 static func dismantle(s: Dictionary, id: String) -> Dictionary:
 	var b := building(s,id)
@@ -400,6 +414,7 @@ static func upgrade(s: Dictionary, id: String) -> Dictionary:
 	if not can_pay(s,cost): return {"ok":false,"errors":[LanguageSettings.text("map.not_enough_resources")]}
 	var next := s.duplicate(true)
 	var row := building(next,id)
+	row.paid=effective_paid(row,next); row["free_initial"]=initial_grant(row,next); row["payment_recorded"]=true
 	row.level += 1; row.capacity = mini(8,row.capacity+1)
 	for key in cost: row.paid[key] = int(row.paid.get(key,0))+int(cost[key])
 	pay(next,cost)
@@ -436,6 +451,7 @@ static func restore(data: Variant, baseline: Dictionary) -> Dictionary:
 		row.capacity = int(b.capacity); row.level = int(b.level); row.aura = float(b.aura)
 		if row.has("capacity_bonus"): row.capacity_bonus = int(row.capacity_bonus)
 		row.paid = integer_values(b.paid)
+		row.paid=effective_paid(row,s); row["free_initial"]=initial_grant(row,s); row["payment_recorded"]=true
 		if row.kind in FIXED:
 			var original := building(baseline,row.kind)
 			if row.rect!=original.rect or not row.fixed: return {"ok":false,"errors":[LanguageSettings.text("map.fixed_facility_changed")]}
