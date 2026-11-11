@@ -574,11 +574,22 @@
     "river_frog",
     "glue_snail",
     "under_bed_shadow",
-    "candle_wisp"
+    "candle_wisp",
+    "curse_doll"
   ],
   "runtime_connection": false,
   "resume_utc": "2026-11-10T22:01:31+00:00",
   "main_local": "9201b52640f7f920853b40c6e62f734fb2c3012a",
   "origin_main_local": "d0e9436ff030ac2b3df330d0f4b9e6cdd0532b67",
-  "interrupted_before_output": 2
+  "interrupted_before_output": 2,
+  "resume_sessions": [
+    {
+      "task": "0183h",
+      "started_utc": "2026-11-11T02:53:27.359348+00:00",
+      "generation_start_count": 305,
+      "generation_limit": 150,
+      "finish_current_species_after_minutes": 330,
+      "reason": "Resume after process exit -4; preserve successful source assets"
+    }
+  ]
 }

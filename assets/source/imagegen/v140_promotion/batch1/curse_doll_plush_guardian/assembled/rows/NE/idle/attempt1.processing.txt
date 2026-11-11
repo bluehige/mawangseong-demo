@@ -1,0 +1,1 @@
+Derived: whole alpha-island ownership; grouped same-bay solid seeds for party/vehicle; ONE uniform row scale, Lanczos placement foot232, alpha1..8 cleanup. No recolor, shape filter, local background removal. See assembly-audit and exact-prompts.

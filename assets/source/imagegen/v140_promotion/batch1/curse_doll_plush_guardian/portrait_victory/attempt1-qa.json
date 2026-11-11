@@ -1,0 +1,27 @@
+{
+  "asset": "curse_doll_plush_guardian",
+  "kind": "portrait_victory",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_plush_guardian/portrait_victory/attempt1.png",
+  "sha256": "bbd9083cbfb474c40b385b7da4703052da88e201573bad59a7bb5bfd6500ebc8",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-a51e93c4-0a55-432e-bdef-1222c5a68e3a.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.19131442859722889,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/curse_doll_plush_guardian/assembled/portrait_victory-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 19953,
+    "after_resize": 1842
+  },
+  "pass_all": true
+}

@@ -1,0 +1,24 @@
+{
+  "asset": "curse_doll_plush_guardian",
+  "kind": "bible",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_plush_guardian/bible/attempt1.png",
+  "sha256": "6305d4fa89dbab8da83109a0f98759a6747d7bdc52902918c679bf3d9dbcb46e",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-845950c8-d91d-4ae5-8410-d637726f8924.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.0061073634300947265,
+  "native_alpha": true,
+  "failures": [
+    "Human bible review: drastic bear body, chest-pouch Nubi doll, heart shield/mace, shoulder patches and spool pack are correct. But a broad white sticker-like cloud surrounds every bear view. Regenerate same geometry FRONT/SE/NE with crisp nonemissive fabric edges and alpha-zero background. Pink light only tight on existing heart patch and heart tool; no whole-body white halo or washed fabric."
+  ],
+  "pass_all": false,
+  "human_review_rejection": "Human bible review: drastic bear body, chest-pouch Nubi doll, heart shield/mace, shoulder patches and spool pack are correct. But a broad white sticker-like cloud surrounds every bear view. Regenerate same geometry FRONT/SE/NE with crisp nonemissive fabric edges and alpha-zero background. Pink light only tight on existing heart patch and heart tool; no whole-body white halo or washed fabric."
+}
