@@ -10727,6 +10727,8 @@ func _commit_selected_raid() -> void:
 	var fixed_captain_id := _raid_fixed_captain_id(mission)
 	if fixed_captain_id != "":
 		expedition_members.push_front(fixed_captain_id)
+	if KOBOLD_SCOUT_ID in expedition_members:
+		_grant_rolo_activity_exp("expedition", raid_selected_mission_id)
 	for monster_id_value in expedition_members:
 		var monster_id := str(monster_id_value)
 		var bond_result := _grant_monster_bond(monster_id, 8 if monster_id == KOBOLD_SCOUT_ID else 4)
@@ -13652,6 +13654,7 @@ func _commit_or_rollback_battle_progress(win: bool) -> Array:
 	if win:
 		_apply_battle_shared_exp()
 		var summary := _finalize_battle_growth(true)
+		_grant_rolo_activity_exp("support", str(GameState.day))
 		support_mastery.settle(true)
 		for row in summary:row["support_mastery"]=support_mastery.summary(str(row.get("monster_id","")))
 		GameState.add_rewards(rewards_pending)
@@ -13679,6 +13682,39 @@ func _commit_or_rollback_battle_progress(win: bool) -> Array:
 	battle_activity_exp_applied = false
 	SignalBus.resources_changed.emit()
 	return []
+
+func _grant_rolo_activity_exp(kind: String, activity_id: String) -> Dictionary:
+	if not monster_roster.has(KOBOLD_SCOUT_ID) or kind not in ["support", "expedition"]: return {}
+	var roster: Dictionary = monster_roster[KOBOLD_SCOUT_ID]
+	if not bool(roster.get("raid_support", false)): return {}
+	var token := kind + ":" + activity_id
+	var activities: Array = roster.get("growth_activity_ids", []).duplicate()
+	if token in activities: return {}
+	var rule: Dictionary = MonsterGrowth.catalog.rolo_activity
+	var budget := maxf(0, battle_earned_shared_exp if battle_earned_shared_exp >= 0 else battle_shared_exp_budget)
+	var base := float(rule.expedition_exp) if kind == "expedition" else budget * float(rule.support_budget_ratio)
+	var ordinary := roundi(snappedf(base * GameState.Difficulty.growth(GameState.difficulty, "experience"), 0.000001))
+	var before: int = int(roster.get("level", 1))
+	roster["exp"] = int(roster.get("exp", 0)) + ordinary
+	_apply_monster_levelups(KOBOLD_SCOUT_ID)
+	var levels: Array = []
+	for id in monster_roster:
+		if id != KOBOLD_SCOUT_ID and _monster_available_for_defense(str(id)) and _battle_monster_was_deployed(str(id)):
+			levels.append(int(monster_roster[id].get("level", 1)))
+	var target := 1
+	var mean := 0.0
+	if not levels.is_empty():
+		for level in levels: mean += float(level)
+		mean /= levels.size()
+		target = maxi(1, floori(mean) - int(rule.catch_up_level_gap))
+	var catch_up := 0
+	for level in range(int(roster.level), target): catch_up += _monster_exp_to_next(level)
+	catch_up = maxi(0, catch_up - int(roster.exp)) if catch_up > 0 else 0
+	roster["exp"] = int(roster.exp) + catch_up
+	_apply_monster_levelups(KOBOLD_SCOUT_ID)
+	activities.append(token)
+	roster["growth_activity_ids"] = activities
+	return {"ordinary_exp":ordinary, "catch_up_exp":catch_up, "level_before":before, "level_after":int(roster.level), "deployed_mean":mean}
 
 func _apply_monster_levelups(monster_id: String) -> int:
 	if not monster_roster.has(monster_id):

@@ -45,6 +45,8 @@ static func optional_defaults(roster: Dictionary) -> void:
 		roster["personal_record"] = {} # No invented historical records.
 	if not roster.has("selected_traits"):
 		roster["selected_traits"] = []
+	if not roster.has("growth_activity_ids"):
+		roster["growth_activity_ids"] = []
 
 static func validate_optional(roster: Dictionary) -> String:
 	if not (roster.get("nickname", "") is String):
@@ -57,4 +59,7 @@ static func validate_optional(roster: Dictionary) -> String:
 	for trait_id in traits:
 		if not (trait_id is String):
 			return "Invalid monster trait ID"
+	if not (roster.get("growth_activity_ids", []) is Array): return "Invalid growth activity IDs"
+	for activity_id in roster.get("growth_activity_ids", []):
+		if not (activity_id is String): return "Invalid growth activity ID"
 	return ""

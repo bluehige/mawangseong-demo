@@ -1,5 +1,10 @@
 {
   "schema_version": 1,
+  "rolo_activity": {
+    "expedition_exp": 60,
+    "support_budget_ratio": 1.0,
+    "catch_up_level_gap": 1
+  },
   "types": {
     "shield": {
       "max_hp": 26,
