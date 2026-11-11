@@ -12938,7 +12938,7 @@ func _scaled_monster_stats(monster_id: String, preview_level: int = -1) -> Dicti
 	var stats = DataRegistry.monster(monster_id).duplicate(true)
 	var roster: Dictionary = monster_roster[monster_id]
 	var level = preview_level if preview_level > 0 else int(roster["level"])
-	stats = MonsterGrowth.stats_at_level(monster_id, stats, level)
+	stats = MonsterGrowth.stats_at_level(monster_id, stats, level, roster.get("selected_traits", []))
 	_apply_specialization_stats(monster_id, stats)
 	_apply_promotion_stats(monster_id, stats)
 	_apply_growth_preparation_stats(monster_id, stats)
@@ -13394,6 +13394,13 @@ func _combat_skill_float(monster_id: String, skill_id: String, key: String, fall
 	if not promotion_upgrade.is_empty():
 		value += float(promotion_upgrade.get(key, 0.0))
 	return value
+
+func _monster_trait_effects(monster_id: String) -> Dictionary:
+	var roster: Dictionary = monster_roster.get(monster_id, {})
+	return MonsterGrowth.Traits.effects(monster_id, int(roster.get("level", 1)), roster.get("selected_traits", []))
+
+func _support_duration_multiplier(monster_id: String) -> float:
+	return _support_skill_multiplier(monster_id) * float(_monster_trait_effects(monster_id).get("skill_duration_multiplier", 1.0))
 
 func _support_skill_multiplier(monster_id: String) -> float:
 	return MonsterGrowth.skill_multiplier(monster_id, int(monster_roster.get(monster_id, {}).get("level", 1)))

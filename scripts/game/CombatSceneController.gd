@@ -5792,7 +5792,7 @@ func _mark_action_target(attacker: Node, target: Node) -> void:
 	if attacker.has_method("mark_action_target"):
 		attacker.mark_action_target(target)
 
-func _record_damage_contribution(attacker: Node, target: Node, incoming_damage: int, dealt_damage: int, hp_before: int, attacker_unit_id: String = "", heart_attack_token: String = "") -> void:
+func _record_damage_contribution(attacker: Node, target: Node, incoming_damage: int, dealt_damage: int, hp_before: int, attacker_unit_id: String = "", heart_attack_token: String = "", trait_secondary: bool = false) -> void:
 	if target == null or not is_instance_valid(target) or not root.has_method("_record_monster_contribution"):
 		return
 	preload("res://scripts/achievements/AchievementGameplay.gd").damage(self,attacker,target,hp_before,incoming_damage,dealt_damage,attacker_unit_id)
@@ -5808,6 +5808,20 @@ func _record_damage_contribution(attacker: Node, target: Node, incoming_damage: 
 		attacker_is_monster = true
 	if attacker_is_monster and target.faction == Constants.FACTION_ENEMY:
 		root._record_monster_contribution(resolved_attacker_id, "damage_dealt", actual_hp_loss)
+		if not trait_secondary and is_instance_valid(attacker) and actual_hp_loss > 0:
+			var target_id := target.get_instance_id()
+			var hits := int(attacker.get_meta("trait_focus_hits", 0)) + 1 if int(attacker.get_meta("trait_focus_target", 0)) == target_id else 1
+			attacker.set_meta("trait_focus_target", target_id)
+			attacker.set_meta("trait_focus_hits", hits)
+			var splash := roundi(actual_hp_loss * float(attacker.trait_effects.get("splash_ratio", 0)))
+			if splash > 0:
+				for other in root.enemy_units.duplicate():
+					if not is_instance_valid(other) or other == target or not other.is_alive(): continue
+					if str(other.get_meta("runtime_floor_id", "1F")) != str(target.get_meta("runtime_floor_id", "1F")): continue
+					if other.global_position.distance_to(target.global_position) > float(attacker.trait_effects.get("splash_radius", 0)): continue
+					var before: int = other.hp
+					var dealt: int = other.receive_damage(splash)
+					_record_damage_contribution(attacker, other, splash, dealt, before, "", "", true)
 		if heart_attack_token != "" and actual_hp_loss > 0 and root.has_method("_record_update3_dream_charge"):
 			root._record_update3_dream_charge("skill_hit", heart_attack_token)
 		if root.has_method("_record_update3_hungry_damage"):
@@ -5822,6 +5836,12 @@ func _record_damage_contribution(attacker: Node, target: Node, incoming_damage: 
 			if root.has_method("_record_update3_hungry_finish"):
 				root._record_update3_hungry_finish(target)
 	elif attacker_is_enemy and target.faction == Constants.FACTION_MONSTER:
+		if not trait_secondary and is_instance_valid(attacker) and attacker.is_alive():
+			var reflected := roundi(actual_hp_loss * float(target.trait_effects.get("reflect_ratio", 0)))
+			if reflected > 0:
+				var before: int = attacker.hp
+				var dealt: int = attacker.receive_damage(reflected)
+				_record_damage_contribution(target, attacker, reflected, dealt, before, "", "", true)
 		var prevented_damage = max(0, incoming_damage - dealt_damage)
 		var pressure_handled = mini(incoming_damage, actual_hp_loss + prevented_damage)
 		root._record_monster_contribution(str(target.unit_id), "damage_absorbed", pressure_handled)
@@ -6536,7 +6556,7 @@ func _commit_prepared_skill(intent: Dictionary) -> bool:
 		prepared_zone_targets = prepared_zone_targets.filter(func(unit): return is_instance_valid(unit) and unit.is_alive() and not unit.is_queued_for_deletion())
 		if prepared_zone_targets.is_empty(): return false
 	var skill_id: String = intent.skill_id
-	var skill: Dictionary = root.MonsterGrowth.skill_data(intent.skill, root._support_skill_multiplier(str(caster.unit_id)))
+	var skill: Dictionary = root.MonsterGrowth.skill_data(intent.skill, root._support_skill_multiplier(str(caster.unit_id)), root._monster_trait_effects(str(caster.unit_id)))
 	var cost: int = intent.cost
 	GameState.mana -= cost
 	SignalBus.resources_changed.emit()
@@ -6667,7 +6687,7 @@ func _commit_prepared_skill(intent: Dictionary) -> bool:
 			var affected = 0
 			for enemy in root.enemy_units:
 				if enemy.is_alive() and caster.global_position.distance_to(enemy.global_position) <= _combat_skill_float(caster.unit_id,skill_id,"radius",260.0):
-					enemy.apply_slow(3.0 * root._support_skill_multiplier(caster.unit_id), _combat_skill_float(caster.unit_id,skill_id,"slow_factor",0.62))
+					enemy.apply_slow(3.0 * root._support_duration_multiplier(caster.unit_id), _combat_skill_float(caster.unit_id,skill_id,"slow_factor",0.62))
 					enemy.mark_threat(caster)
 					spawn_effect_burst("guard", enemy.global_position, Vector2(0, -18), Vector2(0.85, 0.75), 9.0)
 					affected += 1
@@ -6748,7 +6768,7 @@ func _commit_prepared_skill(intent: Dictionary) -> bool:
 				for ally in root.monster_units:
 					var in_range: bool = ally.current_room==caster.current_room or (_combat_skill_float(caster.unit_id,skill_id,"radius",0)>0 and ally.position.distance_to(caster.position)<=radius)
 					if is_instance_valid(ally) and ally.is_alive() and in_range:
-						ally.activate_guard(7.0 * root._support_skill_multiplier(caster.unit_id),2); guarded += 1
+						ally.activate_guard(7.0 * root._support_duration_multiplier(caster.unit_id),2); guarded += 1
 			caster.play_skill()
 			if guarded>0 and root.has_method("_record_update3_duo_link_action"):
 				root._record_update3_duo_link_action("mon_contract_dudum","buffed_ally",guarded,"war_rhythm:%d:%d" % [caster.get_instance_id(),Time.get_ticks_usec()])
@@ -6795,7 +6815,7 @@ func _commit_prepared_skill(intent: Dictionary) -> bool:
 			for enemy in root.enemy_units:
 				if is_instance_valid(enemy) and enemy.is_alive() and caster.global_position.distance_to(enemy.global_position) <= 250.0:
 					enemy.apply_slow(3.0, 0.66)
-					enemy.apply_taunt(caster, (5.0+_combat_skill_float(caster.unit_id,skill_id,"duration_bonus",0)) * root._support_skill_multiplier(caster.unit_id))
+					enemy.apply_taunt(caster, (5.0+_combat_skill_float(caster.unit_id,skill_id,"duration_bonus",0)) * root._support_duration_multiplier(caster.unit_id))
 					lured += 1
 			caster.play_skill()
 			if lured > 0 and root.has_method("_record_update3_duo_link_action"):

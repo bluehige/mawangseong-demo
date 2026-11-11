@@ -58,7 +58,7 @@ func cast(unit,plan:Dictionary)->void:
 		count+=1
 		var hidden:bool=combat.native_objectives.concealed(enemy) and not revealed(enemy) and not combat.native_objectives.watch_revealed(enemy)
 		var id:int=enemy.get_instance_id();var entry:Dictionary=warnings.get(id,{"unit":enemy,"sources":{}})
-		entry.sources[unit.get_instance_id()]=clock()+float(DataRegistry.skill("echo_alarm").get("duration",8))*combat.root._support_skill_multiplier(str(unit.unit_id));warnings[id]=entry
+		entry.sources[unit.get_instance_id()]=clock()+float(DataRegistry.skill("echo_alarm").get("duration",8))*combat.root._support_duration_multiplier(str(unit.unit_id));warnings[id]=entry
 		if hidden:revealed_count+=1
 		var channel:int=combat.native_objectives.channel_generation(enemy)
 		if channel>=0 and channel==int(plan.get("channel_ids",{}).get(enemy.get_instance_id(),-1)):

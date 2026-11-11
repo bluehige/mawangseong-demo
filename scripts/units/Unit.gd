@@ -117,6 +117,8 @@ var shield_timer: float = 0.0
 var damage_reduction: float = 0.0
 var royal_jelly_timer: float = 0.0
 var night_relay_buffs: Dictionary = {}
+const GrowthTraits = preload("res://scripts/systems/monsters/MonsterTraits.gd")
+var trait_effects: Dictionary = {}
 var support_effect_multiplier := 1.0
 var outgoing_healing_multiplier := 1.0
 var mori_barrier:=0
@@ -250,6 +252,7 @@ func setup(source_id: String, stats: Dictionary, unit_faction: String, room_id: 
 	intrinsic_move_multiplier = clampf(float(stats.get("move_speed_multiplier", 1.0)), 0.0, 2.0)
 	attack_range = float(stats.get("attack_range", 48))
 	attack_interval = float(stats.get("attack_interval", 1.0))
+	trait_effects = stats.get("trait_effects", {}).duplicate(true)
 	support_effect_multiplier = float(stats.get("support_effect_multiplier",1.0))
 	outgoing_healing_multiplier = float(stats.get("outgoing_healing_multiplier",1.0))
 	crown_base_body=Dictionary(stats.get("crown_base_body",{})).duplicate(true)
@@ -408,7 +411,7 @@ func _physics_process(delta: float) -> void:
 		target = null
 		target_focus_timer = 0.0
 	for key in skill_cooldowns.keys():
-		skill_cooldowns[key] = max(0.0, float(skill_cooldowns[key]) - delta * soft_counter_skill_recovery_multiplier * heart_skill_recovery_multiplier)
+		skill_cooldowns[key] = max(0.0, float(skill_cooldowns[key]) - delta * soft_counter_skill_recovery_multiplier * heart_skill_recovery_multiplier * float(trait_effects.get("cooldown_recovery_multiplier", 1)))
 	_update_soft_counter_effects(delta)
 	if slow_timer > 0.0:
 		slow_timer -= delta
@@ -543,6 +546,12 @@ func _native_incoming_factor()->float:
 	var game_root=_game_root()
 	return game_root.combat_scene.native_objectives.incoming_factor(self) if game_root!=null else 1.0
 
+func _trait_incoming_factor() -> float:
+	var value := GrowthTraits.aura(self, "ally_damage_multiplier", 1.0)
+	if float(hp) / maxf(1, max_hp) <= float(trait_effects.get("low_hp_threshold", -1)):
+		value *= float(trait_effects.get("low_hp_damage_multiplier", 1))
+	return value
+
 func receive_damage(amount: int) -> int:
 	_sync_crown_body()
 	# A cancelled or rounded-to-zero hit must not consume HP or barriers.
@@ -570,7 +579,7 @@ func receive_damage(amount: int) -> int:
 		status_reduction = maxf(status_reduction, home_guard_damage_reduction)
 	if royal_jelly_timer > 0.0:
 		status_reduction = maxf(status_reduction, royal_jelly_damage_reduction)
-	var final_amount = max(1, int(round(float(amount) * (1.0 - damage_reduction) * (1.0 - clampf(status_reduction, 0.0, 0.8)) * soft_counter_damage_taken_multiplier * boss_damage_taken_multiplier * duo_damage_taken_multiplier * _native_incoming_factor())))
+	var final_amount = max(1, int(round(float(amount) * (1.0 - damage_reduction) * (1.0 - clampf(status_reduction, 0.0, 0.8)) * soft_counter_damage_taken_multiplier * boss_damage_taken_multiplier * duo_damage_taken_multiplier * _native_incoming_factor() * _trait_incoming_factor())))
 	if patch_plate_barrier > 0 and patch_plate_barrier_timer > 0.0:
 		var patch_blocked := mini(patch_plate_barrier, final_amount)
 		patch_plate_barrier -= patch_blocked
@@ -650,7 +659,7 @@ func receive_magic_damage(amount: int) -> int:
 
 func outgoing_heal_amount(amount: int, crown_enabled:bool=true) -> int:
 	_sync_crown_body()
-	var multiplier:float=(outgoing_healing_multiplier if crown_enabled else 1.0) * support_effect_multiplier
+	var multiplier:float=(outgoing_healing_multiplier if crown_enabled else 1.0) * support_effect_multiplier * float(trait_effects.get("healing_multiplier", 1.0))
 	if mori_healing_penalty_timer>0.0:multiplier*=mori_healing_penalty_multiplier
 	return maxi(0,roundi(float(amount)*multiplier))
 
@@ -1085,7 +1094,7 @@ func _hostile_status_duration(seconds: float) -> float:
 	if not crown_courier_sources.is_empty():
 		var game_root=_game_root()
 		if game_root!=null:courier=game_root.combat_scene.crown_mobility.resistance_factor(self)
-	return maxf(0.0, seconds) * relic_aura_status_multiplier * consecrated_status_multiplier / resistance * courier
+	return maxf(0.0, seconds) * relic_aura_status_multiplier * consecrated_status_multiplier / resistance * courier * float(trait_effects.get("hostile_duration_multiplier", 1.0))
 
 func _current_crown_body_active()->bool:
 	if crown_body_descriptor.is_empty() or faction!=Constants.FACTION_MONSTER:return false
@@ -1139,7 +1148,7 @@ func effective_def() -> int:
 	if crown_forge_bonus>0:
 		var game_root=_game_root()
 		if game_root!=null:forge=game_root.combat_scene.crown_facilities.forge_bonus(self)
-	var value:int=maxi(0, def + guard_bonus + heart_def_bonus + forge + _crown_anchor_bonus() - armor_break_amount - acid_def_penalty - _crown_ember_def_penalty())
+	var value:int=maxi(0, def + roundi(GrowthTraits.aura(self, "ally_def_bonus", 0)) + guard_bonus + heart_def_bonus + forge + _crown_anchor_bonus() - armor_break_amount - acid_def_penalty - _crown_ember_def_penalty())
 	var game_root=_game_root()
 	return roundi(value*game_root.combat_scene.crown_command.defense_factor(self)*game_root.combat_scene.native_objectives.defense_factor(self)) if game_root!=null else value
 
