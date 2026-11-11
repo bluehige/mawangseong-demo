@@ -238,5 +238,8 @@
     "mimic_porter"
   ],
   "runtime_connection": false,
-  "instruction_start_utc": "2026-11-11T03:51:46+00:00"
+  "instruction_start_utc": "2026-11-11T03:51:46+00:00",
+  "status": "success",
+  "finished_utc": "2026-11-11T05:54:09.621304+00:00",
+  "generation_count": 149
 }
