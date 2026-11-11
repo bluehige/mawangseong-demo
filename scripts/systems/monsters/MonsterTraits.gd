@@ -51,7 +51,10 @@ static func damage_multiplier(attacker: Node, target: Node) -> float:
 	var multiplier := 1.0
 	if int(attacker.get_meta("trait_focus_target", 0)) == target.get_instance_id() and int(attacker.get_meta("trait_focus_hits", 0)) >= int(e.get("focus_hits", 999999)):
 		multiplier *= float(e.get("focus_multiplier", 1))
-	if bool(DataRegistry.enemies.get(str(target.unit_id), {}).get("boss", false)):
+	# Legacy named bosses predate the explicit boss flag (same native skill rule).
+	var enemy_id := str(target.unit_id)
+	var enemy: Dictionary = DataRegistry.enemies.get(enemy_id, {})
+	if bool(enemy.get("boss", false)) or "boss" in enemy.get("role_tags", []) or enemy_id in ["trainee_hero", "official_hero_leon", "selen_trainee_paladin", "official_paladin_selen", "guild_commissioner_roman"]:
 		multiplier *= float(e.get("boss_multiplier", 1))
 	if float(target.hp) / maxf(1, target.max_hp) <= float(e.get("execute_threshold", -1)):
 		multiplier *= float(e.get("execute_multiplier", 1))

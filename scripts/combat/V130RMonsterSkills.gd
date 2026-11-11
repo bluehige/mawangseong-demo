@@ -292,7 +292,9 @@ func damage_amount(caster: Node, victim: Node, multiplier: float) -> int:
 func _peekaboo_contact(caster: Node, victim: Node, amount: int, affected: Array, seconds: float) -> void:
 	if not battle.running or not is_instance_valid(caster) or not is_instance_valid(victim) or not caster.is_alive() or not victim.is_alive(): return
 	victim.incoming_source = caster
+	var hp_before: int=victim.hp
 	var lost: int = victim.receive_damage(amount)
+	battle._apply_growth_trait_contact(caster,victim,maxi(0,hp_before-int(victim.hp)))
 	battle._apply_combat_hit_feedback(caster,victim,lost,false,"melee")
 	for opponent in affected:
 		if not is_instance_valid(opponent): continue
@@ -304,6 +306,8 @@ func _peekaboo_contact(caster: Node, victim: Node, amount: int, affected: Array,
 func deal(caster: Node, victim: Node, multiplier: float, magic: bool = false) -> int:
 	var amount := damage_amount(caster,victim,multiplier)
 	victim.incoming_source = caster
+	var hp_before: int=victim.hp
 	var lost: int = victim.receive_magic_damage(amount) if magic else victim.receive_damage(amount)
+	battle._apply_growth_trait_contact(caster,victim,maxi(0,hp_before-int(victim.hp)))
 	battle._apply_combat_hit_feedback(caster,victim,lost,false,"skill_melee")
 	return lost

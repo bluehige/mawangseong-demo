@@ -15,10 +15,33 @@ func run()->void:
 	await branches_and_live_fire()
 	await menu_travel()
 	await defined_crowns()
+	await growth_traits()
 	var file:=FileAccess.open("res://tmp/basic_support_recovery/results.json",FileAccess.WRITE)
 	file.store_string(JSON.stringify(proof,"\t"))
 	print("BASIC_SUPPORT_RECOVERY_TEST: %s (%d/%d)"%["PASS" if failures.is_empty() else "FAIL",checks-failures.size(),failures.size()])
 	get_tree().quit(0 if failures.is_empty() else 1)
+
+func growth_traits() -> void:
+	# Actual prepare/contact pipeline, not just the standalone growth calculator.
+	await fixture("spider_tailor","off")
+	game.monster_roster.spider_tailor.level=3
+	game.monster_roster.spider_tailor.selected_traits=["support_duration"]
+	expect(await cast(0,false,"trait_thread"),"trait thread real skill accepted")
+	expect(is_equal_approx(float(game.combat_scene.single_floor_support.thread.state.thread.slow_seconds),4.8),"trait duration reaches real installed thread")
+	expect(caster.skill_cooldowns.stitch_stairway==11,"duration does not change cooldown")
+	game.queue_free(); await settle()
+	await fixture("spore_healer","off")
+	game.monster_roster.spore_healer.level=5
+	game.monster_roster.spore_healer.selected_traits=["support_heal","support_emergency"]
+	var stats: Dictionary=game._scaled_monster_stats("spore_healer")
+	caster.support_effect_multiplier=stats.support_effect_multiplier
+	caster.trait_effects=stats.trait_effects
+	ally.hp=1
+	var before: int=ally.hp
+	var expected: int=mini(ally.max_hp-before,roundi(roundi(46*1.12*1.15)*1.25))
+	expect(await cast(0,false,"trait_mend"),"trait heal real skill accepted")
+	expect(ally.hp-before==expected,"trait healing and emergency bonus reach actual spore mend contact")
+	game.queue_free(); await settle()
 
 func fixture(species:String,policy:String)->void:
 	await setup_case(species,policy)

@@ -5808,20 +5808,6 @@ func _record_damage_contribution(attacker: Node, target: Node, incoming_damage: 
 		attacker_is_monster = true
 	if attacker_is_monster and target.faction == Constants.FACTION_ENEMY:
 		root._record_monster_contribution(resolved_attacker_id, "damage_dealt", actual_hp_loss)
-		if not trait_secondary and is_instance_valid(attacker) and actual_hp_loss > 0:
-			var target_id := target.get_instance_id()
-			var hits := int(attacker.get_meta("trait_focus_hits", 0)) + 1 if int(attacker.get_meta("trait_focus_target", 0)) == target_id else 1
-			attacker.set_meta("trait_focus_target", target_id)
-			attacker.set_meta("trait_focus_hits", hits)
-			var splash := roundi(actual_hp_loss * float(attacker.trait_effects.get("splash_ratio", 0)))
-			if splash > 0:
-				for other in root.enemy_units.duplicate():
-					if not is_instance_valid(other) or other == target or not other.is_alive(): continue
-					if str(other.get_meta("runtime_floor_id", "1F")) != str(target.get_meta("runtime_floor_id", "1F")): continue
-					if other.global_position.distance_to(target.global_position) > float(attacker.trait_effects.get("splash_radius", 0)): continue
-					var before: int = other.hp
-					var dealt: int = other.receive_damage(splash)
-					_record_damage_contribution(attacker, other, splash, dealt, before, "", "", true)
 		if heart_attack_token != "" and actual_hp_loss > 0 and root.has_method("_record_update3_dream_charge"):
 			root._record_update3_dream_charge("skill_hit", heart_attack_token)
 		if root.has_method("_record_update3_hungry_damage"):
@@ -5836,12 +5822,6 @@ func _record_damage_contribution(attacker: Node, target: Node, incoming_damage: 
 			if root.has_method("_record_update3_hungry_finish"):
 				root._record_update3_hungry_finish(target)
 	elif attacker_is_enemy and target.faction == Constants.FACTION_MONSTER:
-		if not trait_secondary and is_instance_valid(attacker) and attacker.is_alive():
-			var reflected := roundi(actual_hp_loss * float(target.trait_effects.get("reflect_ratio", 0)))
-			if reflected > 0:
-				var before: int = attacker.hp
-				var dealt: int = attacker.receive_damage(reflected)
-				_record_damage_contribution(target, attacker, reflected, dealt, before, "", "", true)
 		var prevented_damage = max(0, incoming_damage - dealt_damage)
 		var pressure_handled = mini(incoming_damage, actual_hp_loss + prevented_damage)
 		root._record_monster_contribution(str(target.unit_id), "damage_absorbed", pressure_handled)
@@ -5852,6 +5832,34 @@ func _record_damage_contribution(attacker: Node, target: Node, incoming_damage: 
 			root._record_update3_duo_link_action(target_instance_id, "damage_absorbed", pressure_handled, "damage:%s:%d" % [str(target.get_instance_id()), Time.get_ticks_usec()])
 			if target_instance_id == "mon_core_pudding":
 				root._record_update3_duo_link_action(target_instance_id, "guard_or_block", 1, "pudding_block:%s:%d" % [str(target.get_instance_id()), Time.get_ticks_usec()])
+
+	if not trait_secondary: _apply_growth_trait_contact(attacker,target,actual_hp_loss)
+
+func _growth_trait_damage(source: Node, target: Node, damage: int) -> int:
+	return roundi(damage * root.MonsterGrowth.Traits.damage_multiplier(source,target))
+
+func _apply_growth_trait_contact(attacker: Node, target: Node, actual_hp_loss: int) -> void:
+	if not is_instance_valid(attacker) or not is_instance_valid(target) or actual_hp_loss <= 0: return
+	if attacker.faction == Constants.FACTION_MONSTER and target.faction == Constants.FACTION_ENEMY:
+		if attacker.trait_effects.has("focus_hits"):
+			var target_id := target.get_instance_id()
+			var hits := int(attacker.get_meta("trait_focus_hits",0))+1 if int(attacker.get_meta("trait_focus_target",0))==target_id else 1
+			attacker.set_meta("trait_focus_target",target_id); attacker.set_meta("trait_focus_hits",hits)
+		var splash := roundi(actual_hp_loss * float(attacker.trait_effects.get("splash_ratio",0)))
+		if splash > 0:
+			for other in root.enemy_units.duplicate():
+				if not is_instance_valid(other) or other==target or not other.is_alive(): continue
+				if str(other.get_meta("runtime_floor_id","1F"))!=str(target.get_meta("runtime_floor_id","1F")): continue
+				if other.global_position.distance_to(target.global_position)>float(attacker.trait_effects.get("splash_radius",0)): continue
+				var before: int=other.hp
+				var dealt: int=other.receive_damage(splash)
+				_record_damage_contribution(attacker,other,splash,dealt,before,"","",true)
+	elif attacker.faction == Constants.FACTION_ENEMY and target.faction == Constants.FACTION_MONSTER and attacker.is_alive():
+		var reflected := roundi(actual_hp_loss * float(target.trait_effects.get("reflect_ratio",0)))
+		if reflected > 0:
+			var before: int=attacker.hp
+			var dealt: int=attacker.receive_damage(reflected)
+			_record_damage_contribution(target,attacker,reflected,dealt,before,"","",true)
 
 func _directive_attack_multiplier(attacker: Node) -> float:
 	if attacker.faction != Constants.FACTION_MONSTER:
@@ -6635,7 +6643,7 @@ func _commit_prepared_skill(intent: Dictionary) -> bool:
 			var fire_target = prepared_target
 			var imp_promotion_id := str(root.monster_roster.get(caster.unit_id, {}).get("promotion_id", ""))
 			var fire_damage = 52 + int(_combat_skill_float(caster.unit_id, skill_id, "damage_bonus", 0.0))
-			fire_damage = _apply_v122_focus_damage(caster, fire_target, fire_damage)
+			fire_damage = _apply_v122_focus_damage(caster, fire_target, _growth_trait_damage(caster,fire_target,fire_damage))
 			_mark_action_target(caster, fire_target)
 			caster.play_attack(fire_target.global_position)
 			caster.play_skill_visual(fire_target.global_position)
@@ -6657,7 +6665,7 @@ func _commit_prepared_skill(intent: Dictionary) -> bool:
 			single_floor_support.fire_hit(caster.global_position, caster.global_position, ["spike_corridor", barracks_room], flame_attack_token)
 			for enemy in prepared_zone_targets:
 				if enemy.is_alive():
-					var requested_damage := _apply_v122_focus_damage(caster, enemy, flame_damage)
+					var requested_damage := _apply_v122_focus_damage(caster, enemy, _growth_trait_damage(caster,enemy,flame_damage))
 					var hp_before = int(enemy.hp)
 					var dealt_damage = enemy.receive_magic_damage(requested_damage)
 					_record_damage_contribution(caster, enemy, requested_damage, dealt_damage, hp_before, "", flame_attack_token)
@@ -7029,7 +7037,7 @@ func _update_active_flame_zones(delta: float) -> void:
 				continue
 			var requested_damage := int(zone.get("damage", 0))
 			if is_instance_valid(source):
-				requested_damage = _apply_v122_focus_damage(source, enemy, requested_damage)
+				requested_damage = _apply_v122_focus_damage(source, enemy, _growth_trait_damage(source,enemy,requested_damage))
 			var hp_before := int(enemy.hp)
 			var dealt_damage = enemy.receive_magic_damage(requested_damage)
 			if is_instance_valid(source):

@@ -23,7 +23,7 @@ static func skill_multiplier(species: String, level: int) -> float:
 	return 1.0 + maxi(0, level - 1) * float(rule(species).get("skill_effect_per_level", 0.0))
 
 static func effect(value: float, key: String, multiplier: float, traits: Dictionary = {}) -> float:
-	if key in ["duration", "slow_duration", "root_seconds", "hold_seconds"]:
+	if key in Traits.catalog.duration_fields:
 		value *= float(traits.get("skill_duration_multiplier", 1.0))
 	if key in catalog.skill_effect_fields:
 		return value * multiplier

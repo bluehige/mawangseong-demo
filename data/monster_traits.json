@@ -2,6 +2,7 @@
   "schema_version": 1,
   "respec_gold": 60,
   "tiers": [3, 5, 8],
+  "duration_fields": ["duration", "slow_duration", "slow_seconds", "root_seconds", "hold_seconds", "normal_duration", "boss_duration", "normal_taunt_seconds", "boss_priority_seconds", "shield_duration", "regeneration_seconds", "ally_guard_seconds", "immunity_seconds"],
   "traits": [
     {"id":"shield_endure","role":"shield","level":3,"name":{"ko":"튼튼한 몸","en":"Stout body","ja":"頑丈な体"},"description":{"ko":"최대 체력 +15%","en":"Maximum HP +15%","ja":"最大HP +15%"},"effects":{"max_hp_multiplier":1.15}},
     {"id":"shield_march","role":"shield","level":3,"name":{"ko":"빠른 합류","en":"Quick arrival","ja":"素早い合流"},"description":{"ko":"이동 속도 +15%","en":"Movement speed +15%","ja":"移動速度 +15%"},"effects":{"move_speed_multiplier":1.15}},
