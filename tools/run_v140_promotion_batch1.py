@@ -8,6 +8,8 @@ import run_v140_promotion_pilot2 as p
 
 ROOT=p.ROOT;SOURCE=ROOT/'assets/source/imagegen/v140_promotion/batch1';OUT=ROOT/'tmp/v140_promotion/batch1'
 START='045f3926d5db1d7bec94edc804b418fc5152d6d2';SPECIES=['kobold_scout','rat_union','crumpled_map','river_frog','glue_snail','under_bed_shadow','candle_wisp','curse_doll','mole_digger','hollow_armor']
+TASK='0183g';BATCH_NAME='batch1';CALL_LIMIT=550;NEW_SPECIES_CUTOFF=540;HARD_LIMIT=600
+PROFILE_PATH=ROOT/'data/v140/unit_visual_profiles_batch1.draft.json';ALLOWED_ADDITIONS=set()
 dump,load,sha,font,fit=p.dump,p.load,p.sha,p.font,p.fit_paste
 def dump(path,value):
  path=Path(path);path.parent.mkdir(parents=True,exist_ok=True);pending=path.with_name(path.name+'.writing')
@@ -50,22 +52,22 @@ p.SOURCE=SOURCE;p.OUT=OUT;p.UNITS=UNITS;p.GENERATION_LIMIT=548;p.raw_concept=raw
 
 def prepare():
  SOURCE.mkdir(parents=True,exist_ok=True);OUT.mkdir(parents=True,exist_ok=True);assert (ROOT/'tmp/.gdignore').exists()
- if not (SOURCE/'manifest.json').exists():dump(SOURCE/'manifest.json',dict(task='0183g',start_sha=START,started_utc=datetime.now(timezone.utc).isoformat(),target_version='1.4.0',units=UNITS,generation_limit=550,row_retries=3,completed_species=[],runtime_connection=False))
- lines=['# 0183g — 20형태 색상·제작 기준','','첫 생성 전에 고정한 주색/보조색. 시안의 큰 형상과 종의 주조색을 유지하며 보조 의상/광원만 분리한다. 꼬깃A는청록·청동,B는남보라·연보라다.','','| 형태 | 주색 | 보조색 | 단순화 |','|---|---|---|---|']
+ if not (SOURCE/'manifest.json').exists():dump(SOURCE/'manifest.json',dict(task=TASK,start_sha=START,started_utc=datetime.now(timezone.utc).isoformat(),target_version='1.4.0',units=UNITS,generation_limit=CALL_LIMIT,row_retries=3,completed_species=[],runtime_connection=False))
+ lines=[f'# {TASK} — {len(UNITS)}형태 색상·제작 기준','','첫 생성 전에 고정한 주색/보조색. 시안의 큰 형상과 종의 주조색을 유지하며 보조 의상/광원만 분리한다.','','| 형태 | 주색 | 보조색 | 단순화 |','|---|---|---|---|']
  for a,r in UNITS.items():lines.append(f"| {r['title']} | {r['primary']} | {r['accent']} | {r['simplify']} |")
  (SOURCE/'PALETTE_PLAN.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
- if not (SOURCE/'PROGRESS.md').exists():(SOURCE/'PROGRESS.md').write_text('# 0183g 진행 기록\n\n한 종 완료마다 기록하고 영어 로컬 커밋한다. 총한도550회,540분 이후 진행 종을 마무리한다.\n\n| 종 | 생성 횟수 | 거절 후보/재생성 | 최종 미달 | 남은 종 |\n|---|---:|---:|---:|---|\n',encoding='utf-8')
+ if not (SOURCE/'PROGRESS.md').exists():(SOURCE/'PROGRESS.md').write_text(f'# {TASK} 진행 기록\n\n한 종 완료마다 기록하고 영어 로컬 커밋한다. 총한도{CALL_LIMIT}회,{NEW_SPECIES_CUTOFF}분 이후 진행 종을 마무리한다.\n\n| 종 | 생성 횟수 | 거절 후보/재생성 | 최종 미달 | 남은 종 |\n|---|---:|---:|---:|---|\n',encoding='utf-8')
  for n in (2,4,6):
   g=Image.new('RGB',(960,360),'#29333c');d=ImageDraw.Draw(g);bay=960/n
   for i in range(n):d.rectangle((int((i+.30)*bay),int(316-bay*.55),int((i+.70)*bay),316),outline='#d1b078',width=2);d.text((int((i+.44)*bay),333),str(i+1),fill='white')
   g.save(OUT/f'gutter-{n}-compact.png')
  atlas=Image.open(ROOT/'assets/sprites/portraits/uiux_evolution/portraits_alpha_v131.png');atlas.thumbnail((960,750));atlas.save(OUT/'portrait-reference.png')
- for page in range(2):
+ for page in range((len(UNITS)+9)//10):
   board=Image.new('RGB',(960,960),'#29333c');d=ImageDraw.Draw(board)
   for i,(a,r) in enumerate(list(UNITS.items())[page*10:(page+1)*10]):
    q=load(raw_concept(a).with_name(raw_concept(a).stem+'-qa.json'));x=i%5*192;y=i//5*480;fit(board,Image.open(ROOT/q['assembled']),(x,y+30,192,350));d.text((x+4,y+390),r['title'],font=font(15),fill='white')
   board.save(OUT/f'approved-concepts-{page+1}.png')
- print('Prepared20 units; native GPT-only; planned320 calls; cap550.')
+ print(f'Prepared{len(UNITS)} units; native GPT-only; planned{len(UNITS)*16} calls; cap{CALL_LIMIT}.')
 
 def job(asset,kind,direction='SE',slot='idle',attempt=1):
  r=UNITS[asset];folder=SOURCE/asset/(direction+'/'+slot if kind=='row' else kind);folder.mkdir(parents=True,exist_ok=True);dest=folder/f'attempt{attempt}.png';assert not dest.exists()
@@ -142,8 +144,8 @@ STAGES=dict(bible=[('bible','SE','idle')],idle=[('row',d,'idle') for d in ('SE',
 def next_jobs(species,stage):
  recover_receipts();result=[];manifest=load(SOURCE/'manifest.json');calls=load(SOURCE/'generation-calls.json') if (SOURCE/'generation-calls.json').exists() else []
  elapsed=(datetime.now(timezone.utc)-datetime.fromisoformat(manifest['started_utc'])).total_seconds()/60
- if elapsed>=600:raise ValueError('600 minute hard limit; preserve completed work and report partial')
- if elapsed>=540 and stage=='bible' and not any(c['asset'].startswith(species+'_') for c in calls):raise ValueError('540 minute boundary: do not start a new species')
+ if elapsed>=HARD_LIMIT:raise ValueError(f'{HARD_LIMIT} minute hard limit; preserve completed work and report partial')
+ if elapsed>=NEW_SPECIES_CUTOFF and stage=='bible' and not any(c['asset'].startswith(species+'_') for c in calls):raise ValueError(f'{NEW_SPECIES_CUTOFF} minute boundary: do not start a new species')
  for asset,r in UNITS.items():
   if r['species']!=species:continue
   for kind,direction,slot in STAGES[stage]:
@@ -151,7 +153,7 @@ def next_jobs(species,stage):
    if p.selected(asset,kind,direction,slot):continue
    folder=SOURCE/asset/(direction+'/'+slot if kind=='row' else kind);records=list(folder.glob('attempt*-qa.json'));attempt=len(records)+1
    if attempt<=4:result.append(job(asset,kind,direction,slot,attempt))
- remaining=max(0,550-manifest.get('interrupted_before_output',0)-len(calls))
+ remaining=max(0,CALL_LIMIT-manifest.get('interrupted_before_output',0)-len(calls))
  print(json.dumps(result[:remaining],ensure_ascii=False))
 
 def review(species,stage):
@@ -189,7 +191,7 @@ def mark_review(species,stage,notes):
  history.append(dict(species=species,stage=stage,status='TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING',notes=notes,sources=sources,previews=previews,utc=datetime.now(timezone.utc).isoformat()));dump(path,history)
 
 def finish(species):
- profiles=load(ROOT/'data/v140/unit_visual_profiles_batch1.draft.json')['profiles'] if (ROOT/'data/v140/unit_visual_profiles_batch1.draft.json').exists() else {};live=load(ROOT/'data/unit_visual_profiles.json')['redraw_profiles'];calls=load(SOURCE/'generation-calls.json')
+ profiles=load(PROFILE_PATH)['profiles'] if PROFILE_PATH.exists() else {};live=load(ROOT/'data/unit_visual_profiles.json')['redraw_profiles'];calls=load(SOURCE/'generation-calls.json')
  for asset,r in UNITS.items():
   if r['species']!=species:continue
   folder=SOURCE/asset;assembled=folder/'assembled';assembled.mkdir(parents=True,exist_ok=True);directions={};audit=[]
@@ -211,8 +213,8 @@ def finish(species):
    else:pr=im.with_name(im.stem+'-prompt.txt')
    prompts.append(pr)
   dates=[c['generated_date'] for c in calls if c['asset']==asset]
-  dest,content,_=p.provenance.render(images,prompts,[],folder/'SOURCE.md','1.4.0',dates[0],'0183g batch1. GPT internal native transparency requested on every call. Originals byte-preserved, including rejected sources. No runtime assets. Same 0183d QA thresholds, group-aware alpha ownership, common-row uniform resize/placement, only alpha1..8 cleanup. Equipment color proxies require human confirmation. Simplification: '+r['simplify'],source_only=True);dest.write_text(content,encoding='utf-8')
- dump(ROOT/'data/v140/unit_visual_profiles_batch1.draft.json',dict(target_version='1.4.0',runtime_connection=False,status='DRAFT_USER_REVIEW_PENDING',profiles=profiles));p.retention(profiles);comparisons(profiles);summarize()
+  dest,content,_=p.provenance.render(images,prompts,[],folder/'SOURCE.md','1.4.0',dates[0],TASK+' '+BATCH_NAME+'. GPT internal native transparency requested on every call. Originals byte-preserved, including rejected sources. No runtime assets. Same 0183d QA thresholds, group-aware alpha ownership, common-row uniform resize/placement, only alpha1..8 cleanup. Equipment color proxies require human confirmation. Simplification: '+r['simplify'],source_only=True);dest.write_text(content,encoding='utf-8')
+ dump(PROFILE_PATH,dict(target_version='1.4.0',runtime_connection=False,status='DRAFT_USER_REVIEW_PENDING',profiles=profiles));p.retention(profiles);comparisons(profiles);summarize()
 
 def summarize():
  calls=load(SOURCE/'generation-calls.json') if (SOURCE/'generation-calls.json').exists() else [];rows=[];units={};missing=[];history=load(SOURCE/'visual-review.json') if (SOURCE/'visual-review.json').exists() else [];reviewed={(h['stage'],s['source'],s['sha256']) for h in history if h['status']=='TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING' for s in h['sources']}
@@ -227,7 +229,7 @@ def summarize():
      if (stage,rec['source'],rec['sha256']) not in reviewed:miss.append('visual_review/'+kind+'/'+d+'/'+s)
     else:miss.append(kind+'/'+d+'/'+s)
   c=[v for v in calls if v['asset']==a];frames=sum(p.COUNTS[v['slot']] for v in selected if v['kind']=='row');units[a]=dict(title=r['title'],species=r['species'],status='PASS' if not miss else 'PARTIAL',frames=frames,rows=sum(v['kind']=='row' for v in selected),generation_count=len(c),rejected=sum(not v['pass_all'] for v in c),retries=sum(v['attempt']>1 for v in c),missing=miss);missing.extend(a+'/'+m for m in miss)
- first=[v for v in calls if v['kind']=='row' and v['attempt']==1];summary=dict(task='0183g',status='success' if not missing else 'partial',generation_count=len(calls),first_row_candidates=len(first),first_row_failures=sum(not v['pass_all'] for v in first),first_row_failure_rate=sum(not v['pass_all'] for v in first)/max(1,len(first)),selected_rows=len(rows),selected_frames=sum(p.COUNTS[v['slot']] for v in rows),units=units,missing=missing,runtime_connection=False)
+ first=[v for v in calls if v['kind']=='row' and v['attempt']==1];summary=dict(task=TASK,status='success' if not missing else 'partial',generation_count=len(calls),first_row_candidates=len(first),first_row_failures=sum(not v['pass_all'] for v in first),first_row_failure_rate=sum(not v['pass_all'] for v in first)/max(1,len(first)),selected_rows=len(rows),selected_frames=sum(p.COUNTS[v['slot']] for v in rows),units=units,missing=missing,runtime_connection=False)
  dump(SOURCE/'qa-summary.json',summary)
  with (SOURCE/'consistency-metrics.csv').open('w',encoding='utf-8-sig',newline='') as f:
   w=csv.writer(f);w.writerow(['asset','direction','slot','attempt','area_spread','area_cv','mean_rgb_delta','equipment_centroid_px'])
@@ -262,7 +264,7 @@ def comparisons(profiles):
     x=col*320;y=row*126;d.text((x+4,y+3),UNITS[a]['title']+' '+dict(base='기본',victory='승리',wounded='부상')[state],font=font(13),fill='white')
     if state in profiles[a]['portraits']:fit(board,Image.open(ROOT/profiles[a]['portraits'][state]),(x+107,y+23,106,100))
   board.save(OUT/f'portraits-{page+1}.png')
- lines=['# 0183g 비교 안내','','모든 프로필은 비활성 초안이며 사용자 채택/런타임 연결 전이다.\n']
+ lines=[f'# {TASK} 비교 안내','','모든 프로필은 비활성 초안이며 사용자 채택/런타임 연결 전이다.\n']
  for s in SPECIES:
   if (OUT/f'{s}-concept-vs-idle.png').exists():lines.append(f'- {s}: [시안/대기]({s}-concept-vs-idle.png) · [SE 전체 줄]({s}-SE-animations.png)')
  for f in sorted(OUT.glob('overview-*.png'))+sorted(OUT.glob('portraits-*.png')):lines.append(f'- [{f.stem}]({f.name})')
@@ -274,7 +276,7 @@ def progress(species):
  print(json.dumps(dict(species=species,units=u,remaining=remaining),ensure_ascii=False))
 
 def verify():
- s=summarize();calls=load(SOURCE/'generation-calls.json');assert len(calls)+load(SOURCE/'manifest.json').get('interrupted_before_output',0)<=550;owners={};profiles=load(ROOT/'data/v140/unit_visual_profiles_batch1.draft.json')['profiles'];assembly_missing=[a+'/profile' for a in UNITS if a not in profiles]
+ s=summarize();calls=load(SOURCE/'generation-calls.json');assert len(calls)+load(SOURCE/'manifest.json').get('interrupted_before_output',0)<=CALL_LIMIT;owners={};profiles=load(PROFILE_PATH)['profiles'];assembly_missing=[a+'/profile' for a in UNITS if a not in profiles]
  for c in calls:
   raw=ROOT/c['source'];assert sha(raw)==c['sha256'];assert c['attempt']<=4;assert c['source'] not in owners;owners[c['source']]=1
   prompts=load(SOURCE/c['asset']/'exact-prompts.json');assert raw.with_name(raw.stem+'-prompt.txt').read_text(encoding='utf-8').rstrip()==prompts[raw.relative_to(SOURCE/c['asset']).as_posix()].rstrip()
@@ -306,7 +308,7 @@ def verify():
  if not (OUT/'REVIEW.md').exists():assembly_missing.append('comparison/REVIEW.md')
  for im in OUT.glob('*.png'):assert max(Image.open(im).size)<=960
  changed=subprocess.check_output(['git','diff','--name-only',START],cwd=ROOT,text=True).splitlines()+subprocess.check_output(['git','ls-files','--others','--exclude-standard'],cwd=ROOT,text=True).splitlines()
- allowed={'tools/run_v140_promotion_pilot2.py','tools/run_v140_promotion_batch1.py','tools/test_v140_promotion_batch1.py','data/v140/unit_visual_profiles_batch1.draft.json','assets/source/imagegen/v140_promotion/README.md','docs/handoff/V140_PROMOTION_DESIGN_ART_PILOT_2026-11-10.md'}
+ allowed={'tools/run_v140_promotion_pilot2.py','tools/run_v140_promotion_batch1.py','tools/test_v140_promotion_batch1.py',PROFILE_PATH.relative_to(ROOT).as_posix(),'assets/source/imagegen/v140_promotion/README.md','docs/handoff/V140_PROMOTION_DESIGN_ART_PILOT_2026-11-10.md'}|ALLOWED_ADDITIONS
  assert all(v in allowed or v.startswith(SOURCE.relative_to(ROOT).as_posix()+'/') for v in changed),changed
  missing=s['missing']+assembly_missing;result=dict(status='PASS' if not missing else 'PARTIAL',generation_count=len(calls),profiles=len(profiles),frames=s['selected_frames'],missing=missing,godot='NOT_RUN',full_review='NOT_REQUESTED',source_policy='UNSUPPORTED_SOURCE_ONLY');dump(SOURCE/'verification.json',result);print(json.dumps({**{k:v for k,v in result.items() if k!='missing'},'missing_count':len(missing)},ensure_ascii=False))
 

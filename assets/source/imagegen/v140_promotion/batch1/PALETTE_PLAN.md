@@ -1,4 +1,4 @@
-# 0183g — 20형태 색상·제작 기준
+# 승급32형태 색상·제작 기준 — batch1 20 + pilot2 4 + batch2 8
 
 첫 생성 전에 고정한 주색/보조색. 시안의 큰 형상과 종의 주조색을 유지하며 보조 의상/광원만 분리한다. 꼬깃A는청록·청동,B는남보라·연보라다.
 
@@ -24,3 +24,27 @@
 | 땅굴 철도 파파 | 갈색 털 | 청록·남색 | one mole,one cart,wheels2,folded rails2,pickaxe1,gem cluster1 |
 | 옥좌의 성기사 텅텅 | 은색 빈 갑옷 | 청남색·푸른 혼불 | one tall helmet crest,one tower shield,two broad pauldrons,cape1,blue core1 |
 | 유령 검호 텅텅 | 짙은 은색 빈 갑옷 | 탁한 자주·붉은 혼불 | one greatsword,one crest,one broad torn banner tail,red core1, no loose scraps |
+
+## pilot2 기존4형태 참고 — 변경 없음
+
+| 형태 | 주색 | 보조색 |
+|---|---|---|
+| 야간 구조대장 모리 | 빨간 갓·크림 몸 | 흰금 망토·꿀빛 등불 |
+| 버섯 성소 모리 | 빨간 갓·크림 몸 | 청록 로브·연두 포자 |
+| 관문지기 벙벙 | 푸른 돌·이끼 | 철색 문짝·주황 룬 |
+| 수호 석상 벙벙 | 푸른 돌·이끼 | 붉은 망토·푸른 수정 |
+
+## 0183f — batch2 추가8형태
+
+20형태+pilot2 기존4형태+아래8형태로 전체32형태의 분포를 확인한다. 기존 그림은 재채색하지 않는다. 황금 금고만 금색 덩어리를 의도적으로 유지하고 다른 형태는 돌/남색/철색/은색/청록/보라로 나눈다.
+
+| 형태 | 주색 | 보조색 | 단순화 |
+|---|---|---|---|
+| 성벽 거인 돌콩 | 먹빛 돌 | 이끼 초록·호박 핵 | one crenellated crown,2 battlement shoulders,one square tower torso,one amber core,one large battlement lantern staff,2 broad vine strands |
+| 구름바위 돌콩 | 푸른 먹빛 돌 | 구리 주황 균열·냉회색 | one nearly spherical rock shell,2 massive gauntlets,one large round stone mace,2 tiny horns,3 thick crack channels |
+| 행진 악단장 두둠 | 상아 해골·붉은 두건 | 남색 제복·상아·황동 | one tall shako plume,2 back drums and1 front snare,2 short baton sticks,2 close music notes |
+| 천둥 북 두둠 | 상아 해골·탁한 청동 북 | 철색·하늘색 번개 | one broad barrel drum,one horned iron helmet,2 short mallets,3 rune marks,one close arc |
+| 보름달 저격수 루미 | 짙은 보라 털 | 은색·남색·달빛 흰색 | one large upright crescent bow,one moon disc,one circlet,3 broad armor plates,quiver3 arrows |
+| 별무리 인도자 루미 | 보라 털 | 청록 로브·라일락 별빛 | one star crown,one broad constellation cloak,one star lantern staff,3 close star spirits,one simple robe |
+| 황금 금고 미미 | 황금갈색 금고 | 청록 보석·짙은 철색 | one broad safe chest,one coin pile,2 dial eyes,one large key-lantern staff,3 teal gems,2 stout claw feet |
+| 깜짝 상자 미미 | 황금갈색 상자 | 보라·라일락·분홍 별빛 | one star-shaped lid,one thick spring neck,one huge ribbon,one large star wand,2 curved feet,2 close confetti stars |

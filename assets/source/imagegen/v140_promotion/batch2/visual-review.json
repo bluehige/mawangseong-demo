@@ -1,0 +1,270 @@
+[
+  {
+    "species": "stone_sentinel",
+    "stage": "bible",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed approved concept board and final front/SE/NE bible. Wall colossus retains tall tower crown/shoulders, squared torso, green cape/vines and large battlement lantern staff. Rolling boulder retains broad circular shell, gauntlets, horns and round mace with local orange cracks. Friendly carved stone faces, no human skin. NE true rear and both held weapons SCREEN-LEFT, front gear normally occluded; clean nonemissive edges and bold promoted masses retained.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/bible/attempt1.png",
+        "sha256": "01ca422117b2b9675be3e2e8064bfc1e50a0daa51e8b577b5770cf7e6913b006",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/bible/attempt1.png",
+        "sha256": "a959e03836b298b2b7ff83673ee6f4f91746eefb83194e7d94d3b5dc56da3879",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch2/stone_sentinel-bible-review-1.png",
+        "sha256": "862cd23b98ca2e41b496ef4c62202c2868685cb129823965d1d6b2fbccea9041",
+        "size": [
+          960,
+          840
+        ]
+      }
+    ],
+    "utc": "2026-11-11T04:01:56.447363+00:00"
+  },
+  {
+    "species": "stone_sentinel",
+    "stage": "idle",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed final four idle rows and bible. Square castle tower silhouette versus broad rounded shell remain clearly distinct; full-size lantern staff/mace retained. NE both tools screen-left and rear cape/shell toward camera, no hand swap. Local amber/orange emitters visible, no whole-body white halo or scale jumps. Fixed upper corners preserve large promoted masses.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/SE/idle/attempt1.png",
+        "sha256": "7229aa16e887f1b8e7779850d16b0eebb8e101cd0c85efae6b369bc46983aea2",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/NE/idle/attempt2.png",
+        "sha256": "c2fd2a6e533e63f1a4dac2a97001330a9809ad50d73acb4b6a45ecb2dd750d6f",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/SE/idle/attempt1.png",
+        "sha256": "96ac521c04eeabb01d6f085dd48b74b4114e576ffbd83a84875cba294363a090",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/NE/idle/attempt1.png",
+        "sha256": "31cab17fe8beaaad0198de86f94117b536726a8a017b514fd9629f21aa69a331",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch2/stone_sentinel-idle-review-1.png",
+        "sha256": "fd7ab3b38a359d4a6aded4f060cb9795ec96402b7096105b961a2aa01e27da87",
+        "size": [
+          960,
+          720
+        ]
+      }
+    ],
+    "utc": "2026-11-11T04:05:05.955677+00:00"
+  },
+  {
+    "species": "stone_sentinel",
+    "stage": "combat",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed both combat pages and final castle NE attack retry. Large tower/shoulder/cape/lantern and round shell/gauntlet/mace shapes persist; held weapons recover to idle sides, true rear NE. Short staff or mace contact F3 and recovery readable. Amber core/lantern/back-window or orange crack channels flare locally F3/F4 without stone recoloring. Retry limits excessive crouch and keeps crown height, no full-body white halo.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/SE/attack/attempt1.png",
+        "sha256": "3d9b31dd9037f93f5d08a76681d275ead193317e6b394807245e13f69ddfcdcf",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/NE/attack/attempt2.png",
+        "sha256": "b4ce3ab903153821ef2c738d39281bdcd96dbe5da3e8cc2473502dad25333f68",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/SE/skill/attempt1.png",
+        "sha256": "00f646c83e85c5a4396bef69c230fe3f368a3491154178dd55239894e8b6d1f9",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/NE/skill/attempt1.png",
+        "sha256": "4091be9bb2237043421858c353f356bc40fbf63ba6c5bed9ca6f42fe695db298",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/SE/attack/attempt1.png",
+        "sha256": "56d70f617b7ac6bf0f96bf12447be52e231727aea20c25688bad4685de9e89ca",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/NE/attack/attempt1.png",
+        "sha256": "b87459e7545d74529d36e15ef08f70cd31b8fbc081c1e8a841c685a7c6c1a8c8",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/SE/skill/attempt1.png",
+        "sha256": "30548d6e8e1ed86d4c4b78eb2e409b5617df895bcee317bd65ca598b3b3b9cec",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/NE/skill/attempt1.png",
+        "sha256": "6c20ee09b3f16bc0ae15293d9c0496e2784cb7ba213930c8fe1a8027531ab77e",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch2/stone_sentinel-combat-review-1.png",
+        "sha256": "6b23d77ec80c27bf885c57aab256b80a46d94c8b08c3b2a898f7541ddfb35a79",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch2/stone_sentinel-combat-review-2.png",
+        "sha256": "63ea7f3934fdc85f47b4737ba150dce5ef607b8a005dc1b32627cd5725e38da3",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T04:10:54.954411+00:00"
+  },
+  {
+    "species": "stone_sentinel",
+    "stage": "rest",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed all four final rest pages. Large castle crown/shoulders/lantern/cape and broad round shell/gauntlets/mace remain through step or short rolling-ready rocking, recoil and collapse. NE tools retain screen-left and normal shell occlusion. No whole-body white halo; local cores/cracks remain. Portraits retain carved stone face, tight upper-body gear framing, neutral/joyful/tired mouth-brow/head posture, no flesh or human hair.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/SE/move/attempt1.png",
+        "sha256": "c4fb5f659a3ac2387fe733cb4ec05093083bf5e9e095fd12a7e247d93b0e0680",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/NE/move/attempt1.png",
+        "sha256": "dd575e07acd55f8e5c0d7e3afd68eb0b5c3fe66747c916b6cbef0bf71c31d577",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/SE/hit/attempt1.png",
+        "sha256": "9d49581024f7fad43bec584c3c5a506d4616abf27553fe01ef6d413ca7192fd1",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/NE/hit/attempt1.png",
+        "sha256": "11ff76b6c34fd285bd7f165b0081e5ccfc1862fc9602a3b6e67cd0379e6b06ad",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/SE/death/attempt1.png",
+        "sha256": "43f6cdb8d42a2817cf690a3178d3cf897d012ab16961a99788798dc32da14166",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/NE/death/attempt1.png",
+        "sha256": "c61655576298a6a65ed9ec71017eef04d0b073479712604da17739de4b5efb74",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/portrait_base/attempt1.png",
+        "sha256": "6a3525b682c1f5eb8f205cba549e680663b421a79e9dc7e7a0004d3d2b2ace72",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/portrait_victory/attempt1.png",
+        "sha256": "ee54731a0d2e5e72a11886fc0d948dbd0a15622e3e50d62ef3ec31c632b06c09",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/portrait_wounded/attempt1.png",
+        "sha256": "70376c9e1f7fed67f2e36e2485486399839b7d0347655b63de506d7240a9cbd1",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/SE/move/attempt1.png",
+        "sha256": "437690e947e855123aa23ef3f1bf2a5fa101bb76030efadbac7dbd8d9d0d54f6",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/NE/move/attempt1.png",
+        "sha256": "fd85aa2d8dec9cd3f2b4d9ae6eb56d5e5bfaa8f67666d1e01f392f33f2df98d6",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/SE/hit/attempt1.png",
+        "sha256": "b32d56d96bbe75ff73eacae7f80074bbb3feb97a4280463f20699a16d2f695b4",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/NE/hit/attempt1.png",
+        "sha256": "e9e1f6918df9495a42201790bb77cc7ecc81054b46ccb43ec050ab1b1f04f871",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/SE/death/attempt1.png",
+        "sha256": "ca294de56b45a06d7f74de48b943717b942331dd5775deafe0ec02896b4c9c4f",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/NE/death/attempt1.png",
+        "sha256": "96998db03c6a13abf8f8d5b7240d7a9e16d3350c9712ca891ea76200d2c7bd71",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/portrait_base/attempt1.png",
+        "sha256": "47c45c5018fb07c4a9980b27c8123ae68a73312554ca372f09beaf19e51ca69e",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/portrait_victory/attempt1.png",
+        "sha256": "92aae5cf57482b103976972b11010f0ac55f529624962591aa06fe39f0fe931a",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/portrait_wounded/attempt1.png",
+        "sha256": "61d28906d5935dd38b22c1318c27fd0fabaa03d15476a198fd39942b4bd4e8b6",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch2/stone_sentinel-rest-review-1.png",
+        "sha256": "64f3a5eb7716548e267c0cf513ac52805ec969be9ec3fc1538d0aa159562d583",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch2/stone_sentinel-rest-review-2.png",
+        "sha256": "dcae247fcc66c9a452153e355c9cff6ab1ccbeef1e5fd97a11534385ddbddba3",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch2/stone_sentinel-rest-review-3.png",
+        "sha256": "d08885be95eccc3c4ed49dd025c2d52ea78afeccf787d193ca8e79c85349d144",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch2/stone_sentinel-rest-review-4.png",
+        "sha256": "26d28c01d131bacf2af302fe00faaa8ced921c44336eb83190ad19fa88d332e6",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T04:22:53.264479+00:00"
+  }
+]
