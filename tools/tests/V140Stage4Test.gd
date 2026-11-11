@@ -61,6 +61,9 @@ func check_refunds() -> void:
 			for key in cost: row.paid[key]=int(row.paid.get(key,0))+int(cost[key])
 	var migrated:=Facilities.restore(old_upgraded,initial)
 	for key in cost: expect(Facilities.refund(Facilities.building(migrated,"barracks"),migrated)[key]==int(cost[key])/2,"old upgraded grant refunds upgrades only "+key)
+	var old_purchase: Dictionary={"id":"watchtower_2","kind":"watchtower","paid":{"gold":100}}
+	var expanded:=Facilities.initial(game,"D"); expanded.serial=2
+	expect(Facilities.effective_paid(old_purchase,expanded).gold==100,"old E purchase keeps refund when ID matches expanded D site")
 
 func check_traps() -> void:
 	for pair in [[1,14],[2,18],[3,21],[4,25]]: expect(Facilities.Effects.spike_damage(pair[0])==pair[1],"spikes scale with castle stage "+str(pair))

@@ -386,6 +386,10 @@ static func initial_grant(b: Dictionary, s: Dictionary) -> bool:
 	# Initial authored IDs survive movement and castle expansion. Purchased
 	# buildings use serial IDs (or _owned_ IDs in D/C), not bare kind IDs.
 	if str(b.id)==str(b.kind): return true
+	# Serial purchase IDs from F/E can coincide with D/C authored site IDs.
+	# The campaign serial is authoritative for those pre-marker purchases.
+	var suffix:=str(b.id).trim_prefix(str(b.kind)+"_")
+	if suffix.is_valid_int() and int(suffix)>0 and int(suffix)<=int(s.get("serial",0)): return false
 	for original in Layout.read(str(s.get("grade","E"))).buildings:
 		if str(b.id)==str(original.id) and str(b.kind)==str(original.get("kind",original.id)): return true
 	return false
@@ -442,6 +446,7 @@ static func restore(data: Variant, baseline: Dictionary) -> Dictionary:
 	if not data is Dictionary or data.get("schema","")!="v130r_step2_placement_1": return baseline.duplicate(true)
 	if str(data.get("grade","E"))!=str(baseline.get("grade","E")): return {"ok":false,"errors":[LanguageSettings.text("map.layout_grade_mismatch")]}
 	var s := baseline.duplicate(true)
+	s.serial=int(data.get("serial",baseline.serial))
 	s["specializations"] = preload("res://scripts/systems/SpecializationEffects.gd").valid_choices(data.get("specializations",{}))
 	if not data.get("buildings") is Array: return {"ok":false,"errors":[LanguageSettings.text("map.invalid_saved_layout_format")]}
 	s.buildings = []
