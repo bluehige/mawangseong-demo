@@ -10,6 +10,7 @@ func run() -> void:
 	check_refunds()
 	check_traps()
 	check_levels()
+	check_synergies()
 	await check_daily_facilities()
 	await check_facility_battle()
 	await release()
@@ -148,6 +149,7 @@ func check_facility_battle() -> void:
 	view.battle.map.rooms.ward_core.disabled_until=100
 	expect(view.battle.ward_multiplier(actor)==1.0,"disabled ward has neither global nor local effects")
 	view.battle.map.rooms.ward_core.disabled_until=0
+	check_runtime_synergies(view,actor,enemy)
 	for kind in Facilities.Effects.catalog.facilities:
 		for level in range(1,5):
 			var building: Dictionary={"kind":kind,"level":level}
@@ -163,6 +165,34 @@ func check_facility_battle() -> void:
 	expect(not goblin_rows.is_empty() and goblin_rows[0].bond_gain==4,"nest adds one bond to ordinary victory bond")
 	game.combat_scene=original_controller
 	LanguageSettings.set_locale("ko",false)
+
+func check_runtime_synergies(view: Node, actor: Node, enemy: Node) -> void:
+	var saved: Dictionary=view.placement
+	var f:=Facilities.preview(Facilities.initial(game,"F"),"recovery_nest",Vector2i(8,0))
+	view.placement=f; view.battle.map.setup(f)
+	var nest: Dictionary=f.buildings[-1]
+	actor.position=view.battle.map.world(f.defense_points[nest.id][0])
+	var healing: float=view.battle.facility_value(actor,"recovery_nest","heal_fraction")
+	expect(is_equal_approx(healing,.04*1.25),"runtime hospital increases healing by twenty-five percent")
+	view.battle.map.rooms.barracks.disabled_until=100
+	expect(is_equal_approx(view.battle.facility_value(actor,"recovery_nest","heal_fraction"),.04),"disabled runtime neighbor removes hospital")
+	view.battle.map.rooms.barracks.disabled_until=0
+	var c:=Vector2i(7,10)
+	expect(view.battle.map.is_road(c),"real F decoy-side road hosts synergy trap")
+	view.battle.map.trap_cells[c]="spikes"; enemy.position=view.battle.map.world(c)
+	enemy.hp=1000; enemy.max_hp=1000; view.battle.trap_next_hits={}
+	view.battle.apply_cell_traps(enemy)
+	expect(view.battle.trap_events[-1].damage==21,"watch trap multiplies actual fourteen damage by one point five")
+	view.battle.spawn_enemy("thief")
+	var thief: Node=game.enemy_units[-1]; thief.set_physics_process(false)
+	thief.position=view.battle.map.world(c); thief.hp=1000; thief.max_hp=1000
+	view.battle.apply_cell_traps(thief)
+	expect(view.battle.trap_events[-1].damage==32,"decoy spike adds fifty percent to actual thief hit; links multiply")
+	view.battle.map.trap_cells[c]="sticky"; view.battle.trap_next_hits={}; thief.slow_timer=0
+	view.battle.apply_cell_traps(thief)
+	expect(is_equal_approx(thief.slow_timer,3.0),"watch sticky synergy increases duration rather than slow magnitude")
+	view.placement=saved; view.battle.map.setup(saved)
+	actor.position=view.battle.map.world(saved.defense_points.recovery_nest[0])
 
 func check_daily_facilities() -> void:
 	quiet_new_game(); await settle()
@@ -191,3 +221,23 @@ func check_daily_facilities() -> void:
 	expect(game.ui_layer.find_child("FacilityForecastTitle",true,false)!=null and game.ui_layer.find_children("FacilityForecast_*","Label",true,false).size()==forecast.groups.size(),"watch forecast opens actual detail UI")
 	game.ui_layer.find_child("FacilityForecastClose",true,false).pressed.emit(); await settle()
 	expect(game.ui_layer.find_child("FacilityForecast",true,false)==null,"forecast returns to management")
+
+func check_synergies() -> void:
+	var a:=Rect2i(0,0,5,5)
+	expect(Facilities.Effects.adjacent(a,Rect2i(7,0,5,5)),"hospital across two-tile road at inclusive boundary")
+	expect(not Facilities.Effects.adjacent(a,Rect2i(8,0,5,5)),"three-tile gap excludes hospital")
+	expect(not Facilities.Effects.adjacent(a,Rect2i(5,5,5,5)),"corner contact excludes hospital")
+	var s:=Facilities.initial(game,"F")
+	s=Facilities.preview(s,"recovery_nest",Vector2i(8,0))
+	expect(s.ok,"F permits real adjacent nest construction")
+	var nest: Dictionary=s.buildings[-1]
+	expect("hospital" in Facilities.Effects.synergy_ids(s,nest),"real F new nest links existing barracks")
+	expect(Facilities.Effects.synergy_ids(s,nest,Vector2i(-999,-999),"",["barracks"]).is_empty(),"disabled barracks breaks hospital")
+	var watch_cell: Vector2i=s.influence.watchtower[0]
+	expect("watch_trap" in Facilities.Effects.synergy_ids(s,{},watch_cell,"sticky"),"watch trap effect inside inclusive influence")
+	expect("watch_trap" not in Facilities.Effects.synergy_ids(s,{},Vector2i(21,15),"spikes"),"outside watch radius no trap effect")
+	var decoy:=Facilities.building(s,"bait_treasure")
+	var side: Vector2i=decoy.rect.position+Vector2i(-1,0)
+	expect("decoy_spike" in Facilities.Effects.synergy_ids(s,{},side,"spikes"),"orthogonal decoy spike neighbor")
+	expect("decoy_spike" not in Facilities.Effects.synergy_ids(s,{},decoy.rect.position-Vector2i.ONE,"spikes"),"diagonal trap excludes decoy effect")
+	expect("decoy_spike" not in Facilities.Effects.synergy_ids(s,{},side,"sticky"),"decoy synergy is spike-only")

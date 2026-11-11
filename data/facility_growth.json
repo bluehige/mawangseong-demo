@@ -11,7 +11,11 @@
     "bait_treasure":{"radius":[0.0,0.0,0.0,0.0]}
   },
   "daily":{"barracks_experience":1.15,"nest_bond":1,"decoy_gold":8},
+  "synergies":{"building_max_gap":2,"hospital_healing":1.25,"watch_trap_effect":1.5,"decoy_spike_thief_damage":1.5,"trap_neighbor_distance":1},
   "text": {
+    "hospital":{"ko":"야전 병원: 회복 +25%","en":"Field hospital: healing +25%","ja":"野戦病院：回復 +25%","zh_CN":"野战医院：治疗 +25%"},
+    "watch_trap":{"ko":"망루 연계: 함정 효과 +50%","en":"Watchtower link: trap effect +50%","ja":"見張り塔連携：罠効果 +50%","zh_CN":"瞭望塔联动：陷阱效果 +50%"},
+    "decoy_spike":{"ko":"미끼 연계: 가시의 도둑 피해 +50%","en":"Decoy link: spikes deal +50% to thieves","ja":"囮連携：棘の盗賊ダメージ +50%","zh_CN":"诱饵联动：尖刺对盗贼伤害 +50%"},
     "daily_barracks":{"ko":"주둔 공유 EXP +15%","en":"Stationed shared EXP +15%","ja":"駐屯共有EXP +15%","zh_CN":"驻守共享EXP +15%"},
     "daily_nest":{"ko":"주둔 하루 유대 +%d","en":"Stationed daily bond +%d","ja":"駐屯・1日絆 +%d","zh_CN":"驻守每日羁绊 +%d"},
     "daily_decoy":{"ko":"하루 금화 +%d (난이도 수입 배율 적용)","en":"Daily gold +%d (difficulty income scaling)","ja":"1日金貨 +%d（難易度収入倍率適用）","zh_CN":"每日金币 +%d（应用难度收入倍率）"},

@@ -92,6 +92,32 @@ static func daily_description(kind: String) -> String:
 		"watchtower": return text("forecast")
 	return ""
 
+static func adjacent(a: Rect2i, b: Rect2i) -> bool:
+	# Facing walls can have the existing two-tile road between them. Diagonal
+	# corners never count; the projections must share at least one full tile.
+	var gap:=int(catalog.synergies.building_max_gap)
+	var overlap_x:=mini(a.end.x,b.end.x)-maxi(a.position.x,b.position.x)
+	var overlap_y:=mini(a.end.y,b.end.y)-maxi(a.position.y,b.position.y)
+	var dx:=maxi(a.position.x-b.end.x,b.position.x-a.end.x)
+	var dy:=maxi(a.position.y-b.end.y,b.position.y-a.end.y)
+	return (overlap_y>0 and dx>=0 and dx<=gap) or (overlap_x>0 and dy>=0 and dy<=gap)
+
+static func trap_neighbor(rect: Rect2i, cell: Vector2i) -> bool:
+	var nearest:=cell.clamp(rect.position,rect.end-Vector2i.ONE)
+	return absi(cell.x-nearest.x)+absi(cell.y-nearest.y)==int(catalog.synergies.trap_neighbor_distance)
+
+static func synergy_ids(s: Dictionary, b: Dictionary = {}, cell: Vector2i = Vector2i(-999,-999), trap: String = "", disabled: Array = []) -> Array[String]:
+	var ids: Array[String]=[]
+	if b.get("kind")=="recovery_nest" and str(b.get("id","")) not in disabled:
+		for other in s.buildings:
+			if other.kind=="barracks" and other.id not in disabled and adjacent(b.rect,other.rect): ids.append("hospital"); break
+	if trap!="":
+		for other in s.buildings:
+			if other.id in disabled: continue
+			if other.kind=="watchtower" and cell in s.influence.get(other.id,[]) and "watch_trap" not in ids: ids.append("watch_trap")
+			if other.kind=="bait_treasure" and trap=="spikes" and trap_neighbor(other.rect,cell) and "decoy_spike" not in ids: ids.append("decoy_spike")
+	return ids
+
 static func enemy_route_cells(s: Dictionary) -> Dictionary:
 	# Preview reference routes only. Never changes the battle's roads or AI.
 	var grid:=AStarGrid2D.new()

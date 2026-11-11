@@ -520,8 +520,17 @@ func facility_value(unit: Node, kind: String, key: String) -> float:
 	for id in map.tags_for(unit).aura:
 		if root.combat_time<float(map.rooms[id].get("disabled_until",0)): continue
 		var building: Dictionary=view.Placement.building(view.placement,id)
-		if building.get("kind")==kind: strongest=maxf(strongest,float(FacilityGrowth.effects(view.placement,building).get(key,0)))
+		if building.get("kind")==kind:
+			var value:=float(FacilityGrowth.effects(view.placement,building).get(key,0))
+			if key=="heal_fraction" and "hospital" in FacilityGrowth.synergy_ids(view.placement,building,Vector2i(-999,-999),"",disabled_facilities()): value*=float(FacilityGrowth.catalog.synergies.hospital_healing)
+			strongest=maxf(strongest,value)
 	return strongest
+
+func disabled_facilities() -> Array:
+	return map.rooms.keys().filter(func(id): return root.combat_time<float(map.rooms[id].get("disabled_until",0)))
+
+func trap_synergies(c: Vector2i, kind: String) -> Array[String]:
+	return FacilityGrowth.synergy_ids(view.placement,{},c,kind,disabled_facilities())
 
 func _apply_facility_damage_taken_modifier(_attacker: Node, target: Node, damage: int) -> int:
 	# ApprovedBattleUnit applies facility protection to every incoming hit,
@@ -643,14 +652,19 @@ func apply_cell_traps(enemy: Node) -> void:
 	if root.combat_time<float(trap_next_hits.get(key,0)): return
 	trap_next_hits[key] = root.combat_time+2.0*root._update2_cycle_effect_value("trap_cooldown_multiplier",1.0)
 	var damage := 0
+	var links:=trap_synergies(c,kind)
+	var effect:=float(FacilityGrowth.catalog.synergies.watch_trap_effect) if "watch_trap" in links else 1.0
 	if kind=="spikes":
-		damage = enemy.receive_damage(FacilityGrowth.spike_damage(int(view.placement.stage)))
+		if enemy.unit_id=="thief" and "decoy_spike" in links: effect*=float(FacilityGrowth.catalog.synergies.decoy_spike_thief_damage)
+		damage = enemy.receive_damage(roundi(FacilityGrowth.spike_damage(int(view.placement.stage))*effect))
 		if not enemy.is_alive(): AchievementService.count("STAT_TRAP_KILLS")
 	else:
-		enemy.apply_slow(float(FacilityGrowth.catalog.traps.sticky.seconds)*trap_duration_multiplier(c)+monster_skills.sticky_extra(c),float(FacilityGrowth.catalog.traps.sticky.speed_factor))
+		enemy.apply_slow((float(FacilityGrowth.catalog.traps.sticky.seconds)*trap_duration_multiplier(c)+monster_skills.sticky_extra(c))*effect,float(FacilityGrowth.catalog.traps.sticky.speed_factor))
 		if temporary_traps.any(func(t): return t.cell == c and str(t.source_id) == "slime_trail"):
 			AchievementService.count("STAT_SNAIL_SLOW")
-	trap_events.append({"time":root.combat_time,"kind":kind,"cell":str(c),"damage":damage,"enemy":enemy.unit_id})
+	trap_events.append({"time":root.combat_time,"kind":kind,"cell":str(c),"damage":damage,"enemy":enemy.unit_id,"synergies":links})
+	root._record_facility_effect_stat("trap_damage",damage)
+	if not links.is_empty(): root._record_facility_effect_stat("synergy_applications",1)
 	# Existing GPT tile artwork flashes; no procedural geometry or new drawing.
 	var flash: Sprite2D = view.cell_highlight(visuals,c,Color(1,.5,.15,.8) if kind=="spikes" else Color(.35,1,.6,.8))
 	flash.z_index = 3500

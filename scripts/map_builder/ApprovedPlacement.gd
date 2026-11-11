@@ -448,7 +448,7 @@ static func restore(data: Variant, baseline: Dictionary) -> Dictionary:
 	var s := baseline.duplicate(true)
 	s.serial=int(data.get("serial",baseline.serial))
 	s["facility_daily"]={}
-	if data.get("facility_daily") is Dictionary:
+	if data.get("facility_daily") is Dictionary and data.facility_daily.get("days") is Array:
 		var days: Array=[]
 		if data.facility_daily.get("days") is Array:
 			for day in data.facility_daily.days:
