@@ -2204,5 +2204,273 @@
       }
     ],
     "utc": "2026-11-11T02:54:46.814714+00:00"
+  },
+  {
+    "species": "mole_digger",
+    "stage": "bible",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed approved concept cells and final three-view bible board. Foreman preserves massive drill arm, claw gauntlet, miner helmet/goggles and ore pack with steel/navy palette and yellow-green lamp. Railway keeps full-size iron cart, two wheels, pickaxe, folded rails and teal cargo with navy cape; retry removes global white halo. NE foreman drill SCREEN-RIGHT, railway pickaxe SCREEN-LEFT, true rear. Warm brown mole face retained.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/bible/attempt2.png",
+        "sha256": "f3d0cd6304ad544b6b42ad4a2fd35c7b9cdc1f04a3d0f8501a55e8fa0202da50",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/bible/attempt3.png",
+        "sha256": "0e5fc4ce947878cdbe000eb68c97b7649321930e81bff6bae02fcfb07e1b87e9",
+        "attempt": 3
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/mole_digger-bible-review-1.png",
+        "sha256": "7589d3d0d39b7df9f7ee43e0b227631b57a46dcd7649e4dd603bcd739fa8d652",
+        "size": [
+          960,
+          840
+        ]
+      }
+    ],
+    "utc": "2026-11-11T03:00:18.047465+00:00"
+  },
+  {
+    "species": "mole_digger",
+    "stage": "idle",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed all four idle rows. Foreman large steel drill, gauntlet, helmet lamp and navy cape/ore pack maintained. Railway broad iron two-wheel cart, pickaxe, rails and teal cargo remain; navy cloth retained with limited brass trim. NE foreman drill SCREEN-RIGHT and railway pickaxe SCREEN-LEFT agree with bible. True rear, clean edges, bold promoted silhouettes and stable top lines.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/SE/idle/attempt1.png",
+        "sha256": "8a1b4abeb92e18b493b557d2f1f9424df25d81aab7dc3218636655a091960f57",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/NE/idle/attempt1.png",
+        "sha256": "14c31bfed58adea6c49bc7ea2f04c877507051c1a29f941e2177291a131364a2",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/SE/idle/attempt1.png",
+        "sha256": "05b4008a333135dea976127ee2a78153b245e2fbc3ac42c8201018477da9108b",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/NE/idle/attempt1.png",
+        "sha256": "2d7302a1b1b1e7d13868828d9f41e452106e5b411d3e1fc82d4128bc6e1a7c0d",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/mole_digger-idle-review-1.png",
+        "sha256": "4f859e0d750a0ca2ee13d3d4ee6e41832a3fb6db1aaaf746fa18fd4008a90e67",
+        "size": [
+          960,
+          720
+        ]
+      }
+    ],
+    "utc": "2026-11-11T03:02:55.295193+00:00"
+  },
+  {
+    "species": "mole_digger",
+    "stage": "combat",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Reviewed both combat pages and updated foreman NE-skill retry. Major drill/gauntlet/pack and cart/two wheels/pickaxe/rail/ore shapes remain all frames. F3 short drill thrust or cart nudge, F1/F6 match idle. NE drill SCREEN-RIGHT, railway pickaxe SCREEN-LEFT. Skill locally brightens yellow-green lamp/drill collar or teal ore/lamp F3/F4; NE rear-visible emitter reinforcement clear, materials unchanged and frames isolated.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/SE/attack/attempt1.png",
+        "sha256": "6b812edcdfaa93c7c7678353cef1d529d23f1facf747e158e762231e3ad44555",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/NE/attack/attempt1.png",
+        "sha256": "4a31a1aa964a2af6a5ef24644d59906e60092d7878ab9d58a64a957de219961f",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/SE/skill/attempt1.png",
+        "sha256": "db977b524c261ab2ac560e121d10b49095b9971fe50624e3eeed3e060db11380",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/NE/skill/attempt2.png",
+        "sha256": "3026d1c155efa5f5cc6d0de7dac8e687844e0fba828241d82418188f05f0d9ad",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/SE/attack/attempt1.png",
+        "sha256": "2ae4c95f6e321804e5d22d227b541be59d75daec8e91bec578702766e9a3c322",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/NE/attack/attempt1.png",
+        "sha256": "8aa6ec73163f9dcdce788d6853a6b3c396a4baca845752fa84cc005821308ec5",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/SE/skill/attempt1.png",
+        "sha256": "d2bbebd03f73e9fb30f89346403dd87877b2361f6f72f6d8c53d0a3d69feee44",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/NE/skill/attempt1.png",
+        "sha256": "1acf0ffaa44d6f19ca9695a7dc30f12487ad82baa8c537812fcfa52e34b235b1",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/mole_digger-combat-review-1.png",
+        "sha256": "c431de9cc5d6c0f35311a4c7f87b98af0bba4d80ee80a3ddb1fe59305bac8478",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/mole_digger-combat-review-2.png",
+        "sha256": "8cc649cd3d81445ea5a02edd6fe6835aa8b0e3fe6b506aa20ccd89ce997de4dc",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T03:08:51.816827+00:00"
+  },
+  {
+    "species": "mole_digger",
+    "stage": "rest",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Reviewed all four final rest pages. Drill/gauntlet sides and large packs stay through short walk, recoil and gentle collapse; NE drill right. Cart/two wheels/pickaxe/ore/rails persist and NE pickaxe left, rider slumps inside cart on death without disappearing. No full-body white halo, navy cloth and local lights retained. Portraits show helmet/goggles/brown face, distinct confident/joyful/frowning weary mouth and posture; railway crop includes upper cart only, no wheels.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/SE/move/attempt1.png",
+        "sha256": "6aa7f6334e78bd7bb00d7b2a27465fdd1071da1191e493a83003e68dd76c081d",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/NE/move/attempt1.png",
+        "sha256": "1b439dabf60a6057bdc4338bcc8a6a31ce686a392aa739b59cbcd21db71662cb",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/SE/hit/attempt1.png",
+        "sha256": "73d823e70b7ff295e10a1dd7e1fa39838f5084d0e14d1d04178c6dfbbc4fd6a6",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/NE/hit/attempt1.png",
+        "sha256": "ed6c6474f8c4e89e5368079860b604fc598adfca58d9b414b2a61d5223097aff",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/SE/death/attempt1.png",
+        "sha256": "ec27822398536d9fa56ee3aaa2d6c4ce7c871eda9973b4a0a74bd3a9007fb298",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/NE/death/attempt1.png",
+        "sha256": "1499b2952095a80c772d8933830ba4cb1a57d6de19faee0c840a23355ff05349",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/portrait_base/attempt1.png",
+        "sha256": "3ebd03667173fa59dafb19c0d19c9fe907d0ecd48414d1e38be8612b78ad4247",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/portrait_victory/attempt1.png",
+        "sha256": "7c2b877cdd43b5dc70444341a72b659809aab3e8f5971304c93e09a93bdbf05d",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/portrait_wounded/attempt1.png",
+        "sha256": "40be701eafa2fe10b147ecb9c4267b1ef37a7f61a2e8f108a6e9ac3e1c818b73",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/SE/move/attempt1.png",
+        "sha256": "aec17a8ec8452f031b2ca60822c596dba177867daf3e9077b2c61f43435c2fdc",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/NE/move/attempt1.png",
+        "sha256": "cc3de391b326b0eca5dd08c133bd24f51eb18f485f9c23d3114dadf34e6eb83e",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/SE/hit/attempt1.png",
+        "sha256": "e5c6693415a5c32ce91a36684369a894d37e041cdea93bfecc691df5f4528ff4",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/NE/hit/attempt1.png",
+        "sha256": "2f5df6056950dc211408ed753b247c8a9870ca40a1181b933981265a1a989fef",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/SE/death/attempt1.png",
+        "sha256": "dbddf082105e7cf568bd5a8b03ee7e2c0f3fecd932a42f440520fee193f038be",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/NE/death/attempt1.png",
+        "sha256": "08e3a747cdb54ffcd767e8db526bcfbd6990e0618cf598beb9b7ea0474a25d49",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/portrait_base/attempt1.png",
+        "sha256": "e6d48f6013224777f6b1a68faf73dbe5695dac951b8d9eeeaeae27ce63730229",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/portrait_victory/attempt1.png",
+        "sha256": "5c7b0c6b2ae90d36ebb62bb63849e221cbfafd5354d22e50ec494508dbe49bcb",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/portrait_wounded/attempt1.png",
+        "sha256": "c2e1452785785d19a33100467d2cb355d697506114baaed5501729c8b7f8def1",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/mole_digger-rest-review-1.png",
+        "sha256": "e1a4fdafa1b056b98210e7f6d7c8d4edf9c7efc3be6f6c6bcef38865fcd52664",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/mole_digger-rest-review-2.png",
+        "sha256": "79efd02c0743e4659bbcc8772acedb8423d88af53d18b0e277cfbf385e39a011",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/mole_digger-rest-review-3.png",
+        "sha256": "27d7dbb43aa7cdae7230572cf53476679ca65e078553015cf73a064fc501ac73",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/mole_digger-rest-review-4.png",
+        "sha256": "74c3e60d1d3b2f34731be39359474e8d7e0666b3094295d3fa885a8313608ca1",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T03:21:05.188212+00:00"
   }
 ]

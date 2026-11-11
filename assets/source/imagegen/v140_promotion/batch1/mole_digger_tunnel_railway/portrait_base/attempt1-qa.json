@@ -1,0 +1,27 @@
+{
+  "asset": "mole_digger_tunnel_railway",
+  "kind": "portrait_base",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/portrait_base/attempt1.png",
+  "sha256": "e6d48f6013224777f6b1a68faf73dbe5695dac951b8d9eeeaeae27ce63730229",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-875d6619-6642-49d0-a4f9-5681950ec5fc.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.26860076463450927,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/assembled/portrait_base-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 15815,
+    "after_resize": 1985
+  },
+  "pass_all": true
+}

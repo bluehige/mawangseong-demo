@@ -1,0 +1,20 @@
+{
+  "job": {
+    "asset": "mole_digger_tunnel_railway",
+    "kind": "portrait_wounded",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "destination": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch1\\mole_digger_tunnel_railway\\portrait_wounded\\attempt1.png",
+    "prompt": "Use case: stylized-concept. ONE square native transparent UI PORTRAIT. Reference1 production bible identity,reference2 existing promotion atlas framing only,reference3 approved bold concept. APPROVED BOLD TIER2 DESIGN: ONE brown MOLE RAILWAY CONDUCTOR in a broad compact iron MINECART, large conductor-miner helmet lamp, structured metal work uniform, original round dark goggles, chunky pickaxe, bundled short folded rails on the back, glowing TEAL gem ore cargo and two readable wheels. Wide low vehicle silhouette, confident kind SE driver pose. No ground rail extending outside the cart envelope, one mole only. COLOR DIRECTION: Dark iron cart, navy work uniform, teal gem cargo glow. Fixed production simplification: one mole,one cart,wheels2,folded rails2,pickaxe1,gem cluster1. 0147 remake clean soft-painted modeled2D chibi, warm cute noble tone, restrained saturation, upper-left key light, cool ambient. NO white sticker outline or glowing perimeter around the entire unit. Natural material highlights are allowed, magic light only at existing local points. Centered FRONT3/4 BUST, same head scale and crop as existing promotion portraits; clearly exhausted but brave: drooping half-closed eyelids, worried inner brows, small closed downturned mouth, slightly hunched shoulders, small clean cloth bandage; no smile, no happy open mouth, no blood. Show face(s) and signature major promoted equipment/glow. For party show the compact squad faces; for vehicle/bear show rider and signature front. Bottom torso naturally cropped, transparent margin at top/sides. No full-body feet, frame, text, background, scenery, shadows or checkerboard. Final512x512. TIGHT UI CROP OVERRIDE: group heads and signature headgear occupy most of the square, shoulders fill the lower area. NOT a miniature full-body sprite or character sheet. Lower torso, vehicle wheels, legs and bear feet MUST be outside the crop. For a vehicle party, show captain/companion HEADS and upper cart rim only. Face readability takes priority over fitting an entire flag, tool or vehicle.  MOLE PALETTE LOCK: original warm brown fur/goggles remain, but ALL broad capes and cloth are NAVY BLUE, no red fabric. Dominant armor/cart metal is cool dark IRON and SILVER, gold only tiny edging. Foreman light is pale yellow-green; railway ore/lantern light is TEAL. Preserve original full-size drill/cart geometry; this is a material accent change, never a smaller promotion. NO whole-body white sticker halo; emitters only local. ",
+    "referenced_image_paths": [
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch1\\mole_digger_tunnel_railway\\bible\\attempt3.png",
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch1\\portrait-reference.png",
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\concept3\\mole_digger_tunnel_railway\\attempt1.png"
+    ],
+    "job_path": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch1\\jobs\\mole_digger_tunnel_railway-portrait_wounded-SE-idle-1.json"
+  },
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-f2937f21-0e41-4fff-964c-5d0c5cc2bee7.png",
+  "status": "RECORDED",
+  "source_sha256": "c2e1452785785d19a33100467d2cb355d697506114baaed5501729c8b7f8def1"
+}

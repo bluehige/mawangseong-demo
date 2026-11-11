@@ -1,0 +1,27 @@
+{
+  "asset": "mole_digger_tunnel_railway",
+  "kind": "portrait_victory",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/portrait_victory/attempt1.png",
+  "sha256": "5c7b0c6b2ae90d36ebb62bb63849e221cbfafd5354d22e50ec494508dbe49bcb",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-e049f659-7090-4600-bb8f-8b7528dac18a.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.27006911217437535,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/assembled/portrait_victory-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 13479,
+    "after_resize": 2034
+  },
+  "pass_all": true
+}
