@@ -359,7 +359,10 @@ func set_simulation_speed(value: float) -> void:
 	if combat_feel != null and combat_feel.stop_left > 0.0: sprite.pause()
 
 func get_cell_tags(target_unit: Node = null) -> Dictionary:
-	return battle_map.tags_for(self,target_unit) if battle_map!=null else {}
+	var tags: Dictionary=battle_map.tags_for(self,target_unit) if battle_map!=null else {}
+	var point: Vector2=target_unit.position if is_instance_valid(target_unit) else position
+	if battle_runtime!=null and battle_runtime.promotions.water_references(point)>0: tags["water_adjacent"]=true
+	return tags
 
 func create_temporary_trap(c: Vector2i, kind: String, seconds: float, source_id: String = "") -> Dictionary:
 	return battle_runtime.create_temporary_trap(c,kind,seconds,source_id)

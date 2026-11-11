@@ -6,6 +6,7 @@ var battle: RefCounted:
 	get: return battle_ref.get_ref() if battle_ref!=null else null
 var events: Array = []
 var transits: Array = []
+var water_zones: Array = []
 
 func setup(controller: RefCounted) -> void:
 	battle_ref=weakref(controller)
@@ -67,6 +68,25 @@ func false_path(unit: Node) -> bool:
 
 func cast(unit: Node, id: String, _automatic: bool) -> Dictionary:
 	var form:=branch(unit)
+	if id=="tongue_snag" and form=="pond_king":
+		var victims: Array=enemies(unit,battle.monster_skills.v(unit,id,"range",3*CELL)/CELL).filter(func(u): var tags: Dictionary=u.get_cell_tags(); return tags.get("bridge",false) or tags.get("water_adjacent",false))
+		victims.sort_custom(func(a,b): return bool(DataRegistry.enemy(a.unit_id).get("elite",false)) and not bool(DataRegistry.enemy(b.unit_id).get("elite",false)))
+		if victims.is_empty(): return {"ok":false}
+		var victim: Node=victims[0]
+		if battle.monster_skills.is_boss(victim):
+			victim.apply_slow(parameter(unit,"boss_resisted_slow_seconds",1),parameter(unit,"boss_resisted_slow_factor",.8))
+			record(unit,"boss_snag_resisted")
+		else:
+			victim.apply_root(parameter(unit,"root_seconds",2.5)); victim.apply_slow(3,.6)
+			record(unit,"waterside_bind",{"seconds":victim.root_timer})
+		return success(victim,[victim],9)
+	if id=="puddle_song" and form=="monsoon_singer":
+		if _automatic and enemies(unit,3).is_empty(): return {"ok":false}
+		var friends: Array=battle.monster_skills.allies(unit,battle.monster_skills.v(unit,id,"radius_cells",2))
+		for ally in friends: ally.activate_guard(5,roundi(battle.monster_skills.v(unit,id,"def_bonus",3)))
+		water_zones.append({"owner":unit,"point":unit.position,"radius":parameter(unit,"temporary_water_radius_cells",1.5)*CELL,"remaining":parameter(unit,"temporary_water_seconds",5)})
+		record(unit,"temporary_waterside",{"references":water_references(unit.position)})
+		return success(null,friends,14)
 	if id=="wrong_way" and form=="labyrinth_blueprint":
 		var victims: Array=[]
 		var additional:=0
@@ -129,6 +149,12 @@ func path_length(path: Array) -> float:
 	for i in range(1,path.size()): distance+=path[i-1].distance_to(path[i])
 	return distance
 
+func water_references(point: Vector2) -> int:
+	var count:=0
+	for zone in water_zones:
+		if zone.remaining>0 and point.distance_to(zone.point)<=zone.radius: count+=1
+	return count
+
 func occupied(point: Vector2, except: Node = null) -> bool:
 	return battle.root.monster_units.any(func(u): return u!=except and u.is_alive() and u.position.distance_to(point)<CELL*.45)
 
@@ -146,6 +172,12 @@ func path_point(path: Array, fraction: float) -> Vector2:
 	return path[-1]
 
 func tick(delta: float) -> void:
+	for i in range(water_zones.size()-1,-1,-1):
+		var zone: Dictionary=water_zones[i]
+		zone.remaining-=delta
+		if zone.remaining<=0: water_zones.remove_at(i); continue
+		for enemy in battle.root.enemy_units:
+			if enemy.is_alive() and enemy.position.distance_to(zone.point)<=zone.radius: enemy.apply_slow(.25,parameter(zone.owner,"enemy_slow_factor",.8))
 	for enemy in battle.root.enemy_units:
 		if not is_instance_valid(enemy) or not enemy.has_meta("promotion_wrong_way"): continue
 		if enemy.position.distance_to(battle.map.target_point(enemy.goal_room,enemy.position))<18:
