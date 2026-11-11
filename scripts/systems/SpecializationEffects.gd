@@ -115,7 +115,7 @@ func tick(delta_time: float) -> void:
 				ally.set_meta("spec_aura_damage",float(flag(spec,"aura_damage_multiplier",1)))
 	for enemy in controller.root.enemy_units:
 		if not enemy.is_alive() or enemy.new_skill_clock>=float(enemy.get_meta("spec_burn_until",0)): continue
-		if enemy.new_skill_clock<float(enemy.get_meta("promotion_burn_until",0)) and float(enemy.get_meta("promotion_burn_dps",0))>=float(enemy.get_meta("spec_burn_dps",0)): continue
+		if (enemy.new_skill_clock<float(enemy.get_meta("promotion_burn_until",0)) and float(enemy.get_meta("promotion_burn_dps",0))>=float(enemy.get_meta("spec_burn_dps",0))) or float(enemy.get_meta("promotion_burn_slice_dps",0))>=float(enemy.get_meta("spec_burn_dps",0)): continue
 		var carry := float(enemy.get_meta("spec_burn_carry",0))+delta_time*float(enemy.get_meta("spec_burn_dps",0))
 		var amount := floori(carry); enemy.set_meta("spec_burn_carry",carry-amount)
 		if amount>0: enemy.receive_magic_damage(amount)

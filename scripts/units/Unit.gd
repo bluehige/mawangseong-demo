@@ -574,7 +574,7 @@ func receive_damage(amount: int) -> int:
 	set_meta("redirect_actual_hp_loss",0)
 	var redirect_target: UnitActor = duo_redirect_target if duo_redirect_timer > 0.0 and is_instance_valid(duo_redirect_target) and duo_redirect_target.is_alive() else null
 	var redirect_fraction := duo_redirect_fraction if redirect_target != null else 0.0
-	if redirect_target!=null and bool(redirect_target.get_meta("promotion_plush_active",false)) and redirect_target.hp<=redirect_target.max_hp*.15:
+	if redirect_target!=null and redirect_target.has_meta("promotion_plush_active") and (not bool(redirect_target.get_meta("promotion_plush_active")) or redirect_target.hp<=redirect_target.max_hp*.15):
 		redirect_target=null; redirect_fraction=0
 	if royal_jelly_redirect_timer > 0.0 and is_instance_valid(royal_jelly_redirect_target) and royal_jelly_redirect_target.is_alive() and royal_jelly_redirect_fraction > redirect_fraction:
 		redirect_target = royal_jelly_redirect_target
@@ -592,6 +592,7 @@ func receive_damage(amount: int) -> int:
 			if receiving:
 				redirect_target.damage_redirect_in_progress=previous_redirect
 				redirect_target.set_meta("promotion_redirect_loss",int(redirect_target.get_meta("promotion_redirect_loss",0))+maxi(0,redirect_hp_before-int(redirect_target.hp)))
+				if redirect_target.hp<=redirect_target.max_hp*.15 and redirect_target.has_method("promotion_end_proxy"): redirect_target.promotion_end_proxy()
 			set_meta("redirect_actual_hp_loss",maxi(0,redirect_hp_before-int(redirect_target.hp)))
 			damage_redirect_in_progress = false
 			if redirected_dealt > 0:

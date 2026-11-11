@@ -7270,7 +7270,7 @@ func _onboarding_add_portrait(parent: Control, rect: Rect2, speaker_id: String, 
 	var texture := _onboarding_portrait_texture(portrait_path)
 	var display_rect: Rect2 = image_rect
 	var character_scale := 1.0 if speaker_id == "CHR_DARKLORD_PLAYER" else 0.8
-	var fit_character := portrait_path.contains("/portraits/uiux3d/") or portrait_path.contains("/portraits/uiux_evolution/") or portrait_path.contains("/portraits/uiux_crowns/") or portrait_path.contains("/portraits/update4/crowns/")
+	var fit_character := portrait_path.contains("/portraits/uiux3d/") or portrait_path.contains("/portraits/uiux_evolution/") or portrait_path.contains("/portraits/uiux_crowns/") or portrait_path.contains("/portraits/update4/crowns/") or portrait_path.contains("/portraits/v140_promotion/")
 	if texture != null and fit_character:
 		var texture_size := texture.get_size()
 		var fit_scale := minf(image_rect.size.x / texture_size.x, image_rect.size.y / texture_size.y)
@@ -13436,6 +13436,7 @@ func _promotion_unlock_day(monster_id: String, rule: Dictionary) -> int:
 	return maxi(12,joined+4)
 
 func _promotion_block_reason(monster_id: String, rule_id: String = "") -> String:
+	if not monster_roster.has(monster_id): return "지원 전용"
 	if not _monster_available_for_defense(monster_id) and monster_id!=KOBOLD_SCOUT_ID:
 		return "지원 전용"
 	var rule = _evolution_rule_choice(monster_id, rule_id)
@@ -13491,7 +13492,7 @@ func _promotion_role_display_name(role_tag: String) -> String:
 		"vault_guard": "금고 수호",
 		"caster": "원거리 화력",
 		"zone_support": "구역 지원"
-	}.get(role_tag, role_tag))
+	}.get(role_tag, hud.role_display_name(role_tag)))
 
 func _selected_promotion_button_text() -> String:
 	var rule = _selected_promotion_rule()

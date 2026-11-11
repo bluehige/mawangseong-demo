@@ -47,6 +47,9 @@ def connect():
                 portraits[emotion] = 'res://' + runtime
                 runtime_paths.append(runtime)
             profile['portraits'] = portraits
+            # Monsters use "down" while the authored sheet names this row "death".
+            for entry in profile['directions'].values():
+                entry['animations']['down'] = entry['animations']['death'].copy()
             profile['source_path'] = profile['directions']['SE']['sheet']
             profile['faction'] = 'monster'
             document['units'][form] = profile

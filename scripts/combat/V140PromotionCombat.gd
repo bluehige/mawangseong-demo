@@ -100,6 +100,9 @@ func cast(unit: Node, id: String, _automatic: bool) -> Dictionary:
 		var destination: Dictionary=battle.monster_skills.hop_destination(unit)
 		if destination.is_empty(): return {"ok":false}
 		var origin: Dictionary={"point":unit.position,"building":unit.assigned_room}
+		if form=="tunnel_railway":
+			origin=defense_origin(unit)
+			if origin.is_empty(): return {"ok":false}
 		unit.position=destination.point; unit.stop_navigation()
 		unit.assigned_room=destination.building; battle.homes[unit.get_instance_id()]=unit.position; unit.refresh_depth_slot()
 		var guard_seconds: float=battle.monster_skills.v(unit,id,"ally_guard_seconds",0)
@@ -117,7 +120,7 @@ func cast(unit: Node, id: String, _automatic: bool) -> Dictionary:
 			return success(null,victims,14)
 		for old in portals.duplicate():
 			if old.owner==unit: close_portal(old)
-		var pair: Dictionary={"owner":unit,"a":origin,"b":destination,"remaining":parameter(unit,"portal_seconds",12),"busy":false,"markers":[]}
+		var pair: Dictionary={"owner":unit,"a":origin,"b":destination,"remaining":parameter(unit,"portal_seconds",12),"busy":false,"markers":[],"queue":[]}
 		for endpoint in [origin,destination]:
 			var marker:=Sprite2D.new(); marker.texture=load("res://assets/maps/v130r_step2/ui/cell_highlight.png")
 			marker.position=endpoint.point; marker.modulate=Color(.3,1,1,.85); battle.visuals.add_child(marker); pair.markers.append(marker)
@@ -171,8 +174,10 @@ func cast(unit: Node, id: String, _automatic: bool) -> Dictionary:
 		if victims.is_empty(): return {"ok":false}
 		for victim in victims: victim.apply_taunt(unit,3)
 		record(unit,"gate_taunt" if form=="queue_plank" else "escort_taunt",{"targets":victims.size()})
-		return success(victims[0],victims,8 if form=="queue_plank" else 9)
+		return success(victims[0],victims,parameter(unit,"cooldown_override",8 if form=="queue_plank" else 9))
 	if id=="peekaboo" and form in ["nightmare_captain","shadow_assassin"]:
+		var armed_seconds: float=parameter(unit,"charged_stealth_seconds",4) if form=="shadow_assassin" else parameter(unit,"armed_stealth_seconds",3)
+		if _automatic and stealth_seconds(unit)<armed_seconds: return {"ok":false}
 		var victims:=enemies(unit,unit.attack_range/CELL)
 		if victims.is_empty() or not unit.stealthed(): return {"ok":false}
 		if form=="shadow_assassin" and stealth_seconds(unit)<parameter(unit,"charged_stealth_seconds",4): return {}
@@ -187,7 +192,7 @@ func cast(unit: Node, id: String, _automatic: bool) -> Dictionary:
 		unit.activate_shield(4,battle.monster_skills.v(unit,id,"reduction",.6))
 		var friends: Array=battle.monster_skills.allies(unit,parameter(unit,"rear_radius_cells",1.5)).filter(func(u): return u!=unit and behind(unit,u))
 		friends=friends.slice(0,int(parameter(unit,"ally_targets",2)))
-		for ally in friends: rear_guards.append({"owner":unit,"ally":ally,"remaining":4.0})
+		for ally in friends: rear_guards.append({"owner":unit,"ally":ally,"remaining":4.0,"facing":unit.facing.normalized()})
 		record(unit,"rear_shell_guard",{"allies":friends.size()})
 		return success(null,friends,20)
 	if id=="slime_trail" and form=="rainbow_trail":
@@ -235,16 +240,15 @@ func cast(unit: Node, id: String, _automatic: bool) -> Dictionary:
 		record(unit,"expanded_wrong_way",{"targets":victims.size(),"additional":additional})
 		return success(victims[0],victims,10)
 	if id=="map_spread" and form=="paper_crane_flight":
-		var destination: Dictionary=battle.monster_skills.hop_destination(unit)
-		if destination.is_empty(): return {"ok":false}
-		var friends: Array=battle.monster_skills.allies(unit,3).filter(func(u): return u!=unit and not u.has_meta("promotion_in_transit"))
-		friends.sort_custom(func(a,b): return a.position.distance_squared_to(destination.point)<b.position.distance_squared_to(destination.point))
-		for ally in friends:
-			var path: Array=battle.map.path_to_point(ally.position,destination.point)
-			if path_length(path)>parameter(unit,"max_transport_cells",2)*CELL or path.is_empty(): continue
-			start_transit(unit,ally,destination,path,parameter(unit,"flight_seconds",.8),"crane_flight")
-			return success(null,[ally],16)
-		return {"ok":false}
+		var plan:=crane_plan(unit)
+		if not plan.is_empty():
+			start_transit(unit,plan.ally,plan.destination,plan.path,parameter(unit,"flight_seconds",.8),"crane_flight")
+			return success(null,[plan.ally],16)
+		var friends: Array=battle.monster_skills.allies(unit,battle.monster_skills.v(unit,id,"radius_cells",2))
+		if friends.is_empty(): return {"ok":false}
+		for ally in friends: ally.apply_night_relay_buff(id,5,battle.monster_skills.v(unit,id,"move_multiplier",1.15),1)
+		record(unit,"crane_fallback_move",{"allies":friends.size()})
+		return success(null,friends,16)
 	if id=="swarm" and form in ["cheese_knights","grand_union"]:
 		var targets:=enemies(unit,unit.attack_range/CELL)
 		if targets.is_empty(): return {"ok":false}
@@ -266,7 +270,9 @@ func cast(unit: Node, id: String, _automatic: bool) -> Dictionary:
 			unit.position=unit.position.move_toward(path[1],CELL*.5); unit.refresh_depth_slot()
 		var victims: Array=battle.monster_skills.nearby(primary,battle.root.enemy_units,parameter(unit,"area_cells",1.5)).slice(0,int(parameter(unit,"max_targets",5)))
 		for victim in victims:
-			battle.monster_skills.deal(unit,victim,3*parameter(unit,"total_damage_multiplier",.6))
+			var amount: int=roundi(battle.monster_skills.damage_amount(unit,victim,1)*parameter(unit,"total_damage_multiplier",.6))
+			for contact in range(3):
+				if victim.is_alive(): battle.monster_skills.deal_amount(unit,victim,amount)
 			victim.apply_slow(parameter(unit,"slow_seconds",3),parameter(unit,"slow_factor",.75))
 		record(unit,"swarm_area",{"targets":victims.size(),"token":events.size()})
 		return success(primary,victims,parameter(unit,"cooldown_override",11))
@@ -290,6 +296,10 @@ func behind(owner: Node, ally: Node) -> bool:
 	var offset: Vector2=ally.position-owner.position
 	return offset.length()<=parameter(owner,"rear_radius_cells",1.5)*CELL and offset.normalized().dot(-owner.facing.normalized())>=cos(deg_to_rad(parameter(owner,"rear_arc_degrees",120)/2))
 
+func behind_guard(guard: Dictionary) -> bool:
+	var offset: Vector2=guard.ally.position-guard.owner.position
+	return offset.length()<=parameter(guard.owner,"rear_radius_cells",1.5)*CELL and offset.normalized().dot(-guard.facing)>=cos(deg_to_rad(parameter(guard.owner,"rear_arc_degrees",120)/2))
+
 func holy(unit: Node) -> bool:
 	return bool(DataRegistry.enemy(unit.unit_id).get("holy",false)) or "selen" in str(unit.unit_id) or "paladin" in str(unit.unit_id) or "exorcist" in str(unit.unit_id)
 
@@ -307,8 +317,25 @@ func refresh_curses(victim: Node) -> void:
 	victim.set_meta("promotion_curses",entries)
 	victim.set_meta("curse_until",until); victim.set_meta("curse_attack_multiplier",attack); victim.set_meta("curse_damage_multiplier",damage)
 
+func stop_proxy(owner: Node) -> void:
+	for group in proxy_groups.duplicate():
+		if group.owner!=owner: continue
+		for ally in group.allies:
+			if is_instance_valid(ally) and ally.duo_redirect_target==owner: ally.duo_redirect_timer=0
+		owner.set_meta("promotion_plush_active",false)
+		var loss:=int(owner.get_meta("promotion_redirect_loss",0))
+		var amount:=mini(roundi(loss*parameter(owner,"self_heal_redirect_ratio",.25)),roundi(owner.max_hp*parameter(owner,"self_heal_max_hp_cap",.15)))
+		var before: int=owner.hp
+		if owner.is_alive(): owner.heal(amount)
+		record(owner,"plush_stitched",{"actual_redirect_loss":loss,"healed":maxi(0,int(owner.hp)-before)})
+		proxy_groups.erase(group)
+
 func stealth_seconds(unit: Node) -> float:
 	return maxf(0,unit.new_skill_clock-float(unit.get_meta("promotion_stealth_since",unit.new_skill_clock)))
+
+func charging_stealth(unit: Node) -> bool:
+	var form:=branch(unit)
+	return unit.stealthed() and ((form=="nightmare_captain" and stealth_seconds(unit)<parameter(unit,"armed_stealth_seconds",3)) or (form=="shadow_assassin" and stealth_seconds(unit)<parameter(unit,"charged_stealth_seconds",4)))
 
 func ambush_rank(unit: Node) -> int:
 	var id: String=str(unit.unit_id)
@@ -322,6 +349,7 @@ func stealth_released(unit: Node) -> void:
 	unit.remove_meta("promotion_stealth_since")
 	if branch(unit)!="nightmare_captain" or seconds<parameter(unit,"armed_stealth_seconds",3) or not unit.skill_ready("peekaboo"): return
 	var victims: Array=enemies(unit,parameter(unit,"self_fear_radius_cells",1.5)).filter(func(u): return ordinary(u)).slice(0,int(parameter(unit,"fear_max_targets",4)))
+	if victims.is_empty() or not unit.is_alive(): return
 	for victim in victims: battle.monster_skills.false_goal(victim,"entrance",parameter(unit,"fear_seconds",2.5))
 	unit.set_skill_cooldown("peekaboo",11)
 	record(unit,"reveal_fear",{"targets":victims.size(),"hidden_seconds":seconds})
@@ -348,8 +376,22 @@ func duel_target(unit: Node) -> Node:
 		if state.victim==unit and ordinary(unit): return state.owner
 	return null
 
+func boss_threat(unit: Node) -> Node:
+	for state in duels:
+		if valid_duel(state) and state.victim==unit and not ordinary(unit): return state.owner
+	return null
+
 func movement(unit: Node) -> bool:
 	var form:=branch(unit)
+	if form=="shadow_assassin" and unit.stealthed():
+		var victim:=preferred_target(unit)
+		if victim==null: return false
+		if victim.position.distance_to(unit.position)<=unit.attack_range and stealth_seconds(unit)>=parameter(unit,"charged_stealth_seconds",4):
+			battle.try_auto_monster_skill(unit); return false
+		var rear: Vector2=battle.map.clamp_to_walkable(victim.position-victim.facing.normalized()*CELL*.65)
+		if rear.distance_to(battle.home(unit))>3*CELL: rear=victim.position
+		battle.move_unit_to_point(unit,rear,true)
+		return true
 	if form not in ["queue_plank","shelter_plank"]: return false
 	var destination: Vector2=unit.position
 	if form=="shelter_plank":
@@ -375,9 +417,34 @@ func movement(unit: Node) -> bool:
 
 func incoming(unit: Node, amount: int) -> int:
 	var reduction:=0.0
-	for guard in rear_guards:
-		if guard.ally==unit and is_instance_valid(guard.owner) and guard.owner.is_alive() and behind(guard.owner,unit): reduction=maxf(reduction,parameter(guard.owner,"ally_damage_reduction",.2))
+	for guard in rear_guards.duplicate():
+		if not is_instance_valid(guard.owner) or not is_instance_valid(guard.ally) or not guard.owner.is_alive() or not guard.ally.is_alive() or not behind_guard(guard): rear_guards.erase(guard); continue
+		if guard.ally==unit: reduction=maxf(reduction,parameter(guard.owner,"ally_damage_reduction",.2))
 	return roundi(amount*(1-reduction))
+
+func crane_plan(unit: Node) -> Dictionary:
+	var best: Dictionary={}; var score: float=-INF
+	var source_line: String=str(battle.map.tags_at(battle.map.cell(unit.position)).get("defense_line","1"))
+	var order: Dictionary={"1":1,"2":2,"final":3}
+	for building in battle.view.placement.defense_points:
+		for cell in battle.view.placement.defense_points[building]:
+			var point: Vector2=battle.map.world(cell)
+			var line: String=str(battle.map.tags_at(cell).get("defense_line","1"))
+			if int(order.get(line,1))<int(order.get(source_line,1)) or int(order.get(line,1))>int(order.get(source_line,1))+1: continue
+			if occupied(point) or reserved(point): continue
+			var pressure: float=battle.root.enemy_units.filter(func(u): return u.is_alive() and u.position.distance_to(point)<=2*CELL).size()
+			for ally in battle.monster_skills.allies(unit,3):
+				if ally==unit or ally.has_meta("promotion_in_transit") or bool(ally.get_meta("summoned",false)) or bool(ally.get_meta("fixed_facility",false)): continue
+				var path: Array=battle.map.path_to_point(ally.position,point)
+				path.push_front(ally.position)
+				var length:=path_length(path)
+				if path.size()<2 or length>CELL*parameter(unit,"max_transport_cells",2) or length<CELL*.3: continue
+				var candidate: float=pressure*10000-length
+				if candidate>score: score=candidate; best={"ally":ally,"destination":{"point":point,"building":building},"path":path}
+	return best
+
+func reserved(point: Vector2) -> bool:
+	return transits.any(func(state): return state.destination.point.distance_to(point)<CELL*.45)
 
 func trail_cell(unit: Node, cell: Vector2i) -> void:
 	if not battle.map.is_road(cell): return
@@ -410,22 +477,52 @@ func path_point(path: Array, fraction: float) -> Vector2:
 	return path[-1]
 
 func close_portal(pair: Dictionary) -> void:
+	for waiting in pair.get("queue",[]):
+		if is_instance_valid(waiting.ally):
+			waiting.ally.position=waiting.origin; waiting.ally.remove_meta("promotion_railway_waiting")
+			record(pair.owner,"railway_queue_cancelled")
 	for marker in pair.markers:
 		if is_instance_valid(marker): marker.queue_free()
 	portals.erase(pair)
 
 func click_portal(point: Vector2, ally: Node) -> bool:
-	if not is_instance_valid(ally) or ally.faction!="monster" or not ally.is_alive() or ally.has_meta("promotion_in_transit") or battle.root.combat_paused: return false
+	if not is_instance_valid(ally) or ally.faction!="monster" or not ally.is_alive() or ally.has_meta("promotion_in_transit") or ally.has_meta("promotion_railway_waiting") or battle.root.combat_paused: return false
 	if bool(ally.get_meta("summoned",false)) or bool(ally.get_meta("fixed_facility",false)): return false
 	for pair in portals:
-		if pair.busy or not pair.owner.is_alive() or ally.new_skill_clock<float(ally.get_meta("promotion_railway_ready",0)): continue
+		if not pair.owner.is_alive() or ally.new_skill_clock<float(ally.get_meta("promotion_railway_ready",0)): continue
 		for endpoints in [[pair.a,pair.b],[pair.b,pair.a]]:
 			if point.distance_to(endpoints[0].point)>CELL*.55 or ally.position.distance_to(endpoints[0].point)>CELL*.8: continue
-			pair.busy=true
-			start_transit(pair.owner,ally,endpoints[1],[ally.position,ally.position],parameter(pair.owner,"transit_seconds",1),"railway")
-			transits[-1]["portal"]=pair
+			if pair.busy:
+				pair.queue.append({"ally":ally,"origin":ally.position,"destination":endpoints[1]})
+				ally.set_meta("promotion_railway_waiting",true); ally.stop_navigation()
+				record(pair.owner,"railway_queued",{"ally":ally.unit_id})
+			else: start_railway(pair,ally,endpoints[1])
 			return true
 	return false
+
+func defense_origin(unit: Node) -> Dictionary:
+	for building in battle.view.placement.defense_points:
+		for cell in battle.view.placement.defense_points[building]:
+			var point: Vector2=battle.map.world(cell)
+			if point.distance_to(unit.position)<=CELL*.8: return {"point":point,"building":building}
+	return {}
+
+func free_exit(endpoint: Dictionary, ally: Node) -> Vector2:
+	var options: Array=[endpoint.point]
+	var cell: Vector2i=battle.map.nearest_cell(endpoint.point)
+	for offset in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
+		if battle.map.is_road(cell+offset): options.append(battle.map.world(cell+offset))
+	for point in options:
+		if not occupied(point,ally) and not reserved(point): return point
+	return Vector2.INF
+
+func start_railway(pair: Dictionary, ally: Node, endpoint: Dictionary) -> void:
+	var destination: Dictionary=endpoint.duplicate(true)
+	var exit_point:=free_exit(endpoint,ally)
+	if exit_point!=Vector2.INF: destination.point=exit_point
+	pair.busy=true
+	start_transit(pair.owner,ally,destination,[ally.position,ally.position],parameter(pair.owner,"transit_seconds",1),"railway")
+	transits[-1]["portal"]=pair
 
 func tick(delta: float) -> void:
 	for i in range(duels.size()-1,-1,-1):
@@ -437,7 +534,12 @@ func tick(delta: float) -> void:
 			duels.remove_at(i)
 	for pair in portals.duplicate():
 		pair.remaining-=delta
-		if pair.remaining<=0 or not is_instance_valid(pair.owner) or not pair.owner.is_alive(): close_portal(pair)
+		if pair.remaining<=0 or not is_instance_valid(pair.owner) or not pair.owner.is_alive(): close_portal(pair); continue
+		if not pair.busy and not pair.queue.is_empty():
+			var waiting: Dictionary=pair.queue.pop_front()
+			if is_instance_valid(waiting.ally):
+				waiting.ally.remove_meta("promotion_railway_waiting")
+				if waiting.ally.is_alive() and waiting.ally.position.distance_to(waiting.origin)<CELL*.8: start_railway(pair,waiting.ally,waiting.destination)
 	for victim in battle.root.enemy_units:
 		if is_instance_valid(victim) and victim.has_meta("promotion_curses"): refresh_curses(victim)
 	for i in range(delayed_curses.size()-1,-1,-1):
@@ -453,22 +555,20 @@ func tick(delta: float) -> void:
 		var owner: Node=group.owner
 		group.remaining-=delta
 		if group.remaining>0 and is_instance_valid(owner) and owner.is_alive() and owner.hp>owner.max_hp*.15: continue
-		for ally in group.allies:
-			if is_instance_valid(ally) and ally.duo_redirect_target==owner: ally.duo_redirect_timer=0
-		if is_instance_valid(owner):
-			owner.set_meta("promotion_plush_active",false)
-			var loss:=int(owner.get_meta("promotion_redirect_loss",0))
-			var heal:=mini(roundi(loss*parameter(owner,"self_heal_redirect_ratio",.25)),roundi(owner.max_hp*parameter(owner,"self_heal_max_hp_cap",.15)))
-			var before: int=owner.hp
-			if owner.is_alive(): owner.heal(heal)
-			record(owner,"plush_stitched",{"actual_redirect_loss":loss,"healed":maxi(0,int(owner.hp)-before)})
-		proxy_groups.remove_at(i)
+		if is_instance_valid(owner): stop_proxy(owner)
+		else: proxy_groups.remove_at(i)
 	for i in range(reveal_zones.size()-1,-1,-1):
 		var zone: Dictionary=reveal_zones[i]
 		zone.remaining-=delta
 		if zone.remaining<=0: reveal_zones.remove_at(i); continue
 		for enemy in battle.root.enemy_units:
 			if enemy.is_alive() and enemy.position.distance_to(zone.point)<=zone.radius: enemy.set_meta("revealed_until",enemy.new_skill_clock+.25)
+	var dominant: Dictionary={}
+	for victim in battle.root.enemy_units: victim.set_meta("promotion_burn_slice_dps",0)
+	for burn in burns:
+		if not is_instance_valid(burn.victim) or not burn.victim.is_alive() or burn.remaining<=0: continue
+		var key: int=burn.victim.get_instance_id()
+		if not dominant.has(key) or burn.damage>dominant[key].damage or (burn.damage==dominant[key].damage and burn.owner.get_instance_id()<dominant[key].owner.get_instance_id()): dominant[key]=burn
 	for i in range(burns.size()-1,-1,-1):
 		var burn: Dictionary=burns[i]
 		var victim: Node=burn.victim
@@ -477,22 +577,33 @@ func tick(delta: float) -> void:
 		burn.remaining-=delta; burn.next-=elapsed
 		while burn.next<=.00001:
 			burn.next+=1
-			var stronger: bool=burns.any(func(other): return other.victim==victim and other.remaining>0 and other.damage>burn.damage)
+			var stronger: bool=dominant.has(victim.get_instance_id()) and dominant[victim.get_instance_id()].owner!=burn.owner
 			var spec_dps: float=float(victim.get_meta("spec_burn_dps",0)) if victim.new_skill_clock<float(victim.get_meta("spec_burn_until",0)) else 0
 			if not stronger and float(burn.damage)>=spec_dps:
 				victim.incoming_source=burn.owner
 				victim.receive_magic_damage(int(burn.damage))
+				victim.set_meta("promotion_burn_slice_dps",maxf(float(victim.get_meta("promotion_burn_slice_dps",0)),float(burn.damage)))
 			var eroded:=0
-			if victim.is_alive() and holy(victim):
+			if not stronger and victim.is_alive() and holy(victim):
 				for key in ["patch_plate_barrier","mori_barrier","duo_barrier"]:
 					var amount:=floori(int(victim.get(key))*parameter(burn.owner,"holy_shield_current_ratio_per_second",.08))
 					victim.set(key,int(victim.get(key))-amount); eroded+=amount
 			record(burn.owner,"soulflame_tick",{"damage":burn.damage,"shield_eroded":eroded})
 			if not victim.is_alive(): break
 		if burn.remaining<=0: burns.remove_at(i)
+	# Publish this simulation slice's strongest actual tick to the old burn layer.
+	# No historical maximum survives into a weaker recast.
+	for victim in battle.root.enemy_units:
+		victim.set_meta("promotion_burn_dps",0)
+		victim.set_meta("promotion_burn_until",0)
+		for burn in burns:
+			if burn.victim==victim and burn.remaining>0:
+				victim.set_meta("promotion_burn_dps",maxf(float(victim.get_meta("promotion_burn_dps")),float(burn.damage)))
+				victim.set_meta("promotion_burn_until",maxf(float(victim.get_meta("promotion_burn_until")),victim.new_skill_clock+burn.remaining))
 	for i in range(rear_guards.size()-1,-1,-1):
 		rear_guards[i].remaining-=delta
-		if rear_guards[i].remaining<=0: rear_guards.remove_at(i)
+		var guard: Dictionary=rear_guards[i]
+		if guard.remaining<=0 or not is_instance_valid(guard.owner) or not is_instance_valid(guard.ally) or not guard.owner.is_alive() or not guard.ally.is_alive() or not behind_guard(guard): rear_guards.remove_at(i)
 	for unit in battle.root.monster_units:
 		if not unit.is_alive(): continue
 		if unit.unit_id=="under_bed_shadow":
@@ -516,7 +627,9 @@ func tick(delta: float) -> void:
 	for i in range(transits.size()-1,-1,-1):
 		var state: Dictionary=transits[i]
 		var ally: Node=state.unit
-		if not is_instance_valid(ally) or not ally.is_alive(): transits.remove_at(i); continue
+		if not is_instance_valid(ally) or not ally.is_alive():
+			if state.has("portal"): state.portal.busy=false
+			transits.remove_at(i); continue
 		state.elapsed+=delta
 		ally.stop_navigation()
 		ally.position=path_point(state.path,minf(1,state.elapsed/state.seconds))
@@ -534,4 +647,4 @@ func tick(delta: float) -> void:
 		if state.has("portal"):
 			state.portal.busy=false
 			ally.set_meta("promotion_railway_ready",ally.new_skill_clock+parameter(state.owner,"ally_transit_cooldown",4))
-		ally.remove_meta("promotion_in_transit"); transits.remove_at(i)
+		ally.remove_meta("promotion_in_transit"); ally.refresh_depth_slot(); transits.remove_at(i)

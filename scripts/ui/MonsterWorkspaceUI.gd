@@ -456,6 +456,7 @@ func _specialization(parent: Control, id: String) -> void:
 		if reason != "": kit_line(content,LanguageSettings.ui_text(reason),"",MUTED)
 
 func promotion_capacity() -> String:
+	if GameState.day<12: return loc("승급 DAY12 해금","Promotions unlock DAY12","晋升于第12天解锁")
 	var done: int = root._promotion_count()
 	var limit: int = root._promotion_limit_for_current_day()
 	var text := loc("승급 완료 %d명 / 허용 총 %d명","Promoted %d / Total allowed %d","已晋升 %d名 / 允许总计 %d名") % [done,limit] if limit > 0 else loc("승급 완료 %d명 · 인원 제한 없음","Promoted %d · No roster limit","已晋升 %d名 · 人数不限") % done
@@ -466,8 +467,7 @@ func promotion_capacity() -> String:
 	text += loc(" · 현재 조건 충족 %d명"," · Eligible now %d"," · 当前符合条件 %d名") % ready
 	if limit > 0:
 		for day in range(GameState.day+1,31):
-			var info: Dictionary = root._campaign_day_info(day)
-			var future := int(info.get("promotion_limit",1 if bool(info.get("first_promotion_limit",false)) or day < root.SECOND_PROMOTION_UNLOCK_DAY else 0))
+			var future := preload("res://scripts/systems/monsters/PromotionRules.gd").team_limit(day)
 			if future == 0 or future > limit:
 				text += loc(" · 다음 확대 DAY%d (%s)"," · Next expansion DAY%d (%s)"," · 下次扩充 第%d天 (%s)") % [day,str(future) if future > 0 else loc("제한 없음","Unlimited","无限制")]
 				break

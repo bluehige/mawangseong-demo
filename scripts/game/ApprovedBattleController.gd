@@ -348,8 +348,9 @@ func local_target(unit: Node) -> Node:
 		if is_instance_valid(marked) and marked in candidates: return marked
 	return TargetingService.monster_priority(unit,candidates,map,"throne","vault")
 
+
 func update_monster_path(unit: Node) -> void:
-	if unit.has_meta("promotion_in_transit"): return
+	if unit.has_meta("promotion_in_transit") or unit.has_meta("promotion_railway_waiting"): return
 	if unit==direct_unit: return
 	# Orders retain the ordinary defense safety response while changing intent.
 	if command_remaining()>0 and command in ["focus_attack","hold_ground"] and float(unit.hp)/maxf(1,float(unit.max_hp))<=.55:
@@ -397,6 +398,8 @@ func enemy_engagement_target(enemy: Node) -> Node:
 	if blocker!=null: return blocker
 	var forced: Node=enemy.forced_attack_target(root.monster_units,260)
 	if forced!=null and forced.is_targetable_by(enemy): return forced
+	var priority: Node=promotions.boss_threat(enemy)
+	if priority!=null: return priority
 	if bool(enemy.get_meta("objective_priority",false)) and enemy.unit_id in OBJECTIVE_ROLES: return null
 	return TargetingService.nearest(enemy,root.monster_units,maxf(80,enemy.attack_range))
 
@@ -450,6 +453,8 @@ func update_enemy_path(unit: Node) -> void:
 		unit.goal_room = str(unit.get_meta("next_objective")); unit.remove_meta("next_objective")
 	if unit.unit_id=="thief" and float(root.thief_steal_timers.get(unit,0))<-100:
 		unit.goal_room = "entrance"
+	# A soft duel threat never cancels a boss's own skill or forced phase action.
+	if promotions.boss_threat(unit)!=null and _hero_skills_enabled() and _is_hero_unit(unit) and _run_hero_skill(unit): return
 	var target: Node = enemy_engagement_target(unit)
 	if target!=null:
 		if _hold_attack_position(unit,target): return
@@ -496,6 +501,7 @@ func _hold_attack_position(unit: Node, target: Node) -> bool:
 	return true
 
 func try_attack(attacker: Node, opponents: Array) -> void:
+	if promotions.charging_stealth(attacker): return
 	if attacker.combat_feel!=null and attacker.combat_feel.locked(): return
 	if attacker.faction==Constants.FACTION_ENEMY and enemy_engagement_target(attacker)==null: return
 	if attacker==direct_unit and not attacker.path_points.is_empty(): return
@@ -506,6 +512,14 @@ func prioritizes_throne(enemy: Node) -> bool:
 	return enemy.faction==Constants.FACTION_ENEMY and enemy.goal_room=="throne" and bool(enemy.get_meta("attack_throne",false)) and bool(enemy.get_meta("objective_priority",false)) and enemy_engagement_target(enemy)==null
 
 func _combat_action_target(attacker: Node, opponents: Array, max_distance: float) -> Node:
+	var duelist: Node=promotions.duel_target(attacker)
+	if duelist!=null:
+		return duelist if duelist in opponents and duelist.is_targetable_by(attacker) and attacker.position.distance_to(duelist.position)<=max_distance else null
+	if promotions.branch(attacker)=="shadow_assassin" and attacker.stealthed() and attacker.forced_attack_target(opponents,max_distance)==null:
+		var ambush: Node=promotions.preferred_target(attacker)
+		if ambush!=null: return ambush if ambush in opponents and attacker.position.distance_to(ambush.position)<=max_distance else null
+	var priority: Node=promotions.boss_threat(attacker)
+	if priority!=null and attacker.forced_attack_target(opponents,max_distance)==null and _committed_combat_target(attacker,opponents)==null and priority in opponents and priority.position.distance_to(attacker.position)<=max_distance: return priority
 	if attacker.faction==Constants.FACTION_ENEMY:
 		var defender := enemy_engagement_target(attacker)
 		return defender if defender!=null and attacker.position.distance_to(defender.position)<=max_distance else null

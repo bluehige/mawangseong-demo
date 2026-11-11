@@ -117,6 +117,9 @@ func check_promotions() -> void:
 		GameState.gold=10000; GameState.mana=10000; GameState.infamy=10000
 		var rule: Dictionary=DataRegistry.evolution_rule(id).duplicate(true); rule.id=id
 		var species: String=rule.monster_id
+		GameState.day=maxi(12,int(rule.get("unlock_day",12)))
+		if not game.monster_roster.has(species): game.monster_roster[species]={"level":1,"exp":0,"bond":0,"room":"barracks","personal_record":{"joined_day":int(rule.get("nominal_join_day_draft",1))}}
+		if rule.has("unlock_from_join_day"): game.monster_roster[species].personal_record={"joined_day":int(rule.get("nominal_join_day_draft",1))}
 		game.monster_roster[species].level=5; game.monster_roster[species].bond=100; game.selected_monster_id=species
 		game._set_screen("monster",false); await settle()
 		var old_path: String=game.management_scene.monster_portrait_path(species)

@@ -49,6 +49,10 @@ def run(scene, args=()):
     cmd = [exe, "--path", str(ROOT), "--headless", "--audio-driver", "Dummy",
            "--rendering-method", "gl_compatibility", "--scene",
            f"res://tools/tests/{scene}.tscn", "--", *args]
+    if scene == "V140PromotionImport":
+        # Required preprocessing for newly copied textures; same ownership,
+        # capacity, isolation and error checks as every headless test.
+        cmd = [exe, "--path", str(ROOT), "--headless", "--editor", "--import"]
     started = time.monotonic()
     peak = 0
     with (folder / "stdout.log").open("w", encoding="utf-8") as stdout, \
@@ -81,7 +85,14 @@ def run(scene, args=()):
                   unexpected_stderr=unexpected, args=list(args))
     (folder / "run.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
     (OUT / scene / "latest.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
-    print(json.dumps(result), flush=True)
+    summary = dict(result)
+    summary["stderr_bytes"] = len(diagnostic.encode("utf-8"))
+    # Full diagnostics remain in run.json and stderr.log, without flooding a
+    # coordinator's console when one engine error repeats through UI callbacks.
+    for key in ("stderr", "unexpected_stderr"):
+        if len(summary[key]) > 3000:
+            summary[key] = "[See stderr.log for full diagnostics]\n" + summary[key][-3000:]
+    print(json.dumps(summary), flush=True)
     print((folder / "stdout.log").read_text(encoding="utf-8", errors="replace")[-1800:], flush=True)
     return int(proc.returncode != 0 or bool(unexpected.strip()) or bool(owned()))
 

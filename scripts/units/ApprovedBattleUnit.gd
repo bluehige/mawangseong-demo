@@ -432,6 +432,9 @@ func receive_damage(amount: int) -> int:
 	if lost>0: break_stealth()
 	return lost
 
+func promotion_end_proxy() -> void:
+	if battle_runtime!=null: battle_runtime.promotions.stop_proxy(self)
+
 func apply_root(seconds: float) -> void:
 	if new_skill_clock<float(get_meta("spec_immunity_until",0)): return
 	root_timer = maxf(root_timer,_heart_control_duration(seconds))

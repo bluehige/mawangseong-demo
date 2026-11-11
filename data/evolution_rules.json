@@ -1449,7 +1449,9 @@
       "summary_en": "Guard the busiest approach; taunt nearby enemies every 8 seconds.",
       "summary_zh_CN": "守住敌人最多的路口，每8秒嘲讽附近敌人。"
     },
-    "behavior_parameters": {},
+    "behavior_parameters": {
+      "cooldown_override": 8
+    },
     "role_summary_en": "Guard the busiest approach; taunt nearby enemies every 8 seconds.",
     "role_summary_zh_CN": "守住敌人最多的路口，每8秒嘲讽附近敌人。",
     "balance_note": "0189 adopted design values; balance review in stage 5."
@@ -1498,7 +1500,9 @@
       "summary_en": "Escort the most wounded nearby ally; taunt every 9 seconds.",
       "summary_zh_CN": "护送附近伤势最重的伙伴，每9秒嘲讽。"
     },
-    "behavior_parameters": {},
+    "behavior_parameters": {
+      "cooldown_override": 9
+    },
     "role_summary_en": "Escort the most wounded nearby ally; taunt every 9 seconds.",
     "role_summary_zh_CN": "护送附近伤势最重的伙伴，每9秒嘲讽。",
     "balance_note": "0189 adopted design values; balance review in stage 5."

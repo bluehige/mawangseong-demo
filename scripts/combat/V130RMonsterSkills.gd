@@ -312,6 +312,9 @@ func _peekaboo_contact(caster: Node, victim: Node, amount: int, affected: Array,
 
 func deal(caster: Node, victim: Node, multiplier: float, magic: bool = false) -> int:
 	var amount := damage_amount(caster,victim,multiplier)
+	return deal_amount(caster,victim,amount,magic)
+
+func deal_amount(caster: Node, victim: Node, amount: int, magic: bool = false) -> int:
 	victim.incoming_source = caster
 	var hp_before: int=victim.hp
 	var lost: int = victim.receive_magic_damage(amount) if magic else victim.receive_damage(amount)

@@ -49,12 +49,16 @@ def main():
         rule['unlock_from_join_day'] = True
         rule['behavior_id'] = spec['branch']
         rule['behavior_status'] = 'pending_0189b' if spec['monster_id'] in contracts else 'pending_0189a'
+        if live.get(form, {}).get('behavior_status') == 'implemented_0189a':
+            rule['behavior_status'] = 'implemented_0189a'
         rule['ai_behavior'] = 'default'
         profile = profiles[form]
         rule.update(combat_sprite=profile['directions']['SE']['sheet'], portrait=profile['portraits']['base'], portrait_variants={k:profile['portraits'][k] for k in ('victory','wounded')}, icon=profile['portraits']['base'])
         upgrade = spec['skill_upgrade']
         rule['skill_upgrade'] = {'skill_id':upgrade['skill_id'], 'summary':upgrade['summary']}
         rule['behavior_parameters'] = upgrade.get('draft_parameters', {}).copy()
+        if spec['branch'] in ('queue_plank', 'shelter_plank'):
+            rule['behavior_parameters']['cooldown_override'] = 8 if spec['branch']=='queue_plank' else 9
         if spec['monster_id'] == 'spore_healer':
             rule['skill_upgrade']['cooldown_reduction'] = 1 if spec['branch']=='rescue_lantern' else 2
         en, zh = DESCRIPTIONS[spec['branch']]

@@ -146391,6 +146391,16 @@
               ],
               "fps": 7,
               "loop": false
+            },
+            "down": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
             }
           },
           "palette": [
@@ -146864,6 +146874,16 @@
               "loop": false
             },
             "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            },
+            "down": {
               "frames": [
                 30,
                 31,
@@ -147382,6 +147402,16 @@
               ],
               "fps": 7,
               "loop": false
+            },
+            "down": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
             }
           },
           "palette": [
@@ -147855,6 +147885,16 @@
               "loop": false
             },
             "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            },
+            "down": {
               "frames": [
                 30,
                 31,
@@ -148373,6 +148413,16 @@
               ],
               "fps": 7,
               "loop": false
+            },
+            "down": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
             }
           },
           "palette": [
@@ -148846,6 +148896,16 @@
               "loop": false
             },
             "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            },
+            "down": {
               "frames": [
                 30,
                 31,
@@ -149364,6 +149424,16 @@
               ],
               "fps": 7,
               "loop": false
+            },
+            "down": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
             }
           },
           "palette": [
@@ -149837,6 +149907,16 @@
               "loop": false
             },
             "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            },
+            "down": {
               "frames": [
                 30,
                 31,
@@ -150355,6 +150435,16 @@
               ],
               "fps": 7,
               "loop": false
+            },
+            "down": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
             }
           },
           "palette": [
@@ -150828,6 +150918,16 @@
               "loop": false
             },
             "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            },
+            "down": {
               "frames": [
                 30,
                 31,
@@ -151346,6 +151446,16 @@
               ],
               "fps": 7,
               "loop": false
+            },
+            "down": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
             }
           },
           "palette": [
@@ -151819,6 +151929,16 @@
               "loop": false
             },
             "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            },
+            "down": {
               "frames": [
                 30,
                 31,
@@ -152337,6 +152457,16 @@
               ],
               "fps": 7,
               "loop": false
+            },
+            "down": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
             }
           },
           "palette": [
@@ -152810,6 +152940,16 @@
               "loop": false
             },
             "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            },
+            "down": {
               "frames": [
                 30,
                 31,
@@ -153328,6 +153468,16 @@
               ],
               "fps": 7,
               "loop": false
+            },
+            "down": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
             }
           },
           "palette": [
@@ -153801,6 +153951,16 @@
               "loop": false
             },
             "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            },
+            "down": {
               "frames": [
                 30,
                 31,
@@ -154319,6 +154479,16 @@
               ],
               "fps": 7,
               "loop": false
+            },
+            "down": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
             }
           },
           "palette": [
@@ -154792,6 +154962,16 @@
               "loop": false
             },
             "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            },
+            "down": {
               "frames": [
                 30,
                 31,
@@ -155310,6 +155490,16 @@
               ],
               "fps": 7,
               "loop": false
+            },
+            "down": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
             }
           },
           "palette": [
@@ -155783,6 +155973,16 @@
               "loop": false
             },
             "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            },
+            "down": {
               "frames": [
                 30,
                 31,
@@ -156301,6 +156501,16 @@
               ],
               "fps": 7,
               "loop": false
+            },
+            "down": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
             }
           },
           "palette": [
@@ -156774,6 +156984,16 @@
               "loop": false
             },
             "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            },
+            "down": {
               "frames": [
                 30,
                 31,
@@ -157292,6 +157512,16 @@
               ],
               "fps": 7,
               "loop": false
+            },
+            "down": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
             }
           },
           "palette": [
@@ -157765,6 +157995,16 @@
               "loop": false
             },
             "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            },
+            "down": {
               "frames": [
                 30,
                 31,
@@ -158283,6 +158523,16 @@
               ],
               "fps": 7,
               "loop": false
+            },
+            "down": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
             }
           },
           "palette": [
@@ -158756,6 +159006,16 @@
               "loop": false
             },
             "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            },
+            "down": {
               "frames": [
                 30,
                 31,
@@ -159274,6 +159534,16 @@
               ],
               "fps": 7,
               "loop": false
+            },
+            "down": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
             }
           },
           "palette": [
@@ -159747,6 +160017,16 @@
               "loop": false
             },
             "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            },
+            "down": {
               "frames": [
                 30,
                 31,
@@ -160265,6 +160545,16 @@
               ],
               "fps": 7,
               "loop": false
+            },
+            "down": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
             }
           },
           "palette": [
@@ -160738,6 +161028,16 @@
               "loop": false
             },
             "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            },
+            "down": {
               "frames": [
                 30,
                 31,
@@ -161256,6 +161556,16 @@
               ],
               "fps": 7,
               "loop": false
+            },
+            "down": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
             }
           },
           "palette": [
@@ -161729,6 +162039,16 @@
               "loop": false
             },
             "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            },
+            "down": {
               "frames": [
                 30,
                 31,
@@ -162247,6 +162567,16 @@
               ],
               "fps": 7,
               "loop": false
+            },
+            "down": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
             }
           },
           "palette": [
@@ -162720,6 +163050,16 @@
               "loop": false
             },
             "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            },
+            "down": {
               "frames": [
                 30,
                 31,
@@ -163238,6 +163578,16 @@
               ],
               "fps": 7,
               "loop": false
+            },
+            "down": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
             }
           },
           "palette": [
@@ -163711,6 +164061,16 @@
               "loop": false
             },
             "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            },
+            "down": {
               "frames": [
                 30,
                 31,
@@ -164229,6 +164589,16 @@
               ],
               "fps": 7,
               "loop": false
+            },
+            "down": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
             }
           },
           "palette": [
@@ -164702,6 +165072,16 @@
               "loop": false
             },
             "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            },
+            "down": {
               "frames": [
                 30,
                 31,
@@ -165220,6 +165600,16 @@
               ],
               "fps": 7,
               "loop": false
+            },
+            "down": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
             }
           },
           "palette": [
@@ -165693,6 +166083,16 @@
               "loop": false
             },
             "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            },
+            "down": {
               "frames": [
                 30,
                 31,
@@ -166211,6 +166611,16 @@
               ],
               "fps": 7,
               "loop": false
+            },
+            "down": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
             }
           },
           "palette": [
@@ -166684,6 +167094,16 @@
               "loop": false
             },
             "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            },
+            "down": {
               "frames": [
                 30,
                 31,
@@ -167202,6 +167622,16 @@
               ],
               "fps": 7,
               "loop": false
+            },
+            "down": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
             }
           },
           "palette": [
@@ -167675,6 +168105,16 @@
               "loop": false
             },
             "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            },
+            "down": {
               "frames": [
                 30,
                 31,
@@ -168193,6 +168633,16 @@
               ],
               "fps": 7,
               "loop": false
+            },
+            "down": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
             }
           },
           "palette": [
@@ -168666,6 +169116,16 @@
               "loop": false
             },
             "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            },
+            "down": {
               "frames": [
                 30,
                 31,
@@ -169184,6 +169644,16 @@
               ],
               "fps": 7,
               "loop": false
+            },
+            "down": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
             }
           },
           "palette": [
@@ -169657,6 +170127,16 @@
               "loop": false
             },
             "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            },
+            "down": {
               "frames": [
                 30,
                 31,
@@ -170175,6 +170655,16 @@
               ],
               "fps": 7,
               "loop": false
+            },
+            "down": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
             }
           },
           "palette": [
@@ -170648,6 +171138,16 @@
               "loop": false
             },
             "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            },
+            "down": {
               "frames": [
                 30,
                 31,
@@ -171166,6 +171666,16 @@
               ],
               "fps": 7,
               "loop": false
+            },
+            "down": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
             }
           },
           "palette": [
@@ -171639,6 +172149,16 @@
               "loop": false
             },
             "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            },
+            "down": {
               "frames": [
                 30,
                 31,
@@ -172157,6 +172677,16 @@
               ],
               "fps": 7,
               "loop": false
+            },
+            "down": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
             }
           },
           "palette": [
@@ -172630,6 +173160,16 @@
               "loop": false
             },
             "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            },
+            "down": {
               "frames": [
                 30,
                 31,
@@ -173148,6 +173688,16 @@
               ],
               "fps": 7,
               "loop": false
+            },
+            "down": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
             }
           },
           "palette": [
@@ -173621,6 +174171,16 @@
               "loop": false
             },
             "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            },
+            "down": {
               "frames": [
                 30,
                 31,
@@ -174139,6 +174699,16 @@
               ],
               "fps": 7,
               "loop": false
+            },
+            "down": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
             }
           },
           "palette": [
@@ -174612,6 +175182,16 @@
               "loop": false
             },
             "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            },
+            "down": {
               "frames": [
                 30,
                 31,
@@ -175130,6 +175710,16 @@
               ],
               "fps": 7,
               "loop": false
+            },
+            "down": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
             }
           },
           "palette": [
@@ -175603,6 +176193,16 @@
               "loop": false
             },
             "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            },
+            "down": {
               "frames": [
                 30,
                 31,
@@ -176121,6 +176721,16 @@
               ],
               "fps": 7,
               "loop": false
+            },
+            "down": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
             }
           },
           "palette": [
@@ -176594,6 +177204,16 @@
               "loop": false
             },
             "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            },
+            "down": {
               "frames": [
                 30,
                 31,
@@ -177112,6 +177732,16 @@
               ],
               "fps": 7,
               "loop": false
+            },
+            "down": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
             }
           },
           "palette": [
@@ -177585,6 +178215,16 @@
               "loop": false
             },
             "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            },
+            "down": {
               "frames": [
                 30,
                 31,
