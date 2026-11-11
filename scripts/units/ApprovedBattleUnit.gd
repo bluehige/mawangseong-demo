@@ -426,6 +426,7 @@ func receive_damage(amount: int) -> int:
 		if first_paper_hit: adjusted *= .5; first_paper_hit = false
 	if unit_id=="mole_digger" and incoming_area: adjusted *= .75
 	incoming_fire = false; incoming_area = false
+	if battle_runtime!=null: adjusted=battle_runtime.promotions.incoming(self,roundi(adjusted))
 	var lost := super.receive_damage(roundi(adjusted))
 	if lost>0: break_stealth()
 	return lost

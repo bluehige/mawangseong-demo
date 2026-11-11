@@ -7,6 +7,7 @@ var battle: RefCounted:
 var events: Array = []
 var transits: Array = []
 var water_zones: Array = []
+var rear_guards: Array = []
 
 func setup(controller: RefCounted) -> void:
 	battle_ref=weakref(controller)
@@ -68,6 +69,23 @@ func false_path(unit: Node) -> bool:
 
 func cast(unit: Node, id: String, _automatic: bool) -> Dictionary:
 	var form:=branch(unit)
+	if id=="shell_retreat" and form=="castle_snail":
+		if unit.hp>unit.max_hp*.35: return {"ok":false}
+		unit.activate_shield(4,battle.monster_skills.v(unit,id,"reduction",.6))
+		var friends: Array=battle.monster_skills.allies(unit,parameter(unit,"rear_radius_cells",1.5)).filter(func(u): return u!=unit and behind(unit,u))
+		friends=friends.slice(0,int(parameter(unit,"ally_targets",2)))
+		for ally in friends: rear_guards.append({"owner":unit,"ally":ally,"remaining":4.0})
+		record(unit,"rear_shell_guard",{"allies":friends.size()})
+		return success(null,friends,20)
+	if id=="slime_trail" and form=="rainbow_trail":
+		unit.set_meta("promotion_trail_until",unit.new_skill_clock+parameter(unit,"trail_record_seconds",6))
+		unit.set_meta("promotion_trail_cell",battle.map.cell(unit.position))
+		var ahead:=legal_points(unit,1.6)
+		for point in ahead:
+			if (point-unit.position).dot(unit.facing)>0:
+				trail_cell(unit,battle.map.cell(point)); break
+		record(unit,"moving_trail_armed")
+		return success(null,[],12)
 	if id=="tongue_snag" and form=="pond_king":
 		var victims: Array=enemies(unit,battle.monster_skills.v(unit,id,"range",3*CELL)/CELL).filter(func(u): var tags: Dictionary=u.get_cell_tags(); return tags.get("bridge",false) or tags.get("water_adjacent",false))
 		victims.sort_custom(func(a,b): return bool(DataRegistry.enemy(a.unit_id).get("elite",false)) and not bool(DataRegistry.enemy(b.unit_id).get("elite",false)))
@@ -155,6 +173,28 @@ func water_references(point: Vector2) -> int:
 		if zone.remaining>0 and point.distance_to(zone.point)<=zone.radius: count+=1
 	return count
 
+func behind(owner: Node, ally: Node) -> bool:
+	var offset: Vector2=ally.position-owner.position
+	return offset.length()<=parameter(owner,"rear_radius_cells",1.5)*CELL and offset.normalized().dot(-owner.facing.normalized())>=cos(deg_to_rad(parameter(owner,"rear_arc_degrees",120)/2))
+
+func incoming(unit: Node, amount: int) -> int:
+	var reduction:=0.0
+	for guard in rear_guards:
+		if guard.ally==unit and is_instance_valid(guard.owner) and guard.owner.is_alive() and behind(guard.owner,unit): reduction=maxf(reduction,parameter(guard.owner,"ally_damage_reduction",.2))
+	return roundi(amount*(1-reduction))
+
+func trail_cell(unit: Node, cell: Vector2i) -> void:
+	if not battle.map.is_road(cell): return
+	var source: String="promotion_rainbow:"+str(unit.get_instance_id())
+	var own: Array=battle.temporary_traps.filter(func(t): return t.source_id==source)
+	for trap in own:
+		if trap.cell==cell: return
+	while own.size()>=int(parameter(unit,"max_live_trail_cells",4)):
+		var oldest: Dictionary=own.pop_front()
+		oldest.sprite.queue_free(); battle.temporary_traps.erase(oldest)
+	battle.create_temporary_trap(cell,"sticky",parameter(unit,"puddle_seconds",6),source)
+	record(unit,"travelled_puddle",{"cell":str(cell)})
+
 func occupied(point: Vector2, except: Node = null) -> bool:
 	return battle.root.monster_units.any(func(u): return u!=except and u.is_alive() and u.position.distance_to(point)<CELL*.45)
 
@@ -172,6 +212,15 @@ func path_point(path: Array, fraction: float) -> Vector2:
 	return path[-1]
 
 func tick(delta: float) -> void:
+	for i in range(rear_guards.size()-1,-1,-1):
+		rear_guards[i].remaining-=delta
+		if rear_guards[i].remaining<=0: rear_guards.remove_at(i)
+	for unit in battle.root.monster_units:
+		if not unit.is_alive(): continue
+		if unit.new_skill_clock<float(unit.get_meta("promotion_trail_until",0)):
+			var cell: Vector2i=battle.map.cell(unit.position)
+			if cell!=unit.get_meta("promotion_trail_cell"):
+				unit.set_meta("promotion_trail_cell",cell); trail_cell(unit,cell)
 	for i in range(water_zones.size()-1,-1,-1):
 		var zone: Dictionary=water_zones[i]
 		zone.remaining-=delta
