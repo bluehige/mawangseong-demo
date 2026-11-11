@@ -157,6 +157,11 @@ func hop_destination(unit: Node) -> Dictionary:
 func cast(unit: Node, id: String, automatic: bool = false) -> bool:
 	if not definitions.has(id) or bool(definitions[id].passive) or not unit.is_alive() or not unit.skill_ready(id): return false
 	if unit.active_skills_locked() or unit.duo_action_locked() or unit.action_interrupt_timer>0: return false
+	var promotion: Dictionary=battle.promotions.cast(unit,id,automatic)
+	if promotion.has("ok"):
+		if not promotion.ok: return false
+		finish_cast(unit,id,automatic,promotion.get("target"),promotion.get("targets",[]),float(promotion.get("cooldown",definitions[id].cooldown)))
+		return true
 	var enemy := target(unit)
 	var friends := allies(unit,v(unit,id,"radius_cells",2))
 	var affected: Array = []
@@ -270,7 +275,11 @@ func cast(unit: Node, id: String, automatic: bool = false) -> bool:
 			affected = friends.slice(0,roundi(v(unit,id,"max_targets",1)))
 			for ally in affected: ally.apply_duo_damage_redirect(unit,5,v(unit,id,"redirect_ratio",.3))
 		_: return false
-	unit.set_skill_cooldown(id,maxf(0,v(unit,id,"cooldown",float(definitions[id].cooldown))))
+	finish_cast(unit,id,automatic,enemy,affected,float(definitions[id].cooldown))
+	return true
+
+func finish_cast(unit: Node, id: String, automatic: bool, enemy: Node, affected: Array, cooldown: float) -> void:
+	unit.set_skill_cooldown(id,maxf(0,v(unit,id,"cooldown",cooldown)))
 	if id!="blanket_hide": unit.break_stealth()
 	unit.play_skill(enemy.global_position if enemy!=null else Vector2.ZERO)
 	battle.skill_events.append({"time":battle.root.combat_time,"unit":unit.unit_id,"skill":id,"automatic":automatic})
@@ -278,7 +287,6 @@ func cast(unit: Node, id: String, automatic: bool = false) -> bool:
 	battle.present_skill(unit,id,affected)
 	for recipient in affected:
 		battle.spawn_effect_burst("shield_pulse" if recipient.faction=="monster" else "hit_slash",recipient.position)
-	return true
 
 func is_boss(unit: Node) -> bool:
 	return bool(DataRegistry.enemies.get(unit.unit_id,{}).get("boss",false)) or "hero" in str(unit.unit_id) or "leon" in str(unit.unit_id) or "selen" in str(unit.unit_id)

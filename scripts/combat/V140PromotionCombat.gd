@@ -64,8 +64,37 @@ func false_path(unit: Node) -> bool:
 	battle.move_unit_to_point(unit,point,true)
 	return true
 
-func cast(_unit: Node, _id: String, _automatic: bool) -> Dictionary:
+func cast(unit: Node, id: String, _automatic: bool) -> Dictionary:
+	var form:=branch(unit)
+	if id=="swarm" and form in ["cheese_knights","grand_union"]:
+		var targets:=enemies(unit,unit.attack_range/CELL)
+		if targets.is_empty(): return {"ok":false}
+		var primary: Node=targets[0]
+		if form=="cheese_knights":
+			var hits:=0
+			for hit in range(3):
+				if not primary.is_alive() or primary.position.distance_to(unit.position)>unit.attack_range: break
+				battle.monster_skills.deal(unit,primary,1)
+				hits+=1
+			primary.apply_slow(2,.85)
+			if hits==3 and primary.is_alive() and battle.monster_skills.is_thief(primary):
+				primary.apply_root(parameter(unit,"thief_root_seconds",1.5))
+				var gold: int=battle.monster_skills.recover_gold(primary,parameter(unit,"carried_stolen_gold_reclaim_ratio",.5))
+				record(unit,"living_thief_seizure",{"gold":gold,"hits":hits})
+			return success(primary,[primary],9)
+		var path: Array=battle.map.path_to_point(unit.position,primary.position)
+		if path.size()>1:
+			unit.position=unit.position.move_toward(path[1],CELL*.5); unit.refresh_depth_slot()
+		var victims: Array=battle.monster_skills.nearby(primary,battle.root.enemy_units,parameter(unit,"area_cells",1.5)).slice(0,int(parameter(unit,"max_targets",5)))
+		for victim in victims:
+			battle.monster_skills.deal(unit,victim,3*parameter(unit,"total_damage_multiplier",.6))
+			victim.apply_slow(parameter(unit,"slow_seconds",3),parameter(unit,"slow_factor",.75))
+		record(unit,"swarm_area",{"targets":victims.size(),"token":events.size()})
+		return success(primary,victims,parameter(unit,"cooldown_override",11))
 	return {}
+
+func success(target: Node, targets: Array, cooldown: float) -> Dictionary:
+	return {"ok":true,"target":target,"targets":targets,"cooldown":cooldown}
 
 func tick(_delta: float) -> void:
 	pass
