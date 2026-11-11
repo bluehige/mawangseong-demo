@@ -4,6 +4,7 @@ const CELL:=71.554175
 var owner_ref: WeakRef
 var walls: Array=[]
 var rolls: Array=[]
+var rhythms: Array=[]
 var owner: RefCounted:
 	get: return owner_ref.get_ref() if owner_ref!=null else null
 var battle: RefCounted:
@@ -32,11 +33,20 @@ func prepare(intent: Dictionary) -> Dictionary:
 		intent.target=ally; intent.target_id=ally.get_instance_id()
 	if form=="shelter_cap" and intent.skill_id=="cleansing_bloom" and not needs_cleanse(unit): return {}
 	if form=="rolling_boulder" and intent.skill_id=="stone_pulse" and roll_path(unit).size()<2: return {}
+	var parameters: Dictionary=owner.rule(unit).get("behavior_parameters",{})
+	if str(owner.rule(unit).get("skill_upgrade",{}).get("skill_id",""))==str(intent.skill_id):
+		intent.skill=intent.skill.duplicate(true)
+		if parameters.has("cost_mana_override"): intent.skill.cost_mana=parameters.cost_mana_override
+		if parameters.has("cooldown_override"): intent.skill.cooldown=parameters.cooldown_override
+		intent.cost=battle.root._current_skill_mana_cost(intent.skill,unit)
+		if GameState.mana<int(intent.cost): return {}
 	return intent
 
 func valid(intent: Dictionary) -> bool:
 	var unit: Node=intent.get("caster")
 	if not is_instance_valid(unit): return false
+	if owner.rule(unit).get("behavior_status","")=="implemented_0189b" and owner.rule(unit).get("skill_upgrade",{}).get("skill_id","")==intent.skill_id:
+		if not unit.is_alive() or not unit.skill_ready(intent.skill_id) or unit.active_skills_locked() or unit.duo_action_locked() or unit.action_interrupt_timer>0 or GameState.mana<int(intent.cost): return false
 	if branch(unit)=="rescue_lantern" and intent.skill_id=="spore_mend":
 		var ally: Node=intent.get("target")
 		return is_instance_valid(ally) and ally.is_alive() and float(ally.hp)/ally.max_hp<.7 and ally.position.distance_to(unit.position)<=280
@@ -44,6 +54,14 @@ func valid(intent: Dictionary) -> bool:
 
 func effect(intent: Dictionary) -> bool:
 	var unit: Node=intent.caster
+	if branch(unit)=="thunder_drum" and intent.skill_id=="war_rhythm":
+		var victims: Array=owner.enemies(unit,p(unit,"shock_radius_px",200)/CELL)
+		for victim in victims:
+			var before: float=victim.action_interrupt_timer
+			victim.apply_action_interrupt(.25 if fixed(victim) else p(unit,"interrupt_seconds",.8))
+			if battle.monster_skills.is_boss(victim): victim.action_interrupt_timer=maxf(before,minf(.25,victim.action_interrupt_timer))
+			push(victim,unit.position,p(unit,"radial_push_cells",.5))
+		record(unit,"thunder_shock",{"targets":victims.size()}); return true
 	if branch(unit)=="rolling_boulder" and intent.skill_id=="stone_pulse":
 		var path:=roll_path(unit)
 		if path.size()<2: return false
@@ -53,6 +71,11 @@ func effect(intent: Dictionary) -> bool:
 	return false
 
 func after_cast(unit: Node,id: String) -> void:
+	if branch(unit)=="marching_maestro" and id=="war_rhythm":
+		for ally in rhythm_targets(unit):
+			ally.set_meta("promotion_tempo_until",maxf(float(ally.get_meta("promotion_tempo_until",0)),ally.new_skill_clock+7))
+			ally.set_meta("promotion_tempo",1+p(unit,"attack_speed_bonus",.15))
+		rhythms.append({"owner":unit,"elapsed":0.0,"beat":0}); record(unit,"maestro_started")
 	if branch(unit)=="rescue_lantern" and id=="spore_mend": record(unit,"rescue_mend")
 	if branch(unit)=="shelter_cap" and id=="cleansing_bloom": record(unit,"sanctuary_cleanse")
 	if branch(unit)=="wall_colossus" and id=="rooted_guard":
@@ -170,6 +193,17 @@ func damage(unit: Node,victim: Node,amount: int,magic: bool=false) -> int:
 	battle._record_damage_contribution(unit,victim,requested,dealt,before)
 	return maxi(0,before-int(victim.hp))
 
+func rhythm_targets(unit: Node) -> Array:
+	var radius: float=battle._combat_skill_float(unit.unit_id,"war_rhythm","radius",180)
+	var expanded: bool=battle._combat_skill_float(unit.unit_id,"war_rhythm","radius",0)>0
+	return battle.root.monster_units.filter(func(a): return a.is_alive() and (a.current_room==unit.current_room or (expanded and a.position.distance_to(unit.position)<=radius)))
+
+func basic_damage(unit: Node,_victim: Node,amount: int) -> int:
+	if unit.new_skill_clock<float(unit.get_meta("promotion_beat_until",0)):
+		amount=roundi(amount*float(unit.get_meta("promotion_beat_multiplier",1.25)))
+		unit.remove_meta("promotion_beat_until")
+	return amount
+
 func roll_hits(state: Dictionary,from: Vector2,to: Vector2,radius: float) -> void:
 	for victim in battle.root.enemy_units:
 		if not victim.is_alive() or not victim.is_targetable_by(state.owner) or state.hits.has(victim.get_instance_id()): continue
@@ -180,6 +214,17 @@ func roll_hits(state: Dictionary,from: Vector2,to: Vector2,radius: float) -> voi
 		record(state.owner,"boulder_contact",{"target":victim.get_instance_id()})
 
 func tick(delta: float) -> void:
+	for state in rhythms.duplicate():
+		if not is_instance_valid(state.owner) or not state.owner.is_alive(): rhythms.erase(state); continue
+		state.elapsed+=delta
+		var beat: int=mini(4,floori(state.elapsed/p(state.owner,"beat_interval",1.5)))
+		if beat==4 and state.beat<4:
+			var friends:=rhythm_targets(state.owner)
+			for ally in friends:
+				ally.set_meta("promotion_beat_until",ally.new_skill_clock+2-maxf(0,state.elapsed-4*p(state.owner,"beat_interval",1.5)))
+				ally.set_meta("promotion_beat_multiplier",p(state.owner,"fourth_beat_next_hit_multiplier",1.25))
+			record(state.owner,"maestro_fourth_beat",{"targets":friends.size()}); rhythms.erase(state)
+		else: state.beat=beat
 	for wall in walls.duplicate():
 		if not is_instance_valid(wall.owner) or not wall.owner.is_alive() or wall.owner.new_skill_clock>=float(wall.owner.get_meta("promotion_wall_until",0)):
 			walls.erase(wall); invalidate_routes()

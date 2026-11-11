@@ -1179,6 +1179,9 @@ func _perform_standard_attack(attacker: Node, target: Node, fighting_retreat: bo
 	duos.hit(attacker,target,result.get("applied",false))
 	return result
 
+func _promotion_basic_damage(attacker: Node,target: Node,damage: int) -> int:
+	return promotions.contracts.basic_damage(attacker,target,damage)
+
 func _defer_standard_melee_contact(attacker: Node, target: Node, damage: int, impact: Dictionary, callback: Callable) -> bool:
 	if not _feel_pair(attacker,target): return false
 	attacker.combat_feel.begin_attack(_finish_feel_contact.bind(attacker,target,damage,impact,callback))

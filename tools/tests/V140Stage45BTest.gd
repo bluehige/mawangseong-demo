@@ -14,6 +14,7 @@ func native(unit: Node,id: String) -> bool:
 func check_contract_forms() -> void:
 	check_mori()
 	check_stone()
+	check_drummer()
 
 func check_mori() -> void:
 	clear_kernel(); var unit:=form_actor("spore_healer_rescue_lantern"); var ally:=friend(); ally.hp=300
@@ -65,3 +66,24 @@ func check_stone() -> void:
 	expect(boss.position==boss_point and boss.hp<10000,"boss takes pulse damage without displacement")
 	expect(not battle.promotions.contracts.immobilized(unit) and unit.position.distance_to(battle.home(unit))<=2*PromotionCombat.CELL+1,"roll releases attack lock and retains original home")
 	prove_behavior(unit,"boulder_finished")
+
+func check_drummer() -> void:
+	clear_kernel(); var unit:=form_actor("war_drummer_marching_maestro"); var ally:=friend(); var foe:=enemy(); GameState.mana=1000
+	var interval: float=ally.effective_attack_interval()
+	expect(native(unit,"war_rhythm") and is_equal_approx(ally.effective_attack_interval(),interval/1.15),"maestro raises attack speed by fifteen percent without multiplicative stacking")
+	advance(5.9); expect(not ally.has_meta("promotion_beat_until"),"fourth beat does not trigger early")
+	var late:=friend("goblin"); ally.current_room="elsewhere"; ally.position+=Vector2(1000,0)
+	advance(.1)
+	expect(late.has_meta("promotion_beat_until") and not ally.has_meta("promotion_beat_until"),"fourth beat uses then-current living range roster")
+	var first: Dictionary=battle._perform_standard_attack(late,foe)
+	var second: Dictionary=battle._perform_standard_attack(late,foe)
+	expect(int(first.get("requested_damage",0))==roundi(int(second.get("requested_damage",0))*1.25),"actual next basic attack receives bonus exactly once")
+	advance(3)
+	expect(battle.promotions.contracts.basic_damage(unit,foe,100)==100,"unused next attack bonus expires after two seconds")
+	prove_behavior(unit,"maestro_fourth_beat")
+	clear_kernel(); unit=form_actor("war_drummer_thunder_drum"); ally=friend(); foe=enemy(); var boss:=enemy("official_hero_leon")
+	var point: Vector2=boss.position; var guard: int=ally.guard_bonus; GameState.mana=1000
+	expect(native(unit,"war_rhythm") and ally.guard_bonus==guard,"thunder replaces rather than adds the ordinary ally guard")
+	expect(foe.action_interrupt_timer>=.8 and boss.action_interrupt_timer<=.25 and boss.position==point,"thunder stops ordinary foes but caps boss interruption and never pushes bosses")
+	expect(GameState.mana==986 and unit.skill_cooldowns.war_rhythm==11,"thunder preserves native mana and cooldown")
+	prove_behavior(unit,"thunder_shock")

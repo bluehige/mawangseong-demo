@@ -413,7 +413,8 @@ func effective_atk() -> int:
 	return roundi(super.effective_atk()*factor)
 
 func effective_attack_interval() -> float:
-	return super.effective_attack_interval()/(1.2 if unit_id=="rat_union" and hp<=max_hp*.5 else 1.0)*(float(get_meta("spec_interval_multiplier",1)) if new_skill_clock<float(get_meta("spec_interval_until",0)) else 1.0)
+	var tempo: float=float(get_meta("promotion_tempo",1)) if new_skill_clock<float(get_meta("promotion_tempo_until",0)) else 1.0
+	return super.effective_attack_interval()/tempo/(1.2 if unit_id=="rat_union" and hp<=max_hp*.5 else 1.0)*(float(get_meta("spec_interval_multiplier",1)) if new_skill_clock<float(get_meta("spec_interval_until",0)) else 1.0)
 
 func damage_taken_multiplier_from(attacker: UnitActor) -> float:
 	var factor := super.damage_taken_multiplier_from(attacker)

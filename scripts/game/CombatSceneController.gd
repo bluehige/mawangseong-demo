@@ -5519,6 +5519,8 @@ func try_attack(attacker: Node, opponents: Array) -> void:
 		return
 	_perform_standard_attack(attacker,target,fighting_retreat)
 
+func _promotion_basic_damage(_attacker: Node,_target: Node,damage: int) -> int: return damage
+
 func _perform_standard_attack(attacker:Node,target:Node,fighting_retreat:bool=false,contact_callback:Callable=Callable())->Dictionary:
 	if not is_instance_valid(attacker) or not is_instance_valid(target) or attacker.is_queued_for_deletion() or target.is_queued_for_deletion() or not attacker.is_alive() or not target.is_alive():return {}
 	if native_objectives.attack_owned(attacker) or not target.is_targetable_by(attacker):return {}
@@ -5569,6 +5571,7 @@ func _perform_standard_attack(attacker:Node,target:Node,fighting_retreat:bool=fa
 			root._record_facility_effect_stat("barracks_damage_reduction_applications", 1)
 			root._record_monster_contribution(str(target.unit_id), "facility_value", facility_reduction)
 	damage = _apply_command_damage_taken_modifier(target, damage)
+	damage = _promotion_basic_damage(attacker,target,damage)
 	var is_imp_projectile = attacker.faction == Constants.FACTION_MONSTER and attacker.unit_id == "imp"
 	if attacker.faction == Constants.FACTION_MONSTER and attacker.unit_id == "goblin" and root.has_method("_tutorial_emit_action"):
 		root._tutorial_emit_action("goblin_attacks_once", {"unit_id": attacker.unit_id, "target_id": target.unit_id})
