@@ -8043,7 +8043,13 @@ func _current_stage_deployment_limit() -> int:
 	return ContractRosterServiceScript.stage_deployment_limit(castle_art_stage) + int(round(_update2_cycle_effect_value("deployment_limit_bonus", 0.0)))
 
 func _current_skill_mana_cost(skill: Dictionary,caster:Node=null) -> int:
-	var cost:int=maxi(0,ceili(float(skill.get("cost_mana",0))*_update2_cycle_effect_value("skill_mana_cost_multiplier",1.0)))
+	var mana: float=float(skill.get("cost_mana",0))
+	if is_instance_valid(caster):
+		var promotion: Dictionary=_monster_promotion_rule(str(caster.unit_id))
+		var id: String=str(promotion.get("skill_upgrade",{}).get("skill_id",""))
+		if promotion.get("behavior_status","")=="implemented_0189b" and (skill==DataRegistry.skill(id) or skill.get("promotion_source_skill","")==id):
+			mana=float(promotion.get("behavior_parameters",{}).get("cost_mana_override",mana))
+	var cost:int=maxi(0,ceili(mana*_update2_cycle_effect_value("skill_mana_cost_multiplier",1.0)))
 	if cost>0 and is_instance_valid(caster) and not caster.is_queued_for_deletion() and caster.is_alive() and combat_scene._active_crown_id(caster)=="crown_pynn_castle_flame_sage":
 		var efficiency:float=maxf(1.0,float(DataRegistry.update4_crown_evolutions.crown_pynn_castle_flame_sage.stat_multipliers.get("mana_efficiency",1.0)))
 		cost=maxi(1,roundi(float(cost)/efficiency))

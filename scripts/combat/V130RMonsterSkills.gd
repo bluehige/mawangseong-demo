@@ -57,6 +57,7 @@ func target(unit: Node, cells: float = 3.0) -> Node:
 
 func tick(delta: float) -> void:
 	for unit in battle.root.monster_units+battle.root.enemy_units:
+		if unit.has_meta("promotion_swallowed_by"): continue
 		unit.new_skill_clock += delta
 		if not unit.is_alive(): continue
 		if unit.unit_id=="under_bed_shadow": unit.quiet_seconds += delta

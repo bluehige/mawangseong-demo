@@ -6,6 +6,7 @@ var walls: Array=[]
 var rolls: Array=[]
 var rhythms: Array=[]
 var sniper_marks: Dictionary={}
+var swallows: Array=[]
 var owner: RefCounted:
 	get: return owner_ref.get_ref() if owner_ref!=null else null
 var battle: RefCounted:
@@ -46,9 +47,14 @@ func prepare(intent: Dictionary) -> Dictionary:
 		var candidates: Array=owner.enemies(unit,220/CELL).slice(0,int(p(unit,"max_targets",3)))
 		if candidates.is_empty(): return {}
 		intent.zone_targets=candidates; intent.target=candidates[0]; intent.target_id=intent.target.get_instance_id()
+	if form=="surprise_box" and intent.skill_id=="false_treasure":
+		var candidates: Array=owner.enemies(unit,250/CELL).filter(func(a): return not fixed(a) and not swallowed(a))
+		intent.target=candidates[0] if not candidates.is_empty() else null
+		intent.target_id=intent.target.get_instance_id() if intent.target!=null else 0
 	var parameters: Dictionary=owner.rule(unit).get("behavior_parameters",{})
 	if str(owner.rule(unit).get("skill_upgrade",{}).get("skill_id",""))==str(intent.skill_id):
 		intent.skill=intent.skill.duplicate(true)
+		intent.skill.promotion_source_skill=intent.skill_id
 		if parameters.has("cost_mana_override"): intent.skill.cost_mana=parameters.cost_mana_override
 		if parameters.has("cooldown_override"): intent.skill.cooldown=parameters.cooldown_override
 		intent.cost=battle.root._current_skill_mana_cost(intent.skill,unit)
@@ -67,6 +73,20 @@ func valid(intent: Dictionary) -> bool:
 
 func effect(intent: Dictionary) -> bool:
 	var unit: Node=intent.caster
+	if branch(unit) in ["golden_vault","surprise_box"] and intent.skill_id=="false_treasure":
+		var radius: float=p(unit,"radius_override",250)
+		var victims: Array=owner.enemies(unit,radius/CELL)
+		for victim in victims:
+			victim.apply_slow(3,.66)
+			victim.apply_taunt(unit,(p(unit,"taunt_seconds",5)+battle._combat_skill_float(unit.unit_id,"false_treasure","duration_bonus",0))*battle.root._support_duration_multiplier(unit.unit_id))
+		if branch(unit)=="golden_vault":
+			unit.activate_shield(p(unit,"self_guard_seconds",4),p(unit,"self_damage_reduction",.2))
+			record(unit,"golden_vault_lure",{"targets":victims.size()})
+		else:
+			var victim: Node=intent.get("target")
+			if is_instance_valid(victim) and victim in victims and not fixed(victim): swallow(unit,victim)
+			record(unit,"surprise_lure",{"targets":victims.size()})
+		return true
 	if branch(unit)=="constellation_guide" and intent.skill_id=="moon_mark":
 		var victims: Array=intent.zone_targets.filter(func(a): return is_instance_valid(a) and a.is_alive() and a.is_targetable_by(unit) and a.position.distance_to(unit.position)<=220)
 		for victim in victims:
@@ -133,6 +153,44 @@ func movement(unit: Node) -> bool:
 		if point.distance_to(battle.home(unit))<=3*CELL and not owner.occupied(point,unit):
 			battle.move_unit_to_point(unit,point,true); return true
 	return false
+
+func swallowed(unit: Node) -> bool:
+	return is_instance_valid(unit) and unit.has_meta("promotion_swallowed_by")
+
+func swallow(unit: Node,victim: Node) -> void:
+	var visibility: Dictionary={}
+	for node in [victim,victim.map_visual,victim.vitals,victim.silhouette,victim.vitals_link]:
+		if is_instance_valid(node): visibility[node.get_instance_id()]=node.visible; node.hide()
+	swallows.append({"owner":unit,"victim":victim,"origin":victim.position,"goal":victim.goal_room,"remaining":p(unit,"swallow_seconds",2.5),"visibility":visibility})
+	victim.set_meta("promotion_swallowed_by",unit.get_instance_id()); victim.stop_navigation()
+	record(unit,"surprise_swallowed",{"target":victim.unit_id})
+
+func expel(state: Dictionary) -> void:
+	if is_instance_valid(state.victim):
+		var unit: Node=state.victim
+		var point: Vector2=state.origin
+		var origin: Vector2=state.owner.position if is_instance_valid(state.owner) else state.origin
+		var facing: Vector2=state.owner.facing.normalized() if is_instance_valid(state.owner) else Vector2.RIGHT
+		var points: Array=[]
+		for cell in battle.map.layout.road_cells:
+			var candidate: Vector2=battle.map.world(cell)
+			if candidate.distance_to(origin)<CELL*.5: continue
+			if (battle.root.monster_units+battle.root.enemy_units).any(func(a): return a!=unit and a.is_alive() and a.position.distance_to(candidate)<CELL*.45): continue
+			points.append(candidate)
+		points.sort_custom(func(a,b): return a.distance_to(origin)-CELL*(a-origin).normalized().dot(facing)<b.distance_to(origin)-CELL*(b-origin).normalized().dot(facing))
+		if not points.is_empty(): point=points[0]
+		unit.position=point; unit.goal_room=state.goal; unit.remove_meta("promotion_swallowed_by"); unit.remove_meta("road_destination"); unit.stop_navigation(); unit.refresh_depth_slot()
+		for id in state.visibility:
+			var node=instance_from_id(id)
+			if is_instance_valid(node): node.visible=state.visibility[id]
+		if is_instance_valid(state.owner): record(state.owner,"surprise_expelled",{"target":unit.unit_id})
+	swallows.erase(state)
+
+func dispose() -> void:
+	for state in swallows.duplicate(): expel(state)
+	for wall in walls:
+		if is_instance_valid(wall.owner): wall.owner.remove_meta("promotion_wall_until")
+	walls.clear(); rolls.clear(); rhythms.clear(); sniper_marks.clear()
 
 func immobilized(unit: Node) -> bool:
 	return unit.new_skill_clock<float(unit.get_meta("promotion_wall_until",0)) or rolls.any(func(r): return r.owner==unit)
@@ -258,6 +316,9 @@ func roll_hits(state: Dictionary,from: Vector2,to: Vector2,radius: float) -> voi
 		record(state.owner,"boulder_contact",{"target":victim.get_instance_id()})
 
 func tick(delta: float) -> void:
+	for state in swallows.duplicate():
+		state.remaining-=delta
+		if state.remaining<=0 or not is_instance_valid(state.owner) or not state.owner.is_alive(): expel(state)
 	for state in rhythms.duplicate():
 		if not is_instance_valid(state.owner) or not state.owner.is_alive(): rhythms.erase(state); continue
 		state.elapsed+=delta

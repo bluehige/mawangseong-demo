@@ -338,6 +338,7 @@ func refresh_depth_slot() -> void:
 	update_silhouette()
 
 func _physics_process(delta: float) -> void:
+	if has_meta("promotion_swallowed_by"): velocity=Vector2.ZERO; return
 	if combat_feel != null and combat_feel.tick(delta):
 		velocity = Vector2.ZERO
 		refresh_depth_slot()
@@ -397,6 +398,7 @@ func break_stealth() -> void:
 	hidden_until = 0; quiet_seconds = 0; stealth_broken_at = new_skill_clock
 
 func is_targetable_by(observer: Node = null) -> bool:
+	if has_meta("promotion_swallowed_by"): return false
 	if not is_alive(): return false
 	if float(get_meta("revealed_until",0))>new_skill_clock: return true
 	if stealthed():
@@ -422,6 +424,7 @@ func damage_taken_multiplier_from(attacker: UnitActor) -> float:
 	return factor
 
 func receive_damage(amount: int) -> int:
+	if has_meta("promotion_swallowed_by"): return 0
 	if battle_runtime!=null and battle_runtime.has_method("facility_incoming_damage"): amount=battle_runtime.facility_incoming_damage(self,amount)
 	var adjusted := float(amount)
 	if float(get_meta("curse_until",0))>new_skill_clock: adjusted *= float(get_meta("curse_damage_multiplier",1.2))
@@ -474,6 +477,7 @@ func _hostile_status_duration(seconds: float) -> float:
 	return super._hostile_status_duration(seconds)
 
 func heal(amount: int, heart_event_token: String = "", ignore_healing_fatigue: bool = false) -> int:
+	if has_meta("promotion_swallowed_by"): return 0
 	var healed := super.heal(amount,heart_event_token,ignore_healing_fatigue)
 	if healed>0 and battle_runtime!=null and battle_runtime.combat_feel_enabled:
 		battle_runtime.spawn_damage_number(position,-healed,faction,self)

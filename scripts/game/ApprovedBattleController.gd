@@ -447,6 +447,7 @@ func _update_hero_dashes(delta: float) -> void:
 	super._update_hero_dashes(delta)
 
 func update_enemy_path(unit: Node) -> void:
+	if promotions.contracts.swallowed(unit): return
 	# Resolve illusion expiry even during melee, but never consume a real
 	# waypoint when the actor has only reached its temporary false destination.
 	var following_false_goal: bool=promotions.false_path(unit) or monster_skills.update_false_goal(unit)
@@ -502,6 +503,7 @@ func _hold_attack_position(unit: Node, target: Node) -> bool:
 	return true
 
 func try_attack(attacker: Node, opponents: Array) -> void:
+	if promotions.contracts.swallowed(attacker): return
 	if promotions.charging_stealth(attacker): return
 	if attacker.combat_feel!=null and attacker.combat_feel.locked(): return
 	if attacker.faction==Constants.FACTION_ENEMY and enemy_engagement_target(attacker)==null: return
@@ -635,7 +637,7 @@ func update_room_effects(delta: float) -> void:
 				unit.heal(amount)
 				root._record_facility_effect_stat("recovery_healing",maxi(0,int(unit.hp)-before))
 	for enemy in root.enemy_units:
-		if not enemy.is_alive(): continue
+		if not enemy.is_alive() or promotions.contracts.swallowed(enemy): continue
 		var watch_slow:=facility_value(enemy,"watchtower","slow_fraction")
 		if watch_slow>0.0:
 			if not bool(enemy.get_meta("facility_watch_slow",false)): root._record_facility_effect_stat("watch_post_slow_applications",1)
@@ -665,6 +667,7 @@ func update_room_effects(delta: float) -> void:
 			move_unit_to_room(enemy,"throne")
 
 func _finish_throne_hit(enemy: Node, damage: int) -> void:
+	if promotions.contracts.swallowed(enemy): return
 	if not running or not is_instance_valid(enemy) or not enemy.is_alive(): return
 	var reduced:=maxi(1,roundi(damage*ward_multiplier()))
 	root._record_facility_effect_stat("ward_damage_reduced",maxi(0,damage-reduced))
@@ -775,6 +778,9 @@ func _combat_skill_float(monster_id: String,skill_id: String,key: String,fallbac
 	if skill_id=="stone_pulse" and key=="radius":
 		for unit in root.monster_units:
 			if unit.unit_id==monster_id: value=promotions.contracts.pulse_radius(unit,value)
+	if skill_id=="false_treasure" and key in ["radius","taunt_seconds"]:
+		for unit in root.monster_units:
+			if unit.unit_id==monster_id and promotions.branch(unit)=="golden_vault": value=promotions.parameter(unit,"radius_override" if key=="radius" else "taunt_seconds",320 if key=="radius" else 6)
 	return value
 
 func _promotion_intent_valid(intent: Dictionary) -> bool:
@@ -1040,9 +1046,14 @@ func _launch_damage_projectile(attacker: Node, target: Node, damage: int, kick: 
 		super._launch_damage_projectile(attacker,target,damage,kick,kind)
 
 func _finish_feel_projectile(attacker: Node, target: Node, damage: int, kick: bool, kind: String) -> void:
+	if promotions.contracts.swallowed(attacker): return
 	if not running or not is_instance_valid(attacker) or not is_instance_valid(target) or not attacker.is_alive() or not target.is_alive(): return
 	_play_contact_attack_sfx(attacker,attacker.unit_id,"launch")
 	super._launch_damage_projectile(attacker,target,damage,kick,kind)
+
+func _resolve_projectile_damage(attacker_id: int,target_id: int,source: Vector2,unit_id: String,display: String,damage: int,kick: bool,kind: String) -> void:
+	if promotions.contracts.swallowed(instance_from_id(attacker_id)) or promotions.contracts.swallowed(instance_from_id(target_id)): return
+	super._resolve_projectile_damage(attacker_id,target_id,source,unit_id,display,damage,kick,kind)
 
 func _play_contact_attack_sfx(attacker, attacker_id: String, contact_kind: String) -> void:
 	# Launch owns the weapon layer; arrival retains the material/outcome layer.
@@ -1101,6 +1112,7 @@ func reset_command() -> void:
 
 func finish_combat(win: bool, reason: String) -> void:
 	if not running: return
+	promotions.contracts.dispose()
 	if win:
 		for unit in root.monster_units: root.v130r_story.bark(root,unit,"victory")
 	Ach.finish(self,win)
@@ -1166,6 +1178,7 @@ func try_auto_monster_skill(unit: Node) -> bool:
 	return super.try_auto_monster_skill(unit)
 
 func _perform_standard_attack(attacker: Node, target: Node, fighting_retreat: bool = false, contact_callback: Callable = Callable()) -> Dictionary:
+	if promotions.contracts.swallowed(attacker): return {"applied":false}
 	var duelist: Node=promotions.duel_target(attacker)
 	if duelist!=null and target!=duelist: return {"applied":false}
 	var stealth_attack: bool = attacker.unit_id=="under_bed_shadow" and attacker.stealthed()
@@ -1190,6 +1203,7 @@ func _defer_standard_melee_contact(attacker: Node, target: Node, damage: int, im
 	return true
 
 func _finish_feel_contact(attacker: Node, target: Node, damage: int, impact: Dictionary, callback: Callable) -> void:
+	if promotions.contracts.swallowed(attacker): return
 	if not running or not is_instance_valid(attacker) or not is_instance_valid(target) or not attacker.is_alive() or not target.is_alive() or not target.is_targetable_by(attacker):
 		impact["applied"] = false
 		if callback.is_valid(): callback.call(impact)

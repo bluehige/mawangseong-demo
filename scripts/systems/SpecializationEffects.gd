@@ -142,8 +142,8 @@ func after_legacy_skill(caster: Node, id: String, victim: Node) -> void:
 		victim.set_meta("spec_mark_until",victim.new_skill_clock+6)
 		caster.set_meta("spec_mark_target",victim.get_instance_id())
 	if id=="false_treasure":
-		for enemy in controller.monster_skills.enemies(caster,250/CELL):
-			enemy.set_meta("spec_lured_until",enemy.new_skill_clock+5+delta(rule(caster),id,"duration_bonus"))
+		for enemy in controller.monster_skills.enemies(caster,controller._combat_skill_float(caster.unit_id,id,"radius",250)/CELL):
+			enemy.set_meta("spec_lured_until",enemy.new_skill_clock+controller._combat_skill_float(caster.unit_id,id,"taunt_seconds",5)+delta(rule(caster),id,"duration_bonus"))
 			enemy.set_meta("spec_lured_by",caster.get_instance_id())
 
 func refund_tolls() -> int:

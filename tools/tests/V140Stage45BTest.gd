@@ -16,6 +16,7 @@ func check_contract_forms() -> void:
 	check_stone()
 	check_drummer()
 	check_lumi()
+	check_mimi()
 
 func check_mori() -> void:
 	clear_kernel(); var unit:=form_actor("spore_healer_rescue_lantern"); var ally:=friend(); ally.hp=300
@@ -114,3 +115,27 @@ func check_lumi() -> void:
 	advance(6)
 	expect(battle.spec_effects.damage_multiplier(ally,victims[0])==1,"team mark expires without permanent cached stats")
 	prove_behavior(unit,"constellation_marks")
+
+func check_mimi() -> void:
+	clear_kernel(); var unit:=form_actor("mimic_porter_golden_vault"); var foe:=enemy("explorer",Vector2(300,0)); GameState.mana=1000
+	expect(native(unit,"false_treasure") and foe.threat_unit==unit and foe.threat_timer>=6,"golden vault lures real enemies beyond former 250px")
+	expect(foe.has_meta("spec_lured_until") and unit.damage_reduction==.2,"extended lure retains specialization ledger and self shield")
+	unit.activate_shield(4,.4)
+	expect(is_equal_approx(unit.damage_reduction,.4),"vault shield uses maximum instead of stacking")
+	prove_behavior(unit,"golden_vault_lure")
+	clear_kernel(); unit=form_actor("mimic_porter_surprise_box"); foe=enemy(); var boss:=enemy("official_hero_leon",Vector2(40,0)); GameState.mana=1000
+	expect(game._current_skill_mana_cost(DataRegistry.skill("false_treasure"),unit)==16,"native HUD mana quote reads adopted promotion cost")
+	expect(native(unit,"false_treasure") and foe.has_meta("promotion_swallowed_by") and not boss.has_meta("promotion_swallowed_by"),"surprise swallows only one frozen ordinary target and excludes boss")
+	expect(GameState.mana==984 and unit.skill_cooldowns.false_treasure==14,"surprise charges mana16 cooldown14 once")
+	foe.hp-=50; var hp: int=foe.hp; var point: Vector2=foe.position
+	expect(foe.is_alive() and foe in game.enemy_units and not foe.is_targetable_by(unit),"swallowed enemy remains alive in victory roster but cannot be targeted")
+	expect(foe.receive_damage(100)==0 and foe.receive_magic_damage(100)==0 and foe.heal(100)==0 and foe.hp==hp,"swallow blocks real physical magical periodic damage and healing")
+	battle.update_enemy_path(foe); battle.try_attack(foe,game.monster_units); foe._physics_process(1)
+	expect(foe.position==point and foe.path_points.is_empty(),"swallowed enemy cannot move or attack")
+	prove_behavior(unit,"surprise_swallowed")
+	unit.hp=0; advance(.1)
+	expect(not foe.has_meta("promotion_swallowed_by") and foe.visible and battle.map.is_walkable(foe.position) and battle.promotions.contracts.swallows.is_empty(),"Mimi death expels once onto safe visible road with enemy count intact")
+	unit.hp=1000; foe.position=unit.position+Vector2(30,0); GameState.mana=1000
+	expect(native(unit,"false_treasure"),"surprise can start fresh isolation at next cooldown")
+	advance(2.5)
+	expect(not foe.has_meta("promotion_swallowed_by"),"ordinary expiry also expels after two point five seconds")
