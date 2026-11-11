@@ -13372,14 +13372,7 @@ func _first_promotion_limit_active() -> bool:
 	return bool(info.get("first_promotion_limit", false))
 
 func _promotion_limit_for_current_day() -> int:
-	var info = _campaign_day_info()
-	if info.has("promotion_limit"):
-		return max(0, int(info.get("promotion_limit", 0)))
-	if bool(info.get("first_promotion_limit", false)):
-		return 1
-	if _promotion_unlocked() and GameState.day < SECOND_PROMOTION_UNLOCK_DAY:
-		return 1
-	return 0
+	return preload("res://scripts/systems/monsters/PromotionRules.gd").team_limit(GameState.day)
 
 func _promotion_count() -> int:
 	var count = 0

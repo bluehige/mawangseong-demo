@@ -1,0 +1,11 @@
+{
+  "team_limits": [
+    {"day": 1, "limit": 0},
+    {"day": 12, "limit": 2},
+    {"day": 16, "limit": 4},
+    {"day": 20, "limit": 6},
+    {"day": 24, "limit": 0}
+  ],
+  "unlimited_value": 0,
+  "expedition_companion_base_exp": 60
+}
