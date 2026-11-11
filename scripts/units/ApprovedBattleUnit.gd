@@ -347,6 +347,8 @@ func _physics_process(delta: float) -> void:
 	var previous := position
 	if faction==Constants.FACTION_ENEMY and battle_runtime!=null: battle_runtime.hold_enemy_contact(self)
 	super._physics_process(delta)
+	if battle_runtime!=null and battle_runtime.promotions.contracts.immobilized(self):
+		position=previous; stop_navigation()
 	if faction==Constants.FACTION_ENEMY and battle_runtime!=null and is_alive():
 		battle_runtime.block_enemy_step(self,previous)
 		refresh_depth_slot()

@@ -529,6 +529,7 @@ func start_railway(pair: Dictionary, ally: Node, endpoint: Dictionary) -> void:
 	transits[-1]["portal"]=pair
 
 func tick(delta: float) -> void:
+	contracts.tick(delta)
 	for i in range(duels.size()-1,-1,-1):
 		duels[i].remaining-=delta
 		if not valid_duel(duels[i]):

@@ -2,6 +2,8 @@ extends RefCounted
 ## Contract forms use the existing paid native-skill commit and presentation.
 const CELL:=71.554175
 var owner_ref: WeakRef
+var walls: Array=[]
+var rolls: Array=[]
 var owner: RefCounted:
 	get: return owner_ref.get_ref() if owner_ref!=null else null
 var battle: RefCounted:
@@ -29,6 +31,7 @@ func prepare(intent: Dictionary) -> Dictionary:
 		if ally==null or ally.position.distance_to(unit.position)>280: return {}
 		intent.target=ally; intent.target_id=ally.get_instance_id()
 	if form=="shelter_cap" and intent.skill_id=="cleansing_bloom" and not needs_cleanse(unit): return {}
+	if form=="rolling_boulder" and intent.skill_id=="stone_pulse" and roll_path(unit).size()<2: return {}
 	return intent
 
 func valid(intent: Dictionary) -> bool:
@@ -39,13 +42,30 @@ func valid(intent: Dictionary) -> bool:
 		return is_instance_valid(ally) and ally.is_alive() and float(ally.hp)/ally.max_hp<.7 and ally.position.distance_to(unit.position)<=280
 	return not prepare(intent.duplicate()).is_empty()
 
-func effect(_intent: Dictionary) -> bool: return false
+func effect(intent: Dictionary) -> bool:
+	var unit: Node=intent.caster
+	if branch(unit)=="rolling_boulder" and intent.skill_id=="stone_pulse":
+		var path:=roll_path(unit)
+		if path.size()<2: return false
+		rolls.append({"owner":unit,"path":path,"elapsed":0.0,"seconds":owner.path_length(path)/maxf(1,unit.move_speed),"hits":{}})
+		unit.stop_navigation(); record(unit,"boulder_started",{"distance":owner.path_length(path)})
+		return true
+	return false
 
 func after_cast(unit: Node,id: String) -> void:
 	if branch(unit)=="rescue_lantern" and id=="spore_mend": record(unit,"rescue_mend")
 	if branch(unit)=="shelter_cap" and id=="cleansing_bloom": record(unit,"sanctuary_cleanse")
+	if branch(unit)=="wall_colossus" and id=="rooted_guard":
+		unit.set_meta("promotion_wall_until",unit.new_skill_clock+p(unit,"guard_seconds",8)); unit.stop_navigation()
+		var cell: Vector2i=battle.map.nearest_cell(unit.position)
+		var blocked: bool=can_block(cell)
+		if blocked: walls.append({"owner":unit,"cell":cell}); invalidate_routes()
+		record(unit,"colossus_guard",{"blocking":blocked,"width_cells":minf(1,p(unit,"blocking_width_cells",1.5))})
+	if branch(unit)=="wall_colossus" and id=="stone_pulse": record(unit,"colossus_pulse",{"radius":pulse_radius(unit,180)})
 
 func movement(unit: Node) -> bool:
+	if immobilized(unit):
+		unit.stop_navigation(); battle.try_auto_monster_skill(unit); return true
 	if branch(unit)=="shelter_cap":
 		battle.try_auto_monster_skill(unit)
 		if unit.position.distance_to(battle.home(unit))>12: battle.return_home(unit)
@@ -66,3 +86,111 @@ func movement(unit: Node) -> bool:
 		if point.distance_to(battle.home(unit))<=3*CELL and not owner.occupied(point,unit):
 			battle.move_unit_to_point(unit,point,true); return true
 	return false
+
+func immobilized(unit: Node) -> bool:
+	return unit.new_skill_clock<float(unit.get_meta("promotion_wall_until",0)) or rolls.any(func(r): return r.owner==unit)
+
+func pulse_radius(unit: Node,base: float) -> float:
+	return maxf(base,p(unit,"conditional_pulse_radius",230)) if branch(unit)=="wall_colossus" and unit.new_skill_clock<float(unit.get_meta("promotion_wall_until",0)) else base
+
+func flying(unit: Node) -> bool:
+	var spec: Dictionary=DataRegistry.enemy(unit.unit_id)
+	return bool(spec.get("flying",false)) or "flying" in spec.get("role_tags",[]) or bool(unit.get_meta("flying",false))
+
+func fixed(unit: Node) -> bool:
+	var spec: Dictionary=DataRegistry.enemy(unit.unit_id)
+	return owner.battle.monster_skills.is_boss(unit) or bool(spec.get("fixed",false)) or "fixed" in spec.get("role_tags",[]) or bool(unit.get_meta("fixed",false)) or unit.move_speed<=0
+
+func can_block(cell: Vector2i) -> bool:
+	var astar: AStarGrid2D=battle.map.astar
+	var blocked: Array=[cell]
+	for wall in walls:
+		if wall.cell not in blocked: blocked.append(wall.cell)
+	var open: Array=battle.map.layout.road_cells.keys().filter(func(c): return c not in blocked)
+	if open.is_empty(): return false
+	for c in blocked: astar.set_point_solid(c,true)
+	var safe: bool=open.all(func(c): return not astar.get_id_path(open[0],c).is_empty())
+	for c in blocked: astar.set_point_solid(c,false)
+	return safe
+
+func invalidate_routes() -> void:
+	for enemy in battle.root.enemy_units:
+		enemy.remove_meta("road_destination"); enemy.stop_navigation()
+
+func route(unit: Node,path: Array,desired: Vector2) -> Array:
+	if unit.faction!="enemy" or flying(unit) or walls.is_empty(): return path
+	var blocked: Array=[]
+	for wall in walls:
+		if is_instance_valid(wall.owner) and wall.owner.is_alive() and wall.owner.new_skill_clock<float(wall.owner.get_meta("promotion_wall_until",0)): blocked.append(wall.cell)
+	if not path.any(func(point): return battle.map.cell(point) in blocked): return path
+	var astar: AStarGrid2D=battle.map.astar
+	for c in blocked: astar.set_point_solid(c,true)
+	var cells: Array=Array(astar.get_id_path(battle.map.nearest_cell(unit.position),battle.map.nearest_cell(desired)))
+	for c in blocked: astar.set_point_solid(c,false)
+	var result: Array=[]
+	for c in cells: result.append(battle.map.world(c))
+	return result
+
+func block_step(unit: Node,previous: Vector2) -> void:
+	if flying(unit) or owner.battle.monster_skills.is_boss(unit): return
+	for wall in walls:
+		if is_instance_valid(wall.owner) and wall.owner.is_alive() and wall.owner.new_skill_clock<float(wall.owner.get_meta("promotion_wall_until",0)) and Geometry2D.get_closest_point_to_segment(wall.owner.position,previous,unit.position).distance_to(wall.owner.position)<CELL*.75:
+			unit.position=previous; unit.stop_navigation(); return
+
+func push(unit: Node,source: Vector2,cells: float) -> float:
+	if fixed(unit): return 0
+	var start: Vector2=unit.position
+	var direction: Vector2=(start-source).normalized()
+	for step in range(1,11):
+		var point: Vector2=start+direction*(cells*CELL*step/10.0)
+		if not battle.map.is_walkable(point): break
+		var a: Vector2i=battle.map.cell(unit.position); var b: Vector2i=battle.map.cell(point)
+		if a.x!=b.x and a.y!=b.y and (not battle.map.is_road(Vector2i(a.x,b.y)) or not battle.map.is_road(Vector2i(b.x,a.y))): break
+		unit.position=point
+	unit.stop_navigation(); unit.refresh_depth_slot()
+	return start.distance_to(unit.position)
+
+func roll_path(unit: Node) -> Array:
+	var victim: Node=battle.monster_skills.target(unit,6)
+	if victim==null: return []
+	var raw: Array=battle.map.path_to_point(unit.position,victim.position)
+	var result: Array=[unit.position]; var left: float=p(unit,"roll_distance_cells",2)*CELL
+	for point in raw:
+		var distance: float=result[-1].distance_to(point)
+		if distance<.1: continue
+		if distance>left: result.append(result[-1].move_toward(point,left)); break
+		result.append(point); left-=distance
+		if left<=.1: break
+	return result
+
+func damage(unit: Node,victim: Node,amount: int,magic: bool=false) -> int:
+	var requested: int=battle._apply_v122_focus_damage(unit,victim,amount)
+	var before: int=victim.hp
+	var dealt: int=victim.receive_magic_damage(requested) if magic else victim.receive_damage(requested)
+	battle._record_damage_contribution(unit,victim,requested,dealt,before)
+	return maxi(0,before-int(victim.hp))
+
+func roll_hits(state: Dictionary,from: Vector2,to: Vector2,radius: float) -> void:
+	for victim in battle.root.enemy_units:
+		if not victim.is_alive() or not victim.is_targetable_by(state.owner) or state.hits.has(victim.get_instance_id()): continue
+		if Geometry2D.get_closest_point_to_segment(victim.position,from,to).distance_to(victim.position)>radius: continue
+		state.hits[victim.get_instance_id()]=true
+		damage(state.owner,victim,32); victim.apply_slow(2.5,.7)
+		push(victim,from,p(state.owner,"push_cells",.75))
+		record(state.owner,"boulder_contact",{"target":victim.get_instance_id()})
+
+func tick(delta: float) -> void:
+	for wall in walls.duplicate():
+		if not is_instance_valid(wall.owner) or not wall.owner.is_alive() or wall.owner.new_skill_clock>=float(wall.owner.get_meta("promotion_wall_until",0)):
+			walls.erase(wall); invalidate_routes()
+	for state in rolls.duplicate():
+		if not is_instance_valid(state.owner) or not state.owner.is_alive(): rolls.erase(state); continue
+		var previous: Vector2=state.owner.position
+		state.elapsed+=delta
+		state.owner.position=owner.path_point(state.path,minf(1,state.elapsed/maxf(.01,state.seconds)))
+		state.owner.stop_navigation(); state.owner.refresh_depth_slot()
+		roll_hits(state,previous,state.owner.position,CELL*.5)
+		if state.elapsed>=state.seconds:
+			roll_hits(state,state.owner.position,state.owner.position,p(state.owner,"end_radius_px",120))
+			record(state.owner,"boulder_finished",{"targets":state.hits.size()}); rolls.erase(state)
+			battle.return_home(state.owner)

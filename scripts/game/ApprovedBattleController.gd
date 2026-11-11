@@ -279,8 +279,8 @@ func route_path(unit: Node, desired: Vector2) -> Array:
 			var via: Vector2 = map.world(crossing)
 			var first: Array = map.path_to_point(unit.position,via)
 			var last: Array = map.path_to_point(via,desired)
-			if not first.is_empty() and not last.is_empty(): first.append_array(last); return first
-	return map.path_to_point(unit.position,desired)
+			if not first.is_empty() and not last.is_empty(): first.append_array(last); return promotions.contracts.route(unit,first,desired)
+	return promotions.contracts.route(unit,map.path_to_point(unit.position,desired),desired)
 
 func physics_process(delta: float) -> void:
 	if not running or root.current_screen!=Constants.SCREEN_COMBAT or root.combat_paused: return
@@ -409,6 +409,7 @@ func hold_enemy_contact(enemy: Node) -> void:
 	if defender!=null: _hold_attack_position(enemy,defender)
 
 func block_enemy_step(enemy: Node, previous: Vector2) -> void:
+	promotions.contracts.block_step(enemy,previous)
 	# Swept contact catches a fast frame/dash between AI updates, including while
 	# the attack is cooling down. Dead or untargetable bodies never form a wall.
 	var motion: Vector2=enemy.position-previous
@@ -766,6 +767,13 @@ func request_unit_skill(unit: Node, slot: int, notify_ai: bool = false) -> bool:
 
 func _prepare_selected_skill(slot: int, automatic: bool=false) -> Dictionary:
 	return promotions.contracts.prepare(super._prepare_selected_skill(slot,automatic))
+
+func _combat_skill_float(monster_id: String,skill_id: String,key: String,fallback: float=0.0) -> float:
+	var value: float=super._combat_skill_float(monster_id,skill_id,key,fallback)
+	if skill_id=="stone_pulse" and key=="radius":
+		for unit in root.monster_units:
+			if unit.unit_id==monster_id: value=promotions.contracts.pulse_radius(unit,value)
+	return value
 
 func _promotion_intent_valid(intent: Dictionary) -> bool:
 	return promotions.contracts.valid(intent)
