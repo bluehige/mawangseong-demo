@@ -14,6 +14,9 @@ func run() -> void:
 	await check_daily_facilities()
 	await check_facility_battle()
 	await check_facility_ui()
+	await check_facility_save()
+	await release(); await spawn()
+	await check_save_compatibility()
 	await release()
 	facility_proof["checks"]=checks; facility_proof["failures"]=failures
 	write_json("res://tmp/v140_stage1/stage4_checks.json",facility_proof)
@@ -66,7 +69,13 @@ func check_refunds() -> void:
 	for key in cost: expect(Facilities.refund(Facilities.building(migrated,"barracks"),migrated)[key]==int(cost[key])/2,"old upgraded grant refunds upgrades only "+key)
 	var old_purchase: Dictionary={"id":"watchtower_2","kind":"watchtower","paid":{"gold":100}}
 	var expanded:=Facilities.initial(game,"D"); expanded.serial=2
+	expanded.buildings=expanded.buildings.filter(func(row): return row.id not in ["watchtower_2","bait_treasure_2"])
 	expect(Facilities.effective_paid(old_purchase,expanded).gold==100,"old E purchase keeps refund when ID matches expanded D site")
+	var authored:=Facilities.initial(game,"D"); authored.serial=2
+	var free_second:=Facilities.building(authored,"watchtower_2")
+	free_second.erase("payment_recorded"); free_second.erase("free_initial"); free_second.paid={"gold":100}
+	authored.buildings.append({"id":"watchtower_owned_2","kind":"watchtower"})
+	expect(Facilities.effective_paid(free_second,authored).gold==0,"D authored second watchtower stays free when another building owns serial two")
 
 func check_traps() -> void:
 	for pair in [[1,14],[2,18],[3,21],[4,25]]: expect(Facilities.Effects.spike_damage(pair[0])==pair[1],"spikes scale with castle stage "+str(pair))
@@ -199,6 +208,16 @@ func check_runtime_synergies(view: Node, actor: Node, enemy: Node) -> void:
 	view.battle.map.trap_cells[c]="sticky"; view.battle.trap_next_hits={}; thief.slow_timer=0
 	view.battle.apply_cell_traps(thief)
 	expect(is_equal_approx(thief.slow_timer,3.0),"watch sticky synergy increases duration rather than slow magnitude")
+	view.battle.map.trap_cells[c]="spikes"; view.battle.trap_next_hits={}; enemy.hp=1
+	view.battle.apply_cell_traps(enemy)
+	expect(view.battle.trap_events[-1].damage==1,"trap statistics cap overkill to actual HP loss")
+	# Controlled overlapping aura tags exercise priority independently of geometry.
+	var strong:=Facilities.building(f,"barracks"); strong.level=4
+	var weak:=strong.duplicate(true); weak.id="overlap_weak"; weak.level=1
+	f.buildings.append(weak); view.battle.map.rooms.overlap_weak={"facility_role":"barracks"}
+	view.battle.map.cell_tags[view.battle.map.cell(actor.position)].aura=["barracks","overlap_weak"]
+	view.battle.update_room_effects(0)
+	expect(actor.get_meta("facility_buffs").barracks==" · ".join(Facilities.Effects.description(f,strong)),"weak last aura cannot overwrite strongest buff tooltip")
 	view.placement=saved; view.battle.map.setup(saved)
 	actor.position=view.battle.map.world(saved.defense_points.recovery_nest[0])
 
@@ -219,6 +238,9 @@ func check_daily_facilities() -> void:
 		GameState.day=7; game.monster_roster.goblin.bond=10
 		game._settle_management_facilities()
 		expect(game.monster_roster.goblin.bond==10+roundi(GameState.Difficulty.growth(difficulty,"bond")),"actual management nest bond uses common grant "+difficulty)
+		game.monster_roster.goblin.bond=0; game.monster_roster.goblin.personal_record.erase("facility_bond_fraction")
+		for day in range(4): Facilities.Effects.grant_nest_bond(game,"goblin",1)
+		expect(game.monster_roster.goblin.bond==roundi(4*GameState.Difficulty.growth(difficulty,"bond")),"four nest days retain fractional difficulty growth "+difficulty)
 	GameState.difficulty="normal"; GameState.day=7
 	var forecast:=Facilities.Effects.forecast(game,s)
 	var count:=0
@@ -267,6 +289,7 @@ func check_facility_ui() -> void:
 			view.select_building("barracks"); view.show_info("menu_upgrade"); await settle()
 			var scroll: ScrollContainer=view.info.find_child("FacilityEffectScroll",true,false)
 			expect(scroll!=null and scroll.get_h_scroll_bar().max_value<=scroll.size.x+1,"upgrade effect copy wraps in scroll "+locale+str(scale))
+			expect(scroll.is_visible_in_tree(),"upgrade numbers are actually visible "+locale+str(scale))
 			view.clear_context(); view.build_kind="watchtower"; view.moving_id=""; view.valid_build_cells.clear()
 			view.update_preview(view.screen_cell(Vector2(8.5,.5))); await settle()
 			expect(view.facility_preview.visible and view.facility_preview.has_meta("facility_preview"),"actual placement preview displays route and defender feedback "+locale+str(scale))
@@ -274,3 +297,42 @@ func check_facility_ui() -> void:
 			expect(model.has("affected") and model.has("distance") and model.has("synergies"),"preview has all three requested measurements")
 			view.cancel_build()
 	LanguageSettings.set_locale("ko",false); UISettings.set_text_scale(1,false)
+
+func check_facility_save() -> void:
+	quiet_new_game(); GameState.day=7; GameState.player_name="Stage4"; await settle()
+	GameState.onboarding_complete=true; game._onboarding_set_stage("CAMPAIGN_DAY_7")
+	var view=game.ui_layer.find_child("ApprovedMapManagement",true,false)
+	view.placement=Facilities.preview(Facilities.initial(game,"F"),"recovery_nest",Vector2i(8,0))
+	view.placement.day=7; view.placement=Facilities.upgrade(view.placement,"barracks")
+	view.monster_ui.assignments={"mon_core_pudding":{"building":"barracks","slot":0},"mon_core_gob":{"building":view.placement.buildings[-1].id,"slot":0}}
+	Facilities.Effects.claim_daily(view.placement,view.monster_ui.assignments,view.monster_ui.members)
+	game.monster_roster.slime.personal_record["facility_bond_fraction"]=.25
+	var expected:=Facilities.snapshot(view.placement)
+	use_paths("user://stage4_save/"); game.campaign_save_enabled=true
+	game._schedule_campaign_autosave("management")
+	expect(game._flush_campaign_autosave(),"facility fields write canonical campaign "+game.campaign_save_error)
+	game.campaign_save_enabled=false
+	for version in range(1,7):
+		var saved:=FileAccess.get_file_as_string("user://stage4_save/campaign_save_v%d.json"%version)
+		expect(saved.contains('"facility_daily"') and saved.contains('"payment_recorded"') and saved.contains('"free_initial"'),"optional facility fields in format "+str(version))
+	await release(); await spawn(); use_paths("user://stage4_save/")
+	game._continue_campaign_save(); await settle()
+	view=game.ui_layer.find_child("ApprovedMapManagement",true,false)
+	expect(game.current_screen=="management" and view.placement.buildings.size()==expected.buildings.size(),"facility save continues with all buildings")
+	if view==null: return
+	var b:=Facilities.building(view.placement,"barracks")
+	expect(b.level==2 and b.free_initial and Facilities.refund(b,view.placement).gold==45,"upgraded free provenance survives campaign reload")
+	expect(Facilities.Effects.claim_daily(view.placement,view.monster_ui.assignments,view.monster_ui.members).is_empty(),"campaign reload cannot repeat daily rewards")
+	expect(is_equal_approx(game.monster_roster.slime.personal_record.facility_bond_fraction,.25),"nest fractional difficulty carry survives campaign reload")
+	var old:=expected.duplicate(true)
+	old.erase("facility_daily")
+	for row in old.buildings: row.erase("payment_recorded"); row.erase("free_initial")
+	var legacy:=Facilities.restore(old,Facilities.initial(game,"F"))
+	expect(legacy.ok and legacy.get("facility_daily",{}).is_empty(),"missing optional facility fields restore defaults")
+
+func strip_new_fields(value) -> void:
+	if value is Dictionary:
+		for key in ["nickname","personal_record","selected_traits","difficulty_lowered_history","battle_experience","growth_activity_ids","growth_report_state","trait_return_to_result","growth_report","bond_care_state","bond_effects","facility_daily","payment_recorded","free_initial"]: value.erase(key)
+		for child in value.values(): strip_new_fields(child)
+	elif value is Array:
+		for child in value: strip_new_fields(child)

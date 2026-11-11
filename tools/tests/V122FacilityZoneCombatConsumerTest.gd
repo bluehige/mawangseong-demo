@@ -112,7 +112,7 @@ func _run() -> void:
 
 	_expect(controller._v122_uses_zone_facility_effects(), "explicit zones and linked facility slots enable the zone consumer")
 	_expect(controller._v122_zone_id_for_room("path_a_gap") == "zone_a_front", "lane path gaps map deterministically to the nearest defense zone")
-	_expect(controller._v122_zone_id_for_room("shared_path") == "zone_merge", "shared lane-merge rooms map to the merge zone")
+	_expect(controller._v122_zone_id_for_room("shared_path") == "zone_merge", "explicitly authored shared lane rooms map to the merge zone")
 	var combined_attack := controller._facility_attack_multiplier(attacker_a, enemy_b_rear)
 	_expect(is_equal_approx(combined_attack, 1.1 * 1.12), "barracks attack and watch exposure affect the actual attack multiplier")
 	_expect(is_equal_approx(controller._facility_attack_multiplier(attacker_a_gap, enemy_a), 1.1), "lane path gaps retain their nearest-zone facility effect")
@@ -232,7 +232,7 @@ func _zone_plan() -> Dictionary:
 			{"zone_id": "zone_a_rear", "lane_id": "lane_a", "anchor_room_id": "room_a_rear", "room_ids": ["room_a_rear"], "adjacent_zone_ids": ["zone_a_front", "zone_merge"]},
 			{"zone_id": "zone_b_front", "lane_id": "lane_b", "anchor_room_id": "room_b_front", "room_ids": ["room_b_front"], "adjacent_zone_ids": ["zone_b_rear"]},
 			{"zone_id": "zone_b_rear", "lane_id": "lane_b", "anchor_room_id": "room_b_rear", "room_ids": ["room_b_rear"], "adjacent_zone_ids": ["zone_b_front", "zone_merge"]},
-			{"zone_id": "zone_merge", "lane_id": "merge", "anchor_room_id": "room_merge", "room_ids": ["room_merge"], "adjacent_zone_ids": ["zone_a_rear", "zone_b_rear"]}
+			{"zone_id": "zone_merge", "lane_id": "merge", "anchor_room_id": "room_merge", "room_ids": ["shared_path", "room_merge"], "adjacent_zone_ids": ["zone_a_rear", "zone_b_rear"]}
 		],
 		"facility_slots": [
 			{"slot_id": "facility_a_front", "room_id": "facility_room_a_front", "lane_id": "lane_a", "facility_role": "barracks", "linked_zone_ids": ["zone_a_front"], "world_anchor": [1.0, 1.0], "object_id": "barracks_object"},

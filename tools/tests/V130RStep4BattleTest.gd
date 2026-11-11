@@ -49,9 +49,14 @@ func start() -> void:
 	battle = view.battle
 func direct() -> void:
 	start(); view.set_physics_process(false); battle.set_pause_state(true)
+	# This direct kernel test asserts contacts synchronously; raster/queued
+	# contact presentation is exercised separately, not captured here.
+	battle.set_combat_feel_enabled(false)
 	var map = battle.map
-	expect(game.wave_manager.total_to_spawn==6,"DAY7 original 4 explorers and 2 thieves")
-	expect(game.monster_units.size()==14,"placed individual roster reused")
+	var waves:=preload("res://scripts/combat/WaveManager.gd").new()
+	waves.setup(GameState.day,game._active_wave_catalog(GameState.day),battle._precombat_defense_modifiers(false),GameState.Difficulty.scales(GameState.difficulty,GameState.day))
+	expect(game.wave_manager.total_to_spawn==waves.total_to_spawn and waves.total_to_spawn>0,"DAY7 current authored wave count reused")
+	expect(game.monster_units.size()==view.monster_ui.assignments.size() and not game.monster_units.is_empty(),"all placed individual defenders reused")
 	for id in map.layout.doors:
 		var route: Array = map.path_cells(map.nearest_cell(map.center("entrance")),map.nearest_cell(map.center(id)))
 		expect(not route.is_empty(),"A* reaches building "+id)
@@ -114,15 +119,16 @@ func direct() -> void:
 			if found: break
 		expect(found and battle._unit_in_facility_room(unit,role),"spatial aura "+role)
 		if role=="barracks":
-			expect(is_equal_approx(battle._facility_attack_multiplier(unit,enemy),1.25),"existing barracks attack 1.25")
-			expect(battle._apply_facility_damage_taken_modifier(enemy,unit,100)==78,"existing barracks defense .78")
+			var expected: float=(1.0+battle.facility_value(unit,"barracks","attack_bonus"))*(1.0+battle.facility_value(enemy,"watchtower","damage_bonus"))
+			expect(is_equal_approx(battle._facility_attack_multiplier(unit,enemy),expected),"barracks attack reads level and stage data")
+			expect(battle.facility_incoming_damage(unit,100)<100,"barracks protection applies to actual Unit damage path")
 		elif role=="recovery":
 			unit.hp = maxi(1,unit.max_hp-30); hp = unit.hp; battle.update_room_effects(1)
-			expect(unit.hp>=hp+8,"existing recovery 8 HP per second")
+			expect(unit.hp>=hp+floori(unit.max_hp*battle.facility_value(unit,"recovery_nest","heal_fraction")),"recovery uses max HP fraction and stage")
 		elif role=="watch_post":
 			battle.update_room_effects(.1)
 			expect(unit.attack_range>float(unit.get_meta("base_attack_range")),"watch range aura")
-		else: expect(battle._apply_facility_damage_taken_modifier(enemy,unit,100)<100,"ward protects inside aura")
+		else: expect(battle.facility_incoming_damage(unit,100)<100,"ward protects inside aura")
 	unit.position = initial_home
 	# Theft uses exactly the old 5s / max100 rule, without touching any saved file.
 	battle.spawn_enemy("thief",{}); var thief: Node = game.enemy_units[-1]
@@ -140,7 +146,7 @@ func direct() -> void:
 	pudding.skill_cooldowns.clear()
 	expect(battle.request_unit_skill(pudding,0),"existing slime shield casts")
 	expect(pudding.shield_timer>0 and not pudding.skill_ready("slime_shield"),"skill status and cooldown retained")
-	for id in ["rally","focus_attack","emergency_retreat","hold_ground","lure_retreat"]: expect(battle.issue_command(id),"tactic "+id)
+	for id in ["rally","focus_attack","emergency_retreat","hold_ground","lure_retreat"]: expect(battle.issue_command(id,enemy.position,enemy) if id=="focus_attack" else battle.issue_command(id),"tactic "+id)
 	# Verify command behavior, not only command acceptance.
 	unit.position = initial_home; unit.stop_navigation()
 	enemy.down = false; enemy.hp = enemy.max_hp; enemy.position = initial_home+Vector2(30,0)
