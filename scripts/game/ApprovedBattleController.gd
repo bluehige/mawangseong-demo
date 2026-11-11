@@ -580,11 +580,19 @@ func update_room_effects(delta: float) -> void:
 	for unit in root.monster_units:
 		if not unit.is_alive(): continue
 		var buffs: Dictionary={}
+		var buff_power: Dictionary={}
 		for id in map.tags_for(unit).aura:
 			if root.combat_time<float(map.rooms[id].get("disabled_until",0)): continue
 			var b: Dictionary=view.Placement.building(view.placement,id)
 			if b.kind in ["barracks","recovery_nest","watchtower","ward_core"]:
-				buffs[b.kind]=" · ".join(FacilityGrowth.description(view.placement,b))
+				var e:=FacilityGrowth.effects(view.placement,b)
+				var key: String={"barracks":"attack_bonus","recovery_nest":"heal_fraction","watchtower":"range_bonus","ward_core":"global_reduction"}[b.kind]
+				var power:=float(e[key])
+				var hospital: bool=b.kind=="recovery_nest" and "hospital" in FacilityGrowth.synergy_ids(view.placement,b,Vector2i(-999,-999),"",disabled_facilities())
+				if hospital: power*=float(FacilityGrowth.catalog.synergies.hospital_healing)
+				if power>float(buff_power.get(b.kind,-1)):
+					buff_power[b.kind]=power
+					buffs[b.kind]=" · ".join(FacilityGrowth.description(view.placement,b))+(" · "+FacilityGrowth.text("hospital") if hospital else "")
 		if not buffs.has("ward_core") and ward_multiplier()<1.0: buffs["ward_core"]=FacilityGrowth.text("card_ward_core") % [FacilityGrowth.percent(1.0-ward_multiplier()),FacilityGrowth.percent(1.0-ward_multiplier())]
 		if bool(unit.get_meta("food_hungry",false)): buffs.erase("recovery_nest")
 		unit.set_meta("facility_buffs",buffs)
@@ -665,7 +673,9 @@ func apply_cell_traps(enemy: Node) -> void:
 	var effect:=float(FacilityGrowth.catalog.synergies.watch_trap_effect) if "watch_trap" in links else 1.0
 	if kind=="spikes":
 		if enemy.unit_id=="thief" and "decoy_spike" in links: effect*=float(FacilityGrowth.catalog.synergies.decoy_spike_thief_damage)
-		damage = enemy.receive_damage(roundi(FacilityGrowth.spike_damage(int(view.placement.stage))*effect))
+		var before:=int(enemy.hp)
+		enemy.receive_damage(roundi(FacilityGrowth.spike_damage(int(view.placement.stage))*effect))
+		damage=maxi(0,before-int(enemy.hp))
 		if not enemy.is_alive(): AchievementService.count("STAT_TRAP_KILLS")
 	else:
 		enemy.apply_slow((float(FacilityGrowth.catalog.traps.sticky.seconds)*trap_duration_multiplier(c)+monster_skills.sticky_extra(c))*effect,float(FacilityGrowth.catalog.traps.sticky.speed_factor))
