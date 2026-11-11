@@ -71,6 +71,8 @@ var build_tray: ScrollContainer
 var build_drag_ghost: TextureRect
 var pointer_position := Vector2.ZERO
 var valid_build_cells: Array[Vector2i] = []
+var facility_preview: Control
+var facility_preview_text: Label
 
 func setup(game: Node) -> void:
 	root = game; name = "ApprovedMapManagement"
@@ -286,16 +288,18 @@ func build_chrome() -> void:
 	var index := 0
 	for kind in ICONS:
 		var card := create_tray_card(build_tray.get_node("Cards"),index,kind)
-		var button := image_button(card,ICONS[kind],Vector2(36,44)*factor,128*factor,func(): pass,LanguageSettings.text(Placement.NAMES[kind]))
+		var button := image_button(card,ICONS[kind],Vector2(72,44)*factor,56*factor,func(): pass,LanguageSettings.text(Placement.NAMES[kind]))
 		button.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		card.tooltip_text = button.tooltip_text
+		card.tooltip_text = button.tooltip_text+"\n"+"\n".join(Placement.Effects.description(placement,{"kind":kind,"level":1}))+"\n"+Placement.Effects.daily_description(kind) if Placement.Effects.catalog.facilities.has(kind) else button.tooltip_text+"\n"+Placement.Effects.card_text(placement,kind)
 		card.gui_input.connect(func(event):
 			if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and event.pressed:
 				begin_build(kind)
 				pointer_down = true; press_position = get_global_transform_with_canvas().affine_inverse()*event.global_position; pointer_position = press_position; click_armed = false
 				card.accept_event())
 		palette_buttons[kind] = card
-		tray_label(card,LanguageSettings.text(Placement.NAMES[kind]),Rect2(Vector2(8,178)*factor,Vector2(184,94)*factor),30,true)
+		tray_label(card,LanguageSettings.text(Placement.NAMES[kind]),Rect2(Vector2(8,102)*factor,Vector2(184,84)*factor),26,true)
+		var effect:=tray_label(card,Placement.Effects.card_text(placement,kind),Rect2(Vector2(8,188)*factor,Vector2(184,84)*factor),26)
+		effect.name="FacilityCardEffect_"+kind
 		var price: Dictionary = placement.catalog[kind].cost
 		costs[kind] = resource_line(card,price,Vector2(12,6)*factor,88*factor)
 		for number in costs[kind].get_children():
@@ -303,6 +307,10 @@ func build_chrome() -> void:
 		index += 1
 	build_drag_ghost = art_at(chrome,UI_ART+"build_barracks.png",Rect2(0,0,160*factor,160*factor))
 	build_drag_ghost.name = "BuildDragGhost"; build_drag_ghost.modulate.a = .96; build_drag_ghost.hide()
+	facility_preview=panel_image(chrome,Rect2(bar.position-Vector2(0,112*factor),Vector2(bar.size.x,104*factor)))
+	facility_preview.name="FacilityPlacementFeedback"; facility_preview.mouse_filter=Control.MOUSE_FILTER_IGNORE; facility_preview.hide()
+	facility_preview_text=tray_label(facility_preview,"",Rect2(Vector2(16,6)*factor,facility_preview.size-Vector2(32,12)*factor),22)
+	facility_preview_text.name="FacilityPlacementText"
 	scale_label = label_at(chrome,"",Vector2(28,size.y/ui_unit-32),14)
 	scale_label.hide()
 	radial = Control.new(); radial.name = "BuildingRadial"; radial.mouse_filter = Control.MOUSE_FILTER_IGNORE; chrome.add_child(radial)
@@ -700,7 +708,7 @@ func update_preview(point: Vector2) -> void:
 		for c in preview.road_cells:
 			if not placement.road_cells.has(c): cell_highlight(preview_layer,c,Color(.8,.74,.59,.7))
 		if build_kind not in ["spikes","sticky"]:
-			var id := moving_id if moving_id!="" else build_kind+"_"+str(preview.serial)
+			var id := moving_id if moving_id!="" else build_kind+("_owned_" if placement.get("grade","") in ["D","C"] else "_")+str(preview.serial)
 			for c in preview.influence.get(id,[]): cell_highlight(preview_layer,c,Color(.55,.45,1,.13))
 			var b := Placement.building(preview,id)
 			var objects: Array = []
@@ -719,6 +727,16 @@ func update_preview(point: Vector2) -> void:
 	if valid and build_kind in ["spikes","sticky"]:
 		var warning:=Placement.Effects.trap_warning(preview,cell)
 		if warning!="": status_text.text+=" · "+warning
+	if is_instance_valid(facility_preview):
+		facility_preview.visible=valid
+		if valid:
+			var row: Dictionary={} if build_kind in ["spikes","sticky"] else Placement.building(preview,moving_id if moving_id!="" else build_kind+("_owned_" if placement.get("grade","") in ["D","C"] else "_")+str(preview.serial))
+			var model:=Placement.Effects.preview_model(preview,row,monster_ui.assignments,cell,build_kind if build_kind in ["spikes","sticky"] else "")
+			facility_preview_text.text=model.text
+			facility_preview.set_meta("facility_preview",model)
+			if build_kind in ["spikes","sticky"]:
+				var warning:=Placement.Effects.trap_warning(preview,cell)
+				if warning!="": facility_preview_text.text+="\n"+warning
 
 func commit_preview() -> void:
 	if not preview.get("ok",false): return
@@ -728,6 +746,7 @@ func commit_preview() -> void:
 	status_text.text = LanguageSettings.text("map.saved") if last_save_error==OK else LanguageSettings.text("map.test_save_failed_90")+str(last_save_error)
 
 func cancel_build() -> void:
+	if is_instance_valid(facility_preview): facility_preview.hide()
 	sites_generation += 1; sites_pending = false
 	build_kind = ""; moving_id = ""; preview = {}; pointer_down = false; click_armed = false
 	if is_instance_valid(status_text): status_text.text = ""
@@ -788,28 +807,39 @@ func show_info(mode: String) -> void:
 	panel_mode = mode
 	for child in info.get_children(): child.free()
 	var b := Placement.building(placement,selected_id)
-	var height := 268.0 if mode in ["menu_upgrade","menu_dismantle_refund"] else 162.0
+	var height := 490.0 if mode in ["menu_upgrade","menu_dismantle_refund"] else 330.0
 	info.set_meta("content_height",height)
 	panel_image(info,Rect2(0,0,360,height))
 	var next := Placement.upgrade(placement,b.id) if mode=="menu_upgrade" else {}
 	var after := Placement.building(next,b.id) if next.get("ok",false) else {}
 	var level := "Lv%d → Lv%d" % [b.level,after.level] if not after.is_empty() else "Lv%d" % b.level
 	var title := label_at(info,LanguageSettings.text(Placement.NAMES[b.kind])+"  "+level,Vector2(22,18),20,true)
+	title.size=Vector2(270,96); title.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	while title.get_minimum_size().x>270 and title.get_theme_font_size("font_size")>UISettings.scaled_font_size(26):
 		title.add_theme_font_size_override("font_size",title.get_theme_font_size("font_size")-1)
 	var capacity := LanguageSettings.text("map.d_d_defenders") % [b.capacity,after.capacity] if not after.is_empty() and after.capacity!=b.capacity else LanguageSettings.text("map.d_defenders") % b.capacity
-	label_at(info,LanguageSettings.text("map.defender_capacity")+capacity,Vector2(22,58),18)
+	fit_label(label_at(info,LanguageSettings.text("map.defender_capacity")+capacity,Vector2(22,118),26),316)
 	var effect := effect_lines(b)
-	fit_label(label_at(info,effect[0],Vector2(22,91),16),316)
-	fit_label(label_at(info,effect[1],Vector2(22,119),16),316)
+	var scroll:=ScrollContainer.new(); scroll.name="FacilityEffectScroll"; scroll.position=Vector2(22,168); scroll.size=Vector2(316,136)
+	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED; info.add_child(scroll)
+	var list:=VBoxContainer.new(); list.size_flags_horizontal=Control.SIZE_EXPAND_FILL; list.add_theme_constant_override("separation",12); scroll.add_child(list)
+	var lines: Array[String]=effect.duplicate()
+	var daily:=Placement.Effects.daily_description(str(b.kind))
+	if daily!="": lines.append(daily)
+	for link in Placement.Effects.synergy_ids(placement,b): lines.append(Placement.Effects.text(link))
+	if not after.is_empty() and Placement.Effects.catalog.facilities.has(b.kind):
+		lines.append(Placement.Effects.text("upgraded")); lines.append_array(Placement.Effects.description(next,after))
+	for line in lines:
+		var label:=label_at(list,line,Vector2.ZERO,26)
+		label.size_flags_horizontal=Control.SIZE_EXPAND_FILL; label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	if mode=="menu_dismantle_refund":
-		label_at(info,LanguageSettings.text("map.dismantle_refund_99"),Vector2(22,159),16)
-		resource_line(info,Placement.refund(b,placement),Vector2(22,190),88,false)
-		image_button(info,"menu_dismantle_refund",Vector2(280,183),58,confirm_dismantle,LanguageSettings.text("map.confirm_dismantle"))
+		label_at(info,LanguageSettings.text("map.dismantle_refund_99"),Vector2(22,330),22)
+		resource_line(info,Placement.refund(b,placement),Vector2(22,375),88,false)
+		image_button(info,"menu_dismantle_refund",Vector2(280,370),58,confirm_dismantle,LanguageSettings.text("map.confirm_dismantle"))
 	elif mode=="menu_upgrade":
-		label_at(info,LanguageSettings.text("map.upgrade_cost") if not after.is_empty() else " · ".join(next.get("errors",[LanguageSettings.text("map.upgrade_limit_reached")])),Vector2(22,159),16)
-		resource_line(info,Placement.upgrade_cost(placement,b),Vector2(22,190),88)
-		var confirm := image_button(info,"menu_upgrade",Vector2(280,183),58,confirm_upgrade,LanguageSettings.text("map.confirm_upgrade"))
+		fit_label(label_at(info,LanguageSettings.text("map.upgrade_cost") if not after.is_empty() else " · ".join(next.get("errors",[LanguageSettings.text("map.upgrade_limit_reached")])),Vector2(22,310),22),316)
+		resource_line(info,Placement.upgrade_cost(placement,b),Vector2(22,375),88)
+		var confirm := image_button(info,"menu_upgrade",Vector2(280,370),58,confirm_upgrade,LanguageSettings.text("map.confirm_upgrade"))
 		confirm.disabled = after.is_empty()
 		if confirm.disabled: confirm.modulate = Color(.4,.4,.4)
 	else:
@@ -820,7 +850,7 @@ func show_info(mode: String) -> void:
 	close.name = "CloseInfo"
 	label_at(info,LanguageSettings.text("map.close"),Vector2(304,51),12)
 	if mode in ["menu_upgrade","menu_dismantle_refund"]:
-		label_at(info,LanguageSettings.text("map.confirm_upgrade") if mode=="menu_upgrade" else LanguageSettings.text("map.confirm_dismantle"),Vector2(276,242),12)
+		label_at(info,LanguageSettings.text("map.confirm_upgrade") if mode=="menu_upgrade" else LanguageSettings.text("map.confirm_dismantle"),Vector2(276,450),12)
 	update_wallet()
 	fit_context()
 

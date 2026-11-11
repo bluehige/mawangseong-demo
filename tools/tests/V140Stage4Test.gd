@@ -13,6 +13,7 @@ func run() -> void:
 	check_synergies()
 	await check_daily_facilities()
 	await check_facility_battle()
+	await check_facility_ui()
 	await release()
 	facility_proof["checks"]=checks; facility_proof["failures"]=failures
 	write_json("res://tmp/v140_stage1/stage4_checks.json",facility_proof)
@@ -132,6 +133,11 @@ func check_facility_battle() -> void:
 	var before:=int(actor.hp)
 	view.battle.update_room_effects(1)
 	expect(actor.hp>before and game.facility_effect_stats.recovery_healing==actor.hp-before,"actual max-HP nest healing counted")
+	actor.health.sync(0)
+	expect(actor.health.get_node("FacilityBuff_recovery_nest").visible,"current combat shows persistent nest buff icon")
+	var node_count: int=actor.health.get_child_count()
+	for index in range(10): view.battle.update_room_effects(.01); actor.health.sync(0)
+	expect(actor.health.get_child_count()==node_count,"buff refresh allocates no new nodes")
 	view.battle.spawn_enemy("explorer")
 	var enemy=game.enemy_units[-1]; enemy.set_physics_process(false)
 	enemy.position=view.battle.map.world(view.placement.defense_points.watchtower[0])
@@ -161,6 +167,8 @@ func check_facility_battle() -> void:
 	expect(game.result_summary.metrics.facility_effects.recovery_healing>0,"nest contribution survives settlement")
 	expect(game.result_summary.metrics.facility_effects.ward_damage_reduced>0,"ward contribution survives settlement")
 	expect(game.result_summary.metrics.facility_effects.decoy_income==8,"actual decoy income included in settlement")
+	var contribution: Label=game.ui_layer.find_child("ResultFacilityContribution",true,false)
+	expect(contribution!=null and contribution.is_visible_in_tree() and contribution.text==Facilities.Effects.contribution(game.result_summary.metrics.facility_effects),"facility contribution is visible on default results with actual statistics")
 	var goblin_rows: Array=game.last_growth_summary.filter(func(row): return row.monster_id=="goblin")
 	expect(not goblin_rows.is_empty() and goblin_rows[0].bond_gain==4,"nest adds one bond to ordinary victory bond")
 	game.combat_scene=original_controller
@@ -241,3 +249,28 @@ func check_synergies() -> void:
 	expect("decoy_spike" in Facilities.Effects.synergy_ids(s,{},side,"spikes"),"orthogonal decoy spike neighbor")
 	expect("decoy_spike" not in Facilities.Effects.synergy_ids(s,{},decoy.rect.position-Vector2i.ONE,"spikes"),"diagonal trap excludes decoy effect")
 	expect("decoy_spike" not in Facilities.Effects.synergy_ids(s,{},side,"sticky"),"decoy synergy is spike-only")
+
+func check_facility_ui() -> void:
+	for key in Facilities.Effects.catalog.text:
+		for locale in ["ko","en","ja","zh_CN"]: expect(not Facilities.Effects.catalog.text[key].get(locale,"").is_empty(),"facility text localized "+key+locale)
+	quiet_new_game(); GameState.day=7
+	for locale in ["ko","en","zh_CN"]:
+		LanguageSettings.set_locale(locale,false)
+		for scale in UISettings.TEXT_SCALES:
+			UISettings.set_text_scale(scale,false); game._set_screen("management",false); await settle()
+			var view=game.ui_layer.find_child("ApprovedMapManagement",true,false)
+			view.set_physics_process(false)
+			for kind in view.ICONS:
+				var label: Label=game.ui_layer.find_child("FacilityCardEffect_"+kind,true,false)
+				expect(label!=null and label.text==Facilities.Effects.card_text(view.placement,kind),"build card reads effect data "+kind+locale+str(scale))
+				expect(label.get_minimum_size().y<=label.size.y+1 and label.position.y+label.size.y<=label.get_parent().size.y+1,"numeric card copy stays within card "+kind+locale+str(scale)+str([label.position,label.size,label.get_minimum_size(),label.get_theme_font_size("font_size")]))
+			view.select_building("barracks"); view.show_info("menu_upgrade"); await settle()
+			var scroll: ScrollContainer=view.info.find_child("FacilityEffectScroll",true,false)
+			expect(scroll!=null and scroll.get_h_scroll_bar().max_value<=scroll.size.x+1,"upgrade effect copy wraps in scroll "+locale+str(scale))
+			view.clear_context(); view.build_kind="watchtower"; view.moving_id=""; view.valid_build_cells.clear()
+			view.update_preview(view.screen_cell(Vector2(8.5,.5))); await settle()
+			expect(view.facility_preview.visible and view.facility_preview.has_meta("facility_preview"),"actual placement preview displays route and defender feedback "+locale+str(scale))
+			var model: Dictionary=view.facility_preview.get_meta("facility_preview",{})
+			expect(model.has("affected") and model.has("distance") and model.has("synergies"),"preview has all three requested measurements")
+			view.cancel_build()
+	LanguageSettings.set_locale("ko",false); UISettings.set_text_scale(1,false)

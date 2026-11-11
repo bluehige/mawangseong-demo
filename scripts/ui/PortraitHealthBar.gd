@@ -23,6 +23,7 @@ var sockets: Array[TextureRect] = []
 var status_icons: Array[TextureRect] = []
 var level_text: Label
 var status_key := []
+var facility_icons: Array[TextureRect]=[]
 
 func art(parent: Node, path: String, rect: Rect2) -> TextureRect:
 	var image := TextureRect.new()
@@ -125,6 +126,13 @@ func setup(actor: Node) -> void:
 	for i in range(4):
 		var socket := art(self,ART+"status_socket.png",Rect2(14+i*9,10,8,8)); sockets.append(socket)
 		var icon := art(socket,"res://assets/ui/kit/icons/icon_hp_64.png",Rect2(2,2,4,4)); icon.hide(); status_icons.append(icon)
+	if actor.faction=="monster":
+		for i in range(4):
+			var facility_kind: String=["barracks","recovery_nest","watchtower","ward_core"][i]
+			var icon:=TextureRect.new(); icon.name="FacilityBuff_"+facility_kind
+			icon.texture=preload("res://scripts/ui/kit/UIKitIcons.gd").get_icon(["tactics","hp","watch_post_range","garrison"][i],32)
+			icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE; icon.position=Vector2(-4+i*20,22); icon.size=Vector2(16,16)
+			icon.mouse_filter=Control.MOUSE_FILTER_STOP; icon.hide(); add_child(icon); facility_icons.append(icon)
 	if kind=="boss": art(self,ART+"boss_ornament.png",Rect2(48,-22,12,14))
 	previous_ratio = clampf(float(unit.hp)/maxi(1,unit.max_hp),0,1); ghost_ratio = previous_ratio
 	sync(0)
@@ -165,13 +173,20 @@ func sync(delta: float) -> void:
 		for i in range(4):
 			status_icons[i].visible = statuses[i]
 			status_icons[i].texture = load("res://assets/ui/kit/icons/icon_"+["garrison","lock","speed","warning"][i]+"_64.png")
+	var facility_buffs: Dictionary=unit.get_meta("facility_buffs",{})
+	for i in range(facility_icons.size()):
+		var kind: String=["barracks","recovery_nest","watchtower","ward_core"][i]
+		facility_icons[i].visible=facility_buffs.has(kind)
+		facility_icons[i].tooltip_text=str(facility_buffs.get(kind,""))
 	visible = unit.is_alive()
 
 func set_crowded(crowded: bool) -> void:
 	portrait_group.scale = Vector2.ONE*(.85 if crowded else 1.0)
 
 func readable_bounds() -> Rect2:
-	return BOUNDS.merge(Rect2(position+unit.name_label.position,unit.name_label.size).grow(6))
+	var bounds:=BOUNDS.merge(Rect2(position+unit.name_label.position,unit.name_label.size).grow(6))
+	if facility_icons.any(func(icon): return icon.visible): bounds=bounds.merge(Rect2(position+Vector2(-4,22),Vector2(76,16)))
+	return bounds
 
 func should_show() -> bool:
 	return unit.is_alive() and (not UISettings.hide_noncombat_hp_bars or unit.selected or unit.unit_id in Presentation.BOSSES or recent_combat>0 or heal_flash>0 or shield_clip.visible or status_key.has(true) or unit.attack_anim_timer>0 or unit.skill_anim_timer>0 or (is_instance_valid(unit.target) and unit.target.is_alive()))

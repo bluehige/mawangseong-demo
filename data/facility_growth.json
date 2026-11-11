@@ -1,33 +1,285 @@
 {
   "traps": {
-    "spikes": {"gold":40,"damage":14,"stage_scale":[1.0,1.25,1.5,1.75]},
-    "sticky": {"gold":60,"seconds":2.0,"speed_factor":0.55}
+    "spikes": {
+      "gold": 40,
+      "damage": 14,
+      "stage_scale": [
+        1.0,
+        1.25,
+        1.5,
+        1.75
+      ]
+    },
+    "sticky": {
+      "gold": 60,
+      "seconds": 2.0,
+      "speed_factor": 0.55
+    }
   },
   "facilities": {
-    "barracks":{"attack_bonus":[0.25,0.30,0.35,0.40],"radius":[3.0,3.5,4.0,4.5],"damage_reduction":[0.22,0.24,0.26,0.28]},
-    "recovery_nest":{"heal_fraction":[0.04,0.045,0.05,0.055],"radius":[2.5,3.0,3.5,4.0]},
-    "watchtower":{"damage_bonus":[0.08,0.10,0.12,0.14],"slow_fraction":[0.10,0.12,0.14,0.16],"range_bonus":[0.18,0.20,0.22,0.24],"radius":[4.0,4.5,5.0,5.5]},
-    "ward_core":{"global_reduction":[0.03,0.04,0.05,0.06],"local_reduction":[0.07,0.09,0.11,0.13],"radius":[3.0,3.5,4.0,4.5]},
-    "bait_treasure":{"radius":[0.0,0.0,0.0,0.0]}
+    "barracks": {
+      "attack_bonus": [
+        0.25,
+        0.3,
+        0.35,
+        0.4
+      ],
+      "radius": [
+        3.0,
+        3.5,
+        4.0,
+        4.5
+      ],
+      "damage_reduction": [
+        0.22,
+        0.24,
+        0.26,
+        0.28
+      ]
+    },
+    "recovery_nest": {
+      "heal_fraction": [
+        0.04,
+        0.045,
+        0.05,
+        0.055
+      ],
+      "radius": [
+        2.5,
+        3.0,
+        3.5,
+        4.0
+      ]
+    },
+    "watchtower": {
+      "damage_bonus": [
+        0.08,
+        0.1,
+        0.12,
+        0.14
+      ],
+      "slow_fraction": [
+        0.1,
+        0.12,
+        0.14,
+        0.16
+      ],
+      "range_bonus": [
+        0.18,
+        0.2,
+        0.22,
+        0.24
+      ],
+      "radius": [
+        4.0,
+        4.5,
+        5.0,
+        5.5
+      ]
+    },
+    "ward_core": {
+      "global_reduction": [
+        0.03,
+        0.04,
+        0.05,
+        0.06
+      ],
+      "local_reduction": [
+        0.07,
+        0.09,
+        0.11,
+        0.13
+      ],
+      "radius": [
+        3.0,
+        3.5,
+        4.0,
+        4.5
+      ]
+    },
+    "bait_treasure": {
+      "radius": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
   },
-  "daily":{"barracks_experience":1.15,"nest_bond":1,"decoy_gold":8},
-  "synergies":{"building_max_gap":2,"hospital_healing":1.25,"watch_trap_effect":1.5,"decoy_spike_thief_damage":1.5,"trap_neighbor_distance":1},
+  "daily": {
+    "barracks_experience": 1.15,
+    "nest_bond": 1,
+    "decoy_gold": 8
+  },
+  "synergies": {
+    "building_max_gap": 2,
+    "hospital_healing": 1.25,
+    "watch_trap_effect": 1.5,
+    "decoy_spike_thief_damage": 1.5,
+    "trap_neighbor_distance": 1
+  },
   "text": {
-    "hospital":{"ko":"야전 병원: 회복 +25%","en":"Field hospital: healing +25%","ja":"野戦病院：回復 +25%","zh_CN":"野战医院：治疗 +25%"},
-    "watch_trap":{"ko":"망루 연계: 함정 효과 +50%","en":"Watchtower link: trap effect +50%","ja":"見張り塔連携：罠効果 +50%","zh_CN":"瞭望塔联动：陷阱效果 +50%"},
-    "decoy_spike":{"ko":"미끼 연계: 가시의 도둑 피해 +50%","en":"Decoy link: spikes deal +50% to thieves","ja":"囮連携：棘の盗賊ダメージ +50%","zh_CN":"诱饵联动：尖刺对盗贼伤害 +50%"},
-    "daily_barracks":{"ko":"주둔 공유 EXP +15%","en":"Stationed shared EXP +15%","ja":"駐屯共有EXP +15%","zh_CN":"驻守共享EXP +15%"},
-    "daily_nest":{"ko":"주둔 하루 유대 +%d","en":"Stationed daily bond +%d","ja":"駐屯・1日絆 +%d","zh_CN":"驻守每日羁绊 +%d"},
-    "daily_decoy":{"ko":"하루 금화 +%d (난이도 수입 배율 적용)","en":"Daily gold +%d (difficulty income scaling)","ja":"1日金貨 +%d（難易度収入倍率適用）","zh_CN":"每日金币 +%d（应用难度收入倍率）"},
-    "forecast":{"ko":"망루 침공 예고","en":"Watchtower invasion forecast","ja":"見張り塔の侵攻予告","zh_CN":"瞭望塔入侵预告"},
-    "forecast_row":{"ko":"%s ×%d · %.1f~%.1f초 · 목표 %s · HP %d~%d / 공격 %d~%d","en":"%s ×%d · %.1f–%.1fs · Target %s · HP %d–%d / ATK %d–%d","ja":"%s ×%d・%.1f～%.1f秒・目標 %s・HP %d～%d / 攻撃 %d～%d","zh_CN":"%s ×%d · %.1f~%.1f秒 · 目标 %s · HP %d~%d / 攻击 %d~%d"},
-    "forecast_note":{"ko":"현재 알려진 다음 침공 편성입니다. 이후 결정과 출현 오차에 따라 달라질 수 있습니다.","en":"The next known invasion. Later decisions and arrival jitter can change this forecast.","ja":"現在判明している次の侵攻です。以後の選択や出現時刻の誤差で変わります。","zh_CN":"当前已知的下次入侵。后续决策和出现时间浮动可能改变预告。"},
-    "radius":{"ko":"범위 %.1f칸","en":"Radius %.1f tiles","ja":"範囲 %.1fマス","zh_CN":"范围 %.1f格"},
-    "barracks":{"ko":"공격 +%s%% · 피해 −%s%%","en":"Attack +%s%% · Damage taken −%s%%","ja":"攻撃 +%s%%・被ダメージ −%s%%","zh_CN":"攻击 +%s%% · 所受伤害 −%s%%"},
-    "recovery_nest":{"ko":"초당 최대 체력 %s%% 회복","en":"Heals %s%% of max HP per second","ja":"毎秒最大HPの%s%%回復","zh_CN":"每秒恢复最大生命的%s%%"},
-    "watchtower":{"ko":"적 둔화 %s%% · 피해 +%s%% · 사거리 +%s%%","en":"Enemy slow %s%% · Damage +%s%% · Range +%s%%","ja":"敵減速 %s%%・ダメージ +%s%%・射程 +%s%%","zh_CN":"敌人减速 %s%% · 伤害 +%s%% · 射程 +%s%%"},
-    "ward_core":{"ko":"성 전체 피해 −%s%% · 범위 내 총 −%s%%","en":"Castle damage taken −%s%% · Total in range −%s%%","ja":"城全体被ダメージ −%s%%・範囲内合計 −%s%%","zh_CN":"全城所受伤害 −%s%% · 范围内总计 −%s%%"},
-    "bait_treasure":{"ko":"도둑을 유인해 5초 지연","en":"Lures thieves and delays them for 5 seconds","ja":"盗賊を誘い5秒間足止め","zh_CN":"引诱盗贼并拖延5秒"},
-    "off_route":{"ko":"기본 침공 경로 밖: 적이 지나가지 않을 수 있습니다","en":"Off the usual invasion route: enemies may bypass this trap","ja":"通常の侵攻経路外：敵が通らない場合があります","zh_CN":"位于常规入侵路线外：敌人可能绕过陷阱"}
+    "card_barracks": {
+      "ko": "공격 +%s%%\n범위 %.1f칸",
+      "en": "ATK +%s%%\nRadius %.1f",
+      "ja": "攻撃 +%s%%\n範囲 %.1f",
+      "zh_CN": "攻击 +%s%%\n范围 %.1f格"
+    },
+    "card_recovery_nest": {
+      "ko": "초당 HP %s%%\n범위 %.1f칸",
+      "en": "HP %s%%/s\nRadius %.1f",
+      "ja": "毎秒HP %s%%\n範囲 %.1f",
+      "zh_CN": "每秒HP %s%%\n范围 %.1f格"
+    },
+    "card_watchtower": {
+      "ko": "둔화 %s%%\n피해 +%s%%",
+      "en": "Slow %s%%\nDMG +%s%%",
+      "ja": "減速 %s%%\n被害 +%s%%",
+      "zh_CN": "减速 %s%%\n伤害 +%s%%"
+    },
+    "card_ward_core": {
+      "ko": "전체 −%s%%\n범위 −%s%%",
+      "en": "All −%s%%\nLocal −%s%%",
+      "ja": "全体 −%s%%\n範囲 −%s%%",
+      "zh_CN": "全城 −%s%%\n范围 −%s%%"
+    },
+    "card_bait_treasure": {
+      "ko": "하루 금화 +%d",
+      "en": "Daily gold +%d",
+      "ja": "1日金貨 +%d",
+      "zh_CN": "每日金币 +%d"
+    },
+    "card_spikes": {
+      "ko": "피해 %d\n2초 재발동",
+      "en": "DMG %d\n2s cooldown",
+      "ja": "ダメージ %d\n間隔2秒",
+      "zh_CN": "伤害 %d\n间隔2秒"
+    },
+    "card_sticky": {
+      "ko": "둔화 %s%%\n%s초 지속",
+      "en": "Slow %s%%\n%ss duration",
+      "ja": "減速 %s%%\n%s秒持続",
+      "zh_CN": "减速 %s%%\n持续%s秒"
+    },
+    "preview": {
+      "ko": "수비 %d명 효과 / 적 경로까지 %d칸 / 연계: %s",
+      "en": "Defenders affected: %d / Route: %d tiles / Links: %s",
+      "ja": "守備%d体に効果 / 敵経路まで%dマス / 連携：%s",
+      "zh_CN": "影响%d名守军 / 距敌路线%d格 / 联动：%s"
+    },
+    "none": {
+      "ko": "없음",
+      "en": "None",
+      "ja": "なし",
+      "zh_CN": "无"
+    },
+    "upgraded": {
+      "ko": "강화 후",
+      "en": "After upgrade",
+      "ja": "強化後",
+      "zh_CN": "强化后"
+    },
+    "contribution": {
+      "ko": "시설 기여: 병영 피해 +%d · 망루 피해 +%d · 회복 %d · 결계 감소 %d · 함정 피해 %d · 미끼 금화 +%d",
+      "en": "Facilities: Barracks DMG +%d · Watch DMG +%d · Healing %d · Ward blocked %d · Trap DMG %d · Decoy gold +%d",
+      "ja": "施設貢献：兵舎ダメージ +%d・見張り +%d・回復 %d・結界軽減 %d・罠 %d・囮金貨 +%d",
+      "zh_CN": "设施贡献：兵营伤害 +%d · 瞭望伤害 +%d · 治疗 %d · 结界减伤 %d · 陷阱伤害 %d · 诱饵金币 +%d"
+    },
+    "hospital": {
+      "ko": "야전 병원: 회복 +25%",
+      "en": "Field hospital: healing +25%",
+      "ja": "野戦病院：回復 +25%",
+      "zh_CN": "野战医院：治疗 +25%"
+    },
+    "watch_trap": {
+      "ko": "망루 연계: 함정 효과 +50%",
+      "en": "Watchtower link: trap effect +50%",
+      "ja": "見張り塔連携：罠効果 +50%",
+      "zh_CN": "瞭望塔联动：陷阱效果 +50%"
+    },
+    "decoy_spike": {
+      "ko": "미끼 연계: 가시의 도둑 피해 +50%",
+      "en": "Decoy link: spikes deal +50% to thieves",
+      "ja": "囮連携：棘の盗賊ダメージ +50%",
+      "zh_CN": "诱饵联动：尖刺对盗贼伤害 +50%"
+    },
+    "daily_barracks": {
+      "ko": "주둔 공유 EXP +15%",
+      "en": "Stationed shared EXP +15%",
+      "ja": "駐屯共有EXP +15%",
+      "zh_CN": "驻守共享EXP +15%"
+    },
+    "daily_nest": {
+      "ko": "주둔 하루 유대 +%d",
+      "en": "Stationed daily bond +%d",
+      "ja": "駐屯・1日絆 +%d",
+      "zh_CN": "驻守每日羁绊 +%d"
+    },
+    "daily_decoy": {
+      "ko": "하루 금화 +%d (난이도 수입 배율 적용)",
+      "en": "Daily gold +%d (difficulty income scaling)",
+      "ja": "1日金貨 +%d（難易度収入倍率適用）",
+      "zh_CN": "每日金币 +%d（应用难度收入倍率）"
+    },
+    "forecast": {
+      "ko": "망루 침공 예고",
+      "en": "Watchtower invasion forecast",
+      "ja": "見張り塔の侵攻予告",
+      "zh_CN": "瞭望塔入侵预告"
+    },
+    "forecast_row": {
+      "ko": "%s ×%d · %.1f~%.1f초 · 목표 %s · HP %d~%d / 공격 %d~%d",
+      "en": "%s ×%d · %.1f–%.1fs · Target %s · HP %d–%d / ATK %d–%d",
+      "ja": "%s ×%d・%.1f～%.1f秒・目標 %s・HP %d～%d / 攻撃 %d～%d",
+      "zh_CN": "%s ×%d · %.1f~%.1f秒 · 目标 %s · HP %d~%d / 攻击 %d~%d"
+    },
+    "forecast_note": {
+      "ko": "현재 알려진 다음 침공 편성입니다. 이후 결정과 출현 오차에 따라 달라질 수 있습니다.",
+      "en": "The next known invasion. Later decisions and arrival jitter can change this forecast.",
+      "ja": "現在判明している次の侵攻です。以後の選択や出現時刻の誤差で変わります。",
+      "zh_CN": "当前已知的下次入侵。后续决策和出现时间浮动可能改变预告。"
+    },
+    "radius": {
+      "ko": "범위 %.1f칸",
+      "en": "Radius %.1f tiles",
+      "ja": "範囲 %.1fマス",
+      "zh_CN": "范围 %.1f格"
+    },
+    "barracks": {
+      "ko": "공격 +%s%% · 피해 −%s%%",
+      "en": "Attack +%s%% · Damage taken −%s%%",
+      "ja": "攻撃 +%s%%・被ダメージ −%s%%",
+      "zh_CN": "攻击 +%s%% · 所受伤害 −%s%%"
+    },
+    "recovery_nest": {
+      "ko": "초당 최대 체력 %s%% 회복",
+      "en": "Heals %s%% of max HP per second",
+      "ja": "毎秒最大HPの%s%%回復",
+      "zh_CN": "每秒恢复最大生命的%s%%"
+    },
+    "watchtower": {
+      "ko": "적 둔화 %s%% · 피해 +%s%% · 사거리 +%s%%",
+      "en": "Enemy slow %s%% · Damage +%s%% · Range +%s%%",
+      "ja": "敵減速 %s%%・ダメージ +%s%%・射程 +%s%%",
+      "zh_CN": "敌人减速 %s%% · 伤害 +%s%% · 射程 +%s%%"
+    },
+    "ward_core": {
+      "ko": "성 전체 피해 −%s%% · 범위 내 총 −%s%%",
+      "en": "Castle damage taken −%s%% · Total in range −%s%%",
+      "ja": "城全体被ダメージ −%s%%・範囲内合計 −%s%%",
+      "zh_CN": "全城所受伤害 −%s%% · 范围内总计 −%s%%"
+    },
+    "bait_treasure": {
+      "ko": "도둑을 유인해 5초 지연",
+      "en": "Lures thieves and delays them for 5 seconds",
+      "ja": "盗賊を誘い5秒間足止め",
+      "zh_CN": "引诱盗贼并拖延5秒"
+    },
+    "off_route": {
+      "ko": "기본 침공 경로 밖: 적이 지나가지 않을 수 있습니다",
+      "en": "Off the usual invasion route: enemies may bypass this trap",
+      "ja": "通常の侵攻経路外：敵が通らない場合があります",
+      "zh_CN": "位于常规入侵路线外：敌人可能绕过陷阱"
+    }
   }
 }

@@ -92,6 +92,38 @@ static func daily_description(kind: String) -> String:
 		"watchtower": return text("forecast")
 	return ""
 
+static func card_text(s: Dictionary, kind: String) -> String:
+	var e:=effects(s,{"kind":kind,"level":1})
+	var line:=text("card_"+kind)
+	match kind:
+		"barracks": return line % [percent(e.attack_bonus),float(e.radius)]
+		"recovery_nest": return line % [percent(e.heal_fraction),float(e.radius)]
+		"watchtower": return line % [percent(e.slow_fraction),percent(e.damage_bonus)]
+		"ward_core": return line % [percent(e.global_reduction),percent(1.0-(1.0-e.global_reduction)*e.local_multiplier)]
+		"bait_treasure": return line % int(catalog.daily.decoy_gold)
+		"spikes": return line % spike_damage(int(s.stage))
+		"sticky": return line % [percent(1.0-float(catalog.traps.sticky.speed_factor)),str(catalog.traps.sticky.seconds)]
+	return line
+
+static func preview_model(s: Dictionary, b: Dictionary, assignments: Dictionary, cell: Vector2i, trap: String = "") -> Dictionary:
+	var affected:=0
+	for assignment in assignments.values():
+		var points: Array=s.defense_points.get(str(assignment.get("building","")),[])
+		var slot:=int(assignment.get("slot",-1))
+		if slot<0 or slot>=points.size(): continue
+		if b.get("kind")=="ward_core" or points[slot] in s.influence.get(str(b.get("id","")),[]) or points[slot] in s.defense_points.get(str(b.get("id","")),[]): affected+=1
+	var distance:=2147483647
+	for route in enemy_route_cells(s):
+		var nearest: Vector2i=cell if b.is_empty() else route.clamp(b.rect.position,b.rect.end-Vector2i.ONE)
+		distance=mini(distance,absi(route.x-nearest.x)+absi(route.y-nearest.y))
+	var links:=synergy_ids(s,b,cell,trap)
+	var names: Array[String]=[]
+	for id in links: names.append(text(id).split(":")[0].split("：")[0])
+	return {"affected":affected,"distance":0 if distance==2147483647 else distance,"synergies":links,"text":text("preview") % [affected,0 if distance==2147483647 else distance,", ".join(names) if not names.is_empty() else text("none")]}
+
+static func contribution(stats: Dictionary) -> String:
+	return text("contribution") % [int(stats.get("barracks_bonus_damage",0)),int(stats.get("watch_post_bonus_damage",0)),int(stats.get("recovery_healing",0)),int(stats.get("ward_damage_reduced",0)),int(stats.get("trap_damage",0)),int(stats.get("decoy_income",0))]
+
 static func adjacent(a: Rect2i, b: Rect2i) -> bool:
 	# Facing walls can have the existing two-tile road between them. Diagonal
 	# corners never count; the projections must share at least one full tile.

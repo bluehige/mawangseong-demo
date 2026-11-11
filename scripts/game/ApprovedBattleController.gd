@@ -579,6 +579,15 @@ func update_room_effects(delta: float) -> void:
 	tick_temporary_traps(delta)
 	for unit in root.monster_units:
 		if not unit.is_alive(): continue
+		var buffs: Dictionary={}
+		for id in map.tags_for(unit).aura:
+			if root.combat_time<float(map.rooms[id].get("disabled_until",0)): continue
+			var b: Dictionary=view.Placement.building(view.placement,id)
+			if b.kind in ["barracks","recovery_nest","watchtower","ward_core"]:
+				buffs[b.kind]=" · ".join(FacilityGrowth.description(view.placement,b))
+		if not buffs.has("ward_core") and ward_multiplier()<1.0: buffs["ward_core"]=FacilityGrowth.text("card_ward_core") % [FacilityGrowth.percent(1.0-ward_multiplier()),FacilityGrowth.percent(1.0-ward_multiplier())]
+		if bool(unit.get_meta("food_hungry",false)): buffs.erase("recovery_nest")
+		unit.set_meta("facility_buffs",buffs)
 		unit.attack_range = float(unit.get_meta("base_attack_range",unit.attack_range))*(1.0+facility_value(unit,"watchtower","range_bonus"))
 		if _unit_in_facility_room(unit,"recovery") and not bool(unit.get_meta("food_hungry",false)):
 			var key: int = unit.get_instance_id(); var carry := float(recovery_heal_accumulator.get(key,0))+float(unit.max_hp)*facility_value(unit,"recovery_nest","heal_fraction")*delta

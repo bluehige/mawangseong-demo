@@ -162,6 +162,8 @@ func _growth(screen: Control) -> void:
 	pane.add_child(scroll)
 	var list := kit_flow(scroll,true)
 	list.add_theme_constant_override("separation",8)
+	var facility_stats: Dictionary=root.result_summary.get("metrics",{}).get("facility_effects",{})
+	if not facility_stats.is_empty(): kit_line(list,preload("res://scripts/systems/FacilityGrowth.gd").contribution(facility_stats),"ResultFacilityContribution",GOLD)
 	_growth_report(list)
 	_level_up_cards(list)
 	_bond_cards(list)
