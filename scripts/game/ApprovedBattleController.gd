@@ -44,6 +44,7 @@ var original_graph
 var original_rooms: Dictionary
 var spec_effects = preload("res://scripts/systems/SpecializationEffects.gd").new()
 var monster_skills = preload("res://scripts/combat/V130RMonsterSkills.gd").new()
+var promotions = preload("res://scripts/combat/V140PromotionCombat.gd").new()
 const Ach = preload("res://scripts/achievements/AchievementGameplay.gd")
 var achievement_state := {}
 var duos = preload("res://scripts/combat/V130RDuoRuntime.gd").new()
@@ -157,6 +158,7 @@ func begin(map_view: Control) -> void:
 	root._prepare_update4_council_battle()
 	for unit in root.monster_units: root._update3_refresh_monster_heart_position(unit)
 	monster_skills.setup(self)
+	promotions.setup(self)
 	spec_effects.setup(self)
 	duos.setup(self)
 	root.v130r_story.reset_battle()
@@ -292,6 +294,7 @@ func physics_process(delta: float) -> void:
 	for unit in root.monster_units: root._update3_refresh_monster_heart_position(unit)
 	for unit in root.enemy_units: root._update3_refresh_enemy_heart_control(unit)
 	monster_skills.tick(sim_delta)
+	promotions.tick(sim_delta)
 	spec_effects.tick(sim_delta)
 	_update_sfx_cooldowns(delta); damage_presentation.tick(delta)
 	spawn_ready_enemies(sim_delta); refresh_unit_rooms()
@@ -436,7 +439,7 @@ func _update_hero_dashes(delta: float) -> void:
 func update_enemy_path(unit: Node) -> void:
 	# Resolve illusion expiry even during melee, but never consume a real
 	# waypoint when the actor has only reached its temporary false destination.
-	var following_false_goal: bool=monster_skills.update_false_goal(unit)
+	var following_false_goal: bool=promotions.false_path(unit) or monster_skills.update_false_goal(unit)
 	if not following_false_goal and str(unit.get_meta("next_objective",""))!="" and unit.position.distance_to(goal_point(unit))<18:
 		unit.goal_room = str(unit.get_meta("next_objective")); unit.remove_meta("next_objective")
 	if unit.unit_id=="thief" and float(root.thief_steal_timers.get(unit,0))<-100:
@@ -742,6 +745,7 @@ func request_unit_skill(unit: Node, slot: int, notify_ai: bool = false) -> bool:
 func _commit_and_notify_skill(intent: Dictionary) -> bool:
 	var applied := super._commit_and_notify_skill(intent)
 	if applied:
+		promotions.after_native_cast(intent.caster,str(intent.skill_id))
 		duos.skill(intent.caster,str(intent.skill_id))
 		var recipients: Array = intent.get("zone_targets",[]).duplicate()
 		if recipients.is_empty(): recipients.append(intent.get("target"))

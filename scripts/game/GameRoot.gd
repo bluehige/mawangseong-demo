@@ -10482,7 +10482,7 @@ func _consume_defense_modifiers() -> void:
 
 func _unlock_kobold_scout_commander() -> void:
 	if monster_roster.has(KOBOLD_SCOUT_ID):
-		monster_roster[KOBOLD_SCOUT_ID]["defense_enabled"] = false
+		monster_roster[KOBOLD_SCOUT_ID]["defense_enabled"] = str(monster_roster[KOBOLD_SCOUT_ID].get("promotion_id",""))=="kobold_scout_thousand_tracks"
 		monster_roster[KOBOLD_SCOUT_ID]["raid_support"] = true
 		if not monster_roster[KOBOLD_SCOUT_ID].has("bond"):
 			monster_roster[KOBOLD_SCOUT_ID]["bond"] = 0
@@ -10795,6 +10795,7 @@ func _commit_selected_raid() -> void:
 		expedition_members.push_front(fixed_captain_id)
 	if KOBOLD_SCOUT_ID in expedition_members:
 		_grant_rolo_activity_exp("expedition", raid_selected_mission_id)
+	var promotion_growth := _promotion_expedition_growth(expedition_members,raid_selected_mission_id)
 	for monster_id_value in expedition_members:
 		var monster_id := str(monster_id_value)
 		var bond_result := _grant_monster_bond(monster_id, 8 if monster_id == KOBOLD_SCOUT_ID else 4)
@@ -10810,6 +10811,7 @@ func _commit_selected_raid() -> void:
 		completed_raids[flag] = true
 	var success_lines: Array = mission.get("success_lines", [])
 	last_raid_result = {
+		"promotion_growth":promotion_growth,
 		"mission_id": raid_selected_mission_id,
 		"risk_level": _raid_risk_level(mission),
 		"cost": cost.duplicate(true),
@@ -10837,12 +10839,37 @@ func _story_after_raid_completed() -> void:
 
 func _raid_reward_with_bonus(mission: Dictionary) -> Dictionary:
 	var reward: Dictionary = mission.get("reward", {}).duplicate(true)
+	if _promotion_captain_in_raid(mission):
+		var multiplier: float=float(_monster_promotion_rule(KOBOLD_SCOUT_ID).get("behavior_parameters",{}).get("expedition_gold_multiplier",1.12))
+		reward["gold"]=int(reward.get("gold",0))+roundi(float(reward.get("gold",0))*(multiplier-1))
 	var base_infamy = int(reward.get("infamy", 0))
 	if _raid_fixed_captain_id(mission) == KOBOLD_SCOUT_ID and base_infamy > 0:
 		var extra := float(preload("res://scripts/systems/SpecializationEffects.gd").flag(_monster_specialization(KOBOLD_SCOUT_ID),"raid_infamy_bonus",0.0))
 		var bonus = int(ceil(float(base_infamy) * (0.10+extra)))
 		reward["infamy"] = base_infamy + bonus
 	return reward
+
+func _promotion_captain_in_raid(mission: Dictionary) -> bool:
+	return str(monster_roster.get(KOBOLD_SCOUT_ID,{}).get("promotion_id",""))=="kobold_scout_expedition_captain" and (KOBOLD_SCOUT_ID in raid_selected_monster_ids or _raid_fixed_captain_id(mission)==KOBOLD_SCOUT_ID)
+
+func _promotion_expedition_growth(members: Array, mission_id: String) -> Dictionary:
+	var result: Dictionary={}
+	if KOBOLD_SCOUT_ID not in members or str(monster_roster.get(KOBOLD_SCOUT_ID,{}).get("promotion_id",""))!="kobold_scout_expedition_captain": return result
+	var parameters: Dictionary=_monster_promotion_rule(KOBOLD_SCOUT_ID).get("behavior_parameters",{})
+	var base: float=float(preload("res://scripts/systems/monsters/PromotionRules.gd").catalog.expedition_companion_base_exp)
+	var bonus:=roundi(base*(float(parameters.get("companion_xp_multiplier",1.15))-1)*GameState.Difficulty.growth(GameState.difficulty,"experience"))
+	for id in members:
+		if id==KOBOLD_SCOUT_ID or not monster_roster.has(id): continue
+		var roster: Dictionary=monster_roster[id]
+		# Current expeditions resolve with all listed members alive; no history inferred.
+		var activities: Array=roster.get("growth_activity_ids",[]).duplicate()
+		var token: String="promotion_raid:"+mission_id
+		if token in activities: continue
+		roster["exp"]=int(roster.get("exp",0))+bonus
+		_apply_monster_levelups(id)
+		activities.append(token); roster["growth_activity_ids"]=activities
+		result[id]=bonus
+	return result
 
 func _raid_selected_names() -> String:
 	var names: Array[String] = []
@@ -14346,6 +14373,7 @@ func _promote_monster(monster_id: String, rule_id: String = "") -> bool:
 	var selected_rule_id := str(rule.get("id", ""))
 	monster_roster[monster_id]["promotion_id"] = selected_rule_id
 	monster_roster[monster_id]["promotion_stage"] = int(rule.get("stage", 1))
+	if selected_rule_id=="kobold_scout_thousand_tracks": monster_roster[monster_id]["defense_enabled"]=true
 	if not (monster_roster[monster_id].get("personal_record") is Dictionary): monster_roster[monster_id]["personal_record"] = {}
 	monster_roster[monster_id].personal_record["promotion_day"] = GameState.day
 	monster_roster[monster_id]["role_tag"] = str(rule.get("role_tag", ""))
