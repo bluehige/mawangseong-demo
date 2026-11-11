@@ -106,6 +106,8 @@ func place_defenders(v: Node) -> void:
 		expect(tank_ports.size()==2,"both C throne entrances have a durable guard")
 	Grade.stash(game,v.placement,assignments)
 
+func configure_trial_battle(_battle: RefCounted) -> void: pass
+
 func battle_day() -> Dictionary:
 	var v := view()
 	if v==null: return {"error":"no management view"}
@@ -137,6 +139,7 @@ func battle_day() -> Dictionary:
 	if v==null or v.battle==null: return {"error":"battle did not start","guide":game.start_flow.guide_step,"status":v.status_text.text if v!=null else game.current_screen,"story":game.story_director.current_scene_id,"queue":game.onboarding_dialogue_queue,"active":game.story_director.is_active()}
 	if not game.start_flow.command_seen: game.start_flow.ack_commands()
 	var b=v.battle
+	configure_trial_battle(b)
 	# Use the player's normal x3 control only after its tutorial unlock.
 	b.set_speed(3.0 if game._combat_speed_unlocked() else 1.0)
 	v.set_physics_process(false)
