@@ -63,6 +63,16 @@ static func claim_daily(s: Dictionary, assignments: Dictionary, members: Diction
 	s["facility_daily"]=state
 	return state.last.duplicate(true)
 
+static func grant_nest_bond(root: Node, species: String, amount: int) -> Dictionary:
+	if not root.monster_roster.has(species): return {}
+	var roster: Dictionary=root.monster_roster[species]
+	preload("res://scripts/systems/monsters/MonsterGrowth.gd").optional_defaults(roster)
+	var carry:=clampf(float(roster.personal_record.get("facility_bond_fraction",0)),0,.999999)
+	carry+=amount*GameState.Difficulty.growth(GameState.difficulty,"bond")
+	var whole:=floori(carry)
+	roster.personal_record["facility_bond_fraction"]=carry-whole
+	return root._grant_monster_bond(species,whole,false)
+
 static func forecast(root: Node, s: Dictionary) -> Dictionary:
 	if not s.buildings.any(func(b): return b.kind=="watchtower"): return {}
 	var day:=int(s.day)
@@ -162,7 +172,8 @@ static func enemy_route_cells(s: Dictionary) -> Dictionary:
 	for b in s.buildings:
 		if b.kind not in ["throne","vault","bait_treasure"]: continue
 		for door in [s.doors[b.id]]+s.doors[b.id].get("secondary",[]):
-			for c in grid.get_id_path(s.doors.entrance.front[0],door.front[0]): cells[c]=true
+			for entrance in s.doors.entrance.front:
+				for c in grid.get_id_path(entrance,door.front[0]): cells[c]=true
 	return cells
 
 static func trap_warning(s: Dictionary, cell: Vector2i) -> String:

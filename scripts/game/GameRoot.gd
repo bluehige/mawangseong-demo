@@ -9751,7 +9751,7 @@ func _settle_management_facilities() -> Array:
 	if reward.is_empty(): return []
 	var rows: Array=[]
 	for id in reward.nest_ids:
-		var gain:=_grant_monster_bond(str(id),int(preload("res://scripts/systems/FacilityGrowth.gd").catalog.daily.nest_bond))
+		var gain:=preload("res://scripts/systems/FacilityGrowth.gd").grant_nest_bond(self,str(id),int(preload("res://scripts/systems/FacilityGrowth.gd").catalog.daily.nest_bond))
 		if gain.is_empty(): continue
 		rows.append({"monster_id":id,"bond_before":gain.before,"bond_after":gain.after,"bond_gain":gain.gain,"unlocked_memory_id":gain.unlocked_memory_id,"new_memory_ids":gain.unlocked_memory_ids})
 	GameState.add_rewards({"gold":int(reward.gold)})
@@ -13894,10 +13894,15 @@ func _finalize_battle_growth(win: bool = false) -> Array:
 		var contribution: Dictionary = battle_contribution_stats.get(monster_id, {})
 		var bond_before := int(start.get("bond", roster.get("bond", 0)))
 		var bond_gain: int = (3 if win else 1) + mini(3, int(int(contribution.get("activity_exp", 0)) / 2))
-		if win and combat_scene.has_method("facility_bond_bonus"): bond_gain+=int(combat_scene.facility_bond_bonus(str(monster_id)))
 		if int(contribution.get("finishing_blows", 0)) > 0:
 			bond_gain += 1
 		var bond_result := _grant_monster_bond(str(monster_id), bond_gain)
+		if win and combat_scene.has_method("facility_bond_bonus") and int(combat_scene.facility_bond_bonus(str(monster_id)))>0:
+			var facility_bond:=preload("res://scripts/systems/FacilityGrowth.gd").grant_nest_bond(self,str(monster_id),int(combat_scene.facility_bond_bonus(str(monster_id))))
+			for memory in facility_bond.get("unlocked_memory_ids",[]):
+				if memory not in bond_result.unlocked_memory_ids: bond_result.unlocked_memory_ids.append(memory)
+			if str(facility_bond.get("unlocked_memory_id",""))!="": bond_result.unlocked_memory_id=facility_bond.unlocked_memory_id
+			bond_result.after=facility_bond.get("after",bond_result.after); bond_result.rank=facility_bond.get("rank",bond_result.rank)
 		var bond_after := int(bond_result.get("after", bond_before))
 		var rank_after := int(bond_result.get("rank", _monster_bond_rank(bond_after)))
 		var unlocked_memory_id := str(bond_result.get("unlocked_memory_id", ""))

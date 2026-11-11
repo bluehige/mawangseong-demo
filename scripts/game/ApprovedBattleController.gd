@@ -65,10 +65,12 @@ var _effect_contact := {}
 var daily_nest_ids: Array=[]
 
 func facility_experience_multiplier(species: String) -> float:
+	if not is_instance_valid(view): return 1.0
 	return float(FacilityGrowth.catalog.daily.barracks_experience) if FacilityGrowth.stationed_kind(view.placement,assignments,members,species)=="barracks" else 1.0
 
 func settle_facility_day() -> void:
 	daily_nest_ids=[]
+	if not is_instance_valid(view): return
 	var reward:=FacilityGrowth.claim_daily(view.placement,assignments,members)
 	if reward.is_empty(): return
 	daily_nest_ids=reward.nest_ids
