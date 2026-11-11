@@ -50,3 +50,12 @@ static func settle_records(root: Node, win: bool) -> void:
 		for pair in [["damage",int(stats.get("damage_dealt",0))],["kills",int(stats.get("finishing_blows",0))],["healing",int(support.get("effective_healing",0))],["blocked",int(stats.get("blocked_damage",0))]]:
 			if int(pair[1])>int(best.get(pair[0],{}).get("value",0)): best[pair[0]] = {"value":int(pair[1]),"day":GameState.day}
 		record["best"] = best
+
+static func care_cue(root: Node, species: String, action: String) -> Dictionary:
+	var trigger := str(catalog.care.actions[action].trigger)
+	for scene in root.v130r_story.scenes("barks"):
+		if str(scene.monster_id)==species and str(scene.trigger)==trigger: return scene.cues[0].duplicate(true)
+	return {}
+
+static func care_response(root: Node, species: String, action: String) -> String:
+	return str(care_cue(root,species,action).get("text",""))

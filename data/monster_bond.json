@@ -128,6 +128,36 @@
       "ko": "성격 · %s",
       "en": "Personality · %s",
       "ja": "性格 · %s"
+    },
+    "care": {
+      "ko": "돌보기",
+      "en": "Care",
+      "ja": "お世話"
+    },
+    "care_limit": {
+      "ko": "오늘 돌보기 %d/%d · 모든 동료 합계",
+      "en": "Care today %d/%d · All companions",
+      "ja": "今日のお世話 %d/%d · 全員共通"
+    },
+    "care_hint": {
+      "ko": "작은 시간이 쌓여 유대가 됩니다. 간식은 식량 1개.",
+      "en": "Small moments build bond. A snack costs 1 food.",
+      "ja": "小さな時間が絆に。おやつは食料1個。"
+    },
+    "pet": {
+      "ko": "쓰다듬기",
+      "en": "Pet",
+      "ja": "なでる"
+    },
+    "snack": {
+      "ko": "간식 · 식량 1",
+      "en": "Snack · 1 food",
+      "ja": "おやつ · 食料1"
+    },
+    "talk": {
+      "ko": "대화",
+      "en": "Talk",
+      "ja": "話す"
     }
   },
   "personalities": {
@@ -250,6 +280,26 @@
       "ko": "오싹하지만 다정함",
       "en": "Spooky but caring",
       "ja": "不気味で優しい"
+    }
+  },
+  "care": {
+    "daily_limit": 2,
+    "actions": {
+      "pet": {
+        "bond": 0.25,
+        "food": 0,
+        "trigger": "victory"
+      },
+      "snack": {
+        "bond": 0.25,
+        "food": 1,
+        "trigger": "hungry"
+      },
+      "talk": {
+        "bond": 0.25,
+        "food": 0,
+        "trigger": "deployed"
+      }
     }
   }
 }

@@ -381,6 +381,7 @@ var room_directives: Dictionary = {}
 var monster_roster: Dictionary = {}
 const MonsterGrowth = preload("res://scripts/systems/monsters/MonsterGrowth.gd")
 var growth_report_state: Dictionary = {}
+var bond_care_state: Dictionary = {}
 var result_trait_return := false
 var battle_shared_exp_budget: int = 0
 var battle_earned_shared_exp: float = -1.0
@@ -1003,6 +1004,7 @@ func _campaign_save_payload(checkpoint: String) -> Dictionary:
 			"last_growth_summary": last_growth_summary.duplicate(true),
 			"trait_return_to_result": result_trait_return,
 			"growth_report_state": growth_report_state.duplicate(true),
+			"bond_care_state": bond_care_state.duplicate(true),
 			"battle_experience": {"normal_budget": battle_shared_exp_budget, "earned_budget": battle_earned_shared_exp, "shared_awarded": battle_shared_exp_applied, "mvp_id": battle_mvp_id, "deployed_ids": battle_deployed_ids.duplicate(), "deployment_captured": battle_deployment_captured},
 			"growth_reviewed": result_growth_reviewed,
 			"growth_choice_monster_id": result_growth_choice_monster_id,
@@ -1390,6 +1392,8 @@ func _restore_campaign_payload(payload: Dictionary) -> bool:
 	result_trait_return = bool(result.get("trait_return_to_result", false))
 	var saved_growth_report = result.get("growth_report_state", {})
 	growth_report_state = saved_growth_report.duplicate(true) if saved_growth_report is Dictionary else {}
+	var saved_care = result.get("bond_care_state",{})
+	bond_care_state = saved_care.duplicate(true) if saved_care is Dictionary else {}
 	var experience: Dictionary = result.get("battle_experience", {})
 	battle_deployed_ids.assign(experience.get("deployed_ids", []))
 	battle_deployment_captured = bool(experience.get("deployment_captured", false))
@@ -1935,11 +1939,11 @@ func _monster_bond_rank_name(bond: int) -> String:
 	return ["낯섦", "신뢰", "동료", "식구", "운명 공동체"][_monster_bond_rank(bond)]
 
 
-func _grant_monster_bond(monster_id: String, amount: int) -> Dictionary:
+func _grant_monster_bond(monster_id: String, amount: int, apply_difficulty: bool = true) -> Dictionary:
 	if not monster_roster.has(monster_id) or not (monster_roster.get(monster_id) is Dictionary):
 		return {}
 	var before := clampi(int(monster_roster[monster_id].get("bond", 0)), 0, 100)
-	var scaled_amount := roundi(maxi(0, amount) * GameState.Difficulty.growth(GameState.difficulty, "bond"))
+	var scaled_amount := roundi(maxi(0, amount) * (GameState.Difficulty.growth(GameState.difficulty, "bond") if apply_difficulty else 1.0))
 	var after := clampi(before + scaled_amount, 0, 100)
 	var rank_before := _monster_bond_rank(before)
 	var rank_after := _monster_bond_rank(after)
@@ -7329,6 +7333,7 @@ func _onboarding_start_quick_game() -> void:
 
 func _onboarding_reset_game(preserve_story_read_state: bool = false) -> void:
 	growth_report_state.clear()
+	bond_care_state.clear()
 	AchievementService.fresh_campaign()
 	var preserved_difficulty: String = GameState.difficulty
 	var preserved_story_cues: Array[String] = story_director.seen_cue_ids.duplicate()
@@ -13206,9 +13211,9 @@ func _monster_companion_name(monster_id: String) -> String:
 
 
 func _set_monster_nickname(monster_id: String, value: String) -> bool:
-	if current_screen!=Constants.SCREEN_MONSTER or not monster_roster.has(monster_id) or battle_active: return false
+	if current_screen!=Constants.SCREEN_MONSTER or not monster_roster.has(monster_id): return false
 	monster_roster[monster_id]["nickname"] = preload("res://scripts/systems/monsters/MonsterBond.gd").nickname(value)
-	_autosave_campaign()
+	_schedule_campaign_autosave(current_screen)
 	_set_screen(Constants.SCREEN_MONSTER,false)
 	return true
 
@@ -13219,6 +13224,26 @@ func _companion_speaker_name(character_id: String, fallback: String) -> String:
 		var species := str(instance.get("species_id",""))
 		if str(monster_roster.get(species,{}).get("nickname",""))!="": return _monster_companion_name(species)
 	return fallback
+
+
+func _care_for_monster(monster_id: String, action: String) -> Dictionary:
+	var service = preload("res://scripts/systems/monsters/MonsterBond.gd")
+	if current_screen not in [Constants.SCREEN_MANAGEMENT,Constants.SCREEN_MONSTER] or result_trait_return or map_editor_active or not onboarding_dialogue_queue.is_empty(): return {"ok":false}
+	if not monster_roster.has(monster_id) or not service.catalog.care.actions.has(action): return {"ok":false}
+	var used := int(bond_care_state.get("used",0)) if int(bond_care_state.get("day",0))==GameState.day else 0
+	if used>=int(service.catalog.care.daily_limit): return {"ok":false}
+	var rule: Dictionary = service.catalog.care.actions[action]
+	if not GameState.pay({"food":int(rule.food)}): return {"ok":false}
+	var roster: Dictionary = monster_roster[monster_id]
+	MonsterGrowth.optional_defaults(roster)
+	var fraction := float(roster.personal_record.get("care_bond_fraction",0))+float(rule.bond)*GameState.Difficulty.growth(GameState.difficulty,"bond")
+	var gain := floori(fraction)
+	roster.personal_record["care_bond_fraction"] = fraction-gain
+	var bond := _grant_monster_bond(monster_id,gain,false)
+	var response := service.care_response(self,monster_id,action)
+	bond_care_state = {"day":GameState.day,"used":used+1,"monster_id":monster_id,"action":action,"response":response,"gain":int(bond.get("gain",0))}
+	_schedule_campaign_autosave(current_screen)
+	return {"ok":true,"gain":int(bond.get("gain",0)),"response":response,"source_id":service.care_cue(self,monster_id,action).get("id","")}
 
 func _monster_roster_status(monster_id: String) -> Dictionary:
 	var roster: Dictionary = monster_roster.get(monster_id, {})

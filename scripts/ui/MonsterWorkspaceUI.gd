@@ -142,6 +142,7 @@ func build_monster() -> void:
 	for item in [["training",loc("훈련","Training","训练"),"experience"],["traits",loc("특성","Traits","特性"),"tactics"],["skills",loc("스킬","Skills","技能"),"tactics"],["promotion",loc("전직","Promotion","转职"),"tactics"],["duo",loc("합동기","Duo links","合击"),"monster"],["memory",loc("기억","Memories","记忆"),"log"]]:
 		entries.append({"id":item[0],"label":item[1],"icon":item[2]})
 	entries.append({"id":"records","label":preload("res://scripts/systems/monsters/MonsterBond.gd").text("records"),"icon":"log"})
+	entries.append({"id":"care","label":preload("res://scripts/systems/monsters/MonsterBond.gd").text("care"),"icon":"monster"})
 	tabs.set_tabs(entries,active_tab)
 	tabs.tab_selected.connect(_tab)
 	ManagementKit.inherit_theme(tabs,kit_theme())
@@ -170,6 +171,7 @@ func build_monster() -> void:
 		"duo": _duo(body,id)
 		"memory": root.management_scene.memory_archive_ui.build_tab(body,id)
 		"records": _personal_records(body,id,roster)
+		"care": _care(body,id)
 	_preserve_layout(pane)
 
 func _nickname(parent: Control, id: String, roster: Dictionary) -> void:
@@ -186,6 +188,20 @@ func _nickname(parent: Control, id: String, roster: Dictionary) -> void:
 	row.add_child(nickname_input)
 	kit_button(row,service.text("save_name"),Rect2(),_save_nickname.bind(id),"MonsterNicknameSave")
 	nickname_input.text_submitted.connect(func(_value): _save_nickname(id))
+
+func _care(parent: Control, id: String) -> void:
+	var service = preload("res://scripts/systems/monsters/MonsterBond.gd")
+	var used: int = int(root.bond_care_state.get("used",0)) if int(root.bond_care_state.get("day",0))==GameState.day else 0
+	kit_line(parent,service.text("care_limit") % [used,int(service.catalog.care.daily_limit)],"CareLimit",GOLD)
+	kit_line(parent,service.text("care_hint"),"CareHint",MUTED)
+	for action in service.catalog.care.actions:
+		var button := kit_button(parent,service.text(str(action)),Rect2(),_care_action.bind(id,str(action)),"Care_"+str(action))
+		button.disabled = used>=int(service.catalog.care.daily_limit) or root.result_trait_return or (action=="snack" and GameState.food<int(service.catalog.care.actions.snack.food))
+	if int(root.bond_care_state.get("day",0))==GameState.day and str(root.bond_care_state.get("monster_id",""))==id:
+		kit_line(parent,root._monster_companion_name(id)+" · "+str(root.bond_care_state.get("response","")),"CareResponse",GOLD)
+
+func _care_action(id: String, action: String) -> void:
+	if root._care_for_monster(id,action).get("ok",false): root._set_screen(Constants.SCREEN_MONSTER,false)
 
 func _personal_records(parent: Control, id: String, roster: Dictionary) -> void:
 	var service = preload("res://scripts/systems/monsters/MonsterBond.gd")
