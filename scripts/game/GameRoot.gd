@@ -13193,9 +13193,27 @@ func _monster_promotion_rule(monster_id: String) -> Dictionary:
 	return DataRegistry.evolution_rule(promotion_id)
 
 func _monster_companion_name(monster_id: String) -> String:
+	var nickname := preload("res://scripts/systems/monsters/MonsterBond.gd").nickname(str(monster_roster.get(monster_id,{}).get("nickname","")))
+	if nickname!="": return nickname
 	var instance_id := ContractRosterServiceScript.instance_id_for_species(monster_id, DataRegistry.monster_instances)
 	var instance := DataRegistry.monster_instance(instance_id)
 	return str(instance.get("display_name", DataRegistry.monster(monster_id).get("display_name", monster_id)))
+
+
+func _set_monster_nickname(monster_id: String, value: String) -> bool:
+	if current_screen!=Constants.SCREEN_MONSTER or not monster_roster.has(monster_id) or battle_active: return false
+	monster_roster[monster_id]["nickname"] = preload("res://scripts/systems/monsters/MonsterBond.gd").nickname(value)
+	_autosave_campaign()
+	_set_screen(Constants.SCREEN_MONSTER,false)
+	return true
+
+
+func _companion_speaker_name(character_id: String, fallback: String) -> String:
+	for instance in DataRegistry.monster_instances.values():
+		if str(instance.get("character_id",""))!=character_id: continue
+		var species := str(instance.get("species_id",""))
+		if str(monster_roster.get(species,{}).get("nickname",""))!="": return _monster_companion_name(species)
+	return fallback
 
 func _monster_roster_status(monster_id: String) -> Dictionary:
 	var roster: Dictionary = monster_roster.get(monster_id, {})

@@ -9,6 +9,7 @@ var codex_id := ""
 var last_training: Dictionary = {}
 var promotion_choice := 0
 var action_footer: VBoxContainer
+var nickname_input: LineEdit
 
 func loc(ko: String, en: String, zh: String) -> String:
 	return root.continuity.localized(ko,en,zh)
@@ -155,6 +156,7 @@ func build_monster() -> void:
 	body_scroll.follow_focus = true
 	tools.add_child(body_scroll)
 	var body := kit_flow(body_scroll,true)
+	_nickname(body,id,roster)
 	action_footer = kit_flow(tools,true) as VBoxContainer
 	action_footer.name = "MonsterActionFooter"
 	match active_tab:
@@ -165,6 +167,24 @@ func build_monster() -> void:
 		"duo": _duo(body,id)
 		"memory": root.management_scene.memory_archive_ui.build_tab(body,id)
 	_preserve_layout(pane)
+
+func _nickname(parent: Control, id: String, roster: Dictionary) -> void:
+	var service = preload("res://scripts/systems/monsters/MonsterBond.gd")
+	kit_line(parent,service.text("nickname"),"NicknameLabel",MUTED)
+	var row := kit_flow(parent)
+	nickname_input = LineEdit.new()
+	nickname_input.name = "MonsterNicknameInput"
+	nickname_input.text = str(roster.get("nickname",""))
+	nickname_input.placeholder_text = root._monster_companion_name(id)
+	nickname_input.max_length = 24
+	nickname_input.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	nickname_input.add_theme_font_size_override("font_size",UISettings.scaled_font_size(26))
+	row.add_child(nickname_input)
+	kit_button(row,service.text("save_name"),Rect2(),_save_nickname.bind(id),"MonsterNicknameSave")
+	nickname_input.text_submitted.connect(func(_value): _save_nickname(id))
+
+func _save_nickname(id: String) -> void:
+	root._set_monster_nickname(id,nickname_input.text)
 
 func _traits(parent: Control, id: String, roster: Dictionary) -> void:
 	var service = root.MonsterGrowth.Traits

@@ -178,7 +178,7 @@ func tick_barks(game: Node, delta: float) -> void:
 		var cue: Dictionary = next.cue
 		var path: String = game._onboarding_speaker_portrait_path(cue.speaker_id,cue.portrait_emotion,true)
 		if path!="": game.hud.texture(bark_panel,path,Rect2(16,20,100,112))
-		var heading: Label = game.hud.label(bark_panel,cue.speaker_label,Vector2(132,12),Vector2(912,32),22,Color("#e8bd76"))
+		var heading: Label = game.hud.label(bark_panel,game._companion_speaker_name(cue.speaker_id,cue.speaker_label),Vector2(132,12),Vector2(912,32),22,Color("#e8bd76"))
 		var label: Label = game.hud.label(bark_panel,cue.text,Vector2(132,48),Vector2(912,96),23,Color("#f4eadc"))
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		TextLayout.grow_feed(bark_panel,heading,label)
@@ -197,7 +197,7 @@ func show_victory(game: Node) -> void:
 	var panel: Control = game.hud.panel(Rect2(32,320,1080,112),Color("#0b0e18ec"),Color("#655578"),"V130RVictoryBark","flat")
 	panel.name = "V130RVictoryBark"
 	panel.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED; panel.z_index = 116
-	var heading: Label = game.hud.label(panel,cue.speaker_label,Vector2(24,24),Vector2(1032,30),22,Color("#e8bd76"))
+	var heading: Label = game.hud.label(panel,game._companion_speaker_name(cue.speaker_id,cue.speaker_label),Vector2(24,24),Vector2(1032,30),22,Color("#e8bd76"))
 	var text: Label = game.hud.label(panel,cue.text,Vector2(20,44),Vector2(1040,62),23,Color("#f4eadc"))
 	TextLayout.grow_feed(panel,heading,text)
 	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; ignore_input(panel)

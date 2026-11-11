@@ -117,6 +117,7 @@ func refresh_current() -> bool:
 	return true
 
 func _refresh_frame(id: String, speaker: String, emotion: String, text: String) -> void:
+	speaker = root._companion_speaker_name(id,speaker)
 	_update_participants(id, emotion, frame_legacy)
 	for slot in range(participants.size()): _standing(frame_parent, participants[slot], slot, participants[slot] == id, frame_combat)
 	speaker_label.text = speaker
@@ -239,6 +240,7 @@ func _build_frame(parent: Control, cue: Dictionary, _scene: Dictionary, combat_o
 	_build_shared_frame(parent, speaker_id, speaker_name, str(resolved.get("portrait_emotion", "")), LanguageSettings.story_text(cue, root._onboarding_player_name()), combat_overlay, false)
 
 func _build_shared_frame(parent: Control, speaker_id: String, speaker_name: String, emotion: String, text: String, combat: bool, legacy: bool) -> void:
+	speaker_name = root._companion_speaker_name(speaker_id,speaker_name)
 	frame_parent = parent; frame_legacy = legacy; frame_combat = combat
 	frame_style = _style_key()
 	_update_participants(speaker_id, emotion, legacy)

@@ -11,3 +11,11 @@ static func rank_name(bond: int, locale: String = "") -> String:
 
 static func result_rows(rows: Array) -> Array:
 	return rows.filter(func(row): return int(row.get("bond_gain",0))>0 or str(row.get("unlocked_memory_id",""))!="")
+
+static func nickname(value: String) -> String:
+	# Six full-width letters fit the smallest 182px result name at large text.
+	var allowed := RegEx.new()
+	allowed.compile("[^\\p{L}\\p{N}\\p{M} '-]")
+	var cleaned := allowed.sub(value,"",true).strip_edges()
+	while cleaned.contains("  "): cleaned = cleaned.replace("  "," ")
+	return cleaned.left(6).strip_edges()

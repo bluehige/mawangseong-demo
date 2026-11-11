@@ -97,6 +97,7 @@ func _show(root: Node, new_cue: bool = true) -> void:
 	var cue: Dictionary = reader.current_cue()
 	var speaker: Dictionary = root._story_resolve_cue_speaker(cue)
 	var name := LanguageSettings.story_speaker(speaker, root._onboarding_player_name())
+	name = root._companion_speaker_name(str(speaker.get("speaker_id","")),name)
 	var text := LanguageSettings.story_text(cue, root._onboarding_player_name())
 	panel = root.hud.panel(Rect2(32,320,1080,160),Color("#0b0e18ec"),Color("#655578"),"StoryCombatFeed","flat")
 	panel.name = "StoryCombatFeed"
