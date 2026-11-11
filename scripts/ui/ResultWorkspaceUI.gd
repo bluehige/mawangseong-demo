@@ -1,5 +1,7 @@
 extends "res://scripts/ui/ManagementWorkspaceUI.gd"
 const Layout = preload("res://scripts/v122/ui/V122CombatResultViewModel.gd")
+const GrowthView = preload("res://scripts/systems/monsters/GrowthPresentation.gd")
+var expanded_levels := false
 var details: Panel
 
 func loc(ko: String, en: String, zh: String) -> String:
@@ -157,6 +159,7 @@ func _growth(screen: Control) -> void:
 	pane.add_child(scroll)
 	var list := kit_flow(scroll,true)
 	list.add_theme_constant_override("separation",8)
+	_level_up_cards(list)
 	if root.last_growth_summary.is_empty(): kit_line(list,loc("이번 전투 성장 기록이 없습니다.","No growth records for this battle.","本场无成长记录。"),"ResultEmptyGrowth",MUTED)
 	for row in root.last_growth_summary:
 		var id := str(row.get("monster_id",""))
@@ -198,6 +201,30 @@ func _growth(screen: Control) -> void:
 			_cell(card,preparation,Rect2(1294,46,494,36),("GrowthChoicePreparation_" if selected else "GrowthChoicePreview_")+id,GOLD if selected else MUTED)
 		else:
 			_cell(card,"—",Rect2(1294,18,494,48),"ResultNote_"+id,MUTED)
+
+func _level_up_cards(parent: Control) -> void:
+	var rows := GrowthView.level_rows(root.last_growth_summary)
+	var limit: int = rows.size() if expanded_levels else mini(int(GrowthView.catalog.bundle_size),rows.size())
+	for index in range(limit): _build_growth_card(parent,rows[index])
+	if rows.size() > int(GrowthView.catalog.bundle_size):
+		kit_button(parent,GrowthView.text("less") if expanded_levels else GrowthView.text("more") % (rows.size()-limit),Rect2(),_toggle_level_cards,"ResultMoreLevelUps")
+
+func _toggle_level_cards() -> void:
+	expanded_levels = not expanded_levels
+	root._set_screen(Constants.SCREEN_RESULT,false)
+
+func _build_growth_card(parent: Control, row: Dictionary) -> void:
+	var model := GrowthView.level_card(root,row)
+	var id: String=model.monster_id
+	var body: VBoxContainer=root.management_scene.monster_ui.card(parent,"ResultLevelUpCard_"+id,16)
+	body.get_parent().get_parent().set_meta("level_card",model)
+	kit_line(body,GrowthView.text("level_up") % [root._monster_companion_name(id),model.before_level,model.after_level],"LevelUpTitle_"+id,GOLD)
+	kit_line(body,GrowthView.text("stats") % [model.before.max_hp,model.after.max_hp,model.before.atk,model.after.atk,model.before.def,model.after.def],"LevelUpStats_"+id)
+	if GrowthView.Growth.catalog.species_types.get(id,"")=="support":
+		kit_line(body,GrowthView.text("support") % [roundi(model.before.support_effect_multiplier*100),roundi(model.after.support_effect_multiplier*100)],"LevelUpSupport_"+id)
+	var bar = preload("res://scripts/ui/kit/KitStatBar.gd").new()
+	body.add_child(bar); bar.configure("EXP",model.exp,model.next_exp)
+	ManagementKit.inherit_theme(bar,kit_theme())
 
 func _training_preview(screen: Control, rect: Rect2, final_battle: bool) -> void:
 	var pane := _child(screen,rect,"ResultTrainingPreview")

@@ -1,0 +1,22 @@
+{
+  "bundle_size": 3,
+  "text": {
+    "level_up":{"ko":"LEVEL UP · %s · Lv.%d → %d","en":"LEVEL UP · %s · Lv.%d → %d","ja":"LEVEL UP · %s · Lv.%d → %d"},
+    "stats":{"ko":"체력 %d → %d · 공격 %d → %d · 방어 %d → %d","en":"HP %d → %d · ATK %d → %d · DEF %d → %d","ja":"HP %d → %d · 攻撃 %d → %d · 防御 %d → %d"},
+    "support":{"ko":"지원 스킬 효과 %d%% → %d%%","en":"Support skill effect %d%% → %d%%","ja":"支援スキル効果 %d%% → %d%%"},
+    "more":{"ko":"외 %d마리 · 모두 보기","en":"%d more · Show all","ja":"ほか%d体 · すべて表示"},
+    "less":{"ko":"접기","en":"Show fewer","ja":"折りたたむ"},
+    "pending":{"ko":"특성 선택 가능 · Lv.%s","en":"Trait choice available · Lv.%s","ja":"特性を選択可能 · Lv.%s"},
+    "choose":{"ko":"특성 고르기 · 나중에 해도 괜찮아요","en":"Choose traits · You can choose later","ja":"特性を選ぶ · 後でも選べます"},
+    "back_result":{"ko":"결산으로","en":"Back to result","ja":"決算に戻る"},
+    "promotion":{"ko":"승급 · %s","en":"PROMOTION · %s","ja":"昇級 · %s"},
+    "skip":{"ko":"건너뛰기","en":"Skip","ja":"スキップ"},
+    "damage":{"ko":"DAY1 때보다 피해 +%.0f%%","en":"Damage +%.0f%% compared with DAY1","ja":"DAY1よりダメージ +%.0f%%"},
+    "faster":{"ko":"지난 승리보다 %.1f초 빨리 격퇴","en":"Cleared %.1fs faster than the previous victory","ja":"前回の勝利より%.1f秒速く撃退"},
+    "levels":{"ko":"이번 전투 레벨업 %d회","en":"%d levels gained this battle","ja":"この戦闘で%d回レベルアップ"},
+    "retrospect":{"ko":"DAY%d · 성장 돌아보기","en":"DAY%d · Growth review","ja":"DAY%d · 成長の振り返り"},
+    "average":{"ko":"로스터 평균 Lv.%.2f → %.2f","en":"Roster average Lv.%.2f → %.2f","ja":"仲間の平均 Lv.%.2f → %.2f"},
+    "most":{"ko":"가장 많이 큰 동료: %s · +%d레벨","en":"Most growth: %s · +%d levels","ja":"最も成長した仲間：%s · +%dレベル"},
+    "traits":{"ko":"선택한 특성 %d개","en":"%d traits selected","ja":"選択した特性%d個"}
+  }
+}
