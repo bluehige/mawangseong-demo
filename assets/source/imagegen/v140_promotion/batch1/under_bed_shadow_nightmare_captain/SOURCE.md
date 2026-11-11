@@ -36,7 +36,6 @@
 - Source image path: assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/SE/idle/attempt1.png
 - Source image path: assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/SE/move/attempt1.png
 - Source image path: assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/SE/skill/attempt1.png
-- Runtime image path: N/A
 - Runtime connection: false
 - Repository policy compatibility: source-only documents are not supported by the current checker
 
@@ -79,3 +78,10 @@
 ## Processing
 
 0183g batch1. GPT internal native transparency requested on every call. Originals byte-preserved, including rejected sources. No runtime assets. Same 0183d QA thresholds, group-aware alpha ownership, common-row uniform resize/placement, only alpha1..8 cleanup. Equipment color proxies require human confirmation. Simplification: four rounded wing-arms,stars3,one pillow scepter,eyes2; cute no horror
+- Runtime image path: assets/sprites/monsters/v140_promotion/under_bed_shadow_nightmare_captain_se_sheet.png
+- Runtime image path: assets/sprites/monsters/v140_promotion/under_bed_shadow_nightmare_captain_ne_sheet.png
+- Runtime image path: assets/sprites/portraits/v140_promotion/under_bed_shadow_nightmare_captain_base.png
+- Runtime image path: assets/sprites/portraits/v140_promotion/under_bed_shadow_nightmare_captain_victory.png
+- Runtime image path: assets/sprites/portraits/v140_promotion/under_bed_shadow_nightmare_captain_wounded.png
+
+0189a runtime copy: approved assembled sheet/portrait pixels unchanged; PNG lossless optimize=True, compression level9. Source originals and all generation records preserved.

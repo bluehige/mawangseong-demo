@@ -44,7 +44,6 @@
 - Source image path: assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/SE/idle/attempt1.png
 - Source image path: assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/SE/move/attempt1.png
 - Source image path: assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/SE/skill/attempt1.png
-- Runtime image path: N/A
 - Runtime connection: false
 - Repository policy compatibility: source-only documents are not supported by the current checker
 
@@ -95,3 +94,10 @@
 ## Processing
 
 0183f batch2. GPT internal native transparency requested on every call. Originals byte-preserved, including rejected sources. No runtime assets. Same 0183d QA thresholds, group-aware alpha ownership, common-row uniform resize/placement, only alpha1..8 cleanup. Equipment color proxies require human confirmation. Simplification: one tall shako plume,2 back drums and1 front snare,2 short baton sticks,2 close music notes
+- Runtime image path: assets/sprites/monsters/v140_promotion/war_drummer_marching_maestro_se_sheet.png
+- Runtime image path: assets/sprites/monsters/v140_promotion/war_drummer_marching_maestro_ne_sheet.png
+- Runtime image path: assets/sprites/portraits/v140_promotion/war_drummer_marching_maestro_base.png
+- Runtime image path: assets/sprites/portraits/v140_promotion/war_drummer_marching_maestro_victory.png
+- Runtime image path: assets/sprites/portraits/v140_promotion/war_drummer_marching_maestro_wounded.png
+
+0189a runtime copy: approved assembled sheet/portrait pixels unchanged; PNG lossless optimize=True, compression level9. Source originals and all generation records preserved.

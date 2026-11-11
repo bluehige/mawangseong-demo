@@ -39,7 +39,6 @@
 - Source image path: assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/SE/move/attempt1.png
 - Source image path: assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/SE/skill/attempt1.png
 - Source image path: assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/SE/skill/attempt2.png
-- Runtime image path: N/A
 - Runtime connection: false
 - Repository policy compatibility: source-only documents are not supported by the current checker
 
@@ -85,3 +84,10 @@
 ## Processing
 
 0183g batch1. GPT internal native transparency requested on every call. Originals byte-preserved, including rejected sources. No runtime assets. Same 0183d QA thresholds, group-aware alpha ownership, common-row uniform resize/placement, only alpha1..8 cleanup. Equipment color proxies require human confirmation. Simplification: one greatsword,one crest,one broad torn banner tail,red core1, no loose scraps
+- Runtime image path: assets/sprites/monsters/v140_promotion/hollow_armor_ghost_swordmaster_se_sheet.png
+- Runtime image path: assets/sprites/monsters/v140_promotion/hollow_armor_ghost_swordmaster_ne_sheet.png
+- Runtime image path: assets/sprites/portraits/v140_promotion/hollow_armor_ghost_swordmaster_base.png
+- Runtime image path: assets/sprites/portraits/v140_promotion/hollow_armor_ghost_swordmaster_victory.png
+- Runtime image path: assets/sprites/portraits/v140_promotion/hollow_armor_ghost_swordmaster_wounded.png
+
+0189a runtime copy: approved assembled sheet/portrait pixels unchanged; PNG lossless optimize=True, compression level9. Source originals and all generation records preserved.

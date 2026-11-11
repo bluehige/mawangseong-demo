@@ -40,7 +40,6 @@
 - Source image path: assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/SE/move/attempt1.png
 - Source image path: assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/SE/skill/attempt1.png
 - Source image path: assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/SE/skill/attempt2.png
-- Runtime image path: N/A
 - Runtime connection: false
 - Repository policy compatibility: source-only documents are not supported by the current checker
 
@@ -87,3 +86,10 @@
 ## Processing
 
 0183d user-selected tier2 animation pilot. Native transparency requested for EVERY GPT internal call. Originals byte-preserved, SHA and actual dates in generation-calls/attempt QA. Rejected opaque outputs are retained and never repaired into transparency. Only uniform resize, placement, whole connected-alpha island ownership and fine alpha1..8 cleanup. Local glow/particles are user-authorized, bounded to owner bay, no neighboring body contamination. Equipment measurements are color/region PROXIES, require human review. No color/shape correction, local background removal, external generator or paid API. Runtime connection prohibited, source-only policy unsupported. Simplification: 관문 룬3개·통행종1개·굵은사슬1줄·덩굴1줄로 고정한다. 성문 문짝·양어깨 돌기둥·아치 왕관의 큰 덩어리는 유지한다.
+- Runtime image path: assets/sprites/monsters/v140_promotion/bridge_troll_queue_plank_se_sheet.png
+- Runtime image path: assets/sprites/monsters/v140_promotion/bridge_troll_queue_plank_ne_sheet.png
+- Runtime image path: assets/sprites/portraits/v140_promotion/bridge_troll_queue_plank_base.png
+- Runtime image path: assets/sprites/portraits/v140_promotion/bridge_troll_queue_plank_victory.png
+- Runtime image path: assets/sprites/portraits/v140_promotion/bridge_troll_queue_plank_wounded.png
+
+0189a runtime copy: approved assembled sheet/portrait pixels unchanged; PNG lossless optimize=True, compression level9. Source originals and all generation records preserved.

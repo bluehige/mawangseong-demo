@@ -1,0 +1,450 @@
+[
+  {
+    "form": "spore_healer_rescue_lantern",
+    "species": "spore_healer",
+    "scale": 1.2,
+    "base_height": 134.39999999999998,
+    "display_height": 161.28,
+    "paths": [
+      "assets/sprites/monsters/v140_promotion/spore_healer_rescue_lantern_se_sheet.png",
+      "assets/sprites/monsters/v140_promotion/spore_healer_rescue_lantern_ne_sheet.png",
+      "assets/sprites/portraits/v140_promotion/spore_healer_rescue_lantern_base.png",
+      "assets/sprites/portraits/v140_promotion/spore_healer_rescue_lantern_victory.png",
+      "assets/sprites/portraits/v140_promotion/spore_healer_rescue_lantern_wounded.png"
+    ]
+  },
+  {
+    "form": "spore_healer_shelter_cap",
+    "species": "spore_healer",
+    "scale": 1.2,
+    "base_height": 134.39999999999998,
+    "display_height": 161.28,
+    "paths": [
+      "assets/sprites/monsters/v140_promotion/spore_healer_shelter_cap_se_sheet.png",
+      "assets/sprites/monsters/v140_promotion/spore_healer_shelter_cap_ne_sheet.png",
+      "assets/sprites/portraits/v140_promotion/spore_healer_shelter_cap_base.png",
+      "assets/sprites/portraits/v140_promotion/spore_healer_shelter_cap_victory.png",
+      "assets/sprites/portraits/v140_promotion/spore_healer_shelter_cap_wounded.png"
+    ]
+  },
+  {
+    "form": "bridge_troll_queue_plank",
+    "species": "bridge_troll",
+    "scale": 1.15,
+    "base_height": 154.56,
+    "display_height": 177.744,
+    "paths": [
+      "assets/sprites/monsters/v140_promotion/bridge_troll_queue_plank_se_sheet.png",
+      "assets/sprites/monsters/v140_promotion/bridge_troll_queue_plank_ne_sheet.png",
+      "assets/sprites/portraits/v140_promotion/bridge_troll_queue_plank_base.png",
+      "assets/sprites/portraits/v140_promotion/bridge_troll_queue_plank_victory.png",
+      "assets/sprites/portraits/v140_promotion/bridge_troll_queue_plank_wounded.png"
+    ]
+  },
+  {
+    "form": "bridge_troll_shelter_plank",
+    "species": "bridge_troll",
+    "scale": 1.15,
+    "base_height": 154.56,
+    "display_height": 177.744,
+    "paths": [
+      "assets/sprites/monsters/v140_promotion/bridge_troll_shelter_plank_se_sheet.png",
+      "assets/sprites/monsters/v140_promotion/bridge_troll_shelter_plank_ne_sheet.png",
+      "assets/sprites/portraits/v140_promotion/bridge_troll_shelter_plank_base.png",
+      "assets/sprites/portraits/v140_promotion/bridge_troll_shelter_plank_victory.png",
+      "assets/sprites/portraits/v140_promotion/bridge_troll_shelter_plank_wounded.png"
+    ]
+  },
+  {
+    "form": "kobold_scout_expedition_captain",
+    "species": "kobold_scout",
+    "scale": 1.23,
+    "base_height": 134.39999999999998,
+    "display_height": 165.312,
+    "paths": [
+      "assets/sprites/monsters/v140_promotion/kobold_scout_expedition_captain_se_sheet.png",
+      "assets/sprites/monsters/v140_promotion/kobold_scout_expedition_captain_ne_sheet.png",
+      "assets/sprites/portraits/v140_promotion/kobold_scout_expedition_captain_base.png",
+      "assets/sprites/portraits/v140_promotion/kobold_scout_expedition_captain_victory.png",
+      "assets/sprites/portraits/v140_promotion/kobold_scout_expedition_captain_wounded.png"
+    ]
+  },
+  {
+    "form": "kobold_scout_thousand_tracks",
+    "species": "kobold_scout",
+    "scale": 1.23,
+    "base_height": 134.39999999999998,
+    "display_height": 165.312,
+    "paths": [
+      "assets/sprites/monsters/v140_promotion/kobold_scout_thousand_tracks_se_sheet.png",
+      "assets/sprites/monsters/v140_promotion/kobold_scout_thousand_tracks_ne_sheet.png",
+      "assets/sprites/portraits/v140_promotion/kobold_scout_thousand_tracks_base.png",
+      "assets/sprites/portraits/v140_promotion/kobold_scout_thousand_tracks_victory.png",
+      "assets/sprites/portraits/v140_promotion/kobold_scout_thousand_tracks_wounded.png"
+    ]
+  },
+  {
+    "form": "rat_union_cheese_knights",
+    "species": "rat_union",
+    "scale": 1.23,
+    "base_height": 134.39999999999998,
+    "display_height": 165.312,
+    "paths": [
+      "assets/sprites/monsters/v140_promotion/rat_union_cheese_knights_se_sheet.png",
+      "assets/sprites/monsters/v140_promotion/rat_union_cheese_knights_ne_sheet.png",
+      "assets/sprites/portraits/v140_promotion/rat_union_cheese_knights_base.png",
+      "assets/sprites/portraits/v140_promotion/rat_union_cheese_knights_victory.png",
+      "assets/sprites/portraits/v140_promotion/rat_union_cheese_knights_wounded.png"
+    ]
+  },
+  {
+    "form": "rat_union_grand_union",
+    "species": "rat_union",
+    "scale": 1.23,
+    "base_height": 134.39999999999998,
+    "display_height": 165.312,
+    "paths": [
+      "assets/sprites/monsters/v140_promotion/rat_union_grand_union_se_sheet.png",
+      "assets/sprites/monsters/v140_promotion/rat_union_grand_union_ne_sheet.png",
+      "assets/sprites/portraits/v140_promotion/rat_union_grand_union_base.png",
+      "assets/sprites/portraits/v140_promotion/rat_union_grand_union_victory.png",
+      "assets/sprites/portraits/v140_promotion/rat_union_grand_union_wounded.png"
+    ]
+  },
+  {
+    "form": "crumpled_map_labyrinth_blueprint",
+    "species": "crumpled_map",
+    "scale": 1.23,
+    "base_height": 134.39999999999998,
+    "display_height": 165.312,
+    "paths": [
+      "assets/sprites/monsters/v140_promotion/crumpled_map_labyrinth_blueprint_se_sheet.png",
+      "assets/sprites/monsters/v140_promotion/crumpled_map_labyrinth_blueprint_ne_sheet.png",
+      "assets/sprites/portraits/v140_promotion/crumpled_map_labyrinth_blueprint_base.png",
+      "assets/sprites/portraits/v140_promotion/crumpled_map_labyrinth_blueprint_victory.png",
+      "assets/sprites/portraits/v140_promotion/crumpled_map_labyrinth_blueprint_wounded.png"
+    ]
+  },
+  {
+    "form": "crumpled_map_paper_crane_flight",
+    "species": "crumpled_map",
+    "scale": 1.23,
+    "base_height": 134.39999999999998,
+    "display_height": 165.312,
+    "paths": [
+      "assets/sprites/monsters/v140_promotion/crumpled_map_paper_crane_flight_se_sheet.png",
+      "assets/sprites/monsters/v140_promotion/crumpled_map_paper_crane_flight_ne_sheet.png",
+      "assets/sprites/portraits/v140_promotion/crumpled_map_paper_crane_flight_base.png",
+      "assets/sprites/portraits/v140_promotion/crumpled_map_paper_crane_flight_victory.png",
+      "assets/sprites/portraits/v140_promotion/crumpled_map_paper_crane_flight_wounded.png"
+    ]
+  },
+  {
+    "form": "river_frog_pond_king",
+    "species": "river_frog",
+    "scale": 1.23,
+    "base_height": 134.39999999999998,
+    "display_height": 165.312,
+    "paths": [
+      "assets/sprites/monsters/v140_promotion/river_frog_pond_king_se_sheet.png",
+      "assets/sprites/monsters/v140_promotion/river_frog_pond_king_ne_sheet.png",
+      "assets/sprites/portraits/v140_promotion/river_frog_pond_king_base.png",
+      "assets/sprites/portraits/v140_promotion/river_frog_pond_king_victory.png",
+      "assets/sprites/portraits/v140_promotion/river_frog_pond_king_wounded.png"
+    ]
+  },
+  {
+    "form": "river_frog_monsoon_singer",
+    "species": "river_frog",
+    "scale": 1.23,
+    "base_height": 134.39999999999998,
+    "display_height": 165.312,
+    "paths": [
+      "assets/sprites/monsters/v140_promotion/river_frog_monsoon_singer_se_sheet.png",
+      "assets/sprites/monsters/v140_promotion/river_frog_monsoon_singer_ne_sheet.png",
+      "assets/sprites/portraits/v140_promotion/river_frog_monsoon_singer_base.png",
+      "assets/sprites/portraits/v140_promotion/river_frog_monsoon_singer_victory.png",
+      "assets/sprites/portraits/v140_promotion/river_frog_monsoon_singer_wounded.png"
+    ]
+  },
+  {
+    "form": "glue_snail_castle_snail",
+    "species": "glue_snail",
+    "scale": 1.23,
+    "base_height": 134.39999999999998,
+    "display_height": 165.312,
+    "paths": [
+      "assets/sprites/monsters/v140_promotion/glue_snail_castle_snail_se_sheet.png",
+      "assets/sprites/monsters/v140_promotion/glue_snail_castle_snail_ne_sheet.png",
+      "assets/sprites/portraits/v140_promotion/glue_snail_castle_snail_base.png",
+      "assets/sprites/portraits/v140_promotion/glue_snail_castle_snail_victory.png",
+      "assets/sprites/portraits/v140_promotion/glue_snail_castle_snail_wounded.png"
+    ]
+  },
+  {
+    "form": "glue_snail_rainbow_trail",
+    "species": "glue_snail",
+    "scale": 1.23,
+    "base_height": 134.39999999999998,
+    "display_height": 165.312,
+    "paths": [
+      "assets/sprites/monsters/v140_promotion/glue_snail_rainbow_trail_se_sheet.png",
+      "assets/sprites/monsters/v140_promotion/glue_snail_rainbow_trail_ne_sheet.png",
+      "assets/sprites/portraits/v140_promotion/glue_snail_rainbow_trail_base.png",
+      "assets/sprites/portraits/v140_promotion/glue_snail_rainbow_trail_victory.png",
+      "assets/sprites/portraits/v140_promotion/glue_snail_rainbow_trail_wounded.png"
+    ]
+  },
+  {
+    "form": "under_bed_shadow_nightmare_captain",
+    "species": "under_bed_shadow",
+    "scale": 1.23,
+    "base_height": 134.39999999999998,
+    "display_height": 165.312,
+    "paths": [
+      "assets/sprites/monsters/v140_promotion/under_bed_shadow_nightmare_captain_se_sheet.png",
+      "assets/sprites/monsters/v140_promotion/under_bed_shadow_nightmare_captain_ne_sheet.png",
+      "assets/sprites/portraits/v140_promotion/under_bed_shadow_nightmare_captain_base.png",
+      "assets/sprites/portraits/v140_promotion/under_bed_shadow_nightmare_captain_victory.png",
+      "assets/sprites/portraits/v140_promotion/under_bed_shadow_nightmare_captain_wounded.png"
+    ]
+  },
+  {
+    "form": "under_bed_shadow_shadow_assassin",
+    "species": "under_bed_shadow",
+    "scale": 1.23,
+    "base_height": 134.39999999999998,
+    "display_height": 165.312,
+    "paths": [
+      "assets/sprites/monsters/v140_promotion/under_bed_shadow_shadow_assassin_se_sheet.png",
+      "assets/sprites/monsters/v140_promotion/under_bed_shadow_shadow_assassin_ne_sheet.png",
+      "assets/sprites/portraits/v140_promotion/under_bed_shadow_shadow_assassin_base.png",
+      "assets/sprites/portraits/v140_promotion/under_bed_shadow_shadow_assassin_victory.png",
+      "assets/sprites/portraits/v140_promotion/under_bed_shadow_shadow_assassin_wounded.png"
+    ]
+  },
+  {
+    "form": "candle_wisp_chandelier",
+    "species": "candle_wisp",
+    "scale": 1.23,
+    "base_height": 134.39999999999998,
+    "display_height": 165.312,
+    "paths": [
+      "assets/sprites/monsters/v140_promotion/candle_wisp_chandelier_se_sheet.png",
+      "assets/sprites/monsters/v140_promotion/candle_wisp_chandelier_ne_sheet.png",
+      "assets/sprites/portraits/v140_promotion/candle_wisp_chandelier_base.png",
+      "assets/sprites/portraits/v140_promotion/candle_wisp_chandelier_victory.png",
+      "assets/sprites/portraits/v140_promotion/candle_wisp_chandelier_wounded.png"
+    ]
+  },
+  {
+    "form": "candle_wisp_blue_soulflame",
+    "species": "candle_wisp",
+    "scale": 1.23,
+    "base_height": 134.39999999999998,
+    "display_height": 165.312,
+    "paths": [
+      "assets/sprites/monsters/v140_promotion/candle_wisp_blue_soulflame_se_sheet.png",
+      "assets/sprites/monsters/v140_promotion/candle_wisp_blue_soulflame_ne_sheet.png",
+      "assets/sprites/portraits/v140_promotion/candle_wisp_blue_soulflame_base.png",
+      "assets/sprites/portraits/v140_promotion/candle_wisp_blue_soulflame_victory.png",
+      "assets/sprites/portraits/v140_promotion/candle_wisp_blue_soulflame_wounded.png"
+    ]
+  },
+  {
+    "form": "curse_doll_curse_seamstress",
+    "species": "curse_doll",
+    "scale": 1.23,
+    "base_height": 134.39999999999998,
+    "display_height": 165.312,
+    "paths": [
+      "assets/sprites/monsters/v140_promotion/curse_doll_curse_seamstress_se_sheet.png",
+      "assets/sprites/monsters/v140_promotion/curse_doll_curse_seamstress_ne_sheet.png",
+      "assets/sprites/portraits/v140_promotion/curse_doll_curse_seamstress_base.png",
+      "assets/sprites/portraits/v140_promotion/curse_doll_curse_seamstress_victory.png",
+      "assets/sprites/portraits/v140_promotion/curse_doll_curse_seamstress_wounded.png"
+    ]
+  },
+  {
+    "form": "curse_doll_plush_guardian",
+    "species": "curse_doll",
+    "scale": 1.23,
+    "base_height": 154.56,
+    "display_height": 190.109,
+    "paths": [
+      "assets/sprites/monsters/v140_promotion/curse_doll_plush_guardian_se_sheet.png",
+      "assets/sprites/monsters/v140_promotion/curse_doll_plush_guardian_ne_sheet.png",
+      "assets/sprites/portraits/v140_promotion/curse_doll_plush_guardian_base.png",
+      "assets/sprites/portraits/v140_promotion/curse_doll_plush_guardian_victory.png",
+      "assets/sprites/portraits/v140_promotion/curse_doll_plush_guardian_wounded.png"
+    ]
+  },
+  {
+    "form": "mole_digger_drill_foreman",
+    "species": "mole_digger",
+    "scale": 1.23,
+    "base_height": 134.39999999999998,
+    "display_height": 165.312,
+    "paths": [
+      "assets/sprites/monsters/v140_promotion/mole_digger_drill_foreman_se_sheet.png",
+      "assets/sprites/monsters/v140_promotion/mole_digger_drill_foreman_ne_sheet.png",
+      "assets/sprites/portraits/v140_promotion/mole_digger_drill_foreman_base.png",
+      "assets/sprites/portraits/v140_promotion/mole_digger_drill_foreman_victory.png",
+      "assets/sprites/portraits/v140_promotion/mole_digger_drill_foreman_wounded.png"
+    ]
+  },
+  {
+    "form": "mole_digger_tunnel_railway",
+    "species": "mole_digger",
+    "scale": 1.23,
+    "base_height": 134.39999999999998,
+    "display_height": 165.312,
+    "paths": [
+      "assets/sprites/monsters/v140_promotion/mole_digger_tunnel_railway_se_sheet.png",
+      "assets/sprites/monsters/v140_promotion/mole_digger_tunnel_railway_ne_sheet.png",
+      "assets/sprites/portraits/v140_promotion/mole_digger_tunnel_railway_base.png",
+      "assets/sprites/portraits/v140_promotion/mole_digger_tunnel_railway_victory.png",
+      "assets/sprites/portraits/v140_promotion/mole_digger_tunnel_railway_wounded.png"
+    ]
+  },
+  {
+    "form": "hollow_armor_throne_paladin",
+    "species": "hollow_armor",
+    "scale": 1.18,
+    "base_height": 154.56,
+    "display_height": 182.381,
+    "paths": [
+      "assets/sprites/monsters/v140_promotion/hollow_armor_throne_paladin_se_sheet.png",
+      "assets/sprites/monsters/v140_promotion/hollow_armor_throne_paladin_ne_sheet.png",
+      "assets/sprites/portraits/v140_promotion/hollow_armor_throne_paladin_base.png",
+      "assets/sprites/portraits/v140_promotion/hollow_armor_throne_paladin_victory.png",
+      "assets/sprites/portraits/v140_promotion/hollow_armor_throne_paladin_wounded.png"
+    ]
+  },
+  {
+    "form": "hollow_armor_ghost_swordmaster",
+    "species": "hollow_armor",
+    "scale": 1.18,
+    "base_height": 154.56,
+    "display_height": 182.381,
+    "paths": [
+      "assets/sprites/monsters/v140_promotion/hollow_armor_ghost_swordmaster_se_sheet.png",
+      "assets/sprites/monsters/v140_promotion/hollow_armor_ghost_swordmaster_ne_sheet.png",
+      "assets/sprites/portraits/v140_promotion/hollow_armor_ghost_swordmaster_base.png",
+      "assets/sprites/portraits/v140_promotion/hollow_armor_ghost_swordmaster_victory.png",
+      "assets/sprites/portraits/v140_promotion/hollow_armor_ghost_swordmaster_wounded.png"
+    ]
+  },
+  {
+    "form": "stone_sentinel_wall_colossus",
+    "species": "stone_sentinel",
+    "scale": 1.18,
+    "base_height": 154.56,
+    "display_height": 182.381,
+    "paths": [
+      "assets/sprites/monsters/v140_promotion/stone_sentinel_wall_colossus_se_sheet.png",
+      "assets/sprites/monsters/v140_promotion/stone_sentinel_wall_colossus_ne_sheet.png",
+      "assets/sprites/portraits/v140_promotion/stone_sentinel_wall_colossus_base.png",
+      "assets/sprites/portraits/v140_promotion/stone_sentinel_wall_colossus_victory.png",
+      "assets/sprites/portraits/v140_promotion/stone_sentinel_wall_colossus_wounded.png"
+    ]
+  },
+  {
+    "form": "stone_sentinel_rolling_boulder",
+    "species": "stone_sentinel",
+    "scale": 1.18,
+    "base_height": 154.56,
+    "display_height": 182.381,
+    "paths": [
+      "assets/sprites/monsters/v140_promotion/stone_sentinel_rolling_boulder_se_sheet.png",
+      "assets/sprites/monsters/v140_promotion/stone_sentinel_rolling_boulder_ne_sheet.png",
+      "assets/sprites/portraits/v140_promotion/stone_sentinel_rolling_boulder_base.png",
+      "assets/sprites/portraits/v140_promotion/stone_sentinel_rolling_boulder_victory.png",
+      "assets/sprites/portraits/v140_promotion/stone_sentinel_rolling_boulder_wounded.png"
+    ]
+  },
+  {
+    "form": "war_drummer_marching_maestro",
+    "species": "war_drummer",
+    "scale": 1.23,
+    "base_height": 134.39999999999998,
+    "display_height": 165.312,
+    "paths": [
+      "assets/sprites/monsters/v140_promotion/war_drummer_marching_maestro_se_sheet.png",
+      "assets/sprites/monsters/v140_promotion/war_drummer_marching_maestro_ne_sheet.png",
+      "assets/sprites/portraits/v140_promotion/war_drummer_marching_maestro_base.png",
+      "assets/sprites/portraits/v140_promotion/war_drummer_marching_maestro_victory.png",
+      "assets/sprites/portraits/v140_promotion/war_drummer_marching_maestro_wounded.png"
+    ]
+  },
+  {
+    "form": "war_drummer_thunder_drum",
+    "species": "war_drummer",
+    "scale": 1.23,
+    "base_height": 134.39999999999998,
+    "display_height": 165.312,
+    "paths": [
+      "assets/sprites/monsters/v140_promotion/war_drummer_thunder_drum_se_sheet.png",
+      "assets/sprites/monsters/v140_promotion/war_drummer_thunder_drum_ne_sheet.png",
+      "assets/sprites/portraits/v140_promotion/war_drummer_thunder_drum_base.png",
+      "assets/sprites/portraits/v140_promotion/war_drummer_thunder_drum_victory.png",
+      "assets/sprites/portraits/v140_promotion/war_drummer_thunder_drum_wounded.png"
+    ]
+  },
+  {
+    "form": "moon_tracker_full_moon_sniper",
+    "species": "moon_tracker",
+    "scale": 1.23,
+    "base_height": 134.39999999999998,
+    "display_height": 165.312,
+    "paths": [
+      "assets/sprites/monsters/v140_promotion/moon_tracker_full_moon_sniper_se_sheet.png",
+      "assets/sprites/monsters/v140_promotion/moon_tracker_full_moon_sniper_ne_sheet.png",
+      "assets/sprites/portraits/v140_promotion/moon_tracker_full_moon_sniper_base.png",
+      "assets/sprites/portraits/v140_promotion/moon_tracker_full_moon_sniper_victory.png",
+      "assets/sprites/portraits/v140_promotion/moon_tracker_full_moon_sniper_wounded.png"
+    ]
+  },
+  {
+    "form": "moon_tracker_constellation_guide",
+    "species": "moon_tracker",
+    "scale": 1.23,
+    "base_height": 134.39999999999998,
+    "display_height": 165.312,
+    "paths": [
+      "assets/sprites/monsters/v140_promotion/moon_tracker_constellation_guide_se_sheet.png",
+      "assets/sprites/monsters/v140_promotion/moon_tracker_constellation_guide_ne_sheet.png",
+      "assets/sprites/portraits/v140_promotion/moon_tracker_constellation_guide_base.png",
+      "assets/sprites/portraits/v140_promotion/moon_tracker_constellation_guide_victory.png",
+      "assets/sprites/portraits/v140_promotion/moon_tracker_constellation_guide_wounded.png"
+    ]
+  },
+  {
+    "form": "mimic_porter_golden_vault",
+    "species": "mimic_porter",
+    "scale": 1.23,
+    "base_height": 134.39999999999998,
+    "display_height": 165.312,
+    "paths": [
+      "assets/sprites/monsters/v140_promotion/mimic_porter_golden_vault_se_sheet.png",
+      "assets/sprites/monsters/v140_promotion/mimic_porter_golden_vault_ne_sheet.png",
+      "assets/sprites/portraits/v140_promotion/mimic_porter_golden_vault_base.png",
+      "assets/sprites/portraits/v140_promotion/mimic_porter_golden_vault_victory.png",
+      "assets/sprites/portraits/v140_promotion/mimic_porter_golden_vault_wounded.png"
+    ]
+  },
+  {
+    "form": "mimic_porter_surprise_box",
+    "species": "mimic_porter",
+    "scale": 1.23,
+    "base_height": 134.39999999999998,
+    "display_height": 165.312,
+    "paths": [
+      "assets/sprites/monsters/v140_promotion/mimic_porter_surprise_box_se_sheet.png",
+      "assets/sprites/monsters/v140_promotion/mimic_porter_surprise_box_ne_sheet.png",
+      "assets/sprites/portraits/v140_promotion/mimic_porter_surprise_box_base.png",
+      "assets/sprites/portraits/v140_promotion/mimic_porter_surprise_box_victory.png",
+      "assets/sprites/portraits/v140_promotion/mimic_porter_surprise_box_wounded.png"
+    ]
+  }
+]

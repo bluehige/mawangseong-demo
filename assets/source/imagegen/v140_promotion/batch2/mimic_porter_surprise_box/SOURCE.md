@@ -43,7 +43,6 @@
 - Source image path: assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/SE/move/attempt1.png
 - Source image path: assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/SE/move/attempt2.png
 - Source image path: assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/SE/skill/attempt1.png
-- Runtime image path: N/A
 - Runtime connection: false
 - Repository policy compatibility: source-only documents are not supported by the current checker
 
@@ -93,3 +92,10 @@
 ## Processing
 
 0183f batch2. GPT internal native transparency requested on every call. Originals byte-preserved, including rejected sources. No runtime assets. Same 0183d QA thresholds, group-aware alpha ownership, common-row uniform resize/placement, only alpha1..8 cleanup. Equipment color proxies require human confirmation. Simplification: one star-shaped lid,one thick spring neck,one huge ribbon,one large star wand,2 curved feet,2 close confetti stars
+- Runtime image path: assets/sprites/monsters/v140_promotion/mimic_porter_surprise_box_se_sheet.png
+- Runtime image path: assets/sprites/monsters/v140_promotion/mimic_porter_surprise_box_ne_sheet.png
+- Runtime image path: assets/sprites/portraits/v140_promotion/mimic_porter_surprise_box_base.png
+- Runtime image path: assets/sprites/portraits/v140_promotion/mimic_porter_surprise_box_victory.png
+- Runtime image path: assets/sprites/portraits/v140_promotion/mimic_porter_surprise_box_wounded.png
+
+0189a runtime copy: approved assembled sheet/portrait pixels unchanged; PNG lossless optimize=True, compression level9. Source originals and all generation records preserved.

@@ -37,7 +37,6 @@
 - Source image path: assets/source/imagegen/v140_promotion/batch1/curse_doll_plush_guardian/SE/idle/attempt1.png
 - Source image path: assets/source/imagegen/v140_promotion/batch1/curse_doll_plush_guardian/SE/move/attempt1.png
 - Source image path: assets/source/imagegen/v140_promotion/batch1/curse_doll_plush_guardian/SE/skill/attempt1.png
-- Runtime image path: N/A
 - Runtime connection: false
 - Repository policy compatibility: source-only documents are not supported by the current checker
 
@@ -81,3 +80,10 @@
 ## Processing
 
 0183g batch1. GPT internal native transparency requested on every call. Originals byte-preserved, including rejected sources. No runtime assets. Same 0183d QA thresholds, group-aware alpha ownership, common-row uniform resize/placement, only alpha1..8 cleanup. Equipment color proxies require human confirmation. Simplification: one bear,one doll in chest pouch,heart1,large mittens2,spools2
+- Runtime image path: assets/sprites/monsters/v140_promotion/curse_doll_plush_guardian_se_sheet.png
+- Runtime image path: assets/sprites/monsters/v140_promotion/curse_doll_plush_guardian_ne_sheet.png
+- Runtime image path: assets/sprites/portraits/v140_promotion/curse_doll_plush_guardian_base.png
+- Runtime image path: assets/sprites/portraits/v140_promotion/curse_doll_plush_guardian_victory.png
+- Runtime image path: assets/sprites/portraits/v140_promotion/curse_doll_plush_guardian_wounded.png
+
+0189a runtime copy: approved assembled sheet/portrait pixels unchanged; PNG lossless optimize=True, compression level9. Source originals and all generation records preserved.
