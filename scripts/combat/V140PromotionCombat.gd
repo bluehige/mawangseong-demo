@@ -5,6 +5,7 @@ var battle_ref: WeakRef
 var battle: RefCounted:
 	get: return battle_ref.get_ref() if battle_ref!=null else null
 var events: Array = []
+var transits: Array = []
 
 func setup(controller: RefCounted) -> void:
 	battle_ref=weakref(controller)
@@ -66,6 +67,33 @@ func false_path(unit: Node) -> bool:
 
 func cast(unit: Node, id: String, _automatic: bool) -> Dictionary:
 	var form:=branch(unit)
+	if id=="wrong_way" and form=="labyrinth_blueprint":
+		var victims: Array=[]
+		var additional:=0
+		for enemy in enemies(unit,parameter(unit,"radius_cells",2.5)):
+			if not ordinary(enemy) or (enemy.threat_forced and enemy.threat_timer>0): continue
+			var explorer: bool="explorer" in str(enemy.unit_id)
+			if not explorer and additional>=int(parameter(unit,"additional_normal_targets",2)): continue
+			var goals: Array=battle.map.layout.doors.keys().filter(func(key): return key!=enemy.goal_room and key!="entrance" and not battle.map.path_to_point(enemy.position,battle.map.target_point(key,enemy.position)).is_empty())
+			if goals.is_empty(): continue
+			battle.monster_skills.false_goal(enemy,str(goals[0]),parameter(unit,"false_goal_seconds",4))
+			enemy.set_meta("promotion_wrong_way",true)
+			victims.append(enemy)
+			if not explorer: additional+=1
+		if victims.is_empty(): return {"ok":false}
+		record(unit,"expanded_wrong_way",{"targets":victims.size(),"additional":additional})
+		return success(victims[0],victims,10)
+	if id=="map_spread" and form=="paper_crane_flight":
+		var destination: Dictionary=battle.monster_skills.hop_destination(unit)
+		if destination.is_empty(): return {"ok":false}
+		var friends: Array=battle.monster_skills.allies(unit,3).filter(func(u): return u!=unit and not u.has_meta("promotion_in_transit"))
+		friends.sort_custom(func(a,b): return a.position.distance_squared_to(destination.point)<b.position.distance_squared_to(destination.point))
+		for ally in friends:
+			var path: Array=battle.map.path_to_point(ally.position,destination.point)
+			if path_length(path)>parameter(unit,"max_transport_cells",2)*CELL or path.is_empty(): continue
+			start_transit(unit,ally,destination,path,parameter(unit,"flight_seconds",.8),"crane_flight")
+			return success(null,[ally],16)
+		return {"ok":false}
 	if id=="swarm" and form in ["cheese_knights","grand_union"]:
 		var targets:=enemies(unit,unit.attack_range/CELL)
 		if targets.is_empty(): return {"ok":false}
@@ -96,5 +124,48 @@ func cast(unit: Node, id: String, _automatic: bool) -> Dictionary:
 func success(target: Node, targets: Array, cooldown: float) -> Dictionary:
 	return {"ok":true,"target":target,"targets":targets,"cooldown":cooldown}
 
-func tick(_delta: float) -> void:
-	pass
+func path_length(path: Array) -> float:
+	var distance:=0.0
+	for i in range(1,path.size()): distance+=path[i-1].distance_to(path[i])
+	return distance
+
+func occupied(point: Vector2, except: Node = null) -> bool:
+	return battle.root.monster_units.any(func(u): return u!=except and u.is_alive() and u.position.distance_to(point)<CELL*.45)
+
+func start_transit(owner: Node, ally: Node, destination: Dictionary, path: Array, seconds: float, action: String) -> void:
+	ally.stop_navigation(); ally.set_meta("promotion_in_transit",true)
+	transits.append({"owner":owner,"unit":ally,"from":ally.position,"destination":destination,"path":path,"elapsed":0.0,"seconds":seconds,"action":action})
+	record(owner,action+"_start",{"ally":ally.unit_id,"seconds":seconds})
+
+func path_point(path: Array, fraction: float) -> Vector2:
+	var remaining:=path_length(path)*fraction
+	for i in range(1,path.size()):
+		var gap: float=path[i-1].distance_to(path[i])
+		if remaining<=gap: return path[i-1].lerp(path[i],remaining/maxf(.001,gap))
+		remaining-=gap
+	return path[-1]
+
+func tick(delta: float) -> void:
+	for enemy in battle.root.enemy_units:
+		if not is_instance_valid(enemy) or not enemy.has_meta("promotion_wrong_way"): continue
+		if enemy.position.distance_to(battle.map.target_point(enemy.goal_room,enemy.position))<18:
+			enemy.set_meta("v130r_false_until",0)
+		if enemy.new_skill_clock>=float(enemy.get_meta("v130r_false_until",0)): enemy.remove_meta("promotion_wrong_way")
+	for i in range(transits.size()-1,-1,-1):
+		var state: Dictionary=transits[i]
+		var ally: Node=state.unit
+		if not is_instance_valid(ally) or not ally.is_alive(): transits.remove_at(i); continue
+		state.elapsed+=delta
+		ally.stop_navigation()
+		ally.position=path_point(state.path,minf(1,state.elapsed/state.seconds))
+		ally.refresh_depth_slot()
+		if state.elapsed<state.seconds: continue
+		if occupied(state.destination.point,ally):
+			ally.position=state.from
+			record(state.owner,state.action+"_cancelled")
+		else:
+			battle.homes[ally.get_instance_id()]=state.destination.point
+			ally.assigned_room=state.destination.building
+			ally.apply_night_relay_buff("promotion_transport",5,1.15,1)
+			record(state.owner,state.action+"_arrived",{"ally":ally.unit_id})
+		ally.remove_meta("promotion_in_transit"); transits.remove_at(i)

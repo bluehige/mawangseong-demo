@@ -347,6 +347,7 @@ func local_target(unit: Node) -> Node:
 	return TargetingService.monster_priority(unit,candidates,map,"throne","vault")
 
 func update_monster_path(unit: Node) -> void:
+	if unit.has_meta("promotion_in_transit"): return
 	if unit==direct_unit: return
 	# Orders retain the ordinary defense safety response while changing intent.
 	if command_remaining()>0 and command in ["focus_attack","hold_ground"] and float(unit.hp)/maxf(1,float(unit.max_hp))<=.55:
