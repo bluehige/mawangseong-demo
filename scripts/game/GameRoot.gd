@@ -13327,6 +13327,7 @@ func _evolution_rules_for_monster(monster_id: String) -> Array:
 		if str(rule.get("monster_id", "")) == monster_id:
 			var copied_rule = rule.duplicate(true)
 			copied_rule["id"] = str(rule_id)
+			copied_rule["unlock_day"] = _promotion_unlock_day(monster_id,rule)
 			result.append(copied_rule)
 	result.sort_custom(func(a, b): return str(a.get("id", "")) < str(b.get("id", "")))
 	return result
@@ -13409,14 +13410,19 @@ func _promotion_flags_met(rule: Dictionary) -> bool:
 				return false
 	return true
 
+func _promotion_unlock_day(monster_id: String, rule: Dictionary) -> int:
+	if not bool(rule.get("unlock_from_join_day",false)): return int(rule.get("unlock_day",1))
+	var joined := int(monster_roster.get(monster_id,{}).get("personal_record",{}).get("joined_day",rule.get("nominal_join_day_draft",1)))
+	return maxi(12,joined+4)
+
 func _promotion_block_reason(monster_id: String, rule_id: String = "") -> String:
-	if not _monster_available_for_defense(monster_id):
+	if not _monster_available_for_defense(monster_id) and monster_id!=KOBOLD_SCOUT_ID:
 		return "지원 전용"
 	var rule = _evolution_rule_choice(monster_id, rule_id)
 	if rule.is_empty():
 		return "승급 없음"
-	if not _promotion_unlocked() or GameState.day < int(rule.get("unlock_day", 1)):
-		return "DAY %d 해금" % int(rule.get("unlock_day", 12))
+	if not _promotion_unlocked() or GameState.day < _promotion_unlock_day(monster_id,rule):
+		return "DAY %d 해금" % _promotion_unlock_day(monster_id,rule)
 	if not _promotion_flags_met(rule):
 		return "2장 시작 필요"
 	if str(monster_roster[monster_id].get("promotion_id", "")) != "":

@@ -124,6 +124,13 @@ func _configure_ui_catalog(language: String, path: String, translation) -> void:
 	var duo_ui_path := "res://data/v130r/story/localization_duo_ui_"+("zh_cn" if language==LOCALE_CHINESE else "en")+".json"
 	var duo_ui: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(duo_ui_path))
 	values.merge(duo_ui.get("messages",{}),true)
+	# Promotion names are also used by dialogue, result and combat nameplates.
+	var promotions = JSON.parse_string(FileAccess.get_file_as_string("res://data/evolution_rules.json"))
+	for form in promotions.values():
+		for key in ["display_name","role_summary"]:
+			if form.has(key+"_"+language): values[str(form[key])] = str(form[key+"_"+language])
+		var upgrade: Dictionary = form.get("skill_upgrade",{})
+		if upgrade.has("summary_"+language): values[str(upgrade.summary)] = str(upgrade["summary_"+language])
 	translation.configure(values, language)
 	TranslationServer.add_translation(translation)
 
