@@ -8,6 +8,8 @@ var events: Array = []
 var transits: Array = []
 var water_zones: Array = []
 var rear_guards: Array = []
+var reveal_zones: Array = []
+var burns: Array = []
 
 func setup(controller: RefCounted) -> void:
 	battle_ref=weakref(controller)
@@ -71,6 +73,28 @@ func false_path(unit: Node) -> bool:
 
 func cast(unit: Node, id: String, _automatic: bool) -> Dictionary:
 	var form:=branch(unit)
+	if id=="wax_drip" and form in ["chandelier","blue_soulflame"]:
+		var primary: Node=battle.monster_skills.target(unit)
+		if primary==null: return {"ok":false}
+		if form=="chandelier":
+			var victims: Array=battle.monster_skills.nearby(primary,battle.root.enemy_units,parameter(unit,"area_cells",1.5)).filter(func(u): return u.is_targetable_by(unit)).slice(0,int(parameter(unit,"max_targets",4)))
+			for victim in victims:
+				battle.monster_skills.deal(unit,victim,(1.3 if holy(victim) else 1)*parameter(unit,"damage_multiplier",.7),true)
+				victim.apply_slow(2,.8)
+			reveal_zones.append({"point":primary.position,"radius":parameter(unit,"area_cells",1.5)*CELL,"remaining":parameter(unit,"reveal_zone_seconds",4)})
+			record(unit,"wax_splash_reveal",{"targets":victims.size()})
+			return success(primary,victims,parameter(unit,"cooldown_override",10))
+		var base_damage: int=battle.monster_skills.damage_amount(unit,primary,1.3 if holy(primary) else 1)
+		battle.monster_skills.deal(unit,primary,1.3 if holy(primary) else 1,true); primary.apply_slow(2,.8)
+		var refreshed:=false
+		for burn in burns:
+			if burn.owner==unit and burn.victim==primary:
+				burn.remaining=parameter(unit,"burn_seconds",4); refreshed=true
+		if not refreshed: burns.append({"owner":unit,"victim":primary,"remaining":parameter(unit,"burn_seconds",4),"next":1.0,"damage":maxi(1,roundi(base_damage*parameter(unit,"burn_tick_base_damage_ratio",.15)))})
+		primary.set_meta("promotion_burn_until",primary.new_skill_clock+4)
+		primary.set_meta("promotion_burn_dps",maxf(float(primary.get_meta("promotion_burn_dps",0)),base_damage*.15))
+		record(unit,"soulflame_ignited",{"base_damage":base_damage})
+		return success(primary,[primary],8)
 	if id=="no_passage" and form in ["queue_plank","shelter_plank"]:
 		var victims: Array=enemies(unit,1.5).filter(func(u): return ordinary(u))
 		if victims.is_empty(): return {"ok":false}
@@ -195,6 +219,9 @@ func behind(owner: Node, ally: Node) -> bool:
 	var offset: Vector2=ally.position-owner.position
 	return offset.length()<=parameter(owner,"rear_radius_cells",1.5)*CELL and offset.normalized().dot(-owner.facing.normalized())>=cos(deg_to_rad(parameter(owner,"rear_arc_degrees",120)/2))
 
+func holy(unit: Node) -> bool:
+	return bool(DataRegistry.enemy(unit.unit_id).get("holy",false)) or "selen" in str(unit.unit_id) or "paladin" in str(unit.unit_id) or "exorcist" in str(unit.unit_id)
+
 func stealth_seconds(unit: Node) -> float:
 	return maxf(0,unit.new_skill_clock-float(unit.get_meta("promotion_stealth_since",unit.new_skill_clock)))
 
@@ -280,6 +307,33 @@ func path_point(path: Array, fraction: float) -> Vector2:
 	return path[-1]
 
 func tick(delta: float) -> void:
+	for i in range(reveal_zones.size()-1,-1,-1):
+		var zone: Dictionary=reveal_zones[i]
+		zone.remaining-=delta
+		if zone.remaining<=0: reveal_zones.remove_at(i); continue
+		for enemy in battle.root.enemy_units:
+			if enemy.is_alive() and enemy.position.distance_to(zone.point)<=zone.radius: enemy.set_meta("revealed_until",enemy.new_skill_clock+.25)
+	for i in range(burns.size()-1,-1,-1):
+		var burn: Dictionary=burns[i]
+		var victim: Node=burn.victim
+		if not is_instance_valid(victim) or not victim.is_alive(): burns.remove_at(i); continue
+		var elapsed: float=minf(delta,burn.remaining)
+		burn.remaining-=delta; burn.next-=elapsed
+		while burn.next<=.00001:
+			burn.next+=1
+			var stronger: bool=burns.any(func(other): return other.victim==victim and other.remaining>0 and other.damage>burn.damage)
+			var spec_dps: float=float(victim.get_meta("spec_burn_dps",0)) if victim.new_skill_clock<float(victim.get_meta("spec_burn_until",0)) else 0
+			if not stronger and float(burn.damage)>=spec_dps:
+				victim.incoming_source=burn.owner
+				victim.receive_magic_damage(int(burn.damage))
+			var eroded:=0
+			if victim.is_alive() and holy(victim):
+				for key in ["patch_plate_barrier","mori_barrier","duo_barrier"]:
+					var amount:=floori(int(victim.get(key))*parameter(burn.owner,"holy_shield_current_ratio_per_second",.08))
+					victim.set(key,int(victim.get(key))-amount); eroded+=amount
+			record(burn.owner,"soulflame_tick",{"damage":burn.damage,"shield_eroded":eroded})
+			if not victim.is_alive(): break
+		if burn.remaining<=0: burns.remove_at(i)
 	for i in range(rear_guards.size()-1,-1,-1):
 		rear_guards[i].remaining-=delta
 		if rear_guards[i].remaining<=0: rear_guards.remove_at(i)
