@@ -1,0 +1,21 @@
+{
+  "asset": "under_bed_shadow_shadow_assassin",
+  "kind": "bible",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/bible/attempt1.png",
+  "sha256": "4085b49132efd6d82d10939757e506ddccf5eac9375c8aa5d9be8037d847abe7",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-a1041189-4ce2-480d-a0d8-259c6288e32a.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.28866703804320176,
+  "native_alpha": true,
+  "failures": [],
+  "pass_all": true
+}

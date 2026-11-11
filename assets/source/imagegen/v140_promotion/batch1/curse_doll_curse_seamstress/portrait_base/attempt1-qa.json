@@ -1,0 +1,27 @@
+{
+  "asset": "curse_doll_curse_seamstress",
+  "kind": "portrait_base",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_curse_seamstress/portrait_base/attempt1.png",
+  "sha256": "94bc5580bcec2dea6e0b7200e8a2bd1fa6ea947dd9fd16d8558989f8f3dff8dc",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-507016c1-0ef2-4b5f-ab5b-e5b16d926023.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.18004395503765938,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/curse_doll_curse_seamstress/assembled/portrait_base-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 32628,
+    "after_resize": 3123
+  },
+  "pass_all": true
+}

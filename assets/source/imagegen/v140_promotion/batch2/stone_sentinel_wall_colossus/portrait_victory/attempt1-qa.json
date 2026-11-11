@@ -1,0 +1,27 @@
+{
+  "asset": "stone_sentinel_wall_colossus",
+  "kind": "portrait_victory",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/portrait_victory/attempt1.png",
+  "sha256": "ee54731a0d2e5e72a11886fc0d948dbd0a15622e3e50d62ef3ec31c632b06c09",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-611fe39f-b5b4-4932-9e91-a5e2f57ff500.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.24508367482429433,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/assembled/portrait_victory-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 36359,
+    "after_resize": 3155
+  },
+  "pass_all": true
+}

@@ -1,0 +1,27 @@
+{
+  "asset": "mole_digger_drill_foreman",
+  "kind": "portrait_victory",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/portrait_victory/attempt1.png",
+  "sha256": "7c2b877cdd43b5dc70444341a72b659809aab3e8f5971304c93e09a93bdbf05d",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-ddc6133f-7228-4ec4-9ff8-5220da517138.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.24490752399339658,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/assembled/portrait_victory-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 31628,
+    "after_resize": 2870
+  },
+  "pass_all": true
+}

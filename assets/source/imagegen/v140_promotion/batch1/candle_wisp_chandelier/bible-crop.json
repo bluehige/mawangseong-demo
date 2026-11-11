@@ -1,0 +1,10 @@
+{
+  "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/bible/attempt1.png",
+  "bbox": [
+    1448,
+    0,
+    2172,
+    608
+  ],
+  "operation": "exact right-third crop; group-safe, no repaint"
+}

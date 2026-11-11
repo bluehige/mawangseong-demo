@@ -1,0 +1,21 @@
+{
+  "asset": "mole_digger_drill_foreman",
+  "kind": "bible",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 2,
+  "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/bible/attempt2.png",
+  "sha256": "f3d0cd6304ad544b6b42ad4a2fd35c7b9cdc1f04a3d0f8501a55e8fa0202da50",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-1a85bb24-1519-47ec-a46e-3bd113a08fca.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.487913092803435,
+  "native_alpha": true,
+  "failures": [],
+  "pass_all": true
+}

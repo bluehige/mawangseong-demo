@@ -1,0 +1,286 @@
+{
+  "asset": "glue_snail_castle_snail",
+  "kind": "row",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/SE/idle/attempt1.png",
+  "sha256": "93c8db0abe11b4786687349f192866f609e686ffef0b2c916f5c6c34d6e3ffe0",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-dc21675e-e00e-4f6f-9f6c-3d112814ee05.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 254,
+  "transparent_fraction": 0.48649880956014774,
+  "native_alpha": true,
+  "failures": [
+    "Human style rejection: WHITE STICKER OUTLINE surrounds whole castle, head and purple foot, unlike clean NE idle. Remove entire-unit aura and white perimeter edge, keep natural gray stone/bronze/purple paint. Only small teal crystal/lamp cores emit close light. Same full tall fortress, spiral shell, staff and body proportions, no shrinking promotion gear."
+  ],
+  "frames": [
+    {
+      "slot": "idle",
+      "frame": 0,
+      "cell": 0,
+      "height": 182,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 50.29892583603598,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.5494505494505495,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "idle",
+      "frame": 1,
+      "cell": 1,
+      "height": 182,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 49.98579333759414,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.5494505494505495,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "idle",
+      "frame": 2,
+      "cell": 2,
+      "height": 182,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 49.87101616748113,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.5494505494505495,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "idle",
+      "frame": 3,
+      "cell": 3,
+      "height": 181,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 49.81273059953613,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.5494505494505495,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": false,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "consistency": {
+    "silhouette_area": [
+      18605,
+      18577,
+      18601,
+      18165
+    ],
+    "area_spread_fraction": 0.023800508465408123,
+    "area_cv": 0.010072750018070516,
+    "mean_rgb": [
+      [
+        165.45739022987587,
+        130.77470320621688,
+        119.88550378876641
+      ],
+      [
+        165.85086286193203,
+        131.5367174421203,
+        121.68069840392748
+      ],
+      [
+        165.81212025291114,
+        130.87291808010957,
+        120.45272570111347
+      ],
+      [
+        164.64322164833084,
+        129.4806944701376,
+        118.6570104575267
+      ]
+    ],
+    "max_pairwise_mean_rgb_distance": 3.8507553232214304,
+    "body_centroids": [
+      [
+        121.50679924751411,
+        151.15554958344532
+      ],
+      [
+        120.55337244980352,
+        151.2448188620337
+      ],
+      [
+        122.46126552335896,
+        151.01440782753616
+      ],
+      [
+        121.80974401321222,
+        152.0840077071291
+      ]
+    ],
+    "equipment_proxies": {
+      "castle": {
+        "frames": [
+          {
+            "pixels": 5447,
+            "centroid": [
+              120.83881035432348,
+              154.0539746649532
+            ]
+          },
+          {
+            "pixels": 5552,
+            "centroid": [
+              119.1367074927954,
+              155.53188040345822
+            ]
+          },
+          {
+            "pixels": 5428,
+            "centroid": [
+              121.57627118644068,
+              152.95744288872513
+            ]
+          },
+          {
+            "pixels": 5513,
+            "centroid": [
+              121.05496100126973,
+              154.1924541991656
+            ]
+          }
+        ],
+        "presence_proxy": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "presence_fraction": 1.0,
+        "min_to_median_area_ratio": 0.9905109489051095,
+        "max_centroid_shift_px": 3.5467167257362564
+      }
+    },
+    "glow_bright_color_pixels": [
+      3445,
+      3444,
+      3542,
+      3439
+    ],
+    "limits": {
+      "area_spread": 0.18,
+      "mean_rgb_delta": 22,
+      "equipment_centroid_px": 10
+    },
+    "limitations": "Equipment is COLOR+REGION proxy, not semantic detection. Presence/occlusion and skill brighter-glow require human contact-sheet confirmation. Death silhouette/position changes are intentional and reported, not forced equal.",
+    "failures": [],
+    "pass_all": true
+  },
+  "transforms": [
+    {
+      "source_bbox": [
+        114,
+        152,
+        466,
+        563
+      ],
+      "scale": 0.47643979057591623,
+      "destination": [
+        44,
+        43
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        659,
+        151,
+        1012,
+        563
+      ],
+      "scale": 0.47643979057591623,
+      "destination": [
+        44,
+        43
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1200,
+        152,
+        1549,
+        564
+      ],
+      "scale": 0.47643979057591623,
+      "destination": [
+        45,
+        43
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1744,
+        154,
+        2093,
+        562
+      ],
+      "scale": 0.47643979057591623,
+      "destination": [
+        45,
+        45
+      ],
+      "body_foot232": true
+    }
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 356003,
+    "after_resize": 2321
+  },
+  "visible_islands": 6,
+  "island_owner_conflicts": 0,
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "particle_ownership": "whole connected visible islands: contained body seed owns entire fringe; seedless particles require unique nearest-body owner; touching bodies rejected; max distance30% source bay; bbox within own bay plus15% angled-equipment allowance",
+  "pass_all": false,
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/assembled/rows/SE/idle/attempt1.png",
+  "human_review_rejection": "Human style rejection: WHITE STICKER OUTLINE surrounds whole castle, head and purple foot, unlike clean NE idle. Remove entire-unit aura and white perimeter edge, keep natural gray stone/bronze/purple paint. Only small teal crystal/lamp cores emit close light. Same full tall fortress, spiral shell, staff and body proportions, no shrinking promotion gear."
+}

@@ -1,0 +1,21 @@
+{
+  "asset": "stone_sentinel_wall_colossus",
+  "kind": "bible",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/bible/attempt1.png",
+  "sha256": "01ca422117b2b9675be3e2e8064bfc1e50a0daa51e8b577b5770cf7e6913b006",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-1334f4c8-30f8-4ce8-b3e1-6508a61ba9b1.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.2643730350111413,
+  "native_alpha": true,
+  "failures": [],
+  "pass_all": true
+}

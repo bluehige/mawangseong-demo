@@ -1,0 +1,392 @@
+{
+  "asset": "candle_wisp_blue_soulflame",
+  "kind": "row",
+  "direction": "NE",
+  "slot": "skill",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/NE/skill/attempt1.png",
+  "sha256": "794b98005897b41b2607463cfc867ce0d7d9a0ed50a4fc5b0ea8d2fe8c726c94",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-337fb4d8-dded-4c68-aa14-739d2bbf41a0.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.7743003622193054,
+  "native_alpha": true,
+  "failures": [
+    "Human combat review: NE skill mirrors the lantern spear to SCREEN-RIGHT, while approved NE idle and NE bible require SCREEN-LEFT. Regenerate spear SCREEN-LEFT in all six frames, same anatomical hand and true rear camera. Existing lantern apertures/flames brighten only locally F3/F4; keep wax/iron body colors constant."
+  ],
+  "frames": [
+    {
+      "slot": "skill",
+      "frame": 0,
+      "cell": 0,
+      "height": 181,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 39.59226908338921,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.5494505494505495,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "skill",
+      "frame": 1,
+      "cell": 1,
+      "height": 181,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 39.633727113397086,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.5494505494505495,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "skill",
+      "frame": 2,
+      "cell": 2,
+      "height": 181,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 40.14850115046874,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.5494505494505495,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "skill",
+      "frame": 3,
+      "cell": 3,
+      "height": 182,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 42.030823186543486,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.5494505494505495,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "skill",
+      "frame": 4,
+      "cell": 4,
+      "height": 181,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 39.54806968927016,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.5494505494505495,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "skill",
+      "frame": 5,
+      "cell": 5,
+      "height": 181,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 39.488195208965706,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.5494505494505495,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": false,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "consistency": {
+    "silhouette_area": [
+      15444,
+      15513,
+      15879,
+      16199,
+      15388,
+      15395
+    ],
+    "area_spread_fraction": 0.05186637958600695,
+    "area_cv": 0.019320542817229003,
+    "mean_rgb": [
+      [
+        148.28379219016875,
+        137.4295715602355,
+        168.48164546623772
+      ],
+      [
+        147.55346308735255,
+        137.48231281175296,
+        168.95887486679018
+      ],
+      [
+        153.77584621800202,
+        145.25274106950968,
+        175.6009606554189
+      ],
+      [
+        159.6367693799793,
+        152.9379469770356,
+        181.09628068340447
+      ],
+      [
+        147.593993941492,
+        137.047980890406,
+        168.72394491509777
+      ],
+      [
+        146.83448372800314,
+        136.5433596392424,
+        167.7670010060806
+      ]
+    ],
+    "max_pairwise_mean_rgb_distance": 24.705276938493203,
+    "body_centroids": [
+      [
+        130.31449106449105,
+        154.25977725977725
+      ],
+      [
+        131.39805324566493,
+        154.1512924643847
+      ],
+      [
+        129.71245040619687,
+        153.1336356193715
+      ],
+      [
+        128.18031977282547,
+        151.7914686091734
+      ],
+      [
+        130.06303613205094,
+        154.496425786327
+      ],
+      [
+        129.93069178304646,
+        154.53543358233193
+      ]
+    ],
+    "equipment_proxies": {
+      "iron_armor": {
+        "frames": [
+          {
+            "pixels": 7722,
+            "centroid": [
+              134.14516964516966,
+              159.82582232582232
+            ]
+          },
+          {
+            "pixels": 7765,
+            "centroid": [
+              135.89787508048937,
+              159.82485511912427
+            ]
+          },
+          {
+            "pixels": 7683,
+            "centroid": [
+              131.9960952752831,
+              161.19302355850579
+            ]
+          },
+          {
+            "pixels": 7445,
+            "centroid": [
+              130.08327736736064,
+              162.6173270651444
+            ]
+          },
+          {
+            "pixels": 7585,
+            "centroid": [
+              134.30362557679632,
+              160.40975609756097
+            ]
+          },
+          {
+            "pixels": 7616,
+            "centroid": [
+              134.296743697479,
+              160.33508403361344
+            ]
+          }
+        ],
+        "presence_proxy": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "presence_fraction": 1.0,
+        "min_to_median_area_ratio": 0.9732662265507549,
+        "max_centroid_shift_px": 6.450383409909161
+      }
+    },
+    "glow_bright_color_pixels": [
+      2703,
+      2749,
+      3107,
+      3205,
+      2683,
+      2714
+    ],
+    "limits": {
+      "area_spread": 0.7,
+      "mean_rgb_delta": 55,
+      "equipment_centroid_px": null
+    },
+    "limitations": "Equipment is COLOR+REGION proxy, not semantic detection. Presence/occlusion and skill brighter-glow require human contact-sheet confirmation. Death silhouette/position changes are intentional and reported, not forced equal.",
+    "failures": [],
+    "pass_all": true
+  },
+  "transforms": [
+    {
+      "source_bbox": [
+        89,
+        227,
+        307,
+        520
+      ],
+      "scale": 0.621160409556314,
+      "destination": [
+        60,
+        50
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        439,
+        228,
+        658,
+        520
+      ],
+      "scale": 0.621160409556314,
+      "destination": [
+        60,
+        51
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        792,
+        228,
+        1017,
+        520
+      ],
+      "scale": 0.621160409556314,
+      "destination": [
+        58,
+        51
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1144,
+        226,
+        1371,
+        520
+      ],
+      "scale": 0.621160409556314,
+      "destination": [
+        57,
+        49
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1494,
+        228,
+        1712,
+        520
+      ],
+      "scale": 0.621160409556314,
+      "destination": [
+        60,
+        51
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1846,
+        228,
+        2064,
+        520
+      ],
+      "scale": 0.621160409556314,
+      "destination": [
+        60,
+        51
+      ],
+      "body_foot232": true
+    }
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 95437,
+    "after_resize": 5696
+  },
+  "visible_islands": 66,
+  "island_owner_conflicts": 0,
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "particle_ownership": "whole connected visible islands: contained body seed owns entire fringe; seedless particles require unique nearest-body owner; touching bodies rejected; max distance30% source bay; bbox within own bay plus15% angled-equipment allowance",
+  "pass_all": false,
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/assembled/rows/NE/skill/attempt1.png",
+  "human_review_rejection": "Human combat review: NE skill mirrors the lantern spear to SCREEN-RIGHT, while approved NE idle and NE bible require SCREEN-LEFT. Regenerate spear SCREEN-LEFT in all six frames, same anatomical hand and true rear camera. Existing lantern apertures/flames brighten only locally F3/F4; keep wax/iron body colors constant."
+}

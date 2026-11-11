@@ -1,0 +1,21 @@
+{
+  "asset": "candle_wisp_chandelier",
+  "kind": "bible",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/bible/attempt1.png",
+  "sha256": "1d24458e757da5ccd15fd363e1643ee5be3aab30c91ca02fa6c1e143eb8feb7d",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-231045a5-b4d3-4be2-ae9a-965a86df5207.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.11785418129279733,
+  "native_alpha": true,
+  "failures": [],
+  "pass_all": true
+}

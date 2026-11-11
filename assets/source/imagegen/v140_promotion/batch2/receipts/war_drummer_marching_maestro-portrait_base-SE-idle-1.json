@@ -1,0 +1,20 @@
+{
+  "job": {
+    "asset": "war_drummer_marching_maestro",
+    "kind": "portrait_base",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "destination": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch2\\war_drummer_marching_maestro\\portrait_base\\attempt1.png",
+    "prompt": "Use case: stylized-concept. ONE square native transparent UI PORTRAIT. Reference1 production bible identity,reference2 existing promotion atlas framing only,reference3 approved bold concept. APPROVED BOLD TIER2 DESIGN: A cheerful skeleton-goblin MARCHING BANDMASTER wearing a towering feathered red shako over red headwrap, crisp red-and-ivory uniform with gold tassels, several sizable brass drums in a ONE-MAN-BAND rack on the back, large baton drumsticks, compact glowing golden music notes. Proud marching SE stance, tall vertical silhouette, friendly original skull face. COLOR DIRECTION: NAVY/IVORY uniform and shako, original red headwrap only small; brass restricted to drums/trim. No broad red cape or coat. Fixed production simplification: one tall shako plume,2 back drums and1 front snare,2 short baton sticks,2 close music notes. 0147 remake clean soft-painted modeled2D chibi, warm cute noble tone, restrained saturation, upper-left key light, cool ambient. NO white sticker outline or glowing perimeter around the entire unit. Natural material highlights are allowed, magic light only at existing local points. Centered FRONT3/4 BUST, same head scale and crop as existing promotion portraits; calm expert confidence. Show face(s) and signature major promoted equipment/glow. For party show the compact squad faces; for vehicle/bear show rider and signature front. Bottom torso naturally cropped, transparent margin at top/sides. No full-body feet, frame, text, background, scenery, shadows or checkerboard. Final512x512. TIGHT UI CROP OVERRIDE: group heads and signature headgear occupy most of the square, shoulders fill the lower area. NOT a miniature full-body sprite or character sheet. Lower torso, vehicle wheels, legs and bear feet MUST be outside the crop. For a vehicle party, show captain/companion HEADS and upper cart rim only. Face readability takes priority over fitting an entire flag, tool or vehicle.  BATCH2 COLOR LOCK: NAVY/IVORY uniform and shako, original red headwrap only small; brass restricted to drums/trim. No broad red cape or coat.. Preserve all bold large equipment from approved concept. No whole-unit white sticker border, ground shadow or outer haze; actual native alpha0 outside opaque materials. Local glow only on existing small emitters.  Keep the original cute stylized skull-goblin face and red headwrap/scarf accent, not a realistic human skeleton or fleshy human head; no scary teeth detail. ",
+    "referenced_image_paths": [
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch2\\war_drummer_marching_maestro\\bible\\attempt1.png",
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch2\\portrait-reference.png",
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\concept3\\war_drummer_marching_maestro\\attempt1.png"
+    ],
+    "job_path": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch2\\jobs\\war_drummer_marching_maestro-portrait_base-SE-idle-1.json"
+  },
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-faf9dac8-13d7-49cb-9b70-9dc926732676.png",
+  "status": "RECORDED",
+  "source_sha256": "fa7fccb12600a0b91205829e5dcc5148207500383b24f078c3cdfdb98f1d7bea"
+}

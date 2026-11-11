@@ -1,0 +1,886 @@
+{
+  "selected_rows": [
+    {
+      "direction": "SE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/SE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            100,
+            238,
+            448,
+            505
+          ],
+          "scale": 0.664756446991404,
+          "destination": [
+            12,
+            55
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            645,
+            238,
+            993,
+            505
+          ],
+          "scale": 0.664756446991404,
+          "destination": [
+            12,
+            55
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1187,
+            239,
+            1536,
+            505
+          ],
+          "scale": 0.664756446991404,
+          "destination": [
+            12,
+            55
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1729,
+            239,
+            2078,
+            506
+          ],
+          "scale": 0.664756446991404,
+          "destination": [
+            12,
+            56
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/SE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            58,
+            285,
+            335,
+            505
+          ],
+          "scale": 0.8310502283105022,
+          "destination": [
+            13,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            418,
+            286,
+            691,
+            506
+          ],
+          "scale": 0.8310502283105022,
+          "destination": [
+            14,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            775,
+            287,
+            1047,
+            505
+          ],
+          "scale": 0.8310502283105022,
+          "destination": [
+            15,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1130,
+            287,
+            1402,
+            506
+          ],
+          "scale": 0.8310502283105022,
+          "destination": [
+            15,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1483,
+            288,
+            1753,
+            506
+          ],
+          "scale": 0.8310502283105022,
+          "destination": [
+            16,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1837,
+            288,
+            2109,
+            506
+          ],
+          "scale": 0.8310502283105022,
+          "destination": [
+            15,
+            52
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/SE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            70,
+            289,
+            329,
+            483
+          ],
+          "scale": 0.8656716417910447,
+          "destination": [
+            16,
+            65
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            423,
+            290,
+            689,
+            485
+          ],
+          "scale": 0.8656716417910447,
+          "destination": [
+            13,
+            65
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            782,
+            297,
+            1050,
+            484
+          ],
+          "scale": 0.8656716417910447,
+          "destination": [
+            12,
+            71
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1142,
+            292,
+            1396,
+            484
+          ],
+          "scale": 0.8656716417910447,
+          "destination": [
+            18,
+            67
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1488,
+            292,
+            1749,
+            484
+          ],
+          "scale": 0.8656716417910447,
+          "destination": [
+            15,
+            67
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1841,
+            291,
+            2102,
+            483
+          ],
+          "scale": 0.8656716417910447,
+          "destination": [
+            15,
+            67
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/SE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            99,
+            306,
+            354,
+            497
+          ],
+          "scale": 0.8498168498168498,
+          "destination": [
+            19,
+            71
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            441,
+            306,
+            694,
+            496
+          ],
+          "scale": 0.8498168498168498,
+          "destination": [
+            20,
+            72
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            780,
+            296,
+            1052,
+            497
+          ],
+          "scale": 0.8498168498168498,
+          "destination": [
+            12,
+            63
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1125,
+            299,
+            1398,
+            497
+          ],
+          "scale": 0.8498168498168498,
+          "destination": [
+            12,
+            65
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1479,
+            304,
+            1740,
+            497
+          ],
+          "scale": 0.8498168498168498,
+          "destination": [
+            17,
+            70
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1841,
+            305,
+            2093,
+            497
+          ],
+          "scale": 0.8498168498168498,
+          "destination": [
+            21,
+            70
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/SE/hit/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            377,
+            237,
+            784,
+            536
+          ],
+          "scale": 0.5700245700245701,
+          "destination": [
+            12,
+            64
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1382,
+            260,
+            1769,
+            536
+          ],
+          "scale": 0.5700245700245701,
+          "destination": [
+            17,
+            76
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/SE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            110,
+            231,
+            436,
+            500
+          ],
+          "scale": 0.6338797814207651,
+          "destination": [
+            24,
+            61
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            646,
+            238,
+            995,
+            500
+          ],
+          "scale": 0.6338797814207651,
+          "destination": [
+            17,
+            67
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1180,
+            249,
+            1541,
+            501
+          ],
+          "scale": 0.6338797814207651,
+          "destination": [
+            13,
+            73
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1705,
+            273,
+            2071,
+            505
+          ],
+          "scale": 0.6338797814207651,
+          "destination": [
+            12,
+            88
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/NE/idle/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            100,
+            264,
+            463,
+            533
+          ],
+          "scale": 0.6356164383561644,
+          "destination": [
+            12,
+            63
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            639,
+            259,
+            999,
+            531
+          ],
+          "scale": 0.6356164383561644,
+          "destination": [
+            13,
+            62
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1178,
+            261,
+            1543,
+            532
+          ],
+          "scale": 0.6356164383561644,
+          "destination": [
+            12,
+            62
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1721,
+            264,
+            2078,
+            531
+          ],
+          "scale": 0.6356164383561644,
+          "destination": [
+            14,
+            65
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/NE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            92,
+            292,
+            362,
+            501
+          ],
+          "scale": 0.8592592592592593,
+          "destination": [
+            12,
+            53
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            444,
+            292,
+            706,
+            502
+          ],
+          "scale": 0.8592592592592593,
+          "destination": [
+            15,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            787,
+            292,
+            1048,
+            504
+          ],
+          "scale": 0.8592592592592593,
+          "destination": [
+            16,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1126,
+            292,
+            1385,
+            503
+          ],
+          "scale": 0.8592592592592593,
+          "destination": [
+            16,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1465,
+            294,
+            1728,
+            502
+          ],
+          "scale": 0.8592592592592593,
+          "destination": [
+            15,
+            53
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1806,
+            294,
+            2065,
+            501
+          ],
+          "scale": 0.8592592592592593,
+          "destination": [
+            16,
+            54
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/NE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            63,
+            332,
+            323,
+            522
+          ],
+          "scale": 0.7891156462585034,
+          "destination": [
+            25,
+            83
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            420,
+            320,
+            694,
+            522
+          ],
+          "scale": 0.7891156462585034,
+          "destination": [
+            20,
+            74
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            781,
+            326,
+            1075,
+            523
+          ],
+          "scale": 0.7891156462585034,
+          "destination": [
+            12,
+            79
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1131,
+            327,
+            1400,
+            522
+          ],
+          "scale": 0.7891156462585034,
+          "destination": [
+            22,
+            80
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1495,
+            332,
+            1755,
+            523
+          ],
+          "scale": 0.7891156462585034,
+          "destination": [
+            25,
+            83
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1852,
+            331,
+            2111,
+            522
+          ],
+          "scale": 0.7891156462585034,
+          "destination": [
+            26,
+            83
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/NE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            61,
+            314,
+            330,
+            541
+          ],
+          "scale": 0.7483870967741936,
+          "destination": [
+            27,
+            62
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            419,
+            314,
+            689,
+            542
+          ],
+          "scale": 0.7483870967741936,
+          "destination": [
+            27,
+            62
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            771,
+            310,
+            1062,
+            542
+          ],
+          "scale": 0.7483870967741936,
+          "destination": [
+            19,
+            59
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1119,
+            306,
+            1429,
+            542
+          ],
+          "scale": 0.7483870967741936,
+          "destination": [
+            12,
+            56
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1490,
+            314,
+            1757,
+            542
+          ],
+          "scale": 0.7483870967741936,
+          "destination": [
+            28,
+            62
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1845,
+            314,
+            2111,
+            541
+          ],
+          "scale": 0.7483870967741936,
+          "destination": [
+            28,
+            62
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/NE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            319,
+            241,
+            748,
+            551
+          ],
+          "scale": 0.5407925407925408,
+          "destination": [
+            12,
+            64
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1393,
+            298,
+            1814,
+            551
+          ],
+          "scale": 0.5407925407925408,
+          "destination": [
+            14,
+            95
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/NE/death/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            129,
+            271,
+            452,
+            530
+          ],
+          "scale": 0.6391184573002755,
+          "destination": [
+            25,
+            66
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            637,
+            275,
+            1000,
+            531
+          ],
+          "scale": 0.6391184573002755,
+          "destination": [
+            12,
+            69
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1162,
+            297,
+            1523,
+            532
+          ],
+          "scale": 0.6391184573002755,
+          "destination": [
+            12,
+            83
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1690,
+            323,
+            2052,
+            536
+          ],
+          "scale": 0.6391184573002755,
+          "destination": [
+            12,
+            99
+          ],
+          "body_foot232": true
+        }
+      ]
+    }
+  ],
+  "simplifications": "one spiral jewel shell,antenna lamps2,short contained slime ribbon3 colors",
+  "algorithm": "0183d whole-island-owner-v2; bay-group seeds for party/vehicle, same thresholds and common-row scale"
+}

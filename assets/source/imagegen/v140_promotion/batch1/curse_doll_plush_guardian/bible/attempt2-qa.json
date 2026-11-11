@@ -1,0 +1,21 @@
+{
+  "asset": "curse_doll_plush_guardian",
+  "kind": "bible",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 2,
+  "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_plush_guardian/bible/attempt2.png",
+  "sha256": "faeef15298c3403a255a44f2731ddeff62a30dbca8a68f79d9e3133a1b2fbf25",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-bc56f826-8ea4-45f4-9ab3-68fe48f1d701.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.24901114638340302,
+  "native_alpha": true,
+  "failures": [],
+  "pass_all": true
+}

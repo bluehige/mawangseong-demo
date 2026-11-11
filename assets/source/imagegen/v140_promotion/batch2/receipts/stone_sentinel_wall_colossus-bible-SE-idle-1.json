@@ -1,0 +1,18 @@
+{
+  "job": {
+    "asset": "stone_sentinel_wall_colossus",
+    "kind": "bible",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "destination": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch2\\stone_sentinel_wall_colossus\\bible\\attempt1.png",
+    "prompt": "Use case: stylized-concept. ONE transparent RGBA CHARACTER BIBLE. Reference is approved concept, preserve its drastic promoted shape and all large equipment, never revert to base. APPROVED BOLD TIER2 DESIGN: A towering charcoal BASALT CASTLE-TOWER GOLEM with crenellated crown, huge battlement shoulder armor, squared castle-tower torso, bright AMBER crystal chest core and trailing deep green vines. Small original gargoyle horns and warm amber eyes remain. Tall architectural vertical silhouette, heroic rooted stance, silver-gray stone and amber glow. COLOR DIRECTION: Charcoal/silver stone, deep moss green vines, one local amber core; no gold armor. Fixed production simplification: one crenellated crown,2 battlement shoulders,one square tower torso,one amber core,one large battlement lantern staff,2 broad vine strands. 0147 remake clean soft-painted modeled2D chibi, warm cute noble tone, restrained saturation, upper-left key light, cool ambient. NO white sticker outline or glowing perimeter around the entire unit. Natural material highlights are allowed, magic light only at existing local points. EXACTLY THREE separated full-body equal-scale views in equal thirds: FRONT, SE FRONT3/4 toward bottomRIGHT, NE BACK3/4 toward upperRIGHT. REAR view must show back of helmet/hood/cape/vehicle, not second front face. Each party/vehicle is ONE complete unit per third. Below views:7 color swatches ['747D79', '5D7F61', 'CFA65C', 'B9C0B5', '4C5C58', '8D8070', '303D3F'] and concise English feature list, SIZE LARGE. Transparent margins, no background panel/paper/ground/shadow/checkerboard. All major shapes and local glow visible. Keep each entire view within central70% of its third. BATCH2 COLOR LOCK: Charcoal/silver stone, deep moss green vines, one local amber core; no gold armor.. Preserve all bold large equipment from approved concept. No whole-unit white sticker border, ground shadow or outer haze; actual native alpha0 outside opaque materials. Local glow only on existing small emitters.  Keep carved friendly stone face and small horns, never human skin, flesh or hair. Portrait emotion uses carved brows/eyes, head tilt and core intensity. ",
+    "referenced_image_paths": [
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\concept3\\stone_sentinel_wall_colossus\\attempt1.png"
+    ],
+    "job_path": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch2\\jobs\\stone_sentinel_wall_colossus-bible-SE-idle-1.json"
+  },
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-1334f4c8-30f8-4ce8-b3e1-6508a61ba9b1.png",
+  "status": "RECORDED",
+  "source_sha256": "01ca422117b2b9675be3e2e8064bfc1e50a0daa51e8b577b5770cf7e6913b006"
+}

@@ -1,0 +1,46 @@
+{
+  "spore_healer_rescue_lantern": {
+    "title": "야간 구조대장 모리",
+    "rows": 12,
+    "frames": 56,
+    "generation_calls": 20,
+    "idle_move_area_spread_max_percent": 6.545738121735457,
+    "idle_move_area_cv_max_percent": 2.640217691046796,
+    "idle_move_mean_rgb_delta_max": 5.381642867803122,
+    "idle_move_equipment_centroid_shift_max_px": 9.754375640476612,
+    "all_actions_mean_rgb_delta_max": 28.064932176770476
+  },
+  "spore_healer_shelter_cap": {
+    "title": "버섯 성소 모리",
+    "rows": 12,
+    "frames": 56,
+    "generation_calls": 24,
+    "idle_move_area_spread_max_percent": 3.4395767278866827,
+    "idle_move_area_cv_max_percent": 1.2727916651448106,
+    "idle_move_mean_rgb_delta_max": 3.2435324290662044,
+    "idle_move_equipment_centroid_shift_max_px": 5.073616450046548,
+    "all_actions_mean_rgb_delta_max": 36.76043659259439
+  },
+  "bridge_troll_queue_plank": {
+    "title": "관문지기 벙벙",
+    "rows": 12,
+    "frames": 56,
+    "generation_calls": 20,
+    "idle_move_area_spread_max_percent": 4.706219664543611,
+    "idle_move_area_cv_max_percent": 1.6868667315967794,
+    "idle_move_mean_rgb_delta_max": 5.5379405919667315,
+    "idle_move_equipment_centroid_shift_max_px": 9.35240020478446,
+    "all_actions_mean_rgb_delta_max": 22.447604474902988
+  },
+  "bridge_troll_shelter_plank": {
+    "title": "수호 석상 벙벙",
+    "rows": 12,
+    "frames": 56,
+    "generation_calls": 23,
+    "idle_move_area_spread_max_percent": 4.660823036575492,
+    "idle_move_area_cv_max_percent": 1.5427666831490616,
+    "idle_move_mean_rgb_delta_max": 5.4848102652411885,
+    "idle_move_equipment_centroid_shift_max_px": 9.919462303141863,
+    "all_actions_mean_rgb_delta_max": 16.609194239771217
+  }
+}

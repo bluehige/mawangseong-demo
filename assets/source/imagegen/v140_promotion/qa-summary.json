@@ -1,0 +1,598 @@
+{
+  "status": "success",
+  "attempts": [
+    {
+      "asset": "spore_healer_rescue_lantern",
+      "direction": "SE",
+      "slot": "idle",
+      "attempt": "attempt1",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "spore_healer_rescue_lantern",
+      "direction": "SE",
+      "slot": "move",
+      "attempt": "attempt1",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "spore_healer_rescue_lantern",
+      "direction": "SE",
+      "slot": "attack",
+      "attempt": "attempt1",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "spore_healer_rescue_lantern",
+      "direction": "SE",
+      "slot": "skill",
+      "attempt": "attempt1",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "spore_healer_rescue_lantern",
+      "direction": "SE",
+      "slot": "hit",
+      "attempt": "attempt1",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "spore_healer_rescue_lantern",
+      "direction": "SE",
+      "slot": "death",
+      "attempt": "attempt1",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "spore_healer_rescue_lantern",
+      "direction": "NE",
+      "slot": "idle",
+      "attempt": "attempt1",
+      "pass_all": false,
+      "failures": [
+        "Visual QA: front-facing frame(s) in required NE rear-view row"
+      ]
+    },
+    {
+      "asset": "spore_healer_rescue_lantern",
+      "direction": "NE",
+      "slot": "idle",
+      "attempt": "attempt2",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "spore_healer_rescue_lantern",
+      "direction": "NE",
+      "slot": "move",
+      "attempt": "attempt1",
+      "pass_all": false,
+      "failures": [
+        "Visual QA: front-facing frame(s) in required NE rear-view row"
+      ]
+    },
+    {
+      "asset": "spore_healer_rescue_lantern",
+      "direction": "NE",
+      "slot": "move",
+      "attempt": "attempt2",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "spore_healer_rescue_lantern",
+      "direction": "NE",
+      "slot": "attack",
+      "attempt": "attempt1",
+      "pass_all": false,
+      "failures": [
+        "Visual QA: front-facing frame(s) in required NE rear-view row"
+      ]
+    },
+    {
+      "asset": "spore_healer_rescue_lantern",
+      "direction": "NE",
+      "slot": "attack",
+      "attempt": "attempt2",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "spore_healer_rescue_lantern",
+      "direction": "NE",
+      "slot": "skill",
+      "attempt": "attempt1",
+      "pass_all": false,
+      "failures": [
+        "Visual QA: front-facing frame(s) in required NE rear-view row"
+      ]
+    },
+    {
+      "asset": "spore_healer_rescue_lantern",
+      "direction": "NE",
+      "slot": "skill",
+      "attempt": "attempt2",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "spore_healer_rescue_lantern",
+      "direction": "NE",
+      "slot": "hit",
+      "attempt": "attempt1",
+      "pass_all": false,
+      "failures": [
+        "Visual QA: front-facing frame(s) in required NE rear-view row"
+      ]
+    },
+    {
+      "asset": "spore_healer_rescue_lantern",
+      "direction": "NE",
+      "slot": "hit",
+      "attempt": "attempt2",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "spore_healer_rescue_lantern",
+      "direction": "NE",
+      "slot": "death",
+      "attempt": "attempt1",
+      "pass_all": false,
+      "failures": [
+        "Visual QA: front-facing frame(s) in required NE rear-view row"
+      ]
+    },
+    {
+      "asset": "spore_healer_rescue_lantern",
+      "direction": "NE",
+      "slot": "death",
+      "attempt": "attempt2",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "spore_healer_shelter_cap",
+      "direction": "SE",
+      "slot": "idle",
+      "attempt": "attempt1",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "spore_healer_shelter_cap",
+      "direction": "SE",
+      "slot": "move",
+      "attempt": "attempt1",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "spore_healer_shelter_cap",
+      "direction": "SE",
+      "slot": "attack",
+      "attempt": "attempt1",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "spore_healer_shelter_cap",
+      "direction": "SE",
+      "slot": "skill",
+      "attempt": "attempt1",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "spore_healer_shelter_cap",
+      "direction": "SE",
+      "slot": "hit",
+      "attempt": "attempt1",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "spore_healer_shelter_cap",
+      "direction": "SE",
+      "slot": "death",
+      "attempt": "attempt1",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "spore_healer_shelter_cap",
+      "direction": "NE",
+      "slot": "idle",
+      "attempt": "attempt1",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "spore_healer_shelter_cap",
+      "direction": "NE",
+      "slot": "move",
+      "attempt": "attempt1",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "spore_healer_shelter_cap",
+      "direction": "NE",
+      "slot": "attack",
+      "attempt": "attempt1",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "spore_healer_shelter_cap",
+      "direction": "NE",
+      "slot": "skill",
+      "attempt": "attempt1",
+      "pass_all": false,
+      "failures": [
+        "Visual QA: front-facing frame(s) in required NE rear-view row"
+      ]
+    },
+    {
+      "asset": "spore_healer_shelter_cap",
+      "direction": "NE",
+      "slot": "skill",
+      "attempt": "attempt2",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "spore_healer_shelter_cap",
+      "direction": "NE",
+      "slot": "hit",
+      "attempt": "attempt1",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "spore_healer_shelter_cap",
+      "direction": "NE",
+      "slot": "death",
+      "attempt": "attempt1",
+      "pass_all": false,
+      "failures": [
+        "Visual QA: front-facing frame(s) in required NE rear-view row"
+      ]
+    },
+    {
+      "asset": "spore_healer_shelter_cap",
+      "direction": "NE",
+      "slot": "death",
+      "attempt": "attempt2",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "bridge_troll_queue_plank",
+      "direction": "SE",
+      "slot": "idle",
+      "attempt": "attempt1",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "bridge_troll_queue_plank",
+      "direction": "SE",
+      "slot": "move",
+      "attempt": "attempt1",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "bridge_troll_queue_plank",
+      "direction": "SE",
+      "slot": "attack",
+      "attempt": "attempt1",
+      "pass_all": false,
+      "failures": [
+        "Detached visible component more than 20px from a body"
+      ]
+    },
+    {
+      "asset": "bridge_troll_queue_plank",
+      "direction": "SE",
+      "slot": "attack",
+      "attempt": "attempt2",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "bridge_troll_queue_plank",
+      "direction": "SE",
+      "slot": "skill",
+      "attempt": "attempt1",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "bridge_troll_queue_plank",
+      "direction": "SE",
+      "slot": "hit",
+      "attempt": "attempt1",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "bridge_troll_queue_plank",
+      "direction": "SE",
+      "slot": "death",
+      "attempt": "attempt1",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "bridge_troll_queue_plank",
+      "direction": "NE",
+      "slot": "idle",
+      "attempt": "attempt1",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "bridge_troll_queue_plank",
+      "direction": "NE",
+      "slot": "move",
+      "attempt": "attempt1",
+      "pass_all": false,
+      "failures": [
+        "Opaque or invalid native alpha"
+      ]
+    },
+    {
+      "asset": "bridge_troll_queue_plank",
+      "direction": "NE",
+      "slot": "move",
+      "attempt": "attempt2",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "bridge_troll_queue_plank",
+      "direction": "NE",
+      "slot": "attack",
+      "attempt": "attempt1",
+      "pass_all": false,
+      "failures": [
+        "Visual QA: front-facing frame(s) in required NE rear-view row"
+      ]
+    },
+    {
+      "asset": "bridge_troll_queue_plank",
+      "direction": "NE",
+      "slot": "attack",
+      "attempt": "attempt2",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "bridge_troll_queue_plank",
+      "direction": "NE",
+      "slot": "skill",
+      "attempt": "attempt1",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "bridge_troll_queue_plank",
+      "direction": "NE",
+      "slot": "hit",
+      "attempt": "attempt1",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "bridge_troll_queue_plank",
+      "direction": "NE",
+      "slot": "death",
+      "attempt": "attempt1",
+      "pass_all": false,
+      "failures": [
+        "Opaque or invalid native alpha"
+      ]
+    },
+    {
+      "asset": "bridge_troll_queue_plank",
+      "direction": "NE",
+      "slot": "death",
+      "attempt": "attempt2",
+      "pass_all": false,
+      "failures": [
+        "Visual QA: front-facing frame(s) in required NE rear-view row"
+      ]
+    },
+    {
+      "asset": "bridge_troll_queue_plank",
+      "direction": "NE",
+      "slot": "death",
+      "attempt": "attempt3",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "bridge_troll_shelter_plank",
+      "direction": "SE",
+      "slot": "idle",
+      "attempt": "attempt1",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "bridge_troll_shelter_plank",
+      "direction": "SE",
+      "slot": "move",
+      "attempt": "attempt1",
+      "pass_all": false,
+      "failures": [
+        "Opaque or invalid native alpha"
+      ]
+    },
+    {
+      "asset": "bridge_troll_shelter_plank",
+      "direction": "SE",
+      "slot": "move",
+      "attempt": "attempt2",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "bridge_troll_shelter_plank",
+      "direction": "SE",
+      "slot": "attack",
+      "attempt": "attempt1",
+      "pass_all": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "geometry/noise frame 4",
+        "geometry/noise frame 5"
+      ]
+    },
+    {
+      "asset": "bridge_troll_shelter_plank",
+      "direction": "SE",
+      "slot": "attack",
+      "attempt": "attempt2",
+      "pass_all": false,
+      "failures": [
+        "Opaque or invalid native alpha"
+      ]
+    },
+    {
+      "asset": "bridge_troll_shelter_plank",
+      "direction": "SE",
+      "slot": "attack",
+      "attempt": "attempt3",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "bridge_troll_shelter_plank",
+      "direction": "SE",
+      "slot": "skill",
+      "attempt": "attempt1",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "bridge_troll_shelter_plank",
+      "direction": "SE",
+      "slot": "hit",
+      "attempt": "attempt1",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "bridge_troll_shelter_plank",
+      "direction": "SE",
+      "slot": "death",
+      "attempt": "attempt1",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "bridge_troll_shelter_plank",
+      "direction": "NE",
+      "slot": "idle",
+      "attempt": "attempt1",
+      "pass_all": false,
+      "failures": [
+        "Visual QA: front-facing frame(s) in required NE rear-view row"
+      ]
+    },
+    {
+      "asset": "bridge_troll_shelter_plank",
+      "direction": "NE",
+      "slot": "idle",
+      "attempt": "attempt2",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "bridge_troll_shelter_plank",
+      "direction": "NE",
+      "slot": "move",
+      "attempt": "attempt1",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "bridge_troll_shelter_plank",
+      "direction": "NE",
+      "slot": "attack",
+      "attempt": "attempt1",
+      "pass_all": false,
+      "failures": [
+        "Visual QA: front-facing frame(s) in required NE rear-view row"
+      ]
+    },
+    {
+      "asset": "bridge_troll_shelter_plank",
+      "direction": "NE",
+      "slot": "attack",
+      "attempt": "attempt2",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "bridge_troll_shelter_plank",
+      "direction": "NE",
+      "slot": "skill",
+      "attempt": "attempt1",
+      "pass_all": false,
+      "failures": [
+        "Visual QA: front-facing frame(s) in required NE rear-view row"
+      ]
+    },
+    {
+      "asset": "bridge_troll_shelter_plank",
+      "direction": "NE",
+      "slot": "skill",
+      "attempt": "attempt2",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "bridge_troll_shelter_plank",
+      "direction": "NE",
+      "slot": "hit",
+      "attempt": "attempt1",
+      "pass_all": true,
+      "failures": []
+    },
+    {
+      "asset": "bridge_troll_shelter_plank",
+      "direction": "NE",
+      "slot": "death",
+      "attempt": "attempt1",
+      "pass_all": false,
+      "failures": [
+        "Visual QA: front-facing frame(s) in required NE rear-view row"
+      ]
+    },
+    {
+      "asset": "bridge_troll_shelter_plank",
+      "direction": "NE",
+      "slot": "death",
+      "attempt": "attempt2",
+      "pass_all": true,
+      "failures": []
+    }
+  ],
+  "missing": [],
+  "required_rows": 48,
+  "passed_rows": 48,
+  "generation_count": 84
+}

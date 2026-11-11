@@ -1,0 +1,23 @@
+{
+  "asset": "spore_healer_shelter_cap",
+  "kind": "row",
+  "direction": "NE",
+  "slot": "attack",
+  "attempt": 3,
+  "source": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/NE/attack/attempt3.png",
+  "sha256": "2c1b9c7a4429ce93811249f2cfc7842f96ccc2dff7dcebea451720a6419cd1b6",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-4f270682-2041-4cf6-948e-fd192826453f.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.535379974156263,
+  "native_alpha": true,
+  "failures": [
+    "Connected visible bodies touch across frames"
+  ],
+  "pass_all": false
+}

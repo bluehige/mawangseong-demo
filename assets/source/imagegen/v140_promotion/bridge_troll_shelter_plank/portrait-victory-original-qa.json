@@ -1,0 +1,20 @@
+{
+  "source": "assets/source/imagegen/v140_promotion/bridge_troll_shelter_plank/portrait-victory-original.png",
+  "sha256": "95cb359a333b9426dd588ae8ca9784c33570e9d3332fcd0131076add2a75690e",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.4026712605785887,
+  "native_alpha": true,
+  "pass_all": true,
+  "failures": [],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 51376,
+    "after_resize": 2197
+  },
+  "assembled": "assets/source/imagegen/v140_promotion/bridge_troll_shelter_plank/assembled/portrait-victory.png"
+}

@@ -1,0 +1,886 @@
+{
+  "selected_rows": [
+    {
+      "direction": "SE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/SE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            126,
+            212,
+            415,
+            524
+          ],
+          "scale": 0.6066666666666667,
+          "destination": [
+            40,
+            47
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            670,
+            210,
+            959,
+            525
+          ],
+          "scale": 0.6066666666666667,
+          "destination": [
+            40,
+            46
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1211,
+            214,
+            1499,
+            525
+          ],
+          "scale": 0.6066666666666667,
+          "destination": [
+            40,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1755,
+            213,
+            2043,
+            525
+          ],
+          "scale": 0.6066666666666667,
+          "destination": [
+            40,
+            48
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/SE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            85,
+            263,
+            337,
+            535
+          ],
+          "scale": 0.6973180076628352,
+          "destination": [
+            40,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            435,
+            266,
+            686,
+            533
+          ],
+          "scale": 0.6973180076628352,
+          "destination": [
+            40,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            779,
+            264,
+            1033,
+            532
+          ],
+          "scale": 0.6973180076628352,
+          "destination": [
+            39,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1129,
+            265,
+            1385,
+            529
+          ],
+          "scale": 0.6973180076628352,
+          "destination": [
+            38,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1479,
+            265,
+            1739,
+            531
+          ],
+          "scale": 0.6973180076628352,
+          "destination": [
+            37,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1839,
+            265,
+            2088,
+            533
+          ],
+          "scale": 0.6973180076628352,
+          "destination": [
+            41,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/SE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            92,
+            249,
+            308,
+            480
+          ],
+          "scale": 0.7982456140350878,
+          "destination": [
+            42,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            451,
+            249,
+            676,
+            480
+          ],
+          "scale": 0.7982456140350878,
+          "destination": [
+            38,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            795,
+            252,
+            1045,
+            479
+          ],
+          "scale": 0.7982456140350878,
+          "destination": [
+            28,
+            53
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1145,
+            250,
+            1376,
+            481
+          ],
+          "scale": 0.7982456140350878,
+          "destination": [
+            36,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1497,
+            248,
+            1723,
+            480
+          ],
+          "scale": 0.7982456140350878,
+          "destination": [
+            38,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1850,
+            248,
+            2071,
+            480
+          ],
+          "scale": 0.7982456140350878,
+          "destination": [
+            40,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/SE/skill/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            106,
+            239,
+            312,
+            466
+          ],
+          "scale": 0.8053097345132744,
+          "destination": [
+            45,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            459,
+            238,
+            664,
+            466
+          ],
+          "scale": 0.8053097345132744,
+          "destination": [
+            45,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            812,
+            239,
+            1021,
+            466
+          ],
+          "scale": 0.8053097345132744,
+          "destination": [
+            44,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1161,
+            238,
+            1372,
+            466
+          ],
+          "scale": 0.8053097345132744,
+          "destination": [
+            43,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1511,
+            238,
+            1716,
+            465
+          ],
+          "scale": 0.8053097345132744,
+          "destination": [
+            45,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1864,
+            239,
+            2070,
+            466
+          ],
+          "scale": 0.8053097345132744,
+          "destination": [
+            45,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/SE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            448,
+            215,
+            744,
+            548
+          ],
+          "scale": 0.5669781931464174,
+          "destination": [
+            44,
+            45
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1418,
+            274,
+            1718,
+            550
+          ],
+          "scale": 0.5669781931464174,
+          "destination": [
+            43,
+            77
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/SE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            138,
+            230,
+            416,
+            532
+          ],
+          "scale": 0.6127946127946128,
+          "destination": [
+            43,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            652,
+            249,
+            947,
+            533
+          ],
+          "scale": 0.6127946127946128,
+          "destination": [
+            37,
+            58
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1170,
+            282,
+            1496,
+            535
+          ],
+          "scale": 0.6127946127946128,
+          "destination": [
+            28,
+            78
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1696,
+            329,
+            2035,
+            538
+          ],
+          "scale": 0.6127946127946128,
+          "destination": [
+            24,
+            105
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/NE/idle/attempt3.png",
+      "attempt": 3,
+      "transforms": [
+        {
+          "source_bbox": [
+            119,
+            194,
+            419,
+            547
+          ],
+          "scale": 0.5185185185185185,
+          "destination": [
+            50,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            663,
+            194,
+            968,
+            546
+          ],
+          "scale": 0.5185185185185185,
+          "destination": [
+            49,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1203,
+            194,
+            1504,
+            546
+          ],
+          "scale": 0.5185185185185185,
+          "destination": [
+            50,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1747,
+            194,
+            2056,
+            546
+          ],
+          "scale": 0.5185185185185185,
+          "destination": [
+            48,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/NE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            107,
+            245,
+            317,
+            489
+          ],
+          "scale": 0.7583333333333333,
+          "destination": [
+            48,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            460,
+            245,
+            668,
+            490
+          ],
+          "scale": 0.7583333333333333,
+          "destination": [
+            49,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            809,
+            245,
+            1022,
+            488
+          ],
+          "scale": 0.7583333333333333,
+          "destination": [
+            47,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1161,
+            245,
+            1369,
+            489
+          ],
+          "scale": 0.7583333333333333,
+          "destination": [
+            49,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1511,
+            245,
+            1722,
+            490
+          ],
+          "scale": 0.7583333333333333,
+          "destination": [
+            48,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1865,
+            245,
+            2075,
+            490
+          ],
+          "scale": 0.7583333333333333,
+          "destination": [
+            48,
+            48
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/NE/attack/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            78,
+            244,
+            290,
+            490
+          ],
+          "scale": 0.7459016393442623,
+          "destination": [
+            49,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            439,
+            241,
+            655,
+            488
+          ],
+          "scale": 0.7459016393442623,
+          "destination": [
+            47,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            794,
+            233,
+            1014,
+            475
+          ],
+          "scale": 0.7459016393442623,
+          "destination": [
+            46,
+            53
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1154,
+            243,
+            1374,
+            487
+          ],
+          "scale": 0.7459016393442623,
+          "destination": [
+            46,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1520,
+            242,
+            1735,
+            488
+          ],
+          "scale": 0.7459016393442623,
+          "destination": [
+            48,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1884,
+            243,
+            2096,
+            489
+          ],
+          "scale": 0.7459016393442623,
+          "destination": [
+            49,
+            51
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/NE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            65,
+            224,
+            300,
+            514
+          ],
+          "scale": 0.6319444444444444,
+          "destination": [
+            53,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            428,
+            224,
+            664,
+            514
+          ],
+          "scale": 0.6319444444444444,
+          "destination": [
+            53,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            785,
+            223,
+            1031,
+            514
+          ],
+          "scale": 0.6319444444444444,
+          "destination": [
+            50,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1142,
+            221,
+            1399,
+            514
+          ],
+          "scale": 0.6319444444444444,
+          "destination": [
+            47,
+            47
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1514,
+            224,
+            1749,
+            514
+          ],
+          "scale": 0.6319444444444444,
+          "destination": [
+            53,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1876,
+            224,
+            2110,
+            514
+          ],
+          "scale": 0.6319444444444444,
+          "destination": [
+            54,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/NE/hit/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            430,
+            206,
+            744,
+            555
+          ],
+          "scale": 0.5244956772334294,
+          "destination": [
+            45,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1422,
+            239,
+            1748,
+            561
+          ],
+          "scale": 0.5244956772334294,
+          "destination": [
+            42,
+            64
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/NE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            133,
+            212,
+            411,
+            537
+          ],
+          "scale": 0.5634674922600619,
+          "destination": [
+            49,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            657,
+            243,
+            957,
+            539
+          ],
+          "scale": 0.5634674922600619,
+          "destination": [
+            43,
+            65
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1180,
+            275,
+            1496,
+            541
+          ],
+          "scale": 0.5634674922600619,
+          "destination": [
+            39,
+            82
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1703,
+            323,
+            2045,
+            543
+          ],
+          "scale": 0.5634674922600619,
+          "destination": [
+            31,
+            109
+          ],
+          "body_foot232": true
+        }
+      ]
+    }
+  ],
+  "simplifications": "four broad candle arms,one central flame,one short arch chain,3 gems",
+  "algorithm": "0183d whole-island-owner-v2; bay-group seeds for party/vehicle, same thresholds and common-row scale"
+}

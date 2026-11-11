@@ -1,0 +1,27 @@
+{
+  "asset": "river_frog_pond_king",
+  "kind": "portrait_base",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/portrait_base/attempt1.png",
+  "sha256": "823c535f788aaceb40abf5638b0f3eb7a6e20bf5ef8c3b3e61dae6485aa5081d",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-5d0daa34-1b5e-4c93-bebf-25c3e748ace0.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.29386410058784773,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/assembled/portrait_base-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 36496,
+    "after_resize": 3235
+  },
+  "pass_all": true
+}

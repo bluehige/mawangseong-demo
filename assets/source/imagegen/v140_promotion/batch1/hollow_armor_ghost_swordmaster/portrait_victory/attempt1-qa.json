@@ -1,0 +1,27 @@
+{
+  "asset": "hollow_armor_ghost_swordmaster",
+  "kind": "portrait_victory",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/portrait_victory/attempt1.png",
+  "sha256": "56dad1029c9b9e1aac1fee2670cbad1e69db3d6ca683804de68cce18f4df888a",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-a8caccee-3af2-40e2-af58-78bb42c6f195.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.2524076066634616,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/assembled/portrait_victory-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 19499,
+    "after_resize": 2692
+  },
+  "pass_all": true
+}

@@ -1,0 +1,183 @@
+{
+  "source": "assets\\source\\imagegen\\v140_promotion\\bridge_troll_shelter_plank\\SE\\idle\\attempt1.png",
+  "sha256": "e80a7c005897c33d245080c8c5f7d2d2520e57e5d628529f5559d267f75abb9f",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.6847871707212845,
+  "native_alpha": true,
+  "frames": [
+    {
+      "slot": "idle",
+      "frame": 0,
+      "cell": 0,
+      "height": 183,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 32.58073842943902,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.5434782608695652,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "idle",
+      "frame": 1,
+      "cell": 1,
+      "height": 183,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 32.47973676728311,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.5434782608695652,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "idle",
+      "frame": 2,
+      "cell": 2,
+      "height": 184,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 32.53334865472541,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.5434782608695652,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "idle",
+      "frame": 3,
+      "cell": 3,
+      "height": 183,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 32.417987209646355,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.5434782608695652,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": false,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "source_sha256": "e80a7c005897c33d245080c8c5f7d2d2520e57e5d628529f5559d267f75abb9f",
+  "source_size": [
+    2172,
+    724
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 65275,
+    "after_resize": 2163
+  },
+  "component_gutters": [
+    201.10196418732463,
+    199.81241202688085,
+    197.44872752185566,
+    197.44872752185566
+  ],
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "source_solid_micro_islands": [
+    1,
+    0,
+    1,
+    0
+  ],
+  "transforms": [
+    {
+      "source_bbox": [
+        113,
+        161,
+        465,
+        594
+      ],
+      "destination": [
+        53,
+        48
+      ],
+      "scale": 0.42494226327944573,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        657,
+        161,
+        1011,
+        594
+      ],
+      "destination": [
+        53,
+        48
+      ],
+      "scale": 0.42494226327944573,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        1202,
+        162,
+        1556,
+        594
+      ],
+      "destination": [
+        53,
+        48
+      ],
+      "scale": 0.42494226327944573,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        1744,
+        162,
+        2095,
+        594
+      ],
+      "destination": [
+        53,
+        48
+      ],
+      "scale": 0.42494226327944573,
+      "solid_foot": 232
+    }
+  ],
+  "palette_limit": 75,
+  "failures": [],
+  "pass_all": true,
+  "assembled": "assets/source/imagegen/v140_promotion/bridge_troll_shelter_plank/assembled/rows/SE/idle/attempt1.png"
+}

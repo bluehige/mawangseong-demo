@@ -1,0 +1,886 @@
+{
+  "selected_rows": [
+    {
+      "direction": "SE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_curse_seamstress/SE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            112,
+            224,
+            412,
+            571
+          ],
+          "scale": 0.52,
+          "destination": [
+            50,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            656,
+            220,
+            955,
+            571
+          ],
+          "scale": 0.52,
+          "destination": [
+            50,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1200,
+            225,
+            1498,
+            572
+          ],
+          "scale": 0.52,
+          "destination": [
+            50,
+            53
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1744,
+            225,
+            2042,
+            571
+          ],
+          "scale": 0.52,
+          "destination": [
+            50,
+            52
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_curse_seamstress/SE/move/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            67,
+            222,
+            320,
+            520
+          ],
+          "scale": 0.6127946127946128,
+          "destination": [
+            50,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            420,
+            223,
+            672,
+            522
+          ],
+          "scale": 0.6127946127946128,
+          "destination": [
+            51,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            766,
+            222,
+            1030,
+            519
+          ],
+          "scale": 0.6127946127946128,
+          "destination": [
+            47,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1128,
+            223,
+            1380,
+            520
+          ],
+          "scale": 0.6127946127946128,
+          "destination": [
+            51,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1470,
+            224,
+            1734,
+            518
+          ],
+          "scale": 0.6127946127946128,
+          "destination": [
+            47,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1832,
+            222,
+            2090,
+            518
+          ],
+          "scale": 0.6127946127946128,
+          "destination": [
+            49,
+            51
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_curse_seamstress/SE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            54,
+            239,
+            292,
+            513
+          ],
+          "scale": 0.6426592797783933,
+          "destination": [
+            51,
+            57
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            397,
+            249,
+            666,
+            512
+          ],
+          "scale": 0.6426592797783933,
+          "destination": [
+            41,
+            63
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            734,
+            259,
+            1095,
+            513
+          ],
+          "scale": 0.6426592797783933,
+          "destination": [
+            12,
+            70
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1166,
+            248,
+            1442,
+            513
+          ],
+          "scale": 0.6426592797783933,
+          "destination": [
+            39,
+            63
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1521,
+            240,
+            1762,
+            513
+          ],
+          "scale": 0.6426592797783933,
+          "destination": [
+            50,
+            58
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1874,
+            240,
+            2105,
+            513
+          ],
+          "scale": 0.6426592797783933,
+          "destination": [
+            54,
+            58
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_curse_seamstress/SE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            96,
+            225,
+            357,
+            539
+          ],
+          "scale": 0.5796178343949044,
+          "destination": [
+            52,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            445,
+            225,
+            706,
+            540
+          ],
+          "scale": 0.5796178343949044,
+          "destination": [
+            52,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            791,
+            225,
+            1051,
+            540
+          ],
+          "scale": 0.5796178343949044,
+          "destination": [
+            52,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1133,
+            225,
+            1403,
+            540
+          ],
+          "scale": 0.5796178343949044,
+          "destination": [
+            50,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1483,
+            225,
+            1741,
+            540
+          ],
+          "scale": 0.5796178343949044,
+          "destination": [
+            53,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1831,
+            224,
+            2087,
+            539
+          ],
+          "scale": 0.5796178343949044,
+          "destination": [
+            54,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_curse_seamstress/SE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            392,
+            192,
+            761,
+            615
+          ],
+          "scale": 0.4323040380047506,
+          "destination": [
+            48,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1376,
+            226,
+            1807,
+            615
+          ],
+          "scale": 0.4323040380047506,
+          "destination": [
+            35,
+            64
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_curse_seamstress/SE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            115,
+            239,
+            403,
+            566
+          ],
+          "scale": 0.5563549160671463,
+          "destination": [
+            48,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            614,
+            259,
+            930,
+            570
+          ],
+          "scale": 0.5563549160671463,
+          "destination": [
+            40,
+            60
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1126,
+            310,
+            1491,
+            569
+          ],
+          "scale": 0.5563549160671463,
+          "destination": [
+            26,
+            88
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1666,
+            381,
+            2083,
+            571
+          ],
+          "scale": 0.5563549160671463,
+          "destination": [
+            12,
+            127
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_curse_seamstress/NE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            139,
+            181,
+            477,
+            568
+          ],
+          "scale": 0.4702842377260982,
+          "destination": [
+            48,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            661,
+            179,
+            996,
+            568
+          ],
+          "scale": 0.4702842377260982,
+          "destination": [
+            49,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1178,
+            181,
+            1521,
+            568
+          ],
+          "scale": 0.4702842377260982,
+          "destination": [
+            47,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1693,
+            182,
+            2042,
+            568
+          ],
+          "scale": 0.4702842377260982,
+          "destination": [
+            46,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_curse_seamstress/NE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            87,
+            227,
+            343,
+            520
+          ],
+          "scale": 0.621160409556314,
+          "destination": [
+            48,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            439,
+            228,
+            698,
+            520
+          ],
+          "scale": 0.621160409556314,
+          "destination": [
+            47,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            798,
+            226,
+            1052,
+            520
+          ],
+          "scale": 0.621160409556314,
+          "destination": [
+            49,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1135,
+            226,
+            1397,
+            520
+          ],
+          "scale": 0.621160409556314,
+          "destination": [
+            46,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1494,
+            227,
+            1749,
+            520
+          ],
+          "scale": 0.621160409556314,
+          "destination": [
+            49,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1849,
+            226,
+            2106,
+            520
+          ],
+          "scale": 0.621160409556314,
+          "destination": [
+            48,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_curse_seamstress/NE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            91,
+            236,
+            299,
+            500
+          ],
+          "scale": 0.6920152091254753,
+          "destination": [
+            56,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            437,
+            239,
+            670,
+            500
+          ],
+          "scale": 0.6920152091254753,
+          "destination": [
+            47,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            795,
+            245,
+            1069,
+            500
+          ],
+          "scale": 0.6920152091254753,
+          "destination": [
+            33,
+            56
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1149,
+            240,
+            1389,
+            500
+          ],
+          "scale": 0.6920152091254753,
+          "destination": [
+            45,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1528,
+            239,
+            1746,
+            500
+          ],
+          "scale": 0.6920152091254753,
+          "destination": [
+            52,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1890,
+            240,
+            2093,
+            501
+          ],
+          "scale": 0.6920152091254753,
+          "destination": [
+            58,
+            52
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_curse_seamstress/NE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            72,
+            231,
+            315,
+            503
+          ],
+          "scale": 0.6715867158671587,
+          "destination": [
+            46,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            428,
+            231,
+            676,
+            503
+          ],
+          "scale": 0.6715867158671587,
+          "destination": [
+            44,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            777,
+            231,
+            1039,
+            503
+          ],
+          "scale": 0.6715867158671587,
+          "destination": [
+            40,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1134,
+            231,
+            1400,
+            503
+          ],
+          "scale": 0.6715867158671587,
+          "destination": [
+            38,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1521,
+            232,
+            1762,
+            503
+          ],
+          "scale": 0.6715867158671587,
+          "destination": [
+            47,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1883,
+            231,
+            2126,
+            503
+          ],
+          "scale": 0.6715867158671587,
+          "destination": [
+            46,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_curse_seamstress/NE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            351,
+            236,
+            794,
+            572
+          ],
+          "scale": 0.4727272727272727,
+          "destination": [
+            23,
+            73
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1427,
+            187,
+            1784,
+            574
+          ],
+          "scale": 0.4727272727272727,
+          "destination": [
+            43,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_curse_seamstress/NE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            154,
+            185,
+            461,
+            548
+          ],
+          "scale": 0.5041551246537396,
+          "destination": [
+            50,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            651,
+            228,
+            983,
+            549
+          ],
+          "scale": 0.5041551246537396,
+          "destination": [
+            44,
+            70
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1145,
+            286,
+            1497,
+            549
+          ],
+          "scale": 0.5041551246537396,
+          "destination": [
+            39,
+            100
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1628,
+            356,
+            2068,
+            551
+          ],
+          "scale": 0.5041551246537396,
+          "destination": [
+            17,
+            135
+          ],
+          "body_foot232": true
+        }
+      ]
+    }
+  ],
+  "simplifications": "one needle,one rounded toy scissors,one spool,thread loops2,buttons2",
+  "algorithm": "0183d whole-island-owner-v2; bay-group seeds for party/vehicle, same thresholds and common-row scale"
+}

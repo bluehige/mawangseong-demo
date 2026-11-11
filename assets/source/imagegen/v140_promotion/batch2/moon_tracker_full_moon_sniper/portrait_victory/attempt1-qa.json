@@ -1,0 +1,27 @@
+{
+  "asset": "moon_tracker_full_moon_sniper",
+  "kind": "portrait_victory",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/portrait_victory/attempt1.png",
+  "sha256": "414cbb16be70553c6e67a16f5b9de3c184a6993149156da635beb42388060023",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-099d7b17-86fb-4073-a0be-3955eb09d65c.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.2982837694497226,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/assembled/portrait_victory-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 47263,
+    "after_resize": 4161
+  },
+  "pass_all": true
+}

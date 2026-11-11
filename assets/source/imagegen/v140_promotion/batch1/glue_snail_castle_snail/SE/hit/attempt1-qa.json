@@ -1,0 +1,177 @@
+{
+  "asset": "glue_snail_castle_snail",
+  "kind": "row",
+  "direction": "SE",
+  "slot": "hit",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/SE/hit/attempt1.png",
+  "sha256": "ece46629fae662072f4c51e1ac30765544b9d8dddefe395f8dd0a25ba1ecd5e5",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-8a372d58-e01f-48f8-a4b9-df4dafc4acb7.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.849656731072515,
+  "native_alpha": true,
+  "failures": [],
+  "frames": [
+    {
+      "slot": "hit",
+      "frame": 0,
+      "cell": 0,
+      "height": 180,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 49.39475664655953,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 1.098901098901099,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "hit",
+      "frame": 1,
+      "cell": 1,
+      "height": 182,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 49.82676962399527,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 1.098901098901099,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": false,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "consistency": {
+    "silhouette_area": [
+      17928,
+      18510
+    ],
+    "area_spread_fraction": 0.031944673143421705,
+    "area_cv": 0.015972336571710852,
+    "mean_rgb": [
+      [
+        155.86454440851708,
+        115.72961246710585,
+        106.72406145799118
+      ],
+      [
+        156.2475922253284,
+        116.1714944510171,
+        107.78168249369857
+      ]
+    ],
+    "max_pairwise_mean_rgb_distance": 1.2085311633714755,
+    "body_centroids": [
+      [
+        117.68351182507809,
+        155.2704707719768
+      ],
+      [
+        119.44781199351702,
+        154.1660183684495
+      ]
+    ],
+    "equipment_proxies": {
+      "castle": {
+        "frames": [
+          {
+            "pixels": 6145,
+            "centroid": [
+              120.15378356387306,
+              153.29503661513425
+            ]
+          },
+          {
+            "pixels": 5996,
+            "centroid": [
+              120.31087391594396,
+              152.40943962641762
+            ]
+          }
+        ],
+        "presence_proxy": [
+          1,
+          1
+        ],
+        "presence_fraction": 1.0,
+        "min_to_median_area_ratio": 0.9877275347994399,
+        "max_centroid_shift_px": 0.899421705952062
+      }
+    },
+    "glow_bright_color_pixels": [
+      3784,
+      3951
+    ],
+    "limits": {
+      "area_spread": 0.4,
+      "mean_rgb_delta": 35,
+      "equipment_centroid_px": null
+    },
+    "limitations": "Equipment is COLOR+REGION proxy, not semantic detection. Presence/occlusion and skill brighter-glow require human contact-sheet confirmation. Death silhouette/position changes are intentional and reported, not forced equal.",
+    "failures": [],
+    "pass_all": true
+  },
+  "transforms": [
+    {
+      "source_bbox": [
+        405,
+        245,
+        744,
+        619
+      ],
+      "scale": 0.4972677595628415,
+      "destination": [
+        43,
+        49
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1484,
+        241,
+        1814,
+        619
+      ],
+      "scale": 0.4972677595628415,
+      "destination": [
+        46,
+        47
+      ],
+      "body_foot232": true
+    }
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 57012,
+    "after_resize": 1020
+  },
+  "visible_islands": 2,
+  "island_owner_conflicts": 0,
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "particle_ownership": "whole connected visible islands: contained body seed owns entire fringe; seedless particles require unique nearest-body owner; touching bodies rejected; max distance30% source bay; bbox within own bay plus15% angled-equipment allowance",
+  "pass_all": true,
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/assembled/rows/SE/hit/attempt1.png"
+}

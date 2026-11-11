@@ -1,0 +1,21 @@
+{
+  "asset": "moon_tracker_full_moon_sniper",
+  "kind": "bible",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 2,
+  "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/bible/attempt2.png",
+  "sha256": "cc6327766346d45ee0ea35105fb3b2b4723a8473aacdd128aad173aef10d396b",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-2fbbf42c-f7fc-490c-8f81-72d9442b737d.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.3294555009513344,
+  "native_alpha": true,
+  "failures": [],
+  "pass_all": true
+}

@@ -1,0 +1,27 @@
+{
+  "asset": "mimic_porter_surprise_box",
+  "kind": "portrait_wounded",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/portrait_wounded/attempt1.png",
+  "sha256": "0f8412eb82c72578f81c009b66eb5cd28485516f16550f5335f8a44e840eddf0",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-6941734f-62ba-422a-917f-a8b4446f499b.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.26320749677586747,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/assembled/portrait_wounded-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 27603,
+    "after_resize": 2870
+  },
+  "pass_all": true
+}

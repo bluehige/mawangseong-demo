@@ -1,0 +1,181 @@
+{
+  "asset": "rat_union_cheese_knights",
+  "kind": "row",
+  "direction": "SE",
+  "slot": "hit",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/SE/hit/attempt1.png",
+  "sha256": "9c624d3c38a9953150533231c9ecd16191e4992bda17869790135ad09ab2755b",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-2f51762e-eeb1-4e9f-89be-39c475d88e1c.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.7660556759561674,
+  "native_alpha": true,
+  "failures": [
+    "Human style rejection: white halo surrounds the entire squad. No white sticker outline or body aura; preserve clean silver material and dark empty alpha0 gaps. Only small flag-tip gold glow."
+  ],
+  "frames": [
+    {
+      "slot": "hit",
+      "frame": 0,
+      "cell": 0,
+      "height": 182,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 45.011102686138365,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 7.6923076923076925,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "hit",
+      "frame": 1,
+      "cell": 1,
+      "height": 168,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 45.55744180386368,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 7.6923076923076925,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": false,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "consistency": {
+    "silhouette_area": [
+      20232,
+      17433
+    ],
+    "area_spread_fraction": 0.14862604540023894,
+    "area_cv": 0.07431302270011947,
+    "mean_rgb": [
+      [
+        170.83943104602608,
+        135.49592827035858,
+        105.68130409251947
+      ],
+      [
+        170.43876154807967,
+        131.957596462883,
+        101.13687057763552
+      ]
+    ],
+    "max_pairwise_mean_rgb_distance": 5.773404887722535,
+    "body_centroids": [
+      [
+        126.89669829972321,
+        155.55970739422696
+      ],
+      [
+        128.2932369643779,
+        164.68674353238112
+      ]
+    ],
+    "equipment_proxies": {
+      "armor": {
+        "frames": [
+          {
+            "pixels": 5922,
+            "centroid": [
+              127.51198919284026,
+              139.2823370482945
+            ]
+          },
+          {
+            "pixels": 4707,
+            "centroid": [
+              129.7182919056724,
+              151.83790099851285
+            ]
+          }
+        ],
+        "presence_proxy": [
+          1,
+          1
+        ],
+        "presence_fraction": 1.0,
+        "min_to_median_area_ratio": 0.8856900931414056,
+        "max_centroid_shift_px": 12.747939353820023
+      }
+    },
+    "glow_bright_color_pixels": [
+      6403,
+      5615
+    ],
+    "limits": {
+      "area_spread": 0.4,
+      "mean_rgb_delta": 35,
+      "equipment_centroid_px": null
+    },
+    "limitations": "Equipment is COLOR+REGION proxy, not semantic detection. Presence/occlusion and skill brighter-glow require human contact-sheet confirmation. Death silhouette/position changes are intentional and reported, not forced equal.",
+    "failures": [],
+    "pass_all": true
+  },
+  "transforms": [
+    {
+      "source_bbox": [
+        331,
+        142,
+        769,
+        621
+      ],
+      "scale": 0.39737991266375544,
+      "destination": [
+        41,
+        47
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1390,
+        177,
+        1828,
+        617
+      ],
+      "scale": 0.39737991266375544,
+      "destination": [
+        41,
+        61
+      ],
+      "body_foot232": true
+    }
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 71030,
+    "after_resize": 1057
+  },
+  "visible_islands": 3,
+  "island_owner_conflicts": 0,
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "particle_ownership": "whole connected visible islands: contained body seed owns entire fringe; seedless particles require unique nearest-body owner; touching bodies rejected; max distance30% source bay; bbox within own bay plus15% angled-equipment allowance",
+  "pass_all": false,
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/assembled/rows/SE/hit/attempt1.png",
+  "human_review_rejection": "Human style rejection: white halo surrounds the entire squad. No white sticker outline or body aura; preserve clean silver material and dark empty alpha0 gaps. Only small flag-tip gold glow.",
+  "qa_algorithm": "0183d island-owner-v2"
+}

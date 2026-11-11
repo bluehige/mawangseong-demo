@@ -1,0 +1,27 @@
+{
+  "asset": "mole_digger_tunnel_railway",
+  "kind": "portrait_wounded",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/portrait_wounded/attempt1.png",
+  "sha256": "c2e1452785785d19a33100467d2cb355d697506114baaed5501729c8b7f8def1",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-f2937f21-0e41-4fff-964c-5d0c5cc2bee7.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.24082107908599976,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/assembled/portrait_wounded-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 15800,
+    "after_resize": 2024
+  },
+  "pass_all": true
+}

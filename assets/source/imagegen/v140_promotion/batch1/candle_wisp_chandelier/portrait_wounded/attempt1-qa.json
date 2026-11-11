@@ -1,0 +1,30 @@
+{
+  "asset": "candle_wisp_chandelier",
+  "kind": "portrait_wounded",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/portrait_wounded/attempt1.png",
+  "sha256": "469e8cf9c56c0b4a95880644a635113361f072028aaf8d4a8dcdf5827afa608f",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-0cb79f41-285f-4c1b-81e9-5fcd2faa0382.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.29283199662197396,
+  "native_alpha": true,
+  "failures": [
+    "Human portrait review: bandage is present but face still has a happy open smiling mouth and bright wide eyes. Regenerate unmistakably tired wounded expression: drooping HALF-CLOSED eyelids, raised worried inner eyebrows, small CLOSED downward-curved mouth, hunched shoulders, small clean bandage. No smile, no happy open mouth. Retain friendly cute tone, full signature crown/lantern equipment and local flame glow; no blood."
+  ],
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/assembled/portrait_wounded-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 45345,
+    "after_resize": 5138
+  },
+  "pass_all": false,
+  "human_review_rejection": "Human portrait review: bandage is present but face still has a happy open smiling mouth and bright wide eyes. Regenerate unmistakably tired wounded expression: drooping HALF-CLOSED eyelids, raised worried inner eyebrows, small CLOSED downward-curved mouth, hunched shoulders, small clean bandage. No smile, no happy open mouth. Retain friendly cute tone, full signature crown/lantern equipment and local flame glow; no blood."
+}

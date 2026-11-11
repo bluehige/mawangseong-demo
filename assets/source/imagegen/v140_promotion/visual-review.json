@@ -1,0 +1,120 @@
+{
+  "direct_views_so_far": 15,
+  "maximum_direct_views": 15,
+  "rejected": [
+    {
+      "asset": "spore_healer_rescue_lantern",
+      "direction": "NE",
+      "slot": "idle",
+      "source": "assets\\source\\imagegen\\v140_promotion\\spore_healer_rescue_lantern\\NE\\idle\\attempt1.png",
+      "reason": "One or more poses turn toward camera; expected consistent rear three-quarter view"
+    },
+    {
+      "asset": "spore_healer_rescue_lantern",
+      "direction": "NE",
+      "slot": "move",
+      "source": "assets\\source\\imagegen\\v140_promotion\\spore_healer_rescue_lantern\\NE\\move\\attempt1.png",
+      "reason": "One or more poses turn toward camera; expected consistent rear three-quarter view"
+    },
+    {
+      "asset": "spore_healer_rescue_lantern",
+      "direction": "NE",
+      "slot": "attack",
+      "source": "assets\\source\\imagegen\\v140_promotion\\spore_healer_rescue_lantern\\NE\\attack\\attempt1.png",
+      "reason": "One or more poses turn toward camera; expected consistent rear three-quarter view"
+    },
+    {
+      "asset": "spore_healer_rescue_lantern",
+      "direction": "NE",
+      "slot": "skill",
+      "source": "assets\\source\\imagegen\\v140_promotion\\spore_healer_rescue_lantern\\NE\\skill\\attempt1.png",
+      "reason": "One or more poses turn toward camera; expected consistent rear three-quarter view"
+    },
+    {
+      "asset": "spore_healer_rescue_lantern",
+      "direction": "NE",
+      "slot": "hit",
+      "source": "assets\\source\\imagegen\\v140_promotion\\spore_healer_rescue_lantern\\NE\\hit\\attempt1.png",
+      "reason": "One or more poses turn toward camera; expected consistent rear three-quarter view"
+    },
+    {
+      "asset": "spore_healer_rescue_lantern",
+      "direction": "NE",
+      "slot": "death",
+      "source": "assets\\source\\imagegen\\v140_promotion\\spore_healer_rescue_lantern\\NE\\death\\attempt1.png",
+      "reason": "One or more poses turn toward camera; expected consistent rear three-quarter view"
+    },
+    {
+      "asset": "spore_healer_shelter_cap",
+      "direction": "NE",
+      "slot": "skill",
+      "source": "assets\\source\\imagegen\\v140_promotion\\spore_healer_shelter_cap\\NE\\skill\\attempt1.png",
+      "reason": "One or more poses turn toward camera; expected consistent rear three-quarter view"
+    },
+    {
+      "asset": "spore_healer_shelter_cap",
+      "direction": "NE",
+      "slot": "death",
+      "source": "assets\\source\\imagegen\\v140_promotion\\spore_healer_shelter_cap\\NE\\death\\attempt1.png",
+      "reason": "One or more poses turn toward camera; expected consistent rear three-quarter view"
+    },
+    {
+      "asset": "bridge_troll_queue_plank",
+      "direction": "NE",
+      "slot": "attack",
+      "source": "assets\\source\\imagegen\\v140_promotion\\bridge_troll_queue_plank\\NE\\attack\\attempt1.png",
+      "reason": "One or more poses turn toward camera; expected consistent rear three-quarter view"
+    },
+    {
+      "asset": "bridge_troll_queue_plank",
+      "direction": "NE",
+      "slot": "death",
+      "source": "assets\\source\\imagegen\\v140_promotion\\bridge_troll_queue_plank\\NE\\death\\attempt2.png",
+      "reason": "One or more poses turn toward camera; expected consistent rear three-quarter view"
+    },
+    {
+      "asset": "bridge_troll_shelter_plank",
+      "direction": "NE",
+      "slot": "idle",
+      "source": "assets\\source\\imagegen\\v140_promotion\\bridge_troll_shelter_plank\\NE\\idle\\attempt1.png",
+      "reason": "One or more poses turn toward camera; expected consistent rear three-quarter view"
+    },
+    {
+      "asset": "bridge_troll_shelter_plank",
+      "direction": "NE",
+      "slot": "attack",
+      "source": "assets\\source\\imagegen\\v140_promotion\\bridge_troll_shelter_plank\\NE\\attack\\attempt1.png",
+      "reason": "One or more poses turn toward camera; expected consistent rear three-quarter view"
+    },
+    {
+      "asset": "bridge_troll_shelter_plank",
+      "direction": "NE",
+      "slot": "skill",
+      "source": "assets\\source\\imagegen\\v140_promotion\\bridge_troll_shelter_plank\\NE\\skill\\attempt1.png",
+      "reason": "One or more poses turn toward camera; expected consistent rear three-quarter view"
+    },
+    {
+      "asset": "bridge_troll_shelter_plank",
+      "direction": "NE",
+      "slot": "death",
+      "source": "assets\\source\\imagegen\\v140_promotion\\bridge_troll_shelter_plank\\NE\\death\\attempt1.png",
+      "reason": "One or more poses turn toward camera; expected consistent rear three-quarter view"
+    }
+  ],
+  "portrait_review": "12 portraits retain promoted identity; neutral/victory/wounded readable; transparent per native alpha audit",
+  "pending": "User pilot approval only; no runtime verification",
+  "direct_view_limit_met": true,
+  "final_status": "PASS",
+  "final_findings": [
+    "Final NE boards show rear cape/back of head and equipment; three-quarter side hands/cheek are not a front-facing belly pose.",
+    "Mori branches remain distinguishable by medical satchel/scarf versus scalloped broad cap/rounded cape.",
+    "Troll branches remain distinguishable by horizontal double rail versus vertical round-top shield at 50% cell scale.",
+    "12 portraits retain promoted identity and neutral/victory/wounded differences.",
+    "Attack strike declaration F3 and visible motion sequence checked offline; actual engine strike contact and animation playback NOT_RUN."
+  ],
+  "final_boards": [
+    "spore_healer-NE-review.png",
+    "bridge_troll-NE-review.png"
+  ],
+  "user_approval": false
+}

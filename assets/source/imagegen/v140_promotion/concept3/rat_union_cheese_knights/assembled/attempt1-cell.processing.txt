@@ -1,0 +1,1 @@
+Derived concept cell: uniform Lanczos resize and translation to body foot232; alpha1..8 edge-noise cleanup. No recolor, morphology, background removal or extra drawing. Exact source prompt and all geometry are recorded in the corresponding attempt QA JSON.

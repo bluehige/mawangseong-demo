@@ -1,0 +1,111 @@
+{
+  "source": "assets\\source\\imagegen\\v140_promotion\\spore_healer_rescue_lantern\\SE\\hit\\attempt1.png",
+  "sha256": "4f8cf497956c969f4bae56e6bba0bc280147a7e2b3d738168082fd9463dffea0",
+  "size": [
+    2170,
+    725
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.8578757349435882,
+  "native_alpha": true,
+  "frames": [
+    {
+      "slot": "hit",
+      "frame": 0,
+      "cell": 0,
+      "height": 152,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 27.808204004632998,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 9.868421052631579,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "hit",
+      "frame": 1,
+      "cell": 1,
+      "height": 137,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 27.828117700115968,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 9.868421052631579,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": false,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "source_sha256": "4f8cf497956c969f4bae56e6bba0bc280147a7e2b3d738168082fd9463dffea0",
+  "source_size": [
+    2170,
+    725
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 8665,
+    "after_resize": 1288
+  },
+  "component_gutters": [
+    621.6630920361929,
+    621.6630920361929
+  ],
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "source_solid_micro_islands": [
+    0,
+    0
+  ],
+  "transforms": [
+    {
+      "source_bbox": [
+        360,
+        187,
+        797,
+        591
+      ],
+      "destination": [
+        46,
+        80
+      ],
+      "scale": 0.37623762376237624,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        1411,
+        227,
+        1835,
+        591
+      ],
+      "destination": [
+        48,
+        95
+      ],
+      "scale": 0.37623762376237624,
+      "solid_foot": 232
+    }
+  ],
+  "palette_limit": 75,
+  "failures": [],
+  "pass_all": true,
+  "assembled": "assets/source/imagegen/v140_promotion/spore_healer_rescue_lantern/assembled/rows/SE/hit/attempt1.png"
+}

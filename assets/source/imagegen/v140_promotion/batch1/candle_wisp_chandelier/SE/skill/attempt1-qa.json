@@ -1,0 +1,23 @@
+{
+  "asset": "candle_wisp_chandelier",
+  "kind": "row",
+  "direction": "SE",
+  "slot": "skill",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/SE/skill/attempt1.png",
+  "sha256": "44117ef3de688be53537e4492dd5ad472fe6ada9acec1328d6b3547fbf0db141",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-e3709d69-e5a2-43ae-98fe-d14b3a591102.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.35624802865195404,
+  "native_alpha": true,
+  "failures": [
+    "Connected visible bodies touch across frames"
+  ],
+  "pass_all": false
+}

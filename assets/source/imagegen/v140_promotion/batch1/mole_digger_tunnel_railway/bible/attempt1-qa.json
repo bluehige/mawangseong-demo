@@ -1,0 +1,24 @@
+{
+  "asset": "mole_digger_tunnel_railway",
+  "kind": "bible",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/bible/attempt1.png",
+  "sha256": "cdc8303019c1b0899c520043561474de2cff2de72af132b404f87094ef5db5f6",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-3e9e5370-022c-4c5a-8ade-0d9c350af4c6.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.08385224301252506,
+  "native_alpha": true,
+  "failures": [
+    "Human bible review: cart, goggles, pickaxe, two wheels, folded rails and teal ore preserve bold concept correctly. But broad WHITE full-body sticker haze surrounds views and the broad cape is RED despite approved batch palette. Regenerate same geometry with NAVY BLUE cape/tunic, dark IRON/SILVER cart metal (gold only small edging), bright TEAL ore/lantern accents. No red cloth. Clean nonemissive material edges, glow only local on ores/lamp. Native alpha-zero outside all views, no white/gray outer cloud."
+  ],
+  "pass_all": false,
+  "human_review_rejection": "Human bible review: cart, goggles, pickaxe, two wheels, folded rails and teal ore preserve bold concept correctly. But broad WHITE full-body sticker haze surrounds views and the broad cape is RED despite approved batch palette. Regenerate same geometry with NAVY BLUE cape/tunic, dark IRON/SILVER cart metal (gold only small edging), bright TEAL ore/lantern accents. No red cloth. Clean nonemissive material edges, glow only local on ores/lamp. Native alpha-zero outside all views, no white/gray outer cloud."
+}

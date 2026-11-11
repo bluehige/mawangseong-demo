@@ -1,0 +1,183 @@
+{
+  "source": "assets\\source\\imagegen\\v140_promotion\\spore_healer_shelter_cap\\SE\\idle\\attempt1.png",
+  "sha256": "05495a5b2496896240cdf5419ed92d5a6991c7014c51c4a5f0263f13e9f2b081",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.8009529878005351,
+  "native_alpha": true,
+  "frames": [
+    {
+      "slot": "idle",
+      "frame": 0,
+      "cell": 0,
+      "height": 151,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 28.452648166425515,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.6622516556291391,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "idle",
+      "frame": 1,
+      "cell": 1,
+      "height": 150,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 28.68694483944469,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.6622516556291391,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "idle",
+      "frame": 2,
+      "cell": 2,
+      "height": 151,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 28.369091312183073,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.6622516556291391,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "idle",
+      "frame": 3,
+      "cell": 3,
+      "height": 151,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 28.225713241622188,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.6622516556291391,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": false,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "source_sha256": "05495a5b2496896240cdf5419ed92d5a6991c7014c51c4a5f0263f13e9f2b081",
+  "source_size": [
+    2172,
+    724
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 14535,
+    "after_resize": 1971
+  },
+  "component_gutters": [
+    220.14540649307222,
+    220.14540649307222,
+    219.44703233354514,
+    219.44703233354514
+  ],
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "source_solid_micro_islands": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "transforms": [
+    {
+      "source_bbox": [
+        110,
+        214,
+        436,
+        558
+      ],
+      "destination": [
+        56,
+        81
+      ],
+      "scale": 0.4393063583815029,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        653,
+        212,
+        979,
+        558
+      ],
+      "destination": [
+        56,
+        81
+      ],
+      "scale": 0.4393063583815029,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        1196,
+        214,
+        1523,
+        558
+      ],
+      "destination": [
+        56,
+        81
+      ],
+      "scale": 0.4393063583815029,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        1739,
+        214,
+        2066,
+        558
+      ],
+      "destination": [
+        56,
+        81
+      ],
+      "scale": 0.4393063583815029,
+      "solid_foot": 232
+    }
+  ],
+  "palette_limit": 75,
+  "failures": [],
+  "pass_all": true,
+  "assembled": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/rows/SE/idle/attempt1.png"
+}

@@ -1,0 +1,886 @@
+{
+  "selected_rows": [
+    {
+      "direction": "SE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/SE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            107,
+            200,
+            465,
+            571
+          ],
+          "scale": 0.4945652173913043,
+          "destination": [
+            39,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            655,
+            196,
+            1007,
+            571
+          ],
+          "scale": 0.4945652173913043,
+          "destination": [
+            41,
+            47
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1194,
+            198,
+            1552,
+            572
+          ],
+          "scale": 0.4945652173913043,
+          "destination": [
+            39,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1737,
+            197,
+            2093,
+            571
+          ],
+          "scale": 0.4945652173913043,
+          "destination": [
+            40,
+            47
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/SE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            45,
+            208,
+            347,
+            533
+          ],
+          "scale": 0.5652173913043478,
+          "destination": [
+            42,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            411,
+            207,
+            708,
+            533
+          ],
+          "scale": 0.5652173913043478,
+          "destination": [
+            44,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            774,
+            208,
+            1070,
+            532
+          ],
+          "scale": 0.5652173913043478,
+          "destination": [
+            44,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1137,
+            208,
+            1432,
+            533
+          ],
+          "scale": 0.5652173913043478,
+          "destination": [
+            44,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1500,
+            207,
+            1795,
+            533
+          ],
+          "scale": 0.5652173913043478,
+          "destination": [
+            44,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1861,
+            207,
+            2156,
+            532
+          ],
+          "scale": 0.5652173913043478,
+          "destination": [
+            44,
+            48
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/SE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            48,
+            215,
+            348,
+            533
+          ],
+          "scale": 0.6026490066225165,
+          "destination": [
+            37,
+            41
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            407,
+            215,
+            698,
+            532
+          ],
+          "scale": 0.6026490066225165,
+          "destination": [
+            40,
+            41
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            772,
+            216,
+            1078,
+            532
+          ],
+          "scale": 0.6026490066225165,
+          "destination": [
+            36,
+            42
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1134,
+            216,
+            1410,
+            533
+          ],
+          "scale": 0.6026490066225165,
+          "destination": [
+            45,
+            42
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1497,
+            216,
+            1776,
+            532
+          ],
+          "scale": 0.6026490066225165,
+          "destination": [
+            44,
+            42
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1858,
+            215,
+            2153,
+            533
+          ],
+          "scale": 0.6026490066225165,
+          "destination": [
+            39,
+            41
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/SE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            76,
+            230,
+            370,
+            551
+          ],
+          "scale": 0.5889967637540453,
+          "destination": [
+            41,
+            43
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            435,
+            229,
+            736,
+            551
+          ],
+          "scale": 0.5889967637540453,
+          "destination": [
+            39,
+            42
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            781,
+            226,
+            1105,
+            551
+          ],
+          "scale": 0.5889967637540453,
+          "destination": [
+            32,
+            42
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1105,
+            224,
+            1450,
+            551
+          ],
+          "scale": 0.5889967637540453,
+          "destination": [
+            26,
+            40
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1476,
+            230,
+            1769,
+            551
+          ],
+          "scale": 0.5889967637540453,
+          "destination": [
+            41,
+            44
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1823,
+            230,
+            2113,
+            551
+          ],
+          "scale": 0.5889967637540453,
+          "destination": [
+            42,
+            43
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/SE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            401,
+            156,
+            832,
+            611
+          ],
+          "scale": 0.42823529411764705,
+          "destination": [
+            35,
+            38
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1365,
+            172,
+            1810,
+            609
+          ],
+          "scale": 0.42823529411764705,
+          "destination": [
+            32,
+            47
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/SE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            130,
+            209,
+            462,
+            564
+          ],
+          "scale": 0.5290697674418605,
+          "destination": [
+            40,
+            45
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            649,
+            236,
+            985,
+            563
+          ],
+          "scale": 0.5290697674418605,
+          "destination": [
+            39,
+            59
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1182,
+            261,
+            1525,
+            566
+          ],
+          "scale": 0.5290697674418605,
+          "destination": [
+            37,
+            72
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1680,
+            318,
+            2070,
+            564
+          ],
+          "scale": 0.5290697674418605,
+          "destination": [
+            25,
+            102
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/NE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            86,
+            160,
+            486,
+            562
+          ],
+          "scale": 0.4607594936708861,
+          "destination": [
+            36,
+            47
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            636,
+            160,
+            1029,
+            562
+          ],
+          "scale": 0.4607594936708861,
+          "destination": [
+            37,
+            47
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1178,
+            161,
+            1573,
+            562
+          ],
+          "scale": 0.4607594936708861,
+          "destination": [
+            37,
+            47
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1718,
+            160,
+            2114,
+            562
+          ],
+          "scale": 0.4607594936708861,
+          "destination": [
+            37,
+            47
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/NE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            48,
+            221,
+            348,
+            512
+          ],
+          "scale": 0.6523297491039427,
+          "destination": [
+            30,
+            44
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            416,
+            220,
+            708,
+            511
+          ],
+          "scale": 0.6523297491039427,
+          "destination": [
+            33,
+            43
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            782,
+            218,
+            1070,
+            510
+          ],
+          "scale": 0.6523297491039427,
+          "destination": [
+            34,
+            43
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1144,
+            220,
+            1431,
+            511
+          ],
+          "scale": 0.6523297491039427,
+          "destination": [
+            34,
+            43
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1504,
+            218,
+            1791,
+            506
+          ],
+          "scale": 0.6523297491039427,
+          "destination": [
+            34,
+            46
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1862,
+            220,
+            2156,
+            512
+          ],
+          "scale": 0.6523297491039427,
+          "destination": [
+            32,
+            44
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/NE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            53,
+            216,
+            360,
+            541
+          ],
+          "scale": 0.5777777777777777,
+          "destination": [
+            39,
+            45
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            417,
+            216,
+            721,
+            537
+          ],
+          "scale": 0.5777777777777777,
+          "destination": [
+            40,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            770,
+            216,
+            1098,
+            536
+          ],
+          "scale": 0.5777777777777777,
+          "destination": [
+            33,
+            47
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1130,
+            216,
+            1430,
+            536
+          ],
+          "scale": 0.5777777777777777,
+          "destination": [
+            41,
+            47
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1480,
+            217,
+            1785,
+            537
+          ],
+          "scale": 0.5777777777777777,
+          "destination": [
+            40,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1838,
+            217,
+            2144,
+            537
+          ],
+          "scale": 0.5777777777777777,
+          "destination": [
+            39,
+            48
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/NE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            61,
+            194,
+            368,
+            532
+          ],
+          "scale": 0.5515151515151515,
+          "destination": [
+            43,
+            46
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            410,
+            194,
+            720,
+            532
+          ],
+          "scale": 0.5515151515151515,
+          "destination": [
+            42,
+            46
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            759,
+            194,
+            1085,
+            532
+          ],
+          "scale": 0.5515151515151515,
+          "destination": [
+            38,
+            46
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1108,
+            189,
+            1433,
+            532
+          ],
+          "scale": 0.5515151515151515,
+          "destination": [
+            38,
+            43
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1462,
+            194,
+            1769,
+            532
+          ],
+          "scale": 0.5515151515151515,
+          "destination": [
+            43,
+            46
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1816,
+            194,
+            2122,
+            532
+          ],
+          "scale": 0.5515151515151515,
+          "destination": [
+            43,
+            46
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/NE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            287,
+            161,
+            804,
+            611
+          ],
+          "scale": 0.40898876404494383,
+          "destination": [
+            22,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1394,
+            161,
+            1809,
+            613
+          ],
+          "scale": 0.40898876404494383,
+          "destination": [
+            43,
+            47
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/NE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            106,
+            214,
+            449,
+            558
+          ],
+          "scale": 0.5498489425981873,
+          "destination": [
+            33,
+            43
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            614,
+            239,
+            976,
+            559
+          ],
+          "scale": 0.5498489425981873,
+          "destination": [
+            28,
+            57
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1136,
+            260,
+            1531,
+            559
+          ],
+          "scale": 0.5498489425981873,
+          "destination": [
+            19,
+            69
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1676,
+            279,
+            2090,
+            559
+          ],
+          "scale": 0.5498489425981873,
+          "destination": [
+            14,
+            79
+          ],
+          "body_foot232": true
+        }
+      ]
+    }
+  ],
+  "simplifications": "one large upright crescent bow,one moon disc,one circlet,3 broad armor plates,quiver3 arrows",
+  "algorithm": "0183d whole-island-owner-v2; bay-group seeds for party/vehicle, same thresholds and common-row scale"
+}

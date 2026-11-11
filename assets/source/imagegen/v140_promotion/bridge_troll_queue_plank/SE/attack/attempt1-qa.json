@@ -1,0 +1,16 @@
+{
+  "source": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/SE/attack/attempt1.png",
+  "sha256": "2c49465dfe2080fff1e7ecc296617221f0b2a58f6ee152b12f3883be70698223",
+  "size": [
+    2170,
+    725
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.13587859526457968,
+  "native_alpha": true,
+  "pass_all": false,
+  "failures": [
+    "Detached visible component more than 20px from a body"
+  ]
+}

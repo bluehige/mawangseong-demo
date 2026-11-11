@@ -1,0 +1,286 @@
+{
+  "asset": "under_bed_shadow_shadow_assassin",
+  "kind": "row",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/SE/idle/attempt1.png",
+  "sha256": "81ad3c6fac6b26c6fc5640a0e725ecf8af54cbef87cd91fc61c421cd908235d3",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-36668ef7-3c56-4b52-941d-bfffda8e25d1.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.4535461371752999,
+  "native_alpha": true,
+  "failures": [
+    "Human style rejection: broad WHITE STICKER PERIMETER surrounds entire hood/cape/boots/body. The approved concept has a compact crescent ABOVE THE BACK, not a full-body aura. Keep same silver armor/navy scarf/cream crescent hood and two moonlight daggers, clean natural edges and fully alpha0 surrounding space. Light ONLY at back crescent, eye points and dagger edges; NO glowing boot/cape outline or gray-white fog."
+  ],
+  "frames": [
+    {
+      "slot": "idle",
+      "frame": 0,
+      "cell": 0,
+      "height": 179,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 35.122295931625466,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 1.6483516483516483,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "idle",
+      "frame": 1,
+      "cell": 1,
+      "height": 182,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 34.85981593821577,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 1.6483516483516483,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "idle",
+      "frame": 2,
+      "cell": 2,
+      "height": 181,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 35.25134929522386,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 1.6483516483516483,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "idle",
+      "frame": 3,
+      "cell": 3,
+      "height": 179,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 34.73655196159278,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 1.6483516483516483,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": false,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "consistency": {
+    "silhouette_area": [
+      25060,
+      25193,
+      25091,
+      24648
+    ],
+    "area_spread_fraction": 0.021801744139531162,
+    "area_cv": 0.00831975206847656,
+    "mean_rgb": [
+      [
+        140.2975089345347,
+        124.83306540114548,
+        142.074854045288
+      ],
+      [
+        139.2814946391384,
+        124.0103354848233,
+        142.10172481471207
+      ],
+      [
+        142.22664500568763,
+        126.40852713963744,
+        144.00913039173648
+      ],
+      [
+        140.311913084933,
+        124.18913423845028,
+        141.9310499803073
+      ]
+    ],
+    "max_pairwise_mean_rgb_distance": 4.250109402129438,
+    "body_centroids": [
+      [
+        125.272106943336,
+        148.77916999201915
+      ],
+      [
+        126.235859167229,
+        147.76275155797245
+      ],
+      [
+        125.05312661910645,
+        148.4672591765972
+      ],
+      [
+        124.19786595261279,
+        148.88859136643947
+      ]
+    ],
+    "equipment_proxies": {
+      "silver_armor": {
+        "frames": [
+          {
+            "pixels": 8271,
+            "centroid": [
+              127.74827711280378,
+              144.42788054648773
+            ]
+          },
+          {
+            "pixels": 8054,
+            "centroid": [
+              128.81922026322323,
+              144.92339210330272
+            ]
+          },
+          {
+            "pixels": 8471,
+            "centroid": [
+              128.5465706528155,
+              144.29099279896116
+            ]
+          },
+          {
+            "pixels": 8540,
+            "centroid": [
+              129.09391100702575,
+              143.48290398126463
+            ]
+          }
+        ],
+        "presence_proxy": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "presence_fraction": 1.0,
+        "min_to_median_area_ratio": 0.9621311671245968,
+        "max_centroid_shift_px": 1.6442965931059546
+      }
+    },
+    "glow_bright_color_pixels": [
+      1681,
+      1616,
+      1648,
+      1683
+    ],
+    "limits": {
+      "area_spread": 0.18,
+      "mean_rgb_delta": 22,
+      "equipment_centroid_px": 10
+    },
+    "limitations": "Equipment is COLOR+REGION proxy, not semantic detection. Presence/occlusion and skill brighter-glow require human contact-sheet confirmation. Death silhouette/position changes are intentional and reported, not forced equal.",
+    "failures": [],
+    "pass_all": true
+  },
+  "transforms": [
+    {
+      "source_bbox": [
+        70,
+        224,
+        483,
+        623
+      ],
+      "scale": 0.5465465465465466,
+      "destination": [
+        15,
+        31
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        610,
+        222,
+        1027,
+        624
+      ],
+      "scale": 0.5465465465465466,
+      "destination": [
+        14,
+        30
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1151,
+        224,
+        1573,
+        622
+      ],
+      "scale": 0.5465465465465466,
+      "destination": [
+        12,
+        31
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1700,
+        224,
+        2110,
+        617
+      ],
+      "scale": 0.5465465465465466,
+      "destination": [
+        16,
+        31
+      ],
+      "body_foot232": true
+    }
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 326268,
+    "after_resize": 3169
+  },
+  "visible_islands": 13,
+  "island_owner_conflicts": 0,
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "particle_ownership": "whole connected visible islands: contained body seed owns entire fringe; seedless particles require unique nearest-body owner; touching bodies rejected; max distance30% source bay; bbox within own bay plus15% angled-equipment allowance",
+  "pass_all": false,
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/assembled/rows/SE/idle/attempt1.png",
+  "human_review_rejection": "Human style rejection: broad WHITE STICKER PERIMETER surrounds entire hood/cape/boots/body. The approved concept has a compact crescent ABOVE THE BACK, not a full-body aura. Keep same silver armor/navy scarf/cream crescent hood and two moonlight daggers, clean natural edges and fully alpha0 surrounding space. Light ONLY at back crescent, eye points and dagger edges; NO glowing boot/cape outline or gray-white fog."
+}

@@ -1,0 +1,1074 @@
+[
+  {
+    "species": "stone_sentinel",
+    "stage": "bible",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed approved concept board and final front/SE/NE bible. Wall colossus retains tall tower crown/shoulders, squared torso, green cape/vines and large battlement lantern staff. Rolling boulder retains broad circular shell, gauntlets, horns and round mace with local orange cracks. Friendly carved stone faces, no human skin. NE true rear and both held weapons SCREEN-LEFT, front gear normally occluded; clean nonemissive edges and bold promoted masses retained.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/bible/attempt1.png",
+        "sha256": "01ca422117b2b9675be3e2e8064bfc1e50a0daa51e8b577b5770cf7e6913b006",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/bible/attempt1.png",
+        "sha256": "a959e03836b298b2b7ff83673ee6f4f91746eefb83194e7d94d3b5dc56da3879",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch2/stone_sentinel-bible-review-1.png",
+        "sha256": "862cd23b98ca2e41b496ef4c62202c2868685cb129823965d1d6b2fbccea9041",
+        "size": [
+          960,
+          840
+        ]
+      }
+    ],
+    "utc": "2026-11-11T04:01:56.447363+00:00"
+  },
+  {
+    "species": "stone_sentinel",
+    "stage": "idle",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed final four idle rows and bible. Square castle tower silhouette versus broad rounded shell remain clearly distinct; full-size lantern staff/mace retained. NE both tools screen-left and rear cape/shell toward camera, no hand swap. Local amber/orange emitters visible, no whole-body white halo or scale jumps. Fixed upper corners preserve large promoted masses.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/SE/idle/attempt1.png",
+        "sha256": "7229aa16e887f1b8e7779850d16b0eebb8e101cd0c85efae6b369bc46983aea2",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/NE/idle/attempt2.png",
+        "sha256": "c2fd2a6e533e63f1a4dac2a97001330a9809ad50d73acb4b6a45ecb2dd750d6f",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/SE/idle/attempt1.png",
+        "sha256": "96ac521c04eeabb01d6f085dd48b74b4114e576ffbd83a84875cba294363a090",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/NE/idle/attempt1.png",
+        "sha256": "31cab17fe8beaaad0198de86f94117b536726a8a017b514fd9629f21aa69a331",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch2/stone_sentinel-idle-review-1.png",
+        "sha256": "fd7ab3b38a359d4a6aded4f060cb9795ec96402b7096105b961a2aa01e27da87",
+        "size": [
+          960,
+          720
+        ]
+      }
+    ],
+    "utc": "2026-11-11T04:05:05.955677+00:00"
+  },
+  {
+    "species": "stone_sentinel",
+    "stage": "combat",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed both combat pages and final castle NE attack retry. Large tower/shoulder/cape/lantern and round shell/gauntlet/mace shapes persist; held weapons recover to idle sides, true rear NE. Short staff or mace contact F3 and recovery readable. Amber core/lantern/back-window or orange crack channels flare locally F3/F4 without stone recoloring. Retry limits excessive crouch and keeps crown height, no full-body white halo.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/SE/attack/attempt1.png",
+        "sha256": "3d9b31dd9037f93f5d08a76681d275ead193317e6b394807245e13f69ddfcdcf",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/NE/attack/attempt2.png",
+        "sha256": "b4ce3ab903153821ef2c738d39281bdcd96dbe5da3e8cc2473502dad25333f68",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/SE/skill/attempt1.png",
+        "sha256": "00f646c83e85c5a4396bef69c230fe3f368a3491154178dd55239894e8b6d1f9",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/NE/skill/attempt1.png",
+        "sha256": "4091be9bb2237043421858c353f356bc40fbf63ba6c5bed9ca6f42fe695db298",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/SE/attack/attempt1.png",
+        "sha256": "56d70f617b7ac6bf0f96bf12447be52e231727aea20c25688bad4685de9e89ca",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/NE/attack/attempt1.png",
+        "sha256": "b87459e7545d74529d36e15ef08f70cd31b8fbc081c1e8a841c685a7c6c1a8c8",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/SE/skill/attempt1.png",
+        "sha256": "30548d6e8e1ed86d4c4b78eb2e409b5617df895bcee317bd65ca598b3b3b9cec",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/NE/skill/attempt1.png",
+        "sha256": "6c20ee09b3f16bc0ae15293d9c0496e2784cb7ba213930c8fe1a8027531ab77e",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch2/stone_sentinel-combat-review-1.png",
+        "sha256": "6b23d77ec80c27bf885c57aab256b80a46d94c8b08c3b2a898f7541ddfb35a79",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch2/stone_sentinel-combat-review-2.png",
+        "sha256": "63ea7f3934fdc85f47b4737ba150dce5ef607b8a005dc1b32627cd5725e38da3",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T04:10:54.954411+00:00"
+  },
+  {
+    "species": "stone_sentinel",
+    "stage": "rest",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed all four final rest pages. Large castle crown/shoulders/lantern/cape and broad round shell/gauntlets/mace remain through step or short rolling-ready rocking, recoil and collapse. NE tools retain screen-left and normal shell occlusion. No whole-body white halo; local cores/cracks remain. Portraits retain carved stone face, tight upper-body gear framing, neutral/joyful/tired mouth-brow/head posture, no flesh or human hair.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/SE/move/attempt1.png",
+        "sha256": "c4fb5f659a3ac2387fe733cb4ec05093083bf5e9e095fd12a7e247d93b0e0680",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/NE/move/attempt1.png",
+        "sha256": "dd575e07acd55f8e5c0d7e3afd68eb0b5c3fe66747c916b6cbef0bf71c31d577",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/SE/hit/attempt1.png",
+        "sha256": "9d49581024f7fad43bec584c3c5a506d4616abf27553fe01ef6d413ca7192fd1",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/NE/hit/attempt1.png",
+        "sha256": "11ff76b6c34fd285bd7f165b0081e5ccfc1862fc9602a3b6e67cd0379e6b06ad",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/SE/death/attempt1.png",
+        "sha256": "43f6cdb8d42a2817cf690a3178d3cf897d012ab16961a99788798dc32da14166",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/NE/death/attempt1.png",
+        "sha256": "c61655576298a6a65ed9ec71017eef04d0b073479712604da17739de4b5efb74",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/portrait_base/attempt1.png",
+        "sha256": "6a3525b682c1f5eb8f205cba549e680663b421a79e9dc7e7a0004d3d2b2ace72",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/portrait_victory/attempt1.png",
+        "sha256": "ee54731a0d2e5e72a11886fc0d948dbd0a15622e3e50d62ef3ec31c632b06c09",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/portrait_wounded/attempt1.png",
+        "sha256": "70376c9e1f7fed67f2e36e2485486399839b7d0347655b63de506d7240a9cbd1",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/SE/move/attempt1.png",
+        "sha256": "437690e947e855123aa23ef3f1bf2a5fa101bb76030efadbac7dbd8d9d0d54f6",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/NE/move/attempt1.png",
+        "sha256": "fd85aa2d8dec9cd3f2b4d9ae6eb56d5e5bfaa8f67666d1e01f392f33f2df98d6",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/SE/hit/attempt1.png",
+        "sha256": "b32d56d96bbe75ff73eacae7f80074bbb3feb97a4280463f20699a16d2f695b4",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/NE/hit/attempt1.png",
+        "sha256": "e9e1f6918df9495a42201790bb77cc7ecc81054b46ccb43ec050ab1b1f04f871",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/SE/death/attempt1.png",
+        "sha256": "ca294de56b45a06d7f74de48b943717b942331dd5775deafe0ec02896b4c9c4f",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/NE/death/attempt1.png",
+        "sha256": "96998db03c6a13abf8f8d5b7240d7a9e16d3350c9712ca891ea76200d2c7bd71",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/portrait_base/attempt1.png",
+        "sha256": "47c45c5018fb07c4a9980b27c8123ae68a73312554ca372f09beaf19e51ca69e",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/portrait_victory/attempt1.png",
+        "sha256": "92aae5cf57482b103976972b11010f0ac55f529624962591aa06fe39f0fe931a",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/portrait_wounded/attempt1.png",
+        "sha256": "61d28906d5935dd38b22c1318c27fd0fabaa03d15476a198fd39942b4bd4e8b6",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch2/stone_sentinel-rest-review-1.png",
+        "sha256": "64f3a5eb7716548e267c0cf513ac52805ec969be9ec3fc1538d0aa159562d583",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch2/stone_sentinel-rest-review-2.png",
+        "sha256": "dcae247fcc66c9a452153e355c9cff6ab1ccbeef1e5fd97a11534385ddbddba3",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch2/stone_sentinel-rest-review-3.png",
+        "sha256": "d08885be95eccc3c4ed49dd025c2d52ea78afeccf787d193ca8e79c85349d144",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch2/stone_sentinel-rest-review-4.png",
+        "sha256": "26d28c01d131bacf2af302fe00faaa8ced921c44336eb83190ad19fa88d332e6",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T04:22:53.264479+00:00"
+  },
+  {
+    "species": "war_drummer",
+    "stage": "bible",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed final three-view bible and approved concept board. Maestro retains tall plume shako, drum rack and front snare, paired batons, navy/ivory uniform with small original red headwrap. Thunder drummer keeps huge horizontal barrel, horned iron helmet, paired lightning mallets and broad blue back-banner arch; local blue lightning. Friendly stylized skull face, no flesh/horror; rear shows proper back/head/rack and normal front-drum occlusion. Both bold tier-two shapes retained.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/bible/attempt1.png",
+        "sha256": "2abbb1e157cad72177a6b46cb5c54eaeffede7ca0d9ec751b5336de9be354761",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/bible/attempt1.png",
+        "sha256": "024b1162e75183497fe3eb55301aa3702f90d193a949504c8d474ffe7e0de753",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch2/war_drummer-bible-review-1.png",
+        "sha256": "d839e23b8b77d2759be9ba872a1dc999102e3bfa6b71a10538a148cfa6129b7c",
+        "size": [
+          960,
+          840
+        ]
+      }
+    ],
+    "utc": "2026-11-11T04:25:42.640775+00:00"
+  },
+  {
+    "species": "war_drummer",
+    "stage": "idle",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed final four rows against bible. Maestro tall shako/plume, two back drums/front snare, paired batons/navy uniform remain. Thunder huge barrel/horned helmet/paired mallets/banner arch/local blue arc remain. Corrected mirrored NE cameras: maestro rear drum rack SCREEN-RIGHT, visible baton LEFT; thunder blue arc LEFT and scarf tail RIGHT. True rear, no front face, clean native alpha/no white body halo and stable promoted silhouettes.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/SE/idle/attempt1.png",
+        "sha256": "8fa71fc334a785ff1b1a9169c773009cca8891d1aaf62e1256244e5eb9722ca5",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/NE/idle/attempt3.png",
+        "sha256": "26702f69f4cb5b2ad3e7b084770beee86c4e9975f28c93397ba42e570ae76dbe",
+        "attempt": 3
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/SE/idle/attempt1.png",
+        "sha256": "e8dba54b709893d35b72fd43b8f55cc442be67aa8e7560ba930da826a3c7afc5",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/NE/idle/attempt2.png",
+        "sha256": "51562dfd608ac4072711455b308bf6ec30ed9e21bc39bbc2433eb45fec318f2e",
+        "attempt": 2
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch2/war_drummer-idle-review-1.png",
+        "sha256": "bd797685594d10075f69ed403af5322d89ec2b47fc772dd6fd9b9c6a185c7536",
+        "size": [
+          960,
+          720
+        ]
+      }
+    ],
+    "utc": "2026-11-11T04:30:52.641657+00:00"
+  },
+  {
+    "species": "war_drummer",
+    "stage": "combat",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed both final combat contact pages after SE-maestro isolation and NE-thunder color retries. Paired batons/mallets strike front snare or barrel at F3 with recoveries; tall plume/rack/front drum or huge barrel/horned helmet/banner arch remain. NE maestro rack RIGHT; thunder arc LEFT/scarf RIGHT, true rear and normal front-drum occlusion. Skill F3/F4 brightens existing rims/notes or blue runes/arc with material colors retained, no whole-body halo.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/SE/attack/attempt2.png",
+        "sha256": "dbf01e067fd7376dc084649399cd67f4026897f319512c36d94bf41bc6f1ed8a",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/NE/attack/attempt1.png",
+        "sha256": "70de244e19960c5f1a5029c5190d5473b866f90e4140f6392e0595f4596da515",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/SE/skill/attempt1.png",
+        "sha256": "16385623e22d6ca2e890b396d275abed79368591182db4de1140d4f0933f594e",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/NE/skill/attempt1.png",
+        "sha256": "0d23cba6529b4aded1a8917ac9e319d996bbd5595c00130415ed83ec975840ac",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/SE/attack/attempt1.png",
+        "sha256": "222c00033d69813d7532eb232790fe141f88637dd6154f4d883dc00c8f00519e",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/NE/attack/attempt1.png",
+        "sha256": "c8f9418bb8e41ca0c6804c5450afa55bfb691e249f1639b74d53d3e695cb1b55",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/SE/skill/attempt1.png",
+        "sha256": "0424a0ba8fa74190b1ed6a295988728b968b12f4d8e6a4832d8e687289c7784c",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/NE/skill/attempt2.png",
+        "sha256": "9dbaac2bd4c87f73020a3096f9d1aac944bbd78a991c0293afef4832006bebf3",
+        "attempt": 2
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch2/war_drummer-combat-review-1.png",
+        "sha256": "1129b0128f6b0506c6bf6fffa8f102ab6dd14914f9a0ac78189493b2af499747",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch2/war_drummer-combat-review-2.png",
+        "sha256": "2bd2e393bbebb0f178797d1be81909ddc77757bd06d858be813b4b95bf2f5666",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T04:37:09.965884+00:00"
+  },
+  {
+    "species": "war_drummer",
+    "stage": "rest",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Reviewed all final rest contact pages and corrected move rows. Tall shako/plume, drum rack/front snare, paired batons remain; thunder huge barrel/paired mallets/horned helmet/banner arch remain through march, recoil and gentle collapse. NE maestro rack RIGHT, thunder arc LEFT/scarf RIGHT. Replaced NE-maestro full-body white halo with clean edges and fixed top. Portraits retain friendly skull face, neutral/proud smile versus drooping weary eyes/closed mouth, no flesh or horror.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/SE/move/attempt1.png",
+        "sha256": "8bbaf33590bc7924aa92bd3c31322af118ec77d06767b42fa62589526df4ed7f",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/NE/move/attempt3.png",
+        "sha256": "7badd6e075b1fcd833400de9d08be1b24df4c5a071fd27a42c0ca04647abedb7",
+        "attempt": 3
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/SE/hit/attempt1.png",
+        "sha256": "b5c38fb79bd588df742e6f7ce03f7494a9288aed680e46753139754aa4eb556a",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/NE/hit/attempt1.png",
+        "sha256": "35be919383cc079f70b44bf1c629351a2282e87706ea424932c3b2c2b1e9e718",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/SE/death/attempt1.png",
+        "sha256": "cd1d269d23a7076386f2877765ff6d4daa765ab2daea7cc0576b1f47ae5791fd",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/NE/death/attempt1.png",
+        "sha256": "769fee1266d0a300143aea55da85feb90fdeec0ed278d9c7f531645f908107e9",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/portrait_base/attempt1.png",
+        "sha256": "fa7fccb12600a0b91205829e5dcc5148207500383b24f078c3cdfdb98f1d7bea",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/portrait_victory/attempt1.png",
+        "sha256": "b7f893cc4e20244cf503940b35fe36eb73c384ea2bc0c6521ae91c70bddb48cc",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/portrait_wounded/attempt1.png",
+        "sha256": "a4cc9ce5652f64eef7fb57d591593cb1dd24fd0056432b69f936e075bdfa634c",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/SE/move/attempt2.png",
+        "sha256": "751f45eeaff90f8872126f875ad9bd0c98489ad22743d6aa675c1f09cea0d6e2",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/NE/move/attempt1.png",
+        "sha256": "d4ec343e679853b9938308985e35182bc3ba228be8ceaa937e3765dd6a7e27e1",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/SE/hit/attempt1.png",
+        "sha256": "2dde42590b38c4da4d800d1e61b43a25ce55c489b01b56835aa71f0a4fdea6dd",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/NE/hit/attempt1.png",
+        "sha256": "f79d42da7ba3e4a19b0e9ad0b60a973b02c166383c9e0d2202977e5071d2f0e3",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/SE/death/attempt1.png",
+        "sha256": "6bca4cb2f7a1ed5470e4be02c797813ba36f5e486d852ee3789f1a131d88d206",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/NE/death/attempt1.png",
+        "sha256": "8d3ea8087c2abab36ee46a75ada455733a99f8dd5db10887dfd12ef913541b42",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/portrait_base/attempt1.png",
+        "sha256": "37ea0e062ac201510ee09c6f836c72ac9c56f284150221216dc5908d3800ef5c",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/portrait_victory/attempt1.png",
+        "sha256": "07155c8cac8317f0aca5e7b614de10a7174a6fd8c91f84378b54f20dca738298",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/portrait_wounded/attempt1.png",
+        "sha256": "0371a199c0238c8d146437dd4109e3d65a2814e2180043af737d53703e9597dd",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch2/war_drummer-rest-review-1.png",
+        "sha256": "276925e20528b7b284add0fd1558fca5033c932bc997e4a34609ca32dd037196",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch2/war_drummer-rest-review-2.png",
+        "sha256": "f48cb5940487e4baf0d4fca7573c559ca040eacf4711dc815d3e77c54e86f595",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch2/war_drummer-rest-review-3.png",
+        "sha256": "28aaa09315aed2f30f482f15029f3431aeccd6c3d059b5bf277e924d36ba262c",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch2/war_drummer-rest-review-4.png",
+        "sha256": "4b218e739a6fc4f2a261d28442d2b13583bd488bd2121c3eb24983d810ef3e8f",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T04:51:23.125043+00:00"
+  },
+  {
+    "species": "moon_tracker",
+    "stage": "bible",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed approved concepts and final three-view bibles; guide source unchanged. Corrected sniper NE arrow to RIGHT with true rear hood/quiver; huge crescent bow/moon/silver plate/navy cloak and purple fur retained. Guide preserves broad teal-lined constellation robe/cloak, large star staff and three close spirits, no bow. Friendly original cat-wolf face/ears, no human face; local moon/star glow only, clean nonemissive edges.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/bible/attempt2.png",
+        "sha256": "cc6327766346d45ee0ea35105fb3b2b4723a8473aacdd128aad173aef10d396b",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/bible/attempt1.png",
+        "sha256": "30e74b47d99f12f8424bd6fb5a5d3d59429b915fbdb7bad179d5af42d61d0b1a",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch2/moon_tracker-bible-review-1.png",
+        "sha256": "79cbfdcc1d76952ea013d7d7698c79f2bd5d25c8393856522c6a1d7d5729772d",
+        "size": [
+          960,
+          840
+        ]
+      }
+    ],
+    "utc": "2026-11-11T04:56:34.848614+00:00"
+  },
+  {
+    "species": "moon_tracker",
+    "stage": "idle",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed final four idle rows against bibles. Sniper retains huge bow/moon/silver armor/navy cloak; both directions aim RIGHT, NE back hood/quiver visible and no front face. Guide retains broad constellation cloak, teal lining/robe, staff and three close spirits; NE staff LEFT/case-tail RIGHT. Star-position retry fixes height; clean nonemissive edges with localized moon/star glow, large promoted silhouettes remain distinct.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/SE/idle/attempt1.png",
+        "sha256": "a7ec00cd49d0225a062d76b902dc0dce96d157c1a4a29625ff506096173006ca",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/NE/idle/attempt1.png",
+        "sha256": "ebac5bac491179703f0d7804783bad984bb76ac59eb26a87f244a09e64f3f3f0",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/SE/idle/attempt1.png",
+        "sha256": "fe81cf48eea138c4a5d141f3db12d938215e54a0c7e7364059f597e1e0f42f64",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/NE/idle/attempt2.png",
+        "sha256": "d0b39fdde0fc561003c246195eccc1e52db768c8c286127fb6e4ef617f22fbef",
+        "attempt": 2
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch2/moon_tracker-idle-review-1.png",
+        "sha256": "107ab841729f1000bcfcc5a94b5b3f8f6c695e3b06678784115200905d51d690",
+        "size": [
+          960,
+          720
+        ]
+      }
+    ],
+    "utc": "2026-11-11T05:00:10.969179+00:00"
+  },
+  {
+    "species": "moon_tracker",
+    "stage": "combat",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed both combat pages and final guide NE skill retry. Sniper keeps right-aiming crescent bow/moon/quiver/silver-navy armor in both directions, F3 compact release and recovery, no front face in rear. Guide keeps broad teal/violet constellation cloak, lantern staff and three spirits, NE staff LEFT. F3/F4 localized bow/arrow or spirit/lantern cores brighter; final NE guide leaves cloak embroidery/material exposure unchanged. Full promoted gear remains, no whole-body white halo.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/SE/attack/attempt1.png",
+        "sha256": "16e8d9d922294ce6e3192e2fcae905455a0af673cb2ff29f3b28b2b4644e44e3",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/NE/attack/attempt1.png",
+        "sha256": "92de2c0ec4b7a5181e4f96389d6893176a76e84416fff3e05b9f901e20e9274f",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/SE/skill/attempt1.png",
+        "sha256": "b4753906f43c220b378a9588a0b8029bfacc342906730ad8439535cd57853a13",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/NE/skill/attempt1.png",
+        "sha256": "5144354517579bc6330f634b5e06c108187aecb8461064d72423fa0beb8536b6",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/SE/attack/attempt1.png",
+        "sha256": "049e2beb76a9ec4c94a448ee01c988166afbce92ec7d24681e88242d7cbb2c26",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/NE/attack/attempt1.png",
+        "sha256": "c2cd7523094fd54e1f112a1c732258ed1e23124b0ee02e1ae20f94c9ca9da0ce",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/SE/skill/attempt1.png",
+        "sha256": "efbeb693f4374edaa8b4ddb6b0ef1e3428a8e7b72e10edc3519b43a115179f6a",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/NE/skill/attempt3.png",
+        "sha256": "36c878f49bb556e286987528099dd704b255bcb18f5b2efc22d8692cdfdf290a",
+        "attempt": 3
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch2/moon_tracker-combat-review-1.png",
+        "sha256": "776b4b9c245d682d83a197a3b0e297b2ab9a21772433ea770e0ef3e06f2e3f84",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch2/moon_tracker-combat-review-2.png",
+        "sha256": "3ea9dfbb900bfe11b0fcd70505bc01d17f64398a2653ec4b8f5eb9e2616234ce",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T05:07:55.700744+00:00"
+  },
+  {
+    "species": "moon_tracker",
+    "stage": "rest",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed all four rest contact pages. Sniper bow/moon/quiver/silver armor remain through walk/recoil/collapse, rightward aim and rear hood preserved; moon glow stays at its actual disc, no full-body sticker halo. Guide keeps teal robe/broad constellation cloak/star lantern/three spirits; NE staff LEFT/case-tail RIGHT, stars stable in movement and follow body on collapse. Portraits preserve purple cat-wolf face and ears with neutral/proud smile versus closed weary eyes/bandage/low head, tight upper-body framing.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/SE/move/attempt1.png",
+        "sha256": "a92b9e7d07b395527208b8086136e8f04f43b4852ddb711d13b5e5cdbc7ba2ac",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/NE/move/attempt1.png",
+        "sha256": "03af284bcf1c6332b141f28d404843c340bf050db416043bb129f93d95c4b9c7",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/SE/hit/attempt1.png",
+        "sha256": "5db5ff2ec33eb4748a568afe22af31eb9f0234639d51308bf15214a9fee16c19",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/NE/hit/attempt1.png",
+        "sha256": "a33e9ab0fa86bff88e075ffb864a43722407c7cabc2a9abb34658cc1db0184fd",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/SE/death/attempt1.png",
+        "sha256": "b0179d1d6be1c5878e591b8b950a16bc05a463cc51dd71d76f83aaa6771d3230",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/NE/death/attempt1.png",
+        "sha256": "c41361e4e1dbcfbb13df19dde75f1812bf84d64901df380a1435873069c647f3",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/portrait_base/attempt1.png",
+        "sha256": "c232ddf4594beb0c077c6ffaf40c1bdbf87c0b2507327032fdfded0042095564",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/portrait_victory/attempt1.png",
+        "sha256": "414cbb16be70553c6e67a16f5b9de3c184a6993149156da635beb42388060023",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/portrait_wounded/attempt1.png",
+        "sha256": "bcd76f7e6d672faef7c5dd49440f630b485c4d340c39b5abdd7f9ff4bf99054f",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/SE/move/attempt1.png",
+        "sha256": "41cc33c381dcd98b05088768e86d5c77002f1765f9955a28f6736f02ed7351fb",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/NE/move/attempt1.png",
+        "sha256": "f10c61cc58927054901edbd267d893aac446ae1f37be854e3dc26f5b34f12b31",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/SE/hit/attempt1.png",
+        "sha256": "958d3bec8051034e618f829dc067fcf8d22c63787706f9566e18504b791631b5",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/NE/hit/attempt1.png",
+        "sha256": "4840319e665836abf3b93d925fc72a5bb93256e569b4db59c40a5131d42fcb9c",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/SE/death/attempt1.png",
+        "sha256": "1722d2dbfe84e90709f4598ddbf2587922362c63d459ec34e6b6ce9a7b0ffc6c",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/NE/death/attempt1.png",
+        "sha256": "1333e77f72039bd33ef23fd7873f078996ec47e1e91cde4000b93a1b7029a902",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/portrait_base/attempt1.png",
+        "sha256": "d6b76e0a450e1746892650e830b0b30715ccccc4d04d8a0805eaf5a85f149e36",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/portrait_victory/attempt1.png",
+        "sha256": "1c0dd3ac7df6366155f7938b4e8ef8c15d3ecf30d07a360190160e71920ce3fe",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/portrait_wounded/attempt1.png",
+        "sha256": "cc53fb316e1143a8ba5b9d8929a9ee406ad08a882fa6314337023ad6febe363b",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch2/moon_tracker-rest-review-1.png",
+        "sha256": "1466aa4d366c0cdba6c7edb6c49314ae3748e6eda952aef6690ef2d9d2c649e6",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch2/moon_tracker-rest-review-2.png",
+        "sha256": "69f54fcc9185971a785d7f5709140000c45ad733b6e5e7cac3b7b15e1abd043e",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch2/moon_tracker-rest-review-3.png",
+        "sha256": "1080b393ba3cb70986602fcd6b1793c1545aadb6d1b63838f017b91e11c2c35a",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch2/moon_tracker-rest-review-4.png",
+        "sha256": "c6dffe1bee63cca4879821cb6b8fb6953fdb732d3b6c1a29c5f601d12756dd7b",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T05:19:42.121969+00:00"
+  },
+  {
+    "species": "mimic_porter",
+    "stage": "bible",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed final front/SE/NE bible and approved concept board. Vault retains broad reinforced safe, coin/gem pile/crown hinges, dial ornaments, original toothy lid/tongue and large key lantern. Surprise box retains tall spring/star lid, large purple ribbon/base and star wand, no humanoid/clown head. True rear shows flat back panels/star lid and bow, no new rear face; both held tools SCREEN-LEFT. Distinct squat gold versus tall purple silhouettes, clean nonemissive edges/local glow.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/bible/attempt1.png",
+        "sha256": "59bca9beb60f8b834779df087f4fc6aae26cc568ad33899bfb64c212866f2ae7",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/bible/attempt1.png",
+        "sha256": "cc8f065bdc6a0a7627dbc0687408332115d448d760a85fb031539641b1529445",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch2/mimic_porter-bible-review-1.png",
+        "sha256": "a981933bd56114950d8eeee071cd211fc1cf032665093279687da68924fc28a3",
+        "size": [
+          960,
+          840
+        ]
+      }
+    ],
+    "utc": "2026-11-11T05:22:46.895588+00:00"
+  },
+  {
+    "species": "mimic_porter",
+    "stage": "idle",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed final four idle rows against bible. Vault remains broad reinforced gold/teal safe with crown/coins/key lantern; NE fixed top gem and tool layout fixes drift, no rear mouth/eyes. Surprise box remains tall spring/star lid/purple ribbon/star wand with restrained antique-brass native materials, no new humanoid head. Both NE tools LEFT and true rear panels/bow; clean edges no global white halo, no spring bob or large silhouette shrink.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/SE/idle/attempt1.png",
+        "sha256": "14ce974a724508cd8b0a5f886656166acd96b43ced6dd91e8e630c228ff31b03",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/NE/idle/attempt2.png",
+        "sha256": "57c6d2472b8a3877fe6234efadbe0292d2ef480be43722c0a34681831a111c35",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/SE/idle/attempt2.png",
+        "sha256": "1764471bebea4cf903694679914d71c37c5a8226c98f7adb26b8e962a15ca78d",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/NE/idle/attempt2.png",
+        "sha256": "e820a582b26406b0473f90d4878acd2ca80bc422f540ffad77e7520ed1bffc2d",
+        "attempt": 2
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch2/mimic_porter-idle-review-1.png",
+        "sha256": "436c6d35c364c9c9c13fd07ba89de5a3e4f3c575a8c2e90eb9dfd9caaa414390",
+        "size": [
+          960,
+          720
+        ]
+      }
+    ],
+    "utc": "2026-11-11T05:28:57.734872+00:00"
+  },
+  {
+    "species": "mimic_porter",
+    "stage": "combat",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed both final combat contact pages and updated surprise SE-attack retry. Vault short lid bite at F3 keeps reinforced safe/crown/coin pile/key lantern; rear lid hinge motion shows no invented rear face. Surprise keeps star lid/spring/purple ribbon/star wand with jaw snap at F3 and recovery, no victim or humanoid head. NE tools LEFT, rear panels/bow correct. Local gem/key-lantern or pink star cores intensify F3/F4 without material recoloring or full-body white halo; frame separation and restrained attack height fixed.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/SE/attack/attempt1.png",
+        "sha256": "1cdf1b604da5630b7a1dabfb973df94ec68c82cf9bfb0eaf526c52a6b7635127",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/NE/attack/attempt1.png",
+        "sha256": "50f25d987c59908cdf9aff10c5284f5f3e8d2e4d86ae0949d0addf10cc3bd445",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/SE/skill/attempt1.png",
+        "sha256": "bdff3f5174f3e4fcd8955e7080f6f9122f009aa2f4dd517d77f793355438578d",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/NE/skill/attempt1.png",
+        "sha256": "b5a4a974e6f3cc21fd807f27cc6ddee2a7fb579a05dea38bec5dc2922c8c8222",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/SE/attack/attempt3.png",
+        "sha256": "36b922955c38f66341bbb7cad731abbf5dd1e507f8c5eb317bbc01a72ca42fe3",
+        "attempt": 3
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/NE/attack/attempt1.png",
+        "sha256": "d9957f291d76f58e420eb91c17cbb5e5a0fb3c8980836ac84c2659ea30f39043",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/SE/skill/attempt1.png",
+        "sha256": "f68be52b950e924c169e10c97f9545814a5ee8e56fd30a20a6e4be1b29f915fc",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/NE/skill/attempt1.png",
+        "sha256": "b50cbfa06fa5645650817ab7ba1b9fba66139bf2021a862f9267484941b211a5",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch2/mimic_porter-combat-review-1.png",
+        "sha256": "c662f184d5b4e15866ca42afbc5ba748307f86fb708d6fcfce0118cf4e86b8cf",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch2/mimic_porter-combat-review-2.png",
+        "sha256": "728efd302c03ee6f45a4307953b84176dd2a02a6b10a8e4c684b3f77bd1bf606",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T05:36:33.060535+00:00"
+  },
+  {
+    "species": "mimic_porter",
+    "stage": "rest",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed all final rest contact pages and updated movement rows. Vault safe/crown/coins/key lantern stay through step/recoil/collapse; NE fixed gem/lantern positions and rear panels without mouth/eyes. Surprise full star lid/spring/purple ribbon/wand remain through small steps/recoil/collapse; NE flat star back and bow, no face. Native alpha movement replacements clean, no whole-body white halo. Portraits focus box lid/face and signature gear, no humanoid head/feet; wounded sagging lid/dial ornaments and box bandage differ from open-mouth neutral/victory.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/SE/move/attempt1.png",
+        "sha256": "f75a483e02a6ad4c2b24c31d841ca8ed15e9fa198a8547a4e05bc0459af8c001",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/NE/move/attempt2.png",
+        "sha256": "36c22a78e19765bb634cec4e6b628173f155a7f3771fe6174ce2f8b453f12762",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/SE/hit/attempt1.png",
+        "sha256": "81079556e3e78671a8bd2563eedd1c79e0cb6ed064d2c7521347efa187ba4121",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/NE/hit/attempt1.png",
+        "sha256": "9e9700fb6ef324d080abc1470ca81777ed785b8c85b7f69b4d56a382068b72fd",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/SE/death/attempt1.png",
+        "sha256": "a83cfe762d675d19baee8388a156e3ca2e4e5a9023a23528712f825ff5579285",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/NE/death/attempt1.png",
+        "sha256": "f86e4753e09707ddf217c0a2dab98bebfd7496ed6975e31fcd20cdf5cfecf359",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/portrait_base/attempt1.png",
+        "sha256": "2fb8ad4942961af6fc6dcf77f8868850e16fdda09fe51db9c580ef834908625b",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/portrait_victory/attempt1.png",
+        "sha256": "bba46c6b8449d60ab766767d568367b409cfea6e575f2e9e86f9c1113f3d0a39",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/portrait_wounded/attempt1.png",
+        "sha256": "001f17a91c3b2f0110319b879b34d9e43281cfd43b5598aadb524dcac456ab03",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/SE/move/attempt2.png",
+        "sha256": "b2b061a4835e1789bdb7efff7a0e33cceb2be12ebaea6d5a236e4b1b3233e817",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/NE/move/attempt1.png",
+        "sha256": "7253beba8eeea762d8ddf8e64042571af8a7b08bc600a0b38508331a4e1d17ec",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/SE/hit/attempt1.png",
+        "sha256": "1641c2ede196d6c9babf00bf71dc8e6a07a2c65ef2312d83d35e25d5124de1f9",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/NE/hit/attempt1.png",
+        "sha256": "cf4fcae96d57f12e34afc6505e7973dc7f7dee51b950206c025ec928357520a8",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/SE/death/attempt1.png",
+        "sha256": "91c014b079d81539f59852307a7654c8c4f2744cc90ec7f3a2f125166e49b51d",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/NE/death/attempt1.png",
+        "sha256": "7106bdc965dad9e6c728ccfe08bb3b49fb8e06264c3203e787f226ed4d36dd87",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/portrait_base/attempt1.png",
+        "sha256": "bfd4e99bc86497d704c56abbc7bac0ba1dd4236adefad26d6eadeb8ed2b5b271",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/portrait_victory/attempt1.png",
+        "sha256": "acd26b22c8e5dd82c57e7fa7c68fe6d91df31ac722c0b1aae9f9df1728b9727e",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/portrait_wounded/attempt1.png",
+        "sha256": "0f8412eb82c72578f81c009b66eb5cd28485516f16550f5335f8a44e840eddf0",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch2/mimic_porter-rest-review-1.png",
+        "sha256": "bc9c18e9589610f0b884d8e8c357f06f3f3517ace5574e60c55968072ea20af4",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch2/mimic_porter-rest-review-2.png",
+        "sha256": "fafc4a5196a6713536ae0c7773a0864f6fdad9e18fef05e465a4fca0f9fcf741",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch2/mimic_porter-rest-review-3.png",
+        "sha256": "c3830a9779677c7fd5483195475ea2506959665ae616581bb8086b3675e191a1",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch2/mimic_porter-rest-review-4.png",
+        "sha256": "d37873cfaade154a405bf9d927dca6bc4afb5be1171008683f382fb5e1f3166f",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T05:50:49.419376+00:00"
+  }
+]

@@ -1,0 +1,392 @@
+{
+  "asset": "war_drummer_marching_maestro",
+  "kind": "row",
+  "direction": "NE",
+  "slot": "move",
+  "attempt": 2,
+  "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/NE/move/attempt2.png",
+  "sha256": "98619d8b793e8ff03e8c8dbcfbaf5fe2d93aa1fcf5af6731f43e15464e910a19",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-5145daf6-16bd-4a8a-9d90-07a5acf7a3dd.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.24861051758696825,
+  "native_alpha": true,
+  "failures": [
+    "Human updated move contact: height is now stable but broad pale white-gray sticker haze surrounds entire shako/plume/body/boots, unlike approved clean NE idle. Regenerate crisp nonemissive cloth/bone edges with actual alpha-zero exterior. Light only tight at existing two music notes or tiny baton tips; no whole-body outer glow. Preserve rear drum rack SCREEN-RIGHT, same NE camera and fixed plume top, small leg-only march."
+  ],
+  "frames": [
+    {
+      "slot": "move",
+      "frame": 0,
+      "cell": 0,
+      "height": 182,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 39.376303136585044,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.5494505494505495,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "move",
+      "frame": 1,
+      "cell": 1,
+      "height": 181,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 39.339337691262244,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.5494505494505495,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "move",
+      "frame": 2,
+      "cell": 2,
+      "height": 182,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 39.05817955461897,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.5494505494505495,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "move",
+      "frame": 3,
+      "cell": 3,
+      "height": 182,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 39.42737405947567,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.5494505494505495,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "move",
+      "frame": 4,
+      "cell": 4,
+      "height": 182,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 39.661723233579174,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.5494505494505495,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "move",
+      "frame": 5,
+      "cell": 5,
+      "height": 181,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 39.75601129785625,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.5494505494505495,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": false,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "consistency": {
+    "silhouette_area": [
+      12629,
+      12635,
+      12497,
+      12298,
+      12131,
+      12377
+    ],
+    "area_spread_fraction": 0.04055413252511164,
+    "area_cv": 0.014532739287119062,
+    "mean_rgb": [
+      [
+        148.66674706039828,
+        119.63702325491157,
+        90.97317780486179
+      ],
+      [
+        149.40890867086324,
+        119.76309444818357,
+        90.66296319615566
+      ],
+      [
+        149.39285054935604,
+        120.08049536412938,
+        91.48739811297429
+      ],
+      [
+        148.2909419938901,
+        118.80700342694986,
+        90.08399050854922
+      ],
+      [
+        149.99392400413214,
+        120.52318552659631,
+        91.6321854546104
+      ],
+      [
+        149.61404180186784,
+        120.216072095465,
+        91.42971124632469
+      ]
+    ],
+    "max_pairwise_mean_rgb_distance": 2.87094693739962,
+    "body_centroids": [
+      [
+        128.0229630216169,
+        142.55918916778842
+      ],
+      [
+        129.194618124258,
+        143.01226751088248
+      ],
+      [
+        130.10858606065455,
+        141.31839641513963
+      ],
+      [
+        132.3980322003578,
+        140.65831842576029
+      ],
+      [
+        134.54142280108812,
+        140.6339955485945
+      ],
+      [
+        132.57938111012362,
+        141.8641027712693
+      ]
+    ],
+    "equipment_proxies": {
+      "navy_uniform": {
+        "frames": [
+          {
+            "pixels": 2515,
+            "centroid": [
+              120.83220675944334,
+              136.38131212723658
+            ]
+          },
+          {
+            "pixels": 2461,
+            "centroid": [
+              122.72287687931735,
+              136.0012190166599
+            ]
+          },
+          {
+            "pixels": 2491,
+            "centroid": [
+              122.49939783219591,
+              132.63348052990767
+            ]
+          },
+          {
+            "pixels": 2438,
+            "centroid": [
+              124.87612797374898,
+              134.58121410992618
+            ]
+          },
+          {
+            "pixels": 2300,
+            "centroid": [
+              128.30521739130435,
+              130.38086956521738
+            ]
+          },
+          {
+            "pixels": 2456,
+            "centroid": [
+              125.79275244299674,
+              133.22109120521174
+            ]
+          }
+        ],
+        "presence_proxy": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "presence_fraction": 1.0,
+        "min_to_median_area_ratio": 0.9355297945901973,
+        "max_centroid_shift_px": 9.583903111154628
+      }
+    },
+    "glow_bright_color_pixels": [
+      3368,
+      3518,
+      3401,
+      3318,
+      3454,
+      3401
+    ],
+    "limits": {
+      "area_spread": 0.3,
+      "mean_rgb_delta": 25,
+      "equipment_centroid_px": 18
+    },
+    "limitations": "Equipment is COLOR+REGION proxy, not semantic detection. Presence/occlusion and skill brighter-glow require human contact-sheet confirmation. Death silhouette/position changes are intentional and reported, not forced equal.",
+    "failures": [],
+    "pass_all": true
+  },
+  "transforms": [
+    {
+      "source_bbox": [
+        67,
+        158,
+        367,
+        573
+      ],
+      "scale": 0.45161290322580644,
+      "destination": [
+        60,
+        46
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        409,
+        160,
+        722,
+        571
+      ],
+      "scale": 0.45161290322580644,
+      "destination": [
+        57,
+        47
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        751,
+        158,
+        1068,
+        571
+      ],
+      "scale": 0.45161290322580644,
+      "destination": [
+        56,
+        46
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1103,
+        159,
+        1405,
+        572
+      ],
+      "scale": 0.45161290322580644,
+      "destination": [
+        60,
+        46
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1449,
+        158,
+        1746,
+        571
+      ],
+      "scale": 0.45161290322580644,
+      "destination": [
+        61,
+        46
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1805,
+        159,
+        2095,
+        571
+      ],
+      "scale": 0.45161290322580644,
+      "destination": [
+        62,
+        47
+      ],
+      "body_foot232": true
+    }
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 703868,
+    "after_resize": 3352
+  },
+  "visible_islands": 59,
+  "island_owner_conflicts": 0,
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "particle_ownership": "whole connected visible islands: contained body seed owns entire fringe; seedless particles require unique nearest-body owner; touching bodies rejected; max distance30% source bay; bbox within own bay plus15% angled-equipment allowance",
+  "pass_all": false,
+  "assembled": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/assembled/rows/NE/move/attempt2.png",
+  "human_review_rejection": "Human updated move contact: height is now stable but broad pale white-gray sticker haze surrounds entire shako/plume/body/boots, unlike approved clean NE idle. Regenerate crisp nonemissive cloth/bone edges with actual alpha-zero exterior. Light only tight at existing two music notes or tiny baton tips; no whole-body outer glow. Preserve rear drum rack SCREEN-RIGHT, same NE camera and fixed plume top, small leg-only march."
+}

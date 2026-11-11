@@ -1,0 +1,20 @@
+{
+  "source": "assets/source/imagegen/v140_promotion/bridge_troll_shelter_plank/portrait-base-original.png",
+  "sha256": "5d2803ec9684e115733b78163dc0975f00441e1c19b6d0819810acbab7c72642",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.4293450750262636,
+  "native_alpha": true,
+  "pass_all": true,
+  "failures": [],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 40690,
+    "after_resize": 2010
+  },
+  "assembled": "assets/source/imagegen/v140_promotion/bridge_troll_shelter_plank/assembled/portrait-base.png"
+}

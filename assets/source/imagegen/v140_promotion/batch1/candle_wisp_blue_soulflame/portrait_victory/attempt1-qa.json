@@ -1,0 +1,27 @@
+{
+  "asset": "candle_wisp_blue_soulflame",
+  "kind": "portrait_victory",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/portrait_victory/attempt1.png",
+  "sha256": "f5783a27acbdbd0192ae68efc1cba67161400d775d9ac0b6af792c67daf6d13e",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-9cdc2c70-023e-4bdc-bf02-a0e18569c4a9.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.3210479257444757,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/assembled/portrait_victory-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 20416,
+    "after_resize": 3109
+  },
+  "pass_all": true
+}

@@ -1,0 +1,392 @@
+{
+  "asset": "under_bed_shadow_shadow_assassin",
+  "kind": "row",
+  "direction": "NE",
+  "slot": "move",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/NE/move/attempt1.png",
+  "sha256": "9b1d341dfa47530a2be0e7b3d18101bf92a5ac001ea641b36616ef9ffd6f3726",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-bbd60dcf-cfcb-4bc7-abaf-d39c1926b5e8.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.4788080085060489,
+  "native_alpha": true,
+  "failures": [
+    "Human contact review: a broad pale gray-white sticker-like haze surrounds hood, scarf and lower boots, unlike approved clean NE idle. Regenerate with crisp nonemissive material edges and actual clear alpha; keep luminous glow ONLY tightly around the existing back crescent and dagger edges. No whole-body outer halo. Keep the same NE rear camera and two daggers."
+  ],
+  "frames": [
+    {
+      "slot": "move",
+      "frame": 0,
+      "cell": 0,
+      "height": 182,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 35.09028947105198,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.5494505494505495,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "move",
+      "frame": 1,
+      "cell": 1,
+      "height": 181,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 35.06374700607606,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.5494505494505495,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "move",
+      "frame": 2,
+      "cell": 2,
+      "height": 182,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 35.22274890988092,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.5494505494505495,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "move",
+      "frame": 3,
+      "cell": 3,
+      "height": 181,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 34.98387378136041,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.5494505494505495,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "move",
+      "frame": 4,
+      "cell": 4,
+      "height": 182,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 34.96071479509925,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.5494505494505495,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "move",
+      "frame": 5,
+      "cell": 5,
+      "height": 181,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 34.646471798843116,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.5494505494505495,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": false,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "consistency": {
+    "silhouette_area": [
+      21816,
+      20730,
+      20675,
+      21424,
+      21444,
+      21768
+    ],
+    "area_spread_fraction": 0.05354419390412727,
+    "area_cv": 0.02130229086839007,
+    "mean_rgb": [
+      [
+        146.15092777309331,
+        127.53281228772153,
+        149.09090364807525
+      ],
+      [
+        145.1153588198544,
+        126.3721117343886,
+        147.90977548830438
+      ],
+      [
+        147.94477913382758,
+        129.47094272000166,
+        150.91785494339786
+      ],
+      [
+        147.47663178076155,
+        129.0863192246207,
+        150.4563390585762
+      ],
+      [
+        146.56824004691225,
+        128.20620167710413,
+        150.17687180427717
+      ],
+      [
+        144.43691535233125,
+        126.13337463100461,
+        148.20966595730275
+      ]
+    ],
+    "max_pairwise_mean_rgb_distance": 5.547860546429763,
+    "body_centroids": [
+      [
+        111.79872570590392,
+        142.07324899156583
+      ],
+      [
+        114.97660395561988,
+        138.34886637723108
+      ],
+      [
+        116.61876662636034,
+        135.876807738815
+      ],
+      [
+        116.79312920089619,
+        139.5533513816281
+      ],
+      [
+        117.28464838649505,
+        139.24608282036934
+      ],
+      [
+        116.14452407203234,
+        141.67378721058435
+      ]
+    ],
+    "equipment_proxies": {
+      "silver_armor": {
+        "frames": [
+          {
+            "pixels": 8686,
+            "centroid": [
+              118.51508174073221,
+              135.91330877273774
+            ]
+          },
+          {
+            "pixels": 8156,
+            "centroid": [
+              123.47486512996566,
+              131.06510544384503
+            ]
+          },
+          {
+            "pixels": 8225,
+            "centroid": [
+              124.54224924012158,
+              129.75306990881458
+            ]
+          },
+          {
+            "pixels": 8560,
+            "centroid": [
+              124.3785046728972,
+              133.3820093457944
+            ]
+          },
+          {
+            "pixels": 8392,
+            "centroid": [
+              124.6392993326978,
+              132.14692564346998
+            ]
+          },
+          {
+            "pixels": 8521,
+            "centroid": [
+              124.0458866330243,
+              135.37237413449125
+            ]
+          }
+        ],
+        "presence_proxy": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "presence_fraction": 1.0,
+        "min_to_median_area_ratio": 0.9644652042807308,
+        "max_centroid_shift_px": 8.618311373249673
+      }
+    },
+    "glow_bright_color_pixels": [
+      1826,
+      1816,
+      1823,
+      1864,
+      1788,
+      1798
+    ],
+    "limits": {
+      "area_spread": 0.3,
+      "mean_rgb_delta": 25,
+      "equipment_centroid_px": 18
+    },
+    "limitations": "Equipment is COLOR+REGION proxy, not semantic detection. Presence/occlusion and skill brighter-glow require human contact-sheet confirmation. Death silhouette/position changes are intentional and reported, not forced equal.",
+    "failures": [],
+    "pass_all": true
+  },
+  "transforms": [
+    {
+      "source_bbox": [
+        75,
+        202,
+        393,
+        532
+      ],
+      "scale": 0.6570397111913358,
+      "destination": [
+        23,
+        26
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        421,
+        202,
+        741,
+        529
+      ],
+      "scale": 0.6570397111913358,
+      "destination": [
+        23,
+        26
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        759,
+        199,
+        1094,
+        523
+      ],
+      "scale": 0.6570397111913358,
+      "destination": [
+        18,
+        24
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1108,
+        201,
+        1436,
+        529
+      ],
+      "scale": 0.6570397111913358,
+      "destination": [
+        20,
+        25
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1459,
+        195,
+        1787,
+        528
+      ],
+      "scale": 0.6570397111913358,
+      "destination": [
+        20,
+        22
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1814,
+        202,
+        2130,
+        529
+      ],
+      "scale": 0.6570397111913358,
+      "destination": [
+        24,
+        26
+      ],
+      "body_foot232": true
+    }
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 327490,
+    "after_resize": 5048
+  },
+  "visible_islands": 27,
+  "island_owner_conflicts": 0,
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "particle_ownership": "whole connected visible islands: contained body seed owns entire fringe; seedless particles require unique nearest-body owner; touching bodies rejected; max distance30% source bay; bbox within own bay plus15% angled-equipment allowance",
+  "pass_all": false,
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/assembled/rows/NE/move/attempt1.png",
+  "human_review_rejection": "Human contact review: a broad pale gray-white sticker-like haze surrounds hood, scarf and lower boots, unlike approved clean NE idle. Regenerate with crisp nonemissive material edges and actual clear alpha; keep luminous glow ONLY tightly around the existing back crescent and dagger edges. No whole-body outer halo. Keep the same NE rear camera and two daggers."
+}

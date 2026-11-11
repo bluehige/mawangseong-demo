@@ -1,0 +1,208 @@
+{
+  "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+  "direct_view_count": 15,
+  "maximum_image_dimension": 960,
+  "viewed_images": [
+    {
+      "path": "tmp/v140_promotion/pilot2/view-history/selected-concepts-reference.png",
+      "sha256": "ea00a164d515f6bb3344efc26b9748c6b66db1011d56333239818a1cfaa3d579",
+      "size": [
+        960,
+        530
+      ],
+      "phase": "initial visual review, four rows rejected"
+    },
+    {
+      "path": "tmp/v140_promotion/pilot2/view-history/portrait-reference.png",
+      "sha256": "fc72a78e34f8bfe322ab01ce635830478e881b22c0a3639bd01388f2d8f04e9f",
+      "size": [
+        960,
+        640
+      ],
+      "phase": "initial visual review, four rows rejected"
+    },
+    {
+      "path": "tmp/v140_promotion/pilot2/view-history/bibles-review.png",
+      "sha256": "0a195e950d3aea2bb48756f4a689425c77197887d369c0bd70bde5a903d24ab2",
+      "size": [
+        960,
+        720
+      ],
+      "phase": "initial visual review, four rows rejected"
+    },
+    {
+      "path": "tmp/v140_promotion/pilot2/view-history/idle-stage-review.png",
+      "sha256": "507184bf8131902444db22f1fb076c90e95e8cea4f68544a6c6fba3d38eeeb6e",
+      "size": [
+        960,
+        920
+      ],
+      "phase": "initial visual review, four rows rejected"
+    },
+    {
+      "path": "tmp/v140_promotion/pilot2/view-history/spore_healer_rescue_lantern-SE-review.png",
+      "sha256": "9a5bf80ff189244a0df3910cead023d9ff2ae9f094211bb51e34e9e1cb4a41d9",
+      "size": [
+        768,
+        924
+      ],
+      "phase": "initial visual review, four rows rejected"
+    },
+    {
+      "path": "tmp/v140_promotion/pilot2/view-history/spore_healer_rescue_lantern-NE-review.png",
+      "sha256": "1dbac7700f4a0f8d02c2506e52b8636516cf924a7381810e1823b166151214e1",
+      "size": [
+        768,
+        924
+      ],
+      "phase": "initial visual review, four rows rejected"
+    },
+    {
+      "path": "tmp/v140_promotion/pilot2/view-history/spore_healer_shelter_cap-SE-review.png",
+      "sha256": "a209b22df085c0a783a81a01c69e00561c7ac308ab0dc487dfcb71736ec797a3",
+      "size": [
+        768,
+        924
+      ],
+      "phase": "initial visual review, four rows rejected"
+    },
+    {
+      "path": "tmp/v140_promotion/pilot2/view-history/spore_healer_shelter_cap-NE-review.png",
+      "sha256": "ed575bf8a129f430b5880b9a3812d00a59a23c52105d77a80aac6e3d935c30c3",
+      "size": [
+        768,
+        924
+      ],
+      "phase": "initial visual review, four rows rejected"
+    },
+    {
+      "path": "tmp/v140_promotion/pilot2/view-history/bridge_troll_queue_plank-NE-review.png",
+      "sha256": "0dee7c5134a0761d6b804a102d4bf01ffead57a11bfe4c64ee362158b73125ef",
+      "size": [
+        768,
+        924
+      ],
+      "phase": "initial visual review, four rows rejected"
+    },
+    {
+      "path": "tmp/v140_promotion/pilot2/view-history/bridge_troll_shelter_plank-SE-review.png",
+      "sha256": "0acd4643c053edd0a5b81682a86fad07d80af3705009293026a4be8b0f8c85a2",
+      "size": [
+        768,
+        924
+      ],
+      "phase": "initial visual review, four rows rejected"
+    },
+    {
+      "path": "tmp/v140_promotion/pilot2/bridge_troll_queue_plank-SE-review.png",
+      "sha256": "dd099b7112bf6d750b452b161269795c92854a2e88a58c21da1764134dd1aaa8",
+      "size": [
+        768,
+        924
+      ],
+      "phase": "final visual review"
+    },
+    {
+      "path": "tmp/v140_promotion/pilot2/bridge_troll_shelter_plank-NE-review.png",
+      "sha256": "41463a821c40fbcf7c2d8d54fcacef352c58a4a2497f823c806b07b3bccf6d1f",
+      "size": [
+        768,
+        924
+      ],
+      "phase": "final visual review"
+    },
+    {
+      "path": "tmp/v140_promotion/pilot2/portraits-twelve.png",
+      "sha256": "c07ed53da5f8a9e83e804a120b713efdce661d56722c0ed994d86dcdf5127dfc",
+      "size": [
+        960,
+        870
+      ],
+      "phase": "final visual review"
+    },
+    {
+      "path": "tmp/v140_promotion/pilot2/concept-vs-idle-all-four.png",
+      "sha256": "616787bc566e0ad8e859b92eff402971901b4d1e5482da724bc19babbd3f1e62",
+      "size": [
+        960,
+        960
+      ],
+      "phase": "final visual review"
+    },
+    {
+      "path": "tmp/v140_promotion/pilot2/final-visual-corrections.png",
+      "sha256": "239e534fa9fb5f497dc14258f6382f574369bbcd92e14ba3a3113e06a79fcb85",
+      "size": [
+        960,
+        860
+      ],
+      "phase": "final visual review"
+    }
+  ],
+  "selected_rows": {
+    "spore_healer_rescue_lantern/SE/idle": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_rescue_lantern/SE/idle/attempt2.png",
+    "spore_healer_rescue_lantern/SE/move": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_rescue_lantern/SE/move/attempt1.png",
+    "spore_healer_rescue_lantern/SE/attack": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_rescue_lantern/SE/attack/attempt2.png",
+    "spore_healer_rescue_lantern/SE/skill": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_rescue_lantern/SE/skill/attempt1.png",
+    "spore_healer_rescue_lantern/SE/hit": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_rescue_lantern/SE/hit/attempt1.png",
+    "spore_healer_rescue_lantern/SE/death": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_rescue_lantern/SE/death/attempt1.png",
+    "spore_healer_rescue_lantern/NE/idle": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_rescue_lantern/NE/idle/attempt1.png",
+    "spore_healer_rescue_lantern/NE/move": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_rescue_lantern/NE/move/attempt2.png",
+    "spore_healer_rescue_lantern/NE/attack": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_rescue_lantern/NE/attack/attempt2.png",
+    "spore_healer_rescue_lantern/NE/skill": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_rescue_lantern/NE/skill/attempt1.png",
+    "spore_healer_rescue_lantern/NE/hit": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_rescue_lantern/NE/hit/attempt1.png",
+    "spore_healer_rescue_lantern/NE/death": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_rescue_lantern/NE/death/attempt1.png",
+    "spore_healer_shelter_cap/SE/idle": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/SE/idle/attempt2.png",
+    "spore_healer_shelter_cap/SE/move": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/SE/move/attempt1.png",
+    "spore_healer_shelter_cap/SE/attack": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/SE/attack/attempt1.png",
+    "spore_healer_shelter_cap/SE/skill": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/SE/skill/attempt2.png",
+    "spore_healer_shelter_cap/SE/hit": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/SE/hit/attempt1.png",
+    "spore_healer_shelter_cap/SE/death": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/SE/death/attempt1.png",
+    "spore_healer_shelter_cap/NE/idle": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/NE/idle/attempt1.png",
+    "spore_healer_shelter_cap/NE/move": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/NE/move/attempt2.png",
+    "spore_healer_shelter_cap/NE/attack": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/NE/attack/attempt4.png",
+    "spore_healer_shelter_cap/NE/skill": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/NE/skill/attempt3.png",
+    "spore_healer_shelter_cap/NE/hit": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/NE/hit/attempt1.png",
+    "spore_healer_shelter_cap/NE/death": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/NE/death/attempt1.png",
+    "bridge_troll_queue_plank/SE/idle": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/SE/idle/attempt2.png",
+    "bridge_troll_queue_plank/SE/move": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/SE/move/attempt1.png",
+    "bridge_troll_queue_plank/SE/attack": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/SE/attack/attempt2.png",
+    "bridge_troll_queue_plank/SE/skill": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/SE/skill/attempt2.png",
+    "bridge_troll_queue_plank/SE/hit": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/SE/hit/attempt1.png",
+    "bridge_troll_queue_plank/SE/death": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/SE/death/attempt2.png",
+    "bridge_troll_queue_plank/NE/idle": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/NE/idle/attempt1.png",
+    "bridge_troll_queue_plank/NE/move": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/NE/move/attempt1.png",
+    "bridge_troll_queue_plank/NE/attack": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/NE/attack/attempt1.png",
+    "bridge_troll_queue_plank/NE/skill": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/NE/skill/attempt1.png",
+    "bridge_troll_queue_plank/NE/hit": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/NE/hit/attempt1.png",
+    "bridge_troll_queue_plank/NE/death": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/NE/death/attempt1.png",
+    "bridge_troll_shelter_plank/SE/idle": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_shelter_plank/SE/idle/attempt1.png",
+    "bridge_troll_shelter_plank/SE/move": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_shelter_plank/SE/move/attempt1.png",
+    "bridge_troll_shelter_plank/SE/attack": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_shelter_plank/SE/attack/attempt1.png",
+    "bridge_troll_shelter_plank/SE/skill": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_shelter_plank/SE/skill/attempt3.png",
+    "bridge_troll_shelter_plank/SE/hit": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_shelter_plank/SE/hit/attempt1.png",
+    "bridge_troll_shelter_plank/SE/death": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_shelter_plank/SE/death/attempt1.png",
+    "bridge_troll_shelter_plank/NE/idle": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_shelter_plank/NE/idle/attempt3.png",
+    "bridge_troll_shelter_plank/NE/move": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_shelter_plank/NE/move/attempt1.png",
+    "bridge_troll_shelter_plank/NE/attack": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_shelter_plank/NE/attack/attempt2.png",
+    "bridge_troll_shelter_plank/NE/skill": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_shelter_plank/NE/skill/attempt2.png",
+    "bridge_troll_shelter_plank/NE/hit": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_shelter_plank/NE/hit/attempt1.png",
+    "bridge_troll_shelter_plank/NE/death": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_shelter_plank/NE/death/attempt2.png"
+  },
+  "critical_equipment_manual_check": "All224 selected frames observed across8 direction contacts plus replacement rows. Major forms retained; expected NE occlusion and intentional tool motion distinguished from disappearance.",
+  "visual_rejections": 4,
+  "limitations": [
+    "Color/region equipment proxies are not semantic proof.",
+    "Saturated bright-pixel ratios are not proof of emission; actual local F3/F4 contrast reviewed.",
+    "Motion amplitude is deliberately compact to preserve large equipment.",
+    "Tiny foliage, embroidery, particle counts are not perfectly fixed.",
+    "No Godot/runtime playback check."
+  ],
+  "confirmed": [
+    "SE/NE viewpoint",
+    "attack F3 distinct contact,including revised MoriBNE bell",
+    "F3/F4 skill glow increase",
+    "death keeps large equipment",
+    "12 portrait expressions and transparent framing"
+  ]
+}

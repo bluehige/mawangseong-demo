@@ -1,0 +1,21 @@
+{
+  "asset": "under_bed_shadow_nightmare_captain",
+  "kind": "bible",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/bible/attempt1.png",
+  "sha256": "a69bf086c98651d5327e1a14bd8a4a5b982cad6a308013811beef121aec50f60",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-42a73e4e-8682-4604-a8ed-dd4fbfc0b1d2.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.4283421344484804,
+  "native_alpha": true,
+  "failures": [],
+  "pass_all": true
+}

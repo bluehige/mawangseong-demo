@@ -1,0 +1,72 @@
+{
+  "asset": "crumpled_map_paper_crane_flight",
+  "attempt": 2,
+  "source": "assets/source/imagegen/v140_promotion/concept3/crumpled_map_paper_crane_flight/attempt2.png",
+  "sha256": "c52b9b2b6870228f506a941870ef8347c2b29256d3a8871f168a6f2241737104",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-61ed7538-b471-41a1-ad7a-5eed7ed5e23f.png",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.648190543053298,
+  "failures": [
+    "Opaque silhouette area below1.1x base"
+  ],
+  "assembled": "assets/source/imagegen/v140_promotion/concept3/crumpled_map_paper_crane_flight/assembled/attempt2-cell.png",
+  "assembly": {
+    "source_bbox": [
+      44,
+      269,
+      1211,
+      996
+    ],
+    "common_scale": 0.19880034275921166,
+    "destination": [
+      12,
+      87
+    ],
+    "body_foot_target": 232,
+    "alpha_cleanup_before": 37006,
+    "alpha_cleanup_after": 1187
+  },
+  "tile_bbox": [
+    12,
+    87,
+    244,
+    232
+  ],
+  "opaque_area_ratio": 0.9915161738440167,
+  "black_iou_with_base": 0.7018994318663614,
+  "inspection": {
+    "frames": [
+      {
+        "slot": "concept",
+        "frame": 0,
+        "cell": 0,
+        "height": 145,
+        "foot_y": 232,
+        "foot_delta": 0.0,
+        "foot_exempt": false,
+        "edge_pixels": 0,
+        "overflow": "NO_EDGE_CONTACT",
+        "border_noise_pixels": 0,
+        "fringe_noise_pixels": 0,
+        "palette_distance": null,
+        "strike_frame": false,
+        "empty": false,
+        "height_spread_percent": 0.0,
+        "height_limit_percent": null,
+        "height_check": "N/A",
+        "foot_check": "PASS"
+      }
+    ],
+    "has_strike_frame": false,
+    "native_alpha": true,
+    "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+    "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+  },
+  "pass_all": false,
+  "generated_date": "2026-11-10"
+}

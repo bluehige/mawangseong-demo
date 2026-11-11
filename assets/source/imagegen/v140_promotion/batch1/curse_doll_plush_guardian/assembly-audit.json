@@ -1,0 +1,886 @@
+{
+  "selected_rows": [
+    {
+      "direction": "SE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_plush_guardian/SE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            88,
+            209,
+            464,
+            568
+          ],
+          "scale": 0.5905292479108635,
+          "destination": [
+            17,
+            21
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            639,
+            208,
+            1009,
+            568
+          ],
+          "scale": 0.5905292479108635,
+          "destination": [
+            19,
+            19
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1177,
+            209,
+            1553,
+            568
+          ],
+          "scale": 0.5905292479108635,
+          "destination": [
+            17,
+            21
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1720,
+            209,
+            2094,
+            568
+          ],
+          "scale": 0.5905292479108635,
+          "destination": [
+            17,
+            21
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_plush_guardian/SE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            44,
+            237,
+            331,
+            520
+          ],
+          "scale": 0.75177304964539,
+          "destination": [
+            20,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            408,
+            237,
+            693,
+            520
+          ],
+          "scale": 0.75177304964539,
+          "destination": [
+            21,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            773,
+            239,
+            1060,
+            520
+          ],
+          "scale": 0.75177304964539,
+          "destination": [
+            20,
+            22
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1137,
+            239,
+            1421,
+            521
+          ],
+          "scale": 0.75177304964539,
+          "destination": [
+            21,
+            21
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1492,
+            239,
+            1783,
+            520
+          ],
+          "scale": 0.75177304964539,
+          "destination": [
+            18,
+            22
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1859,
+            237,
+            2144,
+            521
+          ],
+          "scale": 0.75177304964539,
+          "destination": [
+            21,
+            19
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_plush_guardian/SE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            68,
+            253,
+            336,
+            529
+          ],
+          "scale": 0.7653429602888087,
+          "destination": [
+            25,
+            21
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            413,
+            250,
+            699,
+            529
+          ],
+          "scale": 0.7653429602888087,
+          "destination": [
+            18,
+            18
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            761,
+            256,
+            1049,
+            529
+          ],
+          "scale": 0.7653429602888087,
+          "destination": [
+            18,
+            23
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1113,
+            255,
+            1414,
+            529
+          ],
+          "scale": 0.7653429602888087,
+          "destination": [
+            13,
+            22
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1493,
+            252,
+            1768,
+            529
+          ],
+          "scale": 0.7653429602888087,
+          "destination": [
+            23,
+            21
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1852,
+            251,
+            2128,
+            529
+          ],
+          "scale": 0.7653429602888087,
+          "destination": [
+            22,
+            19
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_plush_guardian/SE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            52,
+            260,
+            323,
+            527
+          ],
+          "scale": 0.7969924812030075,
+          "destination": [
+            20,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            415,
+            260,
+            684,
+            527
+          ],
+          "scale": 0.7969924812030075,
+          "destination": [
+            21,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            775,
+            260,
+            1047,
+            527
+          ],
+          "scale": 0.7969924812030075,
+          "destination": [
+            19,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1132,
+            260,
+            1405,
+            527
+          ],
+          "scale": 0.7969924812030075,
+          "destination": [
+            19,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1493,
+            260,
+            1762,
+            527
+          ],
+          "scale": 0.7969924812030075,
+          "destination": [
+            21,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1853,
+            259,
+            2119,
+            527
+          ],
+          "scale": 0.7969924812030075,
+          "destination": [
+            22,
+            19
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_plush_guardian/SE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            405,
+            256,
+            737,
+            571
+          ],
+          "scale": 0.6628571428571428,
+          "destination": [
+            18,
+            24
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1443,
+            281,
+            1793,
+            571
+          ],
+          "scale": 0.6628571428571428,
+          "destination": [
+            12,
+            41
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_plush_guardian/SE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            81,
+            226,
+            473,
+            545
+          ],
+          "scale": 0.5321100917431193,
+          "destination": [
+            23,
+            63
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            616,
+            256,
+            1013,
+            545
+          ],
+          "scale": 0.5321100917431193,
+          "destination": [
+            22,
+            79
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1129,
+            299,
+            1554,
+            546
+          ],
+          "scale": 0.5321100917431193,
+          "destination": [
+            15,
+            102
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1665,
+            327,
+            2101,
+            545
+          ],
+          "scale": 0.5321100917431193,
+          "destination": [
+            12,
+            117
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_plush_guardian/NE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            110,
+            202,
+            445,
+            537
+          ],
+          "scale": 0.6272189349112426,
+          "destination": [
+            23,
+            22
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            654,
+            199,
+            984,
+            538
+          ],
+          "scale": 0.6272189349112426,
+          "destination": [
+            24,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1197,
+            201,
+            1529,
+            538
+          ],
+          "scale": 0.6272189349112426,
+          "destination": [
+            24,
+            22
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1739,
+            202,
+            2076,
+            537
+          ],
+          "scale": 0.6272189349112426,
+          "destination": [
+            22,
+            22
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_plush_guardian/NE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            52,
+            228,
+            338,
+            511
+          ],
+          "scale": 0.7598566308243727,
+          "destination": [
+            19,
+            19
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            401,
+            227,
+            692,
+            511
+          ],
+          "scale": 0.7598566308243727,
+          "destination": [
+            17,
+            18
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            758,
+            227,
+            1051,
+            510
+          ],
+          "scale": 0.7598566308243727,
+          "destination": [
+            16,
+            18
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1111,
+            227,
+            1396,
+            511
+          ],
+          "scale": 0.7598566308243727,
+          "destination": [
+            19,
+            18
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1465,
+            228,
+            1751,
+            511
+          ],
+          "scale": 0.7598566308243727,
+          "destination": [
+            19,
+            19
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1801,
+            228,
+            2095,
+            511
+          ],
+          "scale": 0.7598566308243727,
+          "destination": [
+            16,
+            19
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_plush_guardian/NE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            61,
+            228,
+            319,
+            506
+          ],
+          "scale": 0.762589928057554,
+          "destination": [
+            29,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            413,
+            228,
+            682,
+            506
+          ],
+          "scale": 0.762589928057554,
+          "destination": [
+            25,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            770,
+            227,
+            1060,
+            506
+          ],
+          "scale": 0.762589928057554,
+          "destination": [
+            17,
+            19
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1128,
+            228,
+            1395,
+            506
+          ],
+          "scale": 0.762589928057554,
+          "destination": [
+            26,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1489,
+            227,
+            1749,
+            506
+          ],
+          "scale": 0.762589928057554,
+          "destination": [
+            29,
+            19
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1846,
+            228,
+            2105,
+            506
+          ],
+          "scale": 0.762589928057554,
+          "destination": [
+            29,
+            20
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_plush_guardian/NE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            87,
+            245,
+            346,
+            521
+          ],
+          "scale": 0.7737226277372263,
+          "destination": [
+            28,
+            19
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            434,
+            246,
+            691,
+            521
+          ],
+          "scale": 0.7737226277372263,
+          "destination": [
+            28,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            766,
+            245,
+            1035,
+            522
+          ],
+          "scale": 0.7737226277372263,
+          "destination": [
+            24,
+            19
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1107,
+            246,
+            1379,
+            521
+          ],
+          "scale": 0.7737226277372263,
+          "destination": [
+            23,
+            19
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1467,
+            244,
+            1724,
+            521
+          ],
+          "scale": 0.7737226277372263,
+          "destination": [
+            28,
+            18
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1813,
+            244,
+            2070,
+            521
+          ],
+          "scale": 0.7737226277372263,
+          "destination": [
+            28,
+            18
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_plush_guardian/NE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            362,
+            202,
+            778,
+            580
+          ],
+          "scale": 0.5576923076923077,
+          "destination": [
+            12,
+            22
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1397,
+            215,
+            1795,
+            580
+          ],
+          "scale": 0.5576923076923077,
+          "destination": [
+            17,
+            29
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_plush_guardian/NE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            130,
+            222,
+            452,
+            551
+          ],
+          "scale": 0.6219839142091153,
+          "destination": [
+            28,
+            27
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            655,
+            239,
+            991,
+            552
+          ],
+          "scale": 0.6219839142091153,
+          "destination": [
+            23,
+            38
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1167,
+            279,
+            1531,
+            552
+          ],
+          "scale": 0.6219839142091153,
+          "destination": [
+            15,
+            63
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1703,
+            321,
+            2076,
+            552
+          ],
+          "scale": 0.6219839142091153,
+          "destination": [
+            12,
+            89
+          ],
+          "body_foot232": true
+        }
+      ]
+    }
+  ],
+  "simplifications": "one bear,one doll in chest pouch,heart1,large mittens2,spools2",
+  "algorithm": "0183d whole-island-owner-v2; bay-group seeds for party/vehicle, same thresholds and common-row scale"
+}

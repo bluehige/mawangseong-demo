@@ -1,0 +1,22 @@
+{
+  "job": {
+    "asset": "kobold_scout_thousand_tracks",
+    "kind": "row",
+    "direction": "NE",
+    "slot": "death",
+    "attempt": 1,
+    "destination": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch1\\kobold_scout_thousand_tracks\\NE\\death\\attempt1.png",
+    "prompt": "Use case: stylized-concept. ONE HORIZONTAL STRIP of EXACTLY 4 separated complete unit poses in equal-width bays, native transparent RGBA. APPROVED BOLD TIER2 DESIGN: A kobold master PATH ILLUSIONIST, enormous pointed hood and broad violet cloak with teal jewel clasps; long horizontal lantern pole carrying several luminous teal lanterns; three compact curling trails of glowing footprints fan out behind the shoulders ABOVE the feet. Wide spreading silhouette, sly confident kind smile. Not a ship captain. COLOR DIRECTION: Violet cloak and teal lanterns; no dominant gold. Fixed production simplification: lanterns2, close footprint marks3, one clasp. 0147 remake clean soft-painted modeled2D chibi, warm cute noble tone, restrained saturation, upper-left key light, cool ambient. NE: BACK3/4 facing upperRIGHT, AWAY from viewer, back surfaces visible; never both eyes or front chest. FIRST reference is exact rear bible crop. ACTION death: 4 sequential solid collapse poses: crouch,fall,slump,fully collapsed. Keep all major gear and entire group/vehicle in all4, no fading, disappearing, detached debris or explosion. Each bay contains exactly ONE complete promoted unit, even if unit has multiple rats or rider. Each unit stays compact and all of its companions remain in its own bay. FIRST CALL PRODUCTION RULE: match COMPACT gutter guide, ZOOM FAR OUT. Entire figure INCLUDING all full-size equipment, companions, particles and glow is at most40% of its bay width and about15-18% of TOTAL canvas height. At least60% empty transparent width between complete silhouettes. Shared bottom-contact line88%canvas height. ALL raw figures are uniformly small; final assembly restores cell size. Never shrink only promotion gear. No bobbing or per-frame scaling. Preserve major silhouette, equipment counts and local luminous points in EVERY frame including death. All particles close above body bottom and within10%bay width from owner. No broad haze, floor shadows, connected glows, trails across bays, drawn checkerboard, text, numbering, layout marks, panels, ground scenery or cropping. Native alpha0 empty pixels between and outside every pose. Hands touch held tools. True rear view throughout NE. LAST reference is approved SAME-DIRECTION idle; lock its camera, body/gear proportions and simplified motifs. ",
+    "referenced_image_paths": [
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch1\\kobold_scout_thousand_tracks-NE-reference.png",
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch1\\kobold_scout_thousand_tracks\\bible\\attempt1.png",
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch1\\gutter-4-compact.png",
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\concept3\\kobold_scout_thousand_tracks\\attempt1.png",
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch1\\kobold_scout_thousand_tracks\\NE\\idle\\attempt1.png"
+    ],
+    "job_path": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch1\\jobs\\kobold_scout_thousand_tracks-row-NE-death-1.json"
+  },
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-c3e2558f-a6c2-4f09-afd2-c9d65be78d85.png",
+  "status": "RECORDED",
+  "source_sha256": "e010d5d6b29be27529c658e3fdb4ef57c961eb183252835704a3f57e52ad4c74"
+}

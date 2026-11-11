@@ -1,0 +1,10 @@
+{
+  "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/bible/attempt2.png",
+  "bbox": [
+    1448,
+    0,
+    2172,
+    608
+  ],
+  "operation": "exact right-third crop; group-safe, no repaint"
+}

@@ -1,0 +1,20 @@
+{
+  "source": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/portrait-wounded-original.png",
+  "sha256": "a739a427c2caeb1804455a60229129457cb4167e09088cf0b1c9bd1c7eea9029",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.47176626501733526,
+  "native_alpha": true,
+  "pass_all": true,
+  "failures": [],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 57055,
+    "after_resize": 1725
+  },
+  "assembled": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/portrait-wounded.png"
+}

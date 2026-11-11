@@ -1,0 +1,255 @@
+{
+  "source": "assets\\source\\imagegen\\v140_promotion\\bridge_troll_shelter_plank\\NE\\skill\\attempt2.png",
+  "sha256": "9b9bdb1f25186cc3105662ef25ac21debefea5de17eea48cfbe9d3b4fc072432",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.6337006399886044,
+  "native_alpha": true,
+  "frames": [
+    {
+      "slot": "skill",
+      "frame": 0,
+      "cell": 0,
+      "height": 182,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 31.17957841337965,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 5.4945054945054945,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "skill",
+      "frame": 1,
+      "cell": 1,
+      "height": 176,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 31.56933525680669,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 5.4945054945054945,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "skill",
+      "frame": 2,
+      "cell": 2,
+      "height": 172,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 31.533221627362195,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 5.4945054945054945,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "skill",
+      "frame": 3,
+      "cell": 3,
+      "height": 173,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 31.738407812323874,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 5.4945054945054945,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "skill",
+      "frame": 4,
+      "cell": 4,
+      "height": 182,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 31.85447946739728,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 5.4945054945054945,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "skill",
+      "frame": 5,
+      "cell": 5,
+      "height": 182,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 31.280763215826425,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 5.4945054945054945,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": false,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "source_sha256": "9b9bdb1f25186cc3105662ef25ac21debefea5de17eea48cfbe9d3b4fc072432",
+  "source_size": [
+    2172,
+    724
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 129668,
+    "after_resize": 3414
+  },
+  "component_gutters": [
+    54.70831746635972,
+    54.70831746635972,
+    55.0,
+    55.0,
+    56.32051136131489,
+    66.48308055437865
+  ],
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "source_solid_micro_islands": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+  ],
+  "transforms": [
+    {
+      "source_bbox": [
+        46,
+        209,
+        325,
+        567
+      ],
+      "destination": [
+        56,
+        50
+      ],
+      "scale": 0.5125348189415042,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        369,
+        221,
+        679,
+        566
+      ],
+      "destination": [
+        48,
+        55
+      ],
+      "scale": 0.5125348189415042,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        728,
+        229,
+        1064,
+        566
+      ],
+      "destination": [
+        42,
+        59
+      ],
+      "scale": 0.5125348189415042,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        1108,
+        228,
+        1448,
+        565
+      ],
+      "destination": [
+        41,
+        59
+      ],
+      "scale": 0.5125348189415042,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        1498,
+        210,
+        1781,
+        569
+      ],
+      "destination": [
+        55,
+        49
+      ],
+      "scale": 0.5125348189415042,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        1843,
+        211,
+        2124,
+        568
+      ],
+      "destination": [
+        56,
+        50
+      ],
+      "scale": 0.5125348189415042,
+      "solid_foot": 232
+    }
+  ],
+  "palette_limit": 75,
+  "failures": [],
+  "pass_all": true,
+  "assembled": "assets/source/imagegen/v140_promotion/bridge_troll_shelter_plank/assembled/rows/NE/skill/attempt2.png"
+}

@@ -1,0 +1,177 @@
+{
+  "asset": "curse_doll_curse_seamstress",
+  "kind": "row",
+  "direction": "NE",
+  "slot": "hit",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_curse_seamstress/NE/hit/attempt1.png",
+  "sha256": "bb635e40514d90dccdae6835be8e8996798a01cce3d2eb5f7fdeb18abad19a67",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-925280e3-5ce9-4922-8f6a-27d58c008bbc.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.878626008567097,
+  "native_alpha": true,
+  "failures": [],
+  "frames": [
+    {
+      "slot": "hit",
+      "frame": 0,
+      "cell": 0,
+      "height": 158,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 46.396894408157266,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 12.707182320441989,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "hit",
+      "frame": 1,
+      "cell": 1,
+      "height": 181,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 46.50689874253136,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 12.707182320441989,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": false,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "consistency": {
+    "silhouette_area": [
+      18060,
+      18209
+    ],
+    "area_spread_fraction": 0.00821638313711434,
+    "area_cv": 0.00410819156855717,
+    "mean_rgb": [
+      [
+        149.6559445909359,
+        84.51812414952462,
+        91.24916322316784
+      ],
+      [
+        146.86100038561003,
+        83.01068123968876,
+        89.41308679601734
+      ]
+    ],
+    "max_pairwise_mean_rgb_distance": 3.668143111117227,
+    "body_centroids": [
+      [
+        139.73870431893687,
+        156.350276854928
+      ],
+      [
+        128.7676423746499,
+        142.9499148772585
+      ]
+    ],
+    "equipment_proxies": {
+      "dress": {
+        "frames": [
+          {
+            "pixels": 9487,
+            "centroid": [
+              135.58775166016653,
+              154.78033097923475
+            ]
+          },
+          {
+            "pixels": 9634,
+            "centroid": [
+              123.7399833921528,
+              140.68247872119576
+            ]
+          }
+        ],
+        "presence_proxy": [
+          1,
+          1
+        ],
+        "presence_fraction": 1.0,
+        "min_to_median_area_ratio": 0.9923121175670728,
+        "max_centroid_shift_px": 18.415185343135924
+      }
+    },
+    "glow_bright_color_pixels": [
+      3124,
+      2934
+    ],
+    "limits": {
+      "area_spread": 0.4,
+      "mean_rgb_delta": 35,
+      "equipment_centroid_px": null
+    },
+    "limitations": "Equipment is COLOR+REGION proxy, not semantic detection. Presence/occlusion and skill brighter-glow require human contact-sheet confirmation. Death silhouette/position changes are intentional and reported, not forced equal.",
+    "failures": [],
+    "pass_all": true
+  },
+  "transforms": [
+    {
+      "source_bbox": [
+        351,
+        236,
+        794,
+        572
+      ],
+      "scale": 0.4727272727272727,
+      "destination": [
+        23,
+        73
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1427,
+        187,
+        1784,
+        574
+      ],
+      "scale": 0.4727272727272727,
+      "destination": [
+        43,
+        50
+      ],
+      "body_foot232": true
+    }
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 18740,
+    "after_resize": 1923
+  },
+  "visible_islands": 12,
+  "island_owner_conflicts": 0,
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "particle_ownership": "whole connected visible islands: contained body seed owns entire fringe; seedless particles require unique nearest-body owner; touching bodies rejected; max distance30% source bay; bbox within own bay plus15% angled-equipment allowance",
+  "pass_all": true,
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/curse_doll_curse_seamstress/assembled/rows/NE/hit/attempt1.png"
+}
