@@ -11,7 +11,7 @@ var stage: Node2D
 static func from_rule(root: Node, monster_id: String, rule: Dictionary, before_path: String) -> Dictionary:
 	var options: Dictionary=rule.get("presentation",{})
 	return {"form_id":str(rule.get("id","")),"before_portrait":before_path,"after_portrait":str(rule.get("portrait","")),
-		"display_name":root._monster_companion_name(monster_id),"seconds":float(options.get("seconds",View.catalog.promotion.seconds)),
+		"display_name":LanguageSettings.ui_text(str(rule.get("display_name",root._monster_companion_name(monster_id)))),"seconds":float(options.get("seconds",View.catalog.promotion.seconds)),
 		"sound_event":str(options.get("sound_event",View.catalog.promotion.sound_event))}
 
 func setup(root: Node, data: Dictionary) -> void:

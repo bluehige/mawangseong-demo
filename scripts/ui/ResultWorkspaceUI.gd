@@ -189,7 +189,7 @@ func _growth(screen: Control) -> void:
 		exp.tooltip_text = _row_details(row)
 		exp.mouse_filter = Control.MOUSE_FILTER_STOP
 		_cell(card,loc("영구 EXP +%d","Permanent EXP +%d","永久EXP +%d") % int(row.get("exp_gain",0)),Rect2(930,42,350,38),"ResultExpGain_"+id,GOLD)
-		if root._result_growth_choice_required():
+		if root._result_growth_choice_required() and root._monster_available_for_defense(id):
 			var b := kit_button(card,loc("집중성장 선택됨","Focus growth selected","已选择集中成长") if selected else loc("집중성장 +8","Focus growth +8","集中成长+8"),Rect2(1294,4,494,40),Callable(root,"_choose_result_growth").bind(id),"GrowthChoice_"+id,"primary" if selected else "tactical")
 			b.disabled = root.result_growth_choice_applied
 			_compact_button(b,Vector2(494,40))
@@ -210,25 +210,23 @@ func _level_up_cards(parent: Control) -> void:
 	var limit: int = rows.size() if expanded_levels else mini(int(GrowthView.catalog.bundle_size),rows.size())
 	for index in range(limit): _build_growth_card(parent,rows[index])
 	if rows.size() > int(GrowthView.catalog.bundle_size):
-		kit_button(parent,GrowthView.text("less") if expanded_levels else GrowthView.text("more") % (rows.size()-limit),Rect2(),_toggle_level_cards,"ResultMoreLevelUps")
-
-func _toggle_level_cards() -> void:
-	expanded_levels = not expanded_levels
-	root.set_meta("result_level_cards_expanded",expanded_levels)
-	root._set_screen(Constants.SCREEN_RESULT,false)
+		kit_button(parent,GrowthView.text("less") if expanded_levels else GrowthView.text("more") % (rows.size()-limit),Rect2(),Callable(root,"_toggle_result_level_cards"),"ResultMoreLevelUps")
 
 func _build_growth_card(parent: Control, row: Dictionary) -> void:
 	var model := GrowthView.level_card(root,row)
 	var id: String=model.monster_id
 	var body: VBoxContainer=root.management_scene.monster_ui.card(parent,"ResultLevelUpCard_"+id,16)
-	body.get_parent().get_parent().set_meta("level_card",model)
+	body.get_parent().set_meta("level_card",model)
 	kit_line(body,GrowthView.text("level_up") % [root._monster_companion_name(id),model.before_level,model.after_level],"LevelUpTitle_"+id,GOLD)
 	kit_line(body,GrowthView.text("stats") % [model.before.max_hp,model.after.max_hp,model.before.atk,model.after.atk,model.before.def,model.after.def],"LevelUpStats_"+id)
 	if GrowthView.Growth.catalog.species_types.get(id,"")=="support":
 		kit_line(body,GrowthView.text("support") % [roundi(model.before.support_effect_multiplier*100),roundi(model.after.support_effect_multiplier*100)],"LevelUpSupport_"+id)
-	var bar = preload("res://scripts/ui/kit/KitStatBar.gd").new()
-	body.add_child(bar); bar.configure("EXP",model.exp,model.next_exp)
+	var bar := ProgressBar.new()
+	bar.show_percentage=false; bar.custom_minimum_size.y=12
+	bar.max_value=model.next_exp; bar.value=model.exp
+	body.add_child(bar)
 	ManagementKit.inherit_theme(bar,kit_theme())
+	kit_line(body,"EXP %d / %d" % [model.exp,model.next_exp],"LevelUpExp_"+id)
 	_trait_notice(body,id)
 
 func _trait_notice(parent: Control, id: String) -> void:

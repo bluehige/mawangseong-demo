@@ -13443,6 +13443,10 @@ func _open_result_trait_choices(monster_id: String) -> void:
 	result_trait_return=true
 	_open_trait_choices(monster_id)
 
+func _toggle_result_level_cards() -> void:
+	set_meta("result_level_cards_expanded",not bool(get_meta("result_level_cards_expanded",false)))
+	_set_screen(Constants.SCREEN_RESULT,false)
+
 func _open_trait_choices(monster_id: String = "") -> void:
 	var pending := _pending_trait_choices()
 	var id: String = monster_id if monster_roster.has(monster_id) else (str(pending[0].monster_id) if not pending.is_empty() else selected_monster_id)
@@ -13672,7 +13676,15 @@ func _commit_or_rollback_battle_progress(win: bool) -> Array:
 	if win:
 		_apply_battle_shared_exp()
 		var summary := _finalize_battle_growth(true)
-		_grant_rolo_activity_exp("support", str(GameState.day))
+		var rolo_before: Dictionary=monster_roster.get(KOBOLD_SCOUT_ID,{}).duplicate(true)
+		var rolo_growth := _grant_rolo_activity_exp("support", str(GameState.day))
+		if not rolo_growth.is_empty() and int(rolo_growth.level_after)>int(rolo_growth.level_before):
+			var rolo: Dictionary=monster_roster[KOBOLD_SCOUT_ID]
+			summary.append({"monster_id":KOBOLD_SCOUT_ID,"display_name":_monster_companion_name(KOBOLD_SCOUT_ID),
+				"level_before":int(rolo_growth.level_before),"level_after":int(rolo_growth.level_after),
+				"levels_gained":int(rolo_growth.level_after)-int(rolo_growth.level_before),
+				"exp_before":int(rolo_before.get("exp",0)),"exp_after":int(rolo.exp),"next_exp":_monster_exp_to_next(int(rolo.level)),
+				"exp_gain":int(rolo_growth.ordinary_exp)+int(rolo_growth.catch_up_exp),"activity_exp":int(rolo_growth.ordinary_exp)+int(rolo_growth.catch_up_exp)})
 		support_mastery.settle(true)
 		for row in summary:row["support_mastery"]=support_mastery.summary(str(row.get("monster_id","")))
 		GameState.add_rewards(rewards_pending)
