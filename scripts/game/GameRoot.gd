@@ -380,6 +380,7 @@ var global_directive: String = Constants.DIRECTIVE_DEFENSE
 var room_directives: Dictionary = {}
 var monster_roster: Dictionary = {}
 const MonsterGrowth = preload("res://scripts/systems/monsters/MonsterGrowth.gd")
+var result_trait_return := false
 var battle_shared_exp_budget: int = 0
 var battle_earned_shared_exp: float = -1.0
 var battle_schedule_exp_weight: float = 1.0
@@ -999,6 +1000,7 @@ func _campaign_save_payload(checkpoint: String) -> Dictionary:
 			"summary": result_summary.duplicate(true),
 			"rewards_pending": rewards_pending.duplicate(true),
 			"last_growth_summary": last_growth_summary.duplicate(true),
+			"trait_return_to_result": result_trait_return,
 			"battle_experience": {"normal_budget": battle_shared_exp_budget, "earned_budget": battle_earned_shared_exp, "shared_awarded": battle_shared_exp_applied, "mvp_id": battle_mvp_id, "deployed_ids": battle_deployed_ids.duplicate(), "deployment_captured": battle_deployment_captured},
 			"growth_reviewed": result_growth_reviewed,
 			"growth_choice_monster_id": result_growth_choice_monster_id,
@@ -1383,6 +1385,7 @@ func _restore_campaign_payload(payload: Dictionary) -> bool:
 	last_security_grade = str(campaign.get("last_security_grade", ""))
 
 	var result: Dictionary = payload.get("result", {})
+	result_trait_return = bool(result.get("trait_return_to_result", false))
 	var experience: Dictionary = result.get("battle_experience", {})
 	battle_deployed_ids.assign(experience.get("deployed_ids", []))
 	battle_deployment_captured = bool(experience.get("deployment_captured", false))
@@ -4452,6 +4455,7 @@ func _set_screen(screen_name: String, allow_autosave: bool = true) -> void:
 	# refresh must never let hud.clear() destroy that owner.
 	if screen_name == Constants.SCREEN_COMBAT and current_screen == Constants.SCREEN_COMBAT and start_flow.has_live_battle_view():
 		return
+	if screen_name not in [Constants.SCREEN_MONSTER,Constants.SCREEN_RESULT]: result_trait_return=false
 	start_flow.before_screen_change(screen_name)
 	if screen_name not in [Constants.SCREEN_MONSTER,Constants.SCREEN_CHRONICLE,Constants.SCREEN_ENDING_ARCHIVE,Constants.SCREEN_SETTINGS]:
 		records_companion_return = false
@@ -5318,6 +5322,10 @@ func _open_record_companion(id: String, codex: bool) -> void:
 	_set_screen(Constants.SCREEN_MONSTER)
 
 func _return_from_monster_records() -> void:
+	if result_trait_return:
+		result_trait_return=false
+		_set_screen(Constants.SCREEN_RESULT)
+		return
 	if records_companion_return:
 		records_companion_return = false
 		_open_chronicle()
@@ -13426,9 +13434,13 @@ func _choose_monster_trait(monster_id: String, trait_id: String) -> bool:
 	_schedule_campaign_autosave(current_screen)
 	return true
 
-func _open_trait_choices() -> void:
+func _open_result_trait_choices(monster_id: String) -> void:
+	result_trait_return=true
+	_open_trait_choices(monster_id)
+
+func _open_trait_choices(monster_id: String = "") -> void:
 	var pending := _pending_trait_choices()
-	var id: String = str(pending[0].monster_id) if not pending.is_empty() else selected_monster_id
+	var id: String = monster_id if monster_roster.has(monster_id) else (str(pending[0].monster_id) if not pending.is_empty() else selected_monster_id)
 	var workspace = management_scene.monster_ui
 	workspace.inspected_id = id
 	workspace.list_mode = "owned"

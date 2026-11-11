@@ -160,6 +160,7 @@ func _growth(screen: Control) -> void:
 	var list := kit_flow(scroll,true)
 	list.add_theme_constant_override("separation",8)
 	_level_up_cards(list)
+	_trait_notices(list)
 	if root.last_growth_summary.is_empty(): kit_line(list,loc("이번 전투 성장 기록이 없습니다.","No growth records for this battle.","本场无成长记录。"),"ResultEmptyGrowth",MUTED)
 	for row in root.last_growth_summary:
 		var id := str(row.get("monster_id",""))
@@ -225,6 +226,29 @@ func _build_growth_card(parent: Control, row: Dictionary) -> void:
 	var bar = preload("res://scripts/ui/kit/KitStatBar.gd").new()
 	body.add_child(bar); bar.configure("EXP",model.exp,model.next_exp)
 	ManagementKit.inherit_theme(bar,kit_theme())
+	_trait_notice(body,id)
+
+func _trait_notice(parent: Control, id: String) -> void:
+	var pending: Array=GrowthView.Growth.Traits.pending(id,root.monster_roster.get(id,{}))
+	if pending.is_empty(): return
+	var tiers: Array[String]=[]
+	for tier in pending: tiers.append(str(tier))
+	kit_line(parent,GrowthView.text("pending") % "/".join(tiers),"ResultTraitNotice_"+id,GOLD)
+	var names: Array[String]=[]
+	for entry in GrowthView.Growth.Traits.choices(id,int(pending[0])): names.append(GrowthView.Growth.Traits.text(entry,"name"))
+	var choice := kit_button(parent,GrowthView.text("choose"),Rect2(),Callable(root,"_open_result_trait_choices").bind(id),"ResultTraitChoice_"+id)
+	choice.tooltip_text=" / ".join(names)
+
+func _trait_notices(parent: Control) -> void:
+	# Cards already carry their own notice; older pending choices remain reachable.
+	var shown: Array=[]
+	var rows := GrowthView.level_rows(root.last_growth_summary)
+	var limit: int=rows.size() if expanded_levels else mini(int(GrowthView.catalog.bundle_size),rows.size())
+	for index in range(limit): shown.append(str(rows[index].monster_id))
+	for pending in root._pending_trait_choices():
+		var id: String=pending.monster_id
+		if id in shown: continue
+		shown.append(id); _trait_notice(parent,id)
 
 func _training_preview(screen: Control, rect: Rect2, final_battle: bool) -> void:
 	var pane := _child(screen,rect,"ResultTrainingPreview")
