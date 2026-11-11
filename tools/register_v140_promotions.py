@@ -49,8 +49,8 @@ def main():
         rule['unlock_from_join_day'] = True
         rule['behavior_id'] = spec['branch']
         rule['behavior_status'] = 'pending_0189b' if spec['monster_id'] in contracts else 'pending_0189a'
-        if live.get(form, {}).get('behavior_status') == 'implemented_0189a':
-            rule['behavior_status'] = 'implemented_0189a'
+        if live.get(form, {}).get('behavior_status') in ('implemented_0189a','implemented_0189b'):
+            rule['behavior_status'] = live[form]['behavior_status']
         rule['ai_behavior'] = 'default'
         profile = profiles[form]
         rule.update(combat_sprite=profile['directions']['SE']['sheet'], portrait=profile['portraits']['base'], portrait_variants={k:profile['portraits'][k] for k in ('victory','wounded')}, icon=profile['portraits']['base'])

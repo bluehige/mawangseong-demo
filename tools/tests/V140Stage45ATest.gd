@@ -19,13 +19,14 @@ func run() -> void:
 	if "--kernel-only" not in OS.get_cmdline_user_args(): await check_promotions()
 	await begin_kernel()
 	check_rolo(); check_rat(); check_map(); check_frog(); check_snail(); check_shadow(); check_bridge(); check_candle(); check_doll(); check_mole(); check_armor()
+	check_contract_forms()
 	proof["forms"]=observed
-	expect(observed.size()==22,"all twenty two campaign forms produce distinct real state")
+	expect(observed.size()==expected_form_count(),"every implemented form produces distinct real state")
 	game.combat_scene=old_controller
 	if "--kernel-only" in OS.get_cmdline_user_args():
 		await release()
 		write_json("res://tmp/v140_stage1/stage45a_kernel.json",{"checks":checks,"failures":failures,"forms":observed})
-		print("V140_STAGE45A_KERNEL checks=",checks," failures=",failures)
+		print(suite_name()+"_KERNEL checks=",checks," failures=",failures)
 		get_tree().quit(0 if failures.is_empty() else 1); return
 	await release(); await spawn()
 	await check_promotion_reload()
@@ -34,8 +35,12 @@ func run() -> void:
 	await release()
 	proof["checks"]=checks; proof["failures"]=failures
 	write_json("res://tmp/v140_stage1/stage45a_checks.json",proof)
-	print("V140_STAGE45A checks=",checks," failures=",failures)
+	print(suite_name()+" checks=",checks," failures=",failures)
 	get_tree().quit(0 if failures.is_empty() else 1)
+
+func suite_name() -> String: return "V140_STAGE45A"
+func expected_form_count() -> int: return 22
+func check_contract_forms() -> void: pass
 
 func own(species: String, form: String = "") -> void:
 	if not game.monster_roster.has(species): game.monster_roster[species]={"level":5,"exp":0,"bond":0,"room":"barracks","defense_enabled":true,"personal_record":{"joined_day":1}}
@@ -52,7 +57,7 @@ func check_catalog() -> void:
 		for locale in ["ko","en","zh_CN"]:
 			LanguageSettings.set_locale(locale,false)
 			expect(LanguageSettings.ui_text(rule.display_name)==str(rule.get("display_name_"+locale,rule.display_name)),"translated form "+form+locale)
-		expect(rule.behavior_status in ["implemented_0189a","pending_0189b"],"explicit implementation status "+form)
+		expect(rule.behavior_status in ["implemented_0189a","implemented_0189b","pending_0189b"],"explicit implementation status "+form)
 		var profile: Dictionary=preload("res://scripts/units/UnitVisualProfiles.gd").for_unit(rule.monster_id,rule.combat_sprite)
 		expect(not profile.is_empty() and profile.id==form,"species resolves exact promotion profile "+form)
 		for direction in ["SE","NE"]:

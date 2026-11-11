@@ -764,6 +764,15 @@ func request_unit_skill(unit: Node, slot: int, notify_ai: bool = false) -> bool:
 		skill_events.append({"time":root.combat_time,"unit":unit.unit_id,"skill":intent.skill_id,"automatic":notify_ai})
 	return ok
 
+func _prepare_selected_skill(slot: int, automatic: bool=false) -> Dictionary:
+	return promotions.contracts.prepare(super._prepare_selected_skill(slot,automatic))
+
+func _promotion_intent_valid(intent: Dictionary) -> bool:
+	return promotions.contracts.valid(intent)
+
+func _promotion_skill_effect(intent: Dictionary) -> bool:
+	return promotions.contracts.effect(intent)
+
 func _commit_and_notify_skill(intent: Dictionary) -> bool:
 	var applied := super._commit_and_notify_skill(intent)
 	if applied:

@@ -14,9 +14,11 @@ var delayed_curses: Array = []
 var proxy_groups: Array = []
 var portals: Array = []
 var duels: Array = []
+var contracts=preload("res://scripts/combat/V140ContractPromotionCombat.gd").new()
 
 func setup(controller: RefCounted) -> void:
 	battle_ref=weakref(controller)
+	contracts.setup(self)
 	for unit in battle.root.monster_units:
 		if unit.stealthed(): unit.set_meta("promotion_stealth_since",unit.new_skill_clock)
 
@@ -25,7 +27,7 @@ func rule(unit: Node) -> Dictionary:
 
 func branch(unit: Node) -> String:
 	var form:=rule(unit)
-	return str(form.get("behavior_id","")) if form.get("behavior_status","")=="implemented_0189a" else ""
+	return str(form.get("behavior_id","")) if form.get("behavior_status","") in ["implemented_0189a","implemented_0189b"] else ""
 
 func parameter(unit: Node, key: String, fallback: float) -> float:
 	return float(rule(unit).get("behavior_parameters",{}).get(key,fallback))
@@ -54,6 +56,7 @@ func legal_points(unit: Node, radius: float) -> Array:
 	return result
 
 func after_native_cast(unit: Node, id: String) -> void:
+	contracts.after_cast(unit,id)
 	if branch(unit)!="thousand_tracks" or id!="false_footprints": return
 	var points:=legal_points(unit,3)
 	if points.is_empty(): return
@@ -382,6 +385,7 @@ func boss_threat(unit: Node) -> Node:
 	return null
 
 func movement(unit: Node) -> bool:
+	if contracts.movement(unit): return true
 	var form:=branch(unit)
 	if form=="shadow_assassin" and unit.stealthed():
 		var victim:=preferred_target(unit)

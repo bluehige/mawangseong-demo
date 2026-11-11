@@ -6532,7 +6532,11 @@ func _prepare_selected_skill(slot: int,automatic:bool=false) -> Dictionary:
 		return {}
 	return {"caster": root.selected_unit, "slot": slot, "skill_id": skill_id, "skill": skill, "cost": cost, "target": prepared_target, "target_id": prepared_target.get_instance_id() if prepared_target != null else 0, "zone_targets": prepared_zone_targets, "ram_collision": ram_collision, "ram_collision_id": ram_collision.get_instance_id() if ram_collision != null else 0, "support_anchor": support_anchor,"pynn_cost_active":crown_flame.active(root.selected_unit)}
 
+func _promotion_intent_valid(_intent: Dictionary) -> bool: return true
+func _promotion_skill_effect(_intent: Dictionary) -> bool: return false
+
 func _commit_prepared_skill(intent: Dictionary) -> bool:
+	if not _promotion_intent_valid(intent): return false
 	var caster = intent.get("caster")
 	if not is_instance_valid(caster) or not caster.is_alive() or caster.is_queued_for_deletion(): return false
 	var prepared_target = intent.get("target")
@@ -6575,7 +6579,8 @@ func _commit_prepared_skill(intent: Dictionary) -> bool:
 	GameState.mana -= cost
 	SignalBus.resources_changed.emit()
 	_play_skill_sfx(skill_id)
-	match skill_id:
+	match "_promotion_handled" if _promotion_skill_effect(intent) else skill_id:
+		"_promotion_handled": pass
 		"echo_alarm":
 			echo_alarm.cast(caster,intent.support_anchor)
 		"royal_no_second_cut":
