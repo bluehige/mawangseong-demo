@@ -360,6 +360,7 @@ func update_monster_path(unit: Node) -> void:
 		move_unit_to_point(unit,command_point,true); return
 	if unit.position.distance_to(home(unit))>leash_radius(unit)+2:
 		return_home(unit); return
+	if promotions.movement(unit): return
 	var target := local_target(unit)
 	if target==null:
 		# Retain support skill decisions even without an attack target.

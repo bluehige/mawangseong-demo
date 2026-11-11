@@ -71,6 +71,12 @@ func false_path(unit: Node) -> bool:
 
 func cast(unit: Node, id: String, _automatic: bool) -> Dictionary:
 	var form:=branch(unit)
+	if id=="no_passage" and form in ["queue_plank","shelter_plank"]:
+		var victims: Array=enemies(unit,1.5).filter(func(u): return ordinary(u))
+		if victims.is_empty(): return {"ok":false}
+		for victim in victims: victim.apply_taunt(unit,3)
+		record(unit,"gate_taunt" if form=="queue_plank" else "escort_taunt",{"targets":victims.size()})
+		return success(victims[0],victims,8 if form=="queue_plank" else 9)
 	if id=="peekaboo" and form in ["nightmare_captain","shadow_assassin"]:
 		var victims:=enemies(unit,unit.attack_range/CELL)
 		if victims.is_empty() or not unit.stealthed(): return {"ok":false}
@@ -213,6 +219,31 @@ func preferred_target(unit: Node) -> Node:
 	var victims: Array=enemies(unit,6).filter(func(u): return u.position.distance_to(battle.home(unit))<=3*CELL)
 	victims.sort_custom(func(a,b): return ambush_rank(a)<ambush_rank(b))
 	return victims[0] if not victims.is_empty() else null
+
+func movement(unit: Node) -> bool:
+	var form:=branch(unit)
+	if form not in ["queue_plank","shelter_plank"]: return false
+	var destination: Vector2=unit.position
+	if form=="shelter_plank":
+		var ally: Node=battle.spec_effects.guard_ally(unit)
+		if ally==null: return false
+		var approach: Vector2=(battle.map.center("entrance")-ally.position).normalized()
+		destination=battle.map.clamp_to_walkable(ally.position+approach*CELL*.65)
+		unit.set_meta("promotion_escort",ally.get_instance_id())
+	else:
+		var best:=enemies(unit,1.5).size()
+		var points: Array=legal_points(unit,3).filter(func(p): return p.distance_to(battle.home(unit))<=3*CELL and not occupied(p,unit))
+		for point in points:
+			var count: int=battle.root.enemy_units.filter(func(u): return u.is_alive() and u.position.distance_to(point)<=1.5*CELL).size()
+			if count>best: best=count; destination=point
+	if destination.distance_to(battle.home(unit))>3*CELL: return false
+	battle.try_auto_monster_skill(unit)
+	if destination.distance_to(unit.position)<CELL*.25: return false
+	if unit.get_meta("promotion_position",Vector2.INF)!=destination:
+		unit.set_meta("promotion_position",destination)
+		record(unit,"crowd_intercept" if form=="queue_plank" else "wounded_escort",{"point":str(destination)})
+	battle.move_unit_to_point(unit,destination,true)
+	return true
 
 func incoming(unit: Node, amount: int) -> int:
 	var reduction:=0.0
