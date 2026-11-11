@@ -94,4 +94,12 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     original = subprocess.check_output(["git", "show", "0303ffb9:scripts/combat/WaveManager.gd"], cwd=ROOT)
     (OUT / "LegacyWaveManager.gd").write_bytes(original.replace(b"class_name WaveManager", b""))
+    if options.scene == "V140Stage4BattleProbe":
+        legacy = subprocess.check_output(
+            ["git", "show", "b043c320:scripts/game/ApprovedBattleController.gd"], cwd=ROOT)
+        (OUT / "Stage4LegacyController.gd").write_bytes(legacy)
+        fast = (ROOT / "tools/tests/V130RB04FastController.gd").read_text(encoding="utf-8")
+        (OUT / "Stage4LegacyFastController.gd").write_text(fast.replace(
+            'extends "res://scripts/game/ApprovedBattleController.gd"',
+            'extends "res://tmp/v140_stage1/Stage4LegacyController.gd"'), encoding="utf-8")
     raise SystemExit(run(options.scene, options.args))
