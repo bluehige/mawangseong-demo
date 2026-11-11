@@ -14204,6 +14204,7 @@ func _promote_monster(monster_id: String, rule_id: String = "") -> bool:
 		_log("승급 비용이 부족합니다.")
 		_set_screen(Constants.SCREEN_MONSTER)
 		return false
+	var before_portrait: String=management_scene.monster_portrait_path(monster_id)
 	var selected_rule_id := str(rule.get("id", ""))
 	monster_roster[monster_id]["promotion_id"] = selected_rule_id
 	monster_roster[monster_id]["promotion_stage"] = int(rule.get("stage", 1))
@@ -14213,6 +14214,9 @@ func _promote_monster(monster_id: String, rule_id: String = "") -> bool:
 	first_promotion_completed = true
 	_log("%s 진화 완료: %s." % [DataRegistry.monster(monster_id).get("display_name", monster_id), str(rule.get("display_name", selected_rule_id))])
 	_set_screen(Constants.SCREEN_MONSTER)
+	var presentation = preload("res://scripts/ui/PromotionPresentation.gd").new()
+	ui_layer.add_child(presentation)
+	presentation.setup(self,presentation.from_rule(self,monster_id,rule,before_portrait))
 	return true
 
 func _place_selected_monster() -> void:

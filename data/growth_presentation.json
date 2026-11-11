@@ -1,5 +1,6 @@
 {
   "bundle_size": 3,
+  "promotion": {"seconds":1.5,"sound_event":"combat.outcome.reward"},
   "text": {
     "level_up":{"ko":"LEVEL UP · %s · Lv.%d → %d","en":"LEVEL UP · %s · Lv.%d → %d","ja":"LEVEL UP · %s · Lv.%d → %d"},
     "stats":{"ko":"체력 %d → %d · 공격 %d → %d · 방어 %d → %d","en":"HP %d → %d · ATK %d → %d · DEF %d → %d","ja":"HP %d → %d · 攻撃 %d → %d · 防御 %d → %d"},
