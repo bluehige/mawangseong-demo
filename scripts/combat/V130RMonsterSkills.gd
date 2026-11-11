@@ -265,9 +265,8 @@ func cast(unit: Node, id: String, automatic: bool = false) -> bool:
 			var candidates := enemies(unit,3)
 			candidates.sort_custom(func(a,b): return is_boss(a) and not is_boss(b))
 			if candidates.is_empty(): return false
-			enemy = candidates[0]; enemy.set_meta("curse_until",enemy.new_skill_clock+v(unit,id,"duration",6)); affected = [enemy]
-			enemy.set_meta("curse_attack_multiplier",v(unit,id,"attack_multiplier",.85))
-			enemy.set_meta("curse_damage_multiplier",v(unit,id,"damage_taken_multiplier",1.2))
+			enemy = candidates[0]; affected = [enemy]
+			battle.promotions.apply_curse(enemy,v(unit,id,"duration",6),v(unit,id,"attack_multiplier",.85),v(unit,id,"damage_taken_multiplier",1.2))
 		"proxy_pain":
 			friends = friends.filter(func(u): return u!=unit and u.hp<u.max_hp)
 			friends.sort_custom(func(a,b): return float(a.hp)/a.max_hp<float(b.hp)/b.max_hp)

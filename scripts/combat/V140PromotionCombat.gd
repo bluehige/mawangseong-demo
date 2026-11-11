@@ -10,6 +10,8 @@ var water_zones: Array = []
 var rear_guards: Array = []
 var reveal_zones: Array = []
 var burns: Array = []
+var delayed_curses: Array = []
+var proxy_groups: Array = []
 
 func setup(controller: RefCounted) -> void:
 	battle_ref=weakref(controller)
@@ -73,6 +75,27 @@ func false_path(unit: Node) -> bool:
 
 func cast(unit: Node, id: String, _automatic: bool) -> Dictionary:
 	var form:=branch(unit)
+	if id=="stitch_curse" and form=="curse_seamstress":
+		var victims:=enemies(unit,3)
+		victims.sort_custom(func(a,b): return battle.monster_skills.is_boss(a) and not battle.monster_skills.is_boss(b))
+		if victims.is_empty(): return {"ok":false}
+		var victim: Node=victims[0]
+		apply_curse(victim,battle.monster_skills.v(unit,id,"duration",6),battle.monster_skills.v(unit,id,"attack_multiplier",.85),battle.monster_skills.v(unit,id,"damage_taken_multiplier",1.2))
+		delayed_curses.append({"owner":unit,"primary":victim,"point":victim.position,"remaining":parameter(unit,"spread_delay",1)})
+		record(unit,"curse_link_armed")
+		return success(victim,[victim],12)
+	if id=="proxy_pain" and form=="plush_guardian":
+		if unit.hp<=unit.max_hp*.15: return {"ok":false}
+		var friends: Array=battle.monster_skills.allies(unit,2).filter(func(u): return u!=unit)
+		friends.sort_custom(func(a,b): return float(a.hp)/a.max_hp<float(b.hp)/b.max_hp)
+		friends=friends.slice(0,int(parameter(unit,"max_allies",3)))
+		if friends.is_empty(): return {"ok":false}
+		unit.set_meta("promotion_plush_active",true); unit.set_meta("promotion_redirect_loss",0)
+		for ally in friends:
+			ally.duo_redirect_target=unit; ally.duo_redirect_fraction=parameter(unit,"redirect_ratio",.2); ally.duo_redirect_timer=5
+		proxy_groups.append({"owner":unit,"allies":friends,"remaining":5.0})
+		record(unit,"plush_links",{"allies":friends.size()})
+		return success(null,friends,18)
 	if id=="wax_drip" and form in ["chandelier","blue_soulflame"]:
 		var primary: Node=battle.monster_skills.target(unit)
 		if primary==null: return {"ok":false}
@@ -222,6 +245,20 @@ func behind(owner: Node, ally: Node) -> bool:
 func holy(unit: Node) -> bool:
 	return bool(DataRegistry.enemy(unit.unit_id).get("holy",false)) or "selen" in str(unit.unit_id) or "paladin" in str(unit.unit_id) or "exorcist" in str(unit.unit_id)
 
+func apply_curse(victim: Node, seconds: float, attack: float, damage: float) -> void:
+	var entries: Array=victim.get_meta("promotion_curses",[])
+	entries.append({"until":victim.new_skill_clock+seconds,"attack":attack,"damage":damage})
+	victim.set_meta("promotion_curses",entries)
+	refresh_curses(victim)
+
+func refresh_curses(victim: Node) -> void:
+	var entries: Array=victim.get_meta("promotion_curses",[]).filter(func(e): return float(e.until)>victim.new_skill_clock)
+	var attack:=1.0; var damage:=1.0; var until:=0.0
+	for entry in entries:
+		attack=minf(attack,float(entry.attack)); damage=maxf(damage,float(entry.damage)); until=maxf(until,float(entry.until))
+	victim.set_meta("promotion_curses",entries)
+	victim.set_meta("curse_until",until); victim.set_meta("curse_attack_multiplier",attack); victim.set_meta("curse_damage_multiplier",damage)
+
 func stealth_seconds(unit: Node) -> float:
 	return maxf(0,unit.new_skill_clock-float(unit.get_meta("promotion_stealth_since",unit.new_skill_clock)))
 
@@ -307,6 +344,31 @@ func path_point(path: Array, fraction: float) -> Vector2:
 	return path[-1]
 
 func tick(delta: float) -> void:
+	for victim in battle.root.enemy_units:
+		if is_instance_valid(victim) and victim.has_meta("promotion_curses"): refresh_curses(victim)
+	for i in range(delayed_curses.size()-1,-1,-1):
+		var state: Dictionary=delayed_curses[i]
+		if is_instance_valid(state.primary) and state.primary.is_alive(): state.point=state.primary.position
+		state.remaining-=delta
+		if state.remaining>0: continue
+		var victims: Array=battle.root.enemy_units.filter(func(u): return u!=state.primary and u.is_alive() and ordinary(u) and u.position.distance_to(state.point)<=parameter(state.owner,"spread_radius_cells",1.5)*CELL).slice(0,int(parameter(state.owner,"spread_targets",2)))
+		for victim in victims: apply_curse(victim,parameter(state.owner,"spread_seconds",4),1-parameter(state.owner,"spread_attack_penalty",.075),1+parameter(state.owner,"spread_damage_taken_bonus",.1))
+		record(state.owner,"curse_spread",{"targets":victims.size()}); delayed_curses.remove_at(i)
+	for i in range(proxy_groups.size()-1,-1,-1):
+		var group: Dictionary=proxy_groups[i]
+		var owner: Node=group.owner
+		group.remaining-=delta
+		if group.remaining>0 and is_instance_valid(owner) and owner.is_alive() and owner.hp>owner.max_hp*.15: continue
+		for ally in group.allies:
+			if is_instance_valid(ally) and ally.duo_redirect_target==owner: ally.duo_redirect_timer=0
+		if is_instance_valid(owner):
+			owner.set_meta("promotion_plush_active",false)
+			var loss:=int(owner.get_meta("promotion_redirect_loss",0))
+			var heal:=mini(roundi(loss*parameter(owner,"self_heal_redirect_ratio",.25)),roundi(owner.max_hp*parameter(owner,"self_heal_max_hp_cap",.15)))
+			var before: int=owner.hp
+			if owner.is_alive(): owner.heal(heal)
+			record(owner,"plush_stitched",{"actual_redirect_loss":loss,"healed":maxi(0,int(owner.hp)-before)})
+		proxy_groups.remove_at(i)
 	for i in range(reveal_zones.size()-1,-1,-1):
 		var zone: Dictionary=reveal_zones[i]
 		zone.remaining-=delta
