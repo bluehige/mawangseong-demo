@@ -58,6 +58,71 @@
       "ko": "이름 저장",
       "en": "Save name",
       "ja": "名前を保存"
+    },
+    "records": {
+      "ko": "개인 전적",
+      "en": "Personal records",
+      "ja": "個人記録"
+    },
+    "no_records": {
+      "ko": "기록 없음 · 지금부터 함께 쌓아요.",
+      "en": "No records yet. Our story starts now.",
+      "ja": "記録なし。ここから一緒に。"
+    },
+    "days_together": {
+      "ko": "함께한 날 (승리 결산 기준)",
+      "en": "Days together (victory results)",
+      "ja": "共に過ごした日（勝利決算）"
+    },
+    "kills": {
+      "ko": "누적 처치",
+      "en": "Total defeats",
+      "ja": "累計撃破"
+    },
+    "blocked_damage": {
+      "ko": "막아낸 피해",
+      "en": "Damage prevented",
+      "ja": "防いだダメージ"
+    },
+    "healing": {
+      "ko": "누적 회복",
+      "en": "Total healing",
+      "ja": "累計回復"
+    },
+    "mvp_count": {
+      "ko": "MVP 횟수",
+      "en": "MVP awards",
+      "ja": "MVP回数"
+    },
+    "joined_day": {
+      "ko": "합류 DAY",
+      "en": "Joined on DAY",
+      "ja": "加入DAY"
+    },
+    "promotion_day": {
+      "ko": "승급 DAY",
+      "en": "Promoted on DAY",
+      "ja": "昇格DAY"
+    },
+    "best_damage": {
+      "ko": "최고 피해 %d · DAY %d",
+      "en": "Best damage %d · DAY %d",
+      "ja": "最高ダメージ %d · DAY %d"
+    },
+    "best_kills": {
+      "ko": "최다 처치 %d · DAY %d",
+      "en": "Most defeats %d · DAY %d",
+      "ja": "最多撃破 %d · DAY %d"
+    },
+    "best_healing": {
+      "ko": "최고 회복 %d · DAY %d",
+      "en": "Best healing %d · DAY %d",
+      "ja": "最高回復 %d · DAY %d"
+    },
+    "best_blocked": {
+      "ko": "최고 보호 %d · DAY %d",
+      "en": "Best prevention %d · DAY %d",
+      "ja": "最高防御 %d · DAY %d"
     }
   }
 }

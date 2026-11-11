@@ -6239,6 +6239,7 @@ func finish_combat(win: bool, reason: String) -> void:
 		}
 	}
 	preload("res://scripts/systems/monsters/GrowthPresentation.gd").settle(root,win)
+	preload("res://scripts/systems/monsters/MonsterBond.gd").settle_records(root,win)
 	root.set_meta("v122_result_view_model", V122CombatResultViewModelScript.build_result(
 		root.result_summary,
 		v122_ledger_summary,

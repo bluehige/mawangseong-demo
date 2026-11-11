@@ -1802,6 +1802,7 @@ func _init_roster() -> void:
 		"goblin": {"level": 1, "exp": 0, "bond": 0, "bond_rank": 0, "unlocked_memory_ids": [], "room": "barracks", "defense_zone_id": "zone_a_front", "assigned_defense_zone_id": "zone_a_front"},
 		"imp": {"level": 1, "exp": 0, "bond": 0, "bond_rank": 0, "unlocked_memory_ids": [], "room": "recovery", "defense_zone_id": "zone_a_rear", "assigned_defense_zone_id": "zone_a_rear"}
 	}
+	for roster in monster_roster.values(): preload("res://scripts/systems/monsters/MonsterBond.gd").joined(roster)
 
 
 func _normalize_monster_roster_legacy_fields() -> void:
@@ -6211,7 +6212,8 @@ func _ensure_update4_council_roster() -> void:
 			"unlocked_memory_ids": instance.get("unlocked_memory_ids", []).duplicate(),
 			"specialization_id": str(instance.get("specialization_id", "")),
 			"evolution_id": str(instance.get("evolution_id", "")),
-			"room": room_id
+			"room": room_id,
+			"personal_record": {"joined_day":GameState.day}
 		}
 	deployed_instance_ids.clear()
 	var owned:Array=_contract_owned_instance_ids(true)
@@ -6933,6 +6935,7 @@ func _add_contract_monster_to_roster(contract_id: String) -> void:
 		"bond_rank": int(instance.get("bond_rank", 0)),
 		"unlocked_memory_ids": instance.get("unlocked_memory_ids", []).duplicate(),
 		"room": recommended_room,
+		"personal_record": {"joined_day":GameState.day},
 		"contract_cycle": campaign_cycle_index,
 		"defense_enabled": _contract_combat_asset_ready(contract_id)
 	}
@@ -6989,7 +6992,8 @@ func _add_update3_monster_to_roster(species_id: String, instance_id: String) -> 
 		"bond_rank": int(instance.get("bond_rank", 0)),
 		"unlocked_memory_ids": instance.get("unlocked_memory_ids", []).duplicate(),
 		"room": recommended_room,
-		"contract_cycle": campaign_cycle_index
+		"contract_cycle": campaign_cycle_index,
+		"personal_record": {"joined_day":GameState.day}
 	}
 	return true
 
@@ -10458,7 +10462,8 @@ func _unlock_kobold_scout_commander() -> void:
 		"unlocked_memory_ids": [],
 		"room": "barracks",
 		"defense_enabled": false,
-		"raid_support": true
+		"raid_support": true,
+		"personal_record": {"joined_day":GameState.day}
 	}
 	_log("코볼트 척후대장 로로가 합류했습니다. 원정 보상 악명을 조금 더 올립니다.")
 
@@ -14256,6 +14261,8 @@ func _promote_monster(monster_id: String, rule_id: String = "") -> bool:
 	var selected_rule_id := str(rule.get("id", ""))
 	monster_roster[monster_id]["promotion_id"] = selected_rule_id
 	monster_roster[monster_id]["promotion_stage"] = int(rule.get("stage", 1))
+	if not (monster_roster[monster_id].get("personal_record") is Dictionary): monster_roster[monster_id]["personal_record"] = {}
+	monster_roster[monster_id].personal_record["promotion_day"] = GameState.day
 	monster_roster[monster_id]["role_tag"] = str(rule.get("role_tag", ""))
 	if not story_promotion_order.has(monster_id):
 		story_promotion_order.append(monster_id)

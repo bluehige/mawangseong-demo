@@ -19,3 +19,25 @@ static func nickname(value: String) -> String:
 	var cleaned := allowed.sub(value,"",true).strip_edges()
 	while cleaned.contains("  "): cleaned = cleaned.replace("  "," ")
 	return cleaned.left(6).strip_edges()
+
+static func joined(roster: Dictionary) -> void:
+	if not (roster.get("personal_record") is Dictionary): roster["personal_record"] = {}
+	roster.personal_record["joined_day"] = GameState.day
+
+static func settle_records(root: Node, win: bool) -> void:
+	if not win: return
+	for id in root.monster_roster:
+		var roster: Dictionary = root.monster_roster[id]
+		if not (roster.get("personal_record") is Dictionary): roster["personal_record"] = {}
+		var record: Dictionary = roster.personal_record
+		if int(record.get("last_record_day",0))==GameState.day: continue
+		record["last_record_day"] = GameState.day
+		record["days_together"] = int(record.get("days_together",0))+1
+		var stats: Dictionary = root.battle_contribution_stats.get(id,{})
+		var support: Dictionary = root.growth_feedback.normalize(root.growth_feedback.snapshot(str(id)))
+		for pair in [["kills",int(stats.get("finishing_blows",0))],["blocked_damage",int(stats.get("blocked_damage",0))],["healing",int(support.get("effective_healing",0))],["mvp_count",1 if root.battle_mvp_id==id else 0]]:
+			record[pair[0]] = int(record.get(pair[0],0))+int(pair[1])
+		var best: Dictionary = record.get("best",{})
+		for pair in [["damage",int(stats.get("damage_dealt",0))],["kills",int(stats.get("finishing_blows",0))],["healing",int(support.get("effective_healing",0))],["blocked",int(stats.get("blocked_damage",0))]]:
+			if int(pair[1])>int(best.get(pair[0],{}).get("value",0)): best[pair[0]] = {"value":int(pair[1]),"day":GameState.day}
+		record["best"] = best

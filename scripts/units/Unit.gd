@@ -534,6 +534,11 @@ func _update_navigation_stall(destination: Vector2, distance_before: float, move
 	velocity = Vector2.ZERO
 	navigation_stall_time = 0.0
 
+func _record_blocked_damage(amount: int) -> void:
+	var game = _game_root()
+	if faction=="monster" and game!=null and amount>0:
+		game._record_monster_contribution(unit_id,"blocked_damage",amount)
+
 func is_alive() -> bool:
 	_sync_crown_body()
 	return not down and hp > 0
@@ -591,6 +596,7 @@ func receive_damage(amount: int) -> int:
 		if patch_plate_barrier <= 0:
 			patch_plate_barrier_timer = 0.0
 		if final_amount <= 0:
+			_record_blocked_damage(amount)
 			hp_changed.emit(self)
 			queue_redraw()
 			return 0
@@ -604,12 +610,14 @@ func receive_damage(amount: int) -> int:
 		if game_root!=null:game_root.combat_scene.royal_support.record_absorbed(mori_barrier_source_id,blocked)
 		if mori_barrier<=0:clear_mori_barrier()
 		if final_amount<=0:
+			_record_blocked_damage(amount)
 			hp_changed.emit(self);queue_redraw();return 0
 	if duo_barrier > 0:
 		var blocked := mini(duo_barrier, final_amount)
 		duo_barrier -= blocked
 		final_amount -= blocked
 		if final_amount <= 0:
+			_record_blocked_damage(amount)
 			hp_changed.emit(self)
 			queue_redraw()
 			return 0
@@ -621,6 +629,7 @@ func receive_damage(amount: int) -> int:
 		set_meta("ach_blocked",blocked)
 		AchievementService.record("monster_moment",{"pudding_blocked":blocked})
 	var native_hp_before:int=hp
+	_record_blocked_damage(maxi(0,amount-final_amount))
 	hp = max(0, hp - final_amount)
 	if hp > 0 and is_instance_valid(redirect_target) and redirect_target.unit_id == "curse_doll" and int(get_meta("redirect_actual_hp_loss",0)) > 0 and native_hp_before <= final_amount+int(get_meta("redirect_actual_hp_loss",0)):
 		var ach_game = _game_root()

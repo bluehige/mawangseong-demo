@@ -141,6 +141,7 @@ func build_monster() -> void:
 	var entries: Array = []
 	for item in [["training",loc("훈련","Training","训练"),"experience"],["traits",loc("특성","Traits","特性"),"tactics"],["skills",loc("스킬","Skills","技能"),"tactics"],["promotion",loc("전직","Promotion","转职"),"tactics"],["duo",loc("합동기","Duo links","合击"),"monster"],["memory",loc("기억","Memories","记忆"),"log"]]:
 		entries.append({"id":item[0],"label":item[1],"icon":item[2]})
+	entries.append({"id":"records","label":preload("res://scripts/systems/monsters/MonsterBond.gd").text("records"),"icon":"log"})
 	tabs.set_tabs(entries,active_tab)
 	tabs.tab_selected.connect(_tab)
 	ManagementKit.inherit_theme(tabs,kit_theme())
@@ -166,6 +167,7 @@ func build_monster() -> void:
 		"promotion": _promotion(body,id)
 		"duo": _duo(body,id)
 		"memory": root.management_scene.memory_archive_ui.build_tab(body,id)
+		"records": _personal_records(body,id,roster)
 	_preserve_layout(pane)
 
 func _nickname(parent: Control, id: String, roster: Dictionary) -> void:
@@ -182,6 +184,19 @@ func _nickname(parent: Control, id: String, roster: Dictionary) -> void:
 	row.add_child(nickname_input)
 	kit_button(row,service.text("save_name"),Rect2(),_save_nickname.bind(id),"MonsterNicknameSave")
 	nickname_input.text_submitted.connect(func(_value): _save_nickname(id))
+
+func _personal_records(parent: Control, id: String, roster: Dictionary) -> void:
+	var service = preload("res://scripts/systems/monsters/MonsterBond.gd")
+	var record: Dictionary = roster.get("personal_record",{})
+	var body := card(parent,"MonsterPersonalRecord_"+id,16)
+	kit_line(body,service.text("records"),"PersonalRecordTitle",GOLD)
+	if not record.has("days_together") and not record.has("joined_day"):
+		kit_line(body,service.text("no_records"),"PersonalRecordEmpty",MUTED)
+	for key in ["days_together","kills","blocked_damage","healing","mvp_count","joined_day","promotion_day"]:
+		kit_line(body,service.text(key)+" · "+(str(int(record[key])) if record.has(key) else "—"),"PersonalRecord_"+key)
+	for key in ["damage","kills","healing","blocked"]:
+		var best: Dictionary = record.get("best",{}).get(key,{})
+		if not best.is_empty(): kit_line(body,service.text("best_"+key) % [int(best.value),int(best.day)],"PersonalBest_"+key,GOLD)
 
 func _save_nickname(id: String) -> void:
 	root._set_monster_nickname(id,nickname_input.text)
