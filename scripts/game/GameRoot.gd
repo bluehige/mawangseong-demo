@@ -380,6 +380,7 @@ var global_directive: String = Constants.DIRECTIVE_DEFENSE
 var room_directives: Dictionary = {}
 var monster_roster: Dictionary = {}
 const MonsterGrowth = preload("res://scripts/systems/monsters/MonsterGrowth.gd")
+var growth_report_state: Dictionary = {}
 var result_trait_return := false
 var battle_shared_exp_budget: int = 0
 var battle_earned_shared_exp: float = -1.0
@@ -1001,6 +1002,7 @@ func _campaign_save_payload(checkpoint: String) -> Dictionary:
 			"rewards_pending": rewards_pending.duplicate(true),
 			"last_growth_summary": last_growth_summary.duplicate(true),
 			"trait_return_to_result": result_trait_return,
+			"growth_report_state": growth_report_state.duplicate(true),
 			"battle_experience": {"normal_budget": battle_shared_exp_budget, "earned_budget": battle_earned_shared_exp, "shared_awarded": battle_shared_exp_applied, "mvp_id": battle_mvp_id, "deployed_ids": battle_deployed_ids.duplicate(), "deployment_captured": battle_deployment_captured},
 			"growth_reviewed": result_growth_reviewed,
 			"growth_choice_monster_id": result_growth_choice_monster_id,
@@ -1386,6 +1388,7 @@ func _restore_campaign_payload(payload: Dictionary) -> bool:
 
 	var result: Dictionary = payload.get("result", {})
 	result_trait_return = bool(result.get("trait_return_to_result", false))
+	growth_report_state = result.get("growth_report_state", {}).duplicate(true)
 	var experience: Dictionary = result.get("battle_experience", {})
 	battle_deployed_ids.assign(experience.get("deployed_ids", []))
 	battle_deployment_captured = bool(experience.get("deployment_captured", false))
@@ -7308,6 +7311,7 @@ func _onboarding_start_quick_game() -> void:
 	_onboarding_enter_management_day(1, false)
 
 func _onboarding_reset_game(preserve_story_read_state: bool = false) -> void:
+	growth_report_state.clear()
 	AchievementService.fresh_campaign()
 	var preserved_difficulty: String = GameState.difficulty
 	var preserved_story_cues: Array[String] = story_director.seen_cue_ids.duplicate()
@@ -13628,6 +13632,7 @@ func _apply_battle_activity_exp() -> void:
 		monster_roster[monster_id]["exp"] = int(monster_roster[monster_id].get("exp", 0)) + activity_exp
 
 func _capture_battle_growth_start() -> void:
+	preload("res://scripts/systems/monsters/GrowthPresentation.gd").record_start(self)
 	support_mastery.begin_battle()
 	battle_growth_start.clear()
 	battle_resource_start = {

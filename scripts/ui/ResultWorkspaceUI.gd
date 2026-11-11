@@ -159,6 +159,7 @@ func _growth(screen: Control) -> void:
 	pane.add_child(scroll)
 	var list := kit_flow(scroll,true)
 	list.add_theme_constant_override("separation",8)
+	_growth_report(list)
 	_level_up_cards(list)
 	_trait_notices(list)
 	if root.last_growth_summary.is_empty(): kit_line(list,loc("이번 전투 성장 기록이 없습니다.","No growth records for this battle.","本场无成长记录。"),"ResultEmptyGrowth",MUTED)
@@ -249,6 +250,17 @@ func _trait_notices(parent: Control) -> void:
 		var id: String=pending.monster_id
 		if id in shown: continue
 		shown.append(id); _trait_notice(parent,id)
+
+func _growth_report(parent: Control) -> void:
+	var report: Dictionary=root.result_summary.get("growth_report",{})
+	if not report.is_empty(): kit_line(parent,GrowthView.report_text(report),"ResultGrowthReport",GOLD)
+	var review := GrowthView.retrospect(root)
+	if review.is_empty(): return
+	var body: VBoxContainer=root.management_scene.monster_ui.card(parent,"ResultGrowthRetrospect",16)
+	kit_line(body,GrowthView.text("retrospect") % GameState.day,"GrowthRetrospectTitle",GOLD)
+	kit_line(body,GrowthView.text("average") % [review.before,review.after],"GrowthRetrospectAverage")
+	if review.best_id!="": kit_line(body,GrowthView.text("most") % [root._monster_companion_name(review.best_id),review.gain],"GrowthRetrospectMost")
+	kit_line(body,GrowthView.text("traits") % review.traits,"GrowthRetrospectTraits")
 
 func _training_preview(screen: Control, rect: Rect2, final_battle: bool) -> void:
 	var pane := _child(screen,rect,"ResultTrainingPreview")

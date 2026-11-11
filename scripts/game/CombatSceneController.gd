@@ -6237,6 +6237,7 @@ func finish_combat(win: bool, reason: String) -> void:
 			"leon_counter_damage": leon_counter_damage
 		}
 	}
+	preload("res://scripts/systems/monsters/GrowthPresentation.gd").settle(root,win)
 	root.set_meta("v122_result_view_model", V122CombatResultViewModelScript.build_result(
 		root.result_summary,
 		v122_ledger_summary,
