@@ -12,6 +12,7 @@ static func stats_at_level(species: String, base: Dictionary, level: int, ids: A
 	for key in ["max_hp", "atk", "def"]:
 		result[key] = int(base.get(key, 0)) + maxi(0, level - 1) * int(growth.get(key, 0))
 	result["support_effect_multiplier"] = skill_multiplier(species, level)
+	result["growth_level"] = level
 	var traits := Traits.effects(species, level, ids)
 	for key in ["max_hp", "move_speed", "attack_range"]:
 		if result.has(key): result[key] = float(result[key]) * float(traits.get(key + "_multiplier", 1.0))

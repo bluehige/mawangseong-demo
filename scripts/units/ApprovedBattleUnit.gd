@@ -54,6 +54,7 @@ func attach_map_visuals(parent: Node2D) -> void:
 	# existing live sprite/labels are parented to the map's presentation transform.
 	map_visual = Node2D.new(); parent.add_child(map_visual)
 	for child in [visual_body,selection_art]: child.reparent(map_visual,false)
+	if is_instance_valid(growth_aura): growth_aura.reparent(map_visual,false)
 	vitals = Node2D.new(); parent.add_child(vitals); vitals.z_index = 3800
 	health.reparent(vitals,false)
 	vitals.scale = Vector2.ONE*Presentation.ui_scale(unit_id)
@@ -185,6 +186,7 @@ func _refresh_combat_ui_anchors() -> void:
 
 func _sync_combat_label_visibility() -> void:
 	if name_label!=null: name_label.visible = is_alive()
+	if is_instance_valid(growth_aura): growth_aura.visible=is_alive()
 
 func vitals_rect() -> Rect2:
 	return vitals_rect_at(vitals.position)

@@ -120,6 +120,9 @@ var night_relay_buffs: Dictionary = {}
 const GrowthTraits = preload("res://scripts/systems/monsters/MonsterTraits.gd")
 var trait_effects: Dictionary = {}
 var support_effect_multiplier := 1.0
+var growth_aura: Node2D
+var growth_name_frame: Panel
+var growth_band := 0
 var outgoing_healing_multiplier := 1.0
 var mori_barrier:=0
 var mori_barrier_timer:=0.0
@@ -265,6 +268,7 @@ func setup(source_id: String, stats: Dictionary, unit_faction: String, room_id: 
 	_apply_visual_pose()
 	name_label.text = display_name
 	_update_label_color()
+	_configure_growth_marker(int(stats.get("growth_level",1)))
 	_sync_combat_label_visibility()
 	set_tactical_state(Constants.UNIT_STATE_IDLE, "대기")
 	_play_animation("idle_down")
@@ -1672,6 +1676,25 @@ func _ensure_visuals() -> void:
 		name_label.add_theme_color_override("font_outline_color", Color("#09070bd9"))
 		name_label.add_theme_constant_override("outline_size", 3)
 		add_child(name_label)
+
+func _configure_growth_marker(level: int) -> void:
+	if faction != Constants.FACTION_MONSTER: return
+	var view = preload("res://scripts/systems/monsters/GrowthPresentation.gd")
+	growth_band=view.band(level)
+	if not is_instance_valid(growth_aura):
+		growth_aura=preload("res://scripts/units/GrowthBandAura.gd").new()
+		growth_aura.name="GrowthBandAura"; growth_aura.z_index=-1
+		add_child(growth_aura)
+	growth_aura.configure(level)
+	if not is_instance_valid(growth_name_frame):
+		growth_name_frame=Panel.new(); growth_name_frame.name="GrowthBandNameFrame"
+		growth_name_frame.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		name_label.add_child(growth_name_frame)
+		growth_name_frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var style := StyleBoxFlat.new()
+	style.bg_color=Color(0,0,0,0); style.border_color=view.band_color(growth_band)
+	style.set_border_width_all(growth_band+1); style.set_corner_radius_all(3)
+	growth_name_frame.add_theme_stylebox_override("panel",style)
 
 func _update_label_color() -> void:
 	if name_label == null:

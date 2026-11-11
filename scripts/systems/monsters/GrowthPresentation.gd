@@ -21,3 +21,9 @@ static func level_card(root: Node, row: Dictionary) -> Dictionary:
 
 static func level_rows(rows: Array) -> Array:
 	return rows.filter(func(row): return int(row.get("level_after",1)) > int(row.get("level_before",1)))
+
+static func band(level: int) -> int:
+	return 3 if level>=8 else 2 if level>=5 else 1 if level>=3 else 0
+
+static func band_color(index: int) -> Color:
+	return [Color("#9bb8aa"),Color("#6cd5e8"),Color("#e3bc6a"),Color("#d69cf2")][clampi(index,0,3)]
