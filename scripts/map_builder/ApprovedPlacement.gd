@@ -3,6 +3,7 @@ extends RefCounted
 const Layout = preload("res://scripts/map_builder/ApprovedMapLayout.gd")
 const Roads = preload("res://scripts/map_builder/AutoRoadBuilder.gd")
 const Defense = preload("res://scripts/map_builder/DefenseLayout.gd")
+const Effects = preload("res://scripts/systems/FacilityGrowth.gd")
 const SIZE := Vector2i(32,18)
 const FIXED := ["entrance","throne","vault"]
 const ROLES := {"watchtower":"watch_post","bait_treasure":"treasure","recovery_nest":"recovery","barracks":"barracks","ward_core":"ward_core"}
@@ -30,9 +31,10 @@ static func initial(game: Node, grade: String = "E") -> Dictionary:
 		for stage in state.stage_rules.values():
 			if ROLES[id] in stage.unlocked_facilities:
 				state.catalog[id].stage = int(stage.index); break
-	# Individual one-cell traps have no existing purchase rules; temporary prices.
+	# Keep the established 40/60 prices: one early wave's gold buys a spike,
+	# while reusable crowd control costs 50% more. Stage-5 tuning is separate.
 	for id in ["spikes","sticky"]:
-		state.catalog[id] = {"name":NAMES[id],"size":Vector2i.ONE,"capacity":0,"cost":{"gold":40 if id=="spikes" else 60},"unique":false,"stage":1,"aura":0.0}
+		state.catalog[id] = {"name":NAMES[id],"size":Vector2i.ONE,"capacity":0,"cost":{"gold":int(Effects.catalog.traps[id].gold)},"unique":false,"stage":1,"aura":0.0}
 	for b in plan.buildings:
 		var r: Array = b.rect
 		var kind: String = b.get("kind",b.id)

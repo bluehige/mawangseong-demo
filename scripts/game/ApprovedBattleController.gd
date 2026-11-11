@@ -7,6 +7,7 @@ const Members = preload("res://scripts/map_builder/ApprovedMonsterPlacement.gd")
 const MapLayout = preload("res://scripts/map_builder/ApprovedMapLayout.gd")
 const Presentation = preload("res://scripts/map_builder/ApprovedActorPresentation.gd")
 const Occlusion = preload("res://scripts/map_builder/ApprovedBattleOcclusion.gd")
+const FacilityGrowth = preload("res://scripts/systems/FacilityGrowth.gd")
 var occlusion: RefCounted
 var map := BattleMap.new()
 var view: Control
@@ -573,10 +574,10 @@ func apply_cell_traps(enemy: Node) -> void:
 	trap_next_hits[key] = root.combat_time+2.0*root._update2_cycle_effect_value("trap_cooldown_multiplier",1.0)
 	var damage := 0
 	if kind=="spikes":
-		damage = enemy.receive_damage(14)
+		damage = enemy.receive_damage(FacilityGrowth.spike_damage(int(view.placement.stage)))
 		if not enemy.is_alive(): AchievementService.count("STAT_TRAP_KILLS")
 	else:
-		enemy.apply_slow(2.0*trap_duration_multiplier(c)+monster_skills.sticky_extra(c),.55)
+		enemy.apply_slow(float(FacilityGrowth.catalog.traps.sticky.seconds)*trap_duration_multiplier(c)+monster_skills.sticky_extra(c),float(FacilityGrowth.catalog.traps.sticky.speed_factor))
 		if temporary_traps.any(func(t): return t.cell == c and str(t.source_id) == "slime_trail"):
 			AchievementService.count("STAT_SNAIL_SLOW")
 	trap_events.append({"time":root.combat_time,"kind":kind,"cell":str(c),"damage":damage,"enemy":enemy.unit_id})

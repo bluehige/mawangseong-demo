@@ -8,6 +8,7 @@ func run() -> void:
 	await spawn(); game.set_process(false); game.set_physics_process(false)
 	check_space()
 	check_refunds()
+	check_traps()
 	await release()
 	facility_proof["checks"]=checks; facility_proof["failures"]=failures
 	write_json("res://tmp/v140_stage1/stage4_checks.json",facility_proof)
@@ -58,3 +59,16 @@ func check_refunds() -> void:
 			for key in cost: row.paid[key]=int(row.paid.get(key,0))+int(cost[key])
 	var migrated:=Facilities.restore(old_upgraded,initial)
 	for key in cost: expect(Facilities.refund(Facilities.building(migrated,"barracks"),migrated)[key]==int(cost[key])/2,"old upgraded grant refunds upgrades only "+key)
+
+func check_traps() -> void:
+	for pair in [[1,14],[2,18],[3,21],[4,25]]: expect(Facilities.Effects.spike_damage(pair[0])==pair[1],"spikes scale with castle stage "+str(pair))
+	var s:=Facilities.initial(game,"F")
+	var routes:=Facilities.Effects.enemy_route_cells(s)
+	var off_route:=0
+	for c in s.road_cells:
+		if routes.has(c): expect(Facilities.Effects.trap_warning(s,c)=="","route trap has no warning")
+		else:
+			off_route+=1
+			expect(not Facilities.Effects.trap_warning(s,c).is_empty(),"unused side branch warns")
+	expect(off_route>0,"F side-road warning is reachable")
+	expect(s.catalog.spikes.cost.gold==40 and s.catalog.sticky.cost.gold==60,"established trap prices retained")

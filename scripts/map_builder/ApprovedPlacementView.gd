@@ -715,6 +715,9 @@ func update_preview(point: Vector2) -> void:
 		var anchor := project(Vector2(cell)+Vector2(.5,.5)) if side==Vector2i.ONE else project(Vector2(cell.x,cell.y+side.y))
 		var ghost := Assembly.piece(self,asset,anchor,preview_layer); ghost.modulate = Color(1,1,1,.8) if valid else Color(.55,.51,.45,.75)
 	if valid: status_text.text = LanguageSettings.text(Placement.NAMES[build_kind])+LanguageSettings.text("map.ready_to_place")
+	if valid and build_kind in ["spikes","sticky"]:
+		var warning:=Placement.Effects.trap_warning(preview,cell)
+		if warning!="": status_text.text+=" · "+warning
 
 func commit_preview() -> void:
 	if not preview.get("ok",false): return
