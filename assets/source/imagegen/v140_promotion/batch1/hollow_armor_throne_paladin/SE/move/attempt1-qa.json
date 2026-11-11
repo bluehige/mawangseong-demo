@@ -1,0 +1,389 @@
+{
+  "asset": "hollow_armor_throne_paladin",
+  "kind": "row",
+  "direction": "SE",
+  "slot": "move",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/SE/move/attempt1.png",
+  "sha256": "222c74bf51bd3d4879e605c34f947467b5602693087e410f14d2f58f10523b9f",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-8ab76553-56dd-4c36-a2cf-4a026c323219.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.7869131742010317,
+  "native_alpha": true,
+  "failures": [],
+  "frames": [
+    {
+      "slot": "move",
+      "frame": 0,
+      "cell": 0,
+      "height": 211,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 47.21674220710906,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.4716981132075472,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "move",
+      "frame": 1,
+      "cell": 1,
+      "height": 212,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 47.69480821299516,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.4716981132075472,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "move",
+      "frame": 2,
+      "cell": 2,
+      "height": 211,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 48.07588946711861,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.4716981132075472,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "move",
+      "frame": 3,
+      "cell": 3,
+      "height": 211,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 48.39882938928597,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.4716981132075472,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "move",
+      "frame": 4,
+      "cell": 4,
+      "height": 212,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 47.802495946319695,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.4716981132075472,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "move",
+      "frame": 5,
+      "cell": 5,
+      "height": 211,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 47.47281587628996,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.4716981132075472,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": false,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "consistency": {
+    "silhouette_area": [
+      29594,
+      28699,
+      28230,
+      28622,
+      28622,
+      29351
+    ],
+    "area_spread_fraction": 0.0472741136103698,
+    "area_cv": 0.01622945418259541,
+    "mean_rgb": [
+      [
+        120.77796704057805,
+        105.92549042801835,
+        100.53554012010719
+      ],
+      [
+        120.03922789739565,
+        104.8525740591062,
+        99.28814503228251
+      ],
+      [
+        119.27405142814683,
+        103.88124431016347,
+        98.36172505836434
+      ],
+      [
+        119.69491464916723,
+        104.01012839445204,
+        98.38923752917869
+      ],
+      [
+        119.38463563402772,
+        103.79185734590881,
+        98.5046472553234
+      ],
+      [
+        119.96113719026134,
+        104.7068667849741,
+        99.39205416326077
+      ]
+    ],
+    "max_pairwise_mean_rgb_distance": 3.3415829007132465,
+    "body_centroids": [
+      [
+        129.72903291207678,
+        143.63495978914645
+      ],
+      [
+        128.8370674936409,
+        140.803547161922
+      ],
+      [
+        129.24562522139567,
+        140.79433227063407
+      ],
+      [
+        129.4093354762071,
+        140.94207253161903
+      ],
+      [
+        131.97798895954162,
+        140.60568793235973
+      ],
+      [
+        128.71646621920888,
+        143.50066437259377
+      ]
+    ],
+    "equipment_proxies": {
+      "navy_cape": {
+        "frames": [
+          {
+            "pixels": 10023,
+            "centroid": [
+              136.41694103561807,
+              155.58275965279856
+            ]
+          },
+          {
+            "pixels": 9278,
+            "centroid": [
+              136.827441258892,
+              152.5937702090968
+            ]
+          },
+          {
+            "pixels": 8739,
+            "centroid": [
+              138.1972765762673,
+              150.29396956173474
+            ]
+          },
+          {
+            "pixels": 9236,
+            "centroid": [
+              139.1718276310091,
+              151.83780857514074
+            ]
+          },
+          {
+            "pixels": 9159,
+            "centroid": [
+              141.0352658587182,
+              151.61131127852386
+            ]
+          },
+          {
+            "pixels": 9952,
+            "centroid": [
+              136.68790192926045,
+              155.88193327974275
+            ]
+          }
+        ],
+        "presence_proxy": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "presence_fraction": 1.0,
+        "min_to_median_area_ratio": 0.9440423463325052,
+        "max_centroid_shift_px": 6.094077896814674
+      }
+    },
+    "glow_bright_color_pixels": [
+      4127,
+      4135,
+      3943,
+      4046,
+      4037,
+      4067
+    ],
+    "limits": {
+      "area_spread": 0.3,
+      "mean_rgb_delta": 25,
+      "equipment_centroid_px": 18
+    },
+    "limitations": "Equipment is COLOR+REGION proxy, not semantic detection. Presence/occlusion and skill brighter-glow require human contact-sheet confirmation. Death silhouette/position changes are intentional and reported, not forced equal.",
+    "failures": [],
+    "pass_all": true
+  },
+  "transforms": [
+    {
+      "source_bbox": [
+        87,
+        333,
+        324,
+        582
+      ],
+      "scale": 0.8548387096774194,
+      "destination": [
+        26,
+        20
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        443,
+        333,
+        676,
+        583
+      ],
+      "scale": 0.8548387096774194,
+      "destination": [
+        28,
+        19
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        795,
+        333,
+        1028,
+        582
+      ],
+      "scale": 0.8548387096774194,
+      "destination": [
+        28,
+        20
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1143,
+        333,
+        1380,
+        582
+      ],
+      "scale": 0.8548387096774194,
+      "destination": [
+        26,
+        20
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1490,
+        333,
+        1729,
+        583
+      ],
+      "scale": 0.8548387096774194,
+      "destination": [
+        26,
+        19
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1847,
+        333,
+        2082,
+        582
+      ],
+      "scale": 0.8548387096774194,
+      "destination": [
+        27,
+        20
+      ],
+      "body_foot232": true
+    }
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 86959,
+    "after_resize": 4548
+  },
+  "visible_islands": 27,
+  "island_owner_conflicts": 0,
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "particle_ownership": "whole connected visible islands: contained body seed owns entire fringe; seedless particles require unique nearest-body owner; touching bodies rejected; max distance30% source bay; bbox within own bay plus15% angled-equipment allowance",
+  "pass_all": true,
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/assembled/rows/SE/move/attempt1.png"
+}

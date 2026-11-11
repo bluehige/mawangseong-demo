@@ -1151,6 +1151,132 @@
       "glow_metric_note": "Saturated bright-pixel proxy, not proof of emission; manually inspect actual lantern/rune/crystal glow."
     }
   },
-  "hollow_armor_throne_paladin": {},
-  "hollow_armor_ghost_swordmaster": {}
+  "hollow_armor_throne_paladin": {
+    "SE": {
+      "concept_area_ratio": 0.9509034029240886,
+      "row_sizes": {
+        "idle": {
+          "max_height": 213,
+          "mean_area": 29752.0
+        },
+        "move": {
+          "max_height": 212,
+          "mean_area": 28853.0
+        },
+        "attack": {
+          "max_height": 199,
+          "mean_area": 26263.166666666668
+        },
+        "skill": {
+          "max_height": 212,
+          "mean_area": 29011.833333333332
+        },
+        "hit": {
+          "max_height": 209,
+          "mean_area": 30798.0
+        },
+        "death": {
+          "max_height": 184,
+          "mean_area": 20050.25
+        }
+      },
+      "skill_peak_bright_color_fraction_vs_idle": 0.9776405976607505,
+      "glow_metric_note": "Saturated bright-pixel proxy, not proof of emission; manually inspect actual lantern/rune/crystal glow."
+    },
+    "NE": {
+      "concept_area_ratio": 0.9141288386643682,
+      "row_sizes": {
+        "idle": {
+          "max_height": 211,
+          "mean_area": 28206.0
+        },
+        "move": {
+          "max_height": 213,
+          "mean_area": 28005.5
+        },
+        "attack": {
+          "max_height": 209,
+          "mean_area": 27628.166666666668
+        },
+        "skill": {
+          "max_height": 211,
+          "mean_area": 29353.666666666668
+        },
+        "hit": {
+          "max_height": 213,
+          "mean_area": 28968.0
+        },
+        "death": {
+          "max_height": 202,
+          "mean_area": 23080.5
+        }
+      },
+      "skill_peak_bright_color_fraction_vs_idle": 2.344113076735042,
+      "glow_metric_note": "Saturated bright-pixel proxy, not proof of emission; manually inspect actual lantern/rune/crystal glow."
+    }
+  },
+  "hollow_armor_ghost_swordmaster": {
+    "SE": {
+      "concept_area_ratio": 0.9379995344145262,
+      "row_sizes": {
+        "idle": {
+          "max_height": 186,
+          "mean_area": 24239.5
+        },
+        "move": {
+          "max_height": 199,
+          "mean_area": 25442.833333333332
+        },
+        "attack": {
+          "max_height": 170,
+          "mean_area": 18604.666666666668
+        },
+        "skill": {
+          "max_height": 196,
+          "mean_area": 25637.333333333332
+        },
+        "hit": {
+          "max_height": 212,
+          "mean_area": 27245.5
+        },
+        "death": {
+          "max_height": 177,
+          "mean_area": 18589.5
+        }
+      },
+      "skill_peak_bright_color_fraction_vs_idle": 1.8422228248224042,
+      "glow_metric_note": "Saturated bright-pixel proxy, not proof of emission; manually inspect actual lantern/rune/crystal glow."
+    },
+    "NE": {
+      "concept_area_ratio": 0.9238379762551409,
+      "row_sizes": {
+        "idle": {
+          "max_height": 191,
+          "mean_area": 23654.25
+        },
+        "move": {
+          "max_height": 206,
+          "mean_area": 25983.166666666668
+        },
+        "attack": {
+          "max_height": 174,
+          "mean_area": 17694.833333333332
+        },
+        "skill": {
+          "max_height": 194,
+          "mean_area": 24910.333333333332
+        },
+        "hit": {
+          "max_height": 164,
+          "mean_area": 17954.5
+        },
+        "death": {
+          "max_height": 155,
+          "mean_area": 13703.75
+        }
+      },
+      "skill_peak_bright_color_fraction_vs_idle": 5.144221902878655,
+      "glow_metric_note": "Saturated bright-pixel proxy, not proof of emission; manually inspect actual lantern/rune/crystal glow."
+    }
+  }
 }

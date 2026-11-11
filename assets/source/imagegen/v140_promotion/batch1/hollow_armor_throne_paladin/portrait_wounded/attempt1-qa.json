@@ -1,0 +1,27 @@
+{
+  "asset": "hollow_armor_throne_paladin",
+  "kind": "portrait_wounded",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/portrait_wounded/attempt1.png",
+  "sha256": "fafb97deebd8e5c6cb17be1e24847422ea289142567f7fe8bd7759f71b88c0fa",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-dc40ec92-7731-4728-ba54-0bc59696a858.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.283192667038046,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/assembled/portrait_wounded-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 17374,
+    "after_resize": 2188
+  },
+  "pass_all": true
+}

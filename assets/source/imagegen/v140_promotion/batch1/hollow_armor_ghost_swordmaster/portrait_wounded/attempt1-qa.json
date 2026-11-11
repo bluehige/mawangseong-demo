@@ -1,0 +1,27 @@
+{
+  "asset": "hollow_armor_ghost_swordmaster",
+  "kind": "portrait_wounded",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/portrait_wounded/attempt1.png",
+  "sha256": "1c45084683f13b9708ab8b35809c4657f0c6854821ee45ac1e8a42c0911cc558",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-614931e0-0d73-4137-b676-6c5696a1cca3.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.27333775936143095,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/assembled/portrait_wounded-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 26242,
+    "after_resize": 2800
+  },
+  "pass_all": true
+}

@@ -2472,5 +2472,273 @@
       }
     ],
     "utc": "2026-11-11T03:21:05.188212+00:00"
+  },
+  {
+    "species": "hollow_armor",
+    "stage": "bible",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed approved concept cells and final front/SE/NE bible. Paladin tall tower shield, crowned plume helmet, broad navy cape and blue lantern mace/core retained. Swordmaster broad plum torn banner, massive curved sword, refined helmet and localized red soulglow retained. Silver empty armor, no flesh/human face; true rear. Paladin NE shield left/mace right, swordmaster blade projects right. Distinct tall defensive versus wide duelist silhouette and cool/warm light.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/bible/attempt1.png",
+        "sha256": "fb5aa4dd67ddad5f9cbe4b0329c93c1ed6a18a6625c556905a438a0218b88d11",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/bible/attempt1.png",
+        "sha256": "86cba4c9695e23dfc49bdf026c731ed3cee1d3fc04c5e888cfdd3417a6dcc032",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/hollow_armor-bible-review-1.png",
+        "sha256": "a760c462c1295855c28d81e8bde5a9adbab9aa356869c056aac74acb90d4057f",
+        "size": [
+          960,
+          840
+        ]
+      }
+    ],
+    "utc": "2026-11-11T03:24:01.410569+00:00"
+  },
+  {
+    "species": "hollow_armor",
+    "stage": "idle",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed four final idle rows against bible. Paladin tower shield/crowned plume/blue mace/navy cape remain tall; swordmaster large curved blade/plume/plum banner remain broad. True NE backs, paladin shield SCREEN-LEFT and mace RIGHT, swordmaster blade projects RIGHT. No human face/flesh, no white body halo or silhouette shrink; local blue/red points remain in each frame.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/SE/idle/attempt1.png",
+        "sha256": "e51190c9c94015968dcf8e86ea661d28debb20ee262518943c7a769bacebce86",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/NE/idle/attempt1.png",
+        "sha256": "444f6dd967995b3d34a0bee2a8f5dc0a8c529e3ebc32b558beade5dbd9888e7f",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/SE/idle/attempt1.png",
+        "sha256": "38d23c10140631cf76501513d2a0685caa28d4f5f3878b67b19d54fd84be753e",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/NE/idle/attempt1.png",
+        "sha256": "4a48ff7d73cd52390be6944e8e4570156e8b6d50cb6c118ab1d4f42a41c85ba5",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/hollow_armor-idle-review-1.png",
+        "sha256": "65c817ebbacac39cfc63f4992c007a8a9397c00d1f61e2b8bd52dd502f4de27a",
+        "size": [
+          960,
+          720
+        ]
+      }
+    ],
+    "utc": "2026-11-11T03:26:38.942975+00:00"
+  },
+  {
+    "species": "hollow_armor",
+    "stage": "combat",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed both combat contact pages and final swordmaster skill retries. Paladin short shield shove, swordmaster short chest-height cut have F3 contact and F1/F6 recovery. All crest/helm/cape/shield/mace/sword masses retained, rear handedness matches idle, no flesh/face. Blue core/shield or red core/blade channels brighten locally F3/F4; retries remove global red material wash and boundary contact. No full-body white halo.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/SE/attack/attempt1.png",
+        "sha256": "0330a27d4390b5725d8efd77d41825b061cd31a277094cc7732a5633223558d2",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/NE/attack/attempt1.png",
+        "sha256": "8b0b6b0f2a15f98bb4999b44d993dc3d02761ce001098c8939136c945845348a",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/SE/skill/attempt1.png",
+        "sha256": "0db1ce54334c90ca7bf536ae2930584364acb8eaf001420255e8fb78164b6a21",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/NE/skill/attempt1.png",
+        "sha256": "406bfac54021537150abf8f3be303f7bbcbbb3d746ac21d2701689a47d462e84",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/SE/attack/attempt1.png",
+        "sha256": "70d9821b72df013086c140f60ac66b41da9b286a5e840b4897acfd6aa140c0ae",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/NE/attack/attempt1.png",
+        "sha256": "20a35a8bc065636ddcdf729b039881d560d7ca90e20bfca0c650060d0f0219d2",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/SE/skill/attempt2.png",
+        "sha256": "69d2153a0fe15a839c0fb1d1507c6d4a3c3435456e3f5fb4c4ab47c46cbde9a5",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/NE/skill/attempt2.png",
+        "sha256": "65dc960609a93220bc5fe55b841ad620998d42a650c3702271d6c34c3b1e99d9",
+        "attempt": 2
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/hollow_armor-combat-review-1.png",
+        "sha256": "e58527df3db5b60a7d6591e8f4168047128751548096e8b3911a58d39032c47b",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/hollow_armor-combat-review-2.png",
+        "sha256": "1b63d4d6bd05c1ccf0a1e17420b7f6289eeab8ba7ab03e91e5b9060a76c22b32",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T03:32:52.331685+00:00"
+  },
+  {
+    "species": "hollow_armor",
+    "stage": "rest",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Reviewed all four rest contact pages and final alpha-correct paladin NE hit. Both large empty suits retain crest, plume, full cape and signature shield/mace or greatsword through step/recoil/collapse. Rear handedness stays correct, no human face or white body halo. Portraits keep helmet/shoulder bust; neutral upright, victory proud raised helm/core, wounded lowered helmet/slumped shoulders with outer-metal bandage and weaker visible light. No flesh, eyelids or mouth added.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/SE/move/attempt1.png",
+        "sha256": "222c74bf51bd3d4879e605c34f947467b5602693087e410f14d2f58f10523b9f",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/NE/move/attempt1.png",
+        "sha256": "48d447a0a69b40fa5b170fabace6b9bd5150cfa283551cd65425ef5b75b2533d",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/SE/hit/attempt1.png",
+        "sha256": "1d56f538176a061186a68dd7862a037056197466b05ae78c0e25876dc9115e06",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/NE/hit/attempt2.png",
+        "sha256": "1c13adabf93d28da23e3f14812134075ef343844952294728a811f93b5a5debb",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/SE/death/attempt1.png",
+        "sha256": "2d8dcaf49c1a22890d3525f82d917cb3a4c6fc4c9009a92730c2d97b2fdf3d56",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/NE/death/attempt1.png",
+        "sha256": "e08a2da7b3ccbc7fd96e08d7e2a6e8c966fce4cb0f91398b316638642275d1ac",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/portrait_base/attempt1.png",
+        "sha256": "06befb624e1bd4b8547c0d913b2c4d8fab8a095c9da9d0dcff6538ec935beb25",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/portrait_victory/attempt1.png",
+        "sha256": "44bf592af7401cd616e411e951c99e4b6b5d4f2ab658d2fca2455727608846e3",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/portrait_wounded/attempt1.png",
+        "sha256": "fafb97deebd8e5c6cb17be1e24847422ea289142567f7fe8bd7759f71b88c0fa",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/SE/move/attempt1.png",
+        "sha256": "32b0cc8dfe4c023c65f92d127ba3eb783ee7d98a57bcb88b4d93d4ba11d3acc0",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/NE/move/attempt1.png",
+        "sha256": "c3f96931b854c4cfb4c7719875ec3b39bf1080aa2e246a3ad95a5d8afeae4dbf",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/SE/hit/attempt1.png",
+        "sha256": "edfd31953ce690f56cd25ceecb835b74108e78b07a732364e371a5517eb29201",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/NE/hit/attempt1.png",
+        "sha256": "e4b53e98bffaaa79ff3badc0dbb96cd859ade4a3f5651efe0c6ba7a1a63ef784",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/SE/death/attempt1.png",
+        "sha256": "fee8d76893d63db75874ede354b101f135d235b9202584b31099ebab099b7a61",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/NE/death/attempt1.png",
+        "sha256": "a5611a04cdbbacf17516460cafdb31951ed078f6d4b890b5fa83657982f5ff92",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/portrait_base/attempt1.png",
+        "sha256": "f4e177c6867bd81e141513c580ad98a572dbf6f2f508aaf36af8b38dfdc55a2b",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/portrait_victory/attempt1.png",
+        "sha256": "56dad1029c9b9e1aac1fee2670cbad1e69db3d6ca683804de68cce18f4df888a",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/portrait_wounded/attempt1.png",
+        "sha256": "1c45084683f13b9708ab8b35809c4657f0c6854821ee45ac1e8a42c0911cc558",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/hollow_armor-rest-review-1.png",
+        "sha256": "dd8dfe3ce97814f0075d079304d9be4c09da10e4bcd2b68ad9f10dd67c3cb899",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/hollow_armor-rest-review-2.png",
+        "sha256": "ff316319f470581b67b4f9fb152926390cda934682eab8d94226585a166a1d7f",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/hollow_armor-rest-review-3.png",
+        "sha256": "68ef2c87d017b68d34c278fd225770208f97376b61ef40d7d66ce3077eead5fa",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/hollow_armor-rest-review-4.png",
+        "sha256": "f4768046f81d4bf5c8a4896c5c51bef9bbdaf96c98a1b16209272a431cfdc828",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T03:45:24.773818+00:00"
   }
 ]

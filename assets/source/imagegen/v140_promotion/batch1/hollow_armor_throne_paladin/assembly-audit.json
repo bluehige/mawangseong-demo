@@ -1,0 +1,886 @@
+{
+  "selected_rows": [
+    {
+      "direction": "SE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/SE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            112,
+            245,
+            447,
+            584
+          ],
+          "scale": 0.6180758017492711,
+          "destination": [
+            24,
+            23
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            658,
+            240,
+            993,
+            585
+          ],
+          "scale": 0.6180758017492711,
+          "destination": [
+            24,
+            19
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1200,
+            242,
+            1533,
+            585
+          ],
+          "scale": 0.6180758017492711,
+          "destination": [
+            25,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1741,
+            243,
+            2076,
+            585
+          ],
+          "scale": 0.6180758017492711,
+          "destination": [
+            24,
+            22
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/SE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            87,
+            333,
+            324,
+            582
+          ],
+          "scale": 0.8548387096774194,
+          "destination": [
+            26,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            443,
+            333,
+            676,
+            583
+          ],
+          "scale": 0.8548387096774194,
+          "destination": [
+            28,
+            19
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            795,
+            333,
+            1028,
+            582
+          ],
+          "scale": 0.8548387096774194,
+          "destination": [
+            28,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1143,
+            333,
+            1380,
+            582
+          ],
+          "scale": 0.8548387096774194,
+          "destination": [
+            26,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1490,
+            333,
+            1729,
+            583
+          ],
+          "scale": 0.8548387096774194,
+          "destination": [
+            26,
+            19
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1847,
+            333,
+            2082,
+            582
+          ],
+          "scale": 0.8548387096774194,
+          "destination": [
+            27,
+            20
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/SE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            82,
+            279,
+            319,
+            532
+          ],
+          "scale": 0.7918088737201365,
+          "destination": [
+            34,
+            32
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            441,
+            283,
+            701,
+            532
+          ],
+          "scale": 0.7918088737201365,
+          "destination": [
+            25,
+            35
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            782,
+            288,
+            1075,
+            533
+          ],
+          "scale": 0.7918088737201365,
+          "destination": [
+            12,
+            38
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1162,
+            284,
+            1417,
+            533
+          ],
+          "scale": 0.7918088737201365,
+          "destination": [
+            27,
+            35
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1517,
+            279,
+            1760,
+            533
+          ],
+          "scale": 0.7918088737201365,
+          "destination": [
+            32,
+            32
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1862,
+            279,
+            2096,
+            532
+          ],
+          "scale": 0.7918088737201365,
+          "destination": [
+            35,
+            32
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/SE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            73,
+            270,
+            339,
+            560
+          ],
+          "scale": 0.7361111111111112,
+          "destination": [
+            30,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            432,
+            270,
+            696,
+            560
+          ],
+          "scale": 0.7361111111111112,
+          "destination": [
+            31,
+            19
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            781,
+            271,
+            1058,
+            561
+          ],
+          "scale": 0.7361111111111112,
+          "destination": [
+            26,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1130,
+            271,
+            1418,
+            561
+          ],
+          "scale": 0.7361111111111112,
+          "destination": [
+            22,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1488,
+            271,
+            1754,
+            560
+          ],
+          "scale": 0.7361111111111112,
+          "destination": [
+            30,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1842,
+            270,
+            2104,
+            561
+          ],
+          "scale": 0.7361111111111112,
+          "destination": [
+            31,
+            19
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/SE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            383,
+            254,
+            727,
+            584
+          ],
+          "scale": 0.6408839779005525,
+          "destination": [
+            18,
+            22
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1425,
+            292,
+            1787,
+            584
+          ],
+          "scale": 0.6408839779005525,
+          "destination": [
+            12,
+            46
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/SE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            110,
+            250,
+            447,
+            582
+          ],
+          "scale": 0.5590361445783133,
+          "destination": [
+            34,
+            47
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            634,
+            275,
+            981,
+            581
+          ],
+          "scale": 0.5590361445783133,
+          "destination": [
+            31,
+            61
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1161,
+            304,
+            1510,
+            589
+          ],
+          "scale": 0.5590361445783133,
+          "destination": [
+            30,
+            74
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1659,
+            383,
+            2074,
+            597
+          ],
+          "scale": 0.5590361445783133,
+          "destination": [
+            12,
+            112
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/NE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            104,
+            178,
+            459,
+            556
+          ],
+          "scale": 0.5578947368421052,
+          "destination": [
+            29,
+            21
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            646,
+            175,
+            1003,
+            557
+          ],
+          "scale": 0.5578947368421052,
+          "destination": [
+            28,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1190,
+            178,
+            1545,
+            557
+          ],
+          "scale": 0.5578947368421052,
+          "destination": [
+            29,
+            22
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1733,
+            175,
+            2088,
+            557
+          ],
+          "scale": 0.5578947368421052,
+          "destination": [
+            29,
+            20
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/NE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            62,
+            216,
+            340,
+            514
+          ],
+          "scale": 0.7162162162162162,
+          "destination": [
+            28,
+            19
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            420,
+            216,
+            694,
+            514
+          ],
+          "scale": 0.7162162162162162,
+          "destination": [
+            30,
+            19
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            775,
+            214,
+            1048,
+            514
+          ],
+          "scale": 0.7162162162162162,
+          "destination": [
+            30,
+            18
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1133,
+            215,
+            1408,
+            514
+          ],
+          "scale": 0.7162162162162162,
+          "destination": [
+            29,
+            18
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1490,
+            215,
+            1766,
+            514
+          ],
+          "scale": 0.7162162162162162,
+          "destination": [
+            29,
+            19
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1848,
+            217,
+            2123,
+            514
+          ],
+          "scale": 0.7162162162162162,
+          "destination": [
+            29,
+            19
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/NE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            80,
+            272,
+            307,
+            529
+          ],
+          "scale": 0.8169014084507042,
+          "destination": [
+            35,
+            22
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            422,
+            275,
+            677,
+            528
+          ],
+          "scale": 0.8169014084507042,
+          "destination": [
+            24,
+            25
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            762,
+            283,
+            1046,
+            529
+          ],
+          "scale": 0.8169014084507042,
+          "destination": [
+            12,
+            32
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1130,
+            273,
+            1387,
+            530
+          ],
+          "scale": 0.8169014084507042,
+          "destination": [
+            23,
+            23
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1494,
+            272,
+            1737,
+            529
+          ],
+          "scale": 0.8169014084507042,
+          "destination": [
+            28,
+            22
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1860,
+            273,
+            2097,
+            529
+          ],
+          "scale": 0.8169014084507042,
+          "destination": [
+            31,
+            23
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/NE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            51,
+            235,
+            322,
+            516
+          ],
+          "scale": 0.755700325732899,
+          "destination": [
+            25,
+            21
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            414,
+            235,
+            685,
+            516
+          ],
+          "scale": 0.755700325732899,
+          "destination": [
+            25,
+            21
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            756,
+            235,
+            1054,
+            516
+          ],
+          "scale": 0.755700325732899,
+          "destination": [
+            15,
+            21
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1113,
+            235,
+            1420,
+            516
+          ],
+          "scale": 0.755700325732899,
+          "destination": [
+            12,
+            21
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1498,
+            235,
+            1771,
+            516
+          ],
+          "scale": 0.755700325732899,
+          "destination": [
+            25,
+            21
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1861,
+            235,
+            2133,
+            516
+          ],
+          "scale": 0.755700325732899,
+          "destination": [
+            25,
+            21
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/NE/hit/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            328,
+            220,
+            769,
+            589
+          ],
+          "scale": 0.5208845208845209,
+          "destination": [
+            13,
+            41
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1384,
+            181,
+            1805,
+            591
+          ],
+          "scale": 0.5208845208845209,
+          "destination": [
+            18,
+            18
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/NE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            123,
+            220,
+            457,
+            550
+          ],
+          "scale": 0.6137566137566137,
+          "destination": [
+            25,
+            29
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            628,
+            278,
+            981,
+            552
+          ],
+          "scale": 0.6137566137566137,
+          "destination": [
+            19,
+            65
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1157,
+            319,
+            1535,
+            550
+          ],
+          "scale": 0.6137566137566137,
+          "destination": [
+            12,
+            90
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1686,
+            383,
+            2064,
+            550
+          ],
+          "scale": 0.6137566137566137,
+          "destination": [
+            12,
+            131
+          ],
+          "body_foot232": true
+        }
+      ]
+    }
+  ],
+  "simplifications": "one tall helmet crest,one tower shield,two broad pauldrons,cape1,blue core1",
+  "algorithm": "0183d whole-island-owner-v2; bay-group seeds for party/vehicle, same thresholds and common-row scale"
+}

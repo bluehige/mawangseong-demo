@@ -1,0 +1,21 @@
+{
+  "asset": "hollow_armor_throne_paladin",
+  "kind": "bible",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/bible/attempt1.png",
+  "sha256": "fb5aa4dd67ddad5f9cbe4b0329c93c1ed6a18a6625c556905a438a0218b88d11",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-bc6213c7-32c6-47f1-975e-200e560ee3bf.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.39772328378254634,
+  "native_alpha": true,
+  "failures": [],
+  "pass_all": true
+}

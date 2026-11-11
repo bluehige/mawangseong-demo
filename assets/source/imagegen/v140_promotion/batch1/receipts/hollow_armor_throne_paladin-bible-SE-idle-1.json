@@ -1,0 +1,18 @@
+{
+  "job": {
+    "asset": "hollow_armor_throne_paladin",
+    "kind": "bible",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "destination": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch1\\hollow_armor_throne_paladin\\bible\\attempt1.png",
+    "prompt": "Use case: stylized-concept. ONE transparent RGBA CHARACTER BIBLE. Reference is approved concept, preserve its drastic promoted shape and all large equipment, never revert to base. APPROVED BOLD TIER2 DESIGN: A grand EMPTY SILVER ARMOR THRONE PALADIN, tall crowned slit helmet with red plume, massive gold-trim plate pauldrons and breastplate, enormous upright tower shield, long royal red cape, blue soulflame shining through empty armor gaps and a blue chest jewel. Tall proud knight silhouette, NO human face or flesh inside, warm cute chibi proportions. COLOR DIRECTION: Silver armor, navy royal cape instead of broad red, gold limited edging, blue soulfire. Fixed production simplification: one tall helmet crest,one tower shield,two broad pauldrons,cape1,blue core1. 0147 remake clean soft-painted modeled2D chibi, warm cute noble tone, restrained saturation, upper-left key light, cool ambient. NO white sticker outline or glowing perimeter around the entire unit. Natural material highlights are allowed, magic light only at existing local points. EXACTLY THREE separated full-body equal-scale views in equal thirds: FRONT, SE FRONT3/4 toward bottomRIGHT, NE BACK3/4 toward upperRIGHT. REAR view must show back of helmet/hood/cape/vehicle, not second front face. Each party/vehicle is ONE complete unit per third. Below views:7 color swatches ['AEB8BE', '596D92', '79B9D0', 'B19D6B', 'D1D4C8', '6F7C84', '343F50'] and concise English feature list, SIZE LARGE. Transparent margins, no background panel/paper/ground/shadow/checkerboard. All major shapes and local glow visible. Keep each entire view within central70% of its third. EMPTY ARMOR PALETTE/IDENTITY LOCK: broad cape and cloth must be NAVY BLUE, not red cloth. Metal dominates in silver/steel, gold only limited edging. Red is allowed only in crest plume or tiny soulflame accents. Absolutely NO flesh, human face, eyeballs, teeth or mouth inside helmet: it is an empty enchanted suit with luminous slit/apertures. No whole-body white outline/haze. ",
+    "referenced_image_paths": [
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\concept3\\hollow_armor_throne_paladin\\attempt1.png"
+    ],
+    "job_path": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch1\\jobs\\hollow_armor_throne_paladin-bible-SE-idle-1.json"
+  },
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-bc6213c7-32c6-47f1-975e-200e560ee3bf.png",
+  "status": "RECORDED",
+  "source_sha256": "fb5aa4dd67ddad5f9cbe4b0329c93c1ed6a18a6625c556905a438a0218b88d11"
+}

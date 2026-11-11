@@ -13,3 +13,4 @@
 | candle_wisp | 44 | 12/12 | 0 | curse_doll, mole_digger, hollow_armor |
 | curse_doll | 34 | 2/2 | 0 | mole_digger, hollow_armor |
 | mole_digger | 36 | 4/4 | 0 | hollow_armor |
+| hollow_armor | 35 | 3/3 | 0 | 없음 |

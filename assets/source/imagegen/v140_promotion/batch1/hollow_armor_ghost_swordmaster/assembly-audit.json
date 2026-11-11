@@ -1,0 +1,886 @@
+{
+  "selected_rows": [
+    {
+      "direction": "SE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/SE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            51,
+            212,
+            504,
+            580
+          ],
+          "scale": 0.5010799136069114,
+          "destination": [
+            14,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            589,
+            211,
+            1043,
+            580
+          ],
+          "scale": 0.5010799136069114,
+          "destination": [
+            14,
+            47
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1132,
+            211,
+            1595,
+            580
+          ],
+          "scale": 0.5010799136069114,
+          "destination": [
+            12,
+            47
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1684,
+            207,
+            2139,
+            580
+          ],
+          "scale": 0.5010799136069114,
+          "destination": [
+            14,
+            45
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/SE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            50,
+            325,
+            360,
+            594
+          ],
+          "scale": 0.7459807073954984,
+          "destination": [
+            12,
+            32
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            412,
+            324,
+            717,
+            593
+          ],
+          "scale": 0.7459807073954984,
+          "destination": [
+            14,
+            32
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            767,
+            324,
+            1069,
+            594
+          ],
+          "scale": 0.7459807073954984,
+          "destination": [
+            15,
+            32
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1116,
+            324,
+            1418,
+            593
+          ],
+          "scale": 0.7459807073954984,
+          "destination": [
+            15,
+            32
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1475,
+            325,
+            1773,
+            593
+          ],
+          "scale": 0.7459807073954984,
+          "destination": [
+            17,
+            33
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1822,
+            324,
+            2133,
+            594
+          ],
+          "scale": 0.7459807073954984,
+          "destination": [
+            12,
+            32
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/SE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            40,
+            256,
+            340,
+            506
+          ],
+          "scale": 0.6763848396501457,
+          "destination": [
+            26,
+            64
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            399,
+            251,
+            688,
+            506
+          ],
+          "scale": 0.6763848396501457,
+          "destination": [
+            30,
+            61
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            759,
+            261,
+            1102,
+            506
+          ],
+          "scale": 0.6763848396501457,
+          "destination": [
+            12,
+            67
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1126,
+            256,
+            1413,
+            506
+          ],
+          "scale": 0.6763848396501457,
+          "destination": [
+            31,
+            64
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1480,
+            253,
+            1774,
+            506
+          ],
+          "scale": 0.6763848396501457,
+          "destination": [
+            28,
+            61
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1848,
+            258,
+            2125,
+            506
+          ],
+          "scale": 0.6763848396501457,
+          "destination": [
+            34,
+            65
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/SE/skill/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            45,
+            259,
+            336,
+            505
+          ],
+          "scale": 0.7972508591065293,
+          "destination": [
+            12,
+            36
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            409,
+            259,
+            698,
+            505
+          ],
+          "scale": 0.7972508591065293,
+          "destination": [
+            13,
+            36
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            771,
+            259,
+            1060,
+            506
+          ],
+          "scale": 0.7972508591065293,
+          "destination": [
+            13,
+            36
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1133,
+            259,
+            1422,
+            505
+          ],
+          "scale": 0.7972508591065293,
+          "destination": [
+            13,
+            36
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1495,
+            259,
+            1784,
+            505
+          ],
+          "scale": 0.7972508591065293,
+          "destination": [
+            13,
+            36
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1857,
+            259,
+            2147,
+            505
+          ],
+          "scale": 0.7972508591065293,
+          "destination": [
+            12,
+            36
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/SE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            367,
+            368,
+            696,
+            657
+          ],
+          "scale": 0.6816720257234726,
+          "destination": [
+            16,
+            36
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1426,
+            342,
+            1742,
+            656
+          ],
+          "scale": 0.6816720257234726,
+          "destination": [
+            20,
+            19
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/SE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            53,
+            225,
+            477,
+            585
+          ],
+          "scale": 0.49361702127659574,
+          "destination": [
+            23,
+            54
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            595,
+            256,
+            1023,
+            584
+          ],
+          "scale": 0.49361702127659574,
+          "destination": [
+            22,
+            70
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1117,
+            308,
+            1574,
+            586
+          ],
+          "scale": 0.49361702127659574,
+          "destination": [
+            15,
+            96
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1650,
+            380,
+            2120,
+            587
+          ],
+          "scale": 0.49361702127659574,
+          "destination": [
+            12,
+            131
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/NE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            111,
+            195,
+            522,
+            533
+          ],
+          "scale": 0.5590361445783133,
+          "destination": [
+            13,
+            43
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            644,
+            194,
+            1052,
+            533
+          ],
+          "scale": 0.5590361445783133,
+          "destination": [
+            14,
+            42
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1168,
+            192,
+            1583,
+            533
+          ],
+          "scale": 0.5590361445783133,
+          "destination": [
+            12,
+            41
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1694,
+            195,
+            2104,
+            533
+          ],
+          "scale": 0.5590361445783133,
+          "destination": [
+            13,
+            43
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/NE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            61,
+            214,
+            396,
+            516
+          ],
+          "scale": 0.6843657817109144,
+          "destination": [
+            13,
+            26
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            412,
+            213,
+            738,
+            515
+          ],
+          "scale": 0.6843657817109144,
+          "destination": [
+            16,
+            25
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            756,
+            213,
+            1079,
+            515
+          ],
+          "scale": 0.6843657817109144,
+          "destination": [
+            17,
+            25
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1101,
+            214,
+            1427,
+            515
+          ],
+          "scale": 0.6843657817109144,
+          "destination": [
+            16,
+            26
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1444,
+            214,
+            1772,
+            515
+          ],
+          "scale": 0.6843657817109144,
+          "destination": [
+            16,
+            26
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1788,
+            214,
+            2127,
+            516
+          ],
+          "scale": 0.6843657817109144,
+          "destination": [
+            12,
+            26
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/NE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            34,
+            238,
+            343,
+            475
+          ],
+          "scale": 0.718266253869969,
+          "destination": [
+            17,
+            63
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            400,
+            235,
+            693,
+            472
+          ],
+          "scale": 0.718266253869969,
+          "destination": [
+            23,
+            62
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            752,
+            228,
+            1074,
+            472
+          ],
+          "scale": 0.718266253869969,
+          "destination": [
+            12,
+            57
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1106,
+            231,
+            1429,
+            472
+          ],
+          "scale": 0.718266253869969,
+          "destination": [
+            12,
+            59
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1471,
+            233,
+            1784,
+            472
+          ],
+          "scale": 0.718266253869969,
+          "destination": [
+            15,
+            60
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1840,
+            235,
+            2146,
+            473
+          ],
+          "scale": 0.718266253869969,
+          "destination": [
+            18,
+            62
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/NE/skill/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            49,
+            257,
+            378,
+            534
+          ],
+          "scale": 0.7051671732522796,
+          "destination": [
+            12,
+            37
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            411,
+            257,
+            734,
+            534
+          ],
+          "scale": 0.7051671732522796,
+          "destination": [
+            14,
+            37
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            760,
+            257,
+            1080,
+            534
+          ],
+          "scale": 0.7051671732522796,
+          "destination": [
+            15,
+            37
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1105,
+            257,
+            1432,
+            535
+          ],
+          "scale": 0.7051671732522796,
+          "destination": [
+            12,
+            37
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1461,
+            257,
+            1786,
+            534
+          ],
+          "scale": 0.7051671732522796,
+          "destination": [
+            13,
+            37
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1815,
+            257,
+            2139,
+            534
+          ],
+          "scale": 0.7051671732522796,
+          "destination": [
+            14,
+            37
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/NE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            303,
+            242,
+            780,
+            576
+          ],
+          "scale": 0.4715447154471545,
+          "destination": [
+            15,
+            76
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1393,
+            225,
+            1885,
+            576
+          ],
+          "scale": 0.4715447154471545,
+          "destination": [
+            12,
+            67
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/NE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            129,
+            296,
+            467,
+            574
+          ],
+          "scale": 0.5658536585365853,
+          "destination": [
+            32,
+            76
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            633,
+            333,
+            1008,
+            571
+          ],
+          "scale": 0.5658536585365853,
+          "destination": [
+            22,
+            98
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1149,
+            369,
+            1544,
+            572
+          ],
+          "scale": 0.5658536585365853,
+          "destination": [
+            16,
+            117
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1670,
+            422,
+            2080,
+            572
+          ],
+          "scale": 0.5658536585365853,
+          "destination": [
+            12,
+            147
+          ],
+          "body_foot232": true
+        }
+      ]
+    }
+  ],
+  "simplifications": "one greatsword,one crest,one broad torn banner tail,red core1, no loose scraps",
+  "algorithm": "0183d whole-island-owner-v2; bay-group seeds for party/vehicle, same thresholds and common-row scale"
+}

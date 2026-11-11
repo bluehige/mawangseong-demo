@@ -1,0 +1,20 @@
+{
+  "job": {
+    "asset": "hollow_armor_ghost_swordmaster",
+    "kind": "portrait_victory",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "destination": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch1\\hollow_armor_ghost_swordmaster\\portrait_victory\\attempt1.png",
+    "prompt": "Use case: stylized-concept. ONE square native transparent UI PORTRAIT. Reference1 production bible identity,reference2 existing promotion atlas framing only,reference3 approved bold concept. APPROVED BOLD TIER2 DESIGN: A sleek EMPTY SILVER ARMOR GHOST SWORDMASTER, refined slit helmet with swept crest, articulated dark silver lamellar coat, one HUGE curved GREATSWORD held diagonally across a broad silhouette, long flowing torn red banner-cape, controlled RED soulflame glowing through empty gaps and behind the blade. Calm expert SE duel-ready stance, no human face inside, cute noble proportions, no violence. COLOR DIRECTION: Dark silver, muted plum banner cape, localized red soulfire only. Fixed production simplification: one greatsword,one crest,one broad torn banner tail,red core1, no loose scraps. 0147 remake clean soft-painted modeled2D chibi, warm cute noble tone, restrained saturation, upper-left key light, cool ambient. NO white sticker outline or glowing perimeter around the entire unit. Natural material highlights are allowed, magic light only at existing local points. Centered FRONT3/4 BUST, same head scale and crop as existing promotion portraits; proud joyful warm smile. Show face(s) and signature major promoted equipment/glow. For party show the compact squad faces; for vehicle/bear show rider and signature front. Bottom torso naturally cropped, transparent margin at top/sides. No full-body feet, frame, text, background, scenery, shadows or checkerboard. Final512x512. TIGHT UI CROP OVERRIDE: group heads and signature headgear occupy most of the square, shoulders fill the lower area. NOT a miniature full-body sprite or character sheet. Lower torso, vehicle wheels, legs and bear feet MUST be outside the crop. For a vehicle party, show captain/companion HEADS and upper cart rim only. Face readability takes priority over fitting an entire flag, tool or vehicle.  EMPTY ARMOR PALETTE/IDENTITY LOCK: broad cape and cloth must be MUTED PLUM PURPLE, not red cloth. Metal dominates in silver/steel, gold only limited edging. Red is allowed only in crest plume or tiny soulflame accents. Absolutely NO flesh, human face, eyeballs, teeth or mouth inside helmet: it is an empty enchanted suit with luminous slit/apertures. No whole-body white outline/haze.  HELMET EXPRESSION OVERRIDE: express emotion ONLY through helmet tilt, shoulders, slit/core light. Neutral upright; victory raised proud helmet and stronger core; wounded lowered helmet, slumped shoulders, weaker but still visible soulglow and small bandage on outer metal. Do NOT obey any human eyelid/mouth instruction: no human facial features. Tight armored shoulder/helmet bust, no legs. ",
+    "referenced_image_paths": [
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch1\\hollow_armor_ghost_swordmaster\\bible\\attempt1.png",
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch1\\portrait-reference.png",
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\concept3\\hollow_armor_ghost_swordmaster\\attempt2.png"
+    ],
+    "job_path": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch1\\jobs\\hollow_armor_ghost_swordmaster-portrait_victory-SE-idle-1.json"
+  },
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-a8caccee-3af2-40e2-af58-78bb42c6f195.png",
+  "status": "RECORDED",
+  "source_sha256": "56dad1029c9b9e1aac1fee2670cbad1e69db3d6ca683804de68cce18f4df888a"
+}
