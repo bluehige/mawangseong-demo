@@ -13,6 +13,7 @@ var burns: Array = []
 var delayed_curses: Array = []
 var proxy_groups: Array = []
 var portals: Array = []
+var duels: Array = []
 
 func setup(controller: RefCounted) -> void:
 	battle_ref=weakref(controller)
@@ -76,6 +77,25 @@ func false_path(unit: Node) -> bool:
 
 func cast(unit: Node, id: String, _automatic: bool) -> Dictionary:
 	var form:=branch(unit)
+	if id=="reassemble" and form=="throne_paladin":
+		var used:=int(unit.get_meta("promotion_reassemble_count",0))
+		if used>=int(parameter(unit,"charges_per_battle",2)) or unit.hp>unit.max_hp*.3 or unit.reassemble_pending>=0 or unit.new_skill_clock<float(unit.get_meta("promotion_reassemble_ready",0)): return {"ok":false}
+		unit.set_meta("promotion_reassemble_count",used+1)
+		unit.set_meta("promotion_reassemble_ready",unit.new_skill_clock+parameter(unit,"retrigger_lock_seconds",12))
+		unit.reassemble_used=true; unit.reassemble_pending=3; unit.activate_shield(3,.9)
+		var victims: Array=enemies(unit,parameter(unit,"activation_taunt_radius_cells",2)).filter(func(u): return ordinary(u)).slice(0,int(parameter(unit,"activation_taunt_targets",4)))
+		for victim in victims: victim.apply_taunt(unit,parameter(unit,"activation_taunt_seconds",3))
+		record(unit,"paladin_reassemble",{"charge":used+1,"targets":victims.size()})
+		return success(null,victims,0)
+	if id=="hero_pose" and form=="ghost_swordmaster":
+		var victims:=enemies(unit,parameter(unit,"duel_radius_cells",2))
+		victims.sort_custom(func(a,b): return duel_rank(a)<duel_rank(b) if duel_rank(a)!=duel_rank(b) else a.effective_atk()>b.effective_atk())
+		if victims.is_empty(): return {"ok":false}
+		var victim: Node=victims[0]
+		duels.append({"owner":unit,"victim":victim,"remaining":parameter(unit,"duel_seconds",5)})
+		victim.mark_threat(unit,parameter(unit,"duel_seconds",5),ordinary(victim))
+		record(unit,"duel_started",{"target":victim.unit_id,"boss_priority_only":not ordinary(victim)})
+		return success(victim,[victim],parameter(unit,"cooldown_override",12))
 	if id=="tunnel_hop" and form in ["drill_foreman","tunnel_railway"]:
 		var destination: Dictionary=battle.monster_skills.hop_destination(unit)
 		if destination.is_empty(): return {"ok":false}
@@ -307,10 +327,26 @@ func stealth_released(unit: Node) -> void:
 	record(unit,"reveal_fear",{"targets":victims.size(),"hidden_seconds":seconds})
 
 func preferred_target(unit: Node) -> Node:
+	var opponent:=duel_target(unit)
+	if opponent!=null: return opponent
 	if branch(unit)!="shadow_assassin" or not unit.stealthed(): return null
 	var victims: Array=enemies(unit,6).filter(func(u): return u.position.distance_to(battle.home(unit))<=3*CELL)
 	victims.sort_custom(func(a,b): return ambush_rank(a)<ambush_rank(b))
 	return victims[0] if not victims.is_empty() else null
+
+func duel_rank(unit: Node) -> int:
+	if bool(DataRegistry.enemy(unit.unit_id).get("boss",false)): return 0
+	return 1 if "hero" in str(unit.unit_id) or "leon" in str(unit.unit_id) else 2
+
+func valid_duel(state: Dictionary) -> bool:
+	return state.remaining>0 and is_instance_valid(state.owner) and is_instance_valid(state.victim) and state.owner.is_alive() and state.victim.is_alive() and state.owner.position.distance_to(state.victim.position)<=parameter(state.owner,"duel_radius_cells",2)*CELL
+
+func duel_target(unit: Node) -> Node:
+	for state in duels:
+		if not valid_duel(state): continue
+		if state.owner==unit: return state.victim
+		if state.victim==unit and ordinary(unit): return state.owner
+	return null
 
 func movement(unit: Node) -> bool:
 	var form:=branch(unit)
@@ -392,6 +428,13 @@ func click_portal(point: Vector2, ally: Node) -> bool:
 	return false
 
 func tick(delta: float) -> void:
+	for i in range(duels.size()-1,-1,-1):
+		duels[i].remaining-=delta
+		if not valid_duel(duels[i]):
+			var state: Dictionary=duels[i]
+			if is_instance_valid(state.victim) and state.victim.threat_unit==state.owner: state.victim.threat_timer=0; state.victim.threat_forced=false
+			if is_instance_valid(state.owner): record(state.owner,"duel_ended")
+			duels.remove_at(i)
 	for pair in portals.duplicate():
 		pair.remaining-=delta
 		if pair.remaining<=0 or not is_instance_valid(pair.owner) or not pair.owner.is_alive(): close_portal(pair)

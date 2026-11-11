@@ -390,6 +390,8 @@ func return_home(unit: Node) -> void:
 		unit.face_direction(map.center("entrance")-unit.position)
 
 func enemy_engagement_target(enemy: Node) -> Node:
+	var duelist: Node=promotions.duel_target(enemy)
+	if duelist!=null: return duelist
 	# Physical interception wins over objectives, waypoints and distant taunts.
 	var blocker := TargetingService.nearest(enemy,root.monster_units,INTERCEPT_RADIUS)
 	if blocker!=null: return blocker
@@ -481,7 +483,9 @@ func move_unit_to_point(unit: Node, point: Vector2, _preserve_goal: bool = false
 	unit.set_path(route_path(unit,desired))
 
 func _move_to_attack_target(unit: Node, target: Node, _preserve_goal: bool = false) -> void:
-	if unit.faction==Constants.FACTION_MONSTER and command_remaining()>0 and command=="focus_attack" and is_instance_valid(command_target) and command_target.is_alive() and command_target.position.distance_to(home(unit))<=leash_radius(unit): target = command_target
+	var duelist: Node=promotions.duel_target(unit)
+	if duelist!=null: target=duelist
+	elif unit.faction==Constants.FACTION_MONSTER and command_remaining()>0 and command=="focus_attack" and is_instance_valid(command_target) and command_target.is_alive() and command_target.position.distance_to(home(unit))<=leash_radius(unit): target = command_target
 	move_unit_to_point(unit,target.position,true)
 	unit.set_tactical_state(Constants.UNIT_STATE_MOVE_TO_TARGET,LanguageSettings.text("map.engaging"),target.display_name)
 
@@ -1129,6 +1133,8 @@ func try_auto_monster_skill(unit: Node) -> bool:
 	return super.try_auto_monster_skill(unit)
 
 func _perform_standard_attack(attacker: Node, target: Node, fighting_retreat: bool = false, contact_callback: Callable = Callable()) -> Dictionary:
+	var duelist: Node=promotions.duel_target(attacker)
+	if duelist!=null and target!=duelist: return {"applied":false}
 	var stealth_attack: bool = attacker.unit_id=="under_bed_shadow" and attacker.stealthed()
 	attacker.set_meta("feel_basic_stealth",stealth_attack and combat_feel_enabled)
 	if stealth_attack and monster_skills.cast(attacker,"peekaboo",true):
