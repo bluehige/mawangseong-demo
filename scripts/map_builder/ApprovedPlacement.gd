@@ -345,7 +345,7 @@ static func preview(s: Dictionary, kind: String, origin: Vector2i, moving: Strin
 			candidate.traps.append({"cell":[origin.x,origin.y],"kind":kind})
 			pay(candidate,rule.cost)
 			return rebuild(candidate)
-		if s.buildings.size()>=int(stage_rule(s).get("area_room_count",s.buildings.size()+1)):
+		if construction_count(s)>=int(stage_rule(s).get("area_room_count",construction_count(s)+1)):
 			return {"ok":false,"errors":[LanguageSettings.text("map.building_limit_for_this_stage_reached")]}
 		if rule.unique:
 			var maximum := 2 if s.get("grade","") in ["D","C"] and kind=="bait_treasure" or s.get("grade","")=="C" and kind=="recovery_nest" else 1
@@ -367,6 +367,10 @@ static func preview(s: Dictionary, kind: String, origin: Vector2i, moving: Strin
 		if found.is_empty() or found.fixed: return {"ok":false,"errors":[LanguageSettings.text("map.fixed_facility")]}
 		found.rect.position = origin
 	return rebuild(candidate)
+
+static func construction_count(s: Dictionary) -> int:
+	# Entrance, throne and vault are infrastructure, not purchasable facilities.
+	return s.buildings.filter(func(row): return row.kind not in FIXED).size()
 
 static func refund(b: Dictionary, s: Dictionary) -> Dictionary:
 	# Existing game has no individual-building dismantle economy. Branch test:
