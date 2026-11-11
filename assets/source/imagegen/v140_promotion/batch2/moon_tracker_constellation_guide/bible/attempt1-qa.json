@@ -1,0 +1,21 @@
+{
+  "asset": "moon_tracker_constellation_guide",
+  "kind": "bible",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/bible/attempt1.png",
+  "sha256": "30e74b47d99f12f8424bd6fb5a5d3d59429b915fbdb7bad179d5af42d61d0b1a",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-26c7c822-fbe3-4f3f-aee6-323450ca074e.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.4565069747565703,
+  "native_alpha": true,
+  "failures": [],
+  "pass_all": true
+}

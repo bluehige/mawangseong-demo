@@ -14,5 +14,13 @@
   "war_drummer_thunder_drum": {
     "SE": "Front SE, one huge barrel drum across chest, TWO short lightning mallets, horned iron helmet, broad blue back-banner arch with two small lanterns. Preserve all large masses.",
     "NE": "True NE BACK three-quarter upper-RIGHT, exact rear bible crop. Blue lightning ARC is SCREEN-LEFT, red scarf/cape tail fans to SCREEN-RIGHT. Back of iron helmet and banner arch toward camera. Do not mirror those sides. Huge front barrel normally partly occluded, never moved onto back. TWO lightning mallets attached to hands."
+  },
+  "moon_tracker_full_moon_sniper": {
+    "SE": "Front SE facing/aiming RIGHT. Huge crescent bow and arrow tip SCREEN-RIGHT, quiver SCREEN-LEFT, same hands. Preserve compact moon disc and silver/navy armor.",
+    "NE": "TRUE BACK three-quarter facing and aiming upper-RIGHT as final NE bible. Huge bow on SCREEN-RIGHT and arrow points RIGHT; back hood/quiver toward camera, quiver SCREEN-LEFT, tail/cape sweep LEFT. Never aim left, never mirror the body or add a front face. Bow and moon remain full-size."
+  },
+  "moon_tracker_constellation_guide": {
+    "SE": "Front SE face visible, large star lantern staff SCREEN-RIGHT, broad teal-lined violet constellation cloak and three close star spirits. NO bow. In idle/move the THREE star spirits stay at fixed positions relative to hood; highest star stays on EXACTLY the same horizontal line, no orbit/bob, under1% total height variation. Tiny robe/hand motion only.",
+    "NE": "True rear NE, back of hood/robe and constellation cloak face camera; lantern staff SCREEN-LEFT, back scroll/quiver-shaped case and tail SCREEN-RIGHT exactly as bible. Three close star spirits remain above shoulders, no front face, no mirrored staff. In idle/move the THREE star spirits stay at fixed positions relative to hood; highest star stays on EXACTLY the same horizontal line, no orbit/bob, under1% total height variation. Tiny robe/hand motion only."
   }
 }

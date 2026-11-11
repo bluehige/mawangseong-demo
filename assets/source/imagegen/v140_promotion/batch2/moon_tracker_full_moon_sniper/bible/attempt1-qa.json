@@ -1,0 +1,24 @@
+{
+  "asset": "moon_tracker_full_moon_sniper",
+  "kind": "bible",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/bible/attempt1.png",
+  "sha256": "db1ea56da3fc81a1656e206481ca87a77ca192a0c69bcf92a0d83aee52ed87fc",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-b6723dec-f668-4d50-aee2-d4f1c61dfe3e.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.4535893796485659,
+  "native_alpha": true,
+  "failures": [
+    "Human camera review: third NE rear archer aims arrow LEFT, conflicting with required NE facing/aiming upper-RIGHT and native-right profile. Regenerate three-view bible preserving all promoted equipment/fur; NE is TRUE BACK3/4 with bow SCREEN-RIGHT, arrow tip RIGHT, back hood/quiver toward camera and no second front face. Front/SE also aim right. Keep huge crescent bow, moon halo, silver armor and navy cloak unchanged."
+  ],
+  "pass_all": false,
+  "human_review_rejection": "Human camera review: third NE rear archer aims arrow LEFT, conflicting with required NE facing/aiming upper-RIGHT and native-right profile. Regenerate three-view bible preserving all promoted equipment/fur; NE is TRUE BACK3/4 with bow SCREEN-RIGHT, arrow tip RIGHT, back hood/quiver toward camera and no second front face. Front/SE also aim right. Keep huge crescent bow, moon halo, silver armor and navy cloak unchanged."
+}

@@ -1,0 +1,27 @@
+{
+  "asset": "moon_tracker_constellation_guide",
+  "kind": "portrait_victory",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/portrait_victory/attempt1.png",
+  "sha256": "1c0dd3ac7df6366155f7938b4e8ef8c15d3ecf30d07a360190160e71920ce3fe",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-b95f88c8-2542-451c-b689-df7a1e1b0084.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.25797257388796047,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/assembled/portrait_victory-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 50868,
+    "after_resize": 4021
+  },
+  "pass_all": true
+}

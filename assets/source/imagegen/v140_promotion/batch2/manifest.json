@@ -233,7 +233,8 @@
   "row_retries": 3,
   "completed_species": [
     "stone_sentinel",
-    "war_drummer"
+    "war_drummer",
+    "moon_tracker"
   ],
   "runtime_connection": false,
   "instruction_start_utc": "2026-11-11T03:51:46+00:00"

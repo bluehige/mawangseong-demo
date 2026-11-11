@@ -534,5 +534,273 @@
       }
     ],
     "utc": "2026-11-11T04:51:23.125043+00:00"
+  },
+  {
+    "species": "moon_tracker",
+    "stage": "bible",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed approved concepts and final three-view bibles; guide source unchanged. Corrected sniper NE arrow to RIGHT with true rear hood/quiver; huge crescent bow/moon/silver plate/navy cloak and purple fur retained. Guide preserves broad teal-lined constellation robe/cloak, large star staff and three close spirits, no bow. Friendly original cat-wolf face/ears, no human face; local moon/star glow only, clean nonemissive edges.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/bible/attempt2.png",
+        "sha256": "cc6327766346d45ee0ea35105fb3b2b4723a8473aacdd128aad173aef10d396b",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/bible/attempt1.png",
+        "sha256": "30e74b47d99f12f8424bd6fb5a5d3d59429b915fbdb7bad179d5af42d61d0b1a",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch2/moon_tracker-bible-review-1.png",
+        "sha256": "79cbfdcc1d76952ea013d7d7698c79f2bd5d25c8393856522c6a1d7d5729772d",
+        "size": [
+          960,
+          840
+        ]
+      }
+    ],
+    "utc": "2026-11-11T04:56:34.848614+00:00"
+  },
+  {
+    "species": "moon_tracker",
+    "stage": "idle",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed final four idle rows against bibles. Sniper retains huge bow/moon/silver armor/navy cloak; both directions aim RIGHT, NE back hood/quiver visible and no front face. Guide retains broad constellation cloak, teal lining/robe, staff and three close spirits; NE staff LEFT/case-tail RIGHT. Star-position retry fixes height; clean nonemissive edges with localized moon/star glow, large promoted silhouettes remain distinct.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/SE/idle/attempt1.png",
+        "sha256": "a7ec00cd49d0225a062d76b902dc0dce96d157c1a4a29625ff506096173006ca",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/NE/idle/attempt1.png",
+        "sha256": "ebac5bac491179703f0d7804783bad984bb76ac59eb26a87f244a09e64f3f3f0",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/SE/idle/attempt1.png",
+        "sha256": "fe81cf48eea138c4a5d141f3db12d938215e54a0c7e7364059f597e1e0f42f64",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/NE/idle/attempt2.png",
+        "sha256": "d0b39fdde0fc561003c246195eccc1e52db768c8c286127fb6e4ef617f22fbef",
+        "attempt": 2
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch2/moon_tracker-idle-review-1.png",
+        "sha256": "107ab841729f1000bcfcc5a94b5b3f8f6c695e3b06678784115200905d51d690",
+        "size": [
+          960,
+          720
+        ]
+      }
+    ],
+    "utc": "2026-11-11T05:00:10.969179+00:00"
+  },
+  {
+    "species": "moon_tracker",
+    "stage": "combat",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed both combat pages and final guide NE skill retry. Sniper keeps right-aiming crescent bow/moon/quiver/silver-navy armor in both directions, F3 compact release and recovery, no front face in rear. Guide keeps broad teal/violet constellation cloak, lantern staff and three spirits, NE staff LEFT. F3/F4 localized bow/arrow or spirit/lantern cores brighter; final NE guide leaves cloak embroidery/material exposure unchanged. Full promoted gear remains, no whole-body white halo.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/SE/attack/attempt1.png",
+        "sha256": "16e8d9d922294ce6e3192e2fcae905455a0af673cb2ff29f3b28b2b4644e44e3",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/NE/attack/attempt1.png",
+        "sha256": "92de2c0ec4b7a5181e4f96389d6893176a76e84416fff3e05b9f901e20e9274f",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/SE/skill/attempt1.png",
+        "sha256": "b4753906f43c220b378a9588a0b8029bfacc342906730ad8439535cd57853a13",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/NE/skill/attempt1.png",
+        "sha256": "5144354517579bc6330f634b5e06c108187aecb8461064d72423fa0beb8536b6",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/SE/attack/attempt1.png",
+        "sha256": "049e2beb76a9ec4c94a448ee01c988166afbce92ec7d24681e88242d7cbb2c26",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/NE/attack/attempt1.png",
+        "sha256": "c2cd7523094fd54e1f112a1c732258ed1e23124b0ee02e1ae20f94c9ca9da0ce",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/SE/skill/attempt1.png",
+        "sha256": "efbeb693f4374edaa8b4ddb6b0ef1e3428a8e7b72e10edc3519b43a115179f6a",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/NE/skill/attempt3.png",
+        "sha256": "36c878f49bb556e286987528099dd704b255bcb18f5b2efc22d8692cdfdf290a",
+        "attempt": 3
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch2/moon_tracker-combat-review-1.png",
+        "sha256": "776b4b9c245d682d83a197a3b0e297b2ab9a21772433ea770e0ef3e06f2e3f84",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch2/moon_tracker-combat-review-2.png",
+        "sha256": "3ea9dfbb900bfe11b0fcd70505bc01d17f64398a2653ec4b8f5eb9e2616234ce",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T05:07:55.700744+00:00"
+  },
+  {
+    "species": "moon_tracker",
+    "stage": "rest",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed all four rest contact pages. Sniper bow/moon/quiver/silver armor remain through walk/recoil/collapse, rightward aim and rear hood preserved; moon glow stays at its actual disc, no full-body sticker halo. Guide keeps teal robe/broad constellation cloak/star lantern/three spirits; NE staff LEFT/case-tail RIGHT, stars stable in movement and follow body on collapse. Portraits preserve purple cat-wolf face and ears with neutral/proud smile versus closed weary eyes/bandage/low head, tight upper-body framing.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/SE/move/attempt1.png",
+        "sha256": "a92b9e7d07b395527208b8086136e8f04f43b4852ddb711d13b5e5cdbc7ba2ac",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/NE/move/attempt1.png",
+        "sha256": "03af284bcf1c6332b141f28d404843c340bf050db416043bb129f93d95c4b9c7",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/SE/hit/attempt1.png",
+        "sha256": "5db5ff2ec33eb4748a568afe22af31eb9f0234639d51308bf15214a9fee16c19",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/NE/hit/attempt1.png",
+        "sha256": "a33e9ab0fa86bff88e075ffb864a43722407c7cabc2a9abb34658cc1db0184fd",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/SE/death/attempt1.png",
+        "sha256": "b0179d1d6be1c5878e591b8b950a16bc05a463cc51dd71d76f83aaa6771d3230",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/NE/death/attempt1.png",
+        "sha256": "c41361e4e1dbcfbb13df19dde75f1812bf84d64901df380a1435873069c647f3",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/portrait_base/attempt1.png",
+        "sha256": "c232ddf4594beb0c077c6ffaf40c1bdbf87c0b2507327032fdfded0042095564",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/portrait_victory/attempt1.png",
+        "sha256": "414cbb16be70553c6e67a16f5b9de3c184a6993149156da635beb42388060023",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/portrait_wounded/attempt1.png",
+        "sha256": "bcd76f7e6d672faef7c5dd49440f630b485c4d340c39b5abdd7f9ff4bf99054f",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/SE/move/attempt1.png",
+        "sha256": "41cc33c381dcd98b05088768e86d5c77002f1765f9955a28f6736f02ed7351fb",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/NE/move/attempt1.png",
+        "sha256": "f10c61cc58927054901edbd267d893aac446ae1f37be854e3dc26f5b34f12b31",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/SE/hit/attempt1.png",
+        "sha256": "958d3bec8051034e618f829dc067fcf8d22c63787706f9566e18504b791631b5",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/NE/hit/attempt1.png",
+        "sha256": "4840319e665836abf3b93d925fc72a5bb93256e569b4db59c40a5131d42fcb9c",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/SE/death/attempt1.png",
+        "sha256": "1722d2dbfe84e90709f4598ddbf2587922362c63d459ec34e6b6ce9a7b0ffc6c",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/NE/death/attempt1.png",
+        "sha256": "1333e77f72039bd33ef23fd7873f078996ec47e1e91cde4000b93a1b7029a902",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/portrait_base/attempt1.png",
+        "sha256": "d6b76e0a450e1746892650e830b0b30715ccccc4d04d8a0805eaf5a85f149e36",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/portrait_victory/attempt1.png",
+        "sha256": "1c0dd3ac7df6366155f7938b4e8ef8c15d3ecf30d07a360190160e71920ce3fe",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/portrait_wounded/attempt1.png",
+        "sha256": "cc53fb316e1143a8ba5b9d8929a9ee406ad08a882fa6314337023ad6febe363b",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch2/moon_tracker-rest-review-1.png",
+        "sha256": "1466aa4d366c0cdba6c7edb6c49314ae3748e6eda952aef6690ef2d9d2c649e6",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch2/moon_tracker-rest-review-2.png",
+        "sha256": "69f54fcc9185971a785d7f5709140000c45ad733b6e5e7cac3b7b15e1abd043e",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch2/moon_tracker-rest-review-3.png",
+        "sha256": "1080b393ba3cb70986602fcd6b1793c1545aadb6d1b63838f017b91e11c2c35a",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch2/moon_tracker-rest-review-4.png",
+        "sha256": "c6dffe1bee63cca4879821cb6b8fb6953fdb732d3b6c1a29c5f601d12756dd7b",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T05:19:42.121969+00:00"
   }
 ]

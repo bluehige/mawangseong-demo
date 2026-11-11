@@ -1,0 +1,27 @@
+{
+  "asset": "moon_tracker_constellation_guide",
+  "kind": "portrait_wounded",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/portrait_wounded/attempt1.png",
+  "sha256": "cc53fb316e1143a8ba5b9d8929a9ee406ad08a882fa6314337023ad6febe363b",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-55849070-2605-4e34-a45f-774ec41ca9f9.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.32035922051031596,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/assembled/portrait_wounded-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 49029,
+    "after_resize": 4129
+  },
+  "pass_all": true
+}
