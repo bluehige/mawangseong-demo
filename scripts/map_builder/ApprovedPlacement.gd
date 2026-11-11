@@ -389,7 +389,12 @@ static func initial_grant(b: Dictionary, s: Dictionary) -> bool:
 	# Serial purchase IDs from F/E can coincide with D/C authored site IDs.
 	# The campaign serial is authoritative for those pre-marker purchases.
 	var suffix:=str(b.id).trim_prefix(str(b.kind)+"_")
-	if suffix.is_valid_int() and int(suffix)>0 and int(suffix)<=int(s.get("serial",0)): return false
+	if suffix.is_valid_int() and int(suffix)>0 and int(suffix)<=int(s.get("serial",0)):
+		var serial_taken_elsewhere:=false
+		for other in s.get("legacy_serial_owners",s.buildings):
+			if str(other.id)!=str(b.id) and str(other.id).get_slice("_",str(other.id).get_slice_count("_")-1)==suffix:
+				serial_taken_elsewhere=true; break
+		if not serial_taken_elsewhere: return false
 	for original in Layout.read(str(s.get("grade","E"))).buildings:
 		if str(b.id)==str(original.id) and str(b.kind)==str(original.get("kind",original.id)): return true
 	return false
@@ -457,6 +462,7 @@ static func restore(data: Variant, baseline: Dictionary) -> Dictionary:
 	s["specializations"] = preload("res://scripts/systems/SpecializationEffects.gd").valid_choices(data.get("specializations",{}))
 	if not data.get("buildings") is Array: return {"ok":false,"errors":[LanguageSettings.text("map.invalid_saved_layout_format")]}
 	s.buildings = []
+	s["legacy_serial_owners"]=data.buildings
 	for b in data.buildings:
 		if not b is Dictionary or not b.get("rect") is Array or b.rect.size()!=4: return {"ok":false,"errors":[LanguageSettings.text("map.invalid_saved_building_format")]}
 		for key in ["id","kind","capacity","aura","level","preferred","paid","fixed"]:
@@ -475,6 +481,7 @@ static func restore(data: Variant, baseline: Dictionary) -> Dictionary:
 		else:
 			if row.rect.size!=s.catalog[row.kind].size or row.fixed: return {"ok":false,"errors":[LanguageSettings.text("map.invalid_facility_size")]}
 		s.buildings.append(row)
+	s.erase("legacy_serial_owners")
 	for key in ["stage","day","serial"]: s[key] = int(data.get(key,baseline[key]))
 	s.resources = integer_values(data.get("resources",baseline.resources))
 	if data.has("food_state"):
