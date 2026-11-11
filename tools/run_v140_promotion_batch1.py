@@ -1,6 +1,6 @@
 """0183g resumable source-only art batch. GPT calls are made by the worker, never this script."""
 from pathlib import Path
-import argparse,csv,json,subprocess
+import argparse,csv,json,subprocess,io,contextlib
 from datetime import datetime,timezone
 import numpy as np
 from PIL import Image,ImageDraw
@@ -125,7 +125,7 @@ def recover_receipts():
   if receipt['status']=='RECORDED':continue
   j=receipt['job'];job_path=Path(j['job_path']);assert Path(j['destination']).is_relative_to(SOURCE)
   if not job_path.exists():dump(job_path,j)
-  accept(job_path,receipt['generated_path'])
+  with contextlib.redirect_stdout(io.StringIO()):accept(job_path,receipt['generated_path'])
 
 STAGES=dict(bible=[('bible','SE','idle')],idle=[('row',d,'idle') for d in ('SE','NE')],combat=[('row',d,s) for s in ('attack','skill') for d in ('SE','NE')],rest=[('row',d,s) for s in ('move','hit','death') for d in ('SE','NE')]+[(f'portrait_{s}','SE','idle') for s in ('base','victory','wounded')])
 def next_jobs(species,stage):

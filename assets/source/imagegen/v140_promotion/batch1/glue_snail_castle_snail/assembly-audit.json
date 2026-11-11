@@ -1,0 +1,886 @@
+{
+  "selected_rows": [
+    {
+      "direction": "SE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/SE/idle/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            161,
+            204,
+            480,
+            587
+          ],
+          "scale": 0.4827586206896552,
+          "destination": [
+            51,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            687,
+            202,
+            1003,
+            586
+          ],
+          "scale": 0.4827586206896552,
+          "destination": [
+            51,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1220,
+            204,
+            1533,
+            587
+          ],
+          "scale": 0.4827586206896552,
+          "destination": [
+            52,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1740,
+            204,
+            2062,
+            585
+          ],
+          "scale": 0.4827586206896552,
+          "destination": [
+            50,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/SE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            101,
+            250,
+            337,
+            550
+          ],
+          "scale": 0.610738255033557,
+          "destination": [
+            56,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            455,
+            250,
+            691,
+            549
+          ],
+          "scale": 0.610738255033557,
+          "destination": [
+            56,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            806,
+            250,
+            1042,
+            549
+          ],
+          "scale": 0.610738255033557,
+          "destination": [
+            56,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1155,
+            251,
+            1392,
+            550
+          ],
+          "scale": 0.610738255033557,
+          "destination": [
+            55,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1508,
+            250,
+            1748,
+            550
+          ],
+          "scale": 0.610738255033557,
+          "destination": [
+            54,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1861,
+            250,
+            2101,
+            550
+          ],
+          "scale": 0.610738255033557,
+          "destination": [
+            54,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/SE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            94,
+            260,
+            327,
+            549
+          ],
+          "scale": 0.6341463414634146,
+          "destination": [
+            54,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            454,
+            260,
+            689,
+            550
+          ],
+          "scale": 0.6341463414634146,
+          "destination": [
+            53,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            800,
+            266,
+            1061,
+            551
+          ],
+          "scale": 0.6341463414634146,
+          "destination": [
+            45,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1162,
+            263,
+            1403,
+            553
+          ],
+          "scale": 0.6341463414634146,
+          "destination": [
+            51,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1518,
+            264,
+            1755,
+            552
+          ],
+          "scale": 0.6341463414634146,
+          "destination": [
+            53,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1877,
+            262,
+            2108,
+            549
+          ],
+          "scale": 0.6341463414634146,
+          "destination": [
+            55,
+            51
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/SE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            85,
+            222,
+            334,
+            532
+          ],
+          "scale": 0.5889967637540453,
+          "destination": [
+            54,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            440,
+            221,
+            684,
+            532
+          ],
+          "scale": 0.5889967637540453,
+          "destination": [
+            56,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            794,
+            222,
+            1038,
+            530
+          ],
+          "scale": 0.5889967637540453,
+          "destination": [
+            56,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1148,
+            221,
+            1396,
+            530
+          ],
+          "scale": 0.5889967637540453,
+          "destination": [
+            55,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1503,
+            222,
+            1747,
+            530
+          ],
+          "scale": 0.5889967637540453,
+          "destination": [
+            56,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1856,
+            222,
+            2099,
+            530
+          ],
+          "scale": 0.5889967637540453,
+          "destination": [
+            56,
+            51
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/SE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            405,
+            245,
+            744,
+            619
+          ],
+          "scale": 0.4972677595628415,
+          "destination": [
+            43,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1484,
+            241,
+            1814,
+            619
+          ],
+          "scale": 0.4972677595628415,
+          "destination": [
+            46,
+            47
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/SE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            193,
+            312,
+            452,
+            625
+          ],
+          "scale": 0.5852090032154341,
+          "destination": [
+            52,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            699,
+            327,
+            985,
+            621
+          ],
+          "scale": 0.5852090032154341,
+          "destination": [
+            44,
+            60
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1207,
+            359,
+            1513,
+            621
+          ],
+          "scale": 0.5852090032154341,
+          "destination": [
+            38,
+            79
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1717,
+            389,
+            2034,
+            622
+          ],
+          "scale": 0.5852090032154341,
+          "destination": [
+            35,
+            97
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/NE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            117,
+            195,
+            384,
+            548
+          ],
+          "scale": 0.5185185185185185,
+          "destination": [
+            59,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            660,
+            195,
+            925,
+            548
+          ],
+          "scale": 0.5185185185185185,
+          "destination": [
+            59,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1203,
+            195,
+            1470,
+            548
+          ],
+          "scale": 0.5185185185185185,
+          "destination": [
+            59,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1749,
+            195,
+            2012,
+            548
+          ],
+          "scale": 0.5185185185185185,
+          "destination": [
+            60,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/NE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            79,
+            205,
+            332,
+            537
+          ],
+          "scale": 0.5498489425981873,
+          "destination": [
+            58,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            427,
+            205,
+            676,
+            536
+          ],
+          "scale": 0.5498489425981873,
+          "destination": [
+            59,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            782,
+            205,
+            1025,
+            537
+          ],
+          "scale": 0.5498489425981873,
+          "destination": [
+            61,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1131,
+            205,
+            1379,
+            537
+          ],
+          "scale": 0.5498489425981873,
+          "destination": [
+            60,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1482,
+            204,
+            1729,
+            537
+          ],
+          "scale": 0.5498489425981873,
+          "destination": [
+            60,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1830,
+            205,
+            2081,
+            537
+          ],
+          "scale": 0.5498489425981873,
+          "destination": [
+            59,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/NE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            99,
+            267,
+            341,
+            548
+          ],
+          "scale": 0.6618181818181819,
+          "destination": [
+            48,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            431,
+            267,
+            680,
+            548
+          ],
+          "scale": 0.6618181818181819,
+          "destination": [
+            45,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            787,
+            267,
+            1046,
+            548
+          ],
+          "scale": 0.6618181818181819,
+          "destination": [
+            42,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1136,
+            268,
+            1381,
+            548
+          ],
+          "scale": 0.6618181818181819,
+          "destination": [
+            47,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1484,
+            268,
+            1725,
+            547
+          ],
+          "scale": 0.6618181818181819,
+          "destination": [
+            48,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1839,
+            268,
+            2073,
+            547
+          ],
+          "scale": 0.6618181818181819,
+          "destination": [
+            50,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/NE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            69,
+            193,
+            324,
+            543
+          ],
+          "scale": 0.5214899713467048,
+          "destination": [
+            61,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            415,
+            194,
+            694,
+            543
+          ],
+          "scale": 0.5214899713467048,
+          "destination": [
+            55,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            762,
+            194,
+            1054,
+            543
+          ],
+          "scale": 0.5214899713467048,
+          "destination": [
+            52,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1105,
+            194,
+            1401,
+            543
+          ],
+          "scale": 0.5214899713467048,
+          "destination": [
+            51,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1465,
+            195,
+            1726,
+            543
+          ],
+          "scale": 0.5214899713467048,
+          "destination": [
+            60,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1817,
+            195,
+            2075,
+            543
+          ],
+          "scale": 0.5214899713467048,
+          "destination": [
+            60,
+            52
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/NE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            371,
+            258,
+            710,
+            618
+          ],
+          "scale": 0.49056603773584906,
+          "destination": [
+            45,
+            55
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1463,
+            245,
+            1797,
+            618
+          ],
+          "scale": 0.49056603773584906,
+          "destination": [
+            46,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/NE/death/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            110,
+            188,
+            397,
+            547
+          ],
+          "scale": 0.5083798882681564,
+          "destination": [
+            55,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            647,
+            223,
+            939,
+            547
+          ],
+          "scale": 0.5083798882681564,
+          "destination": [
+            54,
+            68
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1149,
+            274,
+            1496,
+            547
+          ],
+          "scale": 0.5083798882681564,
+          "destination": [
+            40,
+            93
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1657,
+            331,
+            2056,
+            548
+          ],
+          "scale": 0.5083798882681564,
+          "destination": [
+            26,
+            123
+          ],
+          "body_foot232": true
+        }
+      ]
+    }
+  ],
+  "simplifications": "castle towers2,pennant1,crystals2,one apron, no tiny brick detail",
+  "algorithm": "0183d whole-island-owner-v2; bay-group seeds for party/vehicle, same thresholds and common-row scale"
+}

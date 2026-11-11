@@ -571,7 +571,8 @@
     "kobold_scout",
     "rat_union",
     "crumpled_map",
-    "river_frog"
+    "river_frog",
+    "glue_snail"
   ],
   "runtime_connection": false,
   "resume_utc": "2026-11-10T22:01:31+00:00",

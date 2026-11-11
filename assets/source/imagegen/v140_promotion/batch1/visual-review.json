@@ -1132,5 +1132,273 @@
       }
     ],
     "utc": "2026-11-10T23:48:21.904150+00:00"
+  },
+  {
+    "species": "glue_snail",
+    "stage": "bible",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Two bibles inspected, native alpha sampled. A tall gray-stone fortress/bronze spiral/teal crystals differs from B wide opal jewel spiral/antenna lamps/short rainbow ribbon. Lavender body, drooping eyestalks and gentle face retained; true rear shell/cape views. Large promoted masses match concept; small flowers/brick details simplified.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/bible/attempt1.png",
+        "sha256": "989a4e3bc7342a6127d8cc36cc07e287d9e1115dad9901318d28e5574a70cc74",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/bible/attempt1.png",
+        "sha256": "1eec93a48836e8d097bda1fdc8bfadab74aeb5e33fa4f21c95d4cd2744a751b4",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/glue_snail-bible-review-1.png",
+        "sha256": "beb64af211fd1c4fa90c46e96b189ebdf494e0d4dbfedb1f3417e6b6fd88420b",
+        "size": [
+          960,
+          840
+        ]
+      }
+    ],
+    "utc": "2026-11-10T23:52:24.175318+00:00"
+  },
+  {
+    "species": "glue_snail",
+    "stage": "idle",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Four selected idle strips inspected. A2 SE and B2 NE remove white perimeter aura. Tall fortress/bronze shell and wide opal spiral/close rainbow ribbon remain distinct, with sleepy lavender face and true rear shell views. Crown/towers/crest/lamps stay stable; native isolated frames, localized crystal light only.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/SE/idle/attempt2.png",
+        "sha256": "599b452fa85bd2d579cd26b0224801f6fb820667aafd33e306da705462d3a8d8",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/NE/idle/attempt1.png",
+        "sha256": "10c6f84978c236968b1bbf4e84a3abf673c33a15675b2b745f2a074ab1f6d6dd",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/SE/idle/attempt1.png",
+        "sha256": "1d011df0344cbdb32999c0c859bbe60466bdb4deb10b7260910a0a4366aeab45",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/NE/idle/attempt2.png",
+        "sha256": "a46614f94abaf15a0cb04a8d20b3ac9eefc6fd4523fdd0954d8c7142e59121fc",
+        "attempt": 2
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/glue_snail-idle-review-1.png",
+        "sha256": "84d038846d030a6ab36278b428c945e8793e30d2585be8fa3c4311f9c9f950f8",
+        "size": [
+          960,
+          720
+        ]
+      }
+    ],
+    "utc": "2026-11-10T23:58:16.138859+00:00"
+  },
+  {
+    "species": "glue_snail",
+    "stage": "combat",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Eight selected strips inspected. Short head/body push reads at F3 without collapsing castle/jewel shell. A teal crystal and B opal/lamp cores intensify at F3/F4, costumes remain colored. Held staff positions match each idle view; rear views remain backs. Large towers/spiral/crest/ribbon are retained, no broad white perimeter aura.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/SE/attack/attempt1.png",
+        "sha256": "068998c47f7bd66330f1e70df8e578cc76e167bb09e63d3d097f4888fd7c001d",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/NE/attack/attempt1.png",
+        "sha256": "afe0546f2a4ec9cff63ad6a4fc93023c10b7c3c0a1734a3e8d3fd57dfcc3d75a",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/SE/skill/attempt1.png",
+        "sha256": "a1479e8edbed95994e0976aecd84abb857244dda44ea99aedaa0584f2776c2a0",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/NE/skill/attempt1.png",
+        "sha256": "1e524984df528da303860f5d7fddd97f3fd494e3fbb79f2c1df899ce521be79e",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/SE/attack/attempt1.png",
+        "sha256": "235a26fd46f488aa413155356199d4a134189e7dcd572d37348ca8aef186c6c8",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/NE/attack/attempt1.png",
+        "sha256": "fcb8ce2400293243a7ca256160673b5337badf1d8386f10d40a3ecb0f72ba732",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/SE/skill/attempt1.png",
+        "sha256": "d6d22ddcb388204efa5ed7bf812581fc93f6cccd086fbb19ef7d2b7ed22ee578",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/NE/skill/attempt1.png",
+        "sha256": "5074be6d33ca61ca0300e3ea2f5178b913cf4a2ec7957f460ace1e1281b485a9",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/glue_snail-combat-review-1.png",
+        "sha256": "70ebec1131ac51be8842b121a6a8b8b17dfe5d6cb58b82bfb143be219952c537",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/glue_snail-combat-review-2.png",
+        "sha256": "2b833e60d467cea14d1b327376cc578870c8d9cabbd0ba2d496506c3576a0d5d",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T00:03:47.773032+00:00"
+  },
+  {
+    "species": "glue_snail",
+    "stage": "rest",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Four original contact sheets plus corrected castle NE death2, jewel SE hit2 and NE death2 inspected. Full fortress/spiral/crest/lamps remain during gliding/recoil/slump. Castle staff starts on same screen-left as NE idle, no row mirror. Corrected jewel rows remove whole-unit haze. Portraits retain sleepy lavender face/shell and neutral/joy/tired variation; blob body framing follows evolution atlas.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/SE/move/attempt1.png",
+        "sha256": "46d05bff0a39066dc16ed6689ddbef9b16375b527c9688523260dd8bdfdb7b16",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/NE/move/attempt1.png",
+        "sha256": "021c1d189cf05b41a32b69b74bc2759335eb3f5eeb4fcce899b54b3a92a8bf27",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/SE/hit/attempt1.png",
+        "sha256": "ece46629fae662072f4c51e1ac30765544b9d8dddefe395f8dd0a25ba1ecd5e5",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/NE/hit/attempt1.png",
+        "sha256": "bb2578af1b5e319def77066af92f1f9eeb52a04b19fafc3d7013c013fc76e741",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/SE/death/attempt1.png",
+        "sha256": "9cb2e87c26712801af06ae1ed96bb4f47b9fa6325204d3b19272e8afc80c62a8",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/NE/death/attempt2.png",
+        "sha256": "3986d56f0aa65eb2a9af9a4891504633884985adbce822227952294b6f0b4370",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/portrait_base/attempt1.png",
+        "sha256": "2e2c4562466b5bbce85bb76c3a99762695df4ac8868cec8228d66b3196fdfe26",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/portrait_victory/attempt1.png",
+        "sha256": "8523c078d90965bf462a274da73ff640d809d5f77b1bfb5ea88293d9733c9358",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/portrait_wounded/attempt1.png",
+        "sha256": "1382fba38b09e8601cffd69875eafaf655797f7aa7a5b399fb42a922aae7e0f4",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/SE/move/attempt1.png",
+        "sha256": "6f4c8a702c064341958f62bc5eb2eaf0aefcde3edf551bac1660c296877cfd72",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/NE/move/attempt1.png",
+        "sha256": "bb00cea8827daaca6fddd466c21acc7464ceeb868679f7a00dfb63023f21eede",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/SE/hit/attempt2.png",
+        "sha256": "988ed48b2ccccf78cacf6749dd3e921ce04efd9c4c2ad9fe009b0ed34e9c70ec",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/NE/hit/attempt1.png",
+        "sha256": "f3c7c2c54f50dce7c7334d430660455581be9a07d7ccaa624052c37290a9e606",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/SE/death/attempt1.png",
+        "sha256": "0b2be52d240164d95728fabccf0c728da4d7af279442cf9b6d30e9656c38ca80",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/NE/death/attempt2.png",
+        "sha256": "feabbd5fed85d41ca422ee6cdac41cdac4e74ce232986d615ce312bddd7ddc7c",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/portrait_base/attempt1.png",
+        "sha256": "a38a99146b585977839da9f75e582aee7ffdbb9ec64d84613a0ce71f63e7936b",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/portrait_victory/attempt1.png",
+        "sha256": "7a1683d0a143221e70b5452853b535876641c6fbf2efca522a6e5262179f40bb",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/portrait_wounded/attempt1.png",
+        "sha256": "c9b630b2554fbdc77af028647cb803984723ec1d028ba351e88ec8a7314a0879",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/glue_snail-rest-review-1.png",
+        "sha256": "289bc1eb069debe5c8b4d2efab673fea4b24601429f14ef24295c7130a6d0c71",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/glue_snail-rest-review-2.png",
+        "sha256": "51d909e4fc253d2801632633d594fb1ee498b71db9e2fdd4d60c81f5dd1ef7de",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/glue_snail-rest-review-3.png",
+        "sha256": "3dfe8c5a880dd27a3be6ca4f14ac4572726f49ddbc0968be8237e4fd8c318b30",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/glue_snail-rest-review-4.png",
+        "sha256": "c09a8514317e882fc49253f284f49beb711fcf333ec4c9aaeaf77e5b5a90fa18",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T00:19:58.208292+00:00"
   }
 ]

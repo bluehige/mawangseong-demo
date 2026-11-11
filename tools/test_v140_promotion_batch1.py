@@ -1,5 +1,6 @@
 import unittest
 import tempfile
+import io,contextlib
 from pathlib import Path
 from unittest.mock import patch
 import numpy as np
@@ -34,6 +35,15 @@ class BatchOwnershipTest(unittest.TestCase):
   b.masks(rgb,'kobold_scout_thousand_tracks');np.testing.assert_array_equal(rgb,before)
 
 class BatchRecoveryTest(unittest.TestCase):
+ def test_recovery_diagnostics_do_not_corrupt_next_json_output(self):
+  b.OUT.mkdir(parents=True,exist_ok=True)
+  with tempfile.TemporaryDirectory(dir=b.OUT) as tmp:
+   source=Path(tmp);j=dict(job_path=str(source/'job.json'),destination=str(source/'asset/attempt1.png'))
+   b.dump(source/'receipts/pending.json',dict(status='RETURNED_PENDING_QA',job=j,generated_path='generated.png'))
+   with patch.object(b,'SOURCE',source),patch.object(b,'accept',side_effect=lambda *args:print('internal recovery diagnostic')) as called:
+    output=io.StringIO()
+    with contextlib.redirect_stdout(output):b.recover_receipts()
+   self.assertEqual(output.getvalue(),'');called.assert_called_once()
  def test_existing_qa_repairs_missing_indices_without_duplicate_call(self):
   b.OUT.mkdir(parents=True,exist_ok=True)
   with tempfile.TemporaryDirectory(dir=b.OUT) as tmp:

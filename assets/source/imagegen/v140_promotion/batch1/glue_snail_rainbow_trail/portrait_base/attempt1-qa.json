@@ -1,0 +1,27 @@
+{
+  "asset": "glue_snail_rainbow_trail",
+  "kind": "portrait_base",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/portrait_base/attempt1.png",
+  "sha256": "a38a99146b585977839da9f75e582aee7ffdbb9ec64d84613a0ce71f63e7936b",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-4573057e-8dcd-41eb-a136-80a26c51063d.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.3068375774872879,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/assembled/portrait_base-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 35135,
+    "after_resize": 3722
+  },
+  "pass_all": true
+}

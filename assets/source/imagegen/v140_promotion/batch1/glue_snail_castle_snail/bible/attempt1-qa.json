@@ -1,0 +1,21 @@
+{
+  "asset": "glue_snail_castle_snail",
+  "kind": "bible",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/bible/attempt1.png",
+  "sha256": "989a4e3bc7342a6127d8cc36cc07e287d9e1115dad9901318d28e5574a70cc74",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-f3ef9ce1-07e4-4a50-93ae-cf12fe291cdb.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2155,
+    730
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.1628369831230334,
+  "native_alpha": true,
+  "failures": [],
+  "pass_all": true
+}
