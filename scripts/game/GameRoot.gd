@@ -1945,27 +1945,33 @@ func _grant_monster_bond(monster_id: String, amount: int, apply_difficulty: bool
 	var before := clampi(int(monster_roster[monster_id].get("bond", 0)), 0, 100)
 	var scaled_amount := roundi(maxi(0, amount) * (GameState.Difficulty.growth(GameState.difficulty, "bond") if apply_difficulty else 1.0))
 	var after := clampi(before + scaled_amount, 0, 100)
-	var rank_before := _monster_bond_rank(before)
 	var rank_after := _monster_bond_rank(after)
 	monster_roster[monster_id]["bond"] = after
 	monster_roster[monster_id]["bond_rank"] = rank_after
 	support_mastery.record_bond(monster_id,before,after)
-	var unlocked_memory_id := ""
-	if rank_after > rank_before:
-		var custom_memory_ids: Dictionary = DataRegistry.monster(monster_id).get("bond_memory_ids", {})
-		unlocked_memory_id = str(custom_memory_ids.get(str(rank_after), "")) if not custom_memory_ids.is_empty() else "bond_%s_rank_%d" % [monster_id, rank_after]
-		if unlocked_memory_id != "" and DataRegistry.memory_entry(unlocked_memory_id).is_empty(): unlocked_memory_id = ""
-		if unlocked_memory_id != "":
-			var memory_ids: Array = monster_roster[monster_id].get("unlocked_memory_ids", [])
-			if not memory_ids.has(unlocked_memory_id):
-				memory_ids.append(unlocked_memory_id)
-			monster_roster[monster_id]["unlocked_memory_ids"] = memory_ids
+	var unlocked: Array = []
+	var memory_ids: Array = monster_roster[monster_id].get("unlocked_memory_ids",[])
+	var event_service = preload("res://scripts/systems/monsters/MonsterBondEventService.gd")
+	var instance := {"species_id":monster_id,"bond":after}
+	for event_id in event_service.eligible_event_ids(instance,update4_profile,DataRegistry.update4_bond_events):
+		var event_result := event_service.complete(update4_profile,instance,event_id,DataRegistry.update4_bond_events)
+		if event_result.get("ok",false):
+			update4_profile = event_result.profile
+			var memory_id := str(event_result.get("memory_id",""))
+			if memory_id!="" and not memory_ids.has(memory_id): memory_ids.append(memory_id); unlocked.append(memory_id)
+	var custom: Dictionary = DataRegistry.monster(monster_id).get("bond_memory_ids",{})
+	for rank in range(1,rank_after+1):
+		var memory_id := str(custom.get(str(rank),"bond_%s_rank_%d" % [monster_id,rank]))
+		if not DataRegistry.memory_entry(memory_id).is_empty() and not memory_ids.has(memory_id):
+			memory_ids.append(memory_id); unlocked.append(memory_id)
+	monster_roster[monster_id]["unlocked_memory_ids"] = memory_ids
 	return {
 		"before": before,
 		"after": after,
 		"gain": after - before,
 		"rank": rank_after,
-		"unlocked_memory_id": unlocked_memory_id
+		"unlocked_memory_id": str(unlocked.back()) if not unlocked.is_empty() else "",
+		"unlocked_memory_ids": unlocked
 	}
 
 func _init_room_directives() -> void:
@@ -13873,6 +13879,7 @@ func _finalize_battle_growth(win: bool = false) -> Array:
 			"bond_gain": bond_after - bond_before,
 			"bond_rank": rank_after,
 			"unlocked_memory_id": unlocked_memory_id,
+			"new_memory_ids": bond_result.get("unlocked_memory_ids",[]).duplicate(),
 			"bond_effects": {"bond_barrier_absorbed":int(contribution.get("bond_barrier_absorbed",0)),"bond_first_guard":int(contribution.get("bond_first_guard",0)),"bond_endure":int(contribution.get("bond_endure",0)),"bond_rally_healing":int(contribution.get("bond_rally_healing",0))},
 			"support_contribution": growth_feedback.snapshot(str(monster_id))
 		})

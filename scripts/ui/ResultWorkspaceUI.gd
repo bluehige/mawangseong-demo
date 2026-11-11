@@ -223,8 +223,12 @@ func _bond_cards(parent: Control) -> void:
 			if int(row.bond_effects[key])>0: kit_line(body,service.text(key)+" "+str(int(row.bond_effects[key])),"ResultBondEffect_"+id+"_"+key)
 		if int(row.get("bond_before",0))/25 < int(row.get("bond_after",0))/25:
 			kit_line(body,service.text("rank") % [service.rank_name(int(row.bond_before)),service.rank_name(int(row.bond_after))],"ResultBondRank_"+id)
+		var memories: Array = row.get("new_memory_ids",[]).duplicate()
 		var memory_id := str(row.get("unlocked_memory_id",""))
-		if memory_id!="": kit_button(body,service.text("memory"),Rect2(),Callable(root,"_open_result_memory").bind(id,memory_id),"ResultMemory_"+id)
+		if memories.is_empty() and memory_id!="": memories.append(memory_id)
+		for unlocked in memories:
+			var button := kit_button(body,service.text("memory"),Rect2(),Callable(root,"_open_result_memory").bind(id,str(unlocked)),"ResultMemory_"+id+"_"+str(unlocked))
+			button.tooltip_text = LanguageSettings.ui_text(str(DataRegistry.memory_entry(str(unlocked)).get("title","")))
 	if rows.size()>int(service.catalog.bundle_size):
 		kit_button(parent,service.text("less") if expanded else service.text("more") % (rows.size()-limit),Rect2(),Callable(root,"_toggle_result_bond_cards"),"ResultMoreBonds")
 
