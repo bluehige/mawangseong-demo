@@ -493,8 +493,10 @@ func _unit_in_facility_room(unit: Node, facility_id: String) -> bool:
 		if map.rooms[id].facility_role==facility_id and root.combat_time>=float(map.rooms[id].get("disabled_until",0)): return true
 	return false
 
-func _facility_attack_multiplier(attacker: Node, _target: Node) -> float:
+func _facility_attack_multiplier(attacker: Node, target: Node) -> float:
 	var base := 1.0+facility_value(attacker,"barracks","attack_bonus") if attacker.faction==Constants.FACTION_MONSTER else 1.0
+	if attacker.faction==Constants.FACTION_MONSTER and is_instance_valid(target) and target.faction==Constants.FACTION_ENEMY:
+		base*=1.0+facility_value(target,"watchtower","damage_bonus")
 	return base
 
 func facility_value(unit: Node, kind: String, key: String) -> float:
@@ -506,13 +508,47 @@ func facility_value(unit: Node, kind: String, key: String) -> float:
 	return strongest
 
 func _apply_facility_damage_taken_modifier(_attacker: Node, target: Node, damage: int) -> int:
-	var factor := spec_effects.damage_multiplier(_attacker,target)
-	if target.faction==Constants.FACTION_MONSTER:
-		factor *= 1.0-facility_value(target,"barracks","damage_reduction")
-		if _unit_in_facility_room(target,"ward_core"):
-			for stage in view.placement.stage_rules.values():
-				if int(stage.index)==int(view.placement.stage): factor *= float(stage.get("ward_damage_taken_scale",1.0))
-	return maxi(1,roundi(damage*factor))
+	# ApprovedBattleUnit applies facility protection to every incoming hit,
+	# including spells and periodic damage. Standard attacks must not apply twice.
+	return maxi(1,roundi(damage*spec_effects.damage_multiplier(_attacker,target)))
+
+func _facility_damage_stats_recorded() -> bool: return true
+
+func ward_multiplier(unit: Node = null) -> float:
+	var global_reduction:=0.0
+	var local_multiplier:=1.0
+	for b in view.placement.buildings:
+		if b.kind!="ward_core" or root.combat_time<float(map.rooms[b.id].get("disabled_until",0)): continue
+		var e:=FacilityGrowth.effects(view.placement,b)
+		global_reduction=maxf(global_reduction,float(e.global_reduction))
+		if is_instance_valid(unit) and b.id in map.tags_for(unit).aura: local_multiplier=minf(local_multiplier,float(e.local_multiplier))
+	return (1.0-global_reduction)*local_multiplier
+
+func facility_incoming_damage(unit: Node, damage: int) -> int:
+	if unit.faction!=Constants.FACTION_MONSTER or not unit.is_alive() or damage<=0: return damage
+	var after_barracks:=maxi(1,roundi(damage*(1.0-facility_value(unit,"barracks","damage_reduction"))))
+	var after_ward:=maxi(1,roundi(after_barracks*ward_multiplier(unit)))
+	var barracks_blocked:=damage-after_barracks
+	var ward_blocked:=after_barracks-after_ward
+	if barracks_blocked>0:
+		root._record_facility_effect_stat("barracks_damage_reduced",barracks_blocked)
+		root._record_facility_effect_stat("barracks_damage_reduction_applications",1)
+	if ward_blocked>0: root._record_facility_effect_stat("ward_damage_reduced",ward_blocked)
+	root._record_monster_contribution(str(unit.unit_id),"facility_value",barracks_blocked+ward_blocked)
+	return after_ward
+
+func _record_facility_attack_bonus(attacker: Node, target: Node, base_damage: int, _boosted_damage: int, directive_multiplier: float) -> void:
+	if attacker.faction!=Constants.FACTION_MONSTER: return
+	var barracks:=1.0+facility_value(attacker,"barracks","attack_bonus")
+	var watch:=1.0+facility_value(target,"watchtower","damage_bonus") if target.faction==Constants.FACTION_ENEMY else 1.0
+	var first:=DamageService.compute(attacker,target,directive_multiplier*barracks)
+	var second:=DamageService.compute(attacker,target,directive_multiplier*barracks*watch)
+	var barracks_bonus:=maxi(0,mini(first,int(target.hp))-mini(base_damage,int(target.hp)))
+	var watch_bonus:=maxi(0,mini(second,int(target.hp))-mini(first,int(target.hp)))
+	if barracks>1.0: root._record_facility_effect_stat("barracks_attack_applications",1)
+	root._record_facility_effect_stat("barracks_bonus_damage",barracks_bonus)
+	root._record_facility_effect_stat("watch_post_bonus_damage",watch_bonus)
+	root._record_monster_contribution(str(attacker.unit_id),"facility_value",barracks_bonus+watch_bonus)
 
 func update_room_effects(delta: float) -> void:
 	tick_temporary_traps(delta)
@@ -528,6 +564,11 @@ func update_room_effects(delta: float) -> void:
 				root._record_facility_effect_stat("recovery_healing",maxi(0,int(unit.hp)-before))
 	for enemy in root.enemy_units:
 		if not enemy.is_alive(): continue
+		var watch_slow:=facility_value(enemy,"watchtower","slow_fraction")
+		if watch_slow>0.0:
+			if not bool(enemy.get_meta("facility_watch_slow",false)): root._record_facility_effect_stat("watch_post_slow_applications",1)
+			enemy.apply_slow(maxf(.25,delta*2.0),1.0-watch_slow)
+		enemy.set_meta("facility_watch_slow",watch_slow>0.0)
 		apply_cell_traps(enemy)
 		var reached: bool = enemy.position.distance_to(goal_point(enemy))<18
 		if not reached: continue
@@ -553,7 +594,9 @@ func update_room_effects(delta: float) -> void:
 
 func _finish_throne_hit(enemy: Node, damage: int) -> void:
 	if not running or not is_instance_valid(enemy) or not enemy.is_alive(): return
-	GameState.damage_throne(damage)
+	var reduced:=maxi(1,roundi(damage*ward_multiplier()))
+	root._record_facility_effect_stat("ward_damage_reduced",maxi(0,damage-reduced))
+	GameState.damage_throne(reduced)
 	if damage>0 and skill_presentation!=null: skill_presentation.throne_hit()
 	camera_kick(4.0)
 

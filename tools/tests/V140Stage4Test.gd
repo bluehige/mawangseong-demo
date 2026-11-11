@@ -122,8 +122,32 @@ func check_facility_battle() -> void:
 	var before:=int(actor.hp)
 	view.battle.update_room_effects(1)
 	expect(actor.hp>before and game.facility_effect_stats.recovery_healing==actor.hp-before,"actual max-HP nest healing counted")
+	view.battle.spawn_enemy("explorer")
+	var enemy=game.enemy_units[-1]; enemy.set_physics_process(false)
+	enemy.position=view.battle.map.world(view.placement.defense_points.watchtower[0])
+	var watch:=Facilities.Effects.effects(view.placement,Facilities.building(view.placement,"watchtower"))
+	expect(is_equal_approx(view.battle._facility_attack_multiplier(actor,enemy),1.0+watch.damage_bonus),"watch actually exposes enemies to allied damage")
+	view.battle.update_room_effects(.1)
+	expect(enemy.slow_timer>0 and is_equal_approx(enemy.slow_factor,1.0-watch.slow_fraction),"watch actually slows enemies")
+	actor.hp=actor.max_hp
+	actor.position=view.battle.map.world(view.placement.defense_points.ward_core[0])
+	var local: float=view.battle.ward_multiplier(actor)
+	expect(local<view.battle.ward_multiplier() and view.battle.ward_multiplier()<1.0,"ward global plus additional local protection")
+	var ward_before:=int(game.facility_effect_stats.ward_damage_reduced)
+	actor.receive_magic_damage(100)
+	expect(game.facility_effect_stats.ward_damage_reduced>ward_before,"magic incoming records ward reduction")
+	view.battle.map.rooms.ward_core.disabled_until=100
+	expect(view.battle.ward_multiplier(actor)==1.0,"disabled ward has neither global nor local effects")
+	view.battle.map.rooms.ward_core.disabled_until=0
+	for kind in Facilities.Effects.catalog.facilities:
+		for level in range(1,5):
+			var building: Dictionary={"kind":kind,"level":level}
+			for locale in ["ko","en","ja","zh_CN"]:
+				LanguageSettings.set_locale(locale,false)
+				expect(view.effect_lines(building)==Facilities.Effects.description(view.placement,building),"UI and effects share values "+kind+str(level)+locale)
 	view.battle.finish_combat(true,"Stage4 facility effects")
 	await settle(); await settle()
 	expect(game.result_summary.metrics.facility_effects.recovery_healing>0,"nest contribution survives settlement")
+	expect(game.result_summary.metrics.facility_effects.ward_damage_reduced>0,"ward contribution survives settlement")
 	game.combat_scene=original_controller
 	LanguageSettings.set_locale("ko",false)

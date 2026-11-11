@@ -5554,7 +5554,7 @@ func _perform_standard_attack(attacker:Node,target:Node,fighting_retreat:bool=fa
 	_record_directive_damage_taken_effect(target, damage_before_directive_reduction, damage)
 	var damage_before_facility_reduction = damage
 	damage = _apply_facility_damage_taken_modifier(attacker, target, damage)
-	if damage < damage_before_facility_reduction and root.has_method("_record_facility_effect_stat"):
+	if damage < damage_before_facility_reduction and root.has_method("_record_facility_effect_stat") and not _facility_damage_stats_recorded():
 		var facility_reduction = damage_before_facility_reduction - damage
 		if _v122_uses_zone_facility_effects():
 			var defense_effect := _v122_zone_effect_for_room(str(target.current_room), "defense", "allies")
@@ -5922,6 +5922,8 @@ func _facility_attack_multiplier(attacker: Node, target: Node) -> float:
 	if target.faction == Constants.FACTION_ENEMY and _watch_post_pressure_rooms().has(target.current_room):
 		multiplier *= _watch_post_damage_multiplier()
 	return multiplier
+
+func _facility_damage_stats_recorded() -> bool: return false
 
 func _apply_facility_damage_taken_modifier(attacker: Node, target: Node, damage: int) -> int:
 	var result := damage

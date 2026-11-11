@@ -824,8 +824,7 @@ func show_info(mode: String) -> void:
 	fit_context()
 
 func effect_lines(b: Dictionary) -> Array[String]:
-	# Explain the existing facility role, while keeping visual influence distinct
-	# from the later combat connection. This preview does not apply combat buffs.
+	if Placement.Effects.catalog.facilities.has(b.kind): return Placement.Effects.description(placement,b)
 	var scope := LanguageSettings.text("map.area_of_effect_s_tile_radius") % str(b.aura) if b.aura>0 else LanguageSettings.text("map.area_of_effect_inside_facility")
 	var effect: String = {"barracks":LanguageSettings.text("map.boosts_stationed_allies_attack_and_defense"),"recovery_nest":LanguageSettings.text("map.heals_stationed_and_nearby_allies"),
 		"ward_core":LanguageSettings.text("map.reduces_damage_taken_by_all_allies"),"watchtower":LanguageSettings.text("map.slows_enemies_and_boosts_allied_damage_in_range"),

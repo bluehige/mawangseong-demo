@@ -415,6 +415,7 @@ func damage_taken_multiplier_from(attacker: UnitActor) -> float:
 	return factor
 
 func receive_damage(amount: int) -> int:
+	if battle_runtime!=null and battle_runtime.has_method("facility_incoming_damage"): amount=battle_runtime.facility_incoming_damage(self,amount)
 	var adjusted := float(amount)
 	if float(get_meta("curse_until",0))>new_skill_clock: adjusted *= float(get_meta("curse_damage_multiplier",1.2))
 	if unit_id=="crumpled_map" and amount>0:
