@@ -1918,6 +1918,18 @@ func _monster_bond_rank(bond: int) -> int:
 	return clampi(int(bond / 25), 0, 4)
 
 
+func _toggle_result_bond_cards() -> void:
+	set_meta("result_bond_cards_expanded",not bool(get_meta("result_bond_cards_expanded",false)))
+	_set_screen(Constants.SCREEN_RESULT,false)
+
+
+func _open_result_memory(monster_id: String, memory_id: String) -> bool:
+	if current_screen!=Constants.SCREEN_RESULT or not monster_roster.get(monster_id,{}).get("unlocked_memory_ids",[]).has(memory_id): return false
+	if not v130r_story.memory(self,monster_id,memory_id): return false
+	onboarding_dialogue_return_screen = Constants.SCREEN_RESULT
+	return true
+
+
 func _monster_bond_rank_name(bond: int) -> String:
 	return ["낯섦", "신뢰", "동료", "식구", "운명 공동체"][_monster_bond_rank(bond)]
 

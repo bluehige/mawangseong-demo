@@ -161,6 +161,7 @@ func _growth(screen: Control) -> void:
 	list.add_theme_constant_override("separation",8)
 	_growth_report(list)
 	_level_up_cards(list)
+	_bond_cards(list)
 	_trait_notices(list)
 	if root.last_growth_summary.is_empty(): kit_line(list,loc("이번 전투 성장 기록이 없습니다.","No growth records for this battle.","本场无成长记录。"),"ResultEmptyGrowth",MUTED)
 	for row in root.last_growth_summary:
@@ -203,6 +204,24 @@ func _growth(screen: Control) -> void:
 			_cell(card,preparation,Rect2(1294,46,494,36),("GrowthChoicePreparation_" if selected else "GrowthChoicePreview_")+id,GOLD if selected else MUTED)
 		else:
 			_cell(card,"—",Rect2(1294,18,494,48),"ResultNote_"+id,MUTED)
+
+func _bond_cards(parent: Control) -> void:
+	var service = preload("res://scripts/systems/monsters/MonsterBond.gd")
+	var rows: Array = service.result_rows(root.last_growth_summary)
+	var expanded: bool = root.get_meta("result_bond_cards_expanded",false)
+	var limit: int = rows.size() if expanded else mini(int(service.catalog.bundle_size),rows.size())
+	for index in range(limit):
+		var row: Dictionary = rows[index]
+		var id := str(row.monster_id)
+		var body: VBoxContainer = root.management_scene.monster_ui.card(parent,"ResultBondCard_"+id,16)
+		body.get_parent().set_meta("bond_card",row.duplicate(true))
+		kit_line(body,service.text("change") % [root._monster_companion_name(id),int(row.get("bond_gain",0)),int(row.get("bond_before",0)),int(row.get("bond_after",0))],"ResultBondChange_"+id,GOLD)
+		if int(row.get("bond_before",0))/25 < int(row.get("bond_after",0))/25:
+			kit_line(body,service.text("rank") % [service.rank_name(int(row.bond_before)),service.rank_name(int(row.bond_after))],"ResultBondRank_"+id)
+		var memory_id := str(row.get("unlocked_memory_id",""))
+		if memory_id!="": kit_button(body,service.text("memory"),Rect2(),Callable(root,"_open_result_memory").bind(id,memory_id),"ResultMemory_"+id)
+	if rows.size()>int(service.catalog.bundle_size):
+		kit_button(parent,service.text("less") if expanded else service.text("more") % (rows.size()-limit),Rect2(),Callable(root,"_toggle_result_bond_cards"),"ResultMoreBonds")
 
 func _level_up_cards(parent: Control) -> void:
 	expanded_levels=bool(root.get_meta("result_level_cards_expanded",false))

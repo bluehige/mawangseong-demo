@@ -1,0 +1,11 @@
+{
+  "bundle_size": 3,
+  "text": {
+    "change": {"ko":"%s · 유대 +%d (%d → %d)","en":"%s · Bond +%d (%d → %d)","ja":"%s · 絆 +%d (%d → %d)"},
+    "rank": {"ko":"호칭 상승 · %s → %s","en":"Bond title · %s → %s","ja":"絆の呼び名 · %s → %s"},
+    "memory": {"ko":"새 추억 열림 → 바로 보기","en":"New memory → Read now","ja":"新しい思い出 → 今すぐ読む"},
+    "more": {"ko":"외 %d마리 유대 보기","en":"Show %d more companions","ja":"ほか%d体の絆を見る"},
+    "less": {"ko":"유대 카드 접기","en":"Collapse bond cards","ja":"絆カードを閉じる"},
+    "ranks": {"ko":["낯섦","신뢰","동료","식구","운명 공동체"],"en":["Strangers","Trust","Companions","Family","Shared destiny"],"ja":["見知らぬ仲","信頼","仲間","家族","運命共同体"]}
+  }
+}
