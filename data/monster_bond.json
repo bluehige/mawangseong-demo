@@ -123,6 +123,133 @@
       "ko": "최고 보호 %d · DAY %d",
       "en": "Best prevention %d · DAY %d",
       "ja": "最高防御 %d · DAY %d"
+    },
+    "personality": {
+      "ko": "성격 · %s",
+      "en": "Personality · %s",
+      "ja": "性格 · %s"
+    }
+  },
+  "personalities": {
+    "slime": {
+      "ko": "다정하고 든든함",
+      "en": "Warm and dependable",
+      "ja": "優しく頼もしい"
+    },
+    "goblin": {
+      "ko": "실속 있는 장난꾸러기",
+      "en": "Practical prankster",
+      "ja": "ちゃっかりした悪戯好き"
+    },
+    "imp": {
+      "ko": "자존심 센 노력가",
+      "en": "Proud and hardworking",
+      "ja": "誇り高い努力家"
+    },
+    "kobold_scout": {
+      "ko": "신중한 길잡이",
+      "en": "Careful guide",
+      "ja": "慎重な案内役"
+    },
+    "spore_healer": {
+      "ko": "조용히 보살핌",
+      "en": "Quietly caring",
+      "ja": "静かな世話好き"
+    },
+    "stone_sentinel": {
+      "ko": "과묵한 문지기",
+      "en": "Taciturn gatekeeper",
+      "ja": "寡黙な門番"
+    },
+    "war_drummer": {
+      "ko": "박자로 응원함",
+      "en": "Encourages with rhythm",
+      "ja": "リズムで励ます"
+    },
+    "moon_tracker": {
+      "ko": "침착한 관찰자",
+      "en": "Calm observer",
+      "ja": "冷静な観察者"
+    },
+    "mimic_porter": {
+      "ko": "욕심 속의 다정함",
+      "en": "Greedy yet generous",
+      "ja": "欲張りで心優しい"
+    },
+    "ghost_housemaid": {
+      "ko": "꼼꼼한 살림꾼",
+      "en": "Meticulous homemaker",
+      "ja": "几帳面な世話役"
+    },
+    "graveyard_hound": {
+      "ko": "충직한 추적자",
+      "en": "Loyal tracker",
+      "ja": "忠実な追跡者"
+    },
+    "armored_beetle": {
+      "ko": "묵묵한 일꾼",
+      "en": "Steadfast worker",
+      "ja": "黙々と働く"
+    },
+    "spider_tailor": {
+      "ko": "실용적인 다정함",
+      "en": "Practical kindness",
+      "ja": "実直な優しさ"
+    },
+    "bat_courier": {
+      "ko": "수다스러운 전령",
+      "en": "Chatty courier",
+      "ja": "おしゃべりな配達屋"
+    },
+    "river_frog": {
+      "ko": "느긋하고 고집 셈",
+      "en": "Easygoing and stubborn",
+      "ja": "のんびり頑固"
+    },
+    "glue_snail": {
+      "ko": "느려도 포기하지 않음",
+      "en": "Slow but persistent",
+      "ja": "遅くても諦めない"
+    },
+    "bridge_troll": {
+      "ko": "큰 몸에 여린 마음",
+      "en": "Big body, tender heart",
+      "ja": "大きな体に繊細な心"
+    },
+    "under_bed_shadow": {
+      "ko": "수줍은 속삭임",
+      "en": "Shy whisperer",
+      "ja": "恥ずかしがりの囁き"
+    },
+    "hollow_armor": {
+      "ko": "용사를 흉내 내는 기사",
+      "en": "Knight who imitates heroes",
+      "ja": "勇者を真似る騎士"
+    },
+    "candle_wisp": {
+      "ko": "겁 많고 말이 빠름",
+      "en": "Timid and fast-talking",
+      "ja": "怖がりで早口"
+    },
+    "mole_digger": {
+      "ko": "안전 제일 현장 반장",
+      "en": "Safety-first foreman",
+      "ja": "安全第一の現場監督"
+    },
+    "crumpled_map": {
+      "ko": "자신만만한 길치",
+      "en": "Confidently lost",
+      "ja": "自信満々の方向音痴"
+    },
+    "rat_union": {
+      "ko": "셋이 함께 외치는 동료",
+      "en": "Three voices in solidarity",
+      "ja": "三匹で声を合わせる"
+    },
+    "curse_doll": {
+      "ko": "오싹하지만 다정함",
+      "en": "Spooky but caring",
+      "ja": "不気味で優しい"
     }
   }
 }

@@ -24,6 +24,15 @@ static func joined(roster: Dictionary) -> void:
 	if not (roster.get("personal_record") is Dictionary): roster["personal_record"] = {}
 	roster.personal_record["joined_day"] = GameState.day
 
+static func personality(species: String, locale: String = "") -> String:
+	if locale=="": locale = LanguageSettings.locale
+	for instance in DataRegistry.monster_instances.values():
+		if str(instance.get("species_id",""))!=species: continue
+		var source := str(DataRegistry.character(str(instance.get("character_id",""))).get("personality",""))
+		if source!="" and locale==LanguageSettings.locale and locale!="ja": return LanguageSettings.ui_text(source)
+	var fallback: Dictionary = catalog.personalities.get(species,{})
+	return str(fallback.get(locale,fallback.get("en","")))
+
 static func settle_records(root: Node, win: bool) -> void:
 	if not win: return
 	for id in root.monster_roster:

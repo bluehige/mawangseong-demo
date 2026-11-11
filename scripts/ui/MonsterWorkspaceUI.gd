@@ -158,6 +158,8 @@ func build_monster() -> void:
 	tools.add_child(body_scroll)
 	var body := kit_flow(body_scroll,true)
 	_nickname(body,id,roster)
+	var bond_service = preload("res://scripts/systems/monsters/MonsterBond.gd")
+	kit_line(body,bond_service.text("personality") % bond_service.personality(id),"MonsterPersonality",MUTED)
 	action_footer = kit_flow(tools,true) as VBoxContainer
 	action_footer.name = "MonsterActionFooter"
 	match active_tab:
