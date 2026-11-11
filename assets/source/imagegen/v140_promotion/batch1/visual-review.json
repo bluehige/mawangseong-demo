@@ -1668,5 +1668,273 @@
       }
     ],
     "utc": "2026-11-11T00:52:46.969585+00:00"
+  },
+  {
+    "species": "candle_wisp",
+    "stage": "bible",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed bible front/SE/NE and approved concept cells. A retains broad four-arm chandelier crown, central flame, wax curls and short arch chain. B retains lantern helmet, large lantern spear, thick wax cloak and localized blue-violet flame lobes. Warm apricot brass versus cool iron is clear; NE is true rear and wax face remains friendly, bold tier-two masses retained.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/bible/attempt1.png",
+        "sha256": "1d24458e757da5ccd15fd363e1643ee5be3aab30c91ca02fa6c1e143eb8feb7d",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/bible/attempt1.png",
+        "sha256": "10ad9cada760a077a5e938b81a8f41ac9056bfaea1b896f049c0068105a11830",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/candle_wisp-bible-review-1.png",
+        "sha256": "0e5a0462951aead5d89ac37a8709f65c89ba1274cc021ff392c7baaca38ecb8d",
+        "size": [
+          960,
+          840
+        ]
+      }
+    ],
+    "utc": "2026-11-11T00:54:56.728872+00:00"
+  },
+  {
+    "species": "candle_wisp",
+    "stage": "idle",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Reviewed final four idle rows against bible and concept. Both large chandelier and lantern/wax-cape masses retained. NE staffs correctly SCREEN-LEFT matching bible; SE staffs SCREEN-RIGHT. Final NE soulflame has clean nonemissive wax edges after halo retry. Flame motion localized, blinking readable, no equipment loss or frame-scale jumps.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/SE/idle/attempt1.png",
+        "sha256": "320742cd6ffe58030da70215364b0975301d8a2b57d36ac0a511029f40a0f85c",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/NE/idle/attempt3.png",
+        "sha256": "44f7a147cc2f5aea7d18ec3fd8b80c649617879d39d41bc99e46ae005e0c245d",
+        "attempt": 3
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/SE/idle/attempt1.png",
+        "sha256": "cd2e088835eefc94954f7a4ff10147a4a3ceef6450be14972e5b66f63c5ffec7",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/NE/idle/attempt3.png",
+        "sha256": "e38045875bffbeb669086e1c0d03f91d0172e75e92a557c3dbb3499f62691661",
+        "attempt": 3
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/candle_wisp-idle-review-1.png",
+        "sha256": "c8dbcfa95d3175dc4d0de3b5fd72d34a5362115256effa5020bccb29102be3d5",
+        "size": [
+          960,
+          720
+        ]
+      }
+    ],
+    "utc": "2026-11-11T01:00:17.300509+00:00"
+  },
+  {
+    "species": "candle_wisp",
+    "stage": "combat",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed both final combat pages. A retains four-arm crown and chain arch with local F3/F4 candle flare; B keeps lantern helmet, spear and thick wax cloak. NE spear endpoints now SCREEN-LEFT matching idle/bible; brief thrust crosses chest without swapping hands and recovers correctly. True rear view, brighter existing flames only, no global body-color wash or connected frames.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/SE/attack/attempt1.png",
+        "sha256": "a6f6582093bd7a38d72c5c2c22ebb6c5b7f14a5ce90b18b2fe8e2819c48e8fe5",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/NE/attack/attempt2.png",
+        "sha256": "09ac86ea858bfd6de10e91640dae72f50746ab6bfa85640335345e3e32e1fc99",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/SE/skill/attempt2.png",
+        "sha256": "d5c18356f03ff06d9a3177dfce8c266427409b7d90d24bf1dea43aca5534a374",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/NE/skill/attempt1.png",
+        "sha256": "fe6d112c35cb655583c475e15f396d540ef736a653a9ede058978ee770a21605",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/SE/attack/attempt1.png",
+        "sha256": "7c0024e94de4db9353c3d0f804f84b7f7a7925505fc205b62189add98c4bc10b",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/NE/attack/attempt2.png",
+        "sha256": "567e2bb506dbc4dc021add6a28de966ccff871e81e326eb0567567a585f4621c",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/SE/skill/attempt1.png",
+        "sha256": "903dac29e94496019bc4483a69bb7f1b1f77c6c0f71fb88a4cc3343e41920e20",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/NE/skill/attempt2.png",
+        "sha256": "b337dd52aa061fbacc59ff4e3e10c0cf2bacb5821e18ef04b5ac774574f8ba6b",
+        "attempt": 2
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/candle_wisp-combat-review-1.png",
+        "sha256": "1919e7b27f940649bd1ba95e410fb11983e3b46bd64dc35ee8bdb1308e3a5063",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/candle_wisp-combat-review-2.png",
+        "sha256": "4b008e756b509f40a6e3cec1c4547c93b7e670bfed4ab16d9b4f53ca662d8c7b",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T01:07:54.763554+00:00"
+  },
+  {
+    "species": "candle_wisp",
+    "stage": "rest",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Reviewed all final rest contact pages. A broad chandelier arms and chain, B lantern helmet/lance and thick wax cape remain through motion and gentle collapse. All NE staffs SCREEN-LEFT matching bible/idle. Replaced NE-hit white full-body halos with clean nonemissive edges. Wounded portraits now visibly drooping half-closed eyes and closed sad mouth versus neutral/victory, signature localized flames retained; no horror.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/SE/move/attempt1.png",
+        "sha256": "c7b313f65df8dbaf4973da8b28a8d9c58f13082c8120039adba8533a165836b3",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/NE/move/attempt1.png",
+        "sha256": "dbc90c8f3d244bfad49b260d73e3db6c55e061da4ba04a8521eb567688802d06",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/SE/hit/attempt1.png",
+        "sha256": "4d073ab5c93ad51382d5f9e6d8672d9332bc3b9a70e7fb8fc738ae45de6efd90",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/NE/hit/attempt2.png",
+        "sha256": "89f4fe8a724395cb5807c14101a26977451614d37b7c9573bb937ce89daaac31",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/SE/death/attempt1.png",
+        "sha256": "54d3ac99c49a2fe81ca72d688138df9e5a8f701410e70ec9776d12d1591ac78d",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/NE/death/attempt1.png",
+        "sha256": "20d698ba89757b23da29eb67c1b3efe4b9a7cbc431d405cdd6d554cbe5b281e2",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/portrait_base/attempt1.png",
+        "sha256": "0afbd23e572ee8d6c2767ff457e1a41384732d38e53fbcd03a4dc3fac6574be7",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/portrait_victory/attempt1.png",
+        "sha256": "22f2ace4845d909b9747d6063c8fac1c32eb91046fc017c0de6334988283a36d",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/portrait_wounded/attempt2.png",
+        "sha256": "0b0f370685014dcb8565a58685da91816a82193229a07a079083bba7f0885969",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/SE/move/attempt1.png",
+        "sha256": "c02617e62eb21ee1cf8c0f662208247b9066d3661d576fc3453998d75000981b",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/NE/move/attempt1.png",
+        "sha256": "37ea3517d5462adc7923426c85ae9fad03cab0adb8b21ab017cc2dd38bdc8995",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/SE/hit/attempt1.png",
+        "sha256": "0d628f979c1a2ce8fcf65530a78bbc44e3e6b042612381b2daac84297cc3ef15",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/NE/hit/attempt2.png",
+        "sha256": "8a43742de3dc4b39f27c0afcdf570ceb314807cbc7cd7b06e3ae24b1b072a6ab",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/SE/death/attempt1.png",
+        "sha256": "62cda84f1369bbeab3b1f485abe4625eb52afeb22cef3fea47c45820a2593050",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/NE/death/attempt1.png",
+        "sha256": "9b5f7fe5648c85e355d9309214dd6d823a5fc8b7d876d40279a6dfe0a8eea2de",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/portrait_base/attempt1.png",
+        "sha256": "c4734afd04d75538f088e525be22903214db26c0b20c77876926f0f6378f0739",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/portrait_victory/attempt1.png",
+        "sha256": "f5783a27acbdbd0192ae68efc1cba67161400d775d9ac0b6af792c67daf6d13e",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/portrait_wounded/attempt2.png",
+        "sha256": "eac480e783e7011d1fc2d762c17b84349544614d87adcfff65ada6b883d27b6e",
+        "attempt": 2
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/candle_wisp-rest-review-1.png",
+        "sha256": "879a539ebd35df6898f39ae9698dde562674cfd87d81560551a5b0f889303072",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/candle_wisp-rest-review-2.png",
+        "sha256": "96eb464bba19c583a8fafb43a9d03a64020d9eb2a72abcc92e30616205762629",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/candle_wisp-rest-review-3.png",
+        "sha256": "b0b6d84234932c6bad2a0c04239b6a3442846ebcd63000b629949f4324afd207",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/candle_wisp-rest-review-4.png",
+        "sha256": "8cd408199271567cadf43ecec0378179b9fe6aa5b7bedd7e9b8c337441827138",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T01:22:00.027991+00:00"
   }
 ]

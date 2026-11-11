@@ -1,0 +1,886 @@
+{
+  "selected_rows": [
+    {
+      "direction": "SE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/SE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            107,
+            205,
+            437,
+            569
+          ],
+          "scale": 0.5069637883008357,
+          "destination": [
+            44,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            644,
+            205,
+            982,
+            570
+          ],
+          "scale": 0.5069637883008357,
+          "destination": [
+            42,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1193,
+            207,
+            1527,
+            570
+          ],
+          "scale": 0.5069637883008357,
+          "destination": [
+            43,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1728,
+            203,
+            2066,
+            571
+          ],
+          "scale": 0.5069637883008357,
+          "destination": [
+            42,
+            48
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/SE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            55,
+            238,
+            296,
+            504
+          ],
+          "scale": 0.6791044776119403,
+          "destination": [
+            46,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            420,
+            238,
+            652,
+            506
+          ],
+          "scale": 0.6791044776119403,
+          "destination": [
+            49,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            787,
+            238,
+            1013,
+            506
+          ],
+          "scale": 0.6791044776119403,
+          "destination": [
+            51,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1151,
+            238,
+            1375,
+            509
+          ],
+          "scale": 0.6791044776119403,
+          "destination": [
+            52,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1512,
+            238,
+            1734,
+            504
+          ],
+          "scale": 0.6791044776119403,
+          "destination": [
+            52,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1868,
+            238,
+            2105,
+            505
+          ],
+          "scale": 0.6791044776119403,
+          "destination": [
+            47,
+            52
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/SE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            107,
+            261,
+            301,
+            489
+          ],
+          "scale": 0.7631578947368421,
+          "destination": [
+            54,
+            60
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            435,
+            262,
+            700,
+            486
+          ],
+          "scale": 0.7631578947368421,
+          "destination": [
+            27,
+            61
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            776,
+            275,
+            1080,
+            488
+          ],
+          "scale": 0.7631578947368421,
+          "destination": [
+            12,
+            71
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1148,
+            263,
+            1427,
+            486
+          ],
+          "scale": 0.7631578947368421,
+          "destination": [
+            21,
+            62
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1507,
+            261,
+            1759,
+            488
+          ],
+          "scale": 0.7631578947368421,
+          "destination": [
+            32,
+            61
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1854,
+            260,
+            2052,
+            488
+          ],
+          "scale": 0.7631578947368421,
+          "destination": [
+            52,
+            60
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/SE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            49,
+            251,
+            290,
+            528
+          ],
+          "scale": 0.6618181818181819,
+          "destination": [
+            48,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            410,
+            252,
+            653,
+            527
+          ],
+          "scale": 0.6618181818181819,
+          "destination": [
+            47,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            772,
+            251,
+            1021,
+            529
+          ],
+          "scale": 0.6618181818181819,
+          "destination": [
+            45,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1134,
+            252,
+            1385,
+            528
+          ],
+          "scale": 0.6618181818181819,
+          "destination": [
+            45,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1496,
+            252,
+            1738,
+            528
+          ],
+          "scale": 0.6618181818181819,
+          "destination": [
+            48,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1857,
+            252,
+            2102,
+            528
+          ],
+          "scale": 0.6618181818181819,
+          "destination": [
+            47,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/SE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            265,
+            180,
+            628,
+            606
+          ],
+          "scale": 0.44390243902439025,
+          "destination": [
+            47,
+            47
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1421,
+            197,
+            1782,
+            604
+          ],
+          "scale": 0.44390243902439025,
+          "destination": [
+            48,
+            54
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/SE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            108,
+            207,
+            426,
+            566
+          ],
+          "scale": 0.5098039215686274,
+          "destination": [
+            47,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            632,
+            234,
+            970,
+            567
+          ],
+          "scale": 0.5098039215686274,
+          "destination": [
+            42,
+            63
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1152,
+            271,
+            1510,
+            571
+          ],
+          "scale": 0.5098039215686274,
+          "destination": [
+            36,
+            79
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1676,
+            338,
+            2054,
+            577
+          ],
+          "scale": 0.5098039215686274,
+          "destination": [
+            31,
+            111
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/NE/idle/attempt3.png",
+      "attempt": 3,
+      "transforms": [
+        {
+          "source_bbox": [
+            162,
+            194,
+            456,
+            562
+          ],
+          "scale": 0.4972677595628415,
+          "destination": [
+            55,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            706,
+            194,
+            1000,
+            562
+          ],
+          "scale": 0.4972677595628415,
+          "destination": [
+            55,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1249,
+            195,
+            1544,
+            561
+          ],
+          "scale": 0.4972677595628415,
+          "destination": [
+            54,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1790,
+            195,
+            2085,
+            561
+          ],
+          "scale": 0.4972677595628415,
+          "destination": [
+            54,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/NE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            115,
+            223,
+            350,
+            518
+          ],
+          "scale": 0.6127946127946128,
+          "destination": [
+            56,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            468,
+            223,
+            685,
+            518
+          ],
+          "scale": 0.6127946127946128,
+          "destination": [
+            61,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            816,
+            222,
+            1031,
+            519
+          ],
+          "scale": 0.6127946127946128,
+          "destination": [
+            62,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1161,
+            220,
+            1372,
+            520
+          ],
+          "scale": 0.6127946127946128,
+          "destination": [
+            63,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1505,
+            222,
+            1721,
+            519
+          ],
+          "scale": 0.6127946127946128,
+          "destination": [
+            62,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1842,
+            223,
+            2077,
+            519
+          ],
+          "scale": 0.6127946127946128,
+          "destination": [
+            56,
+            51
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/NE/attack/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            119,
+            238,
+            329,
+            510
+          ],
+          "scale": 0.6765799256505576,
+          "destination": [
+            57,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            444,
+            245,
+            700,
+            510
+          ],
+          "scale": 0.6765799256505576,
+          "destination": [
+            41,
+            54
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            768,
+            266,
+            1091,
+            511
+          ],
+          "scale": 0.6765799256505576,
+          "destination": [
+            18,
+            67
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1125,
+            246,
+            1397,
+            510
+          ],
+          "scale": 0.6765799256505576,
+          "destination": [
+            36,
+            54
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1501,
+            253,
+            1716,
+            510
+          ],
+          "scale": 0.6765799256505576,
+          "destination": [
+            55,
+            59
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1850,
+            239,
+            2060,
+            510
+          ],
+          "scale": 0.6765799256505576,
+          "destination": [
+            57,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/NE/skill/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            103,
+            245,
+            349,
+            543
+          ],
+          "scale": 0.6148648648648649,
+          "destination": [
+            52,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            452,
+            245,
+            703,
+            543
+          ],
+          "scale": 0.6148648648648649,
+          "destination": [
+            51,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            802,
+            245,
+            1055,
+            544
+          ],
+          "scale": 0.6148648648648649,
+          "destination": [
+            50,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1150,
+            244,
+            1407,
+            544
+          ],
+          "scale": 0.6148648648648649,
+          "destination": [
+            49,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1505,
+            245,
+            1754,
+            544
+          ],
+          "scale": 0.6148648648648649,
+          "destination": [
+            51,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1857,
+            245,
+            2106,
+            543
+          ],
+          "scale": 0.6148648648648649,
+          "destination": [
+            51,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/NE/hit/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            415,
+            180,
+            833,
+            558
+          ],
+          "scale": 0.48148148148148145,
+          "destination": [
+            27,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1394,
+            179,
+            1756,
+            559
+          ],
+          "scale": 0.48148148148148145,
+          "destination": [
+            41,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/NE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            152,
+            212,
+            434,
+            571
+          ],
+          "scale": 0.5112359550561798,
+          "destination": [
+            56,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            662,
+            235,
+            971,
+            572
+          ],
+          "scale": 0.5112359550561798,
+          "destination": [
+            49,
+            61
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1188,
+            260,
+            1515,
+            570
+          ],
+          "scale": 0.5112359550561798,
+          "destination": [
+            44,
+            74
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1713,
+            295,
+            2053,
+            572
+          ],
+          "scale": 0.5112359550561798,
+          "destination": [
+            41,
+            91
+          ],
+          "body_foot232": true
+        }
+      ]
+    }
+  ],
+  "simplifications": "one lantern helmet,one lance,two thick wax cape folds,3 close flame lobes",
+  "algorithm": "0183d whole-island-owner-v2; bay-group seeds for party/vehicle, same thresholds and common-row scale"
+}

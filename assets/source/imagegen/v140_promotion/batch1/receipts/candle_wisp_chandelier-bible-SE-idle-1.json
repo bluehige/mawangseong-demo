@@ -1,0 +1,18 @@
+{
+  "job": {
+    "asset": "candle_wisp_chandelier",
+    "kind": "bible",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "destination": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch1\\candle_wisp_chandelier\\bible\\attempt1.png",
+    "prompt": "Use case: stylized-concept. ONE transparent RGBA CHARACTER BIBLE. Reference is approved concept, preserve its drastic promoted shape and all large equipment, never revert to base. APPROVED BOLD TIER2 DESIGN: A floating GOLDEN CHANDELIER WAX SPIRIT with original friendly drooping cream wax face, broad ornate gold chandelier crown frame and FOUR large candle arms, one prominent warm orange central flame, jewel-studded brass torso housing, short decorative chain arch over the back and a few compact glowing wax sparks. Wide chandelier silhouette, no ceiling attachment, no ground shadow, friendly noble SE pose. COLOR DIRECTION: Muted brass, warm apricot flames; no red cloth. Fixed production simplification: four broad candle arms,one central flame,one short arch chain,3 gems. 0147 remake clean soft-painted modeled2D chibi, warm cute noble tone, restrained saturation, upper-left key light, cool ambient. NO white sticker outline or glowing perimeter around the entire unit. Natural material highlights are allowed, magic light only at existing local points. EXACTLY THREE separated full-body equal-scale views in equal thirds: FRONT, SE FRONT3/4 toward bottomRIGHT, NE BACK3/4 toward upperRIGHT. REAR view must show back of helmet/hood/cape/vehicle, not second front face. Each party/vehicle is ONE complete unit per third. Below views:7 color swatches ['D9C9A0', 'B29A60', 'D19A6C', 'E5D8B7', '7E8D7D', '7F694C', '444B48'] and concise English feature list, SIZE SMALL. Transparent margins, no background panel/paper/ground/shadow/checkerboard. All major shapes and local glow visible. Keep each entire view within central70% of its third.",
+    "referenced_image_paths": [
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\concept3\\candle_wisp_chandelier\\attempt1.png"
+    ],
+    "job_path": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch1\\jobs\\candle_wisp_chandelier-bible-SE-idle-1.json"
+  },
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-231045a5-b4d3-4be2-ae9a-965a86df5207.png",
+  "status": "RECORDED",
+  "source_sha256": "1d24458e757da5ccd15fd363e1643ee5be3aab30c91ca02fa6c1e143eb8feb7d"
+}

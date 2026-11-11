@@ -1,0 +1,286 @@
+{
+  "asset": "candle_wisp_blue_soulflame",
+  "kind": "row",
+  "direction": "NE",
+  "slot": "idle",
+  "attempt": 2,
+  "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/NE/idle/attempt2.png",
+  "sha256": "8741346b6e6b1dfb20a628d0f1b941685e2d304595511e94b3c6f5bdb2c364de",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-c531a074-0201-41ef-bad8-761b79060df3.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 254,
+  "transparent_fraction": 0.08139314530488487,
+  "native_alpha": true,
+  "failures": [
+    "Human contact review: staff is now correctly SCREEN-LEFT, preserve that placement. However the whole hood, cape and wax base have a broad pale white sticker cloud. Regenerate with clean nonemissive wax/iron edges, alpha-zero outside; glow only tightly on actual blue-violet flames and lantern apertures, no global silhouette outline or haze."
+  ],
+  "frames": [
+    {
+      "slot": "idle",
+      "frame": 0,
+      "cell": 0,
+      "height": 182,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 40.41774304653245,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 1.098901098901099,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "idle",
+      "frame": 1,
+      "cell": 1,
+      "height": 180,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 39.9207730443117,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 1.098901098901099,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "idle",
+      "frame": 2,
+      "cell": 2,
+      "height": 182,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 39.947563339643565,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 1.098901098901099,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "idle",
+      "frame": 3,
+      "cell": 3,
+      "height": 181,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 39.44790401013977,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 1.098901098901099,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": false,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "consistency": {
+    "silhouette_area": [
+      21811,
+      21585,
+      21662,
+      21452
+    ],
+    "area_spread_fraction": 0.016599237082418217,
+    "area_cv": 0.006005038833802897,
+    "mean_rgb": [
+      [
+        159.03816558021214,
+        152.471410923116,
+        178.66966439609823
+      ],
+      [
+        158.04443212951585,
+        150.90970308128036,
+        177.86804948500702
+      ],
+      [
+        158.2902270740804,
+        151.61910583936813,
+        178.58013845469125
+      ],
+      [
+        157.42014480699478,
+        150.91522370128925,
+        178.22657656435484
+      ]
+    ],
+    "max_pairwise_mean_rgb_distance": 2.288238780935849,
+    "body_centroids": [
+      [
+        127.05029572234194,
+        145.84347347668609
+      ],
+      [
+        126.4220523511698,
+        147.1032661570535
+      ],
+      [
+        127.21083002492844,
+        145.64629304773337
+      ],
+      [
+        127.49906768599665,
+        145.59006153272423
+      ]
+    ],
+    "equipment_proxies": {
+      "iron_armor": {
+        "frames": [
+          {
+            "pixels": 8861,
+            "centroid": [
+              127.85261257194448,
+              161.55693488319602
+            ]
+          },
+          {
+            "pixels": 9063,
+            "centroid": [
+              126.85071168487256,
+              162.47622200154476
+            ]
+          },
+          {
+            "pixels": 8905,
+            "centroid": [
+              127.83660864682763,
+              161.34385176866928
+            ]
+          },
+          {
+            "pixels": 8943,
+            "centroid": [
+              127.76786313317679,
+              161.59957508665997
+            ]
+          }
+        ],
+        "presence_proxy": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "presence_fraction": 1.0,
+        "min_to_median_area_ratio": 0.9929403854773644,
+        "max_centroid_shift_px": 1.5014177179901262
+      }
+    },
+    "glow_bright_color_pixels": [
+      2882,
+      2935,
+      2981,
+      2971
+    ],
+    "limits": {
+      "area_spread": 0.18,
+      "mean_rgb_delta": 22,
+      "equipment_centroid_px": 10
+    },
+    "limitations": "Equipment is COLOR+REGION proxy, not semantic detection. Presence/occlusion and skill brighter-glow require human contact-sheet confirmation. Death silhouette/position changes are intentional and reported, not forced equal.",
+    "failures": [],
+    "pass_all": true
+  },
+  "transforms": [
+    {
+      "source_bbox": [
+        66,
+        112,
+        503,
+        611
+      ],
+      "scale": 0.4262295081967213,
+      "destination": [
+        35,
+        34
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        610,
+        113,
+        1044,
+        609
+      ],
+      "scale": 0.4262295081967213,
+      "destination": [
+        35,
+        36
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1153,
+        113,
+        1589,
+        608
+      ],
+      "scale": 0.4262295081967213,
+      "destination": [
+        35,
+        35
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1700,
+        101,
+        2128,
+        608
+      ],
+      "scale": 0.4262295081967213,
+      "destination": [
+        37,
+        30
+      ],
+      "body_foot232": true
+    }
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 720207,
+    "after_resize": 3001
+  },
+  "visible_islands": 25,
+  "island_owner_conflicts": 0,
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "particle_ownership": "whole connected visible islands: contained body seed owns entire fringe; seedless particles require unique nearest-body owner; touching bodies rejected; max distance30% source bay; bbox within own bay plus15% angled-equipment allowance",
+  "pass_all": false,
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/assembled/rows/NE/idle/attempt2.png",
+  "human_review_rejection": "Human contact review: staff is now correctly SCREEN-LEFT, preserve that placement. However the whole hood, cape and wax base have a broad pale white sticker cloud. Regenerate with clean nonemissive wax/iron edges, alpha-zero outside; glow only tightly on actual blue-violet flames and lantern apertures, no global silhouette outline or haze."
+}
