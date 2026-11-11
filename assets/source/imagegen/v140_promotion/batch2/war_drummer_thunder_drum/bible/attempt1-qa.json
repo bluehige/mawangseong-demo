@@ -1,0 +1,21 @@
+{
+  "asset": "war_drummer_thunder_drum",
+  "kind": "bible",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/bible/attempt1.png",
+  "sha256": "024b1162e75183497fe3eb55301aa3702f90d193a949504c8d474ffe7e0de753",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-38ef3c39-89d0-4bb0-bdae-dc50539b31ef.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.4976000427337383,
+  "native_alpha": true,
+  "failures": [],
+  "pass_all": true
+}

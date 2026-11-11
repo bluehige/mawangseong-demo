@@ -1,0 +1,886 @@
+{
+  "selected_rows": [
+    {
+      "direction": "SE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/SE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            130,
+            196,
+            414,
+            620
+          ],
+          "scale": 0.42924528301886794,
+          "destination": [
+            67,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            671,
+            200,
+            957,
+            620
+          ],
+          "scale": 0.42924528301886794,
+          "destination": [
+            66,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1216,
+            194,
+            1499,
+            620
+          ],
+          "scale": 0.42924528301886794,
+          "destination": [
+            67,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1758,
+            198,
+            2040,
+            620
+          ],
+          "scale": 0.42924528301886794,
+          "destination": [
+            67,
+            51
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/SE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            78,
+            269,
+            285,
+            596
+          ],
+          "scale": 0.56,
+          "destination": [
+            70,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            441,
+            270,
+            646,
+            592
+          ],
+          "scale": 0.56,
+          "destination": [
+            70,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            803,
+            269,
+            1011,
+            588
+          ],
+          "scale": 0.56,
+          "destination": [
+            70,
+            53
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1166,
+            270,
+            1372,
+            594
+          ],
+          "scale": 0.56,
+          "destination": [
+            70,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1529,
+            270,
+            1735,
+            593
+          ],
+          "scale": 0.56,
+          "destination": [
+            70,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1889,
+            269,
+            2093,
+            596
+          ],
+          "scale": 0.56,
+          "destination": [
+            71,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/SE/attack/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            109,
+            266,
+            308,
+            577
+          ],
+          "scale": 0.5833333333333334,
+          "destination": [
+            70,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            460,
+            265,
+            658,
+            577
+          ],
+          "scale": 0.5833333333333334,
+          "destination": [
+            70,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            812,
+            264,
+            1012,
+            578
+          ],
+          "scale": 0.5833333333333334,
+          "destination": [
+            69,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1161,
+            265,
+            1358,
+            577
+          ],
+          "scale": 0.5833333333333334,
+          "destination": [
+            70,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1511,
+            265,
+            1707,
+            577
+          ],
+          "scale": 0.5833333333333334,
+          "destination": [
+            71,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1863,
+            264,
+            2060,
+            577
+          ],
+          "scale": 0.5833333333333334,
+          "destination": [
+            70,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/SE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            71,
+            218,
+            301,
+            570
+          ],
+          "scale": 0.52,
+          "destination": [
+            68,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            434,
+            218,
+            663,
+            570
+          ],
+          "scale": 0.52,
+          "destination": [
+            68,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            790,
+            217,
+            1026,
+            569
+          ],
+          "scale": 0.52,
+          "destination": [
+            66,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1155,
+            217,
+            1389,
+            570
+          ],
+          "scale": 0.52,
+          "destination": [
+            67,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1519,
+            217,
+            1749,
+            569
+          ],
+          "scale": 0.52,
+          "destination": [
+            68,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1884,
+            217,
+            2110,
+            569
+          ],
+          "scale": 0.52,
+          "destination": [
+            69,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/SE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            408,
+            203,
+            745,
+            635
+          ],
+          "scale": 0.407158836689038,
+          "destination": [
+            59,
+            56
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1444,
+            187,
+            1750,
+            636
+          ],
+          "scale": 0.407158836689038,
+          "destination": [
+            65,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/SE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            144,
+            201,
+            414,
+            630
+          ],
+          "scale": 0.4272300469483568,
+          "destination": [
+            70,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            670,
+            255,
+            958,
+            629
+          ],
+          "scale": 0.4272300469483568,
+          "destination": [
+            66,
+            72
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1205,
+            296,
+            1497,
+            629
+          ],
+          "scale": 0.4272300469483568,
+          "destination": [
+            65,
+            91
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1685,
+            384,
+            2055,
+            631
+          ],
+          "scale": 0.4272300469483568,
+          "destination": [
+            49,
+            126
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/NE/idle/attempt3.png",
+      "attempt": 3,
+      "transforms": [
+        {
+          "source_bbox": [
+            100,
+            128,
+            429,
+            626
+          ],
+          "scale": 0.36767676767676766,
+          "destination": [
+            67,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            647,
+            129,
+            972,
+            626
+          ],
+          "scale": 0.36767676767676766,
+          "destination": [
+            68,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1188,
+            131,
+            1515,
+            626
+          ],
+          "scale": 0.36767676767676766,
+          "destination": [
+            68,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1733,
+            130,
+            2057,
+            626
+          ],
+          "scale": 0.36767676767676766,
+          "destination": [
+            68,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/NE/move/attempt3.png",
+      "attempt": 3,
+      "transforms": [
+        {
+          "source_bbox": [
+            26,
+            127,
+            327,
+            600
+          ],
+          "scale": 0.39565217391304347,
+          "destination": [
+            68,
+            45
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            383,
+            126,
+            682,
+            597
+          ],
+          "scale": 0.39565217391304347,
+          "destination": [
+            69,
+            47
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            736,
+            124,
+            1039,
+            595
+          ],
+          "scale": 0.39565217391304347,
+          "destination": [
+            68,
+            46
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1094,
+            127,
+            1395,
+            597
+          ],
+          "scale": 0.39565217391304347,
+          "destination": [
+            68,
+            47
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1459,
+            129,
+            1751,
+            597
+          ],
+          "scale": 0.39565217391304347,
+          "destination": [
+            70,
+            47
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1817,
+            132,
+            2110,
+            598
+          ],
+          "scale": 0.39565217391304347,
+          "destination": [
+            70,
+            48
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/NE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            69,
+            184,
+            320,
+            553
+          ],
+          "scale": 0.4945652173913043,
+          "destination": [
+            66,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            435,
+            183,
+            676,
+            553
+          ],
+          "scale": 0.4945652173913043,
+          "destination": [
+            68,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            788,
+            183,
+            1039,
+            553
+          ],
+          "scale": 0.4945652173913043,
+          "destination": [
+            66,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1148,
+            184,
+            1398,
+            553
+          ],
+          "scale": 0.4945652173913043,
+          "destination": [
+            66,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1517,
+            184,
+            1759,
+            554
+          ],
+          "scale": 0.4945652173913043,
+          "destination": [
+            68,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1881,
+            183,
+            2124,
+            554
+          ],
+          "scale": 0.4945652173913043,
+          "destination": [
+            68,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/NE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            48,
+            173,
+            337,
+            598
+          ],
+          "scale": 0.4312796208530806,
+          "destination": [
+            65,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            401,
+            173,
+            690,
+            598
+          ],
+          "scale": 0.4312796208530806,
+          "destination": [
+            65,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            753,
+            173,
+            1049,
+            598
+          ],
+          "scale": 0.4312796208530806,
+          "destination": [
+            64,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1105,
+            173,
+            1402,
+            598
+          ],
+          "scale": 0.4312796208530806,
+          "destination": [
+            64,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1461,
+            173,
+            1751,
+            598
+          ],
+          "scale": 0.4312796208530806,
+          "destination": [
+            65,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1815,
+            173,
+            2103,
+            598
+          ],
+          "scale": 0.4312796208530806,
+          "destination": [
+            66,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/NE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            291,
+            220,
+            635,
+            695
+          ],
+          "scale": 0.3807531380753138,
+          "destination": [
+            62,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1117,
+            216,
+            1448,
+            697
+          ],
+          "scale": 0.3807531380753138,
+          "destination": [
+            65,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/NE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            143,
+            204,
+            399,
+            572
+          ],
+          "scale": 0.4972677595628415,
+          "destination": [
+            64,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            669,
+            224,
+            933,
+            573
+          ],
+          "scale": 0.4972677595628415,
+          "destination": [
+            62,
+            58
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1191,
+            263,
+            1483,
+            572
+          ],
+          "scale": 0.4972677595628415,
+          "destination": [
+            55,
+            78
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1704,
+            313,
+            2016,
+            568
+          ],
+          "scale": 0.4972677595628415,
+          "destination": [
+            50,
+            105
+          ],
+          "body_foot232": true
+        }
+      ]
+    }
+  ],
+  "simplifications": "one tall shako plume,2 back drums and1 front snare,2 short baton sticks,2 close music notes",
+  "algorithm": "0183d whole-island-owner-v2; bay-group seeds for party/vehicle, same thresholds and common-row scale"
+}

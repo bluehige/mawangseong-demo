@@ -1,0 +1,21 @@
+{
+  "asset": "war_drummer_marching_maestro",
+  "kind": "bible",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/bible/attempt1.png",
+  "sha256": "2abbb1e157cad72177a6b46cb5c54eaeffede7ca0d9ec751b5336de9be354761",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-232204f4-3658-415e-82b2-ceaa4ac552ea.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.44521835506991253,
+  "native_alpha": true,
+  "failures": [],
+  "pass_all": true
+}

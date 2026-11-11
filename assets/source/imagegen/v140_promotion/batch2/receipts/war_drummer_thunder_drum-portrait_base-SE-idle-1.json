@@ -1,0 +1,20 @@
+{
+  "job": {
+    "asset": "war_drummer_thunder_drum",
+    "kind": "portrait_base",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "destination": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch2\\war_drummer_thunder_drum\\portrait_base\\attempt1.png",
+    "prompt": "Use case: stylized-concept. ONE square native transparent UI PORTRAIT. Reference1 production bible identity,reference2 existing promotion atlas framing only,reference3 approved bold concept. APPROVED BOLD TIER2 DESIGN: A warm cute skull-faced goblin THUNDER DRUMMER wearing a rounded horned iron helmet and red scarf, reinforced iron ceremonial vest, a HUGE thunder-rune barrel war drum carried ACROSS the body, oversized lightning-shaped mallets, a controlled blue lightning arc behind the drum. Broad low horizontal silhouette, stable powerful SE drumming pose. Gold drum body remains, blue and iron accents. COLOR DIRECTION: Cool iron vest/helmet, muted bronze drum and localized sky-blue lightning; red scarf small only. Fixed production simplification: one broad barrel drum,one horned iron helmet,2 short mallets,3 rune marks,one close arc. 0147 remake clean soft-painted modeled2D chibi, warm cute noble tone, restrained saturation, upper-left key light, cool ambient. NO white sticker outline or glowing perimeter around the entire unit. Natural material highlights are allowed, magic light only at existing local points. Centered FRONT3/4 BUST, same head scale and crop as existing promotion portraits; calm expert confidence. Show face(s) and signature major promoted equipment/glow. For party show the compact squad faces; for vehicle/bear show rider and signature front. Bottom torso naturally cropped, transparent margin at top/sides. No full-body feet, frame, text, background, scenery, shadows or checkerboard. Final512x512. TIGHT UI CROP OVERRIDE: group heads and signature headgear occupy most of the square, shoulders fill the lower area. NOT a miniature full-body sprite or character sheet. Lower torso, vehicle wheels, legs and bear feet MUST be outside the crop. For a vehicle party, show captain/companion HEADS and upper cart rim only. Face readability takes priority over fitting an entire flag, tool or vehicle.  BATCH2 COLOR LOCK: Cool iron vest/helmet, muted bronze drum and localized sky-blue lightning; red scarf small only.. Preserve all bold large equipment from approved concept. No whole-unit white sticker border, ground shadow or outer haze; actual native alpha0 outside opaque materials. Local glow only on existing small emitters.  Keep the original cute stylized skull-goblin face and red headwrap/scarf accent, not a realistic human skeleton or fleshy human head; no scary teeth detail. ",
+    "referenced_image_paths": [
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch2\\war_drummer_thunder_drum\\bible\\attempt1.png",
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch2\\portrait-reference.png",
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\concept3\\war_drummer_thunder_drum\\attempt1.png"
+    ],
+    "job_path": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch2\\jobs\\war_drummer_thunder_drum-portrait_base-SE-idle-1.json"
+  },
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-0e8b6800-b7cd-404d-84fd-aee77a877af8.png",
+  "status": "RECORDED",
+  "source_sha256": "37ea0e062ac201510ee09c6f836c72ac9c56f284150221216dc5908d3800ef5c"
+}

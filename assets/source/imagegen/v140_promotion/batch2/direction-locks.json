@@ -6,5 +6,13 @@
   "stone_sentinel_rolling_boulder": {
     "SE": "Front three-quarter bottom-right. Huge round stone mace is SCREEN-RIGHT, round shell and gauntlets remain full-size and broad.",
     "NE": "True rear three-quarter upper-right; circular back rock plates dominate. Round mace remains SCREEN-LEFT, same anatomical hand, may be normally partly occluded by the broad shell. Do not swap hands or move mace onto back."
+  },
+  "war_drummer_marching_maestro": {
+    "SE": "Front SE face visible, exactly two baton sticks, one tall white plume/navy shako, two back drums plus front waist snare. Both sticks remain attached to their hands; do not exchange drum rack and front snare.",
+    "NE": "True NE BACK three-quarter facing upper-RIGHT, exact rear bible crop. TWO stacked back drums and rack are on SCREEN-RIGHT of the body, not left. Left hand baton is visible SCREEN-LEFT, other hand normally partly occluded. Back of navy shako/cape toward camera, no front face. Never horizontally mirror the body or rack. White plume top fixed in idle/move."
+  },
+  "war_drummer_thunder_drum": {
+    "SE": "Front SE, one huge barrel drum across chest, TWO short lightning mallets, horned iron helmet, broad blue back-banner arch with two small lanterns. Preserve all large masses.",
+    "NE": "True NE BACK three-quarter upper-RIGHT, exact rear bible crop. Blue lightning ARC is SCREEN-LEFT, red scarf/cape tail fans to SCREEN-RIGHT. Back of iron helmet and banner arch toward camera. Do not mirror those sides. Huge front barrel normally partly occluded, never moved onto back. TWO lightning mallets attached to hands."
   }
 }

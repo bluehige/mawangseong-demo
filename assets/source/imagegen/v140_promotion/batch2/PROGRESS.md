@@ -5,3 +5,4 @@
 | 종 | 생성 횟수 | 거절 후보/재생성 | 최종 미달 | 남은 종 |
 |---|---:|---:|---:|---|
 | stone_sentinel | 34 | 2/2 | 0 | war_drummer, moon_tracker, mimic_porter |
+| war_drummer | 40 | 8/8 | 0 | moon_tracker, mimic_porter |

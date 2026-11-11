@@ -266,5 +266,273 @@
       }
     ],
     "utc": "2026-11-11T04:22:53.264479+00:00"
+  },
+  {
+    "species": "war_drummer",
+    "stage": "bible",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed final three-view bible and approved concept board. Maestro retains tall plume shako, drum rack and front snare, paired batons, navy/ivory uniform with small original red headwrap. Thunder drummer keeps huge horizontal barrel, horned iron helmet, paired lightning mallets and broad blue back-banner arch; local blue lightning. Friendly stylized skull face, no flesh/horror; rear shows proper back/head/rack and normal front-drum occlusion. Both bold tier-two shapes retained.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/bible/attempt1.png",
+        "sha256": "2abbb1e157cad72177a6b46cb5c54eaeffede7ca0d9ec751b5336de9be354761",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/bible/attempt1.png",
+        "sha256": "024b1162e75183497fe3eb55301aa3702f90d193a949504c8d474ffe7e0de753",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch2/war_drummer-bible-review-1.png",
+        "sha256": "d839e23b8b77d2759be9ba872a1dc999102e3bfa6b71a10538a148cfa6129b7c",
+        "size": [
+          960,
+          840
+        ]
+      }
+    ],
+    "utc": "2026-11-11T04:25:42.640775+00:00"
+  },
+  {
+    "species": "war_drummer",
+    "stage": "idle",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed final four rows against bible. Maestro tall shako/plume, two back drums/front snare, paired batons/navy uniform remain. Thunder huge barrel/horned helmet/paired mallets/banner arch/local blue arc remain. Corrected mirrored NE cameras: maestro rear drum rack SCREEN-RIGHT, visible baton LEFT; thunder blue arc LEFT and scarf tail RIGHT. True rear, no front face, clean native alpha/no white body halo and stable promoted silhouettes.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/SE/idle/attempt1.png",
+        "sha256": "8fa71fc334a785ff1b1a9169c773009cca8891d1aaf62e1256244e5eb9722ca5",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/NE/idle/attempt3.png",
+        "sha256": "26702f69f4cb5b2ad3e7b084770beee86c4e9975f28c93397ba42e570ae76dbe",
+        "attempt": 3
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/SE/idle/attempt1.png",
+        "sha256": "e8dba54b709893d35b72fd43b8f55cc442be67aa8e7560ba930da826a3c7afc5",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/NE/idle/attempt2.png",
+        "sha256": "51562dfd608ac4072711455b308bf6ec30ed9e21bc39bbc2433eb45fec318f2e",
+        "attempt": 2
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch2/war_drummer-idle-review-1.png",
+        "sha256": "bd797685594d10075f69ed403af5322d89ec2b47fc772dd6fd9b9c6a185c7536",
+        "size": [
+          960,
+          720
+        ]
+      }
+    ],
+    "utc": "2026-11-11T04:30:52.641657+00:00"
+  },
+  {
+    "species": "war_drummer",
+    "stage": "combat",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed both final combat contact pages after SE-maestro isolation and NE-thunder color retries. Paired batons/mallets strike front snare or barrel at F3 with recoveries; tall plume/rack/front drum or huge barrel/horned helmet/banner arch remain. NE maestro rack RIGHT; thunder arc LEFT/scarf RIGHT, true rear and normal front-drum occlusion. Skill F3/F4 brightens existing rims/notes or blue runes/arc with material colors retained, no whole-body halo.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/SE/attack/attempt2.png",
+        "sha256": "dbf01e067fd7376dc084649399cd67f4026897f319512c36d94bf41bc6f1ed8a",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/NE/attack/attempt1.png",
+        "sha256": "70de244e19960c5f1a5029c5190d5473b866f90e4140f6392e0595f4596da515",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/SE/skill/attempt1.png",
+        "sha256": "16385623e22d6ca2e890b396d275abed79368591182db4de1140d4f0933f594e",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/NE/skill/attempt1.png",
+        "sha256": "0d23cba6529b4aded1a8917ac9e319d996bbd5595c00130415ed83ec975840ac",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/SE/attack/attempt1.png",
+        "sha256": "222c00033d69813d7532eb232790fe141f88637dd6154f4d883dc00c8f00519e",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/NE/attack/attempt1.png",
+        "sha256": "c8f9418bb8e41ca0c6804c5450afa55bfb691e249f1639b74d53d3e695cb1b55",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/SE/skill/attempt1.png",
+        "sha256": "0424a0ba8fa74190b1ed6a295988728b968b12f4d8e6a4832d8e687289c7784c",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/NE/skill/attempt2.png",
+        "sha256": "9dbaac2bd4c87f73020a3096f9d1aac944bbd78a991c0293afef4832006bebf3",
+        "attempt": 2
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch2/war_drummer-combat-review-1.png",
+        "sha256": "1129b0128f6b0506c6bf6fffa8f102ab6dd14914f9a0ac78189493b2af499747",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch2/war_drummer-combat-review-2.png",
+        "sha256": "2bd2e393bbebb0f178797d1be81909ddc77757bd06d858be813b4b95bf2f5666",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T04:37:09.965884+00:00"
+  },
+  {
+    "species": "war_drummer",
+    "stage": "rest",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Reviewed all final rest contact pages and corrected move rows. Tall shako/plume, drum rack/front snare, paired batons remain; thunder huge barrel/paired mallets/horned helmet/banner arch remain through march, recoil and gentle collapse. NE maestro rack RIGHT, thunder arc LEFT/scarf RIGHT. Replaced NE-maestro full-body white halo with clean edges and fixed top. Portraits retain friendly skull face, neutral/proud smile versus drooping weary eyes/closed mouth, no flesh or horror.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/SE/move/attempt1.png",
+        "sha256": "8bbaf33590bc7924aa92bd3c31322af118ec77d06767b42fa62589526df4ed7f",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/NE/move/attempt3.png",
+        "sha256": "7badd6e075b1fcd833400de9d08be1b24df4c5a071fd27a42c0ca04647abedb7",
+        "attempt": 3
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/SE/hit/attempt1.png",
+        "sha256": "b5c38fb79bd588df742e6f7ce03f7494a9288aed680e46753139754aa4eb556a",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/NE/hit/attempt1.png",
+        "sha256": "35be919383cc079f70b44bf1c629351a2282e87706ea424932c3b2c2b1e9e718",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/SE/death/attempt1.png",
+        "sha256": "cd1d269d23a7076386f2877765ff6d4daa765ab2daea7cc0576b1f47ae5791fd",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/NE/death/attempt1.png",
+        "sha256": "769fee1266d0a300143aea55da85feb90fdeec0ed278d9c7f531645f908107e9",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/portrait_base/attempt1.png",
+        "sha256": "fa7fccb12600a0b91205829e5dcc5148207500383b24f078c3cdfdb98f1d7bea",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/portrait_victory/attempt1.png",
+        "sha256": "b7f893cc4e20244cf503940b35fe36eb73c384ea2bc0c6521ae91c70bddb48cc",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/portrait_wounded/attempt1.png",
+        "sha256": "a4cc9ce5652f64eef7fb57d591593cb1dd24fd0056432b69f936e075bdfa634c",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/SE/move/attempt2.png",
+        "sha256": "751f45eeaff90f8872126f875ad9bd0c98489ad22743d6aa675c1f09cea0d6e2",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/NE/move/attempt1.png",
+        "sha256": "d4ec343e679853b9938308985e35182bc3ba228be8ceaa937e3765dd6a7e27e1",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/SE/hit/attempt1.png",
+        "sha256": "2dde42590b38c4da4d800d1e61b43a25ce55c489b01b56835aa71f0a4fdea6dd",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/NE/hit/attempt1.png",
+        "sha256": "f79d42da7ba3e4a19b0e9ad0b60a973b02c166383c9e0d2202977e5071d2f0e3",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/SE/death/attempt1.png",
+        "sha256": "6bca4cb2f7a1ed5470e4be02c797813ba36f5e486d852ee3789f1a131d88d206",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/NE/death/attempt1.png",
+        "sha256": "8d3ea8087c2abab36ee46a75ada455733a99f8dd5db10887dfd12ef913541b42",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/portrait_base/attempt1.png",
+        "sha256": "37ea0e062ac201510ee09c6f836c72ac9c56f284150221216dc5908d3800ef5c",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/portrait_victory/attempt1.png",
+        "sha256": "07155c8cac8317f0aca5e7b614de10a7174a6fd8c91f84378b54f20dca738298",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/portrait_wounded/attempt1.png",
+        "sha256": "0371a199c0238c8d146437dd4109e3d65a2814e2180043af737d53703e9597dd",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch2/war_drummer-rest-review-1.png",
+        "sha256": "276925e20528b7b284add0fd1558fca5033c932bc997e4a34609ca32dd037196",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch2/war_drummer-rest-review-2.png",
+        "sha256": "f48cb5940487e4baf0d4fca7573c559ca040eacf4711dc815d3e77c54e86f595",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch2/war_drummer-rest-review-3.png",
+        "sha256": "28aaa09315aed2f30f482f15029f3431aeccd6c3d059b5bf277e924d36ba262c",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch2/war_drummer-rest-review-4.png",
+        "sha256": "4b218e739a6fc4f2a261d28442d2b13583bd488bd2121c3eb24983d810ef3e8f",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T04:51:23.125043+00:00"
   }
 ]

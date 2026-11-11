@@ -1,0 +1,27 @@
+{
+  "asset": "war_drummer_marching_maestro",
+  "kind": "portrait_base",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/portrait_base/attempt1.png",
+  "sha256": "fa7fccb12600a0b91205829e5dcc5148207500383b24f078c3cdfdb98f1d7bea",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-faf9dac8-13d7-49cb-9b70-9dc926732676.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.4129032709365119,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/assembled/portrait_base-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 40685,
+    "after_resize": 2230
+  },
+  "pass_all": true
+}
