@@ -106,6 +106,7 @@ func _show(root: Node, new_cue: bool = true) -> void:
 	var portrait_path: String = root._onboarding_speaker_portrait_path(str(speaker.get("speaker_id","")),str(speaker.get("portrait_emotion","")), true)
 	if portrait_path != "": root.hud.texture(panel,portrait_path,Rect2(16,20,100,112))
 	var heading: Label = root.hud.label(panel,name,Vector2(132,12),Vector2(912,32),22,Color("#e8bd76"),HORIZONTAL_ALIGNMENT_LEFT,"StoryCombatFeedSpeaker")
+	root._apply_companion_speaker_label(heading,str(speaker.get("speaker_id","")))
 	var body: Label = root.hud.label(panel,text,Vector2(132,48),Vector2(912,96),23,Color("#f4eadc"),HORIZONTAL_ALIGNMENT_LEFT,"StoryCombatFeedText")
 	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	TextLayout.grow_feed(panel,heading,body)

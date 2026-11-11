@@ -121,6 +121,7 @@ func _refresh_frame(id: String, speaker: String, emotion: String, text: String) 
 	_update_participants(id, emotion, frame_legacy)
 	for slot in range(participants.size()): _standing(frame_parent, participants[slot], slot, participants[slot] == id, frame_combat)
 	speaker_label.text = speaker
+	root._apply_companion_speaker_label(speaker_label,id)
 	var key := "%s:%s:%s:%s" % [frame_legacy,root.onboarding_dialogue_index if frame_legacy else root.story_director.current_cue_id,LanguageSettings.locale,text]
 	source_text = text; source_key = key
 	_paginate(page_body, page_counter, text, key)
@@ -264,6 +265,7 @@ func _build_shared_frame(parent: Control, speaker_id: String, speaker_name: Stri
 	var speaker := Kit.label(speaker_name, "body", true)
 	speaker_label = speaker
 	speaker.name = "DialogueSpeakerLabel" if legacy else "StorySpeakerLabel"
+	root._apply_companion_speaker_label(speaker,speaker_id)
 	speaker.add_theme_color_override("font_color", Kit.Tokens.HIGHLIGHT)
 	speaker.add_theme_font_override("font",UIFontScript.font_for_role(UIFontScript.ROLE_EMPHASIS))
 	speaker.add_theme_font_size_override("font_size", UISettings.scaled_font_size(34 if UISettings.is_mobile_input() else 32))

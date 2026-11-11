@@ -191,7 +191,10 @@ func spawn_monsters() -> void:
 		unit.set_meta("food_hungry",GameState.is_hungry(species))
 		if root._growth_preparation_active(species):
 			unit.activate_growth_preparation(root._growth_preparation_combat_name(species),root._result_growth_preparation_preview(species))
-		unit.display_name = row.display_name; unit.name_label.text = LanguageSettings.ui_text(row.display_name)+(LanguageSettings.text("map.hungry") if GameState.is_hungry(species) else "")
+		unit.display_name = root._monster_companion_name(species)
+		var suffix: String = LanguageSettings.text("map.hungry") if GameState.is_hungry(species) else ""
+		unit.name_label.text = LanguageSettings.ui_text(unit.display_name)+suffix
+		root._apply_companion_label(unit.name_label,species,unit.display_name+suffix)
 		unit.set_meta("instance_id",id); unit.set_meta("base_attack_range",unit.attack_range)
 		_configure_combat_feel(unit)
 		unit.position = defense_home(assignments[id])

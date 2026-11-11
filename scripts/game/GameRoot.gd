@@ -732,7 +732,10 @@ func _write_campaign_v6_snapshot() -> bool:
 		envelope = migration.envelope
 	envelope["version"] = 6
 	envelope["summary"] = _campaign_save_summary(current_screen)
+	var prior_memories: Array = envelope.profile.get("unlocked_memory_ids",[]).duplicate()
 	envelope.profile.merge(update4_profile,true)
+	for memory_id in prior_memories:
+		if not envelope.profile.unlocked_memory_ids.has(memory_id): envelope.profile.unlocked_memory_ids.append(memory_id)
 	envelope.active_run.merge(update4_active_run,true)
 	envelope.active_run["legacy_payload"] = _campaign_save_payload(current_screen)
 	envelope.active_run["plot_state"] = _plot_save_state()
@@ -1806,7 +1809,6 @@ func _init_roster() -> void:
 		"goblin": {"level": 1, "exp": 0, "bond": 0, "bond_rank": 0, "unlocked_memory_ids": [], "room": "barracks", "defense_zone_id": "zone_a_front", "assigned_defense_zone_id": "zone_a_front"},
 		"imp": {"level": 1, "exp": 0, "bond": 0, "bond_rank": 0, "unlocked_memory_ids": [], "room": "recovery", "defense_zone_id": "zone_a_rear", "assigned_defense_zone_id": "zone_a_rear"}
 	}
-	for roster in monster_roster.values(): preload("res://scripts/systems/monsters/MonsterBond.gd").joined(roster)
 
 
 func _normalize_monster_roster_legacy_fields() -> void:
@@ -7407,6 +7409,7 @@ func _onboarding_reset_game(preserve_story_read_state: bool = false) -> void:
 	_init_roster()
 	_init_room_directives()
 	global_directive = Constants.DIRECTIVE_DEFENSE
+	for roster in monster_roster.values(): preload("res://scripts/systems/monsters/MonsterBond.gd").joined(roster)
 	selected_room = "entrance"
 	selected_monster_id = "slime"
 	onboarding_stage_id = "LV00_TITLE_BOOT"
@@ -8115,8 +8118,8 @@ func _onboarding_complete_dialogue_action(action: String, return_screen: String)
 			start_flow.enter_day1()
 		"v130r_story":
 			v130r_story.finish(self)
-			_set_screen(Constants.SCREEN_MANAGEMENT)
-			if start_flow.fresh and not start_flow.intro_complete: start_flow.after_intro.call_deferred()
+			_set_screen(return_screen)
+			if return_screen==Constants.SCREEN_MANAGEMENT and start_flow.fresh and not start_flow.intro_complete: start_flow.after_intro.call_deferred()
 		"v130r_first_battle":
 			v130r_story.finish(self)
 			_set_screen(Constants.SCREEN_MANAGEMENT)
@@ -10346,7 +10349,12 @@ func _write_campaign_legacy_snapshots() -> bool:
 	var v5_profile: Dictionary = v5_envelope.get("profile", {}).duplicate(true)
 	for key in CampaignModeServiceScript.default_profile().keys():
 		if update4_profile.has(key):
-			v5_profile[key] = update4_profile.get(key).duplicate(true) if update4_profile.get(key) is Dictionary or update4_profile.get(key) is Array else update4_profile.get(key)
+			if key=="unlocked_memory_ids":
+				var memory_ids: Array = v5_profile.get(key,[]).duplicate()
+				for memory_id in update4_profile[key]:
+					if not memory_ids.has(memory_id): memory_ids.append(memory_id)
+				v5_profile[key] = memory_ids
+			else: v5_profile[key] = update4_profile.get(key).duplicate(true) if update4_profile.get(key) is Dictionary or update4_profile.get(key) is Array else update4_profile.get(key)
 	v5_envelope["profile"] = v5_profile
 	var v5_active_run: Dictionary = v5_envelope.get("active_run", {}).duplicate(true)
 	for key in CampaignModeServiceScript.default_active_run().keys():
@@ -12496,6 +12504,7 @@ func _create_unit(source_id: String, stats: Dictionary, faction: String, room_id
 	if faction == Constants.FACTION_MONSTER and monster_roster.has(source_id):
 		unit.display_name = _monster_companion_name(source_id)
 		unit.name_label.text = unit.display_name
+		_apply_companion_label(unit.name_label,source_id)
 	_connect_combat_unit(unit)
 	return unit
 
@@ -12997,6 +13006,8 @@ func _monster_combat_stats(monster_id: String) -> Dictionary:
 	# Both spatial adapters use the same ordered growth/cycle/crown layers.
 	var stats := _scaled_monster_stats(monster_id)
 	stats["bond_effect_rank"] = _monster_bond_rank(int(monster_roster.get(monster_id,{}).get("bond",0)))
+	stats["display_name"] = _monster_companion_name(monster_id)
+	stats["nickname_literal"] = str(monster_roster.get(monster_id,{}).get("nickname",""))!=""
 	if monster_id=="curse_doll" and _monster_available_for_defense("spider_tailor") and _monster_deployed_for_defense("spider_tailor"):
 		stats.max_hp = roundi(float(stats.max_hp)*1.1)
 	if GameState.is_hungry(monster_id):
@@ -13212,9 +13223,7 @@ func _monster_promotion_rule(monster_id: String) -> Dictionary:
 func _monster_companion_name(monster_id: String) -> String:
 	var nickname := preload("res://scripts/systems/monsters/MonsterBond.gd").nickname(str(monster_roster.get(monster_id,{}).get("nickname","")))
 	if nickname!="": return nickname
-	var instance_id := ContractRosterServiceScript.instance_id_for_species(monster_id, DataRegistry.monster_instances)
-	var instance := DataRegistry.monster_instance(instance_id)
-	return str(instance.get("display_name", DataRegistry.monster(monster_id).get("display_name", monster_id)))
+	return str(DataRegistry.monster(monster_id).get("display_name",monster_id))
 
 
 func _set_monster_nickname(monster_id: String, value: String) -> bool:
@@ -13233,9 +13242,24 @@ func _companion_speaker_name(character_id: String, fallback: String) -> String:
 	return fallback
 
 
+func _apply_companion_label(label: Label, monster_id: String, formatted: String = "") -> Label:
+	if str(monster_roster.get(monster_id,{}).get("nickname",""))!="":
+		label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		label.text = formatted if formatted!="" else _monster_companion_name(monster_id)
+		label.tooltip_text = label.text
+	return label
+
+
+func _apply_companion_speaker_label(label: Label, character_id: String) -> void:
+	for instance in DataRegistry.monster_instances.values():
+		if str(instance.get("character_id",""))==character_id:
+			_apply_companion_label(label,str(instance.get("species_id","")))
+
+
 func _care_for_monster(monster_id: String, action: String) -> Dictionary:
 	var service = preload("res://scripts/systems/monsters/MonsterBond.gd")
 	if current_screen not in [Constants.SCREEN_MANAGEMENT,Constants.SCREEN_MONSTER] or result_trait_return or map_editor_active or not onboarding_dialogue_queue.is_empty(): return {"ok":false}
+	if records_companion_return and records_return_screen!=Constants.SCREEN_MANAGEMENT: return {"ok":false}
 	if not monster_roster.has(monster_id) or not service.catalog.care.actions.has(action): return {"ok":false}
 	var used := int(bond_care_state.get("used",0)) if int(bond_care_state.get("day",0))==GameState.day else 0
 	if used>=int(service.catalog.care.daily_limit): return {"ok":false}
@@ -13248,7 +13272,7 @@ func _care_for_monster(monster_id: String, action: String) -> Dictionary:
 	roster.personal_record["care_bond_fraction"] = fraction-gain
 	var bond := _grant_monster_bond(monster_id,gain,false)
 	var response := service.care_response(self,monster_id,action)
-	bond_care_state = {"day":GameState.day,"used":used+1,"monster_id":monster_id,"action":action,"response":response,"gain":int(bond.get("gain",0))}
+	bond_care_state = {"day":GameState.day,"used":used+1,"monster_id":monster_id,"action":action,"response":response,"gain":int(bond.get("gain",0)),"bond_amount":float(rule.bond)*GameState.Difficulty.growth(GameState.difficulty,"bond")}
 	_schedule_campaign_autosave(current_screen)
 	return {"ok":true,"gain":int(bond.get("gain",0)),"response":response,"source_id":service.care_cue(self,monster_id,action).get("id","")}
 
@@ -13704,6 +13728,7 @@ func _apply_battle_activity_exp() -> void:
 		monster_roster[monster_id]["exp"] = int(monster_roster[monster_id].get("exp", 0)) + activity_exp
 
 func _capture_battle_growth_start() -> void:
+	set_meta("bond_record_battle","%s:%d" % [str(Time.get_unix_time_from_system()),Time.get_ticks_usec()])
 	set_meta("result_level_cards_expanded",false)
 	set_meta("result_bond_cards_expanded",false)
 	support_mastery.begin_battle()

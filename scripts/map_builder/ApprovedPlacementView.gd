@@ -84,7 +84,7 @@ func setup(game: Node) -> void:
 	placement = baseline if Grade.enabled() else Placement.load_copy(baseline)
 	if not placement.get("ok",false): placement = baseline
 	monster_ui = MonsterUI.new(); monster_ui.view = self; add_child(monster_ui)
-	monster_ui.members = Monsters.roster()
+	monster_ui.members = Monsters.roster(root)
 	var copy := Grade.load_session(game) if Grade.enabled() else Monsters.load_copy(placement,monster_ui.members)
 	placement = copy.layout; monster_ui.assignments = copy.defenders
 	for species in placement.get("specializations",{}):

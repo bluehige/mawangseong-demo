@@ -33,10 +33,16 @@ func build_tab(parent: Control, id: String) -> void:
 	locks.add_theme_constant_override("h_separation",12)
 	locks.add_theme_constant_override("v_separation",8)
 	parent.add_child(locks)
+	var events: Array = []
+	for event in DataRegistry.update4_bond_events.values():
+		if str(event.get("species_id",""))==id: events.append(event)
+	events.sort_custom(func(a,b): return int(a.bond_threshold)<int(b.bond_threshold))
 	for rank in range(1,5):
 		var custom: Dictionary = DataRegistry.monster(id).get("bond_memory_ids",{})
 		var memory_id := str(custom.get(str(rank),"bond_%s_rank_%d" % [id,rank]))
-		if memory_id != "" and not ids.has(memory_id): ui.chip(locks,loc("미해금 · 유대 %d에서 기억 단계 %d","Locked · Bond %d for memory rank %d","未解锁 · 羁绊 %d开启第%d阶段记忆") % [rank*25,rank],"MemoryLocked%d" % rank,MUTED)
+		var threshold := rank*25
+		if rank<=events.size(): memory_id = str(events[rank-1].memory_id); threshold = int(events[rank-1].bond_threshold)
+		if memory_id != "" and not ids.has(memory_id): ui.chip(locks,loc("미해금 · 유대 %d에서 기억 단계 %d","Locked · Bond %d for memory rank %d","未解锁 · 羁绊 %d开启第%d阶段记忆") % [threshold,rank],"MemoryLocked%d" % rank,MUTED)
 	for value in ids:
 		var memory_id := str(value)
 		var entry := DataRegistry.memory_entry(memory_id)

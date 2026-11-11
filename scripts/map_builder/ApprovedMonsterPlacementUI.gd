@@ -89,7 +89,7 @@ func build_controls(hud: Control, tab_parent: Control, bar: Control) -> void:
 		view.art_at(card,portrait(id),Rect2(Vector2(36,44)*factor,Vector2(128,128)*factor))
 		view.art_at(card,view.KIT+"food_64.png",Rect2(Vector2(45,8)*factor,Vector2(30,30)*factor))
 		view.tray_label(card,str(row.upkeep),Rect2(Vector2(80,3)*factor,Vector2(65,40)*factor),30)
-		view.tray_label(card,row.display_name,Rect2(Vector2(8,178)*factor,Vector2(184,94)*factor),30,true)
+		view.root._apply_companion_label(view.tray_label(card,row.display_name,Rect2(Vector2(8,178)*factor,Vector2(184,94)*factor),30,true),row.species_id)
 		card.gui_input.connect(func(event):
 			if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and event.pressed:
 				begin_drag(id,view.get_global_transform_with_canvas().affine_inverse()*event.global_position); card.accept_event())
@@ -314,7 +314,8 @@ func show_info(id: String) -> void:
 	panel.stretch_mode = TextureRect.STRETCH_SCALE
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	view.art_at(detail,portrait(id),Rect2(18,18,66,66))
-	view.label_at(detail,LanguageSettings.ui_text(row.display_name)+"  Lv"+str(int(view.root.monster_roster.get(row.species_id,{}).get("level",row.level))),Vector2(96,24),22,true)
+	var title: String = row.display_name+"  Lv"+str(int(view.root.monster_roster.get(row.species_id,{}).get("level",row.level)))
+	view.root._apply_companion_label(view.label_at(detail,LanguageSettings.ui_text(title),Vector2(96,24),22,true),row.species_id,title)
 	var role: Label = view.label_at(detail,row.stats.role,Vector2(96,56),15)
 	role.size.x = 250; role.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	var actual: Dictionary = view.root._monster_combat_stats(row.species_id) if view.root.monster_roster.has(row.species_id) else row.stats.duplicate(true)

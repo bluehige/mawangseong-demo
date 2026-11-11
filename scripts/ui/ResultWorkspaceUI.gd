@@ -183,7 +183,7 @@ func _growth(screen: Control) -> void:
 			highlight.set_border_width_all(2); highlight.set_corner_radius_all(18)
 			card.add_theme_stylebox_override("panel",highlight)
 		_portrait(card,id,Rect2(8,4,92,76))
-		kit_copy(card,root._monster_companion_name(id),Rect2(110,18,182,48),26,PAPER,"ResultName_"+id)
+		root._apply_companion_label(kit_copy(card,root._monster_companion_name(id),Rect2(110,2,182,80),26,PAPER,"ResultName_"+id),id)
 		var support: Dictionary = root.growth_feedback.normalize(row.get("support_contribution",{}))
 		for metric in [["Attack",300,150,int(row.get("damage_dealt",0)),false],["Healing",450,150,int(support.get("effective_healing",0)),false],["Protection",600,170,int(support.get("support_protection_applications",0)),true],["Duo",770,160,int(support.get("duo_shared_commits",0)),true]]:
 			_cell(card,_measured(metric[3],metric[4]),Rect2(metric[1],18,metric[2],48),"Result%s_%s" % [metric[0],id])
@@ -211,6 +211,10 @@ func _growth(screen: Control) -> void:
 func _bond_cards(parent: Control) -> void:
 	var service = preload("res://scripts/systems/monsters/MonsterBond.gd")
 	var rows: Array = service.result_rows(root.last_growth_summary)
+	for id in root.result_summary.get("bond_effects",{}):
+		if rows.any(func(row): return str(row.get("monster_id",""))==str(id)): continue
+		var bond: int = int(root.monster_roster.get(id,{}).get("bond",0))
+		rows.append({"monster_id":id,"bond_before":bond,"bond_after":bond,"bond_gain":0,"bond_effects":root.result_summary.bond_effects[id]})
 	var expanded: bool = root.get_meta("result_bond_cards_expanded",false)
 	var limit: int = rows.size() if expanded else mini(int(service.catalog.bundle_size),rows.size())
 	for index in range(limit):
@@ -218,7 +222,8 @@ func _bond_cards(parent: Control) -> void:
 		var id := str(row.monster_id)
 		var body: VBoxContainer = root.management_scene.monster_ui.card(parent,"ResultBondCard_"+id,16)
 		body.get_parent().set_meta("bond_card",row.duplicate(true))
-		kit_line(body,service.text("change") % [root._monster_companion_name(id),int(row.get("bond_gain",0)),int(row.get("bond_before",0)),int(row.get("bond_after",0))],"ResultBondChange_"+id,GOLD)
+		var caption: String = service.text("change") % [root._monster_companion_name(id),int(row.get("bond_gain",0)),int(row.get("bond_before",0)),int(row.get("bond_after",0))]
+		root._apply_companion_label(kit_line(body,caption,"ResultBondChange_"+id,GOLD),id,caption)
 		for key in row.get("bond_effects",{}):
 			if int(row.bond_effects[key])>0: kit_line(body,service.text(key)+" "+str(int(row.bond_effects[key])),"ResultBondEffect_"+id+"_"+key)
 		if int(row.get("bond_before",0))/25 < int(row.get("bond_after",0))/25:
@@ -245,7 +250,8 @@ func _build_growth_card(parent: Control, row: Dictionary) -> void:
 	var id: String=model.monster_id
 	var body: VBoxContainer=root.management_scene.monster_ui.card(parent,"ResultLevelUpCard_"+id,16)
 	body.get_parent().set_meta("level_card",model)
-	kit_line(body,GrowthView.text("level_up") % [root._monster_companion_name(id),model.before_level,model.after_level],"LevelUpTitle_"+id,GOLD)
+	var caption: String = GrowthView.text("level_up") % [root._monster_companion_name(id),model.before_level,model.after_level]
+	root._apply_companion_label(kit_line(body,caption,"LevelUpTitle_"+id,GOLD),id,caption)
 	kit_line(body,GrowthView.text("stats") % [model.before.max_hp,model.after.max_hp,model.before.atk,model.after.atk,model.before.def,model.after.def],"LevelUpStats_"+id)
 	if GrowthView.Growth.catalog.species_types.get(id,"")=="support":
 		kit_line(body,GrowthView.text("support") % [roundi(model.before.support_effect_multiplier*100),roundi(model.after.support_effect_multiplier*100)],"LevelUpSupport_"+id)

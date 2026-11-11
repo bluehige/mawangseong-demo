@@ -134,7 +134,7 @@ func memory(game: Node, species: String, memory_id: String) -> bool:
 		if scene.monster_id==species and scene.memory_id==memory_id and allowed(game,scene.conditions): return start(game,entries(scene),[scene.id])
 	var entry := DataRegistry.memory_entry(memory_id)
 	if not entry.is_empty() and str(entry.get("monster_id",""))==species and game.monster_roster.get(species,{}).get("unlocked_memory_ids",[]).has(memory_id):
-		var speaker := game._story_monster_character_id(species)
+		var speaker: String = game._story_monster_character_id(species)
 		var lines: Array = [{"speaker":"NARRATOR","text":LanguageSettings.ui_text(str(entry.get("summary",""))),"dialogue_header":LanguageSettings.ui_text(str(entry.get("title","")))}]
 		if str(entry.get("quote",""))!="": lines.append({"speaker":speaker,"text":LanguageSettings.ui_text(str(entry.quote)),"dialogue_header":LanguageSettings.ui_text(str(entry.title))})
 		return start(game,lines,[])
@@ -185,6 +185,7 @@ func tick_barks(game: Node, delta: float) -> void:
 		var path: String = game._onboarding_speaker_portrait_path(cue.speaker_id,cue.portrait_emotion,true)
 		if path!="": game.hud.texture(bark_panel,path,Rect2(16,20,100,112))
 		var heading: Label = game.hud.label(bark_panel,game._companion_speaker_name(cue.speaker_id,cue.speaker_label),Vector2(132,12),Vector2(912,32),22,Color("#e8bd76"))
+		game._apply_companion_speaker_label(heading,str(cue.speaker_id))
 		var label: Label = game.hud.label(bark_panel,cue.text,Vector2(132,48),Vector2(912,96),23,Color("#f4eadc"))
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		TextLayout.grow_feed(bark_panel,heading,label)
@@ -204,6 +205,7 @@ func show_victory(game: Node) -> void:
 	panel.name = "V130RVictoryBark"
 	panel.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED; panel.z_index = 116
 	var heading: Label = game.hud.label(panel,game._companion_speaker_name(cue.speaker_id,cue.speaker_label),Vector2(24,24),Vector2(1032,30),22,Color("#e8bd76"))
+	game._apply_companion_speaker_label(heading,str(cue.speaker_id))
 	var text: Label = game.hud.label(panel,cue.text,Vector2(20,44),Vector2(1040,62),23,Color("#f4eadc"))
 	TextLayout.grow_feed(panel,heading,text)
 	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; ignore_input(panel)

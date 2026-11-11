@@ -13,21 +13,29 @@ func setup(unit: Node, rank: int) -> void:
 	if rank<=0: return
 	badge = Label.new()
 	badge.name = "BondEffectBadge"
-	badge.position = Vector2(0,32); badge.size = Vector2(200,36)
 	badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	badge.add_theme_font_size_override("font_size",22)
+	badge.add_theme_font_size_override("font_size",UISettings.scaled_font_size(22))
 	badge.add_theme_color_override("font_color",Color("#ffd5a1"))
 	badge.add_theme_color_override("font_outline_color",Color("#18101c"))
 	badge.add_theme_constant_override("outline_size",3)
 	unit.name_label.add_child(badge)
-	badge.text = Bond.text("bond_barrier_absorbed")+" "+str(barrier)
+	badge.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	label_text(Bond.text("bond_barrier_absorbed")+" "+str(barrier))
+
+func label_text(value: String) -> void:
+	if not is_instance_valid(badge): return
+	badge.text = value
+	var pixels := badge.get_theme_font_size("font_size")
+	var width := maxf(200,badge.get_theme_font("font").get_string_size(value,HORIZONTAL_ALIGNMENT_LEFT,-1,pixels).x+8)
+	badge.offset_left=-width/2; badge.offset_right=width/2
+	badge.offset_top=32; badge.offset_bottom=32+badge.get_theme_font("font").get_height(pixels)+4
 
 func record(unit: Node, key: String, amount: int) -> void:
 	if amount<=0: return
 	var root = unit._game_root()
 	if root!=null: root._record_monster_contribution(unit.unit_id,key,amount)
-	if is_instance_valid(badge): badge.text = Bond.text(key)+" "+str(amount)
+	label_text(Bond.text(key)+" "+str(amount))
 
 func incoming(unit: Node, amount: int) -> int:
 	if amount<=0 or effects.is_empty(): return amount

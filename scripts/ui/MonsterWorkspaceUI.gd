@@ -71,7 +71,8 @@ func build_monster() -> void:
 		var art := _art(h,id,Vector2(82,90),not owned)
 		art.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		var words := kit_flow(h,true)
-		kit_line(words,caption,"",GOLD if id == inspected_id else PAPER)
+		var name_copy := kit_line(words,caption,"",GOLD if id == inspected_id else PAPER)
+		if owned: root._apply_companion_label(name_copy,id)
 		kit_line(words,detail,"",MUTED)
 		row.set_meta("kit_selected",id == (codex_id if list_mode == "codex" else inspected_id))
 		row.theme_type_variation = "KitPrimary" if row.get_meta("kit_selected",false) else "Button"
@@ -109,7 +110,7 @@ func build_monster() -> void:
 	header.position = Vector2(8,8)
 	header.size = Vector2(384,300)
 	hero.add_child(header)
-	kit_copy(header,root._monster_companion_name(id),Rect2(0,0,384,60),42,GOLD,"MonsterName")
+	root._apply_companion_label(kit_copy(header,root._monster_companion_name(id),Rect2(0,0,384,60),42,GOLD,"MonsterName"),id)
 	var status: Dictionary = root._monster_roster_status(id)
 	kit_copy(header,hud.role_display_name(str(root._monster_promotion_rule(id).get("role_tag",roster.get("role_tag",data.get("role",""))))),Rect2(0,70,384,80),30,PAPER,"MonsterRole")
 	kit_copy(header,"Lv.%d" % int(roster.get("level",1)),Rect2(0,160,384,52),36,GOLD,"MonsterLevel")
@@ -194,12 +195,14 @@ func _care(parent: Control, id: String) -> void:
 	var used: int = int(root.bond_care_state.get("used",0)) if int(root.bond_care_state.get("day",0))==GameState.day else 0
 	kit_line(parent,service.text("care_limit") % [used,int(service.catalog.care.daily_limit)],"CareLimit",GOLD)
 	kit_line(parent,service.text("care_hint"),"CareHint",MUTED)
+	kit_line(parent,service.text("care_progress") % float(root.monster_roster[id].get("personal_record",{}).get("care_bond_fraction",0)),"CareProgress",MUTED)
 	kit_line(parent,service.text("effects_hint"),"BondEffectsHint",MUTED)
 	for action in service.catalog.care.actions:
 		var button := kit_button(parent,service.text(str(action)),Rect2(),_care_action.bind(id,str(action)),"Care_"+str(action))
-		button.disabled = used>=int(service.catalog.care.daily_limit) or root.result_trait_return or (action=="snack" and GameState.food<int(service.catalog.care.actions.snack.food))
+		button.disabled = used>=int(service.catalog.care.daily_limit) or root.result_trait_return or (root.records_companion_return and root.records_return_screen!=Constants.SCREEN_MANAGEMENT) or (action=="snack" and GameState.food<int(service.catalog.care.actions.snack.food))
 	if int(root.bond_care_state.get("day",0))==GameState.day and str(root.bond_care_state.get("monster_id",""))==id:
 		kit_line(parent,root._monster_companion_name(id)+" · "+str(root.bond_care_state.get("response","")),"CareResponse",GOLD)
+		kit_line(parent,service.text("care_gain") % float(root.bond_care_state.get("bond_amount",0)),"CareGain",GOLD)
 
 func _care_action(id: String, action: String) -> void:
 	if root._care_for_monster(id,action).get("ok",false): root._set_screen(Constants.SCREEN_MONSTER,false)

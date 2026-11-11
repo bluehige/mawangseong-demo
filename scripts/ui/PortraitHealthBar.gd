@@ -95,7 +95,8 @@ func setup(actor: Node) -> void:
 	var name_pixels := UISettings.scaled_font_size(26)
 	actor.name_label.add_theme_font_size_override("font_size",name_pixels)
 	var name_font: Font = actor.name_label.get_theme_font("font")
-	var name_width := maxf(64,name_font.get_string_size(LanguageSettings.ui_text(actor.name_label.text),HORIZONTAL_ALIGNMENT_LEFT,-1,name_pixels).x+8)
+	var name_copy: String = actor.name_label.text if actor.name_label.auto_translate_mode==Node.AUTO_TRANSLATE_MODE_DISABLED else LanguageSettings.ui_text(actor.name_label.text)
+	var name_width := maxf(64,name_font.get_string_size(name_copy,HORIZONTAL_ALIGNMENT_LEFT,-1,name_pixels).x+8)
 	var name_height := name_font.get_height(name_pixels)+4
 	actor.name_label.position = Vector2(32-name_width/2,-name_height-6); actor.name_label.size = Vector2(name_width,name_height)
 	actor.name_label.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
@@ -150,6 +151,7 @@ func sync(delta: float) -> void:
 	fill_clip.size.x = 50*ratio; ghost_clip.size.x = 50*ghost_ratio
 	fill_art.modulate = Color.WHITE.lerp(Color(.45,2,1),heal_flash/.35)
 	var barrier: int = unit.duo_barrier+(unit.patch_plate_barrier if unit.patch_plate_barrier_timer>0 else 0)+(unit.mori_barrier if unit.mori_barrier_timer>0 else 0)
+	if unit.bond_combat!=null: barrier += unit.bond_combat.barrier
 	shield_clip.visible = barrier>0 or unit.shield_timer>0
 	shield_clip.size.x = 50*clampf(float(barrier)/maxi(1,unit.max_hp) if barrier>0 else unit.damage_reduction,0,1)
 	var level := 1

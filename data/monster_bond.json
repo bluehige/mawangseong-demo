@@ -70,9 +70,9 @@
       "ja": "記録なし。ここから一緒に。"
     },
     "days_together": {
-      "ko": "함께한 날 (승리 결산 기준)",
-      "en": "Days together (victory results)",
-      "ja": "共に過ごした日（勝利決算）"
+      "ko": "함께한 날 (전투 결산 기준)",
+      "en": "Days together (battle results)",
+      "ja": "共に過ごした日（戦闘決算）"
     },
     "kills": {
       "ko": "누적 처치",
@@ -188,6 +188,16 @@
       "ko": "유대 효과 · 신뢰: 시작 보호막 2% / 동료: 첫 타격 5% 경감 / 식구: 체력 30% 이하 치명상 1회 버팀 / 운명 공동체: 위기 회복 3% 1회",
       "en": "Bond effects · Trust: 2% shield / Companions: first hit −5% / Family: endure one fatal hit below 30% HP / Shared destiny: one 3% crisis heal",
       "ja": "絆効果 · 信頼: 開始時2%の盾 / 仲間: 初撃5%軽減 / 家族: HP30%以下で致命傷を1回耐える / 運命共同体: 危機に3%回復を1回"
+    },
+    "care_progress": {
+      "ko": "돌보기 유대 누적 %.2f / 1",
+      "en": "Care bond progress %.2f / 1",
+      "ja": "お世話の絆の蓄積 %.2f / 1"
+    },
+    "care_gain": {
+      "ko": "이번 돌보기 유대 +%.2f",
+      "en": "Bond from this care +%.2f",
+      "ja": "今回のお世話の絆 +%.2f"
     }
   },
   "personalities": {

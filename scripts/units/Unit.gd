@@ -268,6 +268,7 @@ func setup(source_id: String, stats: Dictionary, unit_faction: String, room_id: 
 	_configure_combat_sprite(source_sprite_path)
 	_apply_visual_pose()
 	name_label.text = display_name
+	name_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED if bool(stats.get("nickname_literal",false)) else Node.AUTO_TRANSLATE_MODE_INHERIT
 	_update_label_color()
 	_configure_growth_marker(int(stats.get("growth_level",1)))
 	if bond_combat!=null and is_instance_valid(bond_combat.badge): bond_combat.badge.queue_free()

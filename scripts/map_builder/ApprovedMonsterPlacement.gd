@@ -7,13 +7,14 @@ const SUPPORT := ["spore_healer","ghost_housemaid","spider_tailor","curse_doll",
 const RANGED := ["imp","moon_tracker","bat_courier","candle_wisp","river_frog"]
 const TANKS := ["slime","stone_sentinel","armored_beetle","bridge_troll","hollow_armor","glue_snail"]
 
-static func roster() -> Dictionary:
+static func roster(root: Node = null) -> Dictionary:
 	var instances: Dictionary = DataRegistry.monster_instances.duplicate(true)
 	var species: Dictionary = DataRegistry.monsters
 	for id in instances:
 		var row: Dictionary = instances[id]
 		row["stats"] = species[row.species_id].duplicate(true)
 		row["upkeep"] = COSTS[row.species_id]
+		if root!=null and root.monster_roster.has(row.species_id): row["display_name"] = root._monster_companion_name(row.species_id)
 	return instances
 
 static func available(row: Dictionary, day: int, unlock_all: bool, joined: Array) -> bool:
