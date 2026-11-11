@@ -1,0 +1,18 @@
+{
+  "job": {
+    "asset": "under_bed_shadow_shadow_assassin",
+    "kind": "bible",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "destination": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch1\\under_bed_shadow_shadow_assassin\\bible\\attempt1.png",
+    "prompt": "Use case: stylized-concept. ONE transparent RGBA CHARACTER BIBLE. Reference is approved concept, preserve its drastic promoted shape and all large equipment, never revert to base. APPROVED BOLD TIER2 DESIGN: A sleek cute PURPLE SHADOW ASSASSIN with bright crescent-shaped violet eyes, tall crescent hood, fitted silver-trim shadow armor, long flowing navy scarf, TWO rounded moonlight daggers and compact pale crescent aura above the back. Tall slim vertical silhouette, confident expert SE crouch-ready stance, friendly stylized stealth hero, no victim no violence. COLOR DIRECTION: Silver armor and moon-blue blades, navy scarf. Fixed production simplification: two rounded daggers,one crescent crest,one broad scarf tail. 0147 remake clean soft-painted modeled2D chibi, warm cute noble tone, restrained saturation, upper-left key light, cool ambient. NO white sticker outline or glowing perimeter around the entire unit. Natural material highlights are allowed, magic light only at existing local points. EXACTLY THREE separated full-body equal-scale views in equal thirds: FRONT, SE FRONT3/4 toward bottomRIGHT, NE BACK3/4 toward upperRIGHT. REAR view must show back of helmet/hood/cape/vehicle, not second front face. Each party/vehicle is ONE complete unit per third. Below views:7 color swatches ['4B405D', '9DAFBF', '617594', 'A6BBD3', '6C577E', 'C8CDD5', '292D40'] and concise English feature list, SIZE SMALL. Transparent margins, no background panel/paper/ground/shadow/checkerboard. All major shapes and local glow visible. Keep each entire view within central70% of its third.",
+    "referenced_image_paths": [
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\concept3\\under_bed_shadow_shadow_assassin\\attempt2.png"
+    ],
+    "job_path": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch1\\jobs\\under_bed_shadow_shadow_assassin-bible-SE-idle-1.json"
+  },
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-a1041189-4ce2-480d-a0d8-259c6288e32a.png",
+  "status": "RECORDED",
+  "source_sha256": "4085b49132efd6d82d10939757e506ddccf5eac9375c8aa5d9be8037d847abe7"
+}

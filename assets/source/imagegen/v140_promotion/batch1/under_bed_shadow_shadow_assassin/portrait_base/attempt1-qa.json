@@ -1,0 +1,27 @@
+{
+  "asset": "under_bed_shadow_shadow_assassin",
+  "kind": "portrait_base",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/portrait_base/attempt1.png",
+  "sha256": "8c47c18c76859bab3fbe5c043c4785b842732fa77ec9f17c8fe17204401e523c",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-dea73005-435a-4eeb-a29a-5cca1e2cb0f7.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.2764607800492968,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/assembled/portrait_base-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 63236,
+    "after_resize": 2407
+  },
+  "pass_all": true
+}

@@ -1400,5 +1400,273 @@
       }
     ],
     "utc": "2026-11-11T00:19:58.208292+00:00"
+  },
+  {
+    "species": "under_bed_shadow",
+    "stage": "bible",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "A broad four-wing-arm star blanket/pillow scepter versus B sleek silver-trim armor/navy scarf/two moon daggers preserved. Purple shadow face/eye motif remains cute, no horror. Three views include rear hood/cape and dagger backs; crescent is a compact local aura, no whole-body sticker edge.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/bible/attempt1.png",
+        "sha256": "a69bf086c98651d5327e1a14bd8a4a5b982cad6a308013811beef121aec50f60",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/bible/attempt1.png",
+        "sha256": "4085b49132efd6d82d10939757e506ddccf5eac9375c8aa5d9be8037d847abe7",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/under_bed_shadow-bible-review-1.png",
+        "sha256": "e918a616fd7765d60aacc397020c36a07243ce0ab816f16b348b9b5642b92409",
+        "size": [
+          960,
+          840
+        ]
+      }
+    ],
+    "utc": "2026-11-11T00:23:16.461029+00:00"
+  },
+  {
+    "species": "under_bed_shadow",
+    "stage": "idle",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Four selected strips inspected. A four broad shadow-wing arms and pillow remain, B2 NE/B3 SE retain silver armor/scarf/two dagger tips with clean natural edges. Compact crescent glow only above back, no full-body white aura; rear views show rear hood/cape, no second front face. Large silhouettes stable and distinct.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/SE/idle/attempt1.png",
+        "sha256": "f60579439d813f7ec56fa7988ff0e3b4b51a90838a983af86c8a605821566653",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/NE/idle/attempt1.png",
+        "sha256": "b17c18c81b4c93457a6d320604408cb04d01ad94c114eed4479b453332996b5a",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/SE/idle/attempt3.png",
+        "sha256": "c141bc3c84fbbe03b07b5416c083a89759cc5082c1e4feb5f11e6bca5b4879ac",
+        "attempt": 3
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/NE/idle/attempt2.png",
+        "sha256": "b04e0c8dbe39b8e7f451a08672b5ae76c2c7a1667db0d956a99f9b498e574821",
+        "attempt": 2
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/under_bed_shadow-idle-review-1.png",
+        "sha256": "ee0c07317c12b1ba02b802f00767cb71e8d9f022e6a3c24a3284999ab3135904",
+        "size": [
+          960,
+          720
+        ]
+      }
+    ],
+    "utc": "2026-11-11T00:31:30.918451+00:00"
+  },
+  {
+    "species": "under_bed_shadow",
+    "stage": "combat",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Reviewed both SE/NE combat contact pages: four rounded wing arms and pillow staff remain on captain; assassin keeps both crescent daggers, hood and scarf. F3 attack has visible contact pose, F3/F4 skill brightens existing nearby emitters without global body color wash. NE remains rear facing and endpoint tool sides agree with idle.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/SE/attack/attempt1.png",
+        "sha256": "9d8c308c90d38eabe8230b92c595528e77eda1af10dce0f8ce7cd27aa81736c4",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/NE/attack/attempt1.png",
+        "sha256": "5ab878091d6e6739ac91a8e0e91ad92228e4146c9a3866aee821b3d331309a19",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/SE/skill/attempt1.png",
+        "sha256": "1b8eed9bcc66d7e110160b5fcbe5910b247d669da7e7eb8d1aaf9da24253919d",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/NE/skill/attempt1.png",
+        "sha256": "bd60049b72e91a23feff3c8386a88b596eeb68ba2948ede79cca48a664825c12",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/SE/attack/attempt1.png",
+        "sha256": "8202fe662c506f569d7085d8737b00c8897467e3665a86df77ff95ad17ab720b",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/NE/attack/attempt1.png",
+        "sha256": "3c7ff052b189fe094efb5c93b6ba0550a4a9f8f7c2ef2b57faeee0a31b4bdddd",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/SE/skill/attempt1.png",
+        "sha256": "2665635499520fc1a954aad73bc6a17303f5ff39b7d4e0a45c4dfc76ceb2edbc",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/NE/skill/attempt1.png",
+        "sha256": "bf06fb95a58bdffc6a66bb55a7e91fc3e2f3fe3c3887c5007c8376848c9d5211",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/under_bed_shadow-combat-review-1.png",
+        "sha256": "15688315b1c967822e2099f0b6cebda8fa81a0a840fa8e87b9fede40eb2c61b0",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/under_bed_shadow-combat-review-2.png",
+        "sha256": "02bdf274ec57e6db673d1a3c9d6148d652e0ae7e45c2c34562e41ca729f1ced8",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T00:40:03.377585+00:00"
+  },
+  {
+    "species": "under_bed_shadow",
+    "stage": "rest",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Reviewed all four contact pages and updated NE assassin page after targeted halo retries. Both forms keep large hood/cloak silhouettes, captain four rounded wing arms and staff, assassin paired daggers and crescent; nonemissive body edges now clear. NE rear orientation preserved, short steps and gentle recoil/collapse readable, portraits distinguish neutral, happy crescent eyes and tired brows without horror.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/SE/move/attempt1.png",
+        "sha256": "c596bf2eea36b188709c52da09f88dfc59b6a909e3b9e16696703801e9ab1150",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/NE/move/attempt1.png",
+        "sha256": "a93a137a73b61dd7dee27abd47f3d03ccf7439151836e9b7c7a496030c0a90fd",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/SE/hit/attempt1.png",
+        "sha256": "56176aaf7315cee72d2c5c207e25ff038f0b3ccd986a13e4f06db969226ed979",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/NE/hit/attempt1.png",
+        "sha256": "5a191f0f622c3b6b0aaef163c477af03cf8483b5577d6bfdd2f7332deafe8384",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/SE/death/attempt1.png",
+        "sha256": "21998ead06dc385cae23d1e3de2c844e0a317b04ea8e2d5423c4f4602d9adbca",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/NE/death/attempt1.png",
+        "sha256": "cca2e029906807ca176f74c99b6c045da9d4428b120edc95ce94f28416b663ec",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/portrait_base/attempt1.png",
+        "sha256": "32dafaf1fe6a49e7876ec8747a3bbd3d85e9a7fff50ae4133e7089035e0211ab",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/portrait_victory/attempt1.png",
+        "sha256": "2c4def993d7dd71cd39616523b9e20656aa284d8c0cb03bd64daaa574fbd4af9",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/portrait_wounded/attempt1.png",
+        "sha256": "b54035cb781e10c3ad6382a8799848c2b193935e6084c3a5537f20f24e8d6fd0",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/SE/move/attempt1.png",
+        "sha256": "857d5d63a9844c8b49dff8e91f12e063b29de0a7a08e01aaad997bcb003055a9",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/NE/move/attempt2.png",
+        "sha256": "6bbf3c06f7308afe10691857018d6dbec672cdf540ed82910dce832e23959485",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/SE/hit/attempt1.png",
+        "sha256": "7547597b137da50eec245dbb570c6c3390cb061760f365f717db5f3de853ee3d",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/NE/hit/attempt2.png",
+        "sha256": "994412b16dc8d5ae272b86e847fa333ade2bae16d012a9c92d4fbe03dbdea9ce",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/SE/death/attempt1.png",
+        "sha256": "30ffbeccffe9ce6d2231966ac4626dcf380d25a46c5d31684a34482794e196c0",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/NE/death/attempt2.png",
+        "sha256": "fad6f623577a860cd68bd93711d232a2b0de6a3c106c7e9561e24f63fb702c0f",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/portrait_base/attempt1.png",
+        "sha256": "8c47c18c76859bab3fbe5c043c4785b842732fa77ec9f17c8fe17204401e523c",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/portrait_victory/attempt1.png",
+        "sha256": "262ec97bd14103a3c266089bce80e894a4cffe0a3a795e2be646b3536e35e258",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/portrait_wounded/attempt1.png",
+        "sha256": "51bb3102505fe5327563ee91c557dd5f23b16d7f08a816c3766755218261404b",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/under_bed_shadow-rest-review-1.png",
+        "sha256": "59dd6ab30d8063e6b4374573714d7b32cbd1de52e173b2b6fe91e1bb3108c9aa",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/under_bed_shadow-rest-review-2.png",
+        "sha256": "b5dd75a3c8d9de435c6cf6272aea0de45a641497b7b47d9d8121c795d2f8a4f0",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/under_bed_shadow-rest-review-3.png",
+        "sha256": "6cd3a0cf6c6b3e49d361181c60d0ea6b02191713abc880242a7b17df25a3bcb8",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/under_bed_shadow-rest-review-4.png",
+        "sha256": "6334bb91ac760efef2d478bcdd682047a66e6065220c7219ac698e4905b58e85",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T00:52:46.969585+00:00"
   }
 ]

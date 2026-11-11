@@ -1,0 +1,20 @@
+{
+  "job": {
+    "asset": "under_bed_shadow_shadow_assassin",
+    "kind": "portrait_wounded",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "destination": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch1\\under_bed_shadow_shadow_assassin\\portrait_wounded\\attempt1.png",
+    "prompt": "Use case: stylized-concept. ONE square native transparent UI PORTRAIT. Reference1 production bible identity,reference2 existing promotion atlas framing only,reference3 approved bold concept. APPROVED BOLD TIER2 DESIGN: A sleek cute PURPLE SHADOW ASSASSIN with bright crescent-shaped violet eyes, tall crescent hood, fitted silver-trim shadow armor, long flowing navy scarf, TWO rounded moonlight daggers and compact pale crescent aura above the back. Tall slim vertical silhouette, confident expert SE crouch-ready stance, friendly stylized stealth hero, no victim no violence. COLOR DIRECTION: Silver armor and moon-blue blades, navy scarf. Fixed production simplification: two rounded daggers,one crescent crest,one broad scarf tail. 0147 remake clean soft-painted modeled2D chibi, warm cute noble tone, restrained saturation, upper-left key light, cool ambient. NO white sticker outline or glowing perimeter around the entire unit. Natural material highlights are allowed, magic light only at existing local points. Centered FRONT3/4 BUST, same head scale and crop as existing promotion portraits; tired but brave, small cloth bandage, no blood. Show face(s) and signature major promoted equipment/glow. For party show the compact squad faces; for vehicle/bear show rider and signature front. Bottom torso naturally cropped, transparent margin at top/sides. No full-body feet, frame, text, background, scenery, shadows or checkerboard. Final512x512. TIGHT UI CROP OVERRIDE: group heads and signature headgear occupy most of the square, shoulders fill the lower area. NOT a miniature full-body sprite or character sheet. Lower torso, vehicle wheels, legs and bear feet MUST be outside the crop. For a vehicle party, show captain/companion HEADS and upper cart rim only. Face readability takes priority over fitting an entire flag, tool or vehicle. ",
+    "referenced_image_paths": [
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch1\\under_bed_shadow_shadow_assassin\\bible\\attempt1.png",
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch1\\portrait-reference.png",
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\concept3\\under_bed_shadow_shadow_assassin\\attempt2.png"
+    ],
+    "job_path": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch1\\jobs\\under_bed_shadow_shadow_assassin-portrait_wounded-SE-idle-1.json"
+  },
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-6e12ceb2-1c4d-4593-9d03-8dffea8e7b08.png",
+  "status": "RECORDED",
+  "source_sha256": "51bb3102505fe5327563ee91c557dd5f23b16d7f08a816c3766755218261404b"
+}

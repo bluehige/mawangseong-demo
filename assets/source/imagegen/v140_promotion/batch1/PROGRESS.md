@@ -9,3 +9,4 @@
 | crumpled_map | 36 | 4/4 | 0 | river_frog, glue_snail, under_bed_shadow, candle_wisp, curse_doll, mole_digger, hollow_armor |
 | river_frog | 40 | 8/8 | 0 | glue_snail, under_bed_shadow, candle_wisp, curse_doll, mole_digger, hollow_armor |
 | glue_snail | 37 | 5/5 | 0 | under_bed_shadow, candle_wisp, curse_doll, mole_digger, hollow_armor |
+| under_bed_shadow | 38 | 6/6 | 0 | candle_wisp, curse_doll, mole_digger, hollow_armor |
