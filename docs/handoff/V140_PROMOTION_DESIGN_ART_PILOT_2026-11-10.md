@@ -1,6 +1,6 @@
 # 1.4.0 승급 설계·그림 파일럿 / 0183
 
-**최신 상태: 0183h / 0183g 1묶음 success / 사용자 확인 대기.** 10종20형태의 바이블20·SE/NE 시트40(1,120프레임)·초상60과 QA/일관성 검사를 완료했다. 0183g 중단 시 남은 누비를 보존해 재개하고 파파·텅텅까지 마무리했다. 최신 집계·비교 안내는14절. 모리·벙벙4형태 파일럿은13절에 보존했고 나머지4종8형태는 이번 범위가 아니다. 0183 미채택/0183b3단계 미선택 그림의 재사용 금지는 유지한다. 아래1~13절은 각 작업 당시의 역사 기록이며 게임 연결·출시 승인은 아니다.
+**최신 상태: 0183f 2묶음 success / 사용자 확인 대기.** 계약4종8형태의 바이블8·SE/NE 시트16(448프레임)·초상24와 QA/일관성 검사를 완료했다. pilot2 4+batch1 20+batch2 8로 **승급32형태 전체128px 보기2장**도 만들었다. 최신 집계·비교 안내는15절, 이전1묶음은14절, 모리·벙벙 파일럿은13절에 보존했다. 0183 미채택/0183b3단계 미선택 그림의 재사용 금지는 유지한다. 아래1~14절은 각 작업 당시의 역사 기록이며 게임 연결·출시 승인은 아니다.
 
 ## 1. 메타데이터
 
@@ -495,3 +495,32 @@
 - Remaining P1/P2: N/A
 - Final review result: TARGETED_PASS
 - 각 종 완료마다 영어 로컬 커밋+PROGRESS 한 줄 기록, 산출물 커밋 뒤 clean 확인. 종료 시 이 인계만 영어 로컬 커밋하며 미커밋 파일 없이 마친다. 다음: **사용자 확인 대기**; 게임 연결·scale 확정·남은4종8형태 제작은 별도 작업.
+
+## 15. 0183f — 계약4종8형태·전체32형태 보기 완료 (2026-11-11)
+
+- 버전1.4.0 / `codex/v140-art`, 시작 `893d847c76ac45c96e5486912a1427146961fb70`. 산출물·검증 SHA `2b9dfc0b7aa4f9ec744cd9a8e5519fd2457de7b4`; 이후 변경은 이 인계 문서뿐이다.
+- main `9201b526` / origin/main `d0e9436f` 승인된 차이 보존, 원격 최신성 미조회. push/fetch/태그/main/CURRENT·Godot·런타임 assets/scripts/scenes/기존data 변경 없음.
+- 결과: 바이블8·시트16·96줄/448프레임·512초상24·SOURCE8·비활성 프로필8, 최종 미달0. 각 형태12줄/56프레임·초상3종 모두 PASS, 숫자는 생성 횟수다.
+
+| 종 | 분기A — QA / 생성 | 분기B — QA / 생성 |
+|---|---|---|
+| 돌콩 | 성벽 거인 PASS / 18 | 구름바위 PASS / 16 |
+| 두둠 | 행진 악단장 PASS / 21 | 천둥 북 PASS / 19 |
+| 루미 | 보름달 저격수 PASS / 17 | 별무리 인도자 PASS / 19 |
+| 미미 | 황금 금고 PASS / 18 | 깜짝 상자 PASS / 21 |
+
+- 실제 GPT 내부 생성149/230회=선택128+거절21, 출력 미반환 없음. 초회 애니메이션 미달16/96줄=16.7%(사람확인 포함), 약122분에 최종 집계(430분 이내). 미달 목록: 없음.
+- 선택128원본 모두 실제 알파 통과. 448프레임 발오차 최대1px/허용3, 경계·외곽잡음0, 팔레트 거리66.97/허용75. 대기·이동 최대 면적spread9.49%·CV3.09%·평균RGB거리5.55·장비색 중심이동12.91px, 기존 동작별 게이트 유지.
+- 원본·프롬프트·SOURCE·QA·receipts·진행은 `assets/source/imagegen/v140_promotion/batch2/`, 집계 `completion-checks.json`, 일관성CSV·사람확인 원본 SHA·방향잠금 JSON 동반. 이전20형태 표에 pilot4+신규8을 더해32형태 색상표 확장, 기존 PNG 수정0.
+- 도구는 `run_v140_promotion_batch2.py`가 기존 batch1/pilot2 검사·조립을 재사용하고 경로/한도만 분리했다. 새 `data/v140/unit_visual_profiles_batch2.draft.json`은 enabled=false·scale초안이며 게임 미연결이다.
+- [2묶음 비교 안내](../../tmp/v140_promotion/batch2/REVIEW.md): 시안→SE대기4+SE전체줄4+128px보기1+초상합본2=11장. [전체32 보기1](../../tmp/v140_promotion/all32-overview-1.png)·[보기2](../../tmp/v140_promotion/all32-overview-2.png)는 pilot2 4+batch1 20+batch2 8, 각칸128px·한국어·960px 이하. 최종5합본 직접 확인, tmp/.gdignore 유지·Git 미포함.
+- `python tools/run_v140_promotion_batch2.py verify`: PASS(8프로필/448프레임/미달0), 내부 sprite_sheet_qa·일관성·해시·정확프롬프트·출처 단일소유·범위검사 통과. `complete`: PASS(전체32 포함). 관련 unittest9+6=15·py_compile·git diff --check PASS.
+- 모든 호출 native transparent_background=true, 원본 바이트 보존. 균등 Lanczos 리사이즈/배치·alpha1~8 잡음 정리만 사용; 로컬 배경 제거·재채색·형태 필터·외부 생성기 없음. 색 미달은 GPT native 재생성으로 해결했다.
+- 교훈: 북 묶음·번개 고리·활 조준의 뒷방향 좌우까지 명시하고, 별/깃털/용수철의 위쪽 윤곽을 고정해야 했다. 큰 형태를 줄이지 않고 여백·국소 발광·짧은 공격으로 수정했으며 검사선은 낮추지 않았다.
+- 한계: 작은 장식/미세 표정 완전 고정은 보장하지 않는다. 구름바위 이동은 짧은 기울임·전진이며 완전한 한 바퀴 회전은 제작하지 않았다. 실제 Godot 재생·runtime scale은 미검증, 전체 검수 NOT_REQUESTED, source-only 정책CI 미지원은 런타임 등록으로 우회하지 않았다.
+- Review task ID: NOT_REQUESTED
+- Reviewed SHA: 2b9dfc0b7aa4f9ec744cd9a8e5519fd2457de7b4
+- Review range: 29990e4cec982e14584637c311e718d63e0ce540..2b9dfc0b7aa4f9ec744cd9a8e5519fd2457de7b4
+- Remaining P1/P2: N/A
+- Final review result: TARGETED_PASS
+- 종별 영어 로컬 커밋 `999fae3d` / `24c91d40` / `4cf052b1` / `b0aefcc3`, PROGRESS4행 기록. 산출물 커밋 뒤 clean 확인, 종료 시 이 인계만 로컬 커밋한다. 다음: **사용자 확인 대기**; 게임 연결·scale 확정은 별도 작업.
