@@ -1705,6 +1705,7 @@ func _update_label_color() -> void:
 		name_label.add_theme_color_override("font_color", Color("#edc1bd"))
 
 func _sync_combat_label_visibility() -> void:
+	if is_instance_valid(growth_aura): growth_aura.visible=is_alive()
 	if name_label == null:
 		return
 	name_label.visible = _should_show_unit_name()

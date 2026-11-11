@@ -1388,7 +1388,8 @@ func _restore_campaign_payload(payload: Dictionary) -> bool:
 
 	var result: Dictionary = payload.get("result", {})
 	result_trait_return = bool(result.get("trait_return_to_result", false))
-	growth_report_state = result.get("growth_report_state", {}).duplicate(true)
+	var saved_growth_report = result.get("growth_report_state", {})
+	growth_report_state = saved_growth_report.duplicate(true) if saved_growth_report is Dictionary else {}
 	var experience: Dictionary = result.get("battle_experience", {})
 	battle_deployed_ids.assign(experience.get("deployed_ids", []))
 	battle_deployment_captured = bool(experience.get("deployment_captured", false))
@@ -13632,7 +13633,7 @@ func _apply_battle_activity_exp() -> void:
 		monster_roster[monster_id]["exp"] = int(monster_roster[monster_id].get("exp", 0)) + activity_exp
 
 func _capture_battle_growth_start() -> void:
-	preload("res://scripts/systems/monsters/GrowthPresentation.gd").record_start(self)
+	set_meta("result_level_cards_expanded",false)
 	support_mastery.begin_battle()
 	battle_growth_start.clear()
 	battle_resource_start = {

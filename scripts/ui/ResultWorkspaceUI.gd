@@ -205,6 +205,7 @@ func _growth(screen: Control) -> void:
 			_cell(card,"—",Rect2(1294,18,494,48),"ResultNote_"+id,MUTED)
 
 func _level_up_cards(parent: Control) -> void:
+	expanded_levels=bool(root.get_meta("result_level_cards_expanded",false))
 	var rows := GrowthView.level_rows(root.last_growth_summary)
 	var limit: int = rows.size() if expanded_levels else mini(int(GrowthView.catalog.bundle_size),rows.size())
 	for index in range(limit): _build_growth_card(parent,rows[index])
@@ -213,6 +214,7 @@ func _level_up_cards(parent: Control) -> void:
 
 func _toggle_level_cards() -> void:
 	expanded_levels = not expanded_levels
+	root.set_meta("result_level_cards_expanded",expanded_levels)
 	root._set_screen(Constants.SCREEN_RESULT,false)
 
 func _build_growth_card(parent: Control, row: Dictionary) -> void:
@@ -236,7 +238,7 @@ func _trait_notice(parent: Control, id: String) -> void:
 	for tier in pending: tiers.append(str(tier))
 	kit_line(parent,GrowthView.text("pending") % "/".join(tiers),"ResultTraitNotice_"+id,GOLD)
 	var names: Array[String]=[]
-	for entry in GrowthView.Growth.Traits.choices(id,int(pending[0])): names.append(GrowthView.Growth.Traits.text(entry,"name"))
+	for entry in GrowthView.Growth.Traits.choices(id,int(pending[0])): names.append(GrowthView.Growth.Traits.text(entry,"name")+": "+GrowthView.Growth.Traits.text(entry,"description"))
 	var choice := kit_button(parent,GrowthView.text("choose"),Rect2(),Callable(root,"_open_result_trait_choices").bind(id),"ResultTraitChoice_"+id)
 	choice.tooltip_text=" / ".join(names)
 

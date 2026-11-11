@@ -16,7 +16,7 @@
     "faster":{"ko":"지난 승리보다 %.1f초 빨리 격퇴","en":"Cleared %.1fs faster than the previous victory","ja":"前回の勝利より%.1f秒速く撃退"},
     "levels":{"ko":"이번 전투 레벨업 %d회","en":"%d levels gained this battle","ja":"この戦闘で%d回レベルアップ"},
     "retrospect":{"ko":"DAY%d · 성장 돌아보기","en":"DAY%d · Growth review","ja":"DAY%d · 成長の振り返り"},
-    "average":{"ko":"로스터 평균 Lv.%.2f → %.2f","en":"Roster average Lv.%.2f → %.2f","ja":"仲間の平均 Lv.%.2f → %.2f"},
+    "average":{"ko":"첫 기록 → 현재 · 로스터 평균 Lv.%.2f → %.2f","en":"First record → Now · Roster average Lv.%.2f → %.2f","ja":"初記録 → 現在 · 仲間の平均 Lv.%.2f → %.2f"},
     "most":{"ko":"가장 많이 큰 동료: %s · +%d레벨","en":"Most growth: %s · +%d levels","ja":"最も成長した仲間：%s · +%dレベル"},
     "traits":{"ko":"선택한 특성 %d개","en":"%d traits selected","ja":"選択した特性%d個"}
   }

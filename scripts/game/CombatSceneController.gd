@@ -6093,6 +6093,7 @@ func finish_combat(win: bool, reason: String) -> void:
 			root._log("고블린 약탈 본능 보너스 금화 +%d." % bonus_gold)
 	var resources_before_settlement := _resource_balance_snapshot()
 	var growth_summary := []
+	if win: preload("res://scripts/systems/monsters/GrowthPresentation.gd").record_start(root)
 	if root.has_method("_commit_or_rollback_battle_progress"):
 		growth_summary = root._commit_or_rollback_battle_progress(win)
 	elif win and root.has_method("_finalize_battle_growth"):
