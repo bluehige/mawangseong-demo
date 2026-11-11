@@ -219,6 +219,7 @@ func map_input(event: InputEvent) -> bool:
 		cancel_command(); return true
 	var point: Vector2 = view.world.to_local(event.position)
 	if UISettings.is_mobile_input(): point = (event.position-view.world.position)/view.camera_scale
+	if event.button_index==MOUSE_BUTTON_LEFT and pending_command=="" and battle.promotions.click_portal(point,selected): return true
 	if UISettings.is_mobile_input() and is_instance_valid(battle.direct_unit) and pending_command=="":
 		if battle.map.is_walkable(point): battle.move_unit_to_point(battle.direct_unit,point,true)
 		return true

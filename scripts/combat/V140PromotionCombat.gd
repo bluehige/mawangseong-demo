@@ -12,6 +12,7 @@ var reveal_zones: Array = []
 var burns: Array = []
 var delayed_curses: Array = []
 var proxy_groups: Array = []
+var portals: Array = []
 
 func setup(controller: RefCounted) -> void:
 	battle_ref=weakref(controller)
@@ -75,6 +76,33 @@ func false_path(unit: Node) -> bool:
 
 func cast(unit: Node, id: String, _automatic: bool) -> Dictionary:
 	var form:=branch(unit)
+	if id=="tunnel_hop" and form in ["drill_foreman","tunnel_railway"]:
+		var destination: Dictionary=battle.monster_skills.hop_destination(unit)
+		if destination.is_empty(): return {"ok":false}
+		var origin: Dictionary={"point":unit.position,"building":unit.assigned_room}
+		unit.position=destination.point; unit.stop_navigation()
+		unit.assigned_room=destination.building; battle.homes[unit.get_instance_id()]=unit.position; unit.refresh_depth_slot()
+		var guard_seconds: float=battle.monster_skills.v(unit,id,"ally_guard_seconds",0)
+		if guard_seconds>0:
+			for ally in battle.monster_skills.allies(unit,battle.monster_skills.v(unit,id,"ally_guard_radius_cells",2)): ally.activate_guard(guard_seconds,roundi(battle.monster_skills.v(unit,id,"ally_guard_bonus",0)))
+		if form=="drill_foreman":
+			var victims:=enemies(unit,parameter(unit,"landing_radius_cells",1))
+			for victim in victims:
+				var specialist: bool="engineer" in str(victim.unit_id) or "shield" in str(victim.unit_id)
+				var seconds: float=parameter(unit,"engineer_interrupt_seconds",2.5) if specialist else parameter(unit,"normal_interrupt_seconds",.8)
+				if battle.monster_skills.is_boss(victim): seconds=minf(.25,seconds)
+				victim.apply_action_interrupt(seconds)
+				if specialist: victim.apply_armor_break(int(parameter(unit,"engineer_def_penalty",3)),parameter(unit,"engineer_def_seconds",4),"undermine")
+			record(unit,"drill_landing",{"targets":victims.size()})
+			return success(null,victims,14)
+		for old in portals.duplicate():
+			if old.owner==unit: close_portal(old)
+		var pair: Dictionary={"owner":unit,"a":origin,"b":destination,"remaining":parameter(unit,"portal_seconds",12),"busy":false,"markers":[]}
+		for endpoint in [origin,destination]:
+			var marker:=Sprite2D.new(); marker.texture=load("res://assets/maps/v130r_step2/ui/cell_highlight.png")
+			marker.position=endpoint.point; marker.modulate=Color(.3,1,1,.85); battle.visuals.add_child(marker); pair.markers.append(marker)
+		portals.append(pair); record(unit,"railway_opened",{"seconds":pair.remaining})
+		return success(null,[],parameter(unit,"cooldown_override",18))
 	if id=="stitch_curse" and form=="curse_seamstress":
 		var victims:=enemies(unit,3)
 		victims.sort_custom(func(a,b): return battle.monster_skills.is_boss(a) and not battle.monster_skills.is_boss(b))
@@ -332,6 +360,8 @@ func occupied(point: Vector2, except: Node = null) -> bool:
 
 func start_transit(owner: Node, ally: Node, destination: Dictionary, path: Array, seconds: float, action: String) -> void:
 	ally.stop_navigation(); ally.set_meta("promotion_in_transit",true)
+	path=path.duplicate()
+	if path.is_empty() or path[0].distance_to(ally.position)>.01: path.push_front(ally.position)
 	transits.append({"owner":owner,"unit":ally,"from":ally.position,"destination":destination,"path":path,"elapsed":0.0,"seconds":seconds,"action":action})
 	record(owner,action+"_start",{"ally":ally.unit_id,"seconds":seconds})
 
@@ -343,7 +373,28 @@ func path_point(path: Array, fraction: float) -> Vector2:
 		remaining-=gap
 	return path[-1]
 
+func close_portal(pair: Dictionary) -> void:
+	for marker in pair.markers:
+		if is_instance_valid(marker): marker.queue_free()
+	portals.erase(pair)
+
+func click_portal(point: Vector2, ally: Node) -> bool:
+	if not is_instance_valid(ally) or ally.faction!="monster" or not ally.is_alive() or ally.has_meta("promotion_in_transit") or battle.root.combat_paused: return false
+	if bool(ally.get_meta("summoned",false)) or bool(ally.get_meta("fixed_facility",false)): return false
+	for pair in portals:
+		if pair.busy or not pair.owner.is_alive() or ally.new_skill_clock<float(ally.get_meta("promotion_railway_ready",0)): continue
+		for endpoints in [[pair.a,pair.b],[pair.b,pair.a]]:
+			if point.distance_to(endpoints[0].point)>CELL*.55 or ally.position.distance_to(endpoints[0].point)>CELL*.8: continue
+			pair.busy=true
+			start_transit(pair.owner,ally,endpoints[1],[ally.position,ally.position],parameter(pair.owner,"transit_seconds",1),"railway")
+			transits[-1]["portal"]=pair
+			return true
+	return false
+
 func tick(delta: float) -> void:
+	for pair in portals.duplicate():
+		pair.remaining-=delta
+		if pair.remaining<=0 or not is_instance_valid(pair.owner) or not pair.owner.is_alive(): close_portal(pair)
 	for victim in battle.root.enemy_units:
 		if is_instance_valid(victim) and victim.has_meta("promotion_curses"): refresh_curses(victim)
 	for i in range(delayed_curses.size()-1,-1,-1):
@@ -432,8 +483,12 @@ func tick(delta: float) -> void:
 			ally.position=state.from
 			record(state.owner,state.action+"_cancelled")
 		else:
+			ally.position=state.destination.point
 			battle.homes[ally.get_instance_id()]=state.destination.point
 			ally.assigned_room=state.destination.building
-			ally.apply_night_relay_buff("promotion_transport",5,1.15,1)
+			if state.action=="crane_flight": ally.apply_night_relay_buff("promotion_transport",5,1.15,1)
 			record(state.owner,state.action+"_arrived",{"ally":ally.unit_id})
+		if state.has("portal"):
+			state.portal.busy=false
+			ally.set_meta("promotion_railway_ready",ally.new_skill_clock+parameter(state.owner,"ally_transit_cooldown",4))
 		ally.remove_meta("promotion_in_transit"); transits.remove_at(i)
