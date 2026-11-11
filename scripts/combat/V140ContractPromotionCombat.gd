@@ -99,7 +99,7 @@ func effect(intent: Dictionary) -> bool:
 		var victims: Array=owner.enemies(unit,p(unit,"shock_radius_px",200)/CELL)
 		for victim in victims:
 			var before: float=victim.action_interrupt_timer
-			victim.apply_action_interrupt(.25 if fixed(victim) else p(unit,"interrupt_seconds",.8))
+			victim.apply_action_interrupt(.25 if battle.monster_skills.is_boss(victim) else p(unit,"interrupt_seconds",.8))
 			if battle.monster_skills.is_boss(victim): victim.action_interrupt_timer=maxf(before,minf(.25,victim.action_interrupt_timer))
 			push(victim,unit.position,p(unit,"radial_push_cells",.5))
 		record(unit,"thunder_shock",{"targets":victims.size()}); return true
@@ -127,10 +127,11 @@ func after_cast(unit: Node,id: String,target: Node=null) -> void:
 		var cell: Vector2i=battle.map.nearest_cell(unit.position)
 		var blocked: bool=can_block(cell)
 		if blocked: walls.append({"owner":unit,"cell":cell}); invalidate_routes()
-		record(unit,"colossus_guard",{"blocking":blocked,"width_cells":minf(1,p(unit,"blocking_width_cells",1.5))})
+		record(unit,"colossus_guard",{"blocking":blocked,"width_cells":minf(1.5,p(unit,"blocking_width_cells",1.5))})
 	if branch(unit)=="wall_colossus" and id=="stone_pulse": record(unit,"colossus_pulse",{"radius":pulse_radius(unit,180)})
 
 func movement(unit: Node) -> bool:
+	if branch(unit)=="golden_vault": battle.try_auto_monster_skill(unit)
 	if immobilized(unit):
 		unit.stop_navigation(); battle.try_auto_monster_skill(unit); return true
 	if branch(unit)=="shelter_cap":
@@ -154,8 +155,23 @@ func movement(unit: Node) -> bool:
 			battle.move_unit_to_point(unit,point,true); return true
 	return false
 
+func auto_condition(unit: Node,id: String) -> Variant:
+	var form:=branch(unit)
+	if form=="rescue_lantern" and id=="spore_mend": return wounded(unit)!=null
+	if form=="shelter_cap" and id=="cleansing_bloom": return needs_cleanse(unit)
+	if form=="wall_colossus" and id=="stone_pulse": return owner.enemies(unit,pulse_radius(unit,180)/CELL).size()>0
+	if form=="rolling_boulder" and id=="stone_pulse": return roll_path(unit).size()>1
+	if form=="thunder_drum" and id=="war_rhythm": return owner.enemies(unit,p(unit,"shock_radius_px",200)/CELL).size()>0
+	if form=="constellation_guide" and id=="moon_mark": return owner.enemies(unit,220/CELL).size()>0
+	if form in ["golden_vault","surprise_box"] and id=="false_treasure": return owner.enemies(unit,p(unit,"radius_override",250)/CELL).size()>0
+	return null
+
 func swallowed(unit: Node) -> bool:
 	return is_instance_valid(unit) and unit.has_meta("promotion_swallowed_by")
+
+func lure_reach(enemy: Node) -> float:
+	var caster: Node=enemy.threat_unit
+	return p(caster,"radius_override",320) if is_instance_valid(caster) and branch(caster)=="golden_vault" else 260.0
 
 func swallow(unit: Node,victim: Node) -> void:
 	var visibility: Dictionary={}
@@ -186,6 +202,13 @@ func expel(state: Dictionary) -> void:
 		if is_instance_valid(state.owner): record(state.owner,"surprise_expelled",{"target":unit.unit_id})
 	swallows.erase(state)
 
+func on_downed(unit: Node) -> void:
+	for state in swallows.duplicate():
+		if state.owner==unit or state.victim==unit: expel(state)
+	for wall in walls.duplicate():
+		if wall.owner==unit: walls.erase(wall); unit.remove_meta("promotion_wall_until"); invalidate_routes()
+	rolls=rolls.filter(func(state): return state.owner!=unit)
+
 func dispose() -> void:
 	for state in swallows.duplicate(): expel(state)
 	for wall in walls:
@@ -193,7 +216,10 @@ func dispose() -> void:
 	walls.clear(); rolls.clear(); rhythms.clear(); sniper_marks.clear()
 
 func immobilized(unit: Node) -> bool:
-	return unit.new_skill_clock<float(unit.get_meta("promotion_wall_until",0)) or rolls.any(func(r): return r.owner==unit)
+	return unit.new_skill_clock<float(unit.get_meta("promotion_wall_until",0)) or rolling(unit)
+
+func rolling(unit: Node) -> bool:
+	return is_instance_valid(unit) and rolls.any(func(r): return r.owner==unit)
 
 func pulse_radius(unit: Node,base: float) -> float:
 	return maxf(base,p(unit,"conditional_pulse_radius",230)) if branch(unit)=="wall_colossus" and unit.new_skill_clock<float(unit.get_meta("promotion_wall_until",0)) else base
@@ -211,6 +237,8 @@ func can_block(cell: Vector2i) -> bool:
 	var blocked: Array=[cell]
 	for wall in walls:
 		if wall.cell not in blocked: blocked.append(wall.cell)
+	for door in battle.map.layout.doors.values():
+		if door.front.all(func(c): return c in blocked): return false
 	var open: Array=battle.map.layout.road_cells.keys().filter(func(c): return c not in blocked)
 	if open.is_empty(): return false
 	for c in blocked: astar.set_point_solid(c,true)
@@ -236,10 +264,20 @@ func route(unit: Node,path: Array,desired: Vector2) -> Array:
 	for c in cells: result.append(battle.map.world(c))
 	return result
 
+func goal_point(unit: Node,point: Vector2) -> Vector2:
+	if unit.faction!="enemy" or flying(unit) or walls.is_empty(): return point
+	var blocked: Array=[]
+	for wall in walls: blocked.append(wall.cell)
+	if battle.map.nearest_cell(point) not in blocked: return point
+	if not battle.map.layout.doors.has(unit.goal_room): return point
+	var candidates: Array=battle.map.layout.doors[unit.goal_room].front.filter(func(c): return c not in blocked)
+	candidates.sort_custom(func(a,b): return battle.map.world(a).distance_squared_to(unit.position)<battle.map.world(b).distance_squared_to(unit.position))
+	return battle.map.world(candidates[0]) if not candidates.is_empty() else point
+
 func block_step(unit: Node,previous: Vector2) -> void:
 	if flying(unit) or owner.battle.monster_skills.is_boss(unit): return
 	for wall in walls:
-		if is_instance_valid(wall.owner) and wall.owner.is_alive() and wall.owner.new_skill_clock<float(wall.owner.get_meta("promotion_wall_until",0)) and Geometry2D.get_closest_point_to_segment(wall.owner.position,previous,unit.position).distance_to(wall.owner.position)<CELL*.75:
+		if is_instance_valid(wall.owner) and wall.owner.is_alive() and wall.owner.new_skill_clock<float(wall.owner.get_meta("promotion_wall_until",0)) and Geometry2D.get_closest_point_to_segment(wall.owner.position,previous,unit.position).distance_to(wall.owner.position)<CELL*minf(1.5,p(wall.owner,"blocking_width_cells",1.5))*.5:
 			unit.position=previous; unit.stop_navigation(); return
 
 func push(unit: Node,source: Vector2,cells: float) -> float:

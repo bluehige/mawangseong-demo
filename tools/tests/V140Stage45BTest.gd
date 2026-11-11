@@ -2,7 +2,7 @@ extends "res://tools/tests/V140Stage45ATest.gd"
 
 func suite_name() -> String: return "V140_STAGE45B"
 func expected_form_count() -> int:
-	return 22+DataRegistry.evolution_rules.values().filter(func(r): return r.get("behavior_status","")=="implemented_0189b").size()
+	return 32
 
 func native(unit: Node,id: String) -> bool:
 	UISettings.set_skill_cutscene_policy("off",false)
@@ -12,6 +12,15 @@ func native(unit: Node,id: String) -> bool:
 	return battle.request_unit_skill(unit,slot)
 
 func check_contract_forms() -> void:
+	var species: Dictionary={}
+	for id in DataRegistry.evolution_rules:
+		var rule: Dictionary=DataRegistry.evolution_rule(id)
+		if not rule.has("behavior_id"): continue
+		expect(rule.behavior_status in ["implemented_0189a","implemented_0189b"],"no temporary form remains "+id)
+		if not species.has(rule.monster_id): species[rule.monster_id]=[]
+		species[rule.monster_id].append(rule.behavior_id)
+	expect(species.size()==16,"all sixteen species registered")
+	for id in species: expect(species[id].size()==2 and species[id][0]!=species[id][1],"two distinct selectable behavior branches "+id)
 	check_mori()
 	check_stone()
 	check_drummer()
@@ -50,6 +59,8 @@ func check_stone() -> void:
 	expect(foe.position==from,"ordinary enemy movement respects expanded wall")
 	foe.set_meta("flying",true); foe.position=unit.position+Vector2(20,0); battle.promotions.contracts.block_step(foe,from)
 	expect(foe.position!=from,"flying enemies bypass temporary occupancy")
+	battle.block_enemy_step(foe,from)
+	expect(foe.position!=from,"flying bypass also reaches actual body interception rather than only the promotion helper")
 	prove_behavior(unit,"colossus_guard")
 	advance(8)
 	expect(battle.promotions.contracts.walls.is_empty() and battle._combat_skill_float(unit.unit_id,"stone_pulse","radius",180)==180,"expiry removes wall and conditional pulse radius")
@@ -62,6 +73,7 @@ func check_stone() -> void:
 	var boss:=enemy("official_hero_leon"); boss.position=foe.position
 	var boss_point: Vector2=boss.position; hp=foe.hp
 	expect(native(unit,"stone_pulse") and not battle.promotions.contracts.rolls.is_empty(),"rolling form replaces stationary pulse with actual road transit")
+	expect(not battle._perform_standard_attack(unit,foe).get("applied",false),"rolling suppresses actual basic attacks until landing")
 	advance(10)
 	var contacts: Array=battle.promotions.events.filter(func(e): return e.action=="boulder_contact" and e.target==foe.get_instance_id())
 	expect(contacts.size()==1 and foe.hp<hp,"rolling contact and end pulse deal only one hit per target")
@@ -89,10 +101,17 @@ func check_drummer() -> void:
 	expect(foe.action_interrupt_timer>=.8 and boss.action_interrupt_timer<=.25 and boss.position==point,"thunder stops ordinary foes but caps boss interruption and never pushes bosses")
 	expect(GameState.mana==986 and unit.skill_cooldowns.war_rhythm==11,"thunder preserves native mana and cooldown")
 	prove_behavior(unit,"thunder_shock")
+	clear_kernel(); unit=form_actor("war_drummer_thunder_drum"); foe=enemy(); GameState.mana=1000
+	expect(battle.try_auto_monster_skill(unit) and unit.skill_cooldowns.get("war_rhythm",0)==11,"thunder auto-casts against a foe without requiring an ally guard recipient")
+	clear_kernel(); unit=form_actor("war_drummer_marching_maestro"); ally=friend(); GameState.mana=1000
+	expect(native(unit,"war_rhythm"),"large-step rhythm starts")
+	advance(10)
+	expect(battle.promotions.contracts.basic_damage(ally,unit,100)==100 and battle.promotions.contracts.rhythms.is_empty(),"large simulation step neither delays fourth-beat expiry nor repeats its trigger")
 
 func check_lumi() -> void:
 	clear_kernel(); var unit:=form_actor("moon_tracker_full_moon_sniper"); var ordinary:=enemy("explorer",Vector2(5,0)); var boss:=enemy("official_hero_leon",Vector2(50,0)); GameState.mana=1000
 	expect(native(unit,"moon_mark") and boss.hp<10000 and ordinary.hp==10000,"sniper native initial hit selects boss over nearer ordinary enemy")
+	expect(battle.promotions.boss_threat(boss)==unit,"marked boss keeps its own skill/phase path ahead of ordinary taunted engagement")
 	expect(battle._combat_action_target(unit,game.enemy_units,unit.attack_range)==boss,"sniper actual basic evaluator keeps marked boss")
 	var boosted: Dictionary=battle._perform_standard_attack(unit,boss)
 	battle.promotions.contracts.sniper_marks.clear()
@@ -112,6 +131,9 @@ func check_lumi() -> void:
 	var selected: Node=battle._combat_action_target(ally,game.enemy_units,ally.attack_range)
 	expect(selected!=victims[3] and selected!=null,"allied actual basic evaluator prefers in-range star over closer unmarked foe")
 	expect(is_equal_approx(battle.spec_effects.damage_multiplier(ally,victims[0]),1.1),"constellation increases ally damage by ten percent")
+	game.monster_roster.moon_tracker.specialization_id="lumi_hunter"
+	unit.set_meta("specialization",DataRegistry.specialization("lumi_hunter").duplicate(true))
+	expect(is_equal_approx(battle.spec_effects.damage_multiplier(unit,victims[0]),1.15),"hunter fifteen and team ten percent marks use maximum rather than multiplying")
 	advance(6)
 	expect(battle.spec_effects.damage_multiplier(ally,victims[0])==1,"team mark expires without permanent cached stats")
 	prove_behavior(unit,"constellation_marks")
@@ -119,23 +141,41 @@ func check_lumi() -> void:
 func check_mimi() -> void:
 	clear_kernel(); var unit:=form_actor("mimic_porter_golden_vault"); var foe:=enemy("explorer",Vector2(300,0)); GameState.mana=1000
 	expect(native(unit,"false_treasure") and foe.threat_unit==unit and foe.threat_timer>=6,"golden vault lures real enemies beyond former 250px")
+	expect(battle.enemy_engagement_target(foe)==unit,"expanded lure changes the real enemy movement target even beyond old 260px threat query")
 	expect(foe.has_meta("spec_lured_until") and unit.damage_reduction==.2,"extended lure retains specialization ledger and self shield")
 	unit.activate_shield(4,.4)
 	expect(is_equal_approx(unit.damage_reduction,.4),"vault shield uses maximum instead of stacking")
+	unit.skill_cooldowns.clear(); GameState.mana=1000
+	expect(battle.try_auto_monster_skill(unit) and unit.skill_cooldowns.get("false_treasure",0)==10,"golden vault automatic decision uses its expanded 320px range")
 	prove_behavior(unit,"golden_vault_lure")
 	clear_kernel(); unit=form_actor("mimic_porter_surprise_box"); foe=enemy(); var boss:=enemy("official_hero_leon",Vector2(40,0)); GameState.mana=1000
+	var fixed_foe:=enemy("explorer",Vector2(20,0)); fixed_foe.set_meta("fixed",true)
 	expect(game._current_skill_mana_cost(DataRegistry.skill("false_treasure"),unit)==16,"native HUD mana quote reads adopted promotion cost")
-	expect(native(unit,"false_treasure") and foe.has_meta("promotion_swallowed_by") and not boss.has_meta("promotion_swallowed_by"),"surprise swallows only one frozen ordinary target and excludes boss")
+	expect(native(unit,"false_treasure") and foe.has_meta("promotion_swallowed_by") and not boss.has_meta("promotion_swallowed_by") and not fixed_foe.has_meta("promotion_swallowed_by"),"surprise swallows only one frozen ordinary target and excludes boss and nearer fixed enemy")
 	expect(GameState.mana==984 and unit.skill_cooldowns.false_treasure==14,"surprise charges mana16 cooldown14 once")
 	foe.hp-=50; var hp: int=foe.hp; var point: Vector2=foe.position
 	expect(foe.is_alive() and foe in game.enemy_units and not foe.is_targetable_by(unit),"swallowed enemy remains alive in victory roster but cannot be targeted")
 	expect(foe.receive_damage(100)==0 and foe.receive_magic_damage(100)==0 and foe.heal(100)==0 and foe.hp==hp,"swallow blocks real physical magical periodic damage and healing")
 	battle.update_enemy_path(foe); battle.try_attack(foe,game.monster_units); foe._physics_process(1)
 	expect(foe.position==point and foe.path_points.is_empty(),"swallowed enemy cannot move or attack")
+	var owner_hp: int=unit.hp
+	battle._resolve_projectile_damage(foe.get_instance_id(),unit.get_instance_id(),point,foe.unit_id,foe.display_name,100,false,"basic")
+	battle._resolve_projectile_damage(unit.get_instance_id(),foe.get_instance_id(),unit.position,unit.unit_id,unit.display_name,100,false,"basic")
+	expect(unit.hp==owner_hp and foe.hp==hp,"queued projectiles cannot hit from or into isolation")
+	boss.hp=0; fixed_foe.hp=0; var old_index: int=game.wave_manager.next_index
+	game.wave_manager.next_index=game.wave_manager.schedule.size()
+	battle.check_combat_end()
+	expect(battle.running,"isolated last living enemy prevents premature victory")
+	game.wave_manager.next_index=old_index; boss.hp=10000; fixed_foe.hp=10000
 	prove_behavior(unit,"surprise_swallowed")
-	unit.hp=0; advance(.1)
+	unit.hp=0; battle.on_unit_downed(unit)
 	expect(not foe.has_meta("promotion_swallowed_by") and foe.visible and battle.map.is_walkable(foe.position) and battle.promotions.contracts.swallows.is_empty(),"Mimi death expels once onto safe visible road with enemy count intact")
 	unit.hp=1000; foe.position=unit.position+Vector2(30,0); GameState.mana=1000
 	expect(native(unit,"false_treasure"),"surprise can start fresh isolation at next cooldown")
 	advance(2.5)
 	expect(not foe.has_meta("promotion_swallowed_by"),"ordinary expiry also expels after two point five seconds")
+	clear_kernel(); unit=form_actor("mimic_porter_surprise_box"); foe=enemy(); var other:=enemy("thief",Vector2(50,0)); GameState.mana=1000
+	game.selected_unit=unit
+	var intent: Dictionary=battle._prepare_selected_skill(battle.skill_slots_for(unit).find("false_treasure"))
+	foe.position+=Vector2(500,0)
+	expect(battle._commit_and_notify_skill(intent) and not other.has_meta("promotion_swallowed_by"),"missed frozen swallow never retries against a different lured enemy")

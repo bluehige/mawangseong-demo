@@ -268,7 +268,7 @@ func spawn_enemy(enemy_id: String, wave_entry: Dictionary = {}) -> void:
 	goal_events.append({"time":root.combat_time,"id":enemy_id,"goal":unit.goal_room,"spawn_cell":str(map.cell(unit.position)),"throne_door":unit.get_meta("throne_door","")})
 
 func goal_point(unit: Node) -> Vector2:
-	return map.target_point(unit.goal_room,unit.position,str(unit.get_meta("throne_door","")) if unit.goal_room=="throne" else "")
+	return promotions.contracts.goal_point(unit,map.target_point(unit.goal_room,unit.position,str(unit.get_meta("throne_door","")) if unit.goal_room=="throne" else ""))
 
 func route_path(unit: Node, desired: Vector2) -> Array:
 	# D has two legal final crossings to one throne. Retain the seeded entrance
@@ -396,7 +396,7 @@ func enemy_engagement_target(enemy: Node) -> Node:
 	# Physical interception wins over objectives, waypoints and distant taunts.
 	var blocker := TargetingService.nearest(enemy,root.monster_units,INTERCEPT_RADIUS)
 	if blocker!=null: return blocker
-	var forced: Node=enemy.forced_attack_target(root.monster_units,260)
+	var forced: Node=enemy.forced_attack_target(root.monster_units,promotions.contracts.lure_reach(enemy))
 	if forced!=null and forced.is_targetable_by(enemy): return forced
 	var priority: Node=promotions.boss_threat(enemy)
 	if priority!=null: return priority
@@ -418,6 +418,7 @@ func block_enemy_step(enemy: Node, previous: Vector2) -> void:
 	var blocker: Node
 	for defender in root.monster_units:
 		if not defender.is_alive() or not defender.is_targetable_by(enemy): continue
+		if promotions.contracts.flying(enemy) and promotions.branch(defender)=="wall_colossus" and promotions.contracts.immobilized(defender): continue
 		var offset: Vector2=previous-defender.position
 		var c := offset.length_squared()-BODY_BLOCK_RADIUS*BODY_BLOCK_RADIUS
 		var t := 0.0
@@ -503,7 +504,7 @@ func _hold_attack_position(unit: Node, target: Node) -> bool:
 	return true
 
 func try_attack(attacker: Node, opponents: Array) -> void:
-	if promotions.contracts.swallowed(attacker): return
+	if promotions.contracts.swallowed(attacker) or promotions.contracts.rolling(attacker): return
 	if promotions.charging_stealth(attacker): return
 	if attacker.combat_feel!=null and attacker.combat_feel.locked(): return
 	if attacker.faction==Constants.FACTION_ENEMY and enemy_engagement_target(attacker)==null: return
@@ -1167,6 +1168,10 @@ func settle_result(win: bool, reason: String) -> void:
 	AchievementService.record("battle_finished",{"win":win,"slots_full":bool(achievement_state.get("full_house",false)),"food_shortage":int(GameState.food_state.get("last",{}).get("shortfall",0))})
 	Ach.settlement(root)
 
+func _auto_skill_condition(unit: Node,id: String) -> bool:
+	var condition: Variant=promotions.contracts.auto_condition(unit,id)
+	return bool(condition) if condition!=null else super._auto_skill_condition(unit,id)
+
 func try_auto_monster_skill(unit: Node) -> bool:
 	if DataRegistry.monster(unit.unit_id).get("instance_id","").begins_with("mon_v130r_"):
 		if root.combat_time<float(unit.get_meta("new_auto_next",0)): return false
@@ -1178,7 +1183,7 @@ func try_auto_monster_skill(unit: Node) -> bool:
 	return super.try_auto_monster_skill(unit)
 
 func _perform_standard_attack(attacker: Node, target: Node, fighting_retreat: bool = false, contact_callback: Callable = Callable()) -> Dictionary:
-	if promotions.contracts.swallowed(attacker): return {"applied":false}
+	if promotions.contracts.swallowed(attacker) or promotions.contracts.rolling(attacker): return {"applied":false}
 	var duelist: Node=promotions.duel_target(attacker)
 	if duelist!=null and target!=duelist: return {"applied":false}
 	var stealth_attack: bool = attacker.unit_id=="under_bed_shadow" and attacker.stealthed()
@@ -1203,7 +1208,7 @@ func _defer_standard_melee_contact(attacker: Node, target: Node, damage: int, im
 	return true
 
 func _finish_feel_contact(attacker: Node, target: Node, damage: int, impact: Dictionary, callback: Callable) -> void:
-	if promotions.contracts.swallowed(attacker): return
+	if promotions.contracts.swallowed(attacker) or promotions.contracts.rolling(attacker): return
 	if not running or not is_instance_valid(attacker) or not is_instance_valid(target) or not attacker.is_alive() or not target.is_alive() or not target.is_targetable_by(attacker):
 		impact["applied"] = false
 		if callback.is_valid(): callback.call(impact)
@@ -1214,6 +1219,7 @@ func _finish_feel_contact(attacker: Node, target: Node, damage: int, impact: Dic
 	duos.hit(attacker,target,true)
 
 func on_unit_downed(unit: Node) -> void:
+	promotions.contracts.on_downed(unit)
 	if combat_feel_enabled and combat_effects!=null: combat_effects.down(unit)
 	if skill_presentation!=null: skill_presentation.last_enemy(unit)
 	monster_skills.on_downed(unit)

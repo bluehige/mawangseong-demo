@@ -25,7 +25,7 @@ func run() -> void:
 	game.combat_scene=old_controller
 	if "--kernel-only" in OS.get_cmdline_user_args():
 		await release()
-		write_json("res://tmp/v140_stage1/stage45a_kernel.json",{"checks":checks,"failures":failures,"forms":observed})
+		write_json("res://tmp/v140_stage1/"+suite_name().to_lower().trim_prefix("v140_")+"_kernel.json",{"checks":checks,"failures":failures,"forms":observed})
 		print(suite_name()+"_KERNEL checks=",checks," failures=",failures)
 		get_tree().quit(0 if failures.is_empty() else 1); return
 	await release(); await spawn()
@@ -34,7 +34,7 @@ func run() -> void:
 	await check_save_compatibility()
 	await release()
 	proof["checks"]=checks; proof["failures"]=failures
-	write_json("res://tmp/v140_stage1/stage45a_checks.json",proof)
+	write_json("res://tmp/v140_stage1/"+suite_name().to_lower().trim_prefix("v140_")+"_checks.json",proof)
 	print(suite_name()+" checks=",checks," failures=",failures)
 	get_tree().quit(0 if failures.is_empty() else 1)
 

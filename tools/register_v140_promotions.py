@@ -48,7 +48,7 @@ def main():
         rule = {k:spec[k] for k in keys if k in spec}
         rule['unlock_from_join_day'] = True
         rule['behavior_id'] = spec['branch']
-        rule['behavior_status'] = 'pending_0189b' if spec['monster_id'] in contracts else 'pending_0189a'
+        rule['behavior_status'] = 'implemented_0189b' if spec['monster_id'] in contracts else 'implemented_0189a'
         if live.get(form, {}).get('behavior_status') in ('implemented_0189a','implemented_0189b'):
             rule['behavior_status'] = live[form]['behavior_status']
         rule['ai_behavior'] = 'default'

@@ -384,6 +384,9 @@ func duel_target(unit: Node) -> Node:
 func boss_threat(unit: Node) -> Node:
 	for state in duels:
 		if valid_duel(state) and state.victim==unit and not ordinary(unit): return state.owner
+	# Native mark/lure taunts remain intact, while the boss still runs its own
+	# skill/phase path before ordinary engagement, exactly like a soft duel.
+	if battle.monster_skills.is_boss(unit) and is_instance_valid(unit.threat_unit) and unit.threat_timer>0 and branch(unit.threat_unit) in ["full_moon_sniper","golden_vault","surprise_box"]: return unit.threat_unit
 	return null
 
 func movement(unit: Node) -> bool:
