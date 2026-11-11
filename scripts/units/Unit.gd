@@ -231,6 +231,7 @@ var sprite_path: String = ""
 var visual_body: Node2D
 var sprite: AnimatedSprite2D
 var name_label: Label
+var bond_combat: RefCounted
 var combat_visual_profile: Dictionary = {}
 static var _animation_frames_cache: Dictionary = {}
 static var _sheet_chroma_shader: Shader = null
@@ -269,6 +270,9 @@ func setup(source_id: String, stats: Dictionary, unit_faction: String, room_id: 
 	name_label.text = display_name
 	_update_label_color()
 	_configure_growth_marker(int(stats.get("growth_level",1)))
+	if bond_combat!=null and is_instance_valid(bond_combat.badge): bond_combat.badge.queue_free()
+	bond_combat = preload("res://scripts/systems/monsters/BondCombat.gd").new()
+	bond_combat.setup(self,int(stats.get("bond_effect_rank",0)) if faction=="monster" else 0)
 	_sync_combat_label_visibility()
 	set_tactical_state(Constants.UNIT_STATE_IDLE, "대기")
 	_play_animation("idle_down")
@@ -621,6 +625,7 @@ func receive_damage(amount: int) -> int:
 			hp_changed.emit(self)
 			queue_redraw()
 			return 0
+	if bond_combat!=null: final_amount = bond_combat.incoming(self,final_amount)
 	if hp-final_amount<=0:
 		var game_root=_game_root()
 		if game_root!=null and game_root.combat_scene.royal_support.prevent_fatal(self,final_amount):final_amount=maxi(0,hp-1)

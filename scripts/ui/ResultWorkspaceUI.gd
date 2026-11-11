@@ -136,6 +136,9 @@ func _row_details(row: Dictionary) -> String:
 		var value := int(row.get(pair[0],0)) if pair[0] in ["damage_absorbed","facility_value"] else int(support.get(pair[0],0))
 		lines.append(pair[1] % value)
 	lines.append(root.support_mastery.summary(str(row.get("monster_id",""))))
+	var bond_service = preload("res://scripts/systems/monsters/MonsterBond.gd")
+	for key in row.get("bond_effects",{}):
+		if int(row.bond_effects[key])>0: lines.append(bond_service.text(key)+" "+str(int(row.bond_effects[key])))
 	return "\n".join(lines)
 
 func _preparation(id: String) -> String:
@@ -216,6 +219,8 @@ func _bond_cards(parent: Control) -> void:
 		var body: VBoxContainer = root.management_scene.monster_ui.card(parent,"ResultBondCard_"+id,16)
 		body.get_parent().set_meta("bond_card",row.duplicate(true))
 		kit_line(body,service.text("change") % [root._monster_companion_name(id),int(row.get("bond_gain",0)),int(row.get("bond_before",0)),int(row.get("bond_after",0))],"ResultBondChange_"+id,GOLD)
+		for key in row.get("bond_effects",{}):
+			if int(row.bond_effects[key])>0: kit_line(body,service.text(key)+" "+str(int(row.bond_effects[key])),"ResultBondEffect_"+id+"_"+key)
 		if int(row.get("bond_before",0))/25 < int(row.get("bond_after",0))/25:
 			kit_line(body,service.text("rank") % [service.rank_name(int(row.bond_before)),service.rank_name(int(row.bond_after))],"ResultBondRank_"+id)
 		var memory_id := str(row.get("unlocked_memory_id",""))

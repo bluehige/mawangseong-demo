@@ -194,6 +194,7 @@ func _care(parent: Control, id: String) -> void:
 	var used: int = int(root.bond_care_state.get("used",0)) if int(root.bond_care_state.get("day",0))==GameState.day else 0
 	kit_line(parent,service.text("care_limit") % [used,int(service.catalog.care.daily_limit)],"CareLimit",GOLD)
 	kit_line(parent,service.text("care_hint"),"CareHint",MUTED)
+	kit_line(parent,service.text("effects_hint"),"BondEffectsHint",MUTED)
 	for action in service.catalog.care.actions:
 		var button := kit_button(parent,service.text(str(action)),Rect2(),_care_action.bind(id,str(action)),"Care_"+str(action))
 		button.disabled = used>=int(service.catalog.care.daily_limit) or root.result_trait_return or (action=="snack" and GameState.food<int(service.catalog.care.actions.snack.food))

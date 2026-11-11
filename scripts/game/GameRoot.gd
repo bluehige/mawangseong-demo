@@ -12990,6 +12990,7 @@ func _scaled_monster_stats(monster_id: String, preview_level: int = -1) -> Dicti
 func _monster_combat_stats(monster_id: String) -> Dictionary:
 	# Both spatial adapters use the same ordered growth/cycle/crown layers.
 	var stats := _scaled_monster_stats(monster_id)
+	stats["bond_effect_rank"] = _monster_bond_rank(int(monster_roster.get(monster_id,{}).get("bond",0)))
 	if monster_id=="curse_doll" and _monster_available_for_defense("spider_tailor") and _monster_deployed_for_defense("spider_tailor"):
 		stats.max_hp = roundi(float(stats.max_hp)*1.1)
 	if GameState.is_hungry(monster_id):
@@ -13698,6 +13699,7 @@ func _apply_battle_activity_exp() -> void:
 
 func _capture_battle_growth_start() -> void:
 	set_meta("result_level_cards_expanded",false)
+	set_meta("result_bond_cards_expanded",false)
 	support_mastery.begin_battle()
 	battle_growth_start.clear()
 	battle_resource_start = {
@@ -13871,6 +13873,7 @@ func _finalize_battle_growth(win: bool = false) -> Array:
 			"bond_gain": bond_after - bond_before,
 			"bond_rank": rank_after,
 			"unlocked_memory_id": unlocked_memory_id,
+			"bond_effects": {"bond_barrier_absorbed":int(contribution.get("bond_barrier_absorbed",0)),"bond_first_guard":int(contribution.get("bond_first_guard",0)),"bond_endure":int(contribution.get("bond_endure",0)),"bond_rally_healing":int(contribution.get("bond_rally_healing",0))},
 			"support_contribution": growth_feedback.snapshot(str(monster_id))
 		})
 	last_growth_summary = summary

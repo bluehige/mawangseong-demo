@@ -158,6 +158,36 @@
       "ko": "대화",
       "en": "Talk",
       "ja": "話す"
+    },
+    "bond_barrier_absorbed": {
+      "ko": "유대 방패",
+      "en": "Bond shield",
+      "ja": "絆の盾"
+    },
+    "bond_first_guard": {
+      "ko": "첫 일격 경감",
+      "en": "First-hit guard",
+      "ja": "初撃軽減"
+    },
+    "bond_endure": {
+      "ko": "식구의 버팀",
+      "en": "Family resolve",
+      "ja": "家族の踏ん張り"
+    },
+    "bond_rally_healing": {
+      "ko": "함께 회복",
+      "en": "Together again",
+      "ja": "共に回復"
+    },
+    "endure_line": {
+      "ko": "식구를 두고 쓰러질 수는 없지.",
+      "en": "I will stand for my family.",
+      "ja": "家族を残して倒れられない。"
+    },
+    "effects_hint": {
+      "ko": "유대 효과 · 신뢰: 시작 보호막 2% / 동료: 첫 타격 5% 경감 / 식구: 체력 30% 이하 치명상 1회 버팀 / 운명 공동체: 위기 회복 3% 1회",
+      "en": "Bond effects · Trust: 2% shield / Companions: first hit −5% / Family: endure one fatal hit below 30% HP / Shared destiny: one 3% crisis heal",
+      "ja": "絆効果 · 信頼: 開始時2%の盾 / 仲間: 初撃5%軽減 / 家族: HP30%以下で致命傷を1回耐える / 運命共同体: 危機に3%回復を1回"
     }
   },
   "personalities": {
@@ -300,6 +330,28 @@
         "food": 0,
         "trigger": "deployed"
       }
+    }
+  },
+  "effects": {
+    "1": {
+      "barrier_ratio": 0.02
+    },
+    "2": {
+      "barrier_ratio": 0.02,
+      "first_hit_reduction": 0.05
+    },
+    "3": {
+      "barrier_ratio": 0.02,
+      "first_hit_reduction": 0.05,
+      "low_hp_threshold": 0.3,
+      "endure": true
+    },
+    "4": {
+      "barrier_ratio": 0.02,
+      "first_hit_reduction": 0.05,
+      "low_hp_threshold": 0.3,
+      "endure": true,
+      "rally_heal_ratio": 0.03
     }
   }
 }
