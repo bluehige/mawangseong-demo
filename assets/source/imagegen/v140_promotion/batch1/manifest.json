@@ -591,7 +591,10 @@
       "generation_start_count": 305,
       "generation_limit": 150,
       "finish_current_species_after_minutes": 330,
-      "reason": "Resume after process exit -4; preserve successful source assets"
+      "reason": "Resume after process exit -4; preserve successful source assets",
+      "finished_utc": "2026-11-11T03:46:13.711792+00:00",
+      "generation_count": 72,
+      "status": "success"
     }
   ]
 }

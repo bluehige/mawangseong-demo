@@ -1,0 +1,133 @@
+{
+  "task": "0183h / 0183g batch1",
+  "status": "PASS",
+  "generated_at": "2026-11-11T03:46:13.711792+00:00",
+  "generation_count": 377,
+  "additional_0183h": 72,
+  "earlier_interrupted_without_output": 2,
+  "conservative_count_including_unreturned": 379,
+  "rejected_candidates": 57,
+  "first_row_candidates": 240,
+  "first_row_failures": 42,
+  "first_row_failure_rate": 0.175,
+  "selected_native_alpha": 320,
+  "selected_rows": 240,
+  "selected_frames": 1120,
+  "bibles": 20,
+  "sheets": 40,
+  "portraits": 60,
+  "max_abs_foot_delta": 2.0,
+  "edge_pixels": 0,
+  "fringe_noise_pixels": 0,
+  "max_palette_distance": 58.917997867536116,
+  "idle_move_metrics": {
+    "max_area_spread": 0.08731761209950856,
+    "max_area_cv": 0.037813810033238374,
+    "max_mean_rgb_distance": 6.753098572288727,
+    "max_equipment_centroid_px": 12.815166539867406
+  },
+  "all_action_metrics": {
+    "max_area_spread": 0.4516269800864038,
+    "max_area_cv": 0.16801431761450092,
+    "max_mean_rgb_distance": 52.130846156447966,
+    "max_equipment_centroid_px": 56.056190500339625
+  },
+  "native_alpha_rejected": [
+    {
+      "asset": "river_frog_monsoon_singer",
+      "kind": "row",
+      "direction": "NE",
+      "slot": "skill",
+      "attempt": 1,
+      "alpha_min": 157,
+      "alpha_max": 253
+    },
+    {
+      "asset": "river_frog_pond_king",
+      "kind": "row",
+      "direction": "SE",
+      "slot": "move",
+      "attempt": 1,
+      "alpha_min": 104,
+      "alpha_max": 253
+    },
+    {
+      "asset": "under_bed_shadow_shadow_assassin",
+      "kind": "row",
+      "direction": "SE",
+      "slot": "idle",
+      "attempt": 2,
+      "alpha_min": 2,
+      "alpha_max": 253
+    },
+    {
+      "asset": "candle_wisp_chandelier",
+      "kind": "row",
+      "direction": "NE",
+      "slot": "idle",
+      "attempt": 1,
+      "alpha_min": 165,
+      "alpha_max": 252
+    },
+    {
+      "asset": "mole_digger_drill_foreman",
+      "kind": "bible",
+      "direction": "SE",
+      "slot": "idle",
+      "attempt": 1,
+      "alpha_min": 79,
+      "alpha_max": 252
+    },
+    {
+      "asset": "hollow_armor_throne_paladin",
+      "kind": "row",
+      "direction": "NE",
+      "slot": "hit",
+      "attempt": 1,
+      "alpha_min": 1,
+      "alpha_max": 255
+    }
+  ],
+  "comparison_count": 25,
+  "comparison_sha256": {
+    "kobold_scout-concept-vs-idle.png": "9f7b707950633f4a90bfbca5fb44d2e268f3965160cce7224473589c359a7ca7",
+    "kobold_scout-SE-animations.png": "5c34ffc7eb25d1c25a3ca597ec6f4a1aa014f28d473aa906472e765914e26c58",
+    "rat_union-concept-vs-idle.png": "e7eda9b62bcffb524a43d2f5b1c7136a0aee9c85b5902b9710973026478392a7",
+    "rat_union-SE-animations.png": "ca4661b3c6d55302d3aa1376256a816d63327fc236c947974957c42a0921e2a7",
+    "crumpled_map-concept-vs-idle.png": "e89fa4284144a122743274a4f48d95fa7cb943dc5e1944c4e43a7a354edce4a0",
+    "crumpled_map-SE-animations.png": "f4a5fdb61a2d868101057d3c3a91763548385610ccbec4595d207879fb01a04f",
+    "river_frog-concept-vs-idle.png": "11c59833fb8e2bbbca9bb28cafea2917d279e5168cb500bd6176f3320a1070f3",
+    "river_frog-SE-animations.png": "b3f1a228808c328c62a7c6f01d7328d802018478e43654f800efb6be459001eb",
+    "glue_snail-concept-vs-idle.png": "2e62bfef08fb50c22885b185c012f4be9a9fc7bfd761f4264f990765c5168c13",
+    "glue_snail-SE-animations.png": "9e3939e5c65da759819bcd87acbe696162d0a750bbd7f483080e06bbd1c73f30",
+    "under_bed_shadow-concept-vs-idle.png": "7fddae316d57cd715ad83d96726abb5e973c8052b40e8de57677dfcc23901200",
+    "under_bed_shadow-SE-animations.png": "c650976c13b97dfe4783c170f08e05e4eaeb900e981e57242ed40f4e0dfda738",
+    "candle_wisp-concept-vs-idle.png": "dcbdd82545149a17f7be6ce19544d5e05f909bff274cd900c9f0baff4cdf6b01",
+    "candle_wisp-SE-animations.png": "51272f42f03000d7e4dcf34670002a2feea18063406066b827be9d881ec91775",
+    "curse_doll-concept-vs-idle.png": "39ed2f38bb4caf2f833f0c73d8efed188af71a84762f5fda485cad223496bac4",
+    "curse_doll-SE-animations.png": "4b132c9577d634c8034a6abe4c234ce8bfecad5e2e6771f0483a04bc33ea8a63",
+    "mole_digger-concept-vs-idle.png": "96f50b2483763d3bd5eeb5e914e984efb183782932d7d6fa77cdf3bb4dad61d7",
+    "mole_digger-SE-animations.png": "e304ad9de00dc5a6cc29bf49299148b7a30529f310354cd7b4f209b53cb77e1c",
+    "hollow_armor-concept-vs-idle.png": "6be817978fd2895949f07b51ecde62bf750431be457ff872c2e136cef4423426",
+    "hollow_armor-SE-animations.png": "7f1dd4cf72b38452b57c883c88ac53aaaa26526f7331b7b9741fddf912de9103",
+    "overview-1.png": "1a80941f7031751e401681199f6d2d62398f2408827e2f7ccf6a569353640ad1",
+    "overview-2.png": "c35739ae26062f23330961dd53f1b6f1f7b1e956fe96893dbd5bbc50205b7298",
+    "portraits-1.png": "f06940c52cb4c31de8ebe22ddbcd2e45230a011eaab0b619c98639063e12c778",
+    "portraits-2.png": "47d1e5fc4e027dade270ef62b90340c558e3d85736c13953517c203dc89f3d0e",
+    "portraits-3.png": "5d2186b9a9acac3cc14473b79dfcadbcb84a9fcf407d93849d3817a0386e1589"
+  },
+  "related_tests": "15 PASS",
+  "syntax_check": "PASS",
+  "old_png_modified": 0,
+  "godot": "NOT_RUN",
+  "runtime_connection": false,
+  "full_review": "NOT_REQUESTED",
+  "final_visual_review": {
+    "overview-1.png": "1a80941f7031751e401681199f6d2d62398f2408827e2f7ccf6a569353640ad1",
+    "overview-2.png": "c35739ae26062f23330961dd53f1b6f1f7b1e956fe96893dbd5bbc50205b7298",
+    "portraits-1.png": "f06940c52cb4c31de8ebe22ddbcd2e45230a011eaab0b619c98639063e12c778",
+    "portraits-2.png": "47d1e5fc4e027dade270ef62b90340c558e3d85736c13953517c203dc89f3d0e",
+    "portraits-3.png": "5d2186b9a9acac3cc14473b79dfcadbcb84a9fcf407d93849d3817a0386e1589"
+  },
+  "final_visual_note": "Viewed final five boards at <=960px; bold branch silhouettes, names, portrait framing and native empty-armor identity retained. All row-stage source hashes reviewed separately; small ornaments and nonhuman expressions have limited variation."
+}
