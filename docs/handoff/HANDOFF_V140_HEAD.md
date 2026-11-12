@@ -34,7 +34,7 @@
 | 승급 설계서(32형태, 외형 기준) | `worktrees\v140-art\docs\design\v140\V140_PROMOTION_DESIGN.md`, 초안 `data\v140\*.draft.json` |
 | 승급 그림 원본 | `worktrees\v140-art\assets\source\imagegen\v140_promotion\` |
 | 사용자에게 보여 준 비교 화면 | `worktrees\v140-art\tmp\v140_promotion\` — `all32-overview-1·2.png`(채택된 32형태) |
-| GUI 확인 실행기 | `v140_화면확인_새게임.bat`·`v140_화면확인_DAY12.bat`·`v140_화면확인_2회차DAY16.bat`(이 폴더 바로 아래). 별도 프로필 `gui_check_v140\profiles\<이름>`로 `APPDATA`를 바꿔 `worktrees\v140`을 연다(사용자 실제 저장 안 건드림). Godot 경로 `D:\Godot_v4.6.3-stable_win64.exe\Godot_v4.6.3-stable_win64.exe` 고정. 이어하기로 시작 |
+| GUI 확인 실행기 | `v140_화면확인_새게임.bat`·`v140_화면확인_DAY12.bat`·`v140_화면확인_2회차DAY16.bat`(이 폴더 바로 아래). 별도 프로필 `tmp\gui_check_v140\profiles\<이름>`로 `APPDATA`를 바꿔 `worktrees\v140`을 연다(사용자 실제 저장 안 건드림). Godot 경로 `D:\Godot_v4.6.3-stable_win64.exe\Godot_v4.6.3-stable_win64.exe` 고정. 이어하기로 시작 |
 | 작업 큐 | `C:\Users\blueh\Desktop\진행중인프로젝트\_orchestra` (사용법은 그 폴더 `README.md`) |
 | 1.3.3 (이전 버전) | `worktrees\v131-android` (`codex/v133`). 미커밋 5개는 우리 것이 아니니 건드리지 말 것 |
 
@@ -61,7 +61,8 @@
 | 0188 | 코드 4단계 건물 C1~C8 | **완료**(`d2b08e79`). 693검사, 헤드가 0189a 커밋 위에서 재실행 PASS. 시작 맵 건설 3채 추가 가능, 강화 시 효과 상승, 연계 3종, 함정 가격, 무료 건물 환급 구멍 막음. 시설만의 영향: 보통 DAY1~3 EXP +9%, 왕좌 HP 같음 |
 | 0189a | 4.5단계 앞 절반: `codex/v140-art` 로컬 병합, 32형태 그림 160개·데이터·승급 연출 연결, 팀 승급 제한(DAY12 2→16 4→20 6→24 무제한), 1회차 11종 22형태 행동 | **완료**(`2f45a621`). 헤드가 별도 작업트리 `worktrees\verify-v140`(분리 HEAD)에서 재실행: Stage45A 805·4 693·3 1,387·2B 1,208·2A 325·1 556 전부 PASS. 그림 누락 0, 초상 32장 직접 확인. 계약 10형태는 선택·연출·능력치까지만 연결 |
 | 0189b | 4.5단계 뒤 절반: 계약 5종 10형태 행동(모리·돌콩·두둠·루미·미미), 32형태 전체 점검, DAY12~20 비교 | **완료**(`b46af8b8`). 헤드가 `worktrees\verify-v140`에서 재실행: 45B 938·45A 805·4 693·3 1,387·2B 1,208·2A 325·1 556 전부 PASS. 32형태 모두 실제 행동 기록 확인. 보통 DAY12/16/20 6전 6승, 승급 ON/OFF 왕좌 HP 차이 0. **DAY12 전투 시간이 1.3.3 기록 111초→현재 345초**(승급 OFF도 같음) — 5단계에서 원인 분리 |
-| 0189c | 사용자 GUI 확인용 시작 저장 2개(제품 변경·커밋 없음) | **완료**. `gui_check_v140\profiles\day12_run1`(1회차 DAY12, 찍찍단·꼬깃·퐁당·느릿 Lv5, 한도 2), `run2_day16`(2회차 DAY16, 계약 5종 Lv5, 한도 4). 게임 저장 검사 valid |
+| 0189c | 사용자 GUI 확인용 시작 저장 2개(제품 변경·커밋 없음) | **완료**. `tmp\gui_check_v140\profiles\day12_run1`(1회차 DAY12, 찍찍단·꼬깃·퐁당·느릿 Lv5, 한도 2), `run2_day16`(2회차 DAY16, 계약 5종 Lv5, 한도 4). 게임 저장 검사 valid |
+| 대본 윤문 | 1.4.0 런타임 전 대사(3,715항목 × 한·영·중 11,145문장, 70개 데이터 파일) 자연화·메인스토리 말투 통일·신규 1.4.0 4파일 `zh_CN` 추가·UI 오버플로 0 | **완료**(`435ea257`). 정적 검사(V130R 몬스터 2,652·스토리 73,027), Godot `V122StoryDialogueSchemaTest` 19,629·`DialogueFullFlow` 19,469·`V140Stage3Test` 1,387·실렌더링 오버플로(`1280x720`·`1920x1080` 각 298,020검사) 전부 `failures=[]` PASS |
 
 사용자가 2026-11-11 06:45 "핸드오프 확인하고 작업 진행해, 최종 목표는 마왕성 완성"으로 재개를 지시했다. 그림과 코드를 병렬로 돌린다(작업트리가 다르다).
 
@@ -115,6 +116,8 @@
 
 
 ## 7. 작업 폴더를 옮겼다면 (2026-11-12 사용자 예고)
+
+**2026-11-12 폴더 정리 완료(위치는 그대로).** 마왕성 관련 파일을 이 폴더 안으로 모으고 규칙을 `README.md`에 적었다. 이 폴더는 이제 자체 git 저장소(규칙·인계 문서·실행기만 기록)다. 옛 작업트리 5개(stove-130·v131·v131-art·v131-text·main-merge)는 지웠다. 미커밋분은 `archive/wip/<이름>-20261112` 브랜치에 있다. 남은 작업트리는 v131-android·v140·v140-art. 로컬 `main`(`9201b526`)은 브랜치로 남아 있다. 화면 확인 프로필은 `tmp\gui_check_v140`으로 옮겼다. 아래 절차는 폴더째 다른 곳으로 옮길 때만 쓴다.
 
 옮기기 전 상태: 실행 중 작업 0, `codex/v140`(`b46af8b8` + 이 문서 사본 커밋)·`codex/v140-art`(`d481eafc`) 깨끗함. 임시 `verify-v140`은 지움. 다른 작업트리의 미커밋 파일(v131·v131-android·v131-art·v131-text·mawangseong)은 이번 작업 것이 아니라 그대로 둠.
 1. git 작업트리는 서로 절대 경로로 묶여 있다. `마왕성` 폴더째 옮긴 뒤 새 위치에서 `git -C mawangseong worktree repair` 다음 `git -C mawangseong worktree list`로 9개(main-merge·stove-130·v131·v131-android·v131-art·v131-text·v140·v140-art + 본 저장소) 경로가 새 위치인지 본다. 안 고쳐진 것은 `git -C mawangseong worktree repair <새 경로>`를 하나씩.
