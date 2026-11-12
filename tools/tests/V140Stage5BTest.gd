@@ -9,6 +9,7 @@ func run() -> void:
 		for nest in [false,true]: await check_preparation(difficulty,nest)
 	await begin_kernel()
 	check_redirect_recovery()
+	check_seal_parent()
 	game.combat_scene=old_controller
 	await release()
 	DirAccess.make_dir_recursive_absolute("res://tmp/v140_stage5/checks")
@@ -78,3 +79,27 @@ func check_redirect_recovery() -> void:
 	clear_kernel(); guide=friend("crumpled_map")
 	var boss:=enemy("leon")
 	expect(not cast(guide,"wrong_way") and not boss.has_meta("v130r_original_goal"),"boss still cannot be redirected")
+
+func check_seal_parent() -> void:
+	var saved_screen: String=game.current_screen
+	var saved_profile: Dictionary=game.campaign_profile.duplicate(true)
+	var saved_envelope: Dictionary=game.campaign_save_v5_envelope.duplicate(true)
+	var seals: Array=[{"difficulty":"hard","cycle":1}]
+	game.campaign_profile.difficulty_seals=seals
+	game.campaign_save_v5_envelope={"profile":{"difficulty_seals":seals}}
+	for screen in ["ending","title"]:
+		game.current_screen=screen
+		game._show_difficulty_seal()
+		var badge: Label=game.ui_layer.find_child("DifficultyClearSeal",true,false)
+		expect(badge!=null and badge.get_parent()==game.ui_layer,"actual CanvasLayer accepts hard seal on "+screen)
+		if badge!=null:
+			expect(badge.text==preload("res://scripts/ui/DifficultyFeaturesUI.gd").caption("hard_seal"),"actual localized seal label "+screen)
+			badge.free()
+	Difficulty.catalog.features.clear_seal=false
+	game._show_difficulty_seal()
+	expect(game.ui_layer.find_child("DifficultyClearSeal",true,false)==null,"disabled seal does not create a label")
+	Difficulty.catalog.features.clear_seal=true
+	game.campaign_profile.difficulty_seals=[]; game.campaign_save_v5_envelope={"profile":{}}
+	game._show_difficulty_seal()
+	expect(game.ui_layer.find_child("DifficultyClearSeal",true,false)==null,"old profile without seal does not create a label")
+	game.current_screen=saved_screen; game.campaign_profile=saved_profile; game.campaign_save_v5_envelope=saved_envelope

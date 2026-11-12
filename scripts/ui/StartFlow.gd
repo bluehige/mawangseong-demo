@@ -333,7 +333,7 @@ func build_reset_confirmation() -> void:
 	button(box,text("overwrite_yes"),Rect2(48,305,430,76),Callable(root,"_onboarding_start_new_game").bind(selected_difficulty),"TitleResetConfirmButton")
 	button(box,text("cancel"),Rect2(510,305,322,76),Callable(root,"_cancel_title_reset_confirmation"),"TitleResetCancelButton").grab_focus()
 
-func label(parent: Control, content: String, rect: Rect2, font_size: int, id: String) -> Label:
+func label(parent: Node, content: String, rect: Rect2, font_size: int, id: String) -> Label:
 	var result := Label.new()
 	result.name = id; result.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	result.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; result.mouse_filter = Control.MOUSE_FILTER_IGNORE
