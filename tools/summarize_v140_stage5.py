@@ -1,6 +1,8 @@
 """Same 0182 metric definitions, with a separate hard three-retry view."""
 import argparse
 import json
+import hashlib
+import subprocess
 from pathlib import Path
 from statistics import mean
 
@@ -11,6 +13,35 @@ SEEDS=[130401,130402,130403]
 
 def read(path): return json.loads(Path(path).read_text(encoding='utf-8'))
 def average(values): return mean(values) if values else None
+
+def verify_label_parent_widening(before, after):
+    """Accept only a type annotation widening; never a function body change."""
+    old=b'func label(parent: Control, content: String'
+    new=b'func label(parent: Node, content: String'
+    assert before.count(old)==1 and after==before.replace(old,new,1), 'Not a label-parent-only correction'
+    return hashlib.sha256(before).hexdigest(),hashlib.sha256(after).hexdigest()
+
+def input_equivalence(folder):
+    path=folder/'input_equivalence.json'
+    if not path.exists(): return None
+    proof=read(path)
+    assert proof['kind']=='label_parent_widening'
+    target='scripts/ui/StartFlow.gd'
+    before=subprocess.check_output(['git','show',proof['before_commit']+':'+target],cwd=ROOT)
+    after=subprocess.check_output(['git','show',proof['after_commit']+':'+target],cwd=ROOT)
+    old,new=verify_label_parent_widening(before,after)
+    assert proof['before_sha256']==old and proof['after_sha256']==new
+    assert set(proof['old_labels'])=={folder.name+'/easy_130401',folder.name+'/normal_130401'}
+    return dict(proof,path=target)
+
+def comparable_inputs(item, inputs, proof):
+    if proof is None: return inputs
+    result=inputs.copy(); value=result[proof['path']]
+    expected=proof['before_sha256'] if item['label'] in proof['old_labels'] else proof['after_sha256']
+    assert value==expected, 'Unexpected UI source version'
+    if item['label'] in proof['old_labels']: assert item['difficulty'] in ['easy','normal']
+    result[proof['path']]=proof['after_sha256']
+    return result
 
 def attempts(row):
     if row.get('preparation_only'): return []
@@ -109,14 +140,16 @@ def judge(levels,pairs,daily):
 
 def summarize(label):
     folder=OUT/label
+    equivalence=input_equivalence(folder)
     suite=read(folder/'suite.json')
     assert len(suite)==9 and {(r['difficulty'],r['seed']) for r in suite}=={(d,s) for d in LEVELS for s in SEEDS}
     cap1=[]; full=[]; audit=[]; frozen_inputs=None
     for item in suite:
         source=OUT/item['label']; raw=read(source/'days.json'); run=read(source/'run.json'); checks=read(source/'checks.json')
         assert run['exit_code']==0 and run['inputs_unchanged'] and not run['owned_after'] and not run['stderr'] and not checks['failures']
-        if frozen_inputs is None: frozen_inputs=run['inputs']
-        assert run['inputs']==frozen_inputs, 'All nine campaigns must use the same code and data'
+        inputs=comparable_inputs(item,run['inputs'],equivalence)
+        if frozen_inputs is None: frozen_inputs=inputs
+        assert inputs==frozen_inputs, 'All nine campaigns must use the same code and data except a proven label-parent annotation widening'
         assert [r['day'] for r in raw]==list(range(1,raw[-1]['day']+1))
         assert all(not a.get('error') and not a.get('timeout') for r in raw for a in attempts(r))
         one=project(raw,1); extended=project(raw,3)
@@ -127,7 +160,7 @@ def summarize(label):
     capped={d:aggregate([r for r in cap1 if r[0]['difficulty']==d]) for d in LEVELS}
     pairs=adjacent(full)
     daily=hard_daily(full)
-    result=dict(levels=bylevel,baseline_rule_levels=capped,adjacent=pairs,hard_daily=daily,
+    result=dict(levels=bylevel,baseline_rule_levels=capped,adjacent=pairs,hard_daily=daily,input_equivalence=equivalence,
                 unmet=judge(bylevel,pairs,daily),runs=audit,
                 easy_minus_normal_level=(bylevel['easy']['checkpoints'][30]['mean_level']-bylevel['normal']['checkpoints'][30]['mean_level'])
                 if bylevel['easy']['checkpoints'][30]['mean_level'] is not None and bylevel['normal']['checkpoints'][30]['mean_level'] is not None else None)

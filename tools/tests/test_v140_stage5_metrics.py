@@ -2,13 +2,25 @@ import sys
 from pathlib import Path
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from summarize_v140_stage5 import project,aggregate,adjacent,hard_daily,read,ROOT
+from summarize_v140_stage5 import project,aggregate,adjacent,hard_daily,read,ROOT,verify_label_parent_widening
 
 def attempt(win,level=3):
     return dict(win=win,duration=10,combat_end_hp=100,combat_max_hp=200,
                 post_battle={'roster':{'slime':{'level':level}}})
 
 class MetricsTest(unittest.TestCase):
+    def test_only_label_parent_type_widening_is_equivalent(self):
+        before=b'func label(parent: Control, content: String) -> void:\n\tparent.add_child(Label.new())\n'
+        after=before.replace(b'parent: Control',b'parent: Node')
+        old,new=verify_label_parent_widening(before,after)
+        self.assertNotEqual(old,new)
+
+    def test_label_body_changes_or_other_type_changes_are_rejected(self):
+        before=b'func label(parent: Control, content: String) -> void:\n\tparent.add_child(Label.new())\n'
+        after=before.replace(b'parent: Control',b'parent: Node')
+        for invalid in [after+b'# unrelated change\n',after.replace(b'Label.new()',b'Button.new()'),before.replace(b'parent: Control',b'parent: CanvasLayer')]:
+            with self.assertRaises(AssertionError): verify_label_parent_widening(before,invalid)
+
     def test_daily_wall_does_not_round_two_of_three_up_to_seventy_percent(self):
         runs=[]
         for seed,win in [(130401,True),(130402,True),(130403,False)]:
