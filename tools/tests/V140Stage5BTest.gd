@@ -1,4 +1,4 @@
-extends "res://tools/tests/V140Stage4Test.gd"
+extends "res://tools/tests/V140Stage45ATest.gd"
 const PreparationGrade=preload("res://scripts/map_builder/ApprovedGradeProgression.gd")
 
 func run() -> void:
@@ -7,6 +7,9 @@ func run() -> void:
 	await spawn(); game.set_process(false); game.set_physics_process(false)
 	for difficulty in ["easy","normal","hard"]:
 		for nest in [false,true]: await check_preparation(difficulty,nest)
+	await begin_kernel()
+	check_redirect_recovery()
+	game.combat_scene=old_controller
 	await release()
 	DirAccess.make_dir_recursive_absolute("res://tmp/v140_stage5/checks")
 	write_json("res://tmp/v140_stage5/checks/management_day.json",{"checks":checks,"failures":failures})
@@ -47,3 +50,31 @@ func check_preparation(difficulty: String, nest: bool) -> void:
 	for id in before:
 		expect(game.monster_roster[id].level==before[id].level and game.monster_roster[id].exp==before[id].exp,"management result grants no combat EXP "+id+label)
 	if nest: expect(int(game.monster_roster.goblin.bond)>int(before.goblin.bond),"nest bond retained while continuing "+label)
+
+func check_redirect_recovery() -> void:
+	clear_kernel()
+	var guide:=friend("crumpled_map")
+	game.monster_roster.crumpled_map.level=11
+	game.monster_roster.crumpled_map.selected_traits=["support_recovery"]
+	var victim:=enemy("explorer")
+	var duration: float=battle.monster_skills.v(guide,"wrong_way","duration",4)
+	expect(is_equal_approx(duration,5.2),"Lv11 support duration retained")
+	expect(cast(guide,"wrong_way"),"native wrong way first cast")
+	expect(is_equal_approx(float(victim.get_meta("v130r_false_until")),duration),"full grown redirect duration")
+	var ready:=float(victim.get_meta("v130r_wrong_way_ready"))
+	expect(is_equal_approx(ready,2*duration+3.0),"same target return window uses actual grown duration and data")
+	advance(duration+.01)
+	expect(not battle.monster_skills.update_false_goal(victim) and victim.goal_room=="throne","expiry restores original goal")
+	var events: int=battle.skill_events.size()
+	expect(not cast(guide,"wrong_way"),"recovery excludes premature redirect of same target")
+	expect(not victim.has_meta("v130r_original_goal"),"rejected redirect preserves restored goal protocol")
+	expect(guide.skill_ready("wrong_way") and battle.skill_events.size()==events,"no targets consumes no cooldown or skill event")
+	var second:=enemy("explorer",Vector2(40,0))
+	expect(cast(guide,"wrong_way"),"another eligible target may be redirected during first target recovery")
+	expect(second.has_meta("v130r_original_goal") and not victim.has_meta("v130r_original_goal"),"per target recovery does not block whole skill")
+	second.free(); game.enemy_units.erase(second)
+	advance(ready-victim.new_skill_clock+.01)
+	expect(cast(guide,"wrong_way"),"same target becomes eligible after return window")
+	clear_kernel(); guide=friend("crumpled_map")
+	var boss:=enemy("leon")
+	expect(not cast(guide,"wrong_way") and not boss.has_meta("v130r_original_goal"),"boss still cannot be redirected")

@@ -259,6 +259,7 @@
     "icon": "",
     "cost_mana": 0,
     "cooldown": 10,
+    "same_target_recovery_seconds": 3.0,
     "description": "주변 2.5칸 탐험가 계열 적의 목표를 4초 동안 엉뚱한 건물로 바꾼다.",
     "type": "active",
     "passive": false,

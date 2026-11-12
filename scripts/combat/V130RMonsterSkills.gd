@@ -247,11 +247,16 @@ func cast(unit: Node, id: String, automatic: bool = false) -> bool:
 			if "engineer" in str(enemy.unit_id) and enemy.action_interrupt_timer > 0: AchievementService.count("STAT_MOLE_SABOTAGE")
 		"wrong_way":
 			affected = enemies(unit,2.5).filter(func(u): return "explorer" in str(u.unit_id) or (bool(flag(unit,"wrong_way_investigator",false)) and "investigator" in str(u.unit_id)))
+			# A grown support duration can exceed half the recovered cooldown.
+			# Give a redirected target time to return before redirecting it again.
+			affected = affected.filter(func(u): return u.new_skill_clock>=float(u.get_meta("v130r_wrong_way_ready",0)))
 			if affected.is_empty(): return false
 			for opponent in affected:
 				var goals: Array = battle.map.layout.doors.keys().filter(func(key): return key!=opponent.goal_room and key!="entrance")
 				if not goals.is_empty():
-					false_goal(opponent,str(goals[0]),v(unit,id,"duration",4))
+					var duration:=v(unit,id,"duration",4)
+					false_goal(opponent,str(goals[0]),duration)
+					opponent.set_meta("v130r_wrong_way_ready",opponent.new_skill_clock+2*duration+float(definitions[id].get("same_target_recovery_seconds",0)))
 					if "explorer" in str(opponent.unit_id): AchievementService.count("STAT_MAP_LOST")
 		"map_spread":
 			if friends.is_empty() or (automatic and enemies(unit,3).is_empty()): return false
