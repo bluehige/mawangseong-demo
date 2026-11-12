@@ -34,8 +34,8 @@ func check_difficulty_axes() -> void:
 		expect(elites.size()==(1 if day in [6,8] else 0),"one actual elite packet "+str(day))
 		if not elites.is_empty():
 			var ordinary: Dictionary=manager.schedule.filter(func(row): return not row.get("difficulty_elite",false))[0]
-			expect(is_equal_approx(float(elites[0].hp_scale),float(ordinary.hp_scale)),"elite adds pressure without an extraHP wall "+str(day))
-			expect(is_equal_approx(float(elites[0].atk_scale),float(ordinary.atk_scale)*2.5),"elite attack data is applied exactly once "+str(day))
+			expect(is_equal_approx(float(elites[0].get("hp_scale",1.0)),float(ordinary.get("hp_scale",1.0))),"elite adds pressure without an extraHP wall "+str(day))
+			expect(is_equal_approx(float(elites[0].get("atk_scale",1.0)),float(ordinary.get("atk_scale",1.0))*2.5),"elite attack data is applied exactly once "+str(day))
 	GameState.reset(); GameState.start_difficulty("easy"); GameState.day=6
 	var first:=GameState.difficulty_scales()
 	GameState.begin_retry()
