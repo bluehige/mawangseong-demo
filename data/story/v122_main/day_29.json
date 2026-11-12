@@ -4,15 +4,15 @@
   "scenes": [
     {
       "id": "STORY_D29_MANAGEMENT_01",
-	  "day": 29,
-	  "title": "DAY 29 · 결전 전야 1",
-	  "trigger": "management_entered",
-	  "delivery": "blocking",
-	  "repeat_policy": "once_first_cycle_day",
-	  "priority": 10,
-	  "metadata": {
-		"title": "결전 전야 · 성을 돌아보며"
-	  },
+      "day": 29,
+      "title": "DAY 29 · 결전 전야 1",
+      "trigger": "management_entered",
+      "delivery": "blocking",
+      "repeat_policy": "once_first_cycle_day",
+      "priority": 10,
+      "metadata": {
+        "title": "결전 전야 · 성을 돌아보며"
+      },
       "cues": [
         {
           "id": "STORY_D29_MANAGEMENT_001",
@@ -45,7 +45,7 @@
           "id": "STORY_D29_MANAGEMENT_004",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "달력은 침입자를 부르지 않아.",
+          "text_ko": "달력이 침입자를 불러오진 않잖아.",
           "emotion_direction": "건조",
           "portrait_emotion": "proud",
           "source_line": 2297
@@ -63,7 +63,7 @@
           "id": "STORY_D29_MANAGEMENT_006",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "최종 배치 점검이 있습니다.",
+          "text_ko": "최종 배치 점검이 남아 있습니다.",
           "emotion_direction": "단호",
           "portrait_emotion": "stern",
           "source_line": 2299
@@ -72,7 +72,7 @@
           "id": "STORY_D29_MANAGEMENT_007",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "침입자가 없는데 왜 더 일찍 일어나야 해?",
+          "text_ko": "침입자도 없는데 왜 더 일찍 일어나야 해?",
           "emotion_direction": "시무룩",
           "portrait_emotion": "happy",
           "source_line": 2300
@@ -81,7 +81,7 @@
           "id": "STORY_D29_MANAGEMENT_008",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "아주 타당한 질문입니다.",
+          "text_ko": "아주 타당한 의문입니다.",
           "emotion_direction": "동감",
           "portrait_emotion": "accounting",
           "source_line": 2301
@@ -99,7 +99,7 @@
           "id": "STORY_D29_MANAGEMENT_010",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "질문을 취소합니다.",
+          "text_ko": "질문을 취소하겠습니다.",
           "emotion_direction": "즉시철회",
           "portrait_emotion": "accounting",
           "source_line": 2303
@@ -108,7 +108,7 @@
           "id": "STORY_D29_MANAGEMENT_011",
           "speaker_id": "CHR_THIEF_NIA",
           "speaker_label": "니아",
-          "text_ko": "왕국군도 마지막 날 전에는 쉬나 봐.",
+          "text_ko": "왕국군 녀석들도 결전 전날엔 쉬어가나 보네.",
           "emotion_direction": "하품",
           "portrait_emotion": "teasing",
           "source_line": 2304
@@ -117,7 +117,7 @@
           "id": "STORY_D29_MANAGEMENT_012",
           "speaker_id": "CHR_ROLO",
           "speaker_label": "로로",
-          "text_ko": "쉬는 게 아니라 북쪽 들판에 전부 모이고 있어요. 깃발이 숲보다 많아요.",
+          "text_ko": "쉬는 게 아닙니다! 북쪽 들판에 집결 중입니다! 깃발이 숲보다 많습니다!",
           "emotion_direction": "보고",
           "portrait_emotion": "briefing",
           "source_line": 2305
@@ -126,7 +126,7 @@
           "id": "STORY_D29_MANAGEMENT_013",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "얼마나?",
+          "text_ko": "대체 얼마나 모였길래?",
           "emotion_direction": "긴장숨김",
           "portrait_emotion": "flustered",
           "source_line": 2306
@@ -135,7 +135,7 @@
           "id": "STORY_D29_MANAGEMENT_014",
           "speaker_id": "CHR_ROLO",
           "speaker_label": "로로",
-          "text_ko": "평소라면 세 배쯤 부풀려 말했을 텐데… 오늘은 안 부풀려도 많아요.",
+          "text_ko": "평소라면 3배쯤 부풀렸겠지만… 오늘은 사실대로만 말씀드려도 엄청납니다!",
           "emotion_direction": "솔직",
           "portrait_emotion": "mischief",
           "source_line": 2307
@@ -153,7 +153,7 @@
           "id": "STORY_D29_MANAGEMENT_016",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "최종 공성 순서는 확정됐습니다. 선발대, 셀렌과 공병대, 마지막으로 정식 용사 레온.",
+          "text_ko": "공성 순서는 확정됐습니다. 선발대, 셀렌의 공병대, 마지막이 정식 용사 레온입니다.",
           "emotion_direction": "침착",
           "portrait_emotion": "stern",
           "source_line": 2309
@@ -162,7 +162,7 @@
           "id": "STORY_D29_MANAGEMENT_017",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "오늘은 전투 준비만 하지 않는다. 성 안을 한 바퀴 돌겠다.",
+          "text_ko": "오늘은 전투 준비만 하지 않는다. 성 안을 한 바퀴 둘러보겠다.",
           "emotion_direction": "결심",
           "portrait_emotion": "serious",
           "source_line": 2310
@@ -171,7 +171,7 @@
           "id": "STORY_D29_MANAGEMENT_018",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "시설 점검입니까?",
+          "text_ko": "시설 점검이십니까?",
           "emotion_direction": "궁금",
           "portrait_emotion": "stern",
           "source_line": 2311
@@ -180,7 +180,7 @@
           "id": "STORY_D29_MANAGEMENT_019",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "아니. 여기까지 같이 온 녀석들 얼굴을 보러 간다.",
+          "text_ko": "아니. 여기까지 함께 싸워 준 녀석들 얼굴을 보러 간다.",
           "emotion_direction": "부드러움",
           "portrait_emotion": "serious",
           "source_line": 2312
@@ -189,7 +189,7 @@
           "id": "STORY_D29_MANAGEMENT_020",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "첫날처럼 왕좌 앞은 내가 지킬게.",
+          "text_ko": "첫날처럼 왕좌 앞은 푸딩이가 지킬게!",
           "emotion_direction": "밝음",
           "portrait_emotion": "happy",
           "source_line": 2318
@@ -198,7 +198,7 @@
           "id": "STORY_D29_MANAGEMENT_021",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "첫날엔 네가 왕좌보다 넓게 퍼져서 의자 다리를 다 덮었지.",
+          "text_ko": "첫날엔 네가 왕좌보다 넓게 퍼져서 의자 다리를 다 덮었잖아.",
           "emotion_direction": "회상",
           "portrait_emotion": "serious",
           "source_line": 2319
@@ -207,7 +207,7 @@
           "id": "STORY_D29_MANAGEMENT_022",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "긴장하면 좀 퍼져.",
+          "text_ko": "긴장하면 몸이 좀 퍼진단 말이야.",
           "emotion_direction": "민망",
           "portrait_emotion": "happy",
           "source_line": 2320
@@ -216,7 +216,7 @@
           "id": "STORY_D29_MANAGEMENT_023",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "내일은 성 전체를 덮지는 마.",
+          "text_ko": "내일은 성 전체를 덮어버리지는 마라.",
           "emotion_direction": "장난",
           "portrait_emotion": "serious",
           "source_line": 2321
@@ -225,7 +225,7 @@
           "id": "STORY_D29_MANAGEMENT_024",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "내일은 혼자 서 있지 않을 거니까 괜찮아.",
+          "text_ko": "내일은 혼자 버티는 게 아니니까 괜찮아!",
           "emotion_direction": "진지",
           "portrait_emotion": "happy",
           "source_line": 2322
@@ -234,7 +234,7 @@
           "id": "STORY_D29_MANAGEMENT_025",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "그래. 네 뒤에는 우리가 있다.",
+          "text_ko": "그래. 네 뒤에는 우리가 있으니까.",
           "emotion_direction": "따뜻함",
           "portrait_emotion": "soft",
           "source_line": 2323
@@ -243,7 +243,7 @@
           "id": "STORY_D29_MANAGEMENT_026",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "아니. 내 옆에 있는 거야.",
+          "text_ko": "아니야. 뒤가 아니라 바로 옆에 있는 거지!",
           "emotion_direction": "미소",
           "portrait_emotion": "happy",
           "source_line": 2324
@@ -252,7 +252,7 @@
           "id": "STORY_D29_MANAGEMENT_027",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "레온이 공부한 길을 다시 봤어. 내일은 그 길을 내가 먼저 달릴 거야.",
+          "text_ko": "레온이 익힌 침투로를 다시 봤어! 내일은 내가 그 길로 먼저 달릴 거야!",
           "emotion_direction": "집중",
           "portrait_emotion": "eager",
           "source_line": 2328
@@ -261,7 +261,7 @@
           "id": "STORY_D29_MANAGEMENT_028",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "돌아오는 길도 봤고?",
+          "text_ko": "돌아오는 길도 제대로 확인한 거겠지?",
           "emotion_direction": "장난",
           "portrait_emotion": "serious",
           "source_line": 2329
@@ -270,7 +270,7 @@
           "id": "STORY_D29_MANAGEMENT_029",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "봤어. 두 번이나.",
+          "text_ko": "당연히 봤지! 그것도 두 번이나!",
           "emotion_direction": "당당",
           "portrait_emotion": "eager",
           "source_line": 2330
@@ -279,7 +279,7 @@
           "id": "STORY_D29_MANAGEMENT_030",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "그걸 자랑이라고 해?",
+          "text_ko": "겨우 두 번 본 걸 자랑이라고 하냐?",
           "emotion_direction": "멀리서",
           "portrait_emotion": "proud",
           "source_line": 2331
@@ -288,7 +288,7 @@
           "id": "STORY_D29_MANAGEMENT_031",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "예전엔 한 번도 안 봤잖아.",
+          "text_ko": "예전엔 아예 쳐다보지도 않았거든!",
           "emotion_direction": "웃음",
           "portrait_emotion": "eager",
           "source_line": 2332
@@ -297,7 +297,7 @@
           "id": "STORY_D29_MANAGEMENT_032",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "처음엔 네가 빨라서 보냈다. 지금은 돌아올 걸 알아서 보낸다.",
+          "text_ko": "처음엔 빨라서 내보냈다. 하지만 지금은 돌아올 걸 믿고 내보내는 거다.",
           "emotion_direction": "진지",
           "portrait_emotion": "serious",
           "source_line": 2333
@@ -306,7 +306,7 @@
           "id": "STORY_D29_MANAGEMENT_033",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "갑자기 그런 말 하면 내일 더 빨리 뛰어야 할 것 같잖아.",
+          "text_ko": "갑자기 그런 소릴 하면 내일 더 빡세게 달려야 할 것 같잖아!",
           "emotion_direction": "울컥숨김",
           "portrait_emotion": "eager",
           "source_line": 2334
@@ -315,7 +315,7 @@
           "id": "STORY_D29_MANAGEMENT_034",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "무사히 돌아오는 쪽으로 빨리 뛰어.",
+          "text_ko": "무사히 살아서 돌아오는 쪽으로 빨리 뛰어라.",
           "emotion_direction": "미소",
           "portrait_emotion": "soft",
           "source_line": 2335
@@ -324,7 +324,7 @@
           "id": "STORY_D29_MANAGEMENT_035",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "감시초소 각도 조정 끝. 회복 시설에서 왕좌까지 사선도 확보했어.",
+          "text_ko": "감시초소 각도 조절 끝. 회복실에서 왕좌까지 불꽃 쏠 사선도 시원하게 텄지.",
           "emotion_direction": "차분",
           "portrait_emotion": "proud",
           "source_line": 2339
@@ -333,7 +333,7 @@
           "id": "STORY_D29_MANAGEMENT_036",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "넌 늘 말보다 준비가 먼저군.",
+          "text_ko": "넌 늘 입을 열기 전에 판부터 깔아 두는군.",
           "emotion_direction": "감탄",
           "portrait_emotion": "serious",
           "source_line": 2340
@@ -342,7 +342,7 @@
           "id": "STORY_D29_MANAGEMENT_037",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "곱이 말까지 다 해 주니까.",
+          "text_ko": "시끄러운 건 곱 녀석이 대신 다 떠들어 주니까.",
           "emotion_direction": "담담",
           "portrait_emotion": "proud",
           "source_line": 2341
@@ -351,7 +351,7 @@
           "id": "STORY_D29_MANAGEMENT_038",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "내 얘기 하는 거 다 들려!",
+          "text_ko": "뒤에서 내 얘기 하는 거 다 들리거든?!",
           "emotion_direction": "멀리서",
           "portrait_emotion": "eager",
           "source_line": 2342
@@ -360,7 +360,7 @@
           "id": "STORY_D29_MANAGEMENT_039",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "저 정도면 후방까지 청각 지원도 되겠네.",
+          "text_ko": "귀 밝은 것 좀 봐. 후방 레이더로 써도 되겠어.",
           "emotion_direction": "작은미소",
           "portrait_emotion": "proud",
           "source_line": 2343
@@ -369,34 +369,34 @@
           "id": "STORY_D29_MANAGEMENT_040",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "첫날엔 네가 왜 우리 성에 남는지 물어보지 못했다.",
+          "text_ko": "첫날엔 네가 왜 성에 남았는지 묻지 못했지.",
           "emotion_direction": "부드러움",
-		  "portrait_emotion": "serious",
-		  "source_line": 2344
-		}
-	  ]
-	},
-	{
-	  "id": "STORY_D29_MANAGEMENT_02",
-	  "day": 29,
-	  "title": "DAY 29 · 결전 전야 2",
-	  "trigger": "management_entered",
-	  "delivery": "blocking",
-	  "repeat_policy": "once_first_cycle_day",
-	  "priority": 20,
-	  "metadata": {
-		"title": "결전 전야 · 남아 있는 이유"
-	  },
-	  "cues": [
-		{
-		  "id": "STORY_D29_MANAGEMENT_041",
-		  "speaker_id": "CHR_PYNN",
-		  "speaker_label": "핀",
-		  "text_ko": "갈 곳이 없어서 남은 줄 알았어.",
-		  "emotion_direction": "솔직",
-		  "portrait_emotion": "proud",
-		  "source_line": 2345
-		},
+          "portrait_emotion": "serious",
+          "source_line": 2344
+        }
+      ]
+    },
+    {
+      "id": "STORY_D29_MANAGEMENT_02",
+      "day": 29,
+      "title": "DAY 29 · 결전 전야 2",
+      "trigger": "management_entered",
+      "delivery": "blocking",
+      "repeat_policy": "once_first_cycle_day",
+      "priority": 20,
+      "metadata": {
+        "title": "결전 전야 · 남아 있는 이유"
+      },
+      "cues": [
+        {
+          "id": "STORY_D29_MANAGEMENT_041",
+          "speaker_id": "CHR_PYNN",
+          "speaker_label": "핀",
+          "text_ko": "그땐 그냥 갈 곳이 없어서 눌러앉은 줄 알았지.",
+          "emotion_direction": "솔직",
+          "portrait_emotion": "proud",
+          "source_line": 2345
+        },
         {
           "id": "STORY_D29_MANAGEMENT_042",
           "speaker_id": "CHR_DARKLORD_PLAYER",
@@ -410,7 +410,7 @@
           "id": "STORY_D29_MANAGEMENT_043",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "돌아올 곳이 있어서 남아.",
+          "text_ko": "이젠 돌아올 곳이 생겼으니까 남는 거야.",
           "emotion_direction": "따뜻함",
           "portrait_emotion": "proud",
           "source_line": 2347
@@ -419,7 +419,7 @@
           "id": "STORY_D29_MANAGEMENT_044",
           "speaker_id": "CHR_ROLO",
           "speaker_label": "로로",
-          "text_ko": "마지막 지도 세 부 완성했습니다. 하나는 바티, 하나는 마왕님, 하나는…",
+          "text_ko": "최종 작전 지도 3부 완성했습니다! 바티 님 것, 마왕님 것, 그리고 하나는…",
           "emotion_direction": "보고",
           "portrait_emotion": "briefing",
           "source_line": 2351
@@ -428,7 +428,7 @@
           "id": "STORY_D29_MANAGEMENT_045",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "왜 세 번째 표지가 ‘후세의 역사학자용’이지?",
+          "text_ko": "세 번째 표지에 왜 ‘후세의 역사학자용’이라고 적혀 있지?",
           "emotion_direction": "의심",
           "portrait_emotion": "serious",
           "source_line": 2352
@@ -437,7 +437,7 @@
           "id": "STORY_D29_MANAGEMENT_046",
           "speaker_id": "CHR_ROLO",
           "speaker_label": "로로",
-          "text_ko": "내일 우리가 이기면 엄청 중요한 자료가 되잖아요.",
+          "text_ko": "내일 우리가 승리하면 엄청나게 귀중한 사료가 되기 때문입니다!",
           "emotion_direction": "당당",
           "portrait_emotion": "mischief",
           "source_line": 2353
@@ -446,7 +446,7 @@
           "id": "STORY_D29_MANAGEMENT_047",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "지면?",
+          "text_ko": "만약 지면?",
           "emotion_direction": "장난",
           "portrait_emotion": "serious",
           "source_line": 2354
@@ -455,7 +455,7 @@
           "id": "STORY_D29_MANAGEMENT_048",
           "speaker_id": "CHR_ROLO",
           "speaker_label": "로로",
-          "text_ko": "제목에서 ‘승리’를 지우고 ‘용감한’으로 바꾸겠습니다.",
+          "text_ko": "제목의 ‘승리’를 지우고 ‘용감한 결전’으로 수정하겠습니다!",
           "emotion_direction": "잠깐침묵",
           "portrait_emotion": "mischief",
           "source_line": 2355
@@ -464,7 +464,7 @@
           "id": "STORY_D29_MANAGEMENT_049",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "살아남아 직접 고쳐라.",
+          "text_ko": "반드시 살아남아서 네 손으로 고쳐라.",
           "emotion_direction": "웃음",
           "portrait_emotion": "serious",
           "source_line": 2356
@@ -473,7 +473,7 @@
           "id": "STORY_D29_MANAGEMENT_050",
           "speaker_id": "CHR_ROLO",
           "speaker_label": "로로",
-          "text_ko": "네. 이제 소문만 보내고 빠지는 정찰은 안 할게요. 끝까지 이 성으로 돌아오겠습니다.",
+          "text_ko": "알겠습니다! 정보만 흘리고 도망치는 정찰병은 끝입니다. 끝까지 복귀하겠습니다!",
           "emotion_direction": "진지",
           "portrait_emotion": "mischief",
           "source_line": 2357
@@ -482,7 +482,7 @@
           "id": "STORY_D29_MANAGEMENT_051",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "열한 구역 수리 견적, 예비 식량, 승리 축하금, 패배 시 재건 비용까지 준비했습니다.",
+          "text_ko": "11개 구역 수리 견적, 비축 식량, 승리 축하금과 패배 시 재건 비용까지 준비했습니다.",
           "emotion_direction": "업무",
           "portrait_emotion": "accounting",
           "source_line": 2361
@@ -491,7 +491,7 @@
           "id": "STORY_D29_MANAGEMENT_052",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "패배 비용도 계산했어?",
+          "text_ko": "패배했을 때 비용까지 미리 뽑아 놨다고?",
           "emotion_direction": "불쾌",
           "portrait_emotion": "offended",
           "source_line": 2362
@@ -500,7 +500,7 @@
           "id": "STORY_D29_MANAGEMENT_053",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "계산하지 않는 것과 바라지 않는 것은 다릅니다.",
+          "text_ko": "손익을 산정하지 않는 것과 패배를 바라지 않는 것은 엄연히 다릅니다.",
           "emotion_direction": "담담",
           "portrait_emotion": "accounting",
           "source_line": 2363
@@ -509,7 +509,7 @@
           "id": "STORY_D29_MANAGEMENT_054",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "맞는 말이군.",
+          "text_ko": "틀린 말은 아니군.",
           "emotion_direction": "인정",
           "portrait_emotion": "soft",
           "source_line": 2364
@@ -518,7 +518,7 @@
           "id": "STORY_D29_MANAGEMENT_055",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "다만 승리 축하금 장부를 맨 위에 뒀습니다.",
+          "text_ko": "다만, 승리 축하금 장부를 서류철 맨 위에 올려두었습니다.",
           "emotion_direction": "조심스러움",
           "portrait_emotion": "accounting",
           "source_line": 2365
@@ -527,7 +527,7 @@
           "id": "STORY_D29_MANAGEMENT_056",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "넌 숫자만 믿는 줄 알았는데.",
+          "text_ko": "너는 오직 차가운 숫자만 믿는 줄 알았더니.",
           "emotion_direction": "미소",
           "portrait_emotion": "soft",
           "source_line": 2366
@@ -536,7 +536,7 @@
           "id": "STORY_D29_MANAGEMENT_057",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "숫자는 거짓말하지 않습니다. 그래서 내일 살아남을 숫자에 투자한 겁니다.",
+          "text_ko": "숫자는 거짓말을 하지 않으니까요. 전 내일 살아남을 자들의 숫자에 투자한 겁니다.",
           "emotion_direction": "헛기침",
           "portrait_emotion": "accounting",
           "source_line": 2367
@@ -545,7 +545,7 @@
           "id": "STORY_D29_MANAGEMENT_058",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "잘 썼다, 재정관.",
+          "text_ko": "아주 훌륭한 투자다, 재정관.",
           "emotion_direction": "고마움",
           "portrait_emotion": "serious",
           "source_line": 2368
@@ -554,7 +554,7 @@
           "id": "STORY_D29_MANAGEMENT_059",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "아직 지출 승인 전입니다.",
+          "text_ko": "아직 공식 지출 결재가 떨어지기 전입니다.",
           "emotion_direction": "민망",
           "portrait_emotion": "accounting",
           "source_line": 2369
@@ -563,7 +563,7 @@
           "id": "STORY_D29_MANAGEMENT_060",
           "speaker_id": "CHR_THIEF_NIA",
           "speaker_label": "니아",
-          "text_ko": "보물 방 평점은 아직 비밀.",
+          "text_ko": "보물창고 최종 점수는 아직 비밀이야.",
           "emotion_direction": "평가",
           "portrait_emotion": "teasing",
           "source_line": 2373
@@ -572,7 +572,7 @@
           "id": "STORY_D29_MANAGEMENT_061",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "또 점수 깎을 구멍을 찾았나?",
+          "text_ko": "또 점수를 깎아 먹을 틈을 찾아낸 거냐?",
           "emotion_direction": "장난",
           "portrait_emotion": "serious",
           "source_line": 2374
@@ -581,7 +581,7 @@
           "id": "STORY_D29_MANAGEMENT_062",
           "speaker_id": "CHR_THIEF_NIA",
           "speaker_label": "니아",
-          "text_ko": "구멍은 많지. 하지만 이제 그 구멍마다 누가 달려오는지도 알아.",
+          "text_ko": "구멍이야 널렸지. 하지만 이젠 그 틈새마다 누가 지키러 달려올지도 다 알아.",
           "emotion_direction": "미소",
           "portrait_emotion": "teasing",
           "source_line": 2375
@@ -590,7 +590,7 @@
           "id": "STORY_D29_MANAGEMENT_063",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "처음엔 훔치러 왔던 네가 마지막 날 금고를 봐 주는군.",
+          "text_ko": "처음엔 털러 왔던 도둑 녀석이, 마지막 날엔 직접 금고를 지켜 주는군.",
           "emotion_direction": "진지",
           "portrait_emotion": "serious",
           "source_line": 2376
@@ -599,7 +599,7 @@
           "id": "STORY_D29_MANAGEMENT_064",
           "speaker_id": "CHR_THIEF_NIA",
           "speaker_label": "니아",
-          "text_ko": "훔칠 만한 곳인지 끝까지 확인하는 거야.",
+          "text_ko": "여기가 정말 목숨 걸고 털 만한 곳인지 끝까지 감정해 보는 것뿐이야.",
           "emotion_direction": "태연",
           "portrait_emotion": "teasing",
           "source_line": 2377
@@ -608,7 +608,7 @@
           "id": "STORY_D29_MANAGEMENT_065",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "만점이면 훔쳐 갈 건가?",
+          "text_ko": "만점이라도 나오면 전부 털어 갈 셈인가?",
           "emotion_direction": "미소",
           "portrait_emotion": "soft",
           "source_line": 2378
@@ -617,7 +617,7 @@
           "id": "STORY_D29_MANAGEMENT_066",
           "speaker_id": "CHR_THIEF_NIA",
           "speaker_label": "니아",
-          "text_ko": "아니. 만점이면… 그냥 여기 둘래.",
+          "text_ko": "글쎄. 만점이면… 그냥 통째로 여기 둘래.",
           "emotion_direction": "잠깐침묵",
           "portrait_emotion": "teasing",
           "source_line": 2379
@@ -626,7 +626,7 @@
           "id": "STORY_D29_MANAGEMENT_067",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "네 자리도 같이?",
+          "text_ko": "네 몫의 자리도 여기에 두고?",
           "emotion_direction": "부드러움",
           "portrait_emotion": "serious",
           "source_line": 2380
@@ -635,7 +635,7 @@
           "id": "STORY_D29_MANAGEMENT_068",
           "speaker_id": "CHR_THIEF_NIA",
           "speaker_label": "니아",
-          "text_ko": "그건 문이 남아 있으면 생각해 볼게.",
+          "text_ko": "그건 내일 성문이 무사히 붙어 있으면 고민해 볼게.",
           "emotion_direction": "장난으로회피",
           "portrait_emotion": "teasing",
           "source_line": 2381
@@ -644,7 +644,7 @@
           "id": "STORY_D29_MANAGEMENT_069",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "왕좌 고정, 마력 수호핵 연결, 비상 지침 확인. 마지막 준비는 거의 끝났습니다.",
+          "text_ko": "왕좌 고정, 마력 수호핵 연결, 비상 지침 확인. 최종 준비는 거의 끝났습니다.",
           "emotion_direction": "점검",
           "portrait_emotion": "stern",
           "source_line": 2385
@@ -653,7 +653,7 @@
           "id": "STORY_D29_MANAGEMENT_070",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "첫날 네가 내게 가르친 게 뭐였지?",
+          "text_ko": "첫날 네가 내게 맨 처음 가르쳐 준 게 뭐였지?",
           "emotion_direction": "회상",
           "portrait_emotion": "serious",
           "source_line": 2386
@@ -662,7 +662,7 @@
           "id": "STORY_D29_MANAGEMENT_071",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "왕좌에서 도망치지 않는 법입니다.",
+          "text_ko": "왕좌에서 등을 돌려 도망치지 않는 법입니다.",
           "emotion_direction": "담담",
           "portrait_emotion": "dry",
           "source_line": 2387
@@ -671,7 +671,7 @@
           "id": "STORY_D29_MANAGEMENT_072",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "그땐 정말 도망치려고 했나?",
+          "text_ko": "그때 내가 정말 도망치려던 걸로 보였나?",
           "emotion_direction": "웃음",
           "portrait_emotion": "serious",
           "source_line": 2388
@@ -680,7 +680,7 @@
           "id": "STORY_D29_MANAGEMENT_073",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "세 번쯤 문 쪽을 보셨습니다.",
+          "text_ko": "시선이 출구 쪽으로 세 번쯤 향하셨습니다.",
           "emotion_direction": "정직",
           "portrait_emotion": "stern",
           "source_line": 2389
@@ -689,7 +689,7 @@
           "id": "STORY_D29_MANAGEMENT_074",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "다들 기억력이 너무 좋아.",
+          "text_ko": "이 성 녀석들은 쓸데없이 기억력이 너무 좋아.",
           "emotion_direction": "민망",
           "portrait_emotion": "serious",
           "source_line": 2390
@@ -698,7 +698,7 @@
           "id": "STORY_D29_MANAGEMENT_075",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "기억해야 성장도 확인할 수 있으니까요.",
+          "text_ko": "기억해 두어야 비로소 마왕님의 성장을 증명할 수 있으니까요.",
           "emotion_direction": "부드러움",
           "portrait_emotion": "stern",
           "source_line": 2391
@@ -707,7 +707,7 @@
           "id": "STORY_D29_MANAGEMENT_076",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "내일도 명령을 확인해 줘.",
+          "text_ko": "내일도 내 명령에 빈틈이 없는지 지켜봐 줘라.",
           "emotion_direction": "진지",
           "portrait_emotion": "serious",
           "source_line": 2392
@@ -716,7 +716,7 @@
           "id": "STORY_D29_MANAGEMENT_077",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "이제는 확인보다 실행하겠습니다. 명령만 내리십시오, 마왕님.",
+          "text_ko": "이제 검증은 불필요합니다. 즉시 받들어 행할 테니, 명령만 내리십시오.",
           "emotion_direction": "고개숙임",
           "portrait_emotion": "stern",
           "source_line": 2393
@@ -725,7 +725,7 @@
           "id": "STORY_D29_MANAGEMENT_078",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "그래. 내일도 같이 가자.",
+          "text_ko": "그래. 내일도 끝까지 함께 가는 거다.",
           "emotion_direction": "조용한감동",
           "portrait_emotion": "serious",
           "source_line": 2394
@@ -734,7 +734,7 @@
           "id": "STORY_D29_MANAGEMENT_079",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "처음부터 그럴 생각이었습니다.",
+          "text_ko": "처음부터 한 발짝도 물러설 생각 없었습니다.",
           "emotion_direction": "따뜻함",
           "portrait_emotion": "dry_happy",
           "source_line": 2395
@@ -743,39 +743,39 @@
           "id": "STORY_D29_MANAGEMENT_080",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "오늘 저녁 엄청 많아!",
+          "text_ko": "우와, 오늘 저녁 맛있는 거 엄청 많아!",
           "emotion_direction": "기쁨",
-		  "portrait_emotion": "happy",
-		  "source_line": 2399
-		}
-	  ]
-	},
-	{
-	  "id": "STORY_D29_MANAGEMENT_03",
-	  "day": 29,
-	  "title": "DAY 29 · 결전 전야 3",
-	  "trigger": "management_entered",
-	  "delivery": "blocking",
-	  "repeat_policy": "once_first_cycle_day",
-	  "priority": 30,
-	  "metadata": {
-		"title": "결전 전야 · 마지막 준비"
-	  },
-	  "cues": [
-		{
-		  "id": "STORY_D29_MANAGEMENT_081",
-		  "speaker_id": "CHR_GOLDIN",
-		  "speaker_label": "골딘",
-		  "text_ko": "최종전 비축분을 침범하지 않는 범위입니다.",
-		  "emotion_direction": "경계",
-		  "portrait_emotion": "accounting",
-		  "source_line": 2400
-		},
+          "portrait_emotion": "happy",
+          "source_line": 2399
+        }
+      ]
+    },
+    {
+      "id": "STORY_D29_MANAGEMENT_03",
+      "day": 29,
+      "title": "DAY 29 · 결전 전야 3",
+      "trigger": "management_entered",
+      "delivery": "blocking",
+      "repeat_policy": "once_first_cycle_day",
+      "priority": 30,
+      "metadata": {
+        "title": "결전 전야 · 마지막 준비"
+      },
+      "cues": [
+        {
+          "id": "STORY_D29_MANAGEMENT_081",
+          "speaker_id": "CHR_GOLDIN",
+          "speaker_label": "골딘",
+          "text_ko": "최종전 비축분을 건드리지 않는 범위입니다.",
+          "emotion_direction": "경계",
+          "portrait_emotion": "accounting",
+          "source_line": 2400
+        },
         {
           "id": "STORY_D29_MANAGEMENT_082",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "이미 먹고 있는데 그 말을 지금 해?",
+          "text_ko": "이미 먹고 있는데 그 말을 지금 하냐?!",
           "emotion_direction": "입가득",
           "portrait_emotion": "eager",
           "source_line": 2401
@@ -784,7 +784,7 @@
           "id": "STORY_D29_MANAGEMENT_083",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "그래서 곱의 그릇만 계량했습니다.",
+          "text_ko": "그래서 곱의 그릇만 정량 계량했습니다.",
           "emotion_direction": "단호",
           "portrait_emotion": "accounting",
           "source_line": 2402
@@ -793,7 +793,7 @@
           "id": "STORY_D29_MANAGEMENT_084",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "내 그릇에 선이 그어진 이유가 그거였어?",
+          "text_ko": "내 그릇에 선 그어놓은 게 그것 때문이었어?!",
           "emotion_direction": "충격",
           "portrait_emotion": "eager",
           "source_line": 2403
@@ -802,7 +802,7 @@
           "id": "STORY_D29_MANAGEMENT_085",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "난 장식인 줄 알았어.",
+          "text_ko": "난 그냥 예쁜 무늬인 줄 알았지.",
           "emotion_direction": "건조",
           "portrait_emotion": "proud",
           "source_line": 2404
@@ -811,7 +811,7 @@
           "id": "STORY_D29_MANAGEMENT_086",
           "speaker_id": "CHR_THIEF_NIA",
           "speaker_label": "니아",
-          "text_ko": "내 그릇에는 선 없던데.",
+          "text_ko": "내 그릇엔 그런 선 없던데?",
           "emotion_direction": "장난",
           "portrait_emotion": "teasing",
           "source_line": 2405
@@ -820,7 +820,7 @@
           "id": "STORY_D29_MANAGEMENT_087",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "당신 그릇은 어디서 났습니까?",
+          "text_ko": "…니아 씨, 그 그릇은 어디서 챙기셨습니까?",
           "emotion_direction": "불길",
           "portrait_emotion": "accounting",
           "source_line": 2406
@@ -829,7 +829,7 @@
           "id": "STORY_D29_MANAGEMENT_088",
           "speaker_id": "CHR_THIEF_NIA",
           "speaker_label": "니아",
-          "text_ko": "빈 의자 앞에 있길래.",
+          "text_ko": "빈자리 앞에 방치돼 있길래 회수했지.",
           "emotion_direction": "태연",
           "portrait_emotion": "teasing",
           "source_line": 2407
@@ -838,7 +838,7 @@
           "id": "STORY_D29_MANAGEMENT_089",
           "speaker_id": "CHR_ROLO",
           "speaker_label": "로로",
-          "text_ko": "그거 골딘 씨 거였어요.",
+          "text_ko": "그거 골딘 씨 그릇이었습니다!",
           "emotion_direction": "작게",
           "portrait_emotion": "mischief",
           "source_line": 2408
@@ -847,7 +847,7 @@
           "id": "STORY_D29_MANAGEMENT_090",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "오늘만 참겠습니다.",
+          "text_ko": "…오늘 밤만 특별 손실로 처리하고 참겠습니다.",
           "emotion_direction": "절망",
           "portrait_emotion": "accounting",
           "source_line": 2409
@@ -856,7 +856,7 @@
           "id": "STORY_D29_MANAGEMENT_091",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "결전 전야의 기적이다.",
+          "text_ko": "골딘이 넘어가 주다니, 결전 전야의 기적이네!",
           "emotion_direction": "감탄",
           "portrait_emotion": "happy",
           "source_line": 2410
@@ -865,7 +865,7 @@
           "id": "STORY_D29_MANAGEMENT_092",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "처음엔 이 성에서 같이 밥 먹을 날이 올 줄 몰랐어.",
+          "text_ko": "처음엔 이 성에서 다 같이 둘러앉아 밥 먹을 날이 올 줄 몰랐다.",
           "emotion_direction": "웃음",
           "portrait_emotion": "serious",
           "source_line": 2411
@@ -874,7 +874,7 @@
           "id": "STORY_D29_MANAGEMENT_093",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "처음엔 뭐 먹었는데?",
+          "text_ko": "그땐 혼자 뭘 먹었는데?",
           "emotion_direction": "궁금",
           "portrait_emotion": "eager",
           "source_line": 2412
@@ -883,7 +883,7 @@
           "id": "STORY_D29_MANAGEMENT_094",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "눅눅한 빵.",
+          "text_ko": "…눅눅한 빵.",
           "emotion_direction": "생각",
           "portrait_emotion": "serious",
           "source_line": 2413
@@ -892,7 +892,7 @@
           "id": "STORY_D29_MANAGEMENT_095",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "마왕님이 ‘마계 숙성 빵’이라고 부르셨습니다.",
+          "text_ko": "마왕님께선 그걸 ‘마계 숙성 빵’이라고 부르셨습니다.",
           "emotion_direction": "정정",
           "portrait_emotion": "dry",
           "source_line": 2414
@@ -901,7 +901,7 @@
           "id": "STORY_D29_MANAGEMENT_096",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "곰팡이였어?",
+          "text_ko": "설마 곰팡이 핀 거였어?",
           "emotion_direction": "건조",
           "portrait_emotion": "proud",
           "source_line": 2415
@@ -910,7 +910,7 @@
           "id": "STORY_D29_MANAGEMENT_097",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "표현을 아끼겠습니다.",
+          "text_ko": "식사 자리이니 상세한 묘사는 아끼겠습니다.",
           "emotion_direction": "담담",
           "portrait_emotion": "dry",
           "source_line": 2416
@@ -919,7 +919,7 @@
           "id": "STORY_D29_MANAGEMENT_098",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "살아남은 게 첫 승리였네.",
+          "text_ko": "배탈 안 나고 살아남은 게 첫 승리였네!",
           "emotion_direction": "웃음",
           "portrait_emotion": "happy",
           "source_line": 2417
@@ -928,7 +928,7 @@
           "id": "STORY_D29_MANAGEMENT_099",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "맞아. 그런데 지금은 내일 이길 이유가 이렇게 한 식탁에 다 앉아 있군.",
+          "text_ko": "맞다. 하지만 지금은 내일 이겨야 할 이유가 이 식탁에 다 모여 있지.",
           "emotion_direction": "미소",
           "portrait_emotion": "soft",
           "source_line": 2418
@@ -937,7 +937,7 @@
           "id": "STORY_D29_MANAGEMENT_100",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "우리 중 한 명이 넘어지면?",
+          "text_ko": "그러다 우리 중 하나가 쓰러지면?",
           "emotion_direction": "진지",
           "portrait_emotion": "eager",
           "source_line": 2419
@@ -946,7 +946,7 @@
           "id": "STORY_D29_MANAGEMENT_101",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "옆에 있는 놈이 세운다.",
+          "text_ko": "옆에 선 녀석이 일으켜 세운다.",
           "emotion_direction": "즉답",
           "portrait_emotion": "serious",
           "source_line": 2420
@@ -955,7 +955,7 @@
           "id": "STORY_D29_MANAGEMENT_102",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "둘이 넘어지면?",
+          "text_ko": "둘 다 쓰러지면?",
           "emotion_direction": "조용함",
           "portrait_emotion": "proud",
           "source_line": 2421
@@ -964,7 +964,7 @@
           "id": "STORY_D29_MANAGEMENT_103",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "내가 넓게 받으면 돼.",
+          "text_ko": "내가 몸을 넓게 펼쳐서 받아줄게!",
           "emotion_direction": "밝음",
           "portrait_emotion": "happy",
           "source_line": 2422
@@ -973,7 +973,7 @@
           "id": "STORY_D29_MANAGEMENT_104",
           "speaker_id": "CHR_THIEF_NIA",
           "speaker_label": "니아",
-          "text_ko": "전부 넘어지면?",
+          "text_ko": "다 같이 몽땅 쓰러지면?",
           "emotion_direction": "미소",
           "portrait_emotion": "teasing",
           "source_line": 2423
@@ -982,7 +982,7 @@
           "id": "STORY_D29_MANAGEMENT_105",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "마왕님이 명령하실 겁니다.",
+          "text_ko": "그땐 마왕님께서 명령을 내리실 겁니다.",
           "emotion_direction": "침착",
           "portrait_emotion": "stern",
           "source_line": 2424
@@ -991,7 +991,7 @@
           "id": "STORY_D29_MANAGEMENT_106",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "전부 다시 일어나라고.",
+          "text_ko": "전원, 이 악물고 다시 일어나라고!",
           "emotion_direction": "결의",
           "portrait_emotion": "command",
           "source_line": 2425
@@ -1000,7 +1000,7 @@
           "id": "STORY_D29_MANAGEMENT_107",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "재건 비용이 가장 적게 드는 명령이군요.",
+          "text_ko": "성 재건 비용이 가장 적게 드는 현명한 명령이군요.",
           "emotion_direction": "작게웃음",
           "portrait_emotion": "accounting",
           "source_line": 2426
@@ -1009,7 +1009,7 @@
           "id": "STORY_D29_MANAGEMENT_108",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "감동을 숫자로 번역하지 마.",
+          "text_ko": "이 감동적인 순간을 장부로 번역하지 마라!",
           "emotion_direction": "장난",
           "portrait_emotion": "serious",
           "source_line": 2427
@@ -1018,7 +1018,7 @@
           "id": "STORY_D29_MANAGEMENT_109",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "제 방식으로는 최대한 감동한 겁니다.",
+          "text_ko": "제 회계 기준으로는 최대치의 감동을 표현한 겁니다.",
           "emotion_direction": "미소",
           "portrait_emotion": "accounting",
           "source_line": 2428
@@ -1027,7 +1027,7 @@
           "id": "STORY_D29_MANAGEMENT_110",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "왕국 보급 책임자 로만의 전언을 읽겠습니다.",
+          "text_ko": "왕국 보급 책임자 로만의 전언을 낭독하겠습니다.",
           "emotion_direction": "공식",
           "portrait_emotion": "stern",
           "source_line": 2432
@@ -1036,7 +1036,7 @@
           "id": "STORY_D29_MANAGEMENT_111",
           "speaker_id": "CHR_ROMAN",
           "speaker_label": "로만의전언",
-          "text_ko": "공병대는 두 갈래 시설 진입로를 확보했다. 보급은 결전 종료 시까지 유지한다.",
+          "text_ko": "공병대는 두 갈래 시설 진입로를 확보했다. 보급선은 결전 종료 시까지 유지한다.",
           "emotion_direction": "피곤한단호",
           "portrait_emotion": "exhausted_command",
           "source_line": 2433
@@ -1045,7 +1045,7 @@
           "id": "STORY_D29_MANAGEMENT_112",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "패배해도 보급은 끝까지 대겠다는 문장이군요. 저 사람답습니다.",
+          "text_ko": "패배해도 보급 장부는 끝까지 책임지겠다는 뜻이군요. 그 사람답습니다.",
           "emotion_direction": "평가",
           "portrait_emotion": "accounting",
           "source_line": 2434
@@ -1054,7 +1054,7 @@
           "id": "STORY_D29_MANAGEMENT_113",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "다음은 셀렌의 최종 점검 통보입니다.",
+          "text_ko": "다음은 감사관 셀렌의 최종 점검 통보입니다.",
           "emotion_direction": "공식",
           "portrait_emotion": "stern",
           "source_line": 2435
@@ -1072,7 +1072,7 @@
           "id": "STORY_D29_MANAGEMENT_115",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "마지막까지 점검표네.",
+          "text_ko": "마지막 결전인데도 점검표냐!",
           "emotion_direction": "중얼",
           "portrait_emotion": "eager",
           "source_line": 2437
@@ -1081,7 +1081,7 @@
           "id": "STORY_D29_MANAGEMENT_116",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "셀렌답잖아.",
+          "text_ko": "딱 셀렌다운 각본이네 뭐.",
           "emotion_direction": "담담",
           "portrait_emotion": "proud",
           "source_line": 2438
@@ -1090,7 +1090,7 @@
           "id": "STORY_D29_MANAGEMENT_117",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "마지막은 레온의 도전장입니다.",
+          "text_ko": "마지막은 용사 레온의 도전장입니다.",
           "emotion_direction": "공식",
           "portrait_emotion": "stern",
           "source_line": 2439
@@ -1099,7 +1099,7 @@
           "id": "STORY_D29_MANAGEMENT_118",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온의전언",
-          "text_ko": "마왕, 내일은 견습도 임시 소굴도 없습니다. 정식 용사 레온이 당신의 이름을 묻겠습니다.",
+          "text_ko": "마왕, 더는 견습도 임시 소굴도 없습니다. 정식 용사 레온이 당신의 이름을 묻겠습니다.",
           "emotion_direction": "진지",
           "portrait_emotion": "determined",
           "source_line": 2440
@@ -1108,7 +1108,7 @@
           "id": "STORY_D29_MANAGEMENT_119",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "마왕님 이름을?",
+          "text_ko": "마왕님의 이름을 물어보겠다고?",
           "emotion_direction": "조용함",
           "portrait_emotion": "happy",
           "source_line": 2441
@@ -1117,7 +1117,7 @@
           "id": "STORY_D29_MANAGEMENT_120",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "처음엔 ‘마왕’이라는 말만 앞세웠다. 진짜로 뭘 지키는지도 모르면서.",
+          "text_ko": "처음엔 ‘마왕’이라는 간판만 앞세웠지. 진짜로 뭘 지켜야 하는지도 모르면서.",
           "emotion_direction": "생각",
           "portrait_emotion": "serious",
           "source_line": 2442
@@ -1126,7 +1126,7 @@
           "id": "STORY_D29_MANAGEMENT_121",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "지금은 알고 계십니까?",
+          "text_ko": "지금은… 알고 계십니까?",
           "emotion_direction": "부드러움",
           "portrait_emotion": "stern",
           "source_line": 2443
@@ -1135,7 +1135,7 @@
           "id": "STORY_D29_MANAGEMENT_122",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "그래. 이 성, 여기 사는 녀석들, 우리가 함께 정한 방식. 전부 내 이름에 걸 수 있다.",
+          "text_ko": "그래. 이 성, 식구들, 우리가 함께 택한 방식. 전부 내 이름을 걸 수 있다.",
           "emotion_direction": "모두를봄",
           "portrait_emotion": "serious",
           "source_line": 2444
@@ -1144,7 +1144,7 @@
           "id": "STORY_D29_MANAGEMENT_123",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "마지막 선언을 선택하십시오.",
+          "text_ko": "이제 마왕님의 마지막 선언을 선택하십시오.",
           "emotion_direction": "안내",
           "portrait_emotion": "tutorial",
           "source_line": 2445
@@ -1153,43 +1153,43 @@
           "id": "STORY_D29_MANAGEMENT_124",
           "speaker_id": "NARRATOR",
           "speaker_label": "시스템",
-		  "text_ko": "최후 선언 — ‘라이벌 약속’, ‘성 수호’, 자격을 갖췄다면 ‘휴전문 제안’ 중 하나.",
-		  "emotion_direction": "선택",
-		  "portrait_emotion": "none",
-		  "source_line": 2446
-		}
-	  ]
-	},
-	{
-	  "id": "STORY_D29_DECLARATION",
-	  "day": 29,
-	  "title": "DAY 29 · 최후 선언 반응",
-	  "trigger": "day29_declaration_selected",
-	  "delivery": "blocking",
-	  "repeat_policy": "once_first_cycle_day",
-	  "priority": 40,
-	  "metadata": {
-		"title": "최후 선언 · 모두의 대답"
-	  },
-	  "cues": [
-		{
-		  "id": "STORY_D29_MANAGEMENT_125",
-		  "speaker_id": "CHR_DARKLORD_PLAYER",
-		  "speaker_label": "마왕",
-		  "text_ko": "레온에게 답장을 보낸다. 이번 결전이 끝나도 승부는 끝내지 않겠다고.",
-		  "emotion_direction": "결의",
-		  "portrait_emotion": "command",
-		  "source_line": 2450,
-		  "conditions": {
-			"all": [
-			  {
-				"fact": "day29_declaration",
-				"op": "eq",
-				"value": "rival_pact"
-			  }
-			]
-		  }
-		},
+          "text_ko": "최후 선언 — ‘라이벌 약속’, ‘성 수호’, 조건 충족 시 ‘휴전문 제안’ 중 선택.",
+          "emotion_direction": "선택",
+          "portrait_emotion": "none",
+          "source_line": 2446
+        }
+      ]
+    },
+    {
+      "id": "STORY_D29_DECLARATION",
+      "day": 29,
+      "title": "DAY 29 · 최후 선언 반응",
+      "trigger": "day29_declaration_selected",
+      "delivery": "blocking",
+      "repeat_policy": "once_first_cycle_day",
+      "priority": 40,
+      "metadata": {
+        "title": "최후 선언 · 모두의 대답"
+      },
+      "cues": [
+        {
+          "id": "STORY_D29_MANAGEMENT_125",
+          "speaker_id": "CHR_DARKLORD_PLAYER",
+          "speaker_label": "마왕",
+          "text_ko": "레온에게 답장을 보내라! 이번 결전이 끝나도 승부는 끝이 아니라고 말이지!",
+          "emotion_direction": "결의",
+          "portrait_emotion": "command",
+          "source_line": 2450,
+          "conditions": {
+            "all": [
+              {
+                "fact": "day29_declaration",
+                "op": "eq",
+                "value": "rival_pact"
+              }
+            ]
+          }
+        },
         {
           "id": "STORY_D29_MANAGEMENT_126",
           "speaker_id": "CHR_BATI",
@@ -1198,8 +1198,8 @@
           "emotion_direction": "확인",
           "portrait_emotion": "stern",
           "source_line": 2451,
-		  "conditions": {
-			"all": [
+          "conditions": {
+            "all": [
               {
                 "fact": "day29_declaration",
                 "op": "eq",
@@ -1212,7 +1212,7 @@
           "id": "STORY_D29_MANAGEMENT_127",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "이기고 또 싸우려고?",
+          "text_ko": "이기고 나서 또 싸우려는 거야?",
           "emotion_direction": "장난",
           "portrait_emotion": "happy",
           "source_line": 2452,
@@ -1230,7 +1230,7 @@
           "id": "STORY_D29_MANAGEMENT_128",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "우리가 계속 자란다면 저 녀석도 계속 올 거다. 다음에는 더 멋진 성에서 막아야지.",
+          "text_ko": "우리가 더 강해지면 녀석도 또 오겠지. 그때는 더 멋진 성에서 막아 주마!",
           "emotion_direction": "미소",
           "portrait_emotion": "soft",
           "source_line": 2453,
@@ -1248,7 +1248,7 @@
           "id": "STORY_D29_MANAGEMENT_129",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "그럼 새 길도 더 만들자!",
+          "text_ko": "그럼 새 길도 잔뜩 파 둘게!",
           "emotion_direction": "신남",
           "portrait_emotion": "eager",
           "source_line": 2454,
@@ -1266,7 +1266,7 @@
           "id": "STORY_D29_MANAGEMENT_130",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "일단 내일 길부터 지켜.",
+          "text_ko": "꿈도 크시네. 일단 내일 길부터나 지키셔.",
           "emotion_direction": "건조",
           "portrait_emotion": "proud",
           "source_line": 2455,
@@ -1284,7 +1284,7 @@
           "id": "STORY_D29_MANAGEMENT_131",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온의답신",
-          "text_ko": "약속을 받았습니다. 그러니 내일도, 그다음도 누구에게도 지지 마십시오.",
+          "text_ko": "약속을 받았습니다. 그러니 내일도, 그 후로도 누구에게도 지지 마십시오.",
           "emotion_direction": "기쁨숨김",
           "portrait_emotion": "determined",
           "source_line": 2456,
@@ -1302,7 +1302,7 @@
           "id": "STORY_D29_MANAGEMENT_132",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "어떤 도전자보다 이 성과 식구들을 먼저 지키겠다고 선언한다.",
+          "text_ko": "어떤 도전자보다 이 성과 내 식구들을 먼저 지키겠다고 선언한다!",
           "emotion_direction": "결의",
           "portrait_emotion": "command",
           "source_line": 2460,
@@ -1338,7 +1338,7 @@
           "id": "STORY_D29_MANAGEMENT_134",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "그럼 내일도 우리부터 보는 거네.",
+          "text_ko": "그럼 내일도 우리부터 챙겨 주는 거지?",
           "emotion_direction": "따뜻함",
           "portrait_emotion": "happy",
           "source_line": 2462,
@@ -1356,7 +1356,7 @@
           "id": "STORY_D29_MANAGEMENT_135",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "왕좌보다 먼저 너희를 보고, 승리보다 먼저 이 성을 남긴다.",
+          "text_ko": "왕좌보다 먼저 너희를 보고, 승리보다 먼저 이 성을 지켜내겠다!",
           "emotion_direction": "고개끄덕",
           "portrait_emotion": "serious",
           "source_line": 2463,
@@ -1374,7 +1374,7 @@
           "id": "STORY_D29_MANAGEMENT_136",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "그러면 우리도 마왕님부터 지킬게.",
+          "text_ko": "헤헤, 그럼 나도 마왕님부터 지킬게!",
           "emotion_direction": "씩씩",
           "portrait_emotion": "eager",
           "source_line": 2464,
@@ -1392,7 +1392,7 @@
           "id": "STORY_D29_MANAGEMENT_137",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "그게 이 성의 방식이니까.",
+          "text_ko": "훗, 그게 우리 마왕성의 방식이니까.",
           "emotion_direction": "부드러움",
           "portrait_emotion": "proud",
           "source_line": 2465,
@@ -1410,7 +1410,7 @@
           "id": "STORY_D29_MANAGEMENT_138",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온의답신",
-          "text_ko": "이해했습니다. 그렇다면 내일 당신이 지키는 전부를 넘어 보이겠습니다.",
+          "text_ko": "알겠습니다. 그렇다면 내일, 당신이 지키려는 모든 것을 넘어 보이겠습니다.",
           "emotion_direction": "진지",
           "portrait_emotion": "determined",
           "source_line": 2466,
@@ -1421,84 +1421,140 @@
                 "op": "eq",
                 "value": "castle_oath"
               }
-			]
-		  }
-		},
-		{
-		  "id": "STORY_D29_DECLARATION_ARMISTICE_001",
-		  "speaker_id": "CHR_DARKLORD_PLAYER",
-		  "speaker_label": "마왕",
-		  "text_ko": "세 전선 모두에게 같은 휴전문을 보낸다. 내일은 서로를 지우는 승부가 아니라, 각자의 백성을 지키는 끝을 고르자.",
-		  "emotion_direction": "대통합선언",
-		  "portrait_emotion": "command",
-		  "release_added": "v1.2.5",
-		  "conditions": {"all": [{"fact": "day29_declaration", "op": "eq", "value": "grand_armistice_request"}]}
-		},
-		{
-		  "id": "STORY_D29_DECLARATION_ARMISTICE_002",
-		  "speaker_id": "CHR_BATI",
-		  "speaker_label": "바티",
-		  "text_ko": "세 전선의 신뢰와 우리 성의 독립을 함께 건 ‘마왕성 휴전문 제안’으로 기록합니다.",
-		  "emotion_direction": "공식기록",
-		  "portrait_emotion": "stern",
-		  "release_added": "v1.2.5",
-		  "conditions": {"all": [{"fact": "day29_declaration", "op": "eq", "value": "grand_armistice_request"}]}
-		},
-		{
-		  "id": "STORY_D29_DECLARATION_ARMISTICE_003",
-		  "speaker_id": "CHR_HERO_LEON",
-		  "speaker_label": "레온의 답신",
-		  "text_ko": "당신이 성을 지켜 낸다면, 나는 검을 거두고 그 제안을 왕국 앞에서 직접 증언하겠습니다.",
-		  "emotion_direction": "명예로운수락",
-		  "portrait_emotion": "determined",
-		  "release_added": "v1.2.5",
-		  "conditions": {"all": [{"fact": "day29_declaration", "op": "eq", "value": "grand_armistice_request"}]}
-		},
-		{
-		  "id": "STORY_D29_DECLARATION_ARMISTICE_004",
-		  "speaker_id": "CHR_SELEN",
-		  "speaker_label": "셀렌의 답신",
-		  "text_ko": "공병대는 민간 통로를 열어 두겠습니다. 내일의 전투가 끝나면 조건부터 함께 검토하죠.",
-		  "emotion_direction": "신중한수락",
-		  "portrait_emotion": "checklist",
-		  "release_added": "v1.2.5",
-		  "conditions": {"all": [{"fact": "day29_declaration", "op": "eq", "value": "grand_armistice_request"}]}
-		},
-		{
-		  "id": "STORY_D29_DECLARATION_ARMISTICE_005",
-		  "speaker_id": "CHR_ROMAN",
-		  "speaker_label": "로만의 답신",
-		  "text_ko": "보급대는 어느 쪽도 굶지 않게 준비하겠다. 허튼 약속이면 내가 가장 먼저 장부를 들이밀 테지만.",
-		  "emotion_direction": "현실적인동의",
-		  "portrait_emotion": "exhausted_command",
-		  "release_added": "v1.2.5",
-		  "conditions": {"all": [{"fact": "day29_declaration", "op": "eq", "value": "grand_armistice_request"}]}
-		},
-		{
-		  "id": "STORY_D29_DECLARATION_ARMISTICE_006",
-		  "speaker_id": "CHR_PUDDING",
-		  "speaker_label": "푸딩",
-		  "text_ko": "그럼 내일은 다 지키고, 모레는 같이 밥 먹는 거네! 왕좌 앞은 더 꽉 막을게.",
-		  "emotion_direction": "환한결의",
-		  "portrait_emotion": "happy",
-		  "release_added": "v1.2.5",
-		  "conditions": {"all": [{"fact": "day29_declaration", "op": "eq", "value": "grand_armistice_request"}]}
-		},
-		{
-		  "id": "STORY_D29_DECLARATION_ARMISTICE_007",
-		  "speaker_id": "CHR_DARKLORD_PLAYER",
-		  "speaker_label": "마왕",
-		  "text_ko": "좋아. 내일 우리 성이 서 있다는 사실로, 이 휴전문의 첫 조항을 증명한다.",
-		  "emotion_direction": "결전명령",
-		  "portrait_emotion": "command",
-		  "release_added": "v1.2.5",
-		  "conditions": {"all": [{"fact": "day29_declaration", "op": "eq", "value": "grand_armistice_request"}]}
-		},
-		{
-		  "id": "STORY_D29_MANAGEMENT_139",
+            ]
+          }
+        },
+        {
+          "id": "STORY_D29_DECLARATION_ARMISTICE_001",
+          "speaker_id": "CHR_DARKLORD_PLAYER",
+          "speaker_label": "마왕",
+          "text_ko": "세 전선에 휴전문을 보내라! 파멸 대신 서로의 백성을 지키는 결말을 맺자고!",
+          "emotion_direction": "대통합선언",
+          "portrait_emotion": "command",
+          "release_added": "v1.2.5",
+          "conditions": {
+            "all": [
+              {
+                "fact": "day29_declaration",
+                "op": "eq",
+                "value": "grand_armistice_request"
+              }
+            ]
+          }
+        },
+        {
+          "id": "STORY_D29_DECLARATION_ARMISTICE_002",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "대마왕성 열한 구역의 배치, 시설, 지침을 최종전 상태로 고정합니다.",
+          "text_ko": "세 전선의 신뢰와 성의 독립을 건 ‘마왕성 휴전 제안’으로 기록합니다.",
+          "emotion_direction": "공식기록",
+          "portrait_emotion": "stern",
+          "release_added": "v1.2.5",
+          "conditions": {
+            "all": [
+              {
+                "fact": "day29_declaration",
+                "op": "eq",
+                "value": "grand_armistice_request"
+              }
+            ]
+          }
+        },
+        {
+          "id": "STORY_D29_DECLARATION_ARMISTICE_003",
+          "speaker_id": "CHR_HERO_LEON",
+          "speaker_label": "레온의 답신",
+          "text_ko": "당신이 성을 지켜낸다면, 검을 거두고 왕국 앞에서 그 제안을 직접 증언하겠습니다.",
+          "emotion_direction": "명예로운수락",
+          "portrait_emotion": "determined",
+          "release_added": "v1.2.5",
+          "conditions": {
+            "all": [
+              {
+                "fact": "day29_declaration",
+                "op": "eq",
+                "value": "grand_armistice_request"
+              }
+            ]
+          }
+        },
+        {
+          "id": "STORY_D29_DECLARATION_ARMISTICE_004",
+          "speaker_id": "CHR_SELEN",
+          "speaker_label": "셀렌의 답신",
+          "text_ko": "공병대는 민간 통로를 확보하겠습니다. 내일 전투가 끝나면 조건부터 함께 검토하죠.",
+          "emotion_direction": "신중한수락",
+          "portrait_emotion": "checklist",
+          "release_added": "v1.2.5",
+          "conditions": {
+            "all": [
+              {
+                "fact": "day29_declaration",
+                "op": "eq",
+                "value": "grand_armistice_request"
+              }
+            ]
+          }
+        },
+        {
+          "id": "STORY_D29_DECLARATION_ARMISTICE_005",
+          "speaker_id": "CHR_ROMAN",
+          "speaker_label": "로만의 답신",
+          "text_ko": "어느 쪽도 굶지 않게 식량을 풀지. 헛소리면 내가 제일 먼저 장부로 후려치겠지만.",
+          "emotion_direction": "현실적인동의",
+          "portrait_emotion": "exhausted_command",
+          "release_added": "v1.2.5",
+          "conditions": {
+            "all": [
+              {
+                "fact": "day29_declaration",
+                "op": "eq",
+                "value": "grand_armistice_request"
+              }
+            ]
+          }
+        },
+        {
+          "id": "STORY_D29_DECLARATION_ARMISTICE_006",
+          "speaker_id": "CHR_PUDDING",
+          "speaker_label": "푸딩",
+          "text_ko": "그럼 내일은 다 지키고 모레는 다 같이 밥 먹는 거네! 왕좌 앞은 푸딩이 꽉 막을게!",
+          "emotion_direction": "환한결의",
+          "portrait_emotion": "happy",
+          "release_added": "v1.2.5",
+          "conditions": {
+            "all": [
+              {
+                "fact": "day29_declaration",
+                "op": "eq",
+                "value": "grand_armistice_request"
+              }
+            ]
+          }
+        },
+        {
+          "id": "STORY_D29_DECLARATION_ARMISTICE_007",
+          "speaker_id": "CHR_DARKLORD_PLAYER",
+          "speaker_label": "마왕",
+          "text_ko": "좋아! 내일 우리 성이 버텨내는 것으로 이 휴전문의 첫 조항을 증명해 보이겠다!",
+          "emotion_direction": "결전명령",
+          "portrait_emotion": "command",
+          "release_added": "v1.2.5",
+          "conditions": {
+            "all": [
+              {
+                "fact": "day29_declaration",
+                "op": "eq",
+                "value": "grand_armistice_request"
+              }
+            ]
+          }
+        },
+        {
+          "id": "STORY_D29_MANAGEMENT_139",
+          "speaker_id": "CHR_BATI",
+          "speaker_label": "바티",
+          "text_ko": "대마왕성 열한 구역의 배치와 시설, 지침을 결전 상태로 고정합니다.",
           "emotion_direction": "공식",
           "portrait_emotion": "stern",
           "source_line": 2470
@@ -1507,7 +1563,7 @@
           "id": "STORY_D29_MANAGEMENT_140",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "승리 축하금 장부를 맨 위에 올려두겠습니다.",
+          "text_ko": "승리 축하금 장부를 책상 맨 위에 올려두겠습니다.",
           "emotion_direction": "긴장",
           "portrait_emotion": "panic",
           "source_line": 2471
@@ -1516,7 +1572,7 @@
           "id": "STORY_D29_MANAGEMENT_141",
           "speaker_id": "CHR_THIEF_NIA",
           "speaker_label": "니아",
-          "text_ko": "내일 문이 남아 있으면 보물 방에 처음으로 만점 줄게.",
+          "text_ko": "내일 문짝이 멀쩡하면 보물 창고 점검에 처음으로 만점 줄게.",
           "emotion_direction": "미소",
           "portrait_emotion": "teasing",
           "source_line": 2472
@@ -1525,7 +1581,7 @@
           "id": "STORY_D29_MANAGEMENT_142",
           "speaker_id": "CHR_ROLO",
           "speaker_label": "로로",
-          "text_ko": "마지막 소문은 제가 직접 성 밖으로 퍼뜨리겠습니다.",
+          "text_ko": "마지막 소문은 제가 직접 성 밖으로 퍼뜨리고 오겠습니다!",
           "emotion_direction": "결의",
           "portrait_emotion": "mischief",
           "source_line": 2473
@@ -1534,7 +1590,7 @@
           "id": "STORY_D29_MANAGEMENT_143",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "왕좌 앞 준비 끝.",
+          "text_ko": "왕좌 앞, 준비 끝!",
           "emotion_direction": "씩씩",
           "portrait_emotion": "happy",
           "source_line": 2474
@@ -1543,7 +1599,7 @@
           "id": "STORY_D29_MANAGEMENT_144",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "추격로 준비 끝.",
+          "text_ko": "추격로도 준비 완료!",
           "emotion_direction": "씩씩",
           "portrait_emotion": "eager",
           "source_line": 2475
@@ -1552,7 +1608,7 @@
           "id": "STORY_D29_MANAGEMENT_145",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "후열 사선 준비 끝.",
+          "text_ko": "후열 사선도 세팅 끝!",
           "emotion_direction": "차분",
           "portrait_emotion": "proud",
           "source_line": 2476
@@ -1561,7 +1617,7 @@
           "id": "STORY_D29_MANAGEMENT_146",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "모든 준비가 끝났습니다. 명령을 기다립니다, 마왕님.",
+          "text_ko": "모든 준비를 마쳤습니다. 명령을 내려 주십시오, 마왕님.",
           "emotion_direction": "신뢰",
           "portrait_emotion": "stern",
           "source_line": 2477
@@ -1570,7 +1626,7 @@
           "id": "STORY_D29_MANAGEMENT_147",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "남의 흉내로 시작했어도 이 성은 우리가 키웠다. 내일은 내 이름과 우리 방식으로 지킨다.",
+          "text_ko": "흉내로 시작했어도 이 성은 우리가 키웠다. 내일은 내 이름과 우리 방식으로 지킨다!",
           "emotion_direction": "선언",
           "portrait_emotion": "command",
           "source_line": 2478

@@ -827,7 +827,7 @@
       "stage": "LV01_NAME_ENTRY",
       "focus": "NameInput",
       "text_key": "tutorial.step.TUT_010_NAME",
-      "text": "마왕명을 입력하세요. 이후 모든 대사에서 \"당신의 마왕명\"으로 표시됩니다.",
+      "text": "마왕 이름을 적어 주세요. 이후 대사에 그대로 표시됩니다.",
       "block_until": "name_valid"
     },
     {
@@ -835,7 +835,7 @@
       "stage": "LV02_OPENING_CUTSCENE",
       "focus": "ROOM_THRONE",
       "text_key": "tutorial.step.TUT_020_THRONE_HP",
-      "text": "입구에서 왕좌까지 자동 길이 이어집니다. 왕좌 HP가 0이면 패배합니다. 마왕의 체면보다 먼저 지켜야 합니다.",
+      "text": "입구에서 왕좌로 길이 이어집니다. 왕좌 HP가 0이면 패배합니다.",
       "block_until": "dialogue_closed",
       "map_targets": [
         "PLOT_THRONE",
@@ -848,7 +848,7 @@
       "stage": "LV03_DAY01_MANAGEMENT_TUTORIAL",
       "focus": "CHR_GOB",
       "text_key": "tutorial.step.TUT_030_SELECT_SLIME",
-      "text": "건설 팔레트 카드는 부지에 자유롭게 놓습니다. 푸딩은 전열, 핀은 후열을 지킵니다. 곱을 선택해 강화할 쪽을 정하세요.",
+      "text": "푸딩은 전열, 핀은 후열입니다. 곱으로 보강할 쪽을 고르세요.",
       "block_until": "unit_selected",
       "map_targets": [
         "BUILD_PALETTE_CARD",
@@ -861,7 +861,7 @@
       "stage": "LV03_DAY01_MANAGEMENT_TUTORIAL",
       "focus": "DAY1_GOBLIN_FORMATION",
       "text_key": "tutorial.step.TUT_040_DEPLOY_SLIME",
-      "text": "건물은 고스트와 자동 길을 확인해 놓으면 즉시 설치됩니다. 녹색은 가능, 빨강은 불가입니다. 곱은 푸딩의 전열 또는 핀의 후열에서 시작합니다.",
+      "text": "녹색 부지에 놓으면 바로 배치됩니다. 전열이나 후열에 놓으세요.",
       "block_until": "unit_deployed",
       "map_targets": [
         "BUILD_GHOST",
@@ -875,7 +875,7 @@
       "stage": "LV05_DAY01_RESULT",
       "focus": "GrowthReviewButton",
       "text_key": "tutorial.step.TUT_090_RESULT_GROWTH",
-      "text": "전투가 끝나면 몬스터에게 경험치가 쌓입니다. 성장 확인을 눌러 이번 전투에서 오른 경험치와 레벨을 확인하세요.",
+      "text": "전투 후 경험치가 쌓입니다. 성장 확인에서 레벨을 살펴보세요.",
       "block_until": "growth_reviewed"
     },
     {
@@ -883,7 +883,7 @@
       "stage": "LV06_DAY02_MANAGEMENT_TREASURE",
       "focus": "ROOM_SPIKE_CORRIDOR",
       "text_key": "tutorial.step.TUT_110_TRAP_CORRIDOR",
-      "text": "가시 복도를 선택하세요. 이곳에서 방 지침으로 침입자의 이동을 유도할 수 있습니다.",
+      "text": "가시 복도를 눌러 방 지침으로 침입자의 동선을 유도하세요.",
       "block_until": "room_selected"
     },
     {
@@ -891,7 +891,7 @@
       "stage": "LV06_DAY02_MANAGEMENT_TREASURE",
       "focus": "ROOM_DIRECTIVE_TRAP_LURE",
       "text_key": "tutorial.step.TUT_120_TRAP_LURE",
-      "text": "가시 복도를 선택했습니다. 방 지침: 함정 유도로 적을 함정 구역에 오래 붙잡으세요.",
+      "text": "방 지침: 함정 유도로 적을 가시 위에 더 오래 붙잡으세요.",
       "block_until": "room_directive_set"
     },
     {
@@ -899,7 +899,7 @@
       "stage": "LV07_DAY02_BATTLE_THIEF",
       "focus": "CHR_GOB",
       "text_key": "tutorial.step.TUT_130_GOBLIN_CONTROL",
-      "text": "고블린의 기본 AI는 도둑을 먼저 쫓습니다. 이 자동 추격은 명령이 없을 때의 기준 행동이며, 집중 명령을 쓰면 선택한 적이 더 높은 우선순위가 됩니다.",
+      "text": "고블린은 도둑 추격이 기본 기준 행동입니다. 집중 명령을 쓰면 선택한 적을 먼저 노립니다.",
       "block_until": "goblin_attacks_once"
     },
     {
@@ -907,7 +907,7 @@
       "stage": "LV09_DAY03_MANAGEMENT_HERO",
       "focus": "ROOM_RECOVERY_NEST",
       "text_key": "tutorial.step.TUT_210_RECOVERY_NEST",
-      "text": "회복 둥지는 후퇴한 몬스터를 회복시킵니다. 보스전에서는 생존이 피해량만큼 중요합니다.",
+      "text": "회복 둥지는 후퇴한 부하를 치료합니다. 보스전의 핵심입니다.",
       "block_until": "room_selected"
     },
     {
@@ -915,7 +915,7 @@
       "stage": "LV09_DAY03_MANAGEMENT_HERO",
       "focus": "ROOM_DIRECTIVE_RETREAT_LINE",
       "text_key": "tutorial.step.TUT_220_RETREAT_LINE",
-      "text": "방 지침: 후퇴선 유지는 몬스터가 너무 깊게 추격하지 않게 합니다.",
+      "text": "방 지침: 후퇴선 유지는 부하가 너무 깊이 쫓지 않게 막습니다.",
       "block_until": "room_directive_set"
     },
     {
@@ -923,7 +923,7 @@
       "stage": "LV10_DAY03_BATTLE_HERO",
       "focus": "CHR_PYNN",
       "text_key": "tutorial.step.TUT_230_IMP_FIREBALL",
-      "text": "임프는 안전한 거리에서 화염구를 자동으로 사용합니다. 마력과 지시에 따라 발동되는 순간을 확인하세요.",
+      "text": "임프는 안전거리에서 마력이 차면 자동으로 화염구를 쏩니다.",
       "block_until": "imp_casts_fireball"
     },
     {
@@ -931,14 +931,14 @@
       "stage": "LV10_DAY03_BATTLE_HERO",
       "focus": "BossHpBar",
       "text_key": "tutorial.step.TUT_240_BOSS_HP",
-      "text": "보스는 체력 구간마다 대사가 발생하고 행동이 바뀔 수 있습니다.",
+      "text": "보스는 체력이 줄 때마다 대사와 행동 패턴이 바뀝니다.",
       "block_until": "boss_hp_50"
     },
     {
       "id": "TUT_310_RAID_PREVIEW",
       "stage": "LV12_DAY04_RAID_PREVIEW",
       "focus": "WorldMapPanel",
-      "text": "DAY 04부터는 마왕군이 밖으로 나가 악명을 쌓고, 정규 캠페인이 이어집니다.",
+      "text": "DAY 04부터 성 밖 원정으로 악명을 쌓는 본편이 시작됩니다.",
       "block_until": "dialogue_closed"
     }
   ],
@@ -959,7 +959,7 @@
       "emotion": "dry",
       "trigger": "invalid_empty",
       "text_key": "name.dialogue.invalid_empty",
-      "text": "공란은 곤란합니다. ‘이름 없는 공포’는 이미 상표가 있을 가능성이 큽니다."
+      "text": "공란은 곤란합니다. ‘이름 없는 공포’는 이미 상표가 등록돼 있을 겁니다."
     },
     {
       "id": "D_NAME_BATI_003",
@@ -968,7 +968,7 @@
       "emotion": "dry",
       "trigger": "invalid_too_long",
       "text_key": "name.dialogue.invalid_too_long",
-      "text": "이름이 너무 깁니다. 부하들이 외치다 지치면 사기 수치가 하락합니다."
+      "text": "이름이 너무 깁니다. 부하들이 외치다 지치면 사기가 떨어집니다."
     },
     {
       "id": "D_NAME_PLAYER_001",
@@ -976,7 +976,7 @@
       "speaker": "CHR_DARKLORD_PLAYER",
       "emotion": "proud",
       "trigger": "confirm_name",
-      "text": "좋다. 오늘부터 나의 이름은 {{player_name}}. 동굴의 어둠이 이 이름을 외우게 될 것이다!"
+      "text": "좋다. 오늘부터 내 이름은 {{player_name}}! 이 동굴의 어둠도 곧 외우게 될 거다!"
     },
     {
       "id": "D_NAME_BATI_004",
@@ -984,7 +984,7 @@
       "speaker": "CHR_BATI",
       "emotion": "neutral",
       "trigger": "confirm_name",
-      "text": "등록 완료. 현재 어둠의 암기력은 확인되지 않았습니다."
+      "text": "등록 완료입니다. 어둠의 암기력은 아직 확인되지 않았습니다."
     },
     {
       "id": "D_OP_NARR_001",
@@ -992,7 +992,7 @@
       "speaker": "NARRATOR",
       "emotion": "none",
       "trigger": "opening_start",
-      "text": "깊은 산속, 지도에도 잘 안 나오고 배달도 자주 취소되는 동굴 하나가 있었다."
+      "text": "깊은 산속, 지도에도 잘 안 나오고 배달도 번번이 끊기는 동굴 하나가 있었다."
     },
     {
       "id": "D_OP_NARR_002",
@@ -1000,7 +1000,7 @@
       "speaker": "NARRATOR",
       "emotion": "none",
       "trigger": "opening_start",
-      "text": "그곳에 오늘, 한 명의 F급 신입 마왕이 입주했다."
+      "text": "그곳에 오늘, F급 신입 마왕 한 명이 입주했다."
     },
     {
       "id": "D_OP_PLAYER_001",
@@ -1008,7 +1008,7 @@
       "speaker": "CHR_DARKLORD_PLAYER",
       "emotion": "proud",
       "trigger": "after_narration",
-      "text": "크흠. 오늘부터 이곳은 나의 마왕성이다!"
+      "text": "크흠! 오늘부터 이곳이 나의 마왕성이다!"
     },
     {
       "id": "D_OP_BATI_001",
@@ -1016,7 +1016,7 @@
       "speaker": "CHR_BATI",
       "emotion": "dry",
       "trigger": "after_player",
-      "text": "정정합니다. 현재 등록 기준상 ‘축축한 원룸형 동굴’입니다."
+      "text": "정정합니다. 현재 등기 기준으로는 ‘축축한 원룸형 동굴’입니다."
     },
     {
       "id": "D_OP_PLAYER_002",
@@ -1024,7 +1024,7 @@
       "speaker": "CHR_DARKLORD_PLAYER",
       "emotion": "flustered",
       "trigger": "after_bati",
-      "text": "그럼 오늘부터 이곳은 공포의 원룸이다!"
+      "text": "그, 그럼 오늘부터 이곳은 공포의 원룸이다!"
     },
     {
       "id": "D_OP_GOLDIN_001",
@@ -1032,7 +1032,7 @@
       "speaker": "CHR_GOLDIN",
       "emotion": "accounting",
       "trigger": "goldin_intro",
-      "text": "회계 담당 골딘입니다. 공포 예산은 없고, 원룸 관리비는 있습니다."
+      "text": "회계 담당 골딘입니다. 공포 예산은 없고, 원룸 관리비 청구서는 있습니다."
     },
     {
       "id": "D_OP_PLAYER_003",
@@ -1040,7 +1040,7 @@
       "speaker": "CHR_DARKLORD_PLAYER",
       "emotion": "serious",
       "trigger": "throne_reveal",
-      "text": "저 왕좌만은 지킨다. 낡았어도 내 왕좌다."
+      "text": "저 왕좌만은 끝까지 지킨다. 낡았어도 내 왕좌니까."
     },
     {
       "id": "D_OP_BATI_002",
@@ -1048,7 +1048,7 @@
       "speaker": "CHR_BATI",
       "emotion": "neutral",
       "trigger": "throne_reveal",
-      "text": "중요 안내입니다. 왕좌의 방 HP가 0이 되면 패배합니다. 체면도 함께 손상됩니다."
+      "text": "안내드립니다. 왕좌의 방 HP가 0이 되면 패배하며, 마왕님 체면도 함께 무너집니다."
     },
     {
       "id": "D_OP_PLAYER_004",
@@ -1056,7 +1056,7 @@
       "speaker": "CHR_DARKLORD_PLAYER",
       "emotion": "determined",
       "trigger": "opening_end",
-      "text": "좋다. 왕좌도, 부하도, 내 이름도 지킨다. 그리고 언젠가 진짜 마왕성이 된다!"
+      "text": "좋다. 왕좌도, 식구들도, 내 이름도 다 지킨다! 언젠간 진짜 마왕성으로 키울 거다!"
     },
     {
       "id": "D_OP_BATI_003",
@@ -1064,7 +1064,7 @@
       "speaker": "CHR_BATI",
       "emotion": "dry",
       "trigger": "opening_end",
-      "text": "목표가 명확합니다. 문제는 첫 침입자가 벌써 입구에 있다는 점입니다."
+      "text": "훌륭한 포부입니다. 다만 첫 침입자가 벌써 입구까지 와 있습니다."
     },
     {
       "id": "D01_PRE_BATI_001",
@@ -1072,7 +1072,7 @@
       "speaker": "CHR_BATI",
       "emotion": "tutorial",
       "trigger": "management_open",
-      "text": "DAY 01입니다. 오늘의 목표는 ‘마왕성이라고 우기기 전에 무너지지 않기’입니다."
+      "text": "DAY 01입니다. 오늘 목표는 ‘마왕성이라 우기기 전에 무너지지 않기’입니다."
     },
     {
       "id": "D01_PRE_PLAYER_001",
@@ -1080,7 +1080,7 @@
       "speaker": "CHR_DARKLORD_PLAYER",
       "emotion": "proud",
       "trigger": "management_open_extended",
-      "text": "목표명이 좀 초라하지 않나?"
+      "text": "목표 이름이 좀 너무 초라한 거 아닌가?"
     },
     {
       "id": "D01_PRE_BATI_002",
@@ -1088,7 +1088,7 @@
       "speaker": "CHR_BATI",
       "emotion": "dry",
       "trigger": "management_open_extended",
-      "text": "현재 시설 규모와 일치합니다."
+      "text": "현재 시설 규모를 정확히 반영했습니다."
     },
     {
       "id": "D01_PUDDING_INTRO_001",
@@ -1096,7 +1096,7 @@
       "speaker": "CHR_PUDDING",
       "emotion": "happy",
       "trigger": "select_slime",
-      "text": "푸딩, 막을게! 길도 막고 말도 막고 가끔 생각도 막아!"
+      "text": "마왕님, 푸딩이 막을게! 길도 막고, 말도 막고, 가끔은 생각도 막아!"
     },
     {
       "id": "D01_PLAYER_PUDDING_001",
@@ -1104,7 +1104,7 @@
       "speaker": "CHR_DARKLORD_PLAYER",
       "emotion": "soft",
       "trigger": "select_slime",
-      "text": "좋다, 푸딩. 오늘 우리 성의 첫인상은 너다."
+      "text": "좋다, 푸딩. 오늘 우리 성의 첫인상은 네게 맡긴다."
     },
     {
       "id": "D01_BATI_PUDDING_001",
@@ -1112,7 +1112,7 @@
       "speaker": "CHR_BATI",
       "emotion": "dry",
       "trigger": "select_slime",
-      "text": "첫인상이 말랑해졌습니다. 방어력은 의외로 괜찮습니다."
+      "text": "첫인상이 한결 말랑해졌습니다. 방어력은 의외로 든든합니다."
     },
     {
       "id": "D01_GOB_INTRO_001",
@@ -1120,7 +1120,7 @@
       "speaker": "CHR_GOB",
       "emotion": "eager",
       "trigger": "select_goblin",
-      "text": "곱, 때릴까? 지금? 아니면 지금보다 더 지금?"
+      "text": "곱이 때릴까? 지금? 아니면 지금보다 더 빨리?!"
     },
     {
       "id": "D01_PLAYER_GOB_001",
@@ -1128,7 +1128,7 @@
       "speaker": "CHR_DARKLORD_PLAYER",
       "emotion": "command",
       "trigger": "select_goblin",
-      "text": "아직이다. 마왕의 명령은 타이밍이다."
+      "text": "아직이다. 마왕의 지휘는 타이밍이 생명이다."
     },
     {
       "id": "D01_GOB_002",
@@ -1136,7 +1136,7 @@
       "speaker": "CHR_GOB",
       "emotion": "eager",
       "trigger": "select_goblin",
-      "text": "그럼 타이밍을 때릴까?"
+      "text": "그럼 그 타이밍을 때리면 돼?"
     },
     {
       "id": "D01_PYNN_INTRO_001",
@@ -1144,7 +1144,7 @@
       "speaker": "CHR_PYNN",
       "emotion": "proud",
       "trigger": "select_imp",
-      "text": "핀 등장. 화염구 준비 완료. 허가만 주면 아주 작고 합법적인 재앙을 만들게."
+      "text": "핀 등장! 화염구 준비 끝. 신호만 주면 아주 작고 합법적인 재앙을 보여 줄게."
     },
     {
       "id": "D01_BATI_PYNN_001",
@@ -1152,7 +1152,7 @@
       "speaker": "CHR_BATI",
       "emotion": "dry",
       "trigger": "select_imp",
-      "text": "합법 여부는 왕국 기준으로 불리합니다. 그래도 후방 배치에는 적합합니다."
+      "text": "왕국 법으로는 불법에 가깝습니다만, 후방 화력으로는 아주 적합합니다."
     },
     {
       "id": "D01_PRE_BATI_003",
@@ -1160,7 +1160,7 @@
       "speaker": "CHR_BATI",
       "emotion": "tutorial",
       "trigger": "global_directive_defend",
-      "text": "전체 지침: 사수. 부하들이 방어선을 지키는 데 집중합니다."
+      "text": "전체 지침: 사수입니다. 부하들이 자리를 지키며 방어선에 집중합니다."
     },
     {
       "id": "D01_PRE_PLAYER_002",
@@ -1168,7 +1168,7 @@
       "speaker": "CHR_DARKLORD_PLAYER",
       "emotion": "command",
       "trigger": "room_directive_block",
-      "text": "입구를 봉쇄해라. 손님맞이는 끝났다. 애초에 초대도 안 했다!"
+      "text": "입구를 봉쇄해라! 손님맞이는 끝이다. 애초에 초대한 적도 없다!"
     },
     {
       "id": "D01_BTL_MILO_001",
@@ -1176,7 +1176,7 @@
       "speaker": "CHR_EXPLORER_MILO",
       "emotion": "curious",
       "trigger": "enemy_spawn",
-      "text": "여기가 그 수상한 구멍인가? 안녕하세요? 혹시 무너질 예정이신가요?"
+      "text": "여기가 그 수상한 구멍인가요? 계세요? 혹시 곧 무너질 예정인가요?"
     },
     {
       "id": "D01_BTL_PLAYER_001",
@@ -1184,7 +1184,7 @@
       "speaker": "CHR_DARKLORD_PLAYER",
       "emotion": "offended",
       "trigger": "enemy_spawn",
-      "text": "구멍이 아니다. 마왕성이다. 아직 겸손한 형태일 뿐이다!"
+      "text": "구멍이 아니라 마왕성이다! 아직 조금 소박한 형태일 뿐이다!"
     },
     {
       "id": "D01_BTL_BATI_001",
@@ -1192,7 +1192,7 @@
       "speaker": "CHR_BATI",
       "emotion": "tutorial",
       "trigger": "enemy_spawn",
-      "text": "침입자 확인. 탐험가 유형입니다. 왕좌보다 호기심이 먼저 움직입니다."
+      "text": "침입자 확인. 탐험가 유형입니다. 왕좌보다 호기심이 앞서는 상대입니다."
     },
     {
       "id": "D01_BTL_MILO_002",
@@ -1200,7 +1200,7 @@
       "speaker": "CHR_EXPLORER_MILO",
       "emotion": "curious",
       "trigger": "enter_spike_corridor",
-      "text": "오, 복도에 가시가 있네요. 인테리어인가요?"
+      "text": "오, 복도 바닥에 가시가 돋아 있네요. 요즘 유행하는 인테리어인가요?"
     },
     {
       "id": "D01_BTL_PLAYER_002",
@@ -1208,7 +1208,7 @@
       "speaker": "CHR_DARKLORD_PLAYER",
       "emotion": "proud",
       "trigger": "trap_triggered",
-      "text": "인테리어 겸 보안이다! 아주 실용적인 공포지!"
+      "text": "인테리어 겸 보안 시설이다! 아주 실용적인 공포지!"
     },
     {
       "id": "D01_BTL_MILO_003",
@@ -1216,7 +1216,7 @@
       "speaker": "CHR_EXPLORER_MILO",
       "emotion": "panic",
       "trigger": "low_hp",
-      "text": "잠깐만요, 조사 보고서 제목을 ‘구멍 아님’으로 고칠게요!"
+      "text": "잠깐만요! 조사 보고서 제목을 당장 ‘구멍 아님’으로 고칠게요!"
     },
     {
       "id": "D01_WIN_PLAYER_001",
@@ -1224,7 +1224,7 @@
       "speaker": "CHR_DARKLORD_PLAYER",
       "emotion": "proud",
       "trigger": "win",
-      "text": "첫 침입자를 물리쳤다! 이것이 마왕성의 위엄이다!"
+      "text": "첫 침입자를 쫓아냈다! 보았느냐, 이게 마왕성의 위엄이다!"
     },
     {
       "id": "D01_WIN_BATI_001",
@@ -1232,7 +1232,7 @@
       "speaker": "CHR_BATI",
       "emotion": "dry",
       "trigger": "win",
-      "text": "기록하겠습니다. ‘수상한 구멍’에서 ‘위험할 수도 있는 구멍’으로 평판이 상승했습니다."
+      "text": "기록하겠습니다. 평판이 ‘수상한 구멍’에서 ‘위험할지도 모를 구멍’으로 올랐습니다."
     },
     {
       "id": "D01_WIN_GOLDIN_001",
@@ -1240,7 +1240,7 @@
       "speaker": "CHR_GOLDIN",
       "emotion": "accounting",
       "trigger": "win",
-      "text": "보상 정산 완료. 악명 +1, 골드 소량. 위엄은 장부상 무형자산입니다."
+      "text": "보상 정산 완료입니다. 악명 +1, 골드 소량. 위엄은 장부상 무형자산입니다."
     },
     {
       "id": "D01_LOSE_BATI_001",
@@ -1248,7 +1248,7 @@
       "speaker": "CHR_BATI",
       "emotion": "stern",
       "trigger": "lose",
-      "text": "왕좌의 방 HP가 0이 되었습니다. 마왕성은 첫날부터 부동산 분쟁 상태입니다."
+      "text": "왕좌의 방 HP가 0입니다. 첫날부터 마왕성이 부동산 분쟁에 휘말렸습니다."
     },
     {
       "id": "D02_PRE_GOLDIN_001",
@@ -1256,7 +1256,7 @@
       "speaker": "CHR_GOLDIN",
       "emotion": "accounting",
       "trigger": "management_open",
-      "text": "보물 보관실을 열었습니다. 지도에 보이는 [+ 건설 가능] 슬롯에는 같은 전선을 지킬 시설을 둘 수 있습니다."
+      "text": "보물 보관실을 열었습니다. [+ 건설 가능] 칸에 같은 전선을 지킬 시설을 두십시오."
     },
     {
       "id": "D02_PRE_PLAYER_001",
@@ -1264,7 +1264,7 @@
       "speaker": "CHR_DARKLORD_PLAYER",
       "emotion": "proud",
       "trigger": "management_open",
-      "text": "보물 보관실이라. 드디어 마왕성다운 울림이 생겼군."
+      "text": "보물 보관실이라! 드디어 마왕성다운 이름이 하나 생겼군."
     },
     {
       "id": "D02_PRE_BATI_001",
@@ -1272,7 +1272,7 @@
       "speaker": "CHR_BATI",
       "emotion": "dry",
       "trigger": "management_open",
-      "text": "주의하십시오. 이름이 그럴듯해지는 순간 도적이 관심을 가집니다."
+      "text": "주의하십시오. 방 이름이 그럴듯해지는 순간 도적이 냄새를 맡습니다."
     },
     {
       "id": "D02_PRE_NIA_001",
@@ -1280,7 +1280,7 @@
       "speaker": "CHR_THIEF_NIA",
       "emotion": "teasing",
       "trigger": "enemy_preview",
-      "text": "안녕, 신입 마왕. 보물 보관실 오픈 축하해. 개업 첫 도난은 내가 맡을게."
+      "text": "안녕, 신입 마왕. 보물 보관실 개업 축하해! 첫 도난 기념식은 내가 맡을게."
     },
     {
       "id": "D02_PRE_PLAYER_002",
@@ -1288,7 +1288,7 @@
       "speaker": "CHR_DARKLORD_PLAYER",
       "emotion": "offended",
       "trigger": "enemy_preview",
-      "text": "축하만 하고 돌아가라. 리본 커팅은 허가하지만 금고 커팅은 금지다!"
+      "text": "축하 인사만 두고 돌아가라! 테이프 커팅은 돼도 금고 커팅은 절대 금지다!"
     },
     {
       "id": "D02_PRE_NIA_002",
@@ -1296,7 +1296,7 @@
       "speaker": "CHR_THIEF_NIA",
       "emotion": "teasing",
       "trigger": "enemy_preview",
-      "text": "보안 멘트는 10점 만점에 6점. 귀여움 가산점 1점."
+      "text": "경비 멘트는 10점 만점에 6점. 귀여움 가산점 1점 얹어 줄게."
     },
     {
       "id": "D02_BTL_NIA_001",
@@ -1304,7 +1304,7 @@
       "speaker": "CHR_THIEF_NIA",
       "emotion": "focused",
       "trigger": "enemy_spawn",
-      "text": "목표는 보물 보관실. 왕좌는 무겁고, 보물은 가볍거든."
+      "text": "목표는 보물 보관실! 왕좌는 무겁고 보물은 가볍거든."
     },
     {
       "id": "D02_BTL_BATI_001",
@@ -1312,7 +1312,7 @@
       "speaker": "CHR_BATI",
       "emotion": "tutorial",
       "trigger": "enemy_spawn",
-      "text": "도적 유형입니다. 일부 적은 왕좌가 아니라 보물 보관실을 우선 목표로 삼습니다."
+      "text": "도적 유형입니다. 일부 적은 왕좌 대신 보물 보관실부터 노립니다."
     },
     {
       "id": "D02_BTL_GOB_001",
@@ -1320,7 +1320,7 @@
       "speaker": "CHR_GOB",
       "emotion": "eager",
       "trigger": "goblin_chase",
-      "text": "곱, 빠른 거 때린다! 빠르게! 빠른 걸!"
+      "text": "곱이 저 빠른 녀석 잡는다! 더 빠르게 달려가서 때릴게!"
     },
     {
       "id": "D02_BTL_PLAYER_001",
@@ -1328,7 +1328,7 @@
       "speaker": "CHR_DARKLORD_PLAYER",
       "emotion": "command",
       "trigger": "trap_lure",
-      "text": "가시 복도로 유도해라. 우리 보안은 발바닥부터 설득한다!"
+      "text": "가시 복도로 몰아넣어라! 우리 성 보안은 발바닥부터 설득한다!"
     },
     {
       "id": "D02_BTL_NIA_002",
@@ -1336,7 +1336,7 @@
       "speaker": "CHR_THIEF_NIA",
       "emotion": "pain_smile",
       "trigger": "trap_triggered",
-      "text": "아야. 보안 점수 수정. 귀엽지만 따끔함."
+      "text": "아야야! 보안 점수 정정할게. 귀엽긴 한데 꽤 따끔하네."
     },
     {
       "id": "D02_BTL_NIA_003",
@@ -1344,7 +1344,7 @@
       "speaker": "CHR_THIEF_NIA",
       "emotion": "surprised",
       "trigger": "low_hp",
-      "text": "생각보다 진심이네? 좋아. 오늘은 견적만 뽑고 갈게."
+      "text": "어라, 생각보다 진심이네? 좋아, 오늘은 견적만 뽑고 물러날게."
     },
     {
       "id": "D02_WIN_GOLDIN_001",
@@ -1352,7 +1352,7 @@
       "speaker": "CHR_GOLDIN",
       "emotion": "relieved",
       "trigger": "win_no_treasure_loss",
-      "text": "보물 손실 0. 제 심장도 0회 박동했습니다. 원래 없어서 다행입니다."
+      "text": "보물 손실 0입니다. 제 심장도 0회 뛰었군요. 원래 없어서 다행입니다."
     },
     {
       "id": "D02_WIN_NIA_001",
@@ -1360,7 +1360,7 @@
       "speaker": "CHR_THIEF_NIA",
       "emotion": "teasing",
       "trigger": "win",
-      "text": "오늘 보안 평점은 7점. 다음엔 더 예쁘게 털러 올게."
+      "text": "오늘 보안 평점은 7점! 다음엔 더 깔끔하게 털러 올게."
     },
     {
       "id": "D02_WIN_PLAYER_001",
@@ -1368,7 +1368,7 @@
       "speaker": "CHR_DARKLORD_PLAYER",
       "emotion": "proud",
       "trigger": "win",
-      "text": "보물도 지켰고 체면도 지켰다. 둘 중 더 비싼 건 아직 모르겠다."
+      "text": "보물도 지켰고 체면도 지켰다! 둘 중 뭐가 더 비싼진 아직 모르겠지만."
     },
     {
       "id": "D02_LOSE_GOLDIN_001",
@@ -1376,7 +1376,7 @@
       "speaker": "CHR_GOLDIN",
       "emotion": "panic",
       "trigger": "treasure_stolen",
-      "text": "보물 손실 발생! 장부의 글씨가 떨립니다. 제 손은 없지만요!"
+      "text": "보물 손실 발생입니다! 장부 글씨가 떨리는군요. 제 손은 원래 없는데도요!"
     },
     {
       "id": "D03_PRE_BATI_001",
@@ -1384,7 +1384,7 @@
       "speaker": "CHR_BATI",
       "emotion": "serious",
       "trigger": "management_open",
-      "text": "DAY 03입니다. 견습 용사 접근 중. 초반 수련의 마지막 방어전입니다."
+      "text": "DAY 03입니다. 견습 용사가 접근 중입니다. 초반 수련의 마지막 고비입니다."
     },
     {
       "id": "D03_PRE_PLAYER_001",
@@ -1392,7 +1392,7 @@
       "speaker": "CHR_DARKLORD_PLAYER",
       "emotion": "tense_proud",
       "trigger": "management_open",
-      "text": "드디어 용사인가. 바티, 내 등장 대사 준비됐나?"
+      "text": "드디어 용사 행차인가! 바티, 내 등장 대사는 준비됐지?"
     },
     {
       "id": "D03_PRE_BATI_002",
@@ -1400,7 +1400,7 @@
       "speaker": "CHR_BATI",
       "emotion": "dry",
       "trigger": "management_open",
-      "text": "세 줄 준비했습니다. 다만 전투 중 끊길 확률이 높습니다."
+      "text": "세 줄로 추려 두었습니다. 다만 교전 중에 끊길 확률이 높습니다."
     },
     {
       "id": "D03_PRE_GOLDIN_001",
@@ -1408,7 +1408,7 @@
       "speaker": "CHR_GOLDIN",
       "emotion": "accounting",
       "trigger": "recovery_nest_unlock",
-      "text": "회복 둥지를 개방했습니다. 치료비라는 단어를 쓰지 않기 위해 둥지라고 불렀습니다."
+      "text": "회복 둥지를 열었습니다. 치료비라는 무서운 말을 피하려고 둥지라 붙였습니다."
     },
     {
       "id": "D03_PRE_PYNN_001",
@@ -1416,7 +1416,7 @@
       "speaker": "CHR_PYNN",
       "emotion": "proud",
       "trigger": "select_imp",
-      "text": "용사? 좋아. 화염구에 이름표 붙여둘게. ‘정의에게’라고."
+      "text": "용사라고? 좋지. 화염구에 ‘정의 앞’이라고 이름표 달아 놔야겠네."
     },
     {
       "id": "D03_PRE_BATI_003",
@@ -1424,7 +1424,7 @@
       "speaker": "CHR_BATI",
       "emotion": "tutorial",
       "trigger": "survival_priority",
-      "text": "전체 지침: 생존 우선은 부하들이 위험할 때 회복 둥지 쪽으로 물러서게 합니다."
+      "text": "전체 지침: 생존 우선은 위급한 부하를 회복 둥지 쪽으로 물러나게 합니다."
     },
     {
       "id": "D03_PRE_PLAYER_002",
@@ -1432,7 +1432,7 @@
       "speaker": "CHR_DARKLORD_PLAYER",
       "emotion": "command",
       "trigger": "retreat_line",
-      "text": "후퇴는 비겁함이 아니다. 다음 허세를 위한 재정비다!"
+      "text": "후퇴는 비겁한 게 아니다. 다음 허세를 위한 작전상 재정비다!"
     },
     {
       "id": "D03_BTL_LEON_001",
@@ -1440,7 +1440,7 @@
       "speaker": "CHR_HERO_LEON",
       "emotion": "heroic",
       "trigger": "boss_spawn",
-      "text": "마왕 {{player_name}}! 나는 견습 용사 레온! 오늘부로 이 어둠의 소굴을 해방하러 왔다!"
+      "text": "마왕 {{player_name}}! 견습 용사 레온이 이 어둠의 소굴을 해방하러 왔다!"
     },
     {
       "id": "D03_BTL_PLAYER_001",
@@ -1448,7 +1448,7 @@
       "speaker": "CHR_DARKLORD_PLAYER",
       "emotion": "offended_proud",
       "trigger": "boss_spawn",
-      "text": "소굴이 아니다. 마왕성이다. 아직 작지만 호칭은 중요하다."
+      "text": "소굴이 아니라 마왕성이다! 규모는 작아도 호칭은 똑바로 불러라!"
     },
     {
       "id": "D03_BTL_LEON_002",
@@ -1456,7 +1456,7 @@
       "speaker": "CHR_HERO_LEON",
       "emotion": "manual",
       "trigger": "boss_spawn",
-      "text": "용사 매뉴얼에는 소굴, 동굴, 성채 등 악의 거점이라고 되어 있다!"
+      "text": "용사 매뉴얼엔 소굴·동굴·성채 등 악의 거점이라 적혀 있다!"
     },
     {
       "id": "D03_BTL_PLAYER_002",
@@ -1464,7 +1464,7 @@
       "speaker": "CHR_DARKLORD_PLAYER",
       "emotion": "offended",
       "trigger": "boss_spawn",
-      "text": "등으로 묶지 마라. 우리는 등급 상승 중이다."
+      "text": "‘등’으로 싸잡아 부르지 마라! 우린 지금 한창 승급 중이니까!"
     },
     {
       "id": "D03_BTL_BATI_001",
@@ -1472,7 +1472,7 @@
       "speaker": "CHR_BATI",
       "emotion": "tutorial",
       "trigger": "boss_spawn",
-      "text": "호칭 논쟁 중에도 침입자는 전진합니다. 입구 봉쇄를 시작하십시오."
+      "text": "호칭 실랑이를 하는 사이에도 적은 전진합니다. 입구 봉쇄부터 하십시오."
     },
     {
       "id": "D03_BTL_LEON_003",
@@ -1480,7 +1480,7 @@
       "speaker": "CHR_HERO_LEON",
       "emotion": "flustered",
       "trigger": "boss_spawn",
-      "text": "아, 맞다. 전진! 정의롭게 전진한다!"
+      "text": "앗, 맞다! 전진! 정의의 이름으로 전진한다!"
     },
     {
       "id": "D03_BTL_LEON_004",
@@ -1488,7 +1488,7 @@
       "speaker": "CHR_HERO_LEON",
       "emotion": "manual",
       "trigger": "enter_spike_corridor",
-      "text": "용사 매뉴얼 1장 3절! 함정은 용기로 돌파한다!"
+      "text": "용사 매뉴얼 제1장 3절! 함정은 뜨거운 용기로 돌파한다!"
     },
     {
       "id": "D03_BTL_NIA_OFF_001",
@@ -1496,7 +1496,7 @@
       "speaker": "CHR_THIEF_NIA",
       "emotion": "offscreen",
       "trigger": "enter_spike_corridor",
-      "text": "밖에서 보니까 저건 용기보다 실습 사고인데."
+      "text": "밖에서 구경하니까 저건 용기가 아니라 실습 사고 같은데."
     },
     {
       "id": "D03_BTL_LEON_005",
@@ -1504,7 +1504,7 @@
       "speaker": "CHR_HERO_LEON",
       "emotion": "pain",
       "trigger": "trap_triggered",
-      "text": "아야! 매뉴얼에 통증 정도는 안 적혀 있었는데!"
+      "text": "으악! 매뉴얼에 이렇게 아프단 말은 없었는데!"
     },
     {
       "id": "D03_BTL_PLAYER_003",
@@ -1512,7 +1512,7 @@
       "speaker": "CHR_DARKLORD_PLAYER",
       "emotion": "proud",
       "trigger": "trap_triggered",
-      "text": "그것이 현장 교육이다, 레온! 수강료는 체력으로 받겠다!"
+      "text": "그게 바로 실전 교육이다, 레온! 수강료는 네 체력으로 받겠다!"
     },
     {
       "id": "D03_BTL_BATI_002",
@@ -1520,7 +1520,7 @@
       "speaker": "CHR_BATI",
       "emotion": "tutorial",
       "trigger": "boss_hp_75",
-      "text": "보스 체력 75%. 아직 방어선이 유지되고 있습니다."
+      "text": "보스 체력 75%입니다. 아직 방어선이 잘 버티고 있습니다."
     },
     {
       "id": "D03_BTL_LEON_006",
@@ -1528,7 +1528,7 @@
       "speaker": "CHR_HERO_LEON",
       "emotion": "determined",
       "trigger": "boss_hp_50",
-      "text": "인정하겠다. 이곳은 그냥 구멍이 아니야. 굉장히 성가신 구멍이다!"
+      "text": "좋아, 인정하지! 여긴 평범한 구멍이 아니라 엄청 성가신 구멍이다!"
     },
     {
       "id": "D03_BTL_PLAYER_004",
@@ -1536,7 +1536,7 @@
       "speaker": "CHR_DARKLORD_PLAYER",
       "emotion": "offended",
       "trigger": "boss_hp_50",
-      "text": "칭찬 방향은 맞는데 단어 선택이 틀렸다!"
+      "text": "칭찬하려는 뜻은 알겠는데 마지막 단어가 틀렸다!"
     },
     {
       "id": "D03_BTL_PYNN_001",
@@ -1544,7 +1544,7 @@
       "speaker": "CHR_PYNN",
       "emotion": "cast",
       "trigger": "imp_fireball",
-      "text": "화염구 발사! 정의는 잠깐 따뜻해져라!"
+      "text": "화염구 나간다! 정의님, 잠깐 몸 좀 데우고 가시지!"
     },
     {
       "id": "D03_BTL_PUDDING_001",
@@ -1552,7 +1552,7 @@
       "speaker": "CHR_PUDDING",
       "emotion": "brave",
       "trigger": "slime_low_hp_retreat",
-      "text": "푸딩, 잠깐 녹으러 간다! 아니, 회복하러!"
+      "text": "마왕님, 푸딩 잠깐 녹고 올게! 아, 아니지, 쉬고 올게!"
     },
     {
       "id": "D03_BTL_BATI_003",
@@ -1560,7 +1560,7 @@
       "speaker": "CHR_BATI",
       "emotion": "tutorial",
       "trigger": "unit_retreat",
-      "text": "후퇴선 유지가 작동했습니다. 생존한 몬스터는 다시 전선에 복귀할 수 있습니다."
+      "text": "후퇴선 유지가 작동했습니다. 숨을 돌린 부하는 다시 전선으로 돌아갑니다."
     },
     {
       "id": "D03_BTL_LEON_007",
@@ -1568,7 +1568,7 @@
       "speaker": "CHR_HERO_LEON",
       "emotion": "last_push",
       "trigger": "boss_hp_25",
-      "text": "나는 물러서지 않는다! 견습이라도 용사는 용사니까!"
+      "text": "물러설 순 없다! 아직 견습이라도 용사는 용사니까!"
     },
     {
       "id": "D03_BTL_PLAYER_005",
@@ -1576,7 +1576,7 @@
       "speaker": "CHR_DARKLORD_PLAYER",
       "emotion": "serious",
       "trigger": "boss_hp_25",
-      "text": "그럼 나도 물러서지 않는다. 신입이라도 마왕은 마왕이니까!"
+      "text": "그럼 나도 물러설 수 없지! 신입이라도 마왕은 마왕이니까!"
     },
     {
       "id": "D03_WIN_LEON_001",
@@ -1584,7 +1584,7 @@
       "speaker": "CHR_HERO_LEON",
       "emotion": "defeated",
       "trigger": "win",
-      "text": "졌다... 하지만 다음엔 매뉴얼에 너희 마왕성 항목을 추가해서 오겠다!"
+      "text": "분하지만 내 패배다… 다음엔 매뉴얼에 이 마왕성 항목을 꼭 적어 오겠다!"
     },
     {
       "id": "D03_WIN_PLAYER_001",
@@ -1592,7 +1592,7 @@
       "speaker": "CHR_DARKLORD_PLAYER",
       "emotion": "proud",
       "trigger": "win",
-      "text": "추가해라. 항목명은 ‘초보 마왕이라고 방심하지 말 것’이다."
+      "text": "크게 적어 둬라! 제목은 ‘신입 마왕이라고 얕보지 말 것’이다!"
     },
     {
       "id": "D03_WIN_BATI_001",
@@ -1600,7 +1600,7 @@
       "speaker": "CHR_BATI",
       "emotion": "dry_happy",
       "trigger": "win",
-      "text": "축하드립니다. 3일차 견습 용사 격퇴. 초반 수련을 완료했습니다."
+      "text": "축하드립니다. 3일차 견습 용사 격퇴로 초반 수련을 무사히 마치셨습니다."
     },
     {
       "id": "D03_WIN_GOLDIN_001",
@@ -1608,7 +1608,7 @@
       "speaker": "CHR_GOLDIN",
       "emotion": "accounting",
       "trigger": "win",
-      "text": "악명 수치가 크게 올랐습니다. 이제 세무서와 용사 길드가 동시에 관심을 가질 수준입니다."
+      "text": "악명이 훌쩍 뛰었습니다. 이제 세무서와 용사 길드가 나란히 눈독 들일 수준입니다."
     },
     {
       "id": "D03_LOSE_LEON_001",
@@ -1616,7 +1616,7 @@
       "speaker": "CHR_HERO_LEON",
       "emotion": "victory_flustered",
       "trigger": "lose",
-      "text": "해냈다! 어, 그런데 이 왕좌... 생각보다 쉽게 부서져서 미안하다."
+      "text": "이겼다! 어… 그런데 이 왕좌, 생각보다 쉽게 부서져서 좀 미안하군."
     },
     {
       "id": "D03_LOSE_PLAYER_001",
@@ -1624,7 +1624,7 @@
       "speaker": "CHR_DARKLORD_PLAYER",
       "emotion": "shocked",
       "trigger": "lose",
-      "text": "괜찮지 않다! 저건 내 권위와 허리 지지대를 동시에 담당하던 왕좌다!"
+      "text": "전혀 안 괜찮다! 내 권위랑 허리 건강을 동시에 받쳐 주던 왕좌란 말이다!"
     },
     {
       "id": "D04_PREVIEW_BATI_001",
@@ -1632,7 +1632,7 @@
       "speaker": "CHR_BATI",
       "emotion": "briefing",
       "trigger": "raid_preview_open",
-      "text": "용사 격퇴 이후 소문이 퍼지고 있습니다. 이제 방어만으로는 악명 증가가 느립니다."
+      "text": "용사 격퇴 소문이 퍼졌습니다. 이제 수비만 해서는 악명이 더디게 오릅니다."
     },
     {
       "id": "D04_PREVIEW_PLAYER_001",
@@ -1640,7 +1640,7 @@
       "speaker": "CHR_DARKLORD_PLAYER",
       "emotion": "curious",
       "trigger": "raid_preview_open",
-      "text": "그럼 우리가 찾아가는 건가? 드디어 침공이라는 단어가 어울리는군."
+      "text": "그럼 이제 우리가 나갈 차례인가? 드디어 침공다운 말이 나오는군!"
     },
     {
       "id": "D04_PREVIEW_BATI_002",
@@ -1648,7 +1648,7 @@
       "speaker": "CHR_BATI",
       "emotion": "dry",
       "trigger": "raid_preview_open",
-      "text": "첫 원정 목표는 마을 외곽 표지판입니다."
+      "text": "첫 원정 목표는 마을 어귀의 나무 표지판입니다."
     },
     {
       "id": "D04_PREVIEW_ROLO_001",
@@ -1656,7 +1656,7 @@
       "speaker": "CHR_ROLO",
       "emotion": "mischief",
       "trigger": "raid_preview_open",
-      "text": "보고드립니다! 그 표지판, 이미 어느 쪽이 마왕성인지 헷갈리게 생겼습니다. 제가 조금만 더 헷갈리게 하겠습니다!"
+      "text": "보고드립니다! 저 표지판, 원래도 헷갈리게 생겼는데 제가 한술 더 떠 놓겠습니다!"
     },
     {
       "id": "D04_PREVIEW_PLAYER_002",
@@ -1664,7 +1664,7 @@
       "speaker": "CHR_DARKLORD_PLAYER",
       "emotion": "deflated",
       "trigger": "raid_preview_open",
-      "text": "표지판? 너무 작지 않나?"
+      "text": "고작 표지판? 첫 원정치곤 스케일이 너무 작지 않나?"
     },
     {
       "id": "D04_PREVIEW_BATI_002B",
@@ -1672,7 +1672,7 @@
       "speaker": "CHR_BATI",
       "emotion": "stern",
       "trigger": "raid_preview_open",
-      "text": "그리고 이쪽은 코볼트 척후대장 로로입니다. 장난이 많지만, 길 찾기와 소문 조작에는 실전 경험이 있습니다."
+      "text": "코볼트 척후대장 로로입니다. 장난기는 많아도 길 찾기와 소문 공작엔 베테랑입니다."
     },
     {
       "id": "D04_PREVIEW_GOLDIN_001",
@@ -1680,7 +1680,7 @@
       "speaker": "CHR_GOLDIN",
       "emotion": "accounting",
       "trigger": "raid_preview_open",
-      "text": "예산 규모에 정확히 맞습니다."
+      "text": "현재 원정 예산에 한 치 오차도 없이 딱 맞습니다."
     },
     {
       "id": "D04_PREVIEW_PLAYER_003",
@@ -1688,7 +1688,7 @@
       "speaker": "CHR_DARKLORD_PLAYER",
       "emotion": "recover_pride",
       "trigger": "raid_preview_open",
-      "text": "좋다. 오늘은 표지판을 돌리고, 언젠가는 왕국의 방향감각을 돌려놓겠다!"
+      "text": "좋다! 오늘은 표지판을 돌리고, 언젠간 왕국 전체의 방향감각을 돌려놓겠다!"
     },
     {
       "id": "D04_PREVIEW_BATI_003",
@@ -1696,7 +1696,7 @@
       "speaker": "CHR_BATI",
       "emotion": "briefing",
       "trigger": "raid_preview_open",
-      "text": "이제 원정 지도에서 목표를 고르고, 보낼 부하를 편성한 뒤 출발시키면 됩니다."
+      "text": "원정 지도에서 목표를 고르고, 파견할 부하를 꾸려 출발시키십시오."
     }
   ]
 }

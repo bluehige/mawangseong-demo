@@ -39,54 +39,54 @@
           "speaker_label": "모리",
           "emotion_direction": "결심",
           "portrait_emotion": "determined",
-          "text": "포자 이불을 넓히려면 흔들리지 않는 자리가 필요해.",
+          "text": "포자 이불을 넓게 덮어 주려면 흔들리지 않는 자리가 필요한데.",
           "id": "V130R_DUO_LINK_SPORE_JELLY_SHELTER_001",
-          "line": "[모리|결심]: 포자 이불을 넓히려면 흔들리지 않는 자리가 필요해."
+          "line": "[모리|결심]: 포자 이불을 넓게 덮어 주려면 흔들리지 않는 자리가 필요한데."
         },
         {
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
           "emotion_direction": "기쁨",
           "portrait_emotion": "base",
-          "text": "푸딩 머리 위! 잠깐 멈춰 있을 수 있어!",
+          "text": "푸딩 머리 위로 올라와! 잠깐 꾹 멈춰 있을 수 있어!",
           "id": "V130R_DUO_LINK_SPORE_JELLY_SHELTER_002",
-          "line": "[푸딩|기쁨]: 푸딩 머리 위! 잠깐 멈춰 있을 수 있어!"
+          "line": "[푸딩|기쁨]: 푸딩 머리 위로 올라와! 잠깐 꾹 멈춰 있을 수 있어!"
         },
         {
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
           "emotion_direction": "냉정",
           "portrait_emotion": "stern",
-          "text": "두 분이 멈추는 동안 다른 식구가 엄호합니다.",
+          "text": "두 분이 멈춰 서 있는 동안엔 다른 식구들이 엄호할 겁니다.",
           "id": "V130R_DUO_LINK_SPORE_JELLY_SHELTER_003",
-          "line": "[바티|냉정]: 두 분이 멈추는 동안 다른 식구가 엄호합니다."
+          "line": "[바티|냉정]: 두 분이 멈춰 서 있는 동안엔 다른 식구들이 엄호할 겁니다."
         },
         {
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
           "emotion_direction": "기쁨",
           "portrait_emotion": "base",
-          "text": "때리는 건 나중! 지금은 덮어 주는 시간!",
+          "text": "나쁜 녀석 혼내는 건 나중이야! 지금은 포근하게 덮어 줄 시간!",
           "id": "V130R_DUO_LINK_SPORE_JELLY_SHELTER_004",
-          "line": "[푸딩|기쁨]: 때리는 건 나중! 지금은 덮어 주는 시간!"
+          "line": "[푸딩|기쁨]: 나쁜 녀석 혼내는 건 나중이야! 지금은 포근하게 덮어 줄 시간!"
         },
         {
           "speaker_id": "CHR_MORI",
           "speaker_label": "모리",
           "emotion_direction": "미소",
           "portrait_emotion": "happy",
-          "text": "응. 가리는 동안 상처도 조용히 돌보자.",
+          "text": "응. 이불로 가려 주는 동안 다친 상처도 살살 달래 주자.",
           "id": "V130R_DUO_LINK_SPORE_JELLY_SHELTER_005",
-          "line": "[모리|미소]: 응. 가리는 동안 상처도 조용히 돌보자."
+          "line": "[모리|미소]: 응. 이불로 가려 주는 동안 다친 상처도 살살 달래 주자."
         },
         {
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
           "emotion_direction": "다정",
           "portrait_emotion": "base",
-          "text": "좋다. 공격 이름처럼 들리는데 식구 쉬는 자리군.",
+          "text": "좋다! 거창한 기술인 줄 알았더니 식구들 쉴 포근한 쉼터였군.",
           "id": "V130R_DUO_LINK_SPORE_JELLY_SHELTER_006",
-          "line": "[마왕|다정]: 좋다. 공격 이름처럼 들리는데 식구 쉬는 자리군."
+          "line": "[마왕|다정]: 좋다! 거창한 기술인 줄 알았더니 식구들 쉴 포근한 쉼터였군."
         }
       ]
     },
@@ -124,54 +124,54 @@
           "speaker_label": "베베",
           "emotion_direction": "단호",
           "portrait_emotion": "determined",
-          "text": "다친 식구가 나갈 틈, 내가 찾을게.",
+          "text": "다친 식구들이 빠져나갈 틈은 내가 봐 둘게.",
           "id": "V130R_DUO_LINK_GHOSTLY_EVACUATE_001",
-          "line": "[베베|단호]: 다친 식구가 나갈 틈, 내가 찾을게."
+          "line": "[베베|단호]: 다친 식구들이 빠져나갈 틈은 내가 봐 둘게."
         },
         {
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
           "emotion_direction": "결심",
           "portrait_emotion": "base",
-          "text": "푸딩이 옆에서 가려! 조금 무거워져도 괜찮아!",
+          "text": "푸딩이 옆에서 막아 줄게! 몸이 좀 무거워져도 괜찮아!",
           "id": "V130R_DUO_LINK_GHOSTLY_EVACUATE_002",
-          "line": "[푸딩|결심]: 푸딩이 옆에서 가려! 조금 무거워져도 괜찮아!"
+          "line": "[푸딩|결심]: 푸딩이 옆에서 막아 줄게! 몸이 좀 무거워져도 괜찮아!"
         },
         {
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
           "emotion_direction": "냉정",
           "portrait_emotion": "stern",
-          "text": "대신 받는 몫만큼 푸딩도 위험해집니다. 무한한 벽은 아닙니다.",
+          "text": "대신 맞아 주는 만큼 푸딩 님도 위험해집니다. 끝없이 버틸 벽은 아닙니다.",
           "id": "V130R_DUO_LINK_GHOSTLY_EVACUATE_003",
-          "line": "[바티|냉정]: 대신 받는 몫만큼 푸딩도 위험해집니다. 무한한 벽은 아닙니다."
+          "line": "[바티|냉정]: 대신 맞아 주는 만큼 푸딩 님도 위험해집니다. 끝없이 버틸 벽은 아닙니다."
         },
         {
           "speaker_id": "CHR_BEBE",
           "speaker_label": "베베",
           "emotion_direction": "미소",
           "portrait_emotion": "happy",
-          "text": "그래서 빈자리부터 확인하는 거야.",
+          "text": "그러니까 피할 자리부터 미리 닦아 두는 거야.",
           "id": "V130R_DUO_LINK_GHOSTLY_EVACUATE_004",
-          "line": "[베베|미소]: 그래서 빈자리부터 확인하는 거야."
+          "line": "[베베|미소]: 그러니까 피할 자리부터 미리 닦아 두는 거야."
         },
         {
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
           "emotion_direction": "기쁨",
           "portrait_emotion": "base",
-          "text": "푸딩 느려져도 기다려 줘! 이삿짐은 같이 와야지!",
+          "text": "푸딩이 좀 느려져도 두고 가면 안 돼! 이삿짐은 다 같이 챙겨 가야지!",
           "id": "V130R_DUO_LINK_GHOSTLY_EVACUATE_005",
-          "line": "[푸딩|기쁨]: 푸딩 느려져도 기다려 줘! 이삿짐은 같이 와야지!"
+          "line": "[푸딩|기쁨]: 푸딩이 좀 느려져도 두고 가면 안 돼! 이삿짐은 다 같이 챙겨 가야지!"
         },
         {
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
           "emotion_direction": "다정",
           "portrait_emotion": "base",
-          "text": "짐보다 식구를 먼저 센다. 이 성의 이사 원칙이다.",
+          "text": "짐보다 식구가 먼저다! 그게 바로 우리 마왕성의 이사 철칙이지!",
           "id": "V130R_DUO_LINK_GHOSTLY_EVACUATE_006",
-          "line": "[마왕|다정]: 짐보다 식구를 먼저 센다. 이 성의 이사 원칙이다."
+          "line": "[마왕|다정]: 짐보다 식구가 먼저다! 그게 바로 우리 마왕성의 이사 철칙이지!"
         }
       ]
     },
@@ -209,54 +209,54 @@
           "speaker_label": "곱",
           "emotion_direction": "자신만만",
           "portrait_emotion": "base",
-          "text": "코코, 표적 냄새 봤다? 아니, 맡았다?",
+          "text": "코코! 녀석 냄새 봤냐? 아니, 맡았어?!",
           "id": "V130R_DUO_LINK_MOON_SCENT_HUNT_001",
-          "line": "[곱|자신만만]: 코코, 표적 냄새 봤다? 아니, 맡았다?"
+          "line": "[곱|자신만만]: 코코! 녀석 냄새 봤냐? 아니, 맡았어?!"
         },
         {
           "speaker_id": "CHR_KOKO",
           "speaker_label": "코코",
           "emotion_direction": "결심",
           "portrait_emotion": "determined",
-          "text": "맡았다. 돌아오는 냄새도 같이.",
+          "text": "맡았어. 우리가 돌아올 길 냄새까지 확실히.",
           "id": "V130R_DUO_LINK_MOON_SCENT_HUNT_002",
-          "line": "[코코|결심]: 맡았다. 돌아오는 냄새도 같이."
+          "line": "[코코|결심]: 맡았어. 우리가 돌아올 길 냄새까지 확실히."
         },
         {
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
           "emotion_direction": "자신만만",
           "portrait_emotion": "base",
-          "text": "그럼 곱은 앞으로! 주먹도 앞으로!",
+          "text": "그럼 곱은 전진! 주먹도 앞으로 냅다 돌격이다!",
           "id": "V130R_DUO_LINK_MOON_SCENT_HUNT_003",
-          "line": "[곱|자신만만]: 그럼 곱은 앞으로! 주먹도 앞으로!"
+          "line": "[곱|자신만만]: 그럼 곱은 전진! 주먹도 앞으로 냅다 돌격이다!"
         },
         {
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
           "emotion_direction": "냉정",
           "portrait_emotion": "stern",
-          "text": "추격 뒤에는 두 분 모두 더 위험합니다. 퇴로까지 확인하십시오.",
+          "text": "적을 추격한 직후엔 두 분 다 고립되기 쉽습니다. 퇴로를 살피십시오.",
           "id": "V130R_DUO_LINK_MOON_SCENT_HUNT_004",
-          "line": "[바티|냉정]: 추격 뒤에는 두 분 모두 더 위험합니다. 퇴로까지 확인하십시오."
+          "line": "[바티|냉정]: 적을 추격한 직후엔 두 분 다 고립되기 쉽습니다. 퇴로를 살피십시오."
         },
         {
           "speaker_id": "CHR_KOKO",
           "speaker_label": "코코",
           "emotion_direction": "기쁨",
           "portrait_emotion": "happy",
-          "text": "곱 냄새가 멀어지면 내가 데려와.",
+          "text": "곱 냄새가 너무 멀어지면 내가 물고 올게.",
           "id": "V130R_DUO_LINK_MOON_SCENT_HUNT_005",
-          "line": "[코코|기쁨]: 곱 냄새가 멀어지면 내가 데려와."
+          "line": "[코코|기쁨]: 곱 냄새가 너무 멀어지면 내가 물고 올게."
         },
         {
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
           "emotion_direction": "흡족",
           "portrait_emotion": "base",
-          "text": "혼자 앞서면 곱 귀 잡아! 돈은 말고!",
+          "text": "혼자 날뛰면 귀는 잡아당겨도 돼! 주머니 돈은 건드리지 말고!",
           "id": "V130R_DUO_LINK_MOON_SCENT_HUNT_006",
-          "line": "[곱|흡족]: 혼자 앞서면 곱 귀 잡아! 돈은 말고!"
+          "line": "[곱|흡족]: 혼자 날뛰면 귀는 잡아당겨도 돼! 주머니 돈은 건드리지 말고!"
         }
       ]
     },
@@ -294,54 +294,54 @@
           "speaker_label": "톡톡",
           "emotion_direction": "단호",
           "portrait_emotion": "determined",
-          "text": "판금 달굴 자리는 비웠다. 톡.",
+          "text": "장갑판 달굴 자리는 비워 뒀다. 톡.",
           "id": "V130R_DUO_LINK_MOLTEN_CARAPACE_001",
-          "line": "[톡톡|단호]: 판금 달굴 자리는 비웠다. 톡."
+          "line": "[톡톡|단호]: 장갑판 달굴 자리는 비워 뒀다. 톡."
         },
         {
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
           "emotion_direction": "결심",
           "portrait_emotion": "base",
-          "text": "불은 내가 맡아. 네 등까지 익히는 건 아니고.",
+          "text": "불 조절은 이 핀 님께 맡겨! 네 등딱지까지 웰던으로 구울 생각은 없으니.",
           "id": "V130R_DUO_LINK_MOLTEN_CARAPACE_002",
-          "line": "[핀|결심]: 불은 내가 맡아. 네 등까지 익히는 건 아니고."
+          "line": "[핀|결심]: 불 조절은 이 핀 님께 맡겨! 네 등딱지까지 웰던으로 구울 생각은 없으니."
         },
         {
           "speaker_id": "CHR_TOKTOK",
           "speaker_label": "톡톡",
           "emotion_direction": "단호",
           "portrait_emotion": "determined",
-          "text": "수리 손은 조금 늦어진다. 먼저 알린다.",
+          "text": "열 식힐 때까진 수리가 늦어진다. 미리 일러 둔다. 톡.",
           "id": "V130R_DUO_LINK_MOLTEN_CARAPACE_003",
-          "line": "[톡톡|단호]: 수리 손은 조금 늦어진다. 먼저 알린다."
+          "line": "[톡톡|단호]: 열 식힐 때까진 수리가 늦어진다. 미리 일러 둔다. 톡."
         },
         {
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
           "emotion_direction": "냉정",
           "portrait_emotion": "stern",
-          "text": "공격 뒤 수리 대기까지 감당하는 연계입니다.",
+          "text": "강력한 화력 뒤에 수리 공백까지 감수해야 하는 연계입니다.",
           "id": "V130R_DUO_LINK_MOLTEN_CARAPACE_004",
-          "line": "[바티|냉정]: 공격 뒤 수리 대기까지 감당하는 연계입니다."
+          "line": "[바티|냉정]: 강력한 화력 뒤에 수리 공백까지 감수해야 하는 연계입니다."
         },
         {
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
           "emotion_direction": "미소",
           "portrait_emotion": "base",
-          "text": "알았어. 멋진 불 한 번보다 돌아오는 등 하나가 중요하니까.",
+          "text": "알았다고. 화려한 불꽃 쇼보다는 멀쩡히 돌아오는 등짝 하나가 소중하지.",
           "id": "V130R_DUO_LINK_MOLTEN_CARAPACE_005",
-          "line": "[핀|미소]: 알았어. 멋진 불 한 번보다 돌아오는 등 하나가 중요하니까."
+          "line": "[핀|미소]: 알았다고. 화려한 불꽃 쇼보다는 멀쩡히 돌아오는 등짝 하나가 소중하지."
         },
         {
           "speaker_id": "CHR_TOKTOK",
           "speaker_label": "톡톡",
           "emotion_direction": "흡족",
           "portrait_emotion": "happy",
-          "text": "그 말이면 출발한다. 톡톡.",
+          "text": "그 정도 각오면 됐다. 출격한다. 톡톡.",
           "id": "V130R_DUO_LINK_MOLTEN_CARAPACE_006",
-          "line": "[톡톡|흡족]: 그 말이면 출발한다. 톡톡."
+          "line": "[톡톡|흡족]: 그 정도 각오면 됐다. 출격한다. 톡톡."
         }
       ]
     },
@@ -379,54 +379,54 @@
           "speaker_label": "두둠",
           "emotion_direction": "결심",
           "portrait_emotion": "determined",
-          "text": "돌콩, 한 박자에 한 걸음 어때!",
+          "text": "돌콩! 내 북소리 한 박자에 딱 한 걸음씩 어때, 둥!",
           "id": "V130R_DUO_LINK_STONE_MARCH_001",
-          "line": "[두둠|결심]: 돌콩, 한 박자에 한 걸음 어때!"
+          "line": "[두둠|결심]: 돌콩! 내 북소리 한 박자에 딱 한 걸음씩 어때, 둥!"
         },
         {
           "speaker_id": "CHR_DOLKONG",
           "speaker_label": "돌콩",
           "emotion_direction": "단호",
           "portrait_emotion": "determined",
-          "text": "멈추는 박자도 넣어라. 콩.",
+          "text": "돌처럼 딱 멈춰 서는 쉼표도 넣어라. 콩.",
           "id": "V130R_DUO_LINK_STONE_MARCH_002",
-          "line": "[돌콩|단호]: 멈추는 박자도 넣어라. 콩."
+          "line": "[돌콩|단호]: 돌처럼 딱 멈춰 서는 쉼표도 넣어라. 콩."
         },
         {
           "speaker_id": "CHR_DUDUM",
           "speaker_label": "두둠",
           "emotion_direction": "결심",
           "portrait_emotion": "determined",
-          "text": "멈추는 것도 행진곡이지! 둥, 쉼!",
+          "text": "버티고 멈추는 것도 당당한 행진이지! 둥, 탁, 쉼!",
           "id": "V130R_DUO_LINK_STONE_MARCH_003",
-          "line": "[두둠|결심]: 멈추는 것도 행진곡이지! 둥, 쉼!"
+          "line": "[두둠|결심]: 버티고 멈추는 것도 당당한 행진이지! 둥, 탁, 쉼!"
         },
         {
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
           "emotion_direction": "건조",
           "portrait_emotion": "dry",
-          "text": "발동 뒤 돌콩이 움직이지 못하는 동안 옆길을 지켜 주십시오.",
+          "text": "돌콩 님이 단단히 굳어 있는 동안, 옆길이 뚫리지 않게 엄호하십시오.",
           "id": "V130R_DUO_LINK_STONE_MARCH_004",
-          "line": "[바티|건조]: 발동 뒤 돌콩이 움직이지 못하는 동안 옆길을 지켜 주십시오."
+          "line": "[바티|건조]: 돌콩 님이 단단히 굳어 있는 동안, 옆길이 뚫리지 않게 엄호하십시오."
         },
         {
           "speaker_id": "CHR_DOLKONG",
           "speaker_label": "돌콩",
           "emotion_direction": "감동",
           "portrait_emotion": "happy",
-          "text": "내가 서면 옆이 길이다. 콩.",
+          "text": "내가 버티고 서면 다른 곳은 못 지나간다. 콩.",
           "id": "V130R_DUO_LINK_STONE_MARCH_005",
-          "line": "[돌콩|감동]: 내가 서면 옆이 길이다. 콩."
+          "line": "[돌콩|감동]: 내가 버티고 서면 다른 곳은 못 지나간다. 콩."
         },
         {
           "speaker_id": "CHR_DUDUM",
           "speaker_label": "두둠",
           "emotion_direction": "기쁨",
           "portrait_emotion": "happy",
-          "text": "좋아! 네가 쉬는 박자까지 식구들이 맞출게!",
+          "text": "좋았어! 네가 멈춰 서는 쉼표 박자까지 우리 식구들이 채운다, 둥둥!",
           "id": "V130R_DUO_LINK_STONE_MARCH_006",
-          "line": "[두둠|기쁨]: 좋아! 네가 쉬는 박자까지 식구들이 맞출게!"
+          "line": "[두둠|기쁨]: 좋았어! 네가 멈춰 서는 쉼표 박자까지 우리 식구들이 채운다, 둥둥!"
         }
       ]
     },
@@ -464,54 +464,54 @@
           "speaker_label": "미미",
           "emotion_direction": "당황",
           "portrait_emotion": "base",
-          "text": "내 안의 가짜 보물… 빛나게 할 수 있어?",
+          "text": "내 입안의… 가짜 보물… 번쩍이게 밝힐 수 있어…?",
           "id": "V130R_DUO_LINK_FALSE_BEACON_VAULT_001",
-          "line": "[미미|당황]: 내 안의 가짜 보물… 빛나게 할 수 있어?"
+          "line": "[미미|당황]: 내 입안의… 가짜 보물… 번쩍이게 밝힐 수 있어…?"
         },
         {
           "speaker_id": "CHR_LUMI",
           "speaker_label": "루미",
           "emotion_direction": "단호",
           "portrait_emotion": "determined",
-          "text": "응. 표식은 달아도 돌아올 길은 비워 둘게.",
+          "text": "응. 달빛 표식을 얹어 둘 테니, 퇴로만 확실히 비워 둬.",
           "id": "V130R_DUO_LINK_FALSE_BEACON_VAULT_002",
-          "line": "[루미|단호]: 응. 표식은 달아도 돌아올 길은 비워 둘게."
+          "line": "[루미|단호]: 응. 달빛 표식을 얹어 둘 테니, 퇴로만 확실히 비워 둬."
         },
         {
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
           "emotion_direction": "건조",
           "portrait_emotion": "dry",
-          "text": "감정 능력이 있는 도둑에게까지 통한다고 기대하지 마십시오.",
+          "text": "눈썰미가 밝은 전문 도둑에게까지 통할 거라 방심하진 마십시오.",
           "id": "V130R_DUO_LINK_FALSE_BEACON_VAULT_003",
-          "line": "[바티|건조]: 감정 능력이 있는 도둑에게까지 통한다고 기대하지 마십시오."
+          "line": "[바티|건조]: 눈썰미가 밝은 전문 도둑에게까지 통할 거라 방심하진 마십시오."
         },
         {
           "speaker_id": "CHR_MIMI",
           "speaker_label": "미미",
           "emotion_direction": "기쁨",
           "portrait_emotion": "happy",
-          "text": "안 속아도… 식구가 기다리는 쪽은 진짜야.",
+          "text": "가짜인 걸 들켜도… 뒤에서 기다리는 식구들은 진짜니까….",
           "id": "V130R_DUO_LINK_FALSE_BEACON_VAULT_004",
-          "line": "[미미|기쁨]: 안 속아도… 식구가 기다리는 쪽은 진짜야."
+          "line": "[미미|기쁨]: 가짜인 걸 들켜도… 뒤에서 기다리는 식구들은 진짜니까…."
         },
         {
           "speaker_id": "CHR_LUMI",
           "speaker_label": "루미",
           "emotion_direction": "미소",
           "portrait_emotion": "happy",
-          "text": "미끼가 꺼진 뒤엔 네가 쉴 틈도 챙기자.",
+          "text": "맞아. 미끼 불빛이 꺼지면 너도 뚜껑 닫고 푹 쉬어.",
           "id": "V130R_DUO_LINK_FALSE_BEACON_VAULT_005",
-          "line": "[루미|미소]: 미끼가 꺼진 뒤엔 네가 쉴 틈도 챙기자."
+          "line": "[루미|미소]: 맞아. 미끼 불빛이 꺼지면 너도 뚜껑 닫고 푹 쉬어."
         },
         {
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
           "emotion_direction": "허세",
           "portrait_emotion": "proud",
-          "text": "가짜는 보물뿐이다. 뒤에서 지켜 주는 건 진짜다.",
+          "text": "가짜인 건 금화뿐이다! 뒤에서 덮칠 마왕군의 위력은 진짜지!",
           "id": "V130R_DUO_LINK_FALSE_BEACON_VAULT_006",
-          "line": "[마왕|허세]: 가짜는 보물뿐이다. 뒤에서 지켜 주는 건 진짜다."
+          "line": "[마왕|허세]: 가짜인 건 금화뿐이다! 뒤에서 덮칠 마왕군의 위력은 진짜지!"
         }
       ]
     },
@@ -549,54 +549,54 @@
           "speaker_label": "퐁당",
           "emotion_direction": "단호",
           "portrait_emotion": "determined",
-          "text": "다리 위에 실을 걸면 제 물가까지 안 들어오겠는데요.",
+          "text": "다리 위에 거미줄을 치면 제 물가까진 안 들어오겠는데요.",
           "id": "V130R_DUO_PLANNED_WEB_BRIDGE_001",
-          "line": "[퐁당|단호]: 다리 위에 실을 걸면 제 물가까지 안 들어오겠는데요."
+          "line": "[퐁당|단호]: 다리 위에 거미줄을 치면 제 물가까진 안 들어오겠는데요."
         },
         {
           "speaker_id": "CHR_SILKY",
           "speaker_label": "실키",
           "emotion_direction": "단호",
           "portrait_emotion": "determined",
-          "text": "네 혀가 걸릴 자리는 비워 둘게.",
+          "text": "네 혀가 드나들 자리는 비워 둘게.",
           "id": "V130R_DUO_PLANNED_WEB_BRIDGE_002",
-          "line": "[실키|단호]: 네 혀가 걸릴 자리는 비워 둘게."
+          "line": "[실키|단호]: 네 혀가 드나들 자리는 비워 둘게."
         },
         {
           "speaker_id": "CHR_PONGDANG",
           "speaker_label": "퐁당",
           "emotion_direction": "단호",
           "portrait_emotion": "determined",
-          "text": "혀까지 꿰매시면 항의할 건데요.",
+          "text": "제 혀까지 꿰매 버리시면 정식으로 항의할 건데요.",
           "id": "V130R_DUO_PLANNED_WEB_BRIDGE_003",
-          "line": "[퐁당|단호]: 혀까지 꿰매시면 항의할 건데요."
+          "line": "[퐁당|단호]: 제 혀까지 꿰매 버리시면 정식으로 항의할 건데요."
         },
         {
           "speaker_id": "CHR_SILKY",
           "speaker_label": "실키",
           "emotion_direction": "미소",
           "portrait_emotion": "happy",
-          "text": "혀 말고 적의 발. 식구 길은 그대로야.",
+          "text": "꿰매는 건 적의 발이야. 식구 다닐 길은 안 건드려.",
           "id": "V130R_DUO_PLANNED_WEB_BRIDGE_004",
-          "line": "[실키|미소]: 혀 말고 적의 발. 식구 길은 그대로야."
+          "line": "[실키|미소]: 꿰매는 건 적의 발이야. 식구 다닐 길은 안 건드려."
         },
         {
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
           "emotion_direction": "허세",
           "portrait_emotion": "proud",
-          "text": "연못과 재봉실의 공동 방어군. 이름부터 든든하다.",
+          "text": "연못과 재단실의 합동 방패막이라! 크하하, 이름부터 든든하군!",
           "id": "V130R_DUO_PLANNED_WEB_BRIDGE_005",
-          "line": "[마왕|허세]: 연못과 재봉실의 공동 방어군. 이름부터 든든하다."
+          "line": "[마왕|허세]: 연못과 재단실의 합동 방패막이라! 크하하, 이름부터 든든하군!"
         },
         {
           "speaker_id": "CHR_PONGDANG",
           "speaker_label": "퐁당",
           "emotion_direction": "무표정",
           "portrait_emotion": "base",
-          "text": "그럼 공동 관리에도 반환 요구서는 유효한 건데요.",
+          "text": "그렇다고 제 연못 반환 요구서가 취소되는 건 아닌데요.",
           "id": "V130R_DUO_PLANNED_WEB_BRIDGE_006",
-          "line": "[퐁당|무표정]: 그럼 공동 관리에도 반환 요구서는 유효한 건데요."
+          "line": "[퐁당|무표정]: 그렇다고 제 연못 반환 요구서가 취소되는 건 아닌데요."
         }
       ]
     },
@@ -634,54 +634,54 @@
           "speaker_label": "느릿",
           "emotion_direction": "결심",
           "portrait_emotion": "determined",
-          "text": "제가… 먼저… 길에…",
+          "text": "제가… 먼저… 길목에…",
           "id": "V130R_DUO_PLANNED_SLIPPERY_FLAME_001",
-          "line": "[느릿|결심]: 제가… 먼저… 길에…"
+          "line": "[느릿|결심]: 제가… 먼저… 길목에…"
         },
         {
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
           "emotion_direction": "결심",
           "portrait_emotion": "base",
-          "text": "응, 다 말할 때까지 불 안 붙여.",
+          "text": "응, 네 말 다 끝날 때까지 불 안 지필게. 천천히 해.",
           "id": "V130R_DUO_PLANNED_SLIPPERY_FLAME_002",
-          "line": "[핀|결심]: 응, 다 말할 때까지 불 안 붙여."
+          "line": "[핀|결심]: 응, 네 말 다 끝날 때까지 불 안 지필게. 천천히 해."
         },
         {
           "speaker_id": "CHR_NEURIT",
           "speaker_label": "느릿",
           "emotion_direction": "결심",
           "portrait_emotion": "determined",
-          "text": "흔적… 남기고… 나올게요…",
+          "text": "흔적… 남겨 두고… 쏙… 빠져나올게요…",
           "id": "V130R_DUO_PLANNED_SLIPPERY_FLAME_003",
-          "line": "[느릿|결심]: 흔적… 남기고… 나올게요…"
+          "line": "[느릿|결심]: 흔적… 남겨 두고… 쏙… 빠져나올게요…"
         },
         {
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
           "emotion_direction": "미소",
           "portrait_emotion": "base",
-          "text": "좋아. 네 껍질이 빠진 걸 보고 데울게.",
+          "text": "좋아! 네 껍질이 무대에서 빠져나오면 화끈하게 달궈 줄게.",
           "id": "V130R_DUO_PLANNED_SLIPPERY_FLAME_004",
-          "line": "[핀|미소]: 좋아. 네 껍질이 빠진 걸 보고 데울게."
+          "line": "[핀|미소]: 좋아! 네 껍질이 무대에서 빠져나오면 화끈하게 달궈 줄게."
         },
         {
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
           "emotion_direction": "허세",
           "portrait_emotion": "proud",
-          "text": "급할수록 느릿의 마지막 말을 듣는다. 나도 외워 두마.",
+          "text": "아무리 급해도 느릿의 말은 끝까지 듣는다! 흠, 명심해 두마.",
           "id": "V130R_DUO_PLANNED_SLIPPERY_FLAME_005",
-          "line": "[마왕|허세]: 급할수록 느릿의 마지막 말을 듣는다. 나도 외워 두마."
+          "line": "[마왕|허세]: 아무리 급해도 느릿의 말은 끝까지 듣는다! 흠, 명심해 두마."
         },
         {
           "speaker_id": "CHR_NEURIT",
           "speaker_label": "느릿",
           "emotion_direction": "미소",
           "portrait_emotion": "happy",
-          "text": "기다리는… 불도… 있네요…",
+          "text": "기다려 주는… 다정한… 불도… 있네요…",
           "id": "V130R_DUO_PLANNED_SLIPPERY_FLAME_006",
-          "line": "[느릿|미소]: 기다리는… 불도… 있네요…"
+          "line": "[느릿|미소]: 기다려 주는… 다정한… 불도… 있네요…"
         }
       ]
     },
@@ -719,54 +719,54 @@
           "speaker_label": "벙벙",
           "emotion_direction": "간절",
           "portrait_emotion": "determined",
-          "text": "도둑이 동전을 들고 다리를 건너면 어떻게 하죠?",
+          "text": "도둑놈이 동전을 훔쳐서 다리를 건너면 어떡하죠?!",
           "id": "V130R_DUO_PLANNED_TOLL_VAULT_001",
-          "line": "[벙벙|간절]: 도둑이 동전을 들고 다리를 건너면 어떻게 하죠?"
+          "line": "[벙벙|간절]: 도둑놈이 동전을 훔쳐서 다리를 건너면 어떡하죠?!"
         },
         {
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
           "emotion_direction": "자신만만",
           "portrait_emotion": "base",
-          "text": "곱이 가져온다! 원래 우리 거면 안 훔친 거다!",
+          "text": "곱이 뺏어 온다! 원래 우리 돈이었으니 훔친 거 아니다!",
           "id": "V130R_DUO_PLANNED_TOLL_VAULT_002",
-          "line": "[곱|자신만만]: 곱이 가져온다! 원래 우리 거면 안 훔친 거다!"
+          "line": "[곱|자신만만]: 곱이 뺏어 온다! 원래 우리 돈이었으니 훔친 거 아니다!"
         },
         {
           "speaker_id": "CHR_BEONGBEONG",
           "speaker_label": "벙벙",
           "emotion_direction": "간절",
           "portrait_emotion": "determined",
-          "text": "그럼 제가 앞을 막을게요. 통행 사유부터 듣고요!",
+          "text": "그럼 제가 앞을 꽉 막을게요! 통행 사유부터 심사하겠습니다!",
           "id": "V130R_DUO_PLANNED_TOLL_VAULT_003",
-          "line": "[벙벙|간절]: 그럼 제가 앞을 막을게요. 통행 사유부터 듣고요!"
+          "line": "[벙벙|간절]: 그럼 제가 앞을 꽉 막을게요! 통행 사유부터 심사하겠습니다!"
         },
         {
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
           "emotion_direction": "흡족",
           "portrait_emotion": "base",
-          "text": "도망간다는 사유는 반려다!",
+          "text": "도망친다는 핑계는 안 통한다! 싹 다 털어 낼 거다!",
           "id": "V130R_DUO_PLANNED_TOLL_VAULT_004",
-          "line": "[곱|흡족]: 도망간다는 사유는 반려다!"
+          "line": "[곱|흡족]: 도망친다는 핑계는 안 통한다! 싹 다 털어 낼 거다!"
         },
         {
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
           "emotion_direction": "계산",
           "portrait_emotion": "accounting",
-          "text": "회수금은 별도 집계합니다. 통행세와 같은 돈을 두 번 세지 마십시오.",
+          "text": "회수금은 별도 항목으로 집계합니다. 통행세와 섞어 이중 계상하지 마십시오.",
           "id": "V130R_DUO_PLANNED_TOLL_VAULT_005",
-          "line": "[골딘|계산]: 회수금은 별도 집계합니다. 통행세와 같은 돈을 두 번 세지 마십시오."
+          "line": "[골딘|계산]: 회수금은 별도 항목으로 집계합니다. 통행세와 섞어 이중 계상하지 마십시오."
         },
         {
           "speaker_id": "CHR_BEONGBEONG",
           "speaker_label": "벙벙",
           "emotion_direction": "감동",
           "portrait_emotion": "happy",
-          "text": "일도 있고 장부도 있네요. 저, 오래 다닐 수 있겠죠?",
+          "text": "지킬 다리도 있고 장부도 생겼네요. 저, 여기서 오래 일할 수 있겠죠?",
           "id": "V130R_DUO_PLANNED_TOLL_VAULT_006",
-          "line": "[벙벙|감동]: 일도 있고 장부도 있네요. 저, 오래 다닐 수 있겠죠?"
+          "line": "[벙벙|감동]: 지킬 다리도 있고 장부도 생겼네요. 저, 여기서 오래 일할 수 있겠죠?"
         }
       ]
     },
@@ -804,54 +804,54 @@
           "speaker_label": "쉿",
           "emotion_direction": "속삭임",
           "portrait_emotion": "base",
-          "text": "빛을 비추면… 제가 보일까 봐…",
+          "text": "빛을 비추시면… 제가 들킬까 봐 무서워요…",
           "id": "V130R_DUO_PLANNED_MARKED_AMBUSH_001",
-          "line": "[쉿|속삭임]: 빛을 비추면… 제가 보일까 봐…"
+          "line": "[쉿|속삭임]: 빛을 비추시면… 제가 들킬까 봐 무서워요…"
         },
         {
           "speaker_id": "CHR_LUMI",
           "speaker_label": "루미",
           "emotion_direction": "단호",
           "portrait_emotion": "determined",
-          "text": "널 비추는 게 아니야. 우리가 볼 대상을 고르는 거야.",
+          "text": "널 비추는 게 아니야. 우리가 덮칠 사냥감을 비추는 거지.",
           "id": "V130R_DUO_PLANNED_MARKED_AMBUSH_002",
-          "line": "[루미|단호]: 널 비추는 게 아니야. 우리가 볼 대상을 고르는 거야."
+          "line": "[루미|단호]: 널 비추는 게 아니야. 우리가 덮칠 사냥감을 비추는 거지."
         },
         {
           "speaker_id": "CHR_SHH",
           "speaker_label": "쉿",
           "emotion_direction": "속삭임",
           "portrait_emotion": "base",
-          "text": "그 뒤에서… 까꿍하면 돼요…?",
+          "text": "그럼 그 등 뒤에서… 불쑥 까꿍하면 되나요…?",
           "id": "V130R_DUO_PLANNED_MARKED_AMBUSH_003",
-          "line": "[쉿|속삭임]: 그 뒤에서… 까꿍하면 돼요…?"
+          "line": "[쉿|속삭임]: 그럼 그 등 뒤에서… 불쑥 까꿍하면 되나요…?"
         },
         {
           "speaker_id": "CHR_LUMI",
           "speaker_label": "루미",
           "emotion_direction": "미소",
           "portrait_emotion": "happy",
-          "text": "응. 끝나면 내가 남긴 돌아오는 표식을 봐.",
+          "text": "응. 기습이 끝나면 내가 남겨 둔 귀환 표식만 따라와.",
           "id": "V130R_DUO_PLANNED_MARKED_AMBUSH_004",
-          "line": "[루미|미소]: 응. 끝나면 내가 남긴 돌아오는 표식을 봐."
+          "line": "[루미|미소]: 응. 기습이 끝나면 내가 남겨 둔 귀환 표식만 따라와."
         },
         {
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
           "emotion_direction": "허세",
           "portrait_emotion": "proud",
-          "text": "기습보다 귀환 설명이 길군. 아주 좋다.",
+          "text": "공격보다 돌아올 길을 먼저 챙기다니, 훌륭한 작전이다!",
           "id": "V130R_DUO_PLANNED_MARKED_AMBUSH_005",
-          "line": "[마왕|허세]: 기습보다 귀환 설명이 길군. 아주 좋다."
+          "line": "[마왕|허세]: 공격보다 돌아올 길을 먼저 챙기다니, 훌륭한 작전이다!"
         },
         {
           "speaker_id": "CHR_SHH",
           "speaker_label": "쉿",
           "emotion_direction": "속삭임",
           "portrait_emotion": "base",
-          "text": "찾아 주는 빛이면… 무섭지 않네요…",
+          "text": "나를 찾아 주는 빛이라면… 전혀 무섭지 않아요…",
           "id": "V130R_DUO_PLANNED_MARKED_AMBUSH_006",
-          "line": "[쉿|속삭임]: 찾아 주는 빛이면… 무섭지 않네요…"
+          "line": "[쉿|속삭임]: 나를 찾아 주는 빛이라면… 전혀 무섭지 않아요…"
         }
       ]
     },
@@ -889,54 +889,54 @@
           "speaker_label": "텅텅",
           "emotion_direction": "단호",
           "portrait_emotion": "determined",
-          "text": "이 판금은 내 몸인데 빌려줘도 되는가?",
+          "text": "이 판금은 불패의 성스러운 갑주! ...헌데 남에게 빌려줘도 괜찮은 겁니까?",
           "id": "V130R_DUO_PLANNED_PLATE_EXCHANGE_001",
-          "line": "[텅텅|단호]: 이 판금은 내 몸인데 빌려줘도 되는가?"
+          "line": "[텅텅|단호]: 이 판금은 불패의 성스러운 갑주! ...헌데 남에게 빌려줘도 괜찮은 겁니까?"
         },
         {
           "speaker_id": "CHR_TOKTOK",
           "speaker_label": "톡톡",
           "emotion_direction": "단호",
           "portrait_emotion": "determined",
-          "text": "식구 등 받치는 동안만. 돌려받는다. 톡.",
+          "text": "식구 등 받칠 때만 쓴다. 고쳐서 돌려준다. 톡.",
           "id": "V130R_DUO_PLANNED_PLATE_EXCHANGE_002",
-          "line": "[톡톡|단호]: 식구 등 받치는 동안만. 돌려받는다. 톡."
+          "line": "[톡톡|단호]: 식구 등 받칠 때만 쓴다. 고쳐서 돌려준다. 톡."
         },
         {
           "speaker_id": "CHR_TEONGTEONG",
           "speaker_label": "텅텅",
           "emotion_direction": "당황",
           "portrait_emotion": "base",
-          "text": "정의의 대여 계약인가! 빈 곳이 더 생기는 건 조금 무섭군.",
+          "text": "정의의 대여 계약이로다! ...하지만 빈 곳이 늘어나는 건 조금 무섭군요.",
           "id": "V130R_DUO_PLANNED_PLATE_EXCHANGE_003",
-          "line": "[텅텅|당황]: 정의의 대여 계약인가! 빈 곳이 더 생기는 건 조금 무섭군."
+          "line": "[텅텅|당황]: 정의의 대여 계약이로다! ...하지만 빈 곳이 늘어나는 건 조금 무섭군요."
         },
         {
           "speaker_id": "CHR_TOKTOK",
           "speaker_label": "톡톡",
           "emotion_direction": "흡족",
           "portrait_emotion": "happy",
-          "text": "빈 곳은 내가 받친다. 번갈아.",
+          "text": "빈틈은 내 껍질로 받친다. 번갈아서. 톡.",
           "id": "V130R_DUO_PLANNED_PLATE_EXCHANGE_004",
-          "line": "[톡톡|흡족]: 빈 곳은 내가 받친다. 번갈아."
+          "line": "[톡톡|흡족]: 빈틈은 내 껍질로 받친다. 번갈아서. 톡."
         },
         {
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
           "emotion_direction": "건조",
           "portrait_emotion": "dry",
-          "text": "판금이 옮겨도 보호할 식구 수는 줄지 않습니다.",
+          "text": "판금을 옮겨 달아도 지켜야 할 식구 수는 줄지 않습니다.",
           "id": "V130R_DUO_PLANNED_PLATE_EXCHANGE_005",
-          "line": "[바티|건조]: 판금이 옮겨도 보호할 식구 수는 줄지 않습니다."
+          "line": "[바티|건조]: 판금을 옮겨 달아도 지켜야 할 식구 수는 줄지 않습니다."
         },
         {
           "speaker_id": "CHR_TEONGTEONG",
           "speaker_label": "텅텅",
           "emotion_direction": "당황",
           "portrait_emotion": "base",
-          "text": "그럼 내 이름도 판금 안쪽에 남기겠다. 돌아올 자리다.",
+          "text": "기사의 이름을 판금 안쪽에 새겨 두마! ...돌아올 자리는 남겨 주시는 거지요?",
           "id": "V130R_DUO_PLANNED_PLATE_EXCHANGE_006",
-          "line": "[텅텅|당황]: 그럼 내 이름도 판금 안쪽에 남기겠다. 돌아올 자리다."
+          "line": "[텅텅|당황]: 기사의 이름을 판금 안쪽에 새겨 두마! ...돌아올 자리는 남겨 주시는 거지요?"
         }
       ]
     },
@@ -974,54 +974,54 @@
           "speaker_label": "녹녹",
           "emotion_direction": "비명",
           "portrait_emotion": "base",
-          "text": "제 불도 셀렌 빛한테 안 밀릴 수 있겠죠?!",
+          "text": "제 불도 셀렌 빛한테 안 밀릴 수 있거든요?!",
           "id": "V130R_DUO_PLANNED_CANDLE_EMBER_001",
-          "line": "[녹녹|비명]: 제 불도 셀렌 빛한테 안 밀릴 수 있겠죠?!"
+          "line": "[녹녹|비명]: 제 불도 셀렌 빛한테 안 밀릴 수 있거든요?!"
         },
         {
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
           "emotion_direction": "결심",
           "portrait_emotion": "base",
-          "text": "먼저 네 물방울부터 피하자. 불씨 얘기는 그다음.",
+          "text": "일단 네 눈물방울부터 피하고 보자. 불씨 얘기는 그다음이지.",
           "id": "V130R_DUO_PLANNED_CANDLE_EMBER_002",
-          "line": "[핀|결심]: 먼저 네 물방울부터 피하자. 불씨 얘기는 그다음."
+          "line": "[핀|결심]: 일단 네 눈물방울부터 피하고 보자. 불씨 얘기는 그다음이지."
         },
         {
           "speaker_id": "CHR_NOKNOK",
           "speaker_label": "녹녹",
           "emotion_direction": "비명",
           "portrait_emotion": "base",
-          "text": "동료 불이 옆에 있으니까 비명도 조금 줄겠어요!",
+          "text": "그래도 같은 불씨가 옆에 있으니까 비명이 덜 나오거든요?!",
           "id": "V130R_DUO_PLANNED_CANDLE_EMBER_003",
-          "line": "[녹녹|비명]: 동료 불이 옆에 있으니까 비명도 조금 줄겠어요!"
+          "line": "[녹녹|비명]: 그래도 같은 불씨가 옆에 있으니까 비명이 덜 나오거든요?!"
         },
         {
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
           "emotion_direction": "미소",
           "portrait_emotion": "base",
-          "text": "줄어든 만큼 우리 편 발밑을 봐 줘.",
+          "text": "비명 줄인 김에 우리 편 발밑이나 환하게 비춰 주시지.",
           "id": "V130R_DUO_PLANNED_CANDLE_EMBER_004",
-          "line": "[핀|미소]: 줄어든 만큼 우리 편 발밑을 봐 줘."
+          "line": "[핀|미소]: 비명 줄인 김에 우리 편 발밑이나 환하게 비춰 주시지."
         },
         {
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
           "emotion_direction": "허세",
           "portrait_emotion": "proud",
-          "text": "우리 성의 조명 회의는 늘 목소리가 크군.",
+          "text": "흥, 우리 성 조명 회의는 언제나 목소리만 요란하군!",
           "id": "V130R_DUO_PLANNED_CANDLE_EMBER_005",
-          "line": "[마왕|허세]: 우리 성의 조명 회의는 늘 목소리가 크군."
+          "line": "[마왕|허세]: 흥, 우리 성 조명 회의는 언제나 목소리만 요란하군!"
         },
         {
           "speaker_id": "CHR_NOKNOK",
           "speaker_label": "녹녹",
           "emotion_direction": "기쁨",
           "portrait_emotion": "happy",
-          "text": "공포 연출이 아니라 업무 열정이에요!",
+          "text": "비명이 아니라 업무에 대한 뜨거운 열정이거든요?!",
           "id": "V130R_DUO_PLANNED_CANDLE_EMBER_006",
-          "line": "[녹녹|기쁨]: 공포 연출이 아니라 업무 열정이에요!"
+          "line": "[녹녹|기쁨]: 비명이 아니라 업무에 대한 뜨거운 열정이거든요?!"
         }
       ]
     },
@@ -1059,54 +1059,54 @@
           "speaker_label": "파파",
           "emotion_direction": "단호",
           "portrait_emotion": "determined",
-          "text": "굴로 이동해도 도착 지점부터 확인합니다. 돌콩, 부탁합니다!",
+          "text": "굴로 우회해도 출구 확보가 최우선입니다! 돌콩, 부탁합니다!",
           "id": "V130R_DUO_PLANNED_UNDERGROUND_MARCH_001",
-          "line": "[파파|단호]: 굴로 이동해도 도착 지점부터 확인합니다. 돌콩, 부탁합니다!"
+          "line": "[파파|단호]: 굴로 우회해도 출구 확보가 최우선입니다! 돌콩, 부탁합니다!"
         },
         {
           "speaker_id": "CHR_DOLKONG",
           "speaker_label": "돌콩",
           "emotion_direction": "단호",
           "portrait_emotion": "determined",
-          "text": "내 옆 비었다. 콩.",
+          "text": "내 옆자리 비워뒀다. 콩.",
           "id": "V130R_DUO_PLANNED_UNDERGROUND_MARCH_002",
-          "line": "[돌콩|단호]: 내 옆 비었다. 콩."
+          "line": "[돌콩|단호]: 내 옆자리 비워뒀다. 콩."
         },
         {
           "speaker_id": "CHR_PAPA",
           "speaker_label": "파파",
           "emotion_direction": "단호",
           "portrait_emotion": "determined",
-          "text": "빈 곳이 있어야 식구가 나옵니다. 입구를 버티는 것도 구조죠.",
+          "text": "공간이 있어야 식구들이 안전히 나옵니다. 입구를 버텨내는 것도 구조입니다!",
           "id": "V130R_DUO_PLANNED_UNDERGROUND_MARCH_003",
-          "line": "[파파|단호]: 빈 곳이 있어야 식구가 나옵니다. 입구를 버티는 것도 구조죠."
+          "line": "[파파|단호]: 공간이 있어야 식구들이 안전히 나옵니다. 입구를 버텨내는 것도 구조입니다!"
         },
         {
           "speaker_id": "CHR_DOLKONG",
           "speaker_label": "돌콩",
           "emotion_direction": "감동",
           "portrait_emotion": "happy",
-          "text": "땅 위 길도 남긴다. 콩.",
+          "text": "지상 퇴로도 지킨다. 콩.",
           "id": "V130R_DUO_PLANNED_UNDERGROUND_MARCH_004",
-          "line": "[돌콩|감동]: 땅 위 길도 남긴다. 콩."
+          "line": "[돌콩|감동]: 지상 퇴로도 지킨다. 콩."
         },
         {
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
           "emotion_direction": "허세",
           "portrait_emotion": "proud",
-          "text": "로만의 공사보다 우리 귀환 순서가 먼저다.",
+          "text": "흥, 로만의 공사 일정 따위보다 우리 식구들의 무사 귀환이 먼저다!",
           "id": "V130R_DUO_PLANNED_UNDERGROUND_MARCH_005",
-          "line": "[마왕|허세]: 로만의 공사보다 우리 귀환 순서가 먼저다."
+          "line": "[마왕|허세]: 흥, 로만의 공사 일정 따위보다 우리 식구들의 무사 귀환이 먼저다!"
         },
         {
           "speaker_id": "CHR_PAPA",
           "speaker_label": "파파",
           "emotion_direction": "자랑",
           "portrait_emotion": "happy",
-          "text": "전원 나온 뒤에 완료 도장 찍겠습니다!",
+          "text": "한 명도 빠짐없이 복귀한 뒤에 작업 완료 도장 찍겠습니다!",
           "id": "V130R_DUO_PLANNED_UNDERGROUND_MARCH_006",
-          "line": "[파파|자랑]: 전원 나온 뒤에 완료 도장 찍겠습니다!"
+          "line": "[파파|자랑]: 한 명도 빠짐없이 복귀한 뒤에 작업 완료 도장 찍겠습니다!"
         }
       ]
     },
@@ -1144,54 +1144,54 @@
           "speaker_label": "꼬깃",
           "emotion_direction": "당황",
           "portrait_emotion": "base",
-          "text": "밀로를 왼쪽 오른쪽 셋째 왕좌로 보내자!",
+          "text": "밀로 녀석을 좌회전 우회전해서 세 번째 왕좌로 보내자! …아마도!",
           "id": "V130R_DUO_PLANNED_FALSE_MAP_001",
-          "line": "[꼬깃|당황]: 밀로를 왼쪽 오른쪽 셋째 왕좌로 보내자!"
+          "line": "[꼬깃|당황]: 밀로 녀석을 좌회전 우회전해서 세 번째 왕좌로 보내자! …아마도!"
         },
         {
           "speaker_id": "CHR_ROLO",
           "speaker_label": "로로",
           "emotion_direction": "결심",
           "portrait_emotion": "base",
-          "text": "가짜 발자국도 그쪽에 둘게요. 식구 표시는 따로예요.",
+          "text": "가짜 발자국도 그쪽에 배치하겠습니다! 아군 표식은 따로 관리 중입니다!",
           "id": "V130R_DUO_PLANNED_FALSE_MAP_002",
-          "line": "[로로|결심]: 가짜 발자국도 그쪽에 둘게요. 식구 표시는 따로예요."
+          "line": "[로로|결심]: 가짜 발자국도 그쪽에 배치하겠습니다! 아군 표식은 따로 관리 중입니다!"
         },
         {
           "speaker_id": "CHR_KKOGIT",
           "speaker_label": "꼬깃",
           "emotion_direction": "당황",
           "portrait_emotion": "base",
-          "text": "이번엔 일부러 틀리는 거야! 자신감이 두 배야!",
+          "text": "이번엔 일부러 엉뚱한 길로 그리는 거야! 자신감 두 배라고!",
           "id": "V130R_DUO_PLANNED_FALSE_MAP_003",
-          "line": "[꼬깃|당황]: 이번엔 일부러 틀리는 거야! 자신감이 두 배야!"
+          "line": "[꼬깃|당황]: 이번엔 일부러 엉뚱한 길로 그리는 거야! 자신감 두 배라고!"
         },
         {
           "speaker_id": "CHR_ROLO",
           "speaker_label": "로로",
           "emotion_direction": "미소",
           "portrait_emotion": "base",
-          "text": "그럼 진짜 귀환로는 제가 한 번 더 확인할게요.",
+          "text": "그렇다면 진짜 퇴로는 제가 두 번 세 번 교차 검증하겠습니다!",
           "id": "V130R_DUO_PLANNED_FALSE_MAP_004",
-          "line": "[로로|미소]: 그럼 진짜 귀환로는 제가 한 번 더 확인할게요."
+          "line": "[로로|미소]: 그렇다면 진짜 퇴로는 제가 두 번 세 번 교차 검증하겠습니다!"
         },
         {
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
           "emotion_direction": "건조",
           "portrait_emotion": "dry",
-          "text": "식구가 길을 잃으면 작전 보고서가 아니라 구조 요청서입니다.",
+          "text": "마왕님, 우리 식구가 길을 잃는 순간 작전 보고서가 아니라 조난 신고서가 됩니다.",
           "id": "V130R_DUO_PLANNED_FALSE_MAP_005",
-          "line": "[바티|건조]: 식구가 길을 잃으면 작전 보고서가 아니라 구조 요청서입니다."
+          "line": "[바티|건조]: 마왕님, 우리 식구가 길을 잃는 순간 작전 보고서가 아니라 조난 신고서가 됩니다."
         },
         {
           "speaker_id": "CHR_KKOGIT",
           "speaker_label": "꼬깃",
           "emotion_direction": "자랑",
           "portrait_emotion": "happy",
-          "text": "알았어! 안쪽 지도는 안 접어!",
+          "text": "알겠다고! 성 안쪽 진짜 지도는 절대 안 구길게!",
           "id": "V130R_DUO_PLANNED_FALSE_MAP_006",
-          "line": "[꼬깃|자랑]: 알았어! 안쪽 지도는 안 접어!"
+          "line": "[꼬깃|자랑]: 알겠다고! 성 안쪽 진짜 지도는 절대 안 구길게!"
         }
       ]
     },
@@ -1229,54 +1229,54 @@
           "speaker_label": "찍찍단",
           "emotion_direction": "단호",
           "portrait_emotion": "determined",
-          "text": "니아 유인용 치즈인가? 우리 배식용인가? 중요 안건!",
+          "text": "단결! 저 치즈는 니아 유인용인가, 노동자 배식용인가! 긴급 안건 발의!",
           "id": "V130R_DUO_PLANNED_FALSE_TREASURE_001",
-          "line": "[찍찍단|단호]: 니아 유인용 치즈인가? 우리 배식용인가? 중요 안건!"
+          "line": "[찍찍단|단호]: 단결! 저 치즈는 니아 유인용인가, 노동자 배식용인가! 긴급 안건 발의!"
         },
         {
           "speaker_id": "CHR_MIMI",
           "speaker_label": "미미",
           "emotion_direction": "당황",
           "portrait_emotion": "base",
-          "text": "미끼는 가짜… 너희 몫은 따로…",
+          "text": "상자 안은 가짜 모조품… 너희 간식은… 따로 챙겨줄게…",
           "id": "V130R_DUO_PLANNED_FALSE_TREASURE_002",
-          "line": "[미미|당황]: 미끼는 가짜… 너희 몫은 따로…"
+          "line": "[미미|당황]: 상자 안은 가짜 모조품… 너희 간식은… 따로 챙겨줄게…"
         },
         {
           "speaker_id": "CHR_JJIKJJIK",
           "speaker_label": "찍찍단",
           "emotion_direction": "단호",
           "portrait_emotion": "determined",
-          "text": "진짜와 가짜 분리 찬성! 만장일치!",
+          "text": "공무용 미끼와 복지 간식의 철저한 분리! 전원 만장일치 가결!",
           "id": "V130R_DUO_PLANNED_FALSE_TREASURE_003",
-          "line": "[찍찍단|단호]: 진짜와 가짜 분리 찬성! 만장일치!"
+          "line": "[찍찍단|단호]: 공무용 미끼와 복지 간식의 철저한 분리! 전원 만장일치 가결!"
         },
         {
           "speaker_id": "CHR_MIMI",
           "speaker_label": "미미",
           "emotion_direction": "기쁨",
           "portrait_emotion": "happy",
-          "text": "상자를 열 때… 나는 먼저 놀라지 않게 알려 줘.",
+          "text": "적들이 상자 덮개를 열 때… 나까지 깜짝 놀라지 않게… 신호 줘…",
           "id": "V130R_DUO_PLANNED_FALSE_TREASURE_004",
-          "line": "[미미|기쁨]: 상자를 열 때… 나는 먼저 놀라지 않게 알려 줘."
+          "line": "[미미|기쁨]: 적들이 상자 덮개를 열 때… 나까지 깜짝 놀라지 않게… 신호 줘…"
         },
         {
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
           "emotion_direction": "계산",
           "portrait_emotion": "accounting",
-          "text": "가짜 보물에 실제 금화 예산을 넣지 않는 것만 확인합시다.",
+          "text": "미끼 상자에 실물 금화 예산이 단 1골드도 혼입되지 않았음만 확인하면 됩니다.",
           "id": "V130R_DUO_PLANNED_FALSE_TREASURE_005",
-          "line": "[골딘|계산]: 가짜 보물에 실제 금화 예산을 넣지 않는 것만 확인합시다."
+          "line": "[골딘|계산]: 미끼 상자에 실물 금화 예산이 단 1골드도 혼입되지 않았음만 확인하면 됩니다."
         },
         {
           "speaker_id": "CHR_JJIKJJIK",
           "speaker_label": "찍찍단",
           "emotion_direction": "흡족",
           "portrait_emotion": "happy",
-          "text": "회수조 출근! 치즈는 퇴근 뒤!",
+          "text": "단결! 전리품 회수조 즉시 현장 투입! 치즈 회식은 칼퇴근 후다!",
           "id": "V130R_DUO_PLANNED_FALSE_TREASURE_006",
-          "line": "[찍찍단|흡족]: 회수조 출근! 치즈는 퇴근 뒤!"
+          "line": "[찍찍단|흡족]: 단결! 전리품 회수조 즉시 현장 투입! 치즈 회식은 칼퇴근 후다!"
         }
       ]
     },
@@ -1314,54 +1314,54 @@
           "speaker_label": "누비",
           "emotion_direction": "간절",
           "portrait_emotion": "determined",
-          "text": "엄마가 당겨 주면 내가 대신 아파 줄게.",
+          "text": "엄마가 실로 당겨 주면, 아픈 건 내가 다 대신 맞아 줄게.",
           "id": "V130R_DUO_PLANNED_SEWN_BOND_001",
-          "line": "[누비|간절]: 엄마가 당겨 주면 내가 대신 아파 줄게."
+          "line": "[누비|간절]: 엄마가 실로 당겨 주면, 아픈 건 내가 다 대신 맞아 줄게."
         },
         {
           "speaker_id": "CHR_SILKY",
           "speaker_label": "실키",
           "emotion_direction": "단호",
           "portrait_emotion": "determined",
-          "text": "전부 대신 아플 필요는 없어. 잡아당기는 건 덜 다치라고 하는 거야.",
+          "text": "혼자 다 아플 필요 없어. 실로 낚아채는 건 애초에 덜 다치게 하려는 거니까.",
           "id": "V130R_DUO_PLANNED_SEWN_BOND_002",
-          "line": "[실키|단호]: 전부 대신 아플 필요는 없어. 잡아당기는 건 덜 다치라고 하는 거야."
+          "line": "[실키|단호]: 혼자 다 아플 필요 없어. 실로 낚아채는 건 애초에 덜 다치게 하려는 거니까."
         },
         {
           "speaker_id": "CHR_NUBI",
           "speaker_label": "누비",
           "emotion_direction": "간절",
           "portrait_emotion": "determined",
-          "text": "그럼 실이 닿는 데까지만. 끊어지지 않게.",
+          "text": "그럼 실이 닿는 데까지만 나눠 가질게. 엄마 실 끊어지면 슬프니까.",
           "id": "V130R_DUO_PLANNED_SEWN_BOND_003",
-          "line": "[누비|간절]: 그럼 실이 닿는 데까지만. 끊어지지 않게."
+          "line": "[누비|간절]: 그럼 실이 닿는 데까지만 나눠 가질게. 엄마 실 끊어지면 슬프니까."
         },
         {
           "speaker_id": "CHR_SILKY",
           "speaker_label": "실키",
           "emotion_direction": "미소",
           "portrait_emotion": "happy",
-          "text": "네 실밥도 확인할게. 구조에 너도 들어가.",
+          "text": "이따 네 실밥도 손질해 줄게. 내 구조 명단엔 당연히 너도 있어.",
           "id": "V130R_DUO_PLANNED_SEWN_BOND_004",
-          "line": "[실키|미소]: 네 실밥도 확인할게. 구조에 너도 들어가."
+          "line": "[실키|미소]: 이따 네 실밥도 손질해 줄게. 내 구조 명단엔 당연히 너도 있어."
         },
         {
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
           "emotion_direction": "결심",
           "portrait_emotion": "serious",
-          "text": "대신 아픈 식구를 혼자 두지 않는 것까지가 연계다.",
+          "text": "흥, 남을 위해 다친 식구를 외톨이로 내버려두지 않는 것까지가 완벽한 전술이다!",
           "id": "V130R_DUO_PLANNED_SEWN_BOND_005",
-          "line": "[마왕|결심]: 대신 아픈 식구를 혼자 두지 않는 것까지가 연계다."
+          "line": "[마왕|결심]: 흥, 남을 위해 다친 식구를 외톨이로 내버려두지 않는 것까지가 완벽한 전술이다!"
         },
         {
           "speaker_id": "CHR_NUBI",
           "speaker_label": "누비",
           "emotion_direction": "미소",
           "portrait_emotion": "happy",
-          "text": "그럼 이 저주는 안 무섭네. 같이 묶이는 거니까.",
+          "text": "응, 그럼 이 저주도 하나도 안 무서워. 식구들이랑 실로 묶여 있는 거니까.",
           "id": "V130R_DUO_PLANNED_SEWN_BOND_006",
-          "line": "[누비|미소]: 그럼 이 저주는 안 무섭네. 같이 묶이는 거니까."
+          "line": "[누비|미소]: 응, 그럼 이 저주도 하나도 안 무서워. 식구들이랑 실로 묶여 있는 거니까."
         }
       ]
     }

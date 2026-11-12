@@ -17,7 +17,7 @@
           "id": "STORY_D12_MANAGEMENT_001",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "어제 전투 자료를 확인했습니다. 오늘부터 몬스터 한 명을 먼저 승급시킬 수 있습니다.",
+          "text_ko": "어제 전투 기록을 정리했습니다. 오늘부터 몬스터 한 명을 먼저 승급시킬 수 있습니다.",
           "emotion_direction": "차분함",
           "portrait_emotion": "stern",
           "source_line": 828
@@ -26,7 +26,7 @@
           "id": "STORY_D12_MANAGEMENT_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "드디어 변신인가? 날개가 커지고, 갑옷이 번쩍이고, 등장할 때 천둥이 치는 그런 거?",
+          "text_ko": "드디어 변신인가?! 날개가 돋고 갑옷이 번쩍이면서 등장할 때 천둥 치는 그런 거?!",
           "emotion_direction": "신남",
           "portrait_emotion": "serious",
           "source_line": 829
@@ -35,7 +35,7 @@
           "id": "STORY_D12_MANAGEMENT_003",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "역할과 능력이 먼저 오릅니다. 천둥은 예산에 없습니다.",
+          "text_ko": "맡은 역할과 기량이 먼저 오릅니다. 천둥은 예산에 없습니다.",
           "emotion_direction": "건조함",
           "portrait_emotion": "dry",
           "source_line": 830
@@ -44,7 +44,7 @@
           "id": "STORY_D12_MANAGEMENT_004",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "자연 현상은 유지비가 비쌉니다.",
+          "text_ko": "기상 현상 연출은 유지비가 터무니없이 비쌉니다.",
           "emotion_direction": "단호함",
           "portrait_emotion": "accounting",
           "source_line": 831
@@ -53,7 +53,7 @@
           "id": "STORY_D12_MANAGEMENT_005",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "제가 먼저 강해지면 입구를 더 오래 막을 수 있어요.",
+          "text_ko": "마왕님, 푸딩이 먼저 단단해지면 입구를 훨씬 오래 막을 수 있어!",
           "emotion_direction": "용기",
           "portrait_emotion": "happy",
           "source_line": 832
@@ -62,7 +62,7 @@
           "id": "STORY_D12_MANAGEMENT_006",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "내가 먼저면 도둑이 보물 방 문짝도 못 봐.",
+          "text_ko": "내가 먼저지! 도둑놈들이 금고 문짝 구경도 못 하게 해 줄게!",
           "emotion_direction": "자신만만",
           "portrait_emotion": "eager",
           "source_line": 833
@@ -71,7 +71,7 @@
           "id": "STORY_D12_MANAGEMENT_007",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "내가 먼저면 조사관 기록지가 전부 재가 되겠지.",
+          "text_ko": "내 차례가 먼저 오면 조사관들 수첩부터 잿더미로 만들어 줄 텐데.",
           "emotion_direction": "여유",
           "portrait_emotion": "proud",
           "source_line": 834
@@ -80,7 +80,7 @@
           "id": "STORY_D12_MANAGEMENT_008",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "이런 선택은 왜 꼭 셋 다 앞에 세워놓고 하게 만드는 거야?",
+          "text_ko": "아니, 왜 하필 셋 다 눈앞에 세워 두고 고르게 만드는 거냐?!",
           "emotion_direction": "곤란",
           "portrait_emotion": "serious",
           "source_line": 835
@@ -89,7 +89,7 @@
           "id": "STORY_D12_MANAGEMENT_009",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "뒤에서 몰래 고르시면 더 상처받습니다.",
+          "text_ko": "뒤에서 몰래 고르시면 배로 상처받습니다.",
           "emotion_direction": "무표정",
           "portrait_emotion": "stern",
           "source_line": 836
@@ -98,7 +98,7 @@
           "id": "STORY_D12_MANAGEMENT_010",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "맞아. 그리고 몰래 골라도 내가 알아낼 거야.",
+          "text_ko": "맞아! 어차피 몰래 골라도 내 귀엔 다 들어온다고!",
           "emotion_direction": "수군거림",
           "portrait_emotion": "eager",
           "source_line": 837
@@ -107,7 +107,7 @@
           "id": "STORY_D12_MANAGEMENT_011",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "금고 냄새 말고 분위기 냄새도 맡을 줄 알아?",
+          "text_ko": "오호, 동전 냄새 말고 눈치 냄새도 맡을 줄 알았어?",
           "emotion_direction": "빈정거림",
           "portrait_emotion": "proud",
           "source_line": 838
@@ -116,7 +116,7 @@
           "id": "STORY_D12_MANAGEMENT_012",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "누가 먼저 가든 나중에 다 같이 강해지는 거죠?",
+          "text_ko": "에헤헤, 누가 먼저 가든 나중엔 다 같이 강해지는 거지?",
           "emotion_direction": "진지함",
           "portrait_emotion": "happy",
           "source_line": 839
@@ -138,7 +138,7 @@
           "id": "STORY_D12_PRECOMBAT_001",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "그래. 먼저 필요한 자리를 고르는 거지, 누가 더 소중한지 고르는 게 아니야.",
+          "text_ko": "그래. 지금 더 급한 자리를 고르는 거지, 누가 더 아끼는 식구인지 가리는 게 아니다.",
           "emotion_direction": "진심",
           "portrait_emotion": "serious",
           "source_line": 843
@@ -147,7 +147,7 @@
           "id": "STORY_D12_PRECOMBAT_002",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "그럼 됐어요. 먼저 간 사람이 길을 알려주면 되니까요.",
+          "text_ko": "응, 그럼 됐어! 먼저 승급한 친구가 앞장서서 길 알려 주면 되니까!",
           "emotion_direction": "안도",
           "portrait_emotion": "happy",
           "source_line": 844
@@ -156,7 +156,7 @@
           "id": "STORY_D12_PRECOMBAT_003",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "나는 안 뽑혀도 도둑은 잡는다. 그건 원래 내 일이니까.",
+          "text_ko": "흥, 오늘 안 뽑혀도 도둑은 내가 다 잡는다! 원래 내 몫이니까!",
           "emotion_direction": "쑥스러움",
           "portrait_emotion": "eager",
           "source_line": 845
@@ -165,7 +165,7 @@
           "id": "STORY_D12_PRECOMBAT_004",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "나도 불이 약해지는 건 아니야. 조금 덜 화려할 뿐이지.",
+          "text_ko": "내 불꽃도 식는 건 아니니까 걱정 마. 특수효과만 살짝 아껴 둘 뿐이지.",
           "emotion_direction": "담담함",
           "portrait_emotion": "proud",
           "source_line": 846
@@ -174,7 +174,7 @@
           "id": "STORY_D12_PRECOMBAT_005",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "오늘은 전열, 추격, 화력 중 선택한 역할을 시험하는 전투입니다.",
+          "text_ko": "오늘 전투는 전열 유지·추격·화력 중 방금 고른 역할을 검증하는 실전입니다.",
           "emotion_direction": "설명",
           "portrait_emotion": "tutorial",
           "source_line": 847
@@ -183,7 +183,7 @@
           "id": "STORY_D12_PRECOMBAT_006",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "후반에는 도둑이 옵니다. 승급 축하에 취해 금고를 비우지는 마십시오.",
+          "text_ko": "후반엔 도둑들도 섞여 옵니다. 승급턱 낸다고 금고 앞을 비우진 마십시오.",
           "emotion_direction": "경계",
           "portrait_emotion": "accounting",
           "source_line": 848
@@ -192,7 +192,7 @@
           "id": "STORY_D12_PRECOMBAT_007",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "걱정 마. 오늘부터 우리 마왕성은 인재 육성에도 능한 조직이다.",
+          "text_ko": "걱정 마라! 오늘부로 우리 마왕성은 인재 육성까지 완벽한 명문 성이다!",
           "emotion_direction": "허세",
           "portrait_emotion": "proud",
           "source_line": 849
@@ -201,7 +201,7 @@
           "id": "STORY_D12_PRECOMBAT_008",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "어제까지 직원 셋이었는데 인재 육성 조직이래.",
+          "text_ko": "어제까지 식구 셋뿐이던 동굴이 벌써 명문 성이래.",
           "emotion_direction": "작게",
           "portrait_emotion": "proud",
           "source_line": 850
@@ -210,7 +210,7 @@
           "id": "STORY_D12_PRECOMBAT_009",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "잠깐, 승급이라면서 왜 아무도 거대해지지 않았습니까?",
+          "text_ko": "잠깐만요! 승급했다면서 왜 아무도 거대해지지 않은 겁니까?",
           "emotion_direction": "멀리서 당황",
           "portrait_emotion": "flustered",
           "source_line": 851
@@ -219,7 +219,7 @@
           "id": "STORY_D12_PRECOMBAT_010",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "너, 왜 갑자기 존댓말이야?",
+          "text_ko": "…어? 너 왜 갑자기 존댓말이냐?",
           "emotion_direction": "의심",
           "portrait_emotion": "serious",
           "source_line": 852
@@ -228,7 +228,7 @@
           "id": "STORY_D12_PRECOMBAT_011",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "공식 경고문에 오른 상대에게는 예의를 갖추라고 매뉴얼이 개정됐습니다.",
+          "text_ko": "왕국 공식 경고문에 오른 마왕에겐 예의를 갖추라고 용사 교본이 개정됐습니다!",
           "emotion_direction": "머쓱함",
           "portrait_emotion": "determined",
           "source_line": 853
@@ -237,7 +237,7 @@
           "id": "STORY_D12_PRECOMBAT_012",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "너는 머리 모양 조금 바꾸고 강해졌다고 했잖아!",
+          "text_ko": "거대화는 무슨, 너야말로 앞머리 조금 바꾸고 강해졌다며 나타났잖아!",
           "emotion_direction": "발끈",
           "portrait_emotion": "offended",
           "source_line": 854
@@ -246,7 +246,7 @@
           "id": "STORY_D12_PRECOMBAT_013",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "그건 훈련의 결과입니다!",
+          "text_ko": "이건 피나는 특훈의 결과입니다!",
           "emotion_direction": "억울함",
           "portrait_emotion": "determined",
           "source_line": 855
@@ -255,7 +255,7 @@
           "id": "STORY_D12_PRECOMBAT_014",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "머리 훈련을 많이 했나 보네!",
+          "text_ko": "푸하하, 거울 앞에서 머리 특훈 엄청 했나 보네!",
           "emotion_direction": "웃음",
           "portrait_emotion": "eager",
           "source_line": 856
@@ -281,7 +281,7 @@
           "id": "STORY_D12_COMBAT_01_001",
           "speaker_id": "CHR_INVESTIGATOR_IRIS",
           "speaker_label": "아이리스",
-          "text_ko": "승급 개체 확인. 외형 변화 없음. 행동 효율 상승 여부를 측정합니다.",
+          "text_ko": "승급 개체 확인. 전투 효율을 측정합니다.",
           "emotion_direction": "기록 중",
           "portrait_emotion": "inquisitive",
           "source_line": 860
@@ -290,7 +290,7 @@
           "id": "STORY_D12_COMBAT_01_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "남의 성장을 숫자로만 보지 마.",
+          "text_ko": "남의 식구 큰 걸 숫자로만 재지 마라!",
           "emotion_direction": "못마땅",
           "portrait_emotion": "serious",
           "source_line": 861
@@ -299,7 +299,7 @@
           "id": "STORY_D12_COMBAT_01_003",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "저희도 숫자로 봅니다. 다만 이름도 같이 부릅니다.",
+          "text_ko": "저희도 숫자는 봅니다. 이름도 부를 뿐이죠.",
           "emotion_direction": "현실적",
           "portrait_emotion": "dry",
           "source_line": 862
@@ -308,7 +308,7 @@
           "id": "STORY_D12_COMBAT_01_004",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "앞쪽은 제가 막을게요. 승급한 친구는 자기 자리를 봐요!",
+          "text_ko": "앞은 푸딩이 막을게! 자기 자리 지켜!",
           "emotion_direction": "집중",
           "portrait_emotion": "happy",
           "source_line": 863
@@ -333,7 +333,7 @@
           "id": "STORY_D12_COMBAT_02_001",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "도둑 둘, 늦게 들어온다! 축하 파티인 척 금고 털 생각이야!",
+          "text_ko": "뒤늦게 도둑 둘 침입! 금고 노린다!",
           "emotion_direction": "경계",
           "portrait_emotion": "eager",
           "source_line": 864
@@ -342,7 +342,7 @@
           "id": "STORY_D12_COMBAT_02_002",
           "speaker_id": "NARRATOR",
           "speaker_label": "도둑",
-          "text_ko": "파티 음식이 금화라길래.",
+          "text_ko": "축하 잔치 간식이 금화라길래 왔지!",
           "emotion_direction": "능청",
           "portrait_emotion": "none",
           "source_line": 865
@@ -351,7 +351,7 @@
           "id": "STORY_D12_COMBAT_02_003",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "그런 파티는 제 장례식뿐입니다!",
+          "text_ko": "금화 나눠 주는 잔치는 제 장례식뿐입니다!",
           "emotion_direction": "분노",
           "portrait_emotion": "accounting",
           "source_line": 866
@@ -360,7 +360,7 @@
           "id": "STORY_D12_COMBAT_02_004",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "그럼 오늘은 취소해야겠네. 골딘이 아직 너무 건강해.",
+          "text_ko": "아쉽네, 우리 회계가 아직 팔팔하거든.",
           "emotion_direction": "장난기",
           "portrait_emotion": "proud",
           "source_line": 867
@@ -385,7 +385,7 @@
           "id": "STORY_D12_COMBAT_03_001",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "한 명만 강해졌는데도 전선이 달라졌군요.",
+          "text_ko": "한 명만 승급했는데도 진형이 달라졌군요!",
           "emotion_direction": "진지함",
           "portrait_emotion": "determined",
           "source_line": 868
@@ -394,7 +394,7 @@
           "id": "STORY_D12_COMBAT_03_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "한 명이 앞서면 나머지 둘이 따라갈 길이 생기니까.",
+          "text_ko": "한 녀석이 길을 열면 둘이 뒤를 받치니까!",
           "emotion_direction": "자신감",
           "portrait_emotion": "serious",
           "source_line": 869
@@ -403,7 +403,7 @@
           "id": "STORY_D12_COMBAT_03_003",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "그렇다면 저도 다음에는 오늘 기록보다 강해져서 오겠습니다.",
+          "text_ko": "다음엔 오늘 기록을 넘어 다시 오겠습니다!",
           "emotion_direction": "경쟁심",
           "portrait_emotion": "determined",
           "source_line": 870
@@ -412,7 +412,7 @@
           "id": "STORY_D12_COMBAT_03_004",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "기록지만 읽지 말고 길도 잘 보고 와. 또 금고 쪽으로 헤매지 말고.",
+          "text_ko": "교본만 보지 말고 길이나 잘 외워 와라!",
           "emotion_direction": "도발",
           "portrait_emotion": "serious",
           "source_line": 871
@@ -434,7 +434,7 @@
           "id": "STORY_D12_RESULT_WIN_001",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "첫 승급 운용은 성공입니다. 선택한 역할이 전투에서 확실히 통했습니다.",
+          "text_ko": "첫 승급 실전 운용, 합격점입니다. 맡기신 역할이 전선을 든든히 지탱했습니다.",
           "emotion_direction": "평가",
           "portrait_emotion": "stern",
           "source_line": 875
@@ -443,7 +443,7 @@
           "id": "STORY_D12_RESULT_WIN_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "생각보다 다들 안 서운해해서 다행이군.",
+          "text_ko": "휴… 내심 걱정했는데 다들 안 삐져서 다행이군.",
           "emotion_direction": "안도",
           "portrait_emotion": "soft",
           "source_line": 876
@@ -452,7 +452,7 @@
           "id": "STORY_D12_RESULT_WIN_003",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "조금 서운했어.",
+          "text_ko": "난 살짝 삐졌는데.",
           "emotion_direction": "무심한 척",
           "portrait_emotion": "proud",
           "source_line": 881,
@@ -470,7 +470,7 @@
           "id": "STORY_D12_RESULT_WIN_004",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "어?",
+          "text_ko": "…어?!",
           "emotion_direction": "당황",
           "portrait_emotion": "flustered",
           "source_line": 882,
@@ -488,7 +488,7 @@
           "id": "STORY_D12_RESULT_WIN_005",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "농담이야. 그렇게 놀라는 걸 보니 다음엔 나도 진지하게 후보에 넣어줘.",
+          "text_ko": "농담이야. 그렇게 화들짝 놀라는 걸 보니 다음 순번은 기대해도 되겠네.",
           "emotion_direction": "미소",
           "portrait_emotion": "proud",
           "source_line": 883,
@@ -506,7 +506,7 @@
           "id": "STORY_D12_RESULT_WIN_006",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "먼저 뽑혔는데도 조금 서운하네.",
+          "text_ko": "제일 먼저 뽑혀 놓고도 살짝 서운하네.",
           "emotion_direction": "무심한 척",
           "portrait_emotion": "proud",
           "source_line": 885
@@ -515,7 +515,7 @@
           "id": "STORY_D12_RESULT_WIN_007",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "이번엔 또 왜?",
+          "text_ko": "아니, 일등으로 골라 줬는데 왜?!",
           "emotion_direction": "당황",
           "portrait_emotion": "flustered",
           "source_line": 886
@@ -524,7 +524,7 @@
           "id": "STORY_D12_RESULT_WIN_008",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "이렇게 잘할 줄 알았으면 더 일찍 골랐어야지.",
+          "text_ko": "내가 이렇게 잘 어울릴 줄 알았으면 진작 시켜 줬어야지.",
           "emotion_direction": "미소",
           "portrait_emotion": "proud",
           "source_line": 887
@@ -533,7 +533,7 @@
           "id": "STORY_D12_RESULT_WIN_009",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "승급한 녀석은 오늘 간식 한 개 더 받아. 대신 내일 훈련 두 배야.",
+          "text_ko": "오늘 승급한 녀석은 간식 하나 추가! 대신 내일 아침 훈련은 두 배다!",
           "emotion_direction": "씩 웃음",
           "portrait_emotion": "eager",
           "source_line": 889
@@ -542,7 +542,7 @@
           "id": "STORY_D12_RESULT_WIN_010",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "그건 축하예요, 벌이에요?",
+          "text_ko": "어라… 그거 축하야, 아니면 벌이야?",
           "emotion_direction": "웃음",
           "portrait_emotion": "happy",
           "source_line": 890
@@ -551,7 +551,7 @@
           "id": "STORY_D12_RESULT_WIN_011",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "간식 하나로 훈련 두 배라니, 남는 장사군요.",
+          "text_ko": "간식 한 개 값으로 훈련량을 두 배 뽑다니, 아주 훌륭한 수익률이군요.",
           "emotion_direction": "계산적",
           "portrait_emotion": "accounting",
           "source_line": 891
@@ -560,7 +560,7 @@
           "id": "STORY_D12_RESULT_WIN_012",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "오늘 먼저 나선 한 명도, 뒤를 지킨 둘도 다 잘했다.",
+          "text_ko": "오늘 먼저 한 걸음 내디딘 녀석도, 뒤를 묵묵히 받쳐 준 둘도 전부 수고했다.",
           "emotion_direction": "따뜻함",
           "portrait_emotion": "soft",
           "source_line": 892
@@ -569,7 +569,7 @@
           "id": "STORY_D12_RESULT_WIN_013",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "이제 제법 마왕다운 인사 평가를 하시는군요.",
+          "text_ko": "호오, 이제 제법 마왕다운 강평을 하시는군요.",
           "emotion_direction": "옅은 미소",
           "portrait_emotion": "dry_happy",
           "source_line": 893
@@ -578,7 +578,7 @@
           "id": "STORY_D12_RESULT_WIN_014",
           "speaker_id": "CHR_ROLO",
           "speaker_label": "로로",
-          "text_ko": "왕국 쪽에서 새 장비를 옮기고 있어. 사람보다 큰 방패야.",
+          "text_ko": "마왕님! 왕국군이 새 장비를 나르고 있습니다! 사람 키보다 큰 쇳덩이 방패입니다!",
           "emotion_direction": "급한 보고",
           "portrait_emotion": "briefing",
           "source_line": 894
@@ -587,7 +587,7 @@
           "id": "STORY_D12_RESULT_WIN_015",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "문보다 큰 방패면… 문을 통과할 수는 있는 거야?",
+          "text_ko": "사람보다 크면… 우리 성문 구멍으로 들어올 수는 있대?",
           "emotion_direction": "불길함",
           "portrait_emotion": "eager",
           "source_line": 895
@@ -596,7 +596,7 @@
           "id": "STORY_D12_RESULT_WIN_016",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "먼저 단단해진 만큼 두 사람 몫까지 앞에서 버틸게요.",
+          "text_ko": "푸딩이 먼저 단단해졌으니까, 내일은 둘 몫까지 앞에서 꼭 버텨 줄게!",
           "emotion_direction": "굳은 결심",
           "portrait_emotion": "brave",
           "source_line": 902
@@ -605,7 +605,7 @@
           "id": "STORY_D12_RESULT_WIN_017",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "오늘부터 도둑이 나를 보면 금고보다 출구를 먼저 찾게 해주지.",
+          "text_ko": "좋아! 이제 도둑놈들이 내 얼굴만 봐도 금고 대신 출구부터 찾게 해 주마!",
           "emotion_direction": "들뜸",
           "portrait_emotion": "eager",
           "source_line": 904
@@ -614,7 +614,7 @@
           "id": "STORY_D12_RESULT_WIN_018",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "기록할 시간도 안 줄게. 종이보다 먼저 시선이 타오를 테니까.",
+          "text_ko": "다음 손님들한텐 받아 적을 틈도 안 줄게. 종이보다 눈앞이 먼저 후끈해질걸.",
           "emotion_direction": "자신감",
           "portrait_emotion": "proud",
           "source_line": 906

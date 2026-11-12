@@ -17,7 +17,7 @@
           "id": "STORY_D21_MANAGEMENT_001",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "어젯밤 로만의 공병대는 물러났습니다. 다만 오늘 침입 명단 맨 위에 익숙한 이름이 있군요.",
+          "text_ko": "로만의 공병대는 물러났습니다. 다만 오늘 침입 명단 맨 위에 익숙한 이름이 있군요.",
           "emotion_direction": "긴장",
           "portrait_emotion": "stern",
           "source_line": 1618
@@ -26,7 +26,7 @@
           "id": "STORY_D21_MANAGEMENT_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "설마 로만이 장부 들고 직접 오는 건 아니지?",
+          "text_ko": "설마 로만이 장부 들고 직접 오는 건 아니겠지?",
           "emotion_direction": "경계",
           "portrait_emotion": "serious",
           "source_line": 1619
@@ -35,7 +35,7 @@
           "id": "STORY_D21_MANAGEMENT_003",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "그자가 장부까지 들고 오면 전투가 아니라 합동 감사입니다. 차라리 칼이 낫습니다.",
+          "text_ko": "그자가 장부까지 들고 오면 전투가 아니라 합동 감사입니다. 차라리 칼 맞겠습니다.",
           "emotion_direction": "질색",
           "portrait_emotion": "accounting",
           "source_line": 1620
@@ -44,7 +44,7 @@
           "id": "STORY_D21_MANAGEMENT_004",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "셀렌입니다. 이번에는 심사관이 아니라 현장 지휘관으로 등록됐습니다.",
+          "text_ko": "셀렌입니다. 이번에는 심사관이 아니라 현장 지휘관으로 등록되어 있습니다.",
           "emotion_direction": "담담",
           "portrait_emotion": "dry",
           "source_line": 1621
@@ -53,7 +53,7 @@
           "id": "STORY_D21_MANAGEMENT_005",
           "speaker_id": "CHR_SELEN",
           "speaker_label": "셀렌",
-          "text_ko": "공병이 멈춘 시간보다 마왕군이 목표를 바꾸는 시간이 더 짧았습니다. 오늘은 그 틈을 제가 직접 지휘하겠습니다.",
+          "text_ko": "공병보다 마왕군의 대처가 더 빨랐습니다. 오늘은 제가 직접 지휘하겠습니다.",
           "emotion_direction": "냉정",
           "portrait_emotion": "formal",
           "source_line": 1622
@@ -62,7 +62,7 @@
           "id": "STORY_D21_MANAGEMENT_006",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "지휘관 하나 잡으면 다 느려진다는 거지? 그럼 답 나왔네. 내가 달려가서 잡을게.",
+          "text_ko": "지휘관 하나 잡으면 다 느려진다는 거지? 답 나왔네! 내가 달려가서 낚아챌게!",
           "emotion_direction": "의욕",
           "portrait_emotion": "eager",
           "source_line": 1623
@@ -71,7 +71,7 @@
           "id": "STORY_D21_MANAGEMENT_007",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "너 달려가면 앞은 누가 막아?",
+          "text_ko": "네가 달려가면 앞은 누가 막아?",
           "emotion_direction": "걱정",
           "portrait_emotion": "happy",
           "source_line": 1624
@@ -80,7 +80,7 @@
           "id": "STORY_D21_MANAGEMENT_008",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "돌아오면서 막지.",
+          "text_ko": "돌아오면서 막으면 되지!",
           "emotion_direction": "당당",
           "portrait_emotion": "eager",
           "source_line": 1625
@@ -89,7 +89,7 @@
           "id": "STORY_D21_MANAGEMENT_009",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "아주 빠른 무계획이네.",
+          "text_ko": "참 눈부시게 빠른 무계획이네.",
           "emotion_direction": "건조",
           "portrait_emotion": "proud",
           "source_line": 1626
@@ -98,7 +98,7 @@
           "id": "STORY_D21_MANAGEMENT_010",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "셀렌이 살아 있는 동안 왕국군의 이동과 공격이 빨라집니다. 곱의 계획은 위험하지만 틀린 답은 아닙니다.",
+          "text_ko": "셀렌이 있는 한 왕국군은 빨라집니다. 곱의 생각은 무모하나 틀린 답은 아닙니다.",
           "emotion_direction": "설명",
           "portrait_emotion": "tutorial",
           "source_line": 1627
@@ -107,7 +107,7 @@
           "id": "STORY_D21_MANAGEMENT_011",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "전열을 지킬지, 셀렌부터 끊을지 정해야겠군.",
+          "text_ko": "전열을 굳힐지, 셀렌부터 끊어낼지 정해야겠군.",
           "emotion_direction": "고민",
           "portrait_emotion": "serious",
           "source_line": 1628
@@ -125,7 +125,7 @@
           "id": "STORY_D21_MANAGEMENT_013",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "청구 속도는 원래도 최상급입니다.",
+          "text_ko": "시설 수리비 청구 속도는 이미 최상급입니다.",
           "emotion_direction": "무표정",
           "portrait_emotion": "stern",
           "source_line": 1630
@@ -156,7 +156,7 @@
           "id": "STORY_D21_PRECOMBAT_001",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "선발 탐험가가 먼저 들어옵니다. 셀렌은 그 뒤를 따라 진입합니다.",
+          "text_ko": "선발 탐험가들이 먼저 들어옵니다. 셀렌은 그 뒤를 따라 진입할 겁니다.",
           "emotion_direction": "집중",
           "portrait_emotion": "stern",
           "source_line": 1635
@@ -165,7 +165,7 @@
           "id": "STORY_D21_PRECOMBAT_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "처음부터 전부 쏟지 마. 셀렌이 보일 때 추격할 힘을 남겨.",
+          "text_ko": "처음부터 다 쏟아붓지 마라! 셀렌이 보일 때 덮칠 힘을 아껴 둬!",
           "emotion_direction": "지시",
           "portrait_emotion": "serious",
           "source_line": 1636
@@ -174,7 +174,7 @@
           "id": "STORY_D21_PRECOMBAT_003",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "알았어. 지금은 반만 신나 있을게.",
+          "text_ko": "알았어! 지금은 절반만 날뛰고 있을게!",
           "emotion_direction": "씩씩",
           "portrait_emotion": "eager",
           "source_line": 1637
@@ -183,7 +183,7 @@
           "id": "STORY_D21_PRECOMBAT_004",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "평소의 반이면 남들 전력 질주야.",
+          "text_ko": "네 평소의 반이면 남들한텐 전력 질주야.",
           "emotion_direction": "핀잔",
           "portrait_emotion": "proud",
           "source_line": 1638
@@ -192,7 +192,7 @@
           "id": "STORY_D21_PRECOMBAT_005",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "앞은 내가 붙잡을게. 곱이 지나갈 틈은 내가 열어 줄게.",
+          "text_ko": "앞은 푸딩이 버텨 볼게. 곱이 지나갈 길은 열어 줄게!",
           "emotion_direction": "진지",
           "portrait_emotion": "happy",
           "source_line": 1639
@@ -201,7 +201,7 @@
           "id": "STORY_D21_PRECOMBAT_006",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "네가 먼저 그렇게 말해 주는 건 처음인데.",
+          "text_ko": "오, 네가 먼저 길을 열어주겠다고 하다니 웬일이래?",
           "emotion_direction": "놀람",
           "portrait_emotion": "eager",
           "source_line": 1640
@@ -210,7 +210,7 @@
           "id": "STORY_D21_PRECOMBAT_007",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "네가 돌아온다는 말도 오늘은 믿어 볼게.",
+          "text_ko": "다시 돌아온다는 네 말, 오늘은 한번 믿어볼게.",
           "emotion_direction": "미소",
           "portrait_emotion": "happy",
           "source_line": 1641
@@ -219,7 +219,7 @@
           "id": "STORY_D21_PRECOMBAT_008",
           "speaker_id": "CHR_SELEN",
           "speaker_label": "셀렌",
-          "text_ko": "선발대, 마왕군 전열을 붙잡아라. 내가 들어가는 순간부터 속도를 올린다.",
+          "text_ko": "선발대, 마왕군의 발을 묶어라. 내가 진입하는 즉시 속도를 올린다.",
           "emotion_direction": "단호",
           "portrait_emotion": "formal",
           "source_line": 1642
@@ -228,7 +228,7 @@
           "id": "STORY_D21_PRECOMBAT_009",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "남의 등을 밀어야만 빨라지는 군대라니, 지휘관이 꽤 바쁘겠어.",
+          "text_ko": "뒤에서 등을 떠밀어야만 달리는 군대라니, 지휘관이 참 고생이군.",
           "emotion_direction": "도발",
           "portrait_emotion": "serious",
           "source_line": 1643
@@ -237,7 +237,7 @@
           "id": "STORY_D21_PRECOMBAT_010",
           "speaker_id": "CHR_SELEN",
           "speaker_label": "셀렌",
-          "text_ko": "각자 마음대로 뛰다가 문에 끼는 군대보다는 낫습니다.",
+          "text_ko": "제멋대로 뛰쳐나가다 문틈에 끼이는 군대보다는 낫습니다.",
           "emotion_direction": "냉소",
           "portrait_emotion": "formal",
           "source_line": 1644
@@ -246,7 +246,7 @@
           "id": "STORY_D21_PRECOMBAT_011",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "그건 딱 한 번이었거든!",
+          "text_ko": "그건 딱 한 번 낀 거였거든?!",
           "emotion_direction": "억울",
           "portrait_emotion": "eager",
           "source_line": 1645
@@ -264,7 +264,7 @@
           "id": "STORY_D21_PRECOMBAT_013",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "추억 정리는 전투 뒤에 하십시오. 셀렌이 거의 도착했습니다.",
+          "text_ko": "추억 회상은 전투 뒤에 하십시오. 셀렌이 전장에 진입합니다.",
           "emotion_direction": "재촉",
           "portrait_emotion": "stern",
           "source_line": 1647
@@ -289,7 +289,7 @@
           "id": "STORY_D21_COMBAT_01_001",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "셀렌의 지휘 표식이 켜져, 왕국군 전체가 빨라집니다.",
+          "text_ko": "셀렌의 지휘로 왕국군 전체가 가속합니다.",
           "emotion_direction": "경고",
           "portrait_emotion": "stern",
           "source_line": 1651
@@ -298,7 +298,7 @@
           "id": "STORY_D21_COMBAT_01_002",
           "speaker_id": "CHR_SELEN",
           "speaker_label": "셀렌",
-          "text_ko": "방패대는 전열 고정. 탐험대는 빈 갈래로 진군.",
+          "text_ko": "방패병은 전열 고정! 탐험대는 샛길로 진군하라!",
           "emotion_direction": "지휘",
           "portrait_emotion": "formal",
           "source_line": 1652
@@ -307,7 +307,7 @@
           "id": "STORY_D21_COMBAT_01_003",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "곱, 셀렌을 물어! 푸딩은 방패병을 잡고, 핀은 방패 뒤를 쏴!",
+          "text_ko": "곱, 셀렌을 끊어! 푸딩은 방패를 잡고 핀은 쏴!",
           "emotion_direction": "명령",
           "portrait_emotion": "command",
           "source_line": 1653
@@ -316,7 +316,7 @@
           "id": "STORY_D21_COMBAT_01_004",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "진짜 깨물어도 되는 거야?!",
+          "text_ko": "진짜 물어뜯어도 되는 거지?!",
           "emotion_direction": "환호",
           "portrait_emotion": "eager",
           "source_line": 1654
@@ -341,7 +341,7 @@
           "id": "STORY_D21_COMBAT_02_001",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "방패가 무거운 건 알겠는데, 왜 나한테 기대는 거야!",
+          "text_ko": "방패 무거운 건 알겠는데 왜 나한테 기대?!",
           "emotion_direction": "힘씀",
           "portrait_emotion": "brave",
           "source_line": 1655
@@ -350,7 +350,7 @@
           "id": "STORY_D21_COMBAT_02_002",
           "speaker_id": "NARRATOR",
           "speaker_label": "방패병",
-          "text_ko": "밀리지 않으려면 앞으로 기대야 하니까!",
+          "text_ko": "밀리지 않으려면 앞으로 버텨야 하니까!",
           "emotion_direction": "당황",
           "portrait_emotion": "none",
           "source_line": 1656
@@ -368,7 +368,7 @@
           "id": "STORY_D21_COMBAT_02_004",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "푸딩, 그대로 있어. 방패 위로 각 나왔어.",
+          "text_ko": "푸딩, 그대로 버텨! 방패 위로 각 나왔어!",
           "emotion_direction": "집중",
           "portrait_emotion": "cast",
           "source_line": 1658
@@ -393,7 +393,7 @@
           "id": "STORY_D21_COMBAT_03_001",
           "speaker_id": "CHR_SELEN",
           "speaker_label": "셀렌",
-          "text_ko": "추격과 전열을 즉석에서 분리했군요. 로만의 보고보다 반응이 빠릅니다.",
+          "text_ko": "즉석에서 전열을 분리하다니. 제법 빠르군요.",
           "emotion_direction": "분석",
           "portrait_emotion": "formal",
           "source_line": 1659
@@ -402,7 +402,7 @@
           "id": "STORY_D21_COMBAT_03_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "보고서는 어제의 성을 적는 거야. 우리는 오늘도 바뀐다.",
+          "text_ko": "보고서는 어제 성이지! 우린 오늘도 바뀐다!",
           "emotion_direction": "자신",
           "portrait_emotion": "serious",
           "source_line": 1660
@@ -411,7 +411,7 @@
           "id": "STORY_D21_COMBAT_03_003",
           "speaker_id": "CHR_SELEN",
           "speaker_label": "셀렌",
-          "text_ko": "방패병, 곧 합류한다. 곱의 진입로를 막아라.",
+          "text_ko": "방패병, 곧 합류한다. 곱의 진입로를 차단하라!",
           "emotion_direction": "지휘",
           "portrait_emotion": "formal",
           "source_line": 1661
@@ -420,7 +420,7 @@
           "id": "STORY_D21_COMBAT_03_004",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "어, 내 전용 문지기까지 붙었네?",
+          "text_ko": "오, 나 전용 문지기까지 붙여준 거야?!",
           "emotion_direction": "당황",
           "portrait_emotion": "eager",
           "source_line": 1662
@@ -445,7 +445,7 @@
           "id": "STORY_D21_COMBAT_04_001",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "쓰러뜨리면 특별 수당을 검토하겠습니다.",
+          "text_ko": "저자를 쓰러뜨리면 특별 수당을 검토하죠.",
           "emotion_direction": "원격응원",
           "portrait_emotion": "accounting",
           "source_line": 1663
@@ -454,7 +454,7 @@
           "id": "STORY_D21_COMBAT_04_002",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "진짜?",
+          "text_ko": "진짜지?!",
           "emotion_direction": "기대",
           "portrait_emotion": "eager",
           "source_line": 1664
@@ -463,7 +463,7 @@
           "id": "STORY_D21_COMBAT_04_003",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "검토만 합니다.",
+          "text_ko": "‘검토’만 합니다.",
           "emotion_direction": "회피",
           "portrait_emotion": "accounting",
           "source_line": 1665
@@ -472,7 +472,7 @@
           "id": "STORY_D21_COMBAT_04_004",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "늦은 탐험가 하나가 더 합류하고, 그 뒤로 조사관이 들어옵니다.",
+          "text_ko": "후발 탐험가와 조사관이 추가 진입합니다.",
           "emotion_direction": "경고",
           "portrait_emotion": "stern",
           "source_line": 1666
@@ -497,7 +497,7 @@
           "id": "STORY_D21_COMBAT_05_001",
           "speaker_id": "CHR_INVESTIGATOR_IRIS",
           "speaker_label": "아이리스",
-          "text_ko": "셀렌의 지휘가 남아 있으면 기록 회수도 빨라집니다.",
+          "text_ko": "셀렌이 지휘하는 한 기록 회수도 빨라집니다.",
           "emotion_direction": "냉정",
           "portrait_emotion": "stern",
           "source_line": 1667
@@ -506,7 +506,7 @@
           "id": "STORY_D21_COMBAT_05_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "길게 끌지 마. 셀렌부터 끝낸다.",
+          "text_ko": "끌지 마라! 셀렌부터 먼저 끝낸다!",
           "emotion_direction": "결단",
           "portrait_emotion": "command",
           "source_line": 1668
@@ -515,7 +515,7 @@
           "id": "STORY_D21_COMBAT_05_003",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "곱, 길 열렸어!",
+          "text_ko": "곱, 길 열어 뒀어!",
           "emotion_direction": "응원",
           "portrait_emotion": "happy",
           "source_line": 1669
@@ -524,7 +524,7 @@
           "id": "STORY_D21_COMBAT_05_004",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "셀렌의 오른쪽 비었어. 지금.",
+          "text_ko": "셀렌 오른쪽이 비었어! 지금이야!",
           "emotion_direction": "집중",
           "portrait_emotion": "cast",
           "source_line": 1670
@@ -549,7 +549,7 @@
           "id": "STORY_D21_COMBAT_06_001",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "지휘 종료 배달 왔습니다!",
+          "text_ko": "지휘 종료 배달 왔다!",
           "emotion_direction": "기합",
           "portrait_emotion": "eager",
           "source_line": 1671
@@ -571,7 +571,7 @@
           "id": "STORY_D21_RESULT_WIN_001",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "셀렌의 지휘 표식이 꺼졌습니다. 왕국군 강화가 해제됐습니다.",
+          "text_ko": "셀렌의 지휘 표식이 꺼졌습니다. 왕국군의 강화 효과가 해제되었습니다.",
           "emotion_direction": "안도",
           "portrait_emotion": "stern",
           "source_line": 1675
@@ -580,7 +580,7 @@
           "id": "STORY_D21_RESULT_WIN_002",
           "speaker_id": "CHR_SELEN",
           "speaker_label": "셀렌",
-          "text_ko": "전군 후퇴. 오늘 기록은 충분합니다.",
+          "text_ko": "전군 후퇴. 오늘의 기록 수집은 이것으로 충분합니다.",
           "emotion_direction": "지침",
           "portrait_emotion": "formal",
           "source_line": 1676
@@ -589,7 +589,7 @@
           "id": "STORY_D21_RESULT_WIN_003",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "충분하면 다음엔 안 와도 되는데.",
+          "text_ko": "충분하면 다음엔 안 와도 될 텐데 말이지!",
           "emotion_direction": "숨참",
           "portrait_emotion": "eager",
           "source_line": 1677
@@ -598,7 +598,7 @@
           "id": "STORY_D21_RESULT_WIN_004",
           "speaker_id": "CHR_SELEN",
           "speaker_label": "셀렌",
-          "text_ko": "충분히 위험하다는 기록입니다. 오히려 더 오겠죠.",
+          "text_ko": "충분히 위협적이라는 기록입니다. 지원군은 오히려 늘어나겠죠.",
           "emotion_direction": "담담",
           "portrait_emotion": "formal",
           "source_line": 1678
@@ -607,7 +607,7 @@
           "id": "STORY_D21_RESULT_WIN_005",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "예전엔 네 점검표가 지겨웠는데, 오늘은 꽤 날카로웠어.",
+          "text_ko": "예전엔 네 점검표가 지루하기 짝이 없었는데, 오늘은 꽤 날카롭더군.",
           "emotion_direction": "인정",
           "portrait_emotion": "soft",
           "source_line": 1679
@@ -616,7 +616,7 @@
           "id": "STORY_D21_RESULT_WIN_006",
           "speaker_id": "CHR_SELEN",
           "speaker_label": "셀렌",
-          "text_ko": "예전엔 당신의 명령이 전부 허세였지만, 오늘은 꽤 살아 있었습니다.",
+          "text_ko": "예전엔 당신의 호령이 전부 허세였지만, 오늘은 제법 살아 있더군요.",
           "emotion_direction": "미묘한미소",
           "portrait_emotion": "formal",
           "source_line": 1680
@@ -625,7 +625,7 @@
           "id": "STORY_D21_RESULT_WIN_007",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "둘이 칭찬한 거 맞지?",
+          "text_ko": "저거 둘이 서로 칭찬한 거 맞지?",
           "emotion_direction": "기쁨",
           "portrait_emotion": "happy",
           "source_line": 1681
@@ -634,7 +634,7 @@
           "id": "STORY_D21_RESULT_WIN_008",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "둘 다 칭찬을 공격처럼 하네.",
+          "text_ko": "둘 다 칭찬을 칼싸움하듯이 하네.",
           "emotion_direction": "관찰",
           "portrait_emotion": "proud",
           "source_line": 1682
@@ -643,7 +643,7 @@
           "id": "STORY_D21_RESULT_WIN_009",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "공격으로 처리하면 방어 성공 수당에 포함해도 됩니까?",
+          "text_ko": "공격으로 처리한다면 방어 성공 수당에 산입해도 됩니까?",
           "emotion_direction": "계산",
           "portrait_emotion": "accounting",
           "source_line": 1683
@@ -661,7 +661,7 @@
           "id": "STORY_D21_RESULT_WIN_011",
           "speaker_id": "CHR_INVESTIGATOR_IRIS",
           "speaker_label": "아이리스",
-          "text_ko": "북쪽 감시탑에 두 번째 봉화가 올랐습니다. 왕국 정찰대가 다음 단계로 넘어갑니다.",
+          "text_ko": "북쪽 감시탑에 두 번째 봉화가 올랐습니다. 정찰대가 다음 단계로 넘어갑니다.",
           "emotion_direction": "보고",
           "portrait_emotion": "inquisitive",
           "source_line": 1685
@@ -670,7 +670,7 @@
           "id": "STORY_D21_RESULT_WIN_012",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "다음 단계라니?",
+          "text_ko": "다음 단계라니, 그게 무슨 소리지?",
           "emotion_direction": "경계",
           "portrait_emotion": "serious",
           "source_line": 1686
@@ -679,7 +679,7 @@
           "id": "STORY_D21_RESULT_WIN_013",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "오늘은 진군 속도를 시험했습니다. 내일은 우리 쪽의 교대 시간과 시설 사각을 기록하러 올 겁니다.",
+          "text_ko": "오늘은 진군 속도를 시험했으니, 내일은 교대 주기와 시설 사각을 재러 올 겁니다.",
           "emotion_direction": "예고",
           "portrait_emotion": "stern",
           "source_line": 1687
@@ -688,7 +688,7 @@
           "id": "STORY_D21_RESULT_WIN_014",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "기록하라고 해. 내가 맨날 다른 길로 뛰면 되지.",
+          "text_ko": "기록하라 그래! 내가 매번 다른 길로 뛰면 그만이잖아!",
           "emotion_direction": "자신",
           "portrait_emotion": "eager",
           "source_line": 1688
@@ -697,7 +697,7 @@
           "id": "STORY_D21_RESULT_WIN_015",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "그건 계획이 아니라 평소잖아.",
+          "text_ko": "그건 작전이 아니라 평소에 그러는 거잖아.",
           "emotion_direction": "웃음",
           "portrait_emotion": "happy",
           "source_line": 1689
@@ -706,7 +706,7 @@
           "id": "STORY_D21_RESULT_WIN_016",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "그리고 그 전투 기록이 쌓이면 두 번째 승급 심사가 열립니다. 내일을 막아야 다음 성장이 있습니다.",
+          "text_ko": "기록이 쌓이면 2차 승급 심사가 열립니다. 내일을 막아야 다음 성장이 있습니다.",
           "emotion_direction": "마무리",
           "portrait_emotion": "stern",
           "source_line": 1690

@@ -14,7 +14,7 @@
       {
         "speaker": "CHR_DARKLORD_PLAYER",
         "emotion": "determined",
-        "text": "초청에 응하겠다. 우리 성을 지키는 약속까지 넘기지는 않겠어."
+        "text": "초청에 응하겠다. 우리 성을 지킨다는 약속까지 넘겨줄 순 없지!"
       }
     ]
   },
@@ -34,7 +34,7 @@
       {
         "speaker": "CHR_DARKLORD_PLAYER",
         "emotion": "determined",
-        "text": "심장과 동료부터 확인하자. 넓힐 성도 이 전력으로 지킨다."
+        "text": "심장과 동료들부터 살펴라. 성을 넓혀도 이 전력으로 지켜낼 테니!"
       }
     ]
   },
@@ -53,17 +53,17 @@
       {
         "speaker": "CHR_RIVAL_BRASSA",
         "emotion": "determined",
-        "text": "규격부터 보지."
+        "text": "규격부터 확인하지."
       },
       {
         "speaker": "CHR_RIVAL_VESPER",
         "emotion": "determined",
-        "text": "배송 경로도요."
+        "text": "배송 경로도 점검하죠."
       },
       {
         "speaker": "CHR_RIVAL_MIRELLA",
         "emotion": "determined",
-        "text": "사는 아이들을 먼저 볼게요."
+        "text": "여기 사는 아이들부터 먼저 살펴볼게요."
       }
     ]
   },
@@ -83,7 +83,7 @@
       {
         "speaker": "CHR_DARKLORD_PLAYER",
         "emotion": "determined",
-        "text": "밖에 세울 보루와 안에 지킬 성을 함께 생각하자."
+        "text": "성 밖에 세울 보루와 안에서 지킬 성을 함께 계산해 둬라!"
       }
     ]
   },
@@ -113,7 +113,7 @@
       {
         "speaker": "CHR_DARKLORD_PLAYER",
         "emotion": "determined",
-        "text": "선택한 지역의 규칙부터 익힌다. 새 공사 계획은 그 다음이다."
+        "text": "선택한 지역 규칙부터 파악해라. 공사 계획은 그 다음이다!"
       }
     ]
   },
@@ -132,7 +132,7 @@
       {
         "speaker": "CHR_DARKLORD_PLAYER",
         "emotion": "determined",
-        "text": "밖의 경비와 본성의 경비가 서로 빈자리를 알아야 한다."
+        "text": "외곽 경비와 본성 경비가 서로의 빈틈을 메워야 한다!"
       }
     ]
   },
@@ -151,7 +151,7 @@
       {
         "speaker": "CHR_RIVAL_BRASSA",
         "emotion": "determined",
-        "text": "성의 등급이 오르면 바위를 깰 수 있다. 하지만 버팀목 규격은 먼저 공개해라."
+        "text": "성 등급이 오르면 암반을 깰 수 있다. 단, 버팀목 규격부터 먼저 확인해야 한다."
       }
     ]
   },
@@ -170,7 +170,7 @@
       {
         "speaker": "CHR_DARKLORD_PLAYER",
         "emotion": "determined",
-        "text": "먼저 오는 습격부터 막는다. 공사 계획 때문에 파견을 흔들지 말자."
+        "text": "닥쳐오는 습격부터 막아낸다! 공사 일정 때문에 파견이 흔들려선 안 돼."
       }
     ]
   },
@@ -189,7 +189,7 @@
       {
         "speaker": "CHR_DARKLORD_PLAYER",
         "emotion": "determined",
-        "text": "성 밖에서도 버텼다. 이 기록을 의회에 제출하자."
+        "text": "성 밖에서도 훌륭히 버텼다. 이 전과 기록을 평의회에 제출하라!"
       }
     ]
   },
@@ -208,7 +208,7 @@
       {
         "speaker": "CHR_DARKLORD_PLAYER",
         "emotion": "determined",
-        "text": "다음 지역을 고른다. 공사 자재를 핑계로 선택을 바꾸지는 않겠다."
+        "text": "다음 진출 지역을 고른다. 자재 핑계를 대며 결정을 바꾸진 않겠다!"
       }
     ]
   },
@@ -227,7 +227,7 @@
       {
         "speaker": "CHR_DARKLORD_PLAYER",
         "emotion": "determined",
-        "text": "감시 둥지의 보고는 본성의 새 구역을 지킬 때도 쓰겠다."
+        "text": "감시 둥지의 보고는 본성의 새 구역을 지키는 데도 유용하게 쓰겠다!"
       }
     ]
   },
@@ -246,12 +246,12 @@
       {
         "speaker": "CHR_RIVAL_BRASSA",
         "emotion": "determined",
-        "text": "예산과 안전 규정은 넓힐 구역에도 적용된다."
+        "text": "예산과 안전 규정은 새로 확장할 구역에도 동일하게 적용된다."
       },
       {
         "speaker": "CHR_DARKLORD_PLAYER",
         "emotion": "determined",
-        "text": "규정은 논의하되 우리 등급의 성장을 허가제로 만들지는 않겠다."
+        "text": "규정은 협의하겠지만, 우리 성의 성장을 허가제로 묶어 둘 순 없다!"
       }
     ]
   },
@@ -282,12 +282,12 @@
       {
         "speaker": "CHR_TOKTOK",
         "emotion": "determined",
-        "text": "성 등급에 맞는 버팀목을 세우고 이 암반을 걷어 내겠다."
+        "text": "성 등급에 맞게 버팀목을 세우고 암반을 걷어낸다. 톡."
       },
       {
         "speaker": "CHR_DARKLORD_PLAYER",
         "emotion": "determined",
-        "text": "새 땅에 인장 금고와 왕관실을 마련한다. 왕관을 맡길지는 나중에 정한다."
+        "text": "새 부지에 인장 금고와 왕관실을 마련하라. 보관 여부는 나중에 정하지!"
       }
     ]
   },
@@ -307,12 +307,12 @@
       {
         "speaker": "CHR_TOKTOK",
         "emotion": "determined",
-        "text": "왕관실과 금고의 길은 입구와 왕좌에 이어진다."
+        "text": "왕관실과 금고 경로는 입구와 왕좌로 직통한다. 톡."
       },
       {
         "speaker": "CHR_DARKLORD_PLAYER",
         "emotion": "determined",
-        "text": "등급이 부족하면 기존 부지에서 먼저 지킨다. 땅은 성 등급으로만 넓힌다."
+        "text": "등급이 부족하면 기존 부지부터 지킨다. 영토는 오직 성 등급으로 넓힌다!"
       }
     ]
   },
@@ -331,12 +331,12 @@
       {
         "speaker": "CHR_POPO",
         "emotion": "determined",
-        "text": "금고 쪽 봉인이 흔들려요!"
+        "text": "전령 도착! 금고 쪽 봉인이 마구 흔들리고 있어!"
       },
       {
         "speaker": "CHR_DARKLORD_PLAYER",
         "emotion": "determined",
-        "text": "왕좌 경비는 남기고 금고로 지원한다. 공사 기록과 인장을 지켜라."
+        "text": "왕좌 경비는 유지하고 금고로 지원 가라! 공사 기록과 인장을 사수해!"
       }
     ]
   },
@@ -355,12 +355,12 @@
       {
         "speaker": "CHR_SILKY",
         "emotion": "determined",
-        "text": "문턱은 제가 붙잡을게요. 다친 아이는 이 길로 돌아와요."
+        "text": "문턱은 내가 묶어둘게. 다친 애들은 다 이 길로 피신해."
       },
       {
         "speaker": "CHR_DARKLORD_PLAYER",
         "emotion": "determined",
-        "text": "왕관실을 지키되 왕좌로 이어지는 길도 비우지 마라."
+        "text": "왕관실을 사수하되 왕좌로 통하는 길목도 절대 비우지 마라!"
       }
     ]
   },
@@ -379,7 +379,7 @@
       {
         "speaker": "CHR_DARKLORD_PLAYER",
         "emotion": "determined",
-        "text": "새 구역이 생겼다고 성 밖의 동료를 잊지 않는다. 두 번째 습격에 대비하자."
+        "text": "구역이 넓어졌다고 성 밖 동료를 잊진 않는다. 2차 습격에 대비하라!"
       }
     ]
   },
@@ -398,7 +398,7 @@
       {
         "speaker": "CHR_DARKLORD_PLAYER",
         "emotion": "determined",
-        "text": "대표의 시험은 성 밖까지 왔다. 파견 동료가 지킨 약속부터 끝내자."
+        "text": "대표의 시험이 성 밖까지 뻗쳤군. 파견 나간 동료들의 약속부터 완수한다!"
       }
     ]
   },
@@ -417,7 +417,7 @@
       {
         "speaker": "CHR_DARKLORD_PLAYER",
         "emotion": "determined",
-        "text": "마지막 지역을 고른다. 돌아오면 왕관과 최종 심사가 기다린다."
+        "text": "마지막 지역을 택한다. 복귀하면 왕관과 최종 심사가 기다리고 있을 거다!"
       }
     ]
   },
@@ -436,12 +436,12 @@
       {
         "speaker": "CHR_RIVAL_VESPER",
         "emotion": "determined",
-        "text": "새 구역 환기 통로로 표결 서신을 보낼 예정입니다."
+        "text": "새 구역 환기 통로를 통해 표결 서신이 도착할 예정이다."
       },
       {
         "speaker": "CHR_DARKLORD_PLAYER",
         "emotion": "determined",
-        "text": "배송 경로는 확인한다. 금고 봉인과 출입 기록은 따로 지켜라."
+        "text": "배송 경로는 확인했다. 금고 봉인과 출입 기록은 각별히 감시하라!"
       }
     ]
   },
@@ -471,7 +471,7 @@
       {
         "speaker": "CHR_DARKLORD_PLAYER",
         "emotion": "determined",
-        "text": "누가 시험하고 누가 돕는지 정해졌다. 새 구역까지 포함해 방어 준비를 맞춘다."
+        "text": "누가 시험관이고 조력자인지 드러났다. 새 구역까지 방어 태세를 갖춰라!"
       }
     ]
   },
@@ -490,7 +490,7 @@
       {
         "speaker": "CHR_DARKLORD_PLAYER",
         "emotion": "determined",
-        "text": "검사표가 아니라 직접 부딪쳐 증명할 차례군."
+        "text": "서류 검사표 따위가 아니라, 실전으로 직접 증명해 보일 차례다!"
       }
     ]
   },
@@ -510,7 +510,7 @@
       {
         "speaker": "CHR_DARKLORD_PLAYER",
         "emotion": "determined",
-        "text": "확장 구역의 인장과 왕관도 마지막 안건의 대상이다. 어느 약속을 지킬지 결정하겠다."
+        "text": "확장지의 인장과 왕관도 최종 안건이다. 어떤 약속을 지킬지 결정하마!"
       }
     ]
   },
@@ -529,12 +529,12 @@
       {
         "speaker": "CHR_TOKTOK",
         "emotion": "determined",
-        "text": "마지막 보강은 끝났다. 왕관실과 금고, 연결 통로를 함께 확인해라."
+        "text": "최종 보강 완료. 왕관실과 금고, 연결로를 전부 확인해라. 톡."
       },
       {
         "speaker": "CHR_DARKLORD_PLAYER",
         "emotion": "determined",
-        "text": "시설 하나에 모든 경비를 몰지 않는다. 한 성 전체를 지켜라."
+        "text": "구역 하나에 경비를 몰아넣지 마라. 성 전체를 균형 있게 지켜내!"
       }
     ]
   },
@@ -553,7 +553,7 @@
       {
         "speaker": "CHR_DARKLORD_PLAYER",
         "emotion": "determined",
-        "text": "지역 작전의 성과를 내일 준비에 반영한다."
+        "text": "지역 작전의 성과를 점검하고, 내일 결전 준비에 남김없이 쏟아붓자!"
       }
     ]
   },
@@ -573,7 +573,7 @@
       {
         "speaker": "CHR_DARKLORD_PLAYER",
         "emotion": "determined",
-        "text": "밖의 보루도 새로 연 터도 우리가 지켰다. 내일 왕관의 이름과 의회에 할 말을 정하자."
+        "text": "외곽 보루도 새 영토도 지켜냈다. 내일 쓸 왕관과 전할 말을 정하자!"
       }
     ]
   },
@@ -593,7 +593,7 @@
       {
         "speaker": "CHR_DARKLORD_PLAYER",
         "emotion": "determined",
-        "text": "왕좌와 새 구역은 같은 길로 이어져 있다. 오늘의 승리는 함께 지킨 성의 이름으로 남긴다."
+        "text": "왕좌와 새 영토는 한길로 이어진다. 오늘의 승리는 우리 모두의 이름이다!"
       }
     ]
   }

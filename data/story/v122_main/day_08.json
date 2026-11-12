@@ -17,7 +17,7 @@
           "id": "STORY_D08_MANAGEMENT_001",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "마왕님, 푸딩 몸이 전보다 단단해졌어. 어제 벽에 부딪혔는데 벽이 먼저 미안하대.",
+          "text_ko": "마왕님, 푸딩 몸이 단단해졌어! 어제 벽에 부딪혔는데 벽이 먼저 사과했어.",
           "emotion_direction": "신기함",
           "portrait_emotion": "happy",
           "source_line": 557
@@ -35,7 +35,7 @@
           "id": "STORY_D08_MANAGEMENT_003",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "아니. 금이 쫙 가서 그렇게 보였어.",
+          "text_ko": "아니! 금이 쫙 가서 꼭 그렇게 보였어.",
           "emotion_direction": "고민",
           "portrait_emotion": "happy",
           "source_line": 559
@@ -44,7 +44,7 @@
           "id": "STORY_D08_MANAGEMENT_004",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "방금 끝난 시설 수리비가 다시 걸어 들어오고 있습니다.",
+          "text_ko": "방금 정산 끝난 시설 수리비가 제 발로 걸어 들어오는군요.",
           "emotion_direction": "충격",
           "portrait_emotion": "accounting",
           "source_line": 560
@@ -53,7 +53,7 @@
           "id": "STORY_D08_MANAGEMENT_005",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "곱도 빨라졌다! 아침밥 먹고 그릇이 떨어지기 전에 잡았다!",
+          "text_ko": "곱도 빨라졌다! 아침에 밥그릇 떨어지기 전에 낚아챘다!",
           "emotion_direction": "신남",
           "portrait_emotion": "eager",
           "source_line": 561
@@ -62,7 +62,7 @@
           "id": "STORY_D08_MANAGEMENT_006",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "그릇을 떨어뜨린 것도 너잖아.",
+          "text_ko": "애초에 그릇을 떨어뜨린 게 너잖아.",
           "emotion_direction": "의심",
           "portrait_emotion": "proud",
           "source_line": 562
@@ -71,7 +71,7 @@
           "id": "STORY_D08_MANAGEMENT_007",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "문제 만들고 해결했다. 곱, 혼자서 두 사람 몫!",
+          "text_ko": "사고 치고 수습했다! 곱, 혼자서 두 몫 했다!",
           "emotion_direction": "뿌듯",
           "portrait_emotion": "eager",
           "source_line": 563
@@ -80,7 +80,7 @@
           "id": "STORY_D08_MANAGEMENT_008",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "장난 같아도 확실히 자랐다는 뜻입니다. 셋 다 다음 역할을 맡을 준비를 시작했습니다.",
+          "text_ko": "우습게 들려도 확실히 성장한 겁니다. 셋 다 다음 단계를 맡을 준비가 되었습니다.",
           "emotion_direction": "차분",
           "portrait_emotion": "stern",
           "source_line": 564
@@ -102,7 +102,7 @@
           "id": "STORY_D08_PRECOMBAT_001",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "내 화염구도 커졌어. 어제 시험했더니 촛불 세 개가 동시에 꺼졌지.",
+          "text_ko": "내 화염구도 커졌어. 어제 쏴 봤더니 촛불 세 개가 동시에 꺼졌지 뭐야.",
           "emotion_direction": "자신만만",
           "portrait_emotion": "proud",
           "source_line": 568
@@ -111,7 +111,7 @@
           "id": "STORY_D08_PRECOMBAT_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "불을 쐈는데 촛불이 왜 꺼지지?",
+          "text_ko": "불을 쐈는데 왜 촛불이 꺼지는 거지?",
           "emotion_direction": "의아",
           "portrait_emotion": "serious",
           "source_line": 569
@@ -120,7 +120,7 @@
           "id": "STORY_D08_PRECOMBAT_003",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "폭발 바람이 좀 셌어. 천장 그을음은 원래 있던 거야.",
+          "text_ko": "폭발 후폭풍이 좀 셌거든. 천장의 그을음은… 원래 있던 거야.",
           "emotion_direction": "작게",
           "portrait_emotion": "proud",
           "source_line": 570
@@ -129,7 +129,7 @@
           "id": "STORY_D08_PRECOMBAT_004",
           "speaker_id": "CHR_ROLO",
           "speaker_label": "로로",
-          "text_ko": "정찰 보고입니다! 탐험가 넷, 뒤늦게 따라오는 도둑 하나를 확인했습니다.",
+          "text_ko": "정찰 보고입니다! 탐험가 넷에 뒤따르는 도둑 하나를 포착했습니다!",
           "emotion_direction": "브리핑",
           "portrait_emotion": "briefing",
           "source_line": 571
@@ -138,7 +138,7 @@
           "id": "STORY_D08_PRECOMBAT_005",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "로로도 오늘 방어전에 들어오겠나?",
+          "text_ko": "로로, 너도 오늘 방어전에 참전하겠는가?",
           "emotion_direction": "권유",
           "portrait_emotion": "serious",
           "source_line": 572
@@ -147,7 +147,7 @@
           "id": "STORY_D08_PRECOMBAT_006",
           "speaker_id": "CHR_ROLO",
           "speaker_label": "로로",
-          "text_ko": "아직은 지도를 들고 뛰는 쪽이 더 도움 됩니다. 싸우다 지도에 불붙으면 다 같이 길을 잃습니다.",
+          "text_ko": "아직은 정찰이 더 낫습니다! 싸우다 지도에 불붙으면 다 같이 길을 잃습니다!",
           "emotion_direction": "솔직",
           "portrait_emotion": "mischief",
           "source_line": 573
@@ -156,7 +156,7 @@
           "id": "STORY_D08_PRECOMBAT_007",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "왜 나를 보면서 말해?",
+          "text_ko": "왜 그 얘길 나를 빤히 보면서 해?",
           "emotion_direction": "시선 회피",
           "portrait_emotion": "cast",
           "source_line": 574
@@ -165,7 +165,7 @@
           "id": "STORY_D08_PRECOMBAT_008",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "알겠다. 로로는 바깥길을 맡아라. 성 안은 우리가 지킨다.",
+          "text_ko": "좋다. 로로는 외곽 길을 맡아라. 성 안은 우리가 사수한다!",
           "emotion_direction": "신뢰",
           "portrait_emotion": "serious",
           "source_line": 575
@@ -190,7 +190,7 @@
           "id": "STORY_D08_COMBAT_01_001",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "오늘은 성장을 확인하는 전투입니다. 후반의 도둑 하나를 놓치지 마십시오.",
+          "text_ko": "성장을 시험할 때입니다. 뒤쪽 도둑을 잡으십시오!",
           "emotion_direction": "집중",
           "portrait_emotion": "stern",
           "source_line": 579
@@ -199,7 +199,7 @@
           "id": "STORY_D08_COMBAT_01_002",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "푸딩, 어제보다 오래 막을게!",
+          "text_ko": "푸딩이 어제보다 더 오래 버텨 볼게!",
           "emotion_direction": "용감",
           "portrait_emotion": "brave",
           "source_line": 580
@@ -208,7 +208,7 @@
           "id": "STORY_D08_COMBAT_01_003",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "곱도 어제보다 빨리 때릴게!",
+          "text_ko": "곱도 어제보다 더 빨리 때린다!",
           "emotion_direction": "경쟁심",
           "portrait_emotion": "eager",
           "source_line": 581
@@ -217,7 +217,7 @@
           "id": "STORY_D08_COMBAT_01_004",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "그럼 나는 어제보다 뜨겁게 구울게.",
+          "text_ko": "그럼 난 어제보다 노릇하게 구워 줄게!",
           "emotion_direction": "경쟁심",
           "portrait_emotion": "proud",
           "source_line": 582
@@ -242,7 +242,7 @@
           "id": "STORY_D08_COMBAT_02_001",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "성장 확인이지 성을 태우는 대회가 아니다!",
+          "text_ko": "성장 시험이지 성을 태우는 대회가 아니다!",
           "emotion_direction": "다급",
           "portrait_emotion": "serious",
           "source_line": 583
@@ -251,7 +251,7 @@
           "id": "STORY_D08_COMBAT_02_002",
           "speaker_id": "CHR_ROLO",
           "speaker_label": "로로",
-          "text_ko": "후방 도둑 진입! 복도 모퉁이에서 신발 끈 묶는 중입니다!",
+          "text_ko": "후방 도둑 포착! 복도에서 신발 끈 묶습니다!",
           "emotion_direction": "원거리 보고",
           "portrait_emotion": "briefing",
           "source_line": 584
@@ -260,7 +260,7 @@
           "id": "STORY_D08_COMBAT_02_003",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "기다려 줬다! 착한 도둑이다!",
+          "text_ko": "우릴 기다려 줬다! 착한 도둑이다!",
           "emotion_direction": "환호",
           "portrait_emotion": "eager",
           "source_line": 585
@@ -269,7 +269,7 @@
           "id": "STORY_D08_COMBAT_02_004",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "착한 게 아니라 방심한 겁니다. 지금 잡으십시오.",
+          "text_ko": "착한 게 아니라 방심한 겁니다. 잡으십시오.",
           "emotion_direction": "황당",
           "portrait_emotion": "stern",
           "source_line": 586
@@ -291,7 +291,7 @@
           "id": "STORY_D08_RESULT_WIN_001",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "진짜 더 오래 버텼어! 푸딩, 나중엔 입구를 혼자 꽉 막을 수 있을까?",
+          "text_ko": "진짜 더 오래 버텼어! 푸딩, 나중엔 입구를 혼자 다 막을 수 있을까?",
           "emotion_direction": "기쁨",
           "portrait_emotion": "happy",
           "source_line": 590
@@ -300,7 +300,7 @@
           "id": "STORY_D08_RESULT_WIN_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "혼자 막을 필요는 없다. 그래도 네가 원한다면 누구보다 든든해질 거다.",
+          "text_ko": "혼자 막을 필요는 없다. 하지만 네가 원한다면 누구보다 든든해질 거다.",
           "emotion_direction": "다정",
           "portrait_emotion": "serious",
           "source_line": 591
@@ -309,7 +309,7 @@
           "id": "STORY_D08_RESULT_WIN_003",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "곱은 도망가는 적 전부 잡는 곱 된다!",
+          "text_ko": "곱은 도망치는 놈들 다 때려잡는 곱이 될 거다!",
           "emotion_direction": "기대",
           "portrait_emotion": "eager",
           "source_line": 592
@@ -318,7 +318,7 @@
           "id": "STORY_D08_RESULT_WIN_004",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "나는 둘이 붙잡은 적을 한 번에 끝내는 핀이 될 거고.",
+          "text_ko": "난 너희 둘이 붙잡아 둔 녀석들을 싹 쓸어버리는 핀이 될게.",
           "emotion_direction": "미소",
           "portrait_emotion": "proud",
           "source_line": 593
@@ -327,7 +327,7 @@
           "id": "STORY_D08_RESULT_WIN_005",
           "speaker_id": "CHR_ROLO",
           "speaker_label": "로로",
-          "text_ko": "저는 그 이야기를 세 배로 부풀려서 마을에 퍼뜨리겠습니다.",
+          "text_ko": "저는 그 무용담을 세 배로 부풀려 인간 마을에 퍼뜨리겠습니다!",
           "emotion_direction": "장난",
           "portrait_emotion": "mischief",
           "source_line": 594
@@ -336,7 +336,7 @@
           "id": "STORY_D08_RESULT_WIN_006",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "세 배는 과장 광고입니다.",
+          "text_ko": "세 배는 명백한 허위 과장 광고입니다.",
           "emotion_direction": "경고",
           "portrait_emotion": "accounting",
           "source_line": 595
@@ -345,7 +345,7 @@
           "id": "STORY_D08_RESULT_WIN_007",
           "speaker_id": "CHR_ROLO",
           "speaker_label": "로로",
-          "text_ko": "두 배 반으로 합의하시죠.",
+          "text_ko": "그럼 두 배 반으로 합의 보시지요!",
           "emotion_direction": "태연",
           "portrait_emotion": "mischief",
           "source_line": 596
@@ -354,7 +354,7 @@
           "id": "STORY_D08_RESULT_WIN_008",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "부풀릴 필요도 없겠습니다. 왕국이 정식 조사관 아이리스를 보내고 있거든요.",
+          "text_ko": "부풀릴 필요도 없습니다. 왕국에서 정식 조사관 아이리스를 파견했으니까요.",
           "emotion_direction": "예고",
           "portrait_emotion": "stern",
           "source_line": 597

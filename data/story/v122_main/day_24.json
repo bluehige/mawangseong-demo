@@ -17,7 +17,7 @@
           "id": "STORY_D24_MANAGEMENT_001",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "레온의 지도는 예상보다 정확합니다. 방 열한 곳은 아니지만 현재 요새의 핵심 경로는 전부 표시돼 있습니다.",
+          "text_ko": "레온의 지도는 제법 정확합니다. 방 전체는 아니어도 핵심 경로는 다 표시돼 있습니다.",
           "emotion_direction": "분석",
           "portrait_emotion": "stern",
           "source_line": 1871
@@ -44,7 +44,7 @@
           "id": "STORY_D24_MANAGEMENT_004",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "난 전술적으로 이동하는 거야.",
+          "text_ko": "난 전술적으로 움직인 것뿐이다!",
           "emotion_direction": "발끈",
           "portrait_emotion": "offended",
           "source_line": 1874
@@ -53,7 +53,7 @@
           "id": "STORY_D24_MANAGEMENT_005",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "저번엔 의자 다리에 발 걸려서 서성였잖아.",
+          "text_ko": "저번엔 의자 다리에 발이 걸려서 맴돈 거잖아.",
           "emotion_direction": "솔직",
           "portrait_emotion": "happy",
           "source_line": 1875
@@ -62,7 +62,7 @@
           "id": "STORY_D24_MANAGEMENT_006",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "지도 정확도 높네.",
+          "text_ko": "지도 제법 잘 그렸네!",
           "emotion_direction": "웃음",
           "portrait_emotion": "eager",
           "source_line": 1876
@@ -71,7 +71,7 @@
           "id": "STORY_D24_MANAGEMENT_007",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "다음 표시로 넘어가.",
+          "text_ko": "흠흠, 다음 표시로 넘어가라!",
           "emotion_direction": "민망",
           "portrait_emotion": "serious",
           "source_line": 1877
@@ -80,7 +80,7 @@
           "id": "STORY_D24_MANAGEMENT_008",
           "speaker_id": "CHR_ROLO",
           "speaker_label": "로로",
-          "text_ko": "지도에서 빵 냄새가 나요.",
+          "text_ko": "지도에서 빵 냄새가 납니다!",
           "emotion_direction": "킁킁",
           "portrait_emotion": "mischief",
           "source_line": 1878
@@ -89,7 +89,7 @@
           "id": "STORY_D24_MANAGEMENT_009",
           "speaker_id": "CHR_SELEN",
           "speaker_label": "셀렌",
-          "text_ko": "레온은 사흘 동안 이 지도를 외웠고, 이틀 동안 그 위에서 식사했습니다.",
+          "text_ko": "레온은 사흘 동안 지도를 외웠고, 이틀 동안은 그 위에서 밥을 먹었습니다.",
           "emotion_direction": "담담",
           "portrait_emotion": "formal",
           "source_line": 1879
@@ -98,7 +98,7 @@
           "id": "STORY_D24_MANAGEMENT_010",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "공부하면서 먹을 수도 있잖습니까.",
+          "text_ko": "공부하면서 먹을 수도 있는 것 아닙니까.",
           "emotion_direction": "민망",
           "portrait_emotion": "determined",
           "source_line": 1880
@@ -107,7 +107,7 @@
           "id": "STORY_D24_MANAGEMENT_011",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "왼쪽 아래 얼룩 때문에 보물실 경로가 호수처럼 보입니다.",
+          "text_ko": "왼쪽 아래 얼룩 때문에 보물고로 가는 길이 호수처럼 보입니다.",
           "emotion_direction": "건조",
           "portrait_emotion": "dry",
           "source_line": 1881
@@ -116,7 +116,7 @@
           "id": "STORY_D24_MANAGEMENT_012",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "그 부분은 외웠습니다.",
+          "text_ko": "그 부분은 확실히 외웠습니다.",
           "emotion_direction": "억울",
           "portrait_emotion": "determined",
           "source_line": 1882
@@ -125,7 +125,7 @@
           "id": "STORY_D24_MANAGEMENT_013",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "좋아. 지도를 거꾸로 들던 시절보단 나아졌군.",
+          "text_ko": "좋아. 지도를 거꾸로 들고 헤매던 때보단 낫군.",
           "emotion_direction": "웃음",
           "portrait_emotion": "serious",
           "source_line": 1883
@@ -134,7 +134,7 @@
           "id": "STORY_D24_MANAGEMENT_014",
           "speaker_id": "CHR_SELEN",
           "speaker_label": "셀렌",
-          "text_ko": "이번에는 거꾸로 들지 않았습니다. 조롱할 단계는 지났다는 뜻입니다.",
+          "text_ko": "이번에는 제대로 들고 있었습니다. 비웃을 단계는 지났다는 뜻입니다.",
           "emotion_direction": "냉정",
           "portrait_emotion": "formal",
           "source_line": 1884
@@ -156,7 +156,7 @@
           "id": "STORY_D24_PRECOMBAT_001",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "처음 왔을 때는 문부터 찾았습니다. 내일은 당신이 만든 길을 정면으로 통과하겠습니다.",
+          "text_ko": "처음엔 문부터 찾아 헤맸지만, 내일은 당신이 짠 길을 정면 돌파하겠습니다.",
           "emotion_direction": "진지",
           "portrait_emotion": "determined",
           "source_line": 1888
@@ -165,7 +165,7 @@
           "id": "STORY_D24_PRECOMBAT_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "최단 경로만 외우면 성을 안다고 생각하나?",
+          "text_ko": "최단 경로만 외우면 이 성을 다 안다고 생각하나?",
           "emotion_direction": "도발",
           "portrait_emotion": "serious",
           "source_line": 1889
@@ -174,7 +174,7 @@
           "id": "STORY_D24_PRECOMBAT_003",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "아닙니다. 그래서 오늘 전초대가 그 길에서 당신이 어떻게 바꾸는지 확인할 겁니다.",
+          "text_ko": "아닙니다. 그래서 오늘 전초대가 당신이 길을 어떻게 바꾸는지 확인할 겁니다.",
           "emotion_direction": "담담",
           "portrait_emotion": "determined",
           "source_line": 1890
@@ -183,7 +183,7 @@
           "id": "STORY_D24_PRECOMBAT_004",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "첫 방패병 뒤로 공병이 빠집니다. 그 뒤에 늦은 탐험가와 두 번째 방패병이 길을 굳히고, 조사관은 마지막 기록을 노릴 겁니다.",
+          "text_ko": "방패병 뒤로 공병이 우회하고, 후속 부대와 조사관이 길을 기록하려 들 겁니다.",
           "emotion_direction": "설명",
           "portrait_emotion": "tutorial",
           "source_line": 1891
@@ -192,7 +192,7 @@
           "id": "STORY_D24_PRECOMBAT_005",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "방패 둘이면 오래 막아야겠네.",
+          "text_ko": "방패가 둘이면 푸딩이 오래 버텨야겠네!",
           "emotion_direction": "결심",
           "portrait_emotion": "brave",
           "source_line": 1892
@@ -201,7 +201,7 @@
           "id": "STORY_D24_PRECOMBAT_006",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "공병이 지도에 적힌 시설로 빠질 거야. 길을 알면 내가 먼저 갈 수 있어.",
+          "text_ko": "공병 녀석 시설 쪽으로 샐 거야. 길만 알면 내가 먼저 덮친다!",
           "emotion_direction": "의욕",
           "portrait_emotion": "eager",
           "source_line": 1893
@@ -210,7 +210,7 @@
           "id": "STORY_D24_PRECOMBAT_007",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "조사관은 방패 뒤에 숨겠지. 각만 열어 줘.",
+          "text_ko": "조사관은 방패 뒤에 숨겠지? 각도만 살짝 열어 줘.",
           "emotion_direction": "차분",
           "portrait_emotion": "proud",
           "source_line": 1894
@@ -219,7 +219,7 @@
           "id": "STORY_D24_PRECOMBAT_008",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "레온이 우리 길을 공부했다면, 우리도 저 녀석의 생각을 공부한다.",
+          "text_ko": "레온이 우리 길을 연구했다면, 우린 녀석의 생각을 꿰뚫어 본다!",
           "emotion_direction": "인정",
           "portrait_emotion": "soft",
           "source_line": 1895
@@ -228,7 +228,7 @@
           "id": "STORY_D24_PRECOMBAT_009",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "그 말을 기다렸습니다.",
+          "text_ko": "바로 그 말을 기다렸습니다.",
           "emotion_direction": "미소",
           "portrait_emotion": "determined",
           "source_line": 1896
@@ -237,7 +237,7 @@
           "id": "STORY_D24_PRECOMBAT_010",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "둘이 왜 싸우기 전부터 즐거워 보여?",
+          "text_ko": "둘이 왜 붙기도 전부터 신나 보이는 거야?",
           "emotion_direction": "속삭임",
           "portrait_emotion": "eager",
           "source_line": 1897
@@ -246,7 +246,7 @@
           "id": "STORY_D24_PRECOMBAT_011",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "비슷한 사람끼리 만나서 그래.",
+          "text_ko": "닮은 구석이 있는 사람끼리 만나서 그래!",
           "emotion_direction": "속삭임",
           "portrait_emotion": "happy",
           "source_line": 1898
@@ -255,7 +255,7 @@
           "id": "STORY_D24_PRECOMBAT_012",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "둘 다 길을 복잡하게 만드는 취미가 있다는 점은 같습니다.",
+          "text_ko": "둘 다 길을 복잡하게 꼬아 두는 취미가 있다는 점은 같군요.",
           "emotion_direction": "무표정",
           "portrait_emotion": "stern",
           "source_line": 1899
@@ -280,7 +280,7 @@
           "id": "STORY_D24_COMBAT_01_001",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "전초대가 지도에 표시된 첫 경로로 들어옵니다.",
+          "text_ko": "전초대가 첫 번째 경로로 진입합니다.",
           "emotion_direction": "경고",
           "portrait_emotion": "stern",
           "source_line": 1903
@@ -289,7 +289,7 @@
           "id": "STORY_D24_COMBAT_01_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "지도대로 오게 둬. 우리가 기다리는 곳까지는.",
+          "text_ko": "지도대로 오게 둬라. 함정에 걸릴 때까진!",
           "emotion_direction": "명령",
           "portrait_emotion": "command",
           "source_line": 1904
@@ -307,7 +307,7 @@
           "id": "STORY_D24_COMBAT_01_004",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "최단 경로 맞아. 내가 제일 짧게 막고 있으니까!",
+          "text_ko": "제일 짧은 길 맞아! 푸딩이 바로 막았거든!",
           "emotion_direction": "힘씀",
           "portrait_emotion": "brave",
           "source_line": 1906
@@ -332,7 +332,7 @@
           "id": "STORY_D24_COMBAT_02_001",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "공병 움직였다. 지도 오른쪽 표시로 가!",
+          "text_ko": "공병이 움직였다! 지도 오른쪽으로 튄다!",
           "emotion_direction": "신남",
           "portrait_emotion": "eager",
           "source_line": 1907
@@ -341,7 +341,7 @@
           "id": "STORY_D24_COMBAT_02_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "곱, 바로 추격. 핀은 방패 뒤 조사관을 봐.",
+          "text_ko": "곱, 추격해! 핀은 방패 뒤 조사관을 노려라!",
           "emotion_direction": "지시",
           "portrait_emotion": "serious",
           "source_line": 1908
@@ -350,7 +350,7 @@
           "id": "STORY_D24_COMBAT_02_003",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "아직 각 없어. 푸딩, 반 걸음만 왼쪽.",
+          "text_ko": "아직 각이 안 나와. 푸딩, 왼쪽으로 살짝!",
           "emotion_direction": "집중",
           "portrait_emotion": "cast",
           "source_line": 1909
@@ -359,7 +359,7 @@
           "id": "STORY_D24_COMBAT_02_004",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "난 발이 없는데 반 걸음은 어떻게 해?",
+          "text_ko": "난 발이 없는데 어떻게 조금 움직여?",
           "emotion_direction": "당황",
           "portrait_emotion": "happy",
           "source_line": 1910
@@ -384,7 +384,7 @@
           "id": "STORY_D24_COMBAT_03_001",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "반쯤 출렁여.",
+          "text_ko": "살짝만 출렁여 봐.",
           "emotion_direction": "건조",
           "portrait_emotion": "proud",
           "source_line": 1911
@@ -393,7 +393,7 @@
           "id": "STORY_D24_COMBAT_03_002",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "그건 할 수 있어.",
+          "text_ko": "앗, 그건 푸딩도 할 수 있어!",
           "emotion_direction": "납득",
           "portrait_emotion": "happy",
           "source_line": 1912
@@ -402,7 +402,7 @@
           "id": "STORY_D24_COMBAT_03_003",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "공병이 곧 핵심 시설에 접근합니다.",
+          "text_ko": "공병이 핵심 시설에 곧 접근합니다!",
           "emotion_direction": "경고",
           "portrait_emotion": "stern",
           "source_line": 1913
@@ -411,7 +411,7 @@
           "id": "STORY_D24_COMBAT_03_004",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "지도보다 내가 빠르다!",
+          "text_ko": "종이 지도 따위보다 내가 훨씬 빠르다!",
           "emotion_direction": "기합",
           "portrait_emotion": "eager",
           "source_line": 1914
@@ -436,7 +436,7 @@
           "id": "STORY_D24_COMBAT_04_001",
           "speaker_id": "CHR_SELEN",
           "speaker_label": "셀렌",
-          "text_ko": "두 번째 방패대 진입. 조사관은 마지막 경로를 기록하라.",
+          "text_ko": "2차 방패대 진입! 조사관은 경로를 기록하라!",
           "emotion_direction": "지휘",
           "portrait_emotion": "formal",
           "source_line": 1915
@@ -445,7 +445,7 @@
           "id": "STORY_D24_COMBAT_04_002",
           "speaker_id": "CHR_INVESTIGATOR_IRIS",
           "speaker_label": "아이리스",
-          "text_ko": "지도랑 실제 대응이 다릅니다. 마왕군이 일부러 전열 위치를 바꿨습니다.",
+          "text_ko": "지도와 다릅니다! 마왕군이 전열을 바꿨습니다!",
           "emotion_direction": "분석",
           "portrait_emotion": "inquisitive",
           "source_line": 1916
@@ -454,7 +454,7 @@
           "id": "STORY_D24_COMBAT_04_003",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "지도는 벽을 그리지, 거기 서 있는 우리까지 그리진 못해.",
+          "text_ko": "지도는 벽만 그릴 뿐, 우리까진 못 담는다!",
           "emotion_direction": "자신",
           "portrait_emotion": "serious",
           "source_line": 1917
@@ -463,7 +463,7 @@
           "id": "STORY_D24_COMBAT_04_004",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "그렇다면 내일은 그 자리까지 읽고 들어가겠습니다.",
+          "text_ko": "그렇다면 내일은 그 수까지 읽고 돌파하겠습니다!",
           "emotion_direction": "원거리전언",
           "portrait_emotion": "determined",
           "source_line": 1918
@@ -488,7 +488,7 @@
           "id": "STORY_D24_COMBAT_05_001",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "읽어 와. 우리는 또 바뀔 테니까.",
+          "text_ko": "마음껏 읽어 봐라. 우린 또 바뀔 테니!",
           "emotion_direction": "도발",
           "portrait_emotion": "serious",
           "source_line": 1919
@@ -510,7 +510,7 @@
           "id": "STORY_D24_RESULT_WIN_001",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "전초대 격퇴. 레온의 최단 경로 표시는 전부 무효화됐습니다.",
+          "text_ko": "전초대를 격퇴했습니다. 레온의 최단 경로 표시는 전부 무효가 되었습니다.",
           "emotion_direction": "확인",
           "portrait_emotion": "stern",
           "source_line": 1923
@@ -519,7 +519,7 @@
           "id": "STORY_D24_RESULT_WIN_002",
           "speaker_id": "CHR_ROLO",
           "speaker_label": "로로",
-          "text_ko": "지도에 빨간 줄 쳐도 돼요? ‘여기서 맞음’, ‘저기서 또 맞음.’",
+          "text_ko": "지도에 빨간 줄 그어도 됩니까? ‘여기서 맞음’, ‘저기서 또 맞음’이라고요!",
           "emotion_direction": "장난",
           "portrait_emotion": "mischief",
           "source_line": 1924
@@ -528,7 +528,7 @@
           "id": "STORY_D24_RESULT_WIN_003",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "내 자리엔 별 세 개 그려 줘.",
+          "text_ko": "크큭, 내 자리엔 별 세 개 딱 박아 줘!",
           "emotion_direction": "신남",
           "portrait_emotion": "eager",
           "source_line": 1925
@@ -537,7 +537,7 @@
           "id": "STORY_D24_RESULT_WIN_004",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "잉크 비용은 레온에게 청구하겠습니다.",
+          "text_ko": "지도 수정에 든 잉크 비용은 레온 측에 청구하겠습니다.",
           "emotion_direction": "계산",
           "portrait_emotion": "accounting",
           "source_line": 1926
@@ -546,7 +546,7 @@
           "id": "STORY_D24_RESULT_WIN_005",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "고친 기록까지 다 받았습니다. 내일 정오, 정식으로 재도전합니다.",
+          "text_ko": "수정된 정찰 기록까지 전부 받았습니다. 내일 정오, 정식으로 도전하겠습니다.",
           "emotion_direction": "전언",
           "portrait_emotion": "determined",
           "source_line": 1927
@@ -555,7 +555,7 @@
           "id": "STORY_D24_RESULT_WIN_006",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "처음 왔을 때랑은 다르겠지?",
+          "text_ko": "레온, 처음 왔을 때랑은 완전 다르겠지?",
           "emotion_direction": "긴장",
           "portrait_emotion": "happy",
           "source_line": 1928
@@ -564,7 +564,7 @@
           "id": "STORY_D24_RESULT_WIN_007",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "실제 돌진과 용기의 외침을 전술로 엮습니다. 기술 이름만 외치던 견습이 아닙니다.",
+          "text_ko": "돌진과 용기의 외침을 전술적으로 연계하더군요. 기술 이름만 외치던 견습이 아닙니다.",
           "emotion_direction": "진지",
           "portrait_emotion": "stern",
           "source_line": 1929
@@ -573,7 +573,7 @@
           "id": "STORY_D24_RESULT_WIN_008",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "우리도 첫날의 우리가 아니야.",
+          "text_ko": "흐흥, 우리도 첫날의 어설픈 마왕군이 아니라고.",
           "emotion_direction": "담담",
           "portrait_emotion": "proud",
           "source_line": 1930
@@ -582,7 +582,7 @@
           "id": "STORY_D24_RESULT_WIN_009",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "그래. 이번엔 길을 잃어서 만나는 게 아니라 서로 찾아가는 거네.",
+          "text_ko": "맞아! 이번엔 길을 잃어서 마주친 게 아니라 서로 노리고 맞붙는 거잖아!",
           "emotion_direction": "결의",
           "portrait_emotion": "eager",
           "source_line": 1931
@@ -591,7 +591,7 @@
           "id": "STORY_D24_RESULT_WIN_010",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "레온은 이제 우스운 침입자가 아니다. 내 성의 끝까지 올 만한 라이벌이다.",
+          "text_ko": "레온은 이제 우스운 침입자가 아니다. 내 옥좌까지 올 자격이 있는 라이벌이다.",
           "emotion_direction": "진지",
           "portrait_emotion": "serious",
           "source_line": 1932
@@ -600,7 +600,7 @@
           "id": "STORY_D24_RESULT_WIN_011",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "마왕님이 먼저 라이벌이라고 불렀다.",
+          "text_ko": "와, 마왕님이 먼저 라이벌이라고 인정해 줬어!",
           "emotion_direction": "미소",
           "portrait_emotion": "happy",
           "source_line": 1933
@@ -609,7 +609,7 @@
           "id": "STORY_D24_RESULT_WIN_012",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "전술적인 표현이다.",
+          "text_ko": "크흠! 어디까지나 전술적인 평가다!",
           "emotion_direction": "당황",
           "portrait_emotion": "flustered",
           "source_line": 1934
@@ -618,7 +618,7 @@
           "id": "STORY_D24_RESULT_WIN_013",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "기록에는 감정적인 표현으로 남기겠습니다.",
+          "text_ko": "참모 일지에는 ‘감정적인 고백’으로 기록해 두겠습니다.",
           "emotion_direction": "건조",
           "portrait_emotion": "dry",
           "source_line": 1935
@@ -627,7 +627,7 @@
           "id": "STORY_D24_RESULT_WIN_014",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "지워.",
+          "text_ko": "당장 지워라!",
           "emotion_direction": "발끈",
           "portrait_emotion": "offended",
           "source_line": 1936
@@ -636,7 +636,7 @@
           "id": "STORY_D24_RESULT_WIN_015",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "이미 저장했습니다. 내일은 레온의 두 번째 도전입니다.",
+          "text_ko": "이미 저장을 마쳤습니다. 내일은 용사 레온의 두 번째 정식 결전입니다.",
           "emotion_direction": "예고",
           "portrait_emotion": "stern",
           "source_line": 1937
