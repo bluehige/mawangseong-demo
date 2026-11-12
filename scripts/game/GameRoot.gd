@@ -14008,7 +14008,7 @@ func _result_growth_choice_bonus() -> int:
 	return roundi(RESULT_GROWTH_CHOICE_EXP_BONUS * GameState.Difficulty.growth(GameState.difficulty, "experience"))
 
 func _result_growth_choice_required() -> bool:
-	if _is_regular_campaign_final_battle():
+	if bool(result_summary.get("management_only",false)) or _is_regular_campaign_final_battle():
 		return false
 	return bool(result_summary.get("win", false)) and not last_growth_summary.is_empty()
 
