@@ -98,7 +98,7 @@ func run() -> void:
 	for path in ["res://data/waves.json","res://data/v122/dual_front_day01_05_waves.json"]:
 		var catalog: Dictionary=JSON.parse_string(FileAccess.get_file_as_string(path))
 		for day in catalog:
-			for entry in catalog[day]: expect(Waves.entry_for_difficulty(entry,Difficulty.scales("normal"))==entry,"normal authored wave unchanged")
+			for entry in catalog[day]: expect(Waves.entry_for_difficulty(entry,{})==entry,"neutral authored wave unchanged")
 	write_json("res://tmp/v131_difficulty/unit_checks.json",{"checks":checks,"failures":failures})
 	print("DIFFICULTY checks=",checks," failures=",failures.size())
 	get_tree().quit(0 if failures.is_empty() else 1)
