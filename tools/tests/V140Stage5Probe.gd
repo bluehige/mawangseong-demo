@@ -26,6 +26,10 @@ func run() -> void:
 		variant=config; rows=[]; purchases=[]
 		Difficulty.catalog=original.duplicate(true)
 		var level: String=config.get("difficulty","normal")
+		for rule in config.get("combat_rules",{}):
+			Difficulty.catalog.levels[level].combat_rules[rule].merge(config.combat_rules[rule],true)
+			for key in config.combat_rules[rule]:
+				expect(Difficulty.catalog.levels[level].combat_rules[rule][key]==config.combat_rules[rule][key],"probe combat rule override "+str(rule)+str(key))
 		if config.has("hp") or config.has("attack"):
 			Difficulty.catalog.levels[level].date_ranges=[{"from_day":1,"to_day":30,"scales":{"hp":config.get("hp",1.0),"attack":config.get("attack",1.0)}}]
 		label=root_label+"/"+str(config.id)
@@ -75,6 +79,27 @@ func configure_trial_battle(b: RefCounted) -> void:
 		if not entry.get("difficulty_elite",false): budget+=maxi(5,int(b._scaled_enemy_stats(entry.enemy_id,entry).get("exp",0))/3)
 	game.battle_shared_exp_budget=budget; game.battle_earned_shared_exp=0
 	game.battle_schedule_exp_weight=float(budget)/maxf(1.0,float(_schedule_weight(b)))
+	if variant.get("isolate_false_goal",false):
+		var keep: Array=[]
+		for unit in game.monster_units:
+			if unit.unit_id in ["crumpled_map","slime","imp","bridge_troll"]:
+				keep.append(unit)
+				if unit.unit_id=="crumpled_map" and variant.get("disable_wrong_way",false): unit.set_skill_cooldown("wrong_way",10000)
+			else: unit.free()
+		game.monster_units=keep
+		var count:=int(variant.get("isolate_enemy_count",1))
+		game.wave_manager.schedule=[]
+		for index in range(count): game.wave_manager.schedule.append({"enemy_id":"explorer","time":0})
+		game.wave_manager.next_index=count; game.wave_manager.total_to_spawn=count
+		for index in range(count):
+			b.spawn_enemy("explorer",{})
+			var foe: Node=game.enemy_units[-1]
+			foe.hp=int(variant.get("isolate_enemy_hp",89)); foe.max_hp=maxi(foe.max_hp,foe.hp)
+			foe.position=b.map.world(Vector2i(44,int(variant.get("isolate_cell_y",9))))+Vector2(0,index*12)
+			foe.goal_room="throne"
+			foe.set_meta("throne_door",str(variant.get("throne_door","W")))
+			b.move_unit_to_room(foe,"throne")
+		b.set_meta("record_navigation_trace",true)
 
 func _schedule_weight(b: RefCounted) -> int:
 	var total:=0

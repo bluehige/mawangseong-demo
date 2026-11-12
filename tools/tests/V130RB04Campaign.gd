@@ -147,6 +147,7 @@ func battle_day() -> Dictionary:
 	var hp_start := GameState.demon_lord_hp
 	var max_hp_start := GameState.demon_lord_max_hp
 	var steps := 0
+	var navigation_trace: Array=[]
 	var captured := false
 	var battle_started := Time.get_ticks_msec()
 	while b.running and game.combat_time<600:
@@ -163,6 +164,9 @@ func battle_day() -> Dictionary:
 		for tween in b.active_combat_tweens.duplicate():
 			if tween!=null and tween.is_valid(): tween.pause(); tween.custom_step(1.0/60.0)
 		steps+=1
+		if bool(b.get_meta("record_navigation_trace",false)) and steps%200==0:
+			for unit in game.enemy_units:
+				if unit.is_alive(): navigation_trace.append({"time":game.combat_time,"id":unit.unit_id,"position":[unit.position.x,unit.position.y],"goal":unit.goal_room,"clock":unit.new_skill_clock,"original_goal":unit.get_meta("v130r_original_goal",""),"false_until":unit.get_meta("v130r_false_until",0),"hp":unit.hp})
 		if steps%3600==0: print("B04_PROGRESS ",run_seed," D",GameState.day," t=",game.combat_time," screen=",game.current_screen," paused=",game.combat_paused," queue=",game.onboarding_dialogue_queue.size())
 		if GameState.day==30 and not captured and game.combat_time>85 and DisplayServer.get_name()!="headless":
 			await RenderingServer.frame_post_draw
@@ -175,9 +179,15 @@ func battle_day() -> Dictionary:
 	result["units_after"]=[]
 	result["max_hp_start"]=max_hp_start
 	for unit in game.monster_units+game.enemy_units:
-		if is_instance_valid(unit): result.units_after.append({"id":unit.unit_id,"faction":unit.faction,"hp":unit.hp,"down":unit.down,"position":[unit.position.x,unit.position.y],"goal":unit.goal_room})
+		if is_instance_valid(unit):
+			var navigation_meta: Dictionary={}
+			for key in unit.get_meta_list():
+				if str(key).begins_with("v130r_") or str(key).begins_with("promotion_false") or str(key)=="next_objective": navigation_meta[str(key)]=unit.get_meta(key)
+			result.units_after.append({"id":unit.unit_id,"faction":unit.faction,"hp":unit.hp,"down":unit.down,"position":[unit.position.x,unit.position.y],"goal":unit.goal_room,"skill_clock":unit.new_skill_clock,"navigation_meta":navigation_meta,"path":unit.path_points.map(func(point): return [point.x,point.y]),"velocity":[unit.velocity.x,unit.velocity.y],"current_room":unit.current_room,"root_timer":unit.root_timer,"interrupt_timer":unit.action_interrupt_timer})
 	result["schedule"]=game.wave_manager.schedule.duplicate(true)
 	result["directive"]=game.global_directive
+	result["skill_events"]=b.skill_events.duplicate(true)
+	if not navigation_trace.is_empty(): result["navigation_trace"]=navigation_trace
 	result["captured"]=captured
 	result["speed"]=game.combat_speed
 	if b.has_method("engagement_report"): result["engagement"]=b.engagement_report()

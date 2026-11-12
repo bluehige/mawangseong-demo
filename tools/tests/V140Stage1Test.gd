@@ -26,10 +26,10 @@ func run() -> void:
 	get_tree().quit(0 if failures.is_empty() else 1)
 
 func check_difficulty() -> void:
-	for row in [[1,1.2,2.1], [3,1.2,2.1], [4,1.0,1.5], [10,1.0,1.5], [11,1.1,1.7], [21,1.1,1.7], [22,1.1,1.5], [27,1.1,1.5], [28,.95,1.2], [30,.95,1.2]]:
+	for row in [[1,1.2,2.1], [3,1.2,2.1], [4,1.0,1.6], [10,1.0,1.6], [11,.85,1.8], [21,.85,1.8], [22,.85,1.8], [27,.85,1.8], [28,.8,1.5], [30,.8,1.5]]:
 		var scales := Difficulty.scales("hard", row[0])
 		expect(is_equal_approx(scales.hp,row[1]) and is_equal_approx(scales.attack,row[2]),"hard date boundary "+str(row[0]))
-	for row in [[1,1.0,1.35], [10,1.0,1.35], [11,.8,1.5], [27,.8,1.5], [28,.85,1.15], [30,.85,1.15]]:
+	for row in [[1,1.0,1.8], [10,1.0,1.8], [11,.75,1.9], [27,.75,1.9], [28,.75,1.3], [30,.75,1.3]]:
 		var scales := Difficulty.scales("normal",row[0])
 		expect(is_equal_approx(scales.hp,row[1]) and is_equal_approx(scales.attack,row[2]),"normal tuned date boundary "+str(row[0]))
 	for id in Difficulty.IDS:
@@ -55,6 +55,9 @@ func check_difficulty() -> void:
 	game._init_roster(); game.selected_monster_id="slime"
 	game._train_selected_monster()
 	expect(game.monster_roster.slime.exp==25,"actual easy training grants25 instead of20")
+	game._init_roster(); GameState.difficulty="hard"
+	game._train_selected_monster()
+	expect(game.monster_roster.slime.exp==21,"hard training uses105 percent growth to offset observed escape XP loss")
 	game._init_roster(); GameState.reset()
 
 func check_waves_and_experience() -> void:
