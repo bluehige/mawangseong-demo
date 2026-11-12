@@ -29,7 +29,9 @@ def input_equivalence(folder):
     target='scripts/ui/StartFlow.gd'
     before=subprocess.check_output(['git','show',proof['before_commit']+':'+target],cwd=ROOT)
     after=subprocess.check_output(['git','show',proof['after_commit']+':'+target],cwd=ROOT)
-    old,new=verify_label_parent_widening(before,after)
+    verify_label_parent_widening(before,after)
+    assert proof['working_line_endings']=='CRLF' and b'\r' not in before+after
+    old,new=[hashlib.sha256(data.replace(b'\n',b'\r\n')).hexdigest() for data in [before,after]]
     assert proof['before_sha256']==old and proof['after_sha256']==new
     assert set(proof['old_labels'])=={folder.name+'/easy_130401',folder.name+'/normal_130401'}
     return dict(proof,path=target)
