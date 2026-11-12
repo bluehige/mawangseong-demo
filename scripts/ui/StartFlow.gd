@@ -381,7 +381,7 @@ func open_difficulty() -> void:
 	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
 	root.ui_layer.add_child(overlay)
 	var panel := Control.new()
-	panel.name = "DifficultyPanel"; panel.position = Vector2(240,90); panel.size = Vector2(1440,900)
+	panel.name = "DifficultyPanel"; panel.position = Vector2(240,20); panel.size = Vector2(1440,1040)
 	overlay.add_child(panel)
 	var art := TextureRect.new()
 	art.texture = load("res://assets/ui/v131/difficulty_panel.png")
@@ -392,7 +392,7 @@ func open_difficulty() -> void:
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	for i in GameState.Difficulty.IDS.size():
 		var id: String = GameState.Difficulty.IDS[i]
-		var choice := button(panel,difficulty_text(id),Rect2(110+i*414,276,392,92),select_difficulty.bind(id),"Difficulty_"+id)
+		var choice := button(panel,difficulty_text(id),Rect2(110+i*414,302,392,80),select_difficulty.bind(id),"Difficulty_"+id)
 		choice.toggle_mode = true
 		choice.add_theme_color_override("font_pressed_color",Color("#ffe09a"))
 		choice.add_theme_color_override("font_hover_pressed_color",Color("#ffe09a"))
@@ -400,10 +400,11 @@ func open_difficulty() -> void:
 		var description := label(panel,difficulty_text(id+"_desc"),Rect2(106+i*414,392,400,180),26,"DifficultyDescription_"+id)
 		description.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var hint := label(panel,difficulty_text("locked"),Rect2(120,596,1200,112),26,"DifficultyLockedHint")
+	var hint := label(panel,difficulty_text("locked"),Rect2(120,896,1200,60),26,"DifficultyLockedHint")
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	button(panel,difficulty_text("cancel"),Rect2(190,740,420,100),cancel_difficulty,"DifficultyCancelButton")
-	button(panel,difficulty_text("start"),Rect2(830,740,420,100),confirm_difficulty,"DifficultyStartButton")
+	button(panel,difficulty_text("cancel"),Rect2(190,958,420,64),cancel_difficulty,"DifficultyCancelButton")
+	button(panel,difficulty_text("start"),Rect2(830,958,420,64),confirm_difficulty,"DifficultyStartButton")
+	preload("res://scripts/ui/DifficultyFeaturesUI.gd").comparison(root,panel)
 	panel.get_node("Difficulty_normal").grab_focus()
 
 func difficulty_text(key: String) -> String:

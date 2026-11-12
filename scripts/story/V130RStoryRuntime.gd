@@ -147,6 +147,7 @@ func reset_battle() -> void:
 	clear_bark()
 
 func bark(game: Node, unit: Node, event: String) -> bool:
+	if game.has_method("_retry_skip_presentation") and game._retry_skip_presentation(): return false
 	if not is_instance_valid(unit) or not unit.is_alive() or unit.faction!="monster": return false
 	var key: String = str(unit.unit_id)+":"+event
 	if bark_clock-float(bark_last.get(key,-1000.0))<25.0: return false

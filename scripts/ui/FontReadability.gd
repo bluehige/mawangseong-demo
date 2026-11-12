@@ -48,10 +48,11 @@ static func fit_label(label: Label) -> void:
 	label.custom_minimum_size.y = maxf(float(label.get_meta("font_minimum_height",0)),needed)
 	# Stretched labels receive their height from anchors/containers. The minimum
 	# above grows their slot without fighting that layout or emitting warnings.
-	if is_equal_approx(label.anchor_top,label.anchor_bottom) and needed>label.size.y:
+	if is_equal_approx(label.anchor_top,label.anchor_bottom) and is_equal_approx(label.anchor_left,label.anchor_right) and needed>label.size.y:
 		label.size.y = needed
 
-static func settle_slot(label: Label) -> void:
+static func settle_slot(label) -> void:
+	# A queued resize may outlive its screen; validate before typed conversion.
 	if is_instance_valid(label): fit_label(label)
 
 static func readable_card_copy(card: Control) -> void:

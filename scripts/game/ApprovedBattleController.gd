@@ -163,7 +163,7 @@ func begin(map_view: Control) -> void:
 	duos.setup(self)
 	root.v130r_story.reset_battle()
 	for unit in root.monster_units:
-		root.v130r_story.bark(root,unit,"deployed")
+		if not root._retry_skip_presentation(): root.v130r_story.bark(root,unit,"deployed")
 		if unit.get_meta("food_hungry",false): root.v130r_story.bark(root,unit,"hungry")
 	# Small seeded timing variation belongs to the approved map's wave entries.
 	for entry in root.wave_manager.schedule:
@@ -232,6 +232,10 @@ func spawn_enemy(enemy_id: String, wave_entry: Dictionary = {}) -> void:
 	var stats := _scaled_enemy_stats(enemy_id,wave_entry)
 	if stats.is_empty(): return
 	var unit = make_unit(enemy_id,stats,Constants.FACTION_ENEMY,"entrance")
+	unit.set_meta("difficulty_elite",bool(wave_entry.get("difficulty_elite",false)))
+	if unit.get_meta("difficulty_elite",false):
+		unit.display_name=GameState.Difficulty.text("elite",LanguageSettings.locale)%unit.display_name
+		unit.name_label.text=unit.display_name
 	var front: Array = map.layout.doors.entrance.front
 	var lane: int = randi_range(0,front.size()-1) if bool(wave_entry.get("route_variation",false)) else root.spawned_count%front.size()
 	unit.position = map.world(front[lane])
@@ -261,7 +265,7 @@ func spawn_enemy(enemy_id: String, wave_entry: Dictionary = {}) -> void:
 	unit.set_path(route_path(unit,goal_point(unit)))
 	unit.set_meta("growth_exp_weight", root.battle_schedule_exp_weight if wave_entry.has("time") else 1.0)
 	root.enemy_units.append(unit); root.spawned_count += 1
-	if skill_presentation!=null: skill_presentation.arrival(unit,stats)
+	if skill_presentation!=null and not root._retry_skip_presentation(): skill_presentation.arrival(unit,stats)
 	root._update3_refresh_enemy_heart_control(unit)
 	council_objectives.spawn(unit)
 	if enemy_id=="thief": root.thieves_spawned_this_battle += 1
@@ -642,7 +646,9 @@ func update_room_effects(delta: float) -> void:
 		var watch_slow:=facility_value(enemy,"watchtower","slow_fraction")
 		if watch_slow>0.0:
 			if not bool(enemy.get_meta("facility_watch_slow",false)): root._record_facility_effect_stat("watch_post_slow_applications",1)
-			enemy.apply_slow(maxf(.25,delta*2.0),1.0-watch_slow)
+		# An aura has no timed status lifetime: refreshing apply_slow would
+		# also keep stronger, unrelated skill/trap slows alive indefinitely.
+		enemy.set_meta("facility_move_factor",1.0-watch_slow)
 		enemy.set_meta("facility_watch_slow",watch_slow>0.0)
 		apply_cell_traps(enemy)
 		var reached: bool = enemy.position.distance_to(goal_point(enemy))<18
@@ -662,7 +668,7 @@ func update_room_effects(delta: float) -> void:
 		elif enemy.unit_id=="thief": tick_theft(enemy,delta)
 		elif str(enemy.get_meta("goal_type",""))=="facility" and (map.layout.get("grade","") not in ["D","C"] or enemy.goal_room not in ["entrance","throne","vault"]) and enemy.attack_cooldown<=0 and enemy.action_interrupt_timer<=0:
 			achievement_state.facility_disabled = int(achievement_state.facility_disabled)+1
-			map.rooms[enemy.goal_room]["disabled_until"] = root.combat_time+ENGINEER_DISABLE_SECONDS
+			map.rooms[enemy.goal_room]["disabled_until"] = root.combat_time+ENGINEER_DISABLE_SECONDS*GameState.Difficulty.combat_multiplier(GameState.difficulty,"engineer_disable","duration_multiplier")
 			enemy.attack_cooldown = enemy.effective_attack_interval()
 			enemy.goal_room = "throne"
 			move_unit_to_room(enemy,"throne")
@@ -672,12 +678,16 @@ func _finish_throne_hit(enemy: Node, damage: int) -> void:
 	if not running or not is_instance_valid(enemy) or not enemy.is_alive(): return
 	var reduced:=maxi(1,roundi(damage*ward_multiplier()))
 	root._record_facility_effect_stat("ward_damage_reduced",maxi(0,damage-reduced))
+	var actual:=mini(GameState.demon_lord_hp,reduced)
+	root._record_difficulty_breach("throne",str(enemy.unit_id),actual)
+	_v122_record_event("throne_damage",{"amount":actual,"enemy_id":str(enemy.unit_id)})
 	GameState.damage_throne(reduced)
 	if damage>0 and skill_presentation!=null: skill_presentation.throne_hit()
 	camera_kick(4.0)
 
 func tick_theft(enemy: Node, delta: float) -> void:
 	if enemy.goal_room=="entrance":
+		root._record_difficulty_breach("escaped",str(enemy.unit_id))
 		enemy.down = true; enemy.hp = 0; enemy.escaped = true; enemy.hide(); root.thieves_escaped_this_battle += 1; return
 	if enemy.goal_room not in ["vault"]:
 		# Decoy delays a thief for the existing five-second theft window, then sends
@@ -691,7 +701,7 @@ func tick_theft(enemy: Node, delta: float) -> void:
 	var time: float = float(root.thief_steal_timers.get(enemy,0))+delta*monster_skills.slow_theft(enemy)
 	root.thief_steal_timers[enemy] = time
 	if time>=5:
-		var stolen: int = mini(100,GameState.gold); GameState.gold -= stolen
+		var stolen: int = mini(roundi(100*GameState.Difficulty.combat_multiplier(GameState.difficulty,"thief_theft","multiplier")),GameState.gold); GameState.gold -= stolen
 		enemy.set_meta("stolen_gold",int(enemy.get_meta("stolen_gold",0))+stolen)
 		root.treasure_gold_stolen_this_battle += stolen; root.thieves_completed_theft_this_battle += 1
 		root.thief_steal_timers[enemy] = -999.0; enemy.goal_room = "entrance"

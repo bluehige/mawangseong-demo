@@ -86,6 +86,7 @@ func build_result(model: Dictionary, title: String, final_battle: bool) -> void:
 		var id := str(action.id)
 		var target := str({"continue":"NextDayButton","edit_placement":"ResultEditPlacement","retry_same_placement":"ResultRetrySamePlacement"}.get(id,id))
 		var text := LanguageSettings.ui_text(str(action.label))
+		if not win and id in ["edit_placement","retry_same_placement"] and GameState.Difficulty.feature("retry_assistance"): text=GameState.Difficulty.text("retry_edit" if id=="edit_placement" else "retry_same",LanguageSettings.locale)
 		if id == "continue" and win: text = loc("엔딩 보기","View ending","查看结局") if final_battle else loc("다음 DAY","Next DAY","下一天")
 		var rect: Rect2 = layout.actions
 		if actions.size() > 1: rect = Rect2(940+i*478,948,454,100)
@@ -146,9 +147,12 @@ func _preparation(id: String) -> String:
 
 func _growth(screen: Control) -> void:
 	var pane := _child(screen,Layout.design_layout_contract(false,false,true).performance,"ResultGrowthPanel")
+	var defeat_help: bool=not root.result_summary.get("win",false) and GameState.Difficulty.feature("retry_assistance")
 	pane.tooltip_text = loc("동료 성과 · 승리 후 한 명 집중성장 +8 · 세부는 상세 기록","Companion performance · One free focus growth +8 after victory · Details in records","伙伴战绩 · 胜利后为一名伙伴集中成长+8 · 细节见详细记录")
+	if defeat_help: kit_copy(pane,GameState.Difficulty.text("defeat_heading",LanguageSettings.locale),Rect2(24,8,1400,44),30,GOLD,"DifficultyDefeatHeading")
 	var columns := [[24,300,loc("동료","Companion","伙伴")],[324,150,loc("피해","Damage","伤害")],[474,150,loc("회복","Healing","治疗")],[624,170,loc("보호","Protection","保护")],[794,160,loc("합동기","Duo","合技")],[954,350,"EXP"],[1304,240,loc("비고","Notes","备注")]]
 	for i in range(columns.size()):
+		if defeat_help: break
 		var col: Array = columns[i]
 		_cell(pane,col[2],Rect2(col[0],8,col[1],44),"ResultColumn_%d" % i,GOLD)
 		if i > 0:
@@ -162,6 +166,7 @@ func _growth(screen: Control) -> void:
 	pane.add_child(scroll)
 	var list := kit_flow(scroll,true)
 	list.add_theme_constant_override("separation",8)
+	if defeat_help: preload("res://scripts/ui/DifficultyFeaturesUI.gd").defeat(root,list)
 	var facility_stats: Dictionary=root.result_summary.get("metrics",{}).get("facility_effects",{})
 	if not facility_stats.is_empty(): kit_line(list,preload("res://scripts/systems/FacilityGrowth.gd").contribution(facility_stats),"ResultFacilityContribution",GOLD)
 	_growth_report(list)

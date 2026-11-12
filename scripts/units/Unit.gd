@@ -1390,7 +1390,8 @@ func effective_attack_interval() -> float:
 func effective_move_speed(extra_multiplier: float = 1.0) -> float:
 	_validate_courier_buffs()
 	var anchor_factor:=0.0 if _crown_anchor_bonus()>0 else 1.0
-	return move_speed * intrinsic_move_multiplier * minf(slow_factor,_crown_ember_slow_factor()) * royal_rally_move_multiplier * soft_counter_move_multiplier * heart_move_multiplier * duo_march_move_multiplier * duo_penalty_move_multiplier * boss_move_multiplier * v122_command_move_multiplier * extra_multiplier * night_relay_move_multiplier * crown_plating_move_multiplier * anchor_factor
+	var strongest_slow:=minf(minf(slow_factor,_crown_ember_slow_factor()),float(get_meta("facility_move_factor",1.0)))
+	return move_speed * intrinsic_move_multiplier * strongest_slow * royal_rally_move_multiplier * soft_counter_move_multiplier * heart_move_multiplier * duo_march_move_multiplier * duo_penalty_move_multiplier * boss_move_multiplier * v122_command_move_multiplier * extra_multiplier * night_relay_move_multiplier * crown_plating_move_multiplier * anchor_factor
 
 func apply_night_relay_buff(source: String, seconds: float, movement: float, interval: float) -> void:
 	night_relay_buffs[source] = {"remaining":maxf(0.0,seconds),"movement":movement,"interval":interval}

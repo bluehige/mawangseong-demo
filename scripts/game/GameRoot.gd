@@ -7651,6 +7651,7 @@ func _clear_story_raid_scope() -> void:
 
 
 func _story_begin_trigger(trigger: String, facts: Dictionary = {}, return_screen: String = "", action: String = "", force_replay: bool = false, day: int = 0) -> bool:
+	if _retry_skip_presentation() and trigger in ["management_entered","placement_confirmed","precombat_confirmed","combat_started"] and not force_replay: return false
 	if _update4_council_mode_active(): return false
 	if not story_feature_enabled or story_director.is_active():
 		return false
@@ -9348,6 +9349,7 @@ func _apply_campaign_result_flags(win: bool) -> void:
 		campaign_final_preparation_confirmed = true
 	if _is_regular_campaign_final_battle():
 		campaign_completed = true
+		_record_difficulty_clear_seal()
 		campaign_final_battle_outcome = "victory"
 		update3_profile = CastleHeartServiceScript.record_campaign_clear(update3_profile, update3_active_run)
 		update3_profile = FrontCampaignServiceScript.record_front_clear(update3_profile, update3_active_run, DataRegistry.update3_fronts)
@@ -9399,6 +9401,7 @@ func _apply_update4_campaign_result_flags(win: bool) -> void:
 	if not _is_regular_campaign_final_battle():
 		return
 	campaign_completed = true
+	_record_difficulty_clear_seal()
 	campaign_final_battle_outcome = "victory"
 	_finalize_update4_council_ending()
 
@@ -9588,6 +9591,8 @@ func _settle_update4_region_chapter(slot: int) -> void:
 	_log("지역 헌장 정산 · %s · %s" % [str(DataRegistry.update4_regions.get(region_id, {}).get("display_name", region_id)), "의회 인장 획득" if bool(result.get("charter_completed", false)) else "헌장 미달 · 대체 인장 획득"])
 
 func _enter_campaign_management_day(show_intro: bool = true) -> void:
+	if _retry_skip_presentation():
+		story_director.cancel_active_scene(); onboarding_dialogue_queue.clear()
 	_sync_update4_council_day_state()
 	if _update4_council_mode_active():
 		update4_active_run = OutpostEncounterServiceScript.apply_day_start_recovery(update4_active_run, GameState.day)
@@ -9608,6 +9613,7 @@ func _enter_campaign_management_day(show_intro: bool = true) -> void:
 		_apply_campaign_day_entry(GameState.day)
 	preload("res://scripts/map_builder/ApprovedGradeProgression.gd").sync_campaign_day(self)
 	_set_screen(Constants.SCREEN_MANAGEMENT)
+	if _retry_skip_presentation(): return
 	var dialogue_started := false
 	if _campaign_final_declaration_required():
 		if _campaign_final_declaration_pending():
@@ -10141,6 +10147,7 @@ func _show_campaign_ending() -> void:
 	_set_screen(Constants.SCREEN_ENDING)
 
 func _build_campaign_ending_ui() -> void:
+	call_deferred("_show_difficulty_seal")
 	var info := _campaign_day_info(REGULAR_CAMPAIGN_FINAL_DAY)
 	var ending := _campaign_ending_data()
 	var screen := _onboarding_screen_panel(Color("#050407ff"))
@@ -10402,6 +10409,7 @@ func _update3_save_catalogs() -> Dictionary:
 	}
 
 func _prepare_finale_retry() -> void:
+	GameState.begin_retry()
 	_clear_story_battle_scope()
 	GameState.victory = false
 	GameState.defeat = false
@@ -11740,6 +11748,7 @@ func _tutorial_enemy_rect() -> Rect2:
 	return Rect2(20, 710, 360, 288).grow(8)
 
 func _tutorial_allows(action_id: String, payload: Dictionary = {}) -> bool:
+	if _retry_skip_presentation(): return true
 	if not onboarding_enabled or not tutorial_gate_enabled:
 		return true
 	if not tutorial_manager.is_active_for_stage(onboarding_stage_id):
@@ -13747,7 +13756,7 @@ func _apply_battle_shared_exp() -> void:
 		_record_monster_contribution(str(id), "mvp_exp", bonus)
 
 func _activity_exp_breakdown(stats: Dictionary) -> Dictionary:
-	var scales := GameState.Difficulty.scales(GameState.difficulty, GameState.day)
+	var scales := GameState.difficulty_scales()
 	var hp_scale := maxf(0.01, float(scales.get("hp", 1.0)))
 	var attack_scale := maxf(0.01, float(scales.get("attack", 1.0)))
 	return {
@@ -14235,6 +14244,7 @@ func _retry_same_placement_from_result() -> void:
 
 
 func _prepare_regular_defense_retry() -> void:
+	GameState.begin_retry()
 	_clear_story_battle_scope()
 	GameState.victory = false
 	GameState.defeat = false
@@ -17076,3 +17086,41 @@ func _raid_risk_level(mission: Dictionary) -> int:
 
 func _raid_risk_label(mission: Dictionary) -> String:
 	return "%s · 위험 단계 %d" % [str(mission.get("risk","")),_raid_risk_level(mission)]
+
+func _record_difficulty_breach(kind: String, id: String, amount: int = 0) -> void:
+	var report_script=preload("res://scripts/systems/DifficultyBattleReport.gd")
+	var report: Dictionary=get_meta("difficulty_battle_report",report_script.fresh())
+	report_script.record(report,kind,id,amount,combat_time)
+	set_meta("difficulty_battle_report",report)
+
+func _retry_skip_presentation() -> bool:
+	return GameState.Difficulty.feature("retry_assistance") and GameState.retry_count()>0
+
+func _lower_campaign_difficulty(id: String) -> bool:
+	var checkpoint: String=settings_return_screen if current_screen==Constants.SCREEN_SETTINGS else current_screen
+	if checkpoint not in [Constants.SCREEN_MANAGEMENT,Constants.SCREEN_MONSTER,Constants.SCREEN_RESULT]: return false
+	if checkpoint==Constants.SCREEN_RESULT and result_summary.get("win",true): return false
+	var previous: String=GameState.difficulty
+	var history: Array=GameState.difficulty_lowered_history.duplicate(true)
+	if not GameState.lower_difficulty(id): return false
+	var screen: String=current_screen
+	if campaign_save_enabled:
+		current_screen=checkpoint
+		_schedule_campaign_autosave(checkpoint)
+		var ok:=_flush_campaign_autosave()
+		current_screen=screen
+		if not ok:
+			GameState.difficulty=previous; GameState.difficulty_lowered_history=history
+			return false
+	_set_screen(screen,false)
+	return true
+
+func _record_difficulty_clear_seal() -> void:
+	if not campaign_completed or not GameState.Difficulty.feature("clear_seal") or not GameState.hard_clear_eligible(): return
+	var seals: Array=campaign_profile.get("difficulty_seals",[])
+	if not seals.any(func(row): return int(row.get("cycle",0))==campaign_cycle_index):
+		seals.append({"difficulty":"hard","cycle":campaign_cycle_index})
+	campaign_profile["difficulty_seals"]=seals
+
+func _show_difficulty_seal() -> void:
+	preload("res://scripts/ui/DifficultyFeaturesUI.gd").seal(self)

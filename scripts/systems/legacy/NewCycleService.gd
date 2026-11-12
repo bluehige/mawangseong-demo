@@ -38,6 +38,7 @@ static func default_profile() -> Dictionary:
 		"profile_version": 2,
 		"profile_id": "profile_default",
 		"completed_cycles": 0,
+		"difficulty_seals": [],
 		"ending_archive": {},
 		"unlocked_memory_ids": [],
 		"seen_event_ids": [],

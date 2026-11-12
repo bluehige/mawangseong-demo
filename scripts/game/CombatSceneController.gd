@@ -414,7 +414,7 @@ func build_precombat_snapshot(allow_seed_initialization: bool = true) -> Diction
 	var defense_modifiers := _precombat_defense_modifiers(allow_seed_initialization)
 	var preview_wave_manager = WaveManagerScript.new()
 	var wave_catalog: Dictionary = root._active_wave_catalog(GameState.day) if root.has_method("_active_wave_catalog") else DataRegistry.waves
-	preview_wave_manager.setup(GameState.day, wave_catalog, defense_modifiers, GameState.Difficulty.scales(GameState.difficulty, GameState.day))
+	preview_wave_manager.setup(GameState.day, wave_catalog, defense_modifiers, GameState.difficulty_scales())
 	var battle_plan: Dictionary = (
 		root._v122_current_battle_plan()
 		if root.has_method("_v122_current_battle_plan")
@@ -546,6 +546,7 @@ func start_combat(precombat_snapshot: Dictionary = {}) -> void:
 
 
 func prepare_battle_systems(precombat_snapshot: Dictionary = {}) -> void:
+	root.set_meta("difficulty_battle_report",preload("res://scripts/systems/DifficultyBattleReport.gd").fresh())
 	# Ordered campaign preparation shared by the legacy and Approved maps.
 	active_flame_zones.clear()
 	combat_overlay_redraw_accumulator = 0.0
@@ -667,7 +668,7 @@ func prepare_battle_systems(precombat_snapshot: Dictionary = {}) -> void:
 		roman_mercenary_call_max = mini(roman_mercenary_call_max, int(phase20_modifier.get("roman_mercenary_call_max", roman_mercenary_call_max)))
 	if precombat_snapshot.is_empty():
 		var wave_catalog: Dictionary = root._active_wave_catalog(GameState.day) if root.has_method("_active_wave_catalog") else DataRegistry.waves
-		root.wave_manager.setup(GameState.day, wave_catalog, defense_modifiers, GameState.Difficulty.scales(GameState.difficulty, GameState.day))
+		root.wave_manager.setup(GameState.day, wave_catalog, defense_modifiers, GameState.difficulty_scales())
 	else:
 		root.wave_manager.setup_from_schedule(precombat_snapshot.get("schedule", []))
 	var experience_waves: Dictionary = root._active_wave_catalog(GameState.day)
@@ -1774,6 +1775,7 @@ func spawn_enemy(enemy_id: String, wave_entry: Dictionary = {}) -> void:
 	)
 	var spawn_room_id := _v122_valid_spawn_room(str(spawn_contract.get("spawn_room_id", "")))
 	var unit = root._create_unit(enemy_id, stats, Constants.FACTION_ENEMY, spawn_room_id)
+	unit.set_meta("difficulty_elite",bool(wave_entry.get("difficulty_elite",false)))
 	_v122_apply_unit_spawn_contract(unit, spawn_contract)
 	if enemy_id == "official_hero_leon" and leon_stance_id != "":
 		unit.set_meta("leon_stance_id", leon_stance_id)
@@ -4919,7 +4921,7 @@ func _update_engineer_path(unit: Node) -> bool:
 		root.engineer_completed_units[instance_id] = true
 		root.engineer_target_rooms.erase(instance_id)
 		root.engineers_reached_facility_this_battle += 1
-		root._disable_facility_room(target_room, ENGINEER_DISABLE_SECONDS)
+		root._disable_facility_room(target_room, ENGINEER_DISABLE_SECONDS*GameState.Difficulty.combat_multiplier(GameState.difficulty,"engineer_disable","duration_multiplier"))
 		_roman_support_facility_completed(unit)
 		unit.role = "throne"
 		unit.goal_room = _core_room()
@@ -5193,6 +5195,7 @@ func update_room_effects(delta: float) -> void:
 				var throne_damage: int = maxi(8, int(enemy.atk))
 				if active_defender_count == 0:
 					throne_damage = int(round(float(throne_damage) * UNOPPOSED_THRONE_DAMAGE_MULTIPLIER))
+				root._record_difficulty_breach("throne",str(enemy.unit_id),mini(GameState.demon_lord_hp,throne_damage))
 				GameState.damage_throne(throne_damage)
 				_v122_record_event("throne_damage", {"amount": throne_damage, "enemy_id": str(enemy.unit_id)})
 				if root.has_method("_record_update3_throne_damage"):
@@ -5215,7 +5218,7 @@ func update_room_effects(delta: float) -> void:
 			var timer = float(root.thief_steal_timers.get(enemy, 0.0)) + gold_delta
 			root.thief_steal_timers[enemy] = timer
 			if timer >= 5.0:
-				var stolen_gold = min(100, GameState.gold)
+				var stolen_gold = mini(roundi(100*GameState.Difficulty.combat_multiplier(GameState.difficulty,"thief_theft","multiplier")), GameState.gold)
 				GameState.gold = max(0, GameState.gold - stolen_gold)
 				SignalBus.resources_changed.emit()
 				root.thief_steal_timers[enemy] = -999.0
@@ -5237,6 +5240,7 @@ func update_room_effects(delta: float) -> void:
 			enemy.hp = 0
 			enemy.down = true
 			enemy.escaped = true
+			root._record_difficulty_breach("escaped",str(enemy.unit_id))
 			enemy.visible = false
 			root.thieves_escaped_this_battle += 1
 			root._log("도둑이 %s로 도주했습니다." % _room_name(_v122_unit_exit_room(enemy)))
@@ -6030,6 +6034,7 @@ func _watch_post_pressure_rooms() -> Array:
 	return []
 
 func on_unit_downed(unit: Node) -> void:
+	if unit.faction==Constants.FACTION_MONSTER: root._record_difficulty_breach("down",str(unit.unit_id))
 	if unit.faction == "enemy" and (bool(DataRegistry.enemies.get(unit.unit_id,{}).get("boss",false)) or "selen" in str(unit.unit_id) or "roman" in str(unit.unit_id)):
 		AchievementService.record("boss_defeated",{"boss":"roman" if "roman" in str(unit.unit_id) else str(unit.unit_id),"direct_control":false})
 	if unit.faction == Constants.FACTION_ENEMY:
@@ -6198,6 +6203,7 @@ func finish_combat(win: bool, reason: String) -> void:
 		"food_ledger": food_ledger.duplicate(true),
 		"resource_balance": _result_resource_balance(resources_before_settlement),
 		"v122_ledger": v122_ledger_summary,
+		"difficulty_report": preload("res://scripts/systems/DifficultyBattleReport.gd").summary(root.get_meta("difficulty_battle_report",{})),
 		"metrics": {
 			"combat_time": root.combat_time,
 			"alive_monsters": alive_monsters,

@@ -43,6 +43,18 @@ func setup(day: int, waves: Dictionary, defense_modifiers: Dictionary = {}, diff
 			schedule.append(scheduled_entry)
 	if difficulty_scales.get("count_mode", "legacy_entry") == "wave_total":
 		_reduce_total_count(float(difficulty_scales.get("count", 1.0)), difficulty_scales.get("protected_enemy_ids", []))
+	var elite: Dictionary=difficulty_scales.get("extra_elite",{})
+	var first_day:=int(elite.get("from_day",6))
+	if elite.get("enabled",false) and day>=first_day and (day-first_day)%maxi(1,int(elite.get("day_interval",3)))==0:
+		for entry in schedule.duplicate(true):
+			var id:=str(entry.get("enemy_id",""))
+			if id in difficulty_scales.get("protected_enemy_ids",[]) or bool(DataRegistry.enemies.get(id,{}).get("boss",false)) or id in ["thief","engineer"]: continue
+			for i in range(maxi(0,int(elite.get("count",1)))):
+				var extra:=entry_for_difficulty(entry,{"hp":float(elite.get("hp_multiplier",1.25)),"attack":float(elite.get("attack_multiplier",1.15))})
+				extra["difficulty_elite"]=true
+				extra["time"]=float(entry.time)+float(elite.get("spawn_delay",2))+i
+				schedule.append(extra)
+			break
 	total_to_spawn = schedule.size()
 	schedule.sort_custom(func(a, b): return float(a["time"]) < float(b["time"]))
 

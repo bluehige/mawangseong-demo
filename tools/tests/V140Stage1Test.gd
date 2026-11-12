@@ -32,8 +32,8 @@ func check_difficulty() -> void:
 	for id in Difficulty.IDS:
 		var rules := Difficulty.rules(id)
 		expect(rules.defeat.unlimited_retries and not rules.defeat.penalty,"no retry limit or penalty "+id)
-		expect(not rules.defeat.retry_weakening.enabled,"retry weakening off "+id)
-		for rule in rules.combat.values(): expect(not rule.enabled,"new combat rule stays off "+id)
+		expect(bool(rules.defeat.retry_weakening.enabled)==(id=="easy"),"stage5 retry weakening only easy "+id)
+		for rule in rules.combat.values(): expect(bool(rule.enabled)==(id=="hard"),"stage5 combat axes only hard "+id)
 	var original := Difficulty.catalog.duplicate(true)
 	for id in Difficulty.IDS:
 		var old := {"scales":original.levels[id].scales.duplicate(true)}

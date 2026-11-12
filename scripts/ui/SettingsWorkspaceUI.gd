@@ -13,6 +13,8 @@ func build_settings() -> void:
 		difficulty_id = str(root.settings_profile_envelope.get("active_run", {}).get("legacy_payload", root.settings_profile_envelope.get("payload", {})).get("game_state", {}).get("difficulty", "normal"))
 	var difficulty_label := kit_copy(shell,GameState.Difficulty.current(difficulty_id,LanguageSettings.locale),Rect2(44,28,400,48),24,MUTED,"SettingsDifficultyLabel")
 	difficulty_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	if root.settings_return_screen in ["management","result","monster"]:
+		preload("res://scripts/ui/DifficultyFeaturesUI.gd").lower_buttons(root,shell,Vector2(44,76))
 	var navigation := Control.new()
 	navigation.position = Vector2(28,138); navigation.size = Vector2(1576,120)
 	shell.add_child(navigation)

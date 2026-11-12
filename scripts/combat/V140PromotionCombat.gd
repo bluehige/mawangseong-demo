@@ -209,7 +209,7 @@ func cast(unit: Node, id: String, _automatic: bool) -> Dictionary:
 		return success(null,[],12)
 	if id=="tongue_snag" and form=="pond_king":
 		var victims: Array=enemies(unit,battle.monster_skills.v(unit,id,"range",3*CELL)/CELL).filter(func(u): var tags: Dictionary=u.get_cell_tags(); return tags.get("bridge",false) or tags.get("water_adjacent",false))
-		victims.sort_custom(func(a,b): return bool(DataRegistry.enemy(a.unit_id).get("elite",false)) and not bool(DataRegistry.enemy(b.unit_id).get("elite",false)))
+		victims.sort_custom(func(a,b): return (bool(a.get_meta("difficulty_elite",false)) or bool(DataRegistry.enemy(a.unit_id).get("elite",false))) and not (bool(b.get_meta("difficulty_elite",false)) or bool(DataRegistry.enemy(b.unit_id).get("elite",false))))
 		if victims.is_empty(): return {"ok":false}
 		var victim: Node=victims[0]
 		if battle.monster_skills.is_boss(victim):

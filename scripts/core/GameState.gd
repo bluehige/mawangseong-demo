@@ -7,6 +7,7 @@ const BASE_DEMON_LORD_MAX_HP := 1500
 const Difficulty = preload("res://scripts/systems/Difficulty.gd")
 var difficulty: String = "normal"
 var difficulty_lowered_history: Array = []
+var difficulty_retry_state: Dictionary = {}
 
 var day: int = 1
 var max_day: int = TUTORIAL_FINAL_DAY
@@ -35,6 +36,7 @@ var onboarding_complete: bool = false
 func reset() -> void:
 	difficulty = "normal"
 	difficulty_lowered_history = []
+	difficulty_retry_state = {}
 	day = 1
 	max_day = TUTORIAL_FINAL_DAY
 	gold = 1245
@@ -59,6 +61,7 @@ func campaign_snapshot() -> Dictionary:
 	return {
 		"difficulty": difficulty,
 		"difficulty_lowered_history": difficulty_lowered_history.duplicate(true),
+		"difficulty_retry_state": difficulty_retry_state.duplicate(true),
 		"day": day,
 		"gold": gold,
 		"mana": mana,
@@ -79,7 +82,7 @@ func campaign_snapshot() -> Dictionary:
 	}
 
 func restore_campaign_snapshot(snapshot: Dictionary) -> bool:
-	if not Difficulty.valid(snapshot.get("difficulty", "normal")) or not Difficulty.valid_history(snapshot.get("difficulty_lowered_history", [])):
+	if not Difficulty.valid(snapshot.get("difficulty", "normal")) or not Difficulty.valid_history(snapshot.get("difficulty_lowered_history", [])) or not Difficulty.valid_retry_state(snapshot.get("difficulty_retry_state",{})):
 		return false
 	var numeric_keys := [
 		"day",
@@ -116,6 +119,8 @@ func restore_campaign_snapshot(snapshot: Dictionary) -> bool:
 	if snapshot.get("victory") and snapshot.get("defeat"):
 		return false
 	difficulty_lowered_history = snapshot.get("difficulty_lowered_history", []).duplicate(true)
+	var retry = snapshot.get("difficulty_retry_state",{})
+	difficulty_retry_state={"day":clampi(int(retry.get("day",0)),0,30),"count":maxi(0,int(retry.get("count",0)))} if not retry.is_empty() else {}
 	difficulty = str(snapshot.get("difficulty", "normal"))
 	day = restored_day
 	max_day = TUTORIAL_FINAL_DAY
@@ -198,6 +203,25 @@ func start_difficulty(id: String) -> void:
 		set(key, Difficulty.amount(int(get(key)), id, "starting_resources"))
 	food = mini(food, Food.capacity(day))
 	SignalBus.resources_changed.emit()
+
+func lower_difficulty(id: String) -> bool:
+	if id not in Difficulty.lower_choices(difficulty): return false
+	difficulty_lowered_history.append({"from":difficulty,"to":id,"day":day})
+	difficulty=id
+	SignalBus.resources_changed.emit()
+	return true
+
+func retry_count() -> int:
+	return int(difficulty_retry_state.get("count",0)) if int(difficulty_retry_state.get("day",0))==day else 0
+
+func begin_retry() -> void:
+	difficulty_retry_state={"day":day,"count":retry_count()+1}
+
+func difficulty_scales() -> Dictionary:
+	return Difficulty.scales(difficulty,day,retry_count())
+
+func hard_clear_eligible() -> bool:
+	return difficulty=="hard" and difficulty_lowered_history.is_empty()
 
 func effective_food_income(for_day: int) -> int:
 	var bonus := maxi(0, food_income - Food.income(day))

@@ -255,6 +255,9 @@ func build_chrome() -> void:
 	var hud := panel_image(chrome,local_ui("hud"))
 	var day_label := label_at(hud,LanguageSettings.text("map.day_d_grade_s") % [placement.day,placement.get("grade","E")],Vector2(18,21),18)
 	day_label.name = "GradeDayLabel"
+	if GameState.Difficulty.feature("comparison"):
+		var difficulty_badge:=label_at(chrome,GameState.Difficulty.current(GameState.difficulty,LanguageSettings.locale),Vector2(24,210),20,true)
+		difficulty_badge.name="DifficultyBadge"
 	wallet = resource_line(hud,placement.resources,Vector2(175,21),98,false)
 	phase_steps.clear()
 	var tabs := panel_image(chrome,local_ui("tabs")); tabs.name = "PhasePanel"; phase_panel = tabs
@@ -1202,8 +1205,8 @@ func start_battle() -> bool:
 	var species: Array = []
 	for id in monster_ui.assignments: species.append(monster_ui.members[id].species_id)
 	Grade.stash(root,placement,monster_ui.assignments)
-	if bool(ProjectSettings.get_setting("debug/start_flow14",false)) and root.start_flow.before_battle(self): return false
-	if not monster_ui.unlock_all and root.v130r_story.first_battle(root,species): return false
+	if bool(ProjectSettings.get_setting("debug/start_flow14",false)) and not root._retry_skip_presentation() and root.start_flow.before_battle(self): return false
+	if not monster_ui.unlock_all and not root._retry_skip_presentation() and root.v130r_story.first_battle(root,species): return false
 	if not root._begin_update4_council_combat(): return false
 	root._ensure_story_battle_scope()
 	root._apply_campaign_combat_entry(GameState.day)
@@ -1277,6 +1280,7 @@ func request_join(id: String) -> void:
 		status_text.text = LanguageSettings.text("map.recruitment_requirement")+recruits.condition(species)
 
 func check_recruits() -> void:
+	if root._retry_skip_presentation(): return
 	if root.current_screen!="management" or root.story_director.is_active() or not root.onboarding_dialogue_queue.is_empty(): return
 	if bool(ProjectSettings.get_setting("debug/start_flow14",false)) and root.start_flow.fresh and not root.start_flow.intro_complete: return
 	if not is_instance_valid(monster_ui) or monster_ui.unlock_all or battle!=null: return

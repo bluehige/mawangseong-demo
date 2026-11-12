@@ -153,7 +153,7 @@ func check_facility_battle() -> void:
 	var watch:=Facilities.Effects.effects(view.placement,Facilities.building(view.placement,"watchtower"))
 	expect(is_equal_approx(view.battle._facility_attack_multiplier(actor,enemy),1.0+watch.damage_bonus),"watch actually exposes enemies to allied damage")
 	view.battle.update_room_effects(.1)
-	expect(enemy.slow_timer>0 and is_equal_approx(enemy.slow_factor,1.0-watch.slow_fraction),"watch actually slows enemies")
+	expect(enemy.slow_timer<=0 and is_equal_approx(enemy.effective_move_speed(),enemy.move_speed*(1.0-watch.slow_fraction)),"watch aura actually slows without extending timed status")
 	actor.hp=actor.max_hp
 	actor.position=view.battle.map.world(view.placement.defense_points.ward_core[0])
 	var local: float=view.battle.ward_multiplier(actor)

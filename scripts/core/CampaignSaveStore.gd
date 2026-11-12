@@ -304,7 +304,7 @@ static func validate_payload(payload: Dictionary, summary: Dictionary) -> String
 		return story_validation_error
 
 	var game_state: Dictionary = payload.get("game_state", {})
-	if not preload("res://scripts/systems/Difficulty.gd").valid(game_state.get("difficulty", "normal")) or not preload("res://scripts/systems/Difficulty.gd").valid_history(game_state.get("difficulty_lowered_history", [])):
+	if not preload("res://scripts/systems/Difficulty.gd").valid(game_state.get("difficulty", "normal")) or not preload("res://scripts/systems/Difficulty.gd").valid_history(game_state.get("difficulty_lowered_history", [])) or not preload("res://scripts/systems/Difficulty.gd").valid_retry_state(game_state.get("difficulty_retry_state",{})):
 		return "Invalid campaign difficulty"
 	for required_key in REQUIRED_GAME_STATE_KEYS:
 		if not game_state.has(required_key):

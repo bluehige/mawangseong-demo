@@ -35,7 +35,7 @@ func campaign() -> void:
 	expect(FileAccess.file_exists(path),"0182 recorded normal baseline entries exist")
 	if not FileAccess.file_exists(path): return
 	var baseline: Array=JSON.parse_string(FileAccess.get_file_as_string(path))
-	for day in [12,16,20]:
+	for day in trial_days():
 		var reference: Dictionary=baseline.filter(func(row): return int(row.day)==day)[0]
 		current_reference=reference
 		game._onboarding_start_new_game("normal")
@@ -88,3 +88,5 @@ func write_json(id: String,data) -> void:
 	DirAccess.make_dir_recursive_absolute(folder)
 	var file:=FileAccess.open(folder+id+".json",FileAccess.WRITE)
 	file.store_string(JSON.stringify(data,"\t")); file.close()
+
+func trial_days() -> Array: return [12,16,20]

@@ -327,7 +327,7 @@ func basic_damage(unit: Node,victim: Node,amount: int) -> int:
 
 func mark_rank(unit: Node) -> int:
 	if battle.monster_skills.is_boss(unit): return 0
-	return 1 if bool(DataRegistry.enemy(unit.unit_id).get("elite",false)) else 2
+	return 1 if (bool(unit.get_meta("difficulty_elite",false)) or bool(DataRegistry.enemy(unit.unit_id).get("elite",false))) else 2
 
 func sniper_target(unit: Node) -> Node:
 	if not sniper_marks.has(unit.get_instance_id()): return null
