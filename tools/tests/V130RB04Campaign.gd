@@ -335,11 +335,17 @@ func campaign() -> void:
 		# Preserve first-attempt curves separately from a normal player retry.
 		if not result.get("win",false):
 			if retries==0: return
-			game._edit_placement_from_result(); await drain(); await frames(3)
-			var retry_result := await battle_day()
-			result["retry"]=retry_result
-			write_json("days",rows)
-			print("B04_RETRY ",run_seed," D",day," win=",retry_result.get("win",false)," HP=",retry_result.get("hp",-1))
+			var retry_result: Dictionary={}
+			for attempt in range(retries):
+				game._edit_placement_from_result(); await drain(); await frames(3)
+				retry_result=await battle_day()
+				if attempt==0: result["retry"]=retry_result
+				else:
+					if not result.has("extra_retries"): result["extra_retries"]=[]
+					result.extra_retries.append(retry_result)
+				write_json("days",rows)
+				print("B04_RETRY ",run_seed," D",day," attempt=",attempt+1," win=",retry_result.get("win",false)," HP=",retry_result.get("hp",-1))
+				if retry_result.get("win",false) or retry_result.has("error"): break
 			if not retry_result.get("win",false): return
 		if game._result_growth_choice_required():
 			for growth in game.last_growth_summary:

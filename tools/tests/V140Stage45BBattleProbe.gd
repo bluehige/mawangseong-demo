@@ -31,7 +31,7 @@ func configure_trial_battle(b: RefCounted) -> void:
 	seed(run_seed+GameState.day*1000)
 
 func campaign() -> void:
-	var path: String="res://tmp/v140_baseline/normal_%d/days.json"%run_seed
+	var path: String=trial_reference_path()
 	expect(FileAccess.file_exists(path),"0182 recorded normal baseline entries exist")
 	if not FileAccess.file_exists(path): return
 	var baseline: Array=JSON.parse_string(FileAccess.get_file_as_string(path))
@@ -52,7 +52,7 @@ func campaign() -> void:
 		game.monster_roster=reference.entry.roster.duplicate(true); game._normalize_monster_roster_legacy_fields()
 		var added: Dictionary={}
 		var forms: Array=["rat_union_cheese_knights","glue_snail_castle_snail","river_frog_pond_king","crumpled_map_labyrinth_blueprint","under_bed_shadow_nightmare_captain"]
-		var count: int={12:1,16:3,20:5}[day]
+		var count: int={12:1,16:3,20:5}.get(day,0)
 		if promotion_mode=="on":
 			for form in forms.slice(0,count):
 				var rule: Dictionary=DataRegistry.evolution_rule(form)
@@ -90,3 +90,6 @@ func write_json(id: String,data) -> void:
 	file.store_string(JSON.stringify(data,"\t")); file.close()
 
 func trial_days() -> Array: return [12,16,20]
+
+func trial_reference_path() -> String:
+	return "res://tmp/v140_baseline/normal_%d/days.json"%run_seed

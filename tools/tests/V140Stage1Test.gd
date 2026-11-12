@@ -26,9 +26,12 @@ func run() -> void:
 	get_tree().quit(0 if failures.is_empty() else 1)
 
 func check_difficulty() -> void:
-	for row in [[1,1.25,1.2], [10,1.25,1.2], [11,1.3,1.25], [21,1.3,1.25], [22,1.12,1.1], [30,1.12,1.1]]:
+	for row in [[1,1.2,2.1], [3,1.2,2.1], [4,1.0,1.5], [10,1.0,1.5], [11,1.1,1.7], [21,1.1,1.7], [22,1.1,1.5], [27,1.1,1.5], [28,.95,1.2], [30,.95,1.2]]:
 		var scales := Difficulty.scales("hard", row[0])
 		expect(is_equal_approx(scales.hp,row[1]) and is_equal_approx(scales.attack,row[2]),"hard date boundary "+str(row[0]))
+	for row in [[1,1.0,1.35], [10,1.0,1.35], [11,.8,1.5], [27,.8,1.5], [28,.85,1.15], [30,.85,1.15]]:
+		var scales := Difficulty.scales("normal",row[0])
+		expect(is_equal_approx(scales.hp,row[1]) and is_equal_approx(scales.attack,row[2]),"normal tuned date boundary "+str(row[0]))
 	for id in Difficulty.IDS:
 		var rules := Difficulty.rules(id)
 		expect(rules.defeat.unlimited_retries and not rules.defeat.penalty,"no retry limit or penalty "+id)
@@ -63,11 +66,14 @@ func check_waves_and_experience() -> void:
 	for day in range(1,31):
 		GameState.day=day
 		var catalog: Dictionary=game._active_wave_catalog(day)
-		var normal := Waves.new(); var easy := Waves.new(); var old = legacy_script.new()
+		var normal := Waves.new(); var easy := Waves.new(); var neutral := Waves.new(); var old = legacy_script.new()
 		normal.setup(day,catalog,{},Difficulty.scales("normal",day))
 		easy.setup(day,catalog,{},Difficulty.scales("easy",day))
+		neutral.setup(day,catalog,{}, {})
 		old.setup(day,catalog)
-		expect(normal.schedule==old.schedule,"normal exact legacy schedule DAY%d"%day)
+		expect(neutral.schedule==old.schedule,"neutral exact legacy schedule DAY%d"%day)
+		var timeline=func(entry): return [entry.enemy_id,entry.time]
+		expect(normal.schedule.map(timeline)==old.schedule.map(timeline),"normal tuning retains legacy composition and timing DAY%d"%day)
 		expect(easy.schedule.size()==(maxi(1,roundi(normal.schedule.size()*.85)) if not normal.schedule.is_empty() else 0),"easy total count DAY%d"%day)
 		for protected_id in Difficulty.catalog.count_protected_enemy_ids:
 			var before_count := normal.schedule.filter(func(entry): return entry.enemy_id==protected_id).size()
