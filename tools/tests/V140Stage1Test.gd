@@ -26,12 +26,14 @@ func run() -> void:
 	get_tree().quit(0 if failures.is_empty() else 1)
 
 func check_difficulty() -> void:
-	for row in [[1,1.2,2.1], [3,1.2,2.1], [4,1.0,1.6], [10,1.0,1.6], [11,.85,1.8], [21,.85,1.8], [22,.85,1.8], [27,.85,1.8], [28,.8,1.5], [30,.8,1.5]]:
+	for row in [[1, 1.2, 2.1], [3, 1.2, 2.1], [4, 1, 1.9], [6, 1, 1.9], [7, 0.9, 1.75], [8, 1, 1.6], [9, 1, 1.9], [10, 1, 1.6], [11, 0.85, 1.8], [12, 0.85, 1.8], [13, 0.95, 2.2], [18, 0.95, 2.2], [19, 0.85, 2], [20, 0.85, 1.8], [21, 0.95, 2.2], [22, 0.85, 1.8], [27, 0.85, 1.8], [28, 0.8, 1.5], [30, 0.8, 1.5]]:
 		var scales := Difficulty.scales("hard", row[0])
 		expect(is_equal_approx(scales.hp,row[1]) and is_equal_approx(scales.attack,row[2]),"hard date boundary "+str(row[0]))
-	for row in [[1,1.0,1.65], [10,1.0,1.65], [11,.75,1.9], [12,.70,1.9], [13,.75,1.9], [27,.75,1.9], [28,.75,1.3], [30,.75,1.3]]:
+	for row in [[1, 1, 1.8], [4, 1, 1.8], [5, 0.45, 1.8], [7, 0.45, 1.8], [8, 0.4, 2.6], [9, 0.45, 1.8], [10, 0.45, 2.3], [11, 0.3375, 1.9], [12, 0.3375, 1.9], [15, 0.3375, 1.9], [20, 0.3375, 1.9], [27, 0.3375, 1.9], [28, 0.3375, 1.3], [30, 0.3375, 1.3]]:
 		var scales := Difficulty.scales("normal",row[0])
 		expect(is_equal_approx(scales.hp,row[1]) and is_equal_approx(scales.attack,row[2]),"normal tuned date boundary "+str(row[0]))
+	for row in [[7,1.0],[8,.75],[9,1.0],[14,1.0],[15,.75],[16,1.0],[19,1.0],[20,.75],[21,1.0],[29,1.0],[30,.75]]:
+		expect(is_equal_approx(float(Difficulty.scales("normal",row[0]).get("timeline",1.0)),float(row[1])),"normal pacing boundary "+str(row[0]))
 	for id in Difficulty.IDS:
 		var rules := Difficulty.rules(id)
 		expect(rules.defeat.unlimited_retries and not rules.defeat.penalty,"no retry limit or penalty "+id)
@@ -77,7 +79,9 @@ func check_waves_and_experience() -> void:
 		old.setup(day,catalog)
 		expect(neutral.schedule==old.schedule,"neutral exact legacy schedule DAY%d"%day)
 		var timeline=func(entry): return [entry.enemy_id,entry.time]
-		expect(normal.schedule.map(timeline)==old.schedule.map(timeline),"normal tuning retains legacy composition and timing DAY%d"%day)
+		var normal_clock: float=float(Difficulty.scales("normal",day).get("timeline",1.0))
+		var expected_timeline=old.schedule.map(func(entry): return [entry.enemy_id,entry.time*normal_clock])
+		expect(normal.schedule.map(timeline)==expected_timeline,"normal composition and data-driven timing DAY%d"%day)
 		expect(easy.schedule.size()==(maxi(1,roundi(normal.schedule.size()*.85)) if not normal.schedule.is_empty() else 0),"easy total count DAY%d"%day)
 		for protected_id in Difficulty.catalog.count_protected_enemy_ids:
 			var before_count := normal.schedule.filter(func(entry): return entry.enemy_id==protected_id).size()
