@@ -14,7 +14,7 @@ import psutil
 sys.dont_write_bytecode = True
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "tmp/v140_stage1"
+OUT = ROOT / os.environ.get("MAWANG_QA_OUTPUT", "tmp/v140_stage1")
 
 
 def engines():

@@ -6,6 +6,12 @@ func run() -> void:
 	for flag in ["1","2","5","6","7","10"]: ProjectSettings.set_setting("debug/approved_map_step"+flag,true)
 	ProjectSettings.set_setting("debug/start_flow14",true)
 	await spawn(); game.set_process(false); game.set_physics_process(false)
+	await check_seal_fresh_screens()
+	if "seal_only=true" in OS.get_cmdline_user_args():
+		await release()
+		print("V140_SEAL checks=",checks," failures=",failures)
+		get_tree().quit(0 if failures.is_empty() else 1)
+		return
 	check_difficulty_axes()
 	await check_comparison_ui()
 	await check_defeat_ui_fit()
@@ -23,6 +29,55 @@ func run() -> void:
 	write_json("res://tmp/v140_stage5a/checks.json",{"checks":checks,"failures":failures})
 	print("V140_STAGE5A checks=",checks," failures=",failures)
 	get_tree().quit(0 if failures.is_empty() else 1)
+
+func check_seal_fresh_screens() -> void:
+	# Independent persisted fixture: no dependence on lowering/roundtrip test order.
+	quiet_new_game(); GameState.day=6; GameState.player_name="SealRegression"; GameState.onboarding_complete=true
+	game.campaign_profile.difficulty_seals=[{"difficulty":"hard","cycle":1}]
+	game.start_flow.intro_complete=true; game.start_flow.fresh=false
+	use_paths("user://seal_regression/")
+	game._set_screen("management",false); game._schedule_campaign_autosave("management")
+	expect(game._flush_campaign_autosave(),"seal fixture saved through actual campaign writer")
+	game.campaign_save_enabled=false
+	await release(); await spawn(); use_paths("user://seal_regression/")
+	game.campaign_profile.difficulty_seals=[]
+	for size in [Vector2i(1280,720),Vector2i(1920,1080)]:
+		get_window().size=size
+		for rebuild in range(2):
+			game._set_screen("title",false); await settle(4)
+			check_visible_seal("fresh title "+str(size)+str(rebuild),true)
+		game.campaign_profile.difficulty_seals=[{"difficulty":"hard","cycle":1}]
+		game._set_screen("ending",false); await settle(4)
+		check_visible_seal("actual ending "+str(size),false)
+	Difficulty.catalog.features.clear_seal=false
+	game._set_screen("title",false); await settle(3)
+	expect(game.ui_layer.find_child("DifficultyClearSeal",true,false)==null,"actual title respects disabled seal")
+	Difficulty.catalog.features.clear_seal=true
+	await release(); await spawn(); use_paths("user://seal_missing_legacy/")
+	game.campaign_profile.difficulty_seals=[]
+	game.campaign_save_v5_envelope={"profile":{}}
+	game._set_screen("title",false); await settle(3)
+	expect(game.ui_layer.find_child("DifficultyClearSeal",true,false)==null,"actual old profile without seal builds title")
+	game.campaign_save_enabled=false
+	game.set_process(false); game.set_physics_process(false)
+
+func check_visible_seal(context: String, title: bool) -> void:
+	var badges: Array=game.ui_layer.find_children("DifficultyClearSeal","Label",true,false)
+	expect(badges.size()==1,"one seal after screen rebuild "+context)
+	if badges.size()!=1: return
+	var badge: Label=badges[0]
+	expect(badge.get_parent()==game.ui_layer and badge.is_visible_in_tree(),"CanvasLayer seal visible "+context)
+	expect(badge.text==preload("res://scripts/ui/DifficultyFeaturesUI.gd").caption("hard_seal"),"localized seal "+context)
+	expect(badge.get_viewport_rect().encloses(badge.get_global_rect()),"seal inside logical viewport "+context)
+	expect(badge.get_minimum_size().y<=badge.size.y+1,"seal text fits "+context)
+	var art: Control=game.ui_layer.find_child("TitleBackgroundIllustration",true,false) if title else null
+	if title:
+		expect(art!=null and game.ui_layer.find_child("TitleLogo",true,false)!=null,"actual title background and logo exist "+context)
+	# Artwork shares this workspace. Menu/confirmation overlays remain above it.
+	var workspace: Control=game.ui_layer.find_child("TitleWorkspace" if title else "CampaignEndingWorkspace",true,false)
+	expect(workspace!=null,"actual artwork workspace exists "+context)
+	if workspace!=null:
+		expect(badge.z_index>workspace.z_index or (badge.z_index==workspace.z_index and badge.get_index()>workspace.get_index()),"seal draws above background/logo workspace "+context)
 
 func check_difficulty_axes() -> void:
 	var waves: Dictionary={}
@@ -147,7 +202,8 @@ func check_new_save_roundtrip() -> void:
 
 func check_gui_profile_copies() -> void:
 	for profile in ["day12_run1","run2_day16"]:
-		var folder: String="res://tmp/v140_stage5a/gui_copies/"+profile+"/"
+		var output:=OS.get_environment("MAWANG_QA_OUTPUT")
+		var folder: String="res://"+(output if output!="" else "tmp/v140_stage5a")+"/gui_copies/"+profile+"/"
 		expect(FileAccess.file_exists(folder+"campaign_save_v6.json"),"0189c copy available "+profile)
 		if not FileAccess.file_exists(folder+"campaign_save_v6.json"): continue
 		use_paths(folder)

@@ -293,6 +293,9 @@ func run() -> void:
 	for path in prior: expect(prior[path]==(FileAccess.get_file_as_bytes(path) if FileAccess.file_exists(path) else PackedByteArray()),"earlier test save preserved "+path)
 	await stop()
 	var result := {"result":"TARGETED_PASS" if failures.is_empty() else "FAIL","checks":checks,"failures":failures,"evidence":evidence}
-	var file := FileAccess.open(OUT+mode+"_result.json",FileAccess.WRITE); file.store_string(JSON.stringify(result,"\t")); file.close()
+	var output:=OS.get_environment("MAWANG_QA_OUTPUT")
+	var folder: String="res://"+output+"/v130r_step4/" if output!="" else OUT
+	DirAccess.make_dir_recursive_absolute(folder)
+	var file := FileAccess.open(folder+mode+"_result.json",FileAccess.WRITE); file.store_string(JSON.stringify(result,"\t")); file.close()
 	print("V130RStep4BattleTest ",mode," ",checks," checks / ",failures.size()," failures")
 	get_tree().quit(0 if failures.is_empty() else 1)

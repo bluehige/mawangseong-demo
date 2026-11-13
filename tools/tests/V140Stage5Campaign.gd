@@ -16,7 +16,8 @@ func choose_pending_traits() -> void:
 	write_json("trait_choices",trait_choices)
 
 func write_json(id: String,data) -> void:
-	var folder: String="res://tmp/v140_stage5/"+label+"/"
+	var output: String=OS.get_environment("MAWANG_QA_OUTPUT")
+	var folder: String="res://"+(output if output!="" else "tmp/v140_stage5")+"/"+label+"/"
 	DirAccess.make_dir_recursive_absolute(folder)
 	var file:=FileAccess.open(folder+id+".json",FileAccess.WRITE)
 	file.store_string(JSON.stringify(data,"\t",false)); file.close()

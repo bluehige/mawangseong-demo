@@ -61,7 +61,8 @@ func check_difficulty() -> void:
 	game._init_roster(); GameState.reset()
 
 func check_waves_and_experience() -> void:
-	var legacy_script = load("res://tmp/v140_stage1/LegacyWaveManager.gd")
+	var legacy_output:=OS.get_environment("MAWANG_QA_OUTPUT")
+	var legacy_script = load("res://"+(legacy_output if legacy_output!="" else "tmp/v140_stage1")+"/LegacyWaveManager.gd")
 	var daily := []
 	var normal_total := 0
 	var easy_count := 0

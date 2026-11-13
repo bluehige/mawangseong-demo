@@ -13,7 +13,7 @@ import psutil
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'tmp/v140_stage5'
+OUT = ROOT / os.environ.get('MAWANG_QA_OUTPUT', 'tmp/v140_stage5')
 
 def engines():
     return [p.info for p in psutil.process_iter(['pid','name','cmdline'])
@@ -31,7 +31,8 @@ def run(scene, label, args):
     env = os.environ.copy()
     profile = folder/'v130r_b04_profile'
     env.update(APPDATA=str(profile/'appdata'), LOCALAPPDATA=str(profile/'localappdata'),
-               MAWANG_DISABLE_STEAM='1', MAWANG_BALANCE_CURRENT='1')
+               MAWANG_DISABLE_STEAM='1', MAWANG_BALANCE_CURRENT='1',
+               MAWANG_QA_OUTPUT=str(OUT.relative_to(ROOT)).replace('\\','/'))
     for key in ['APPDATA','LOCALAPPDATA']: Path(env[key]).mkdir(parents=True,exist_ok=True)
     command=[exe,'--path',str(ROOT),'--headless','--audio-driver','Dummy','--rendering-method','gl_compatibility',
              '--scene','res://tools/tests/'+scene+'.tscn','--','label='+label,*args]

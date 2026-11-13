@@ -3,11 +3,12 @@ import argparse
 import json
 import hashlib
 import subprocess
+import os
 from pathlib import Path
 from statistics import mean
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'tmp/v140_stage5'
+OUT=ROOT/os.environ.get('MAWANG_QA_OUTPUT','tmp/v140_stage5')
 LEVELS=['easy','normal','hard']
 SEEDS=[130401,130402,130403]
 

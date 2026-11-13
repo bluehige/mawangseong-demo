@@ -7,17 +7,19 @@ import subprocess
 import zipfile
 import hashlib
 import json
+import os
 
 ROOT = Path(__file__).resolve().parents[1]
 
 def copy_gui_profiles():
+    output = ROOT / os.environ.get('MAWANG_QA_OUTPUT', 'tmp/v140_stage5a')
     manifest = {}
     for profile in ['day12_run1', 'run2_day16']:
         launcher = ROOT.parent.parent / 'v140_화면확인_새게임.bat'
         code = launcher.read_text(encoding='utf-8')
         relative = re.search(r'set "BASE=%~dp0([^"\r\n]+)"',code).group(1).replace('%PROFILE%',profile)
         source = ROOT.parent.parent / Path(relative) / 'appdata/Godot/app_userdata/마왕님, 마왕성 지켜주세요! Demo'
-        destination = ROOT / 'tmp/v140_stage5a/gui_copies' / profile
+        destination = output / 'gui_copies' / profile
         destination.mkdir(parents=True, exist_ok=True)
         if not (source / 'campaign_save_v6.json').is_file():
             raise FileNotFoundError('0189c profile missing: '+profile)
@@ -25,7 +27,7 @@ def copy_gui_profiles():
             payload = original.read_bytes()  # Only the explicitly named GUI profiles.
             (destination / original.name).write_bytes(payload)
             manifest[profile+'/'+original.name] = hashlib.sha256(payload).hexdigest()
-    (ROOT / 'tmp/v140_stage5a/gui_copy_manifest.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8')
+    (output / 'gui_copy_manifest.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8')
 
 def prepare_snapshot(revision):
     sha = subprocess.check_output(['git', 'rev-parse', revision], cwd=ROOT).decode().strip()

@@ -10151,6 +10151,7 @@ func _build_campaign_ending_ui() -> void:
 	var info := _campaign_day_info(REGULAR_CAMPAIGN_FINAL_DAY)
 	var ending := _campaign_ending_data()
 	var screen := _onboarding_screen_panel(Color("#050407ff"))
+	screen.name="CampaignEndingWorkspace"
 	_onboarding_add_scene_illustration(screen, Rect2(0, 0, 1920, 1080), str(ending.get("illustration", "")))
 	_onboarding_child_panel(screen, Rect2(1030, 70, 820, 880), Color("#0b0711dc"), Color("#9b6a27"))
 	var ending_emblem_path := str(ending.get("emblem", ""))
