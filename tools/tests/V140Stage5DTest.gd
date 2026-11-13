@@ -45,7 +45,7 @@ func direct() -> void:
 	expect(enemy.path_points.is_empty(),"physical blocker stops travel during attack cooldown")
 	enemy.position=origin-Vector2(90,0)
 	battle.block_enemy_step(enemy,origin+Vector2(90,0))
-	expect(enemy.position.distance_to(origin)>=battle.BODY_BLOCK_RADIUS-.1,"swept movement still respects body blocker")
+	expect(enemy.position.x>=origin.x+battle.BODY_BLOCK_RADIUS-.1,"swept movement stays on approach side of body blocker")
 func run() -> void:
 	await boot();await direct();await stop()
 	var output:=OS.get_environment("MAWANG_QA_OUTPUT")
