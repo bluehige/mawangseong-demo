@@ -55,6 +55,11 @@ func setup(day: int, waves: Dictionary, defense_modifiers: Dictionary = {}, diff
 				extra["time"]=float(entry.time)+float(elite.get("spawn_delay",2))+i
 				schedule.append(extra)
 			break
+	# Optional difficulty pacing compresses authored delays as well as intervals.
+	# Keep combat time, stats and the legacy neutral schedule unchanged.
+	var timeline := maxf(.01,float(difficulty_scales.get("timeline",1.0)))
+	if timeline!=1.0:
+		for packet in schedule: packet.time=float(packet.time)*timeline
 	total_to_spawn = schedule.size()
 	schedule.sort_custom(func(a, b): return float(a["time"]) < float(b["time"]))
 
