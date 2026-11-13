@@ -29,7 +29,7 @@ func check_difficulty() -> void:
 	for row in [[1,1.2,2.1], [3,1.2,2.1], [4,1.0,1.6], [10,1.0,1.6], [11,.85,1.8], [21,.85,1.8], [22,.85,1.8], [27,.85,1.8], [28,.8,1.5], [30,.8,1.5]]:
 		var scales := Difficulty.scales("hard", row[0])
 		expect(is_equal_approx(scales.hp,row[1]) and is_equal_approx(scales.attack,row[2]),"hard date boundary "+str(row[0]))
-	for row in [[1,1.0,1.8], [10,1.0,1.8], [11,.75,1.9], [27,.75,1.9], [28,.75,1.3], [30,.75,1.3]]:
+	for row in [[1,1.0,1.65], [10,1.0,1.65], [11,.75,1.9], [12,.70,1.9], [13,.75,1.9], [27,.75,1.9], [28,.75,1.3], [30,.75,1.3]]:
 		var scales := Difficulty.scales("normal",row[0])
 		expect(is_equal_approx(scales.hp,row[1]) and is_equal_approx(scales.attack,row[2]),"normal tuned date boundary "+str(row[0]))
 	for id in Difficulty.IDS:
