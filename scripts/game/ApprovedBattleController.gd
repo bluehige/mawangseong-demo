@@ -405,7 +405,16 @@ func enemy_engagement_target(enemy: Node) -> Node:
 	var priority: Node=promotions.boss_threat(enemy)
 	if priority!=null: return priority
 	if bool(enemy.get_meta("objective_priority",false)) and enemy.unit_id in OBJECTIVE_ROLES: return null
-	return TargetingService.nearest(enemy,root.monster_units,maxf(80,enemy.attack_range))
+	# A road may bend away from a nearby guard before reaching it. Finish that
+	# pursuit instead of oscillating between the guard and the objective at 80px.
+	var remembered: WeakRef=enemy.get_meta("road_engagement_target") if enemy.has_meta("road_engagement_target") else null
+	var pursued: Node=remembered.get_ref() if remembered!=null else null
+	if is_instance_valid(pursued) and pursued in root.monster_units and pursued.is_alive() and pursued.is_targetable_by(enemy):
+		if enemy.tactical_state==Constants.UNIT_STATE_MOVE_TO_TARGET and not enemy.path_points.is_empty() and enemy.get_meta("road_destination",Vector2i(-999,-999))==map.nearest_cell(pursued.position): return pursued
+	var target: Node=TargetingService.nearest(enemy,root.monster_units,maxf(80,enemy.attack_range))
+	if target!=null: enemy.set_meta("road_engagement_target",weakref(target))
+	else: enemy.remove_meta("road_engagement_target")
+	return target
 
 func hold_enemy_contact(enemy: Node) -> void:
 	if not running or root.combat_paused or not enemy.is_alive(): return
