@@ -4,7 +4,9 @@ extends "res://tools/tests/V1213U5DTest.gd"
 func run() -> void:
 	for flag in ["1","2","5","6","7","10"]: ProjectSettings.set_setting("debug/approved_map_step"+flag,true)
 	ProjectSettings.set_setting("debug/start_flow14",true)
-	expect(ProjectSettings.globalize_path("user://").contains("v140_stage1"),"isolated promotion UI userdata")
+	var output:=OS.get_environment("MAWANG_QA_OUTPUT")
+	var isolated_root:=ProjectSettings.globalize_path("res://"+(output if output!="" else "tmp/v140_stage1")).replace("\\","/")
+	expect(ProjectSettings.globalize_path("user://").replace("\\","/").begins_with(isolated_root+"/"),"isolated promotion UI userdata")
 	GameState.reset(); LanguageSettings.set_locale("ko",false)
 	game=GameScene.instantiate(); game.campaign_save_enabled=false
 	add_child(game); await settle()
