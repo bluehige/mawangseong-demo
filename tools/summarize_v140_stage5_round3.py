@@ -48,7 +48,7 @@ def evaluate(runs):
     for run in runs:
         d=run[0]['difficulty'];seed=run[0]['seed']
         retry_count=sum(r['retries'] for r in run)
-        multi=[r['day'] for r in run if r['retries']>=2]
+        multi=[r['day'] for r in run if r['final_win'] and r['retries']>=2]
         campaign_rows.append(dict(difficulty=d,seed=seed,retries=retry_count,multiple_retry_days=multi,last_day=run[-1]['day'],complete=run[-1]['day']==30 and run[-1]['final_win']))
         if d in ['normal','hard']:
             target(d+'_'+str(seed)+'_retries',retry_count,1 if d=='normal' else 12,4 if d=='normal' else 25)

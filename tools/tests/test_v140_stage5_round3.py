@@ -50,6 +50,18 @@ class RoundThreeTest(unittest.TestCase):
         runs=fixture();runs[-1][-1]['final_win']=False
         self.assertFalse(evaluate(runs)['mandatory_pass'])
 
+    def test_failed_wall_is_not_a_successful_multiple_retry_day(self):
+        runs=fixture();runs[6]=runs[6][:1]
+        runs[6][0].update(first_win=False,final_win=False,retries=3,
+            attempts=[dict(win=False,duration=100) for _ in range(4)])
+        runs[7][1].update(first_win=False,retries=2,
+            attempts=[dict(win=False,duration=100),dict(win=False,duration=100),dict(win=True,duration=100)])
+        result=evaluate(runs)
+        hard={r['seed']:r for r in result['campaigns'] if r['difficulty']=='hard'}
+        self.assertEqual(hard[130401]['multiple_retry_days'],[])
+        self.assertEqual(hard[130402]['multiple_retry_days'],[2])
+        self.assertFalse(result['mandatory_pass'])
+
     def test_unfinished_and_hp_order_are_mandatory(self):
         runs=fixture();runs[-1][0]['attempts'][0]['timeout']=True
         self.assertFalse(evaluate(runs)['mandatory_pass'])
