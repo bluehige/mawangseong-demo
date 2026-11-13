@@ -150,6 +150,7 @@ def summarize(label):
     for item in suite:
         source=OUT/item['label']; raw=read(source/'days.json'); run=read(source/'run.json'); checks=read(source/'checks.json')
         assert run['exit_code']==0 and run['inputs_unchanged'] and not run['owned_after'] and not run['stderr'] and not checks['failures']
+        assert run['peak_godot']<=3 and not run.get('capacity_overflow',False), 'Exclude campaigns that exceeded PC Godot capacity'
         inputs=comparable_inputs(item,run['inputs'],equivalence)
         if frozen_inputs is None: frozen_inputs=inputs
         assert inputs==frozen_inputs, 'All nine campaigns must use the same code and data except a proven label-parent annotation widening'

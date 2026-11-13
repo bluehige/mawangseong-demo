@@ -68,6 +68,7 @@ def run(scene, args=()):
         cmd = [exe, "--path", str(ROOT), "--headless", "--editor", "--import"]
     started = time.monotonic()
     peak = 0
+    capacity_overflow = False
     # Historical preparation can take time: recheck immediately before launch.
     capacity_started = time.monotonic()
     while len(engines()) >= 3:
@@ -81,7 +82,12 @@ def run(scene, args=()):
                                 creationflags=subprocess.CREATE_NO_WINDOW)
         try:
             while proc.poll() is None:
-                peak = max(peak, len(engines()))
+                total = len(engines())
+                peak = max(peak, total)
+                if total > 3:
+                    capacity_overflow = True
+                    proc.kill()  # Only the Godot launched by this invocation.
+                    break
                 diagnostic = (folder / "stderr.log").read_text(encoding="utf-8", errors="replace")
                 if "SCRIPT ERROR" in diagnostic or time.monotonic() - started > 1200:
                     proc.kill()  # Only the process launched by this invocation.
@@ -101,7 +107,7 @@ def run(scene, args=()):
             r"ERROR: Parse JSON failed\. Error at line 0: Expected key\n(?:[ \t].*\n)*",
             "", diagnostic)
     result = dict(scene=scene, exit_code=proc.returncode, seconds=round(time.monotonic()-started, 2),
-                  peak_pc_godot=peak, owned_after=len(owned()), stderr=diagnostic,
+                  peak_pc_godot=peak, capacity_overflow=capacity_overflow, owned_after=len(owned()), stderr=diagnostic,
                   unexpected_stderr=unexpected, args=list(args))
     (folder / "run.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
     (OUT / scene / "latest.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
@@ -114,7 +120,7 @@ def run(scene, args=()):
             summary[key] = "[See stderr.log for full diagnostics]\n" + summary[key][-3000:]
     print(json.dumps(summary), flush=True)
     print((folder / "stdout.log").read_text(encoding="utf-8", errors="replace")[-1800:], flush=True)
-    return int(proc.returncode != 0 or bool(unexpected.strip()) or bool(owned()))
+    return int(proc.returncode != 0 or capacity_overflow or bool(unexpected.strip()) or bool(owned()))
 
 
 if __name__ == "__main__":

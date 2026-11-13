@@ -49,12 +49,16 @@ def run(scene, label, args):
     while len(engines())>=3:
         if time.monotonic()-waited>=3600: raise TimeoutError('Godot capacity wait exceeded 60 minutes')
         print('Waiting 60 seconds: PC Godot capacity full',flush=True); time.sleep(60)
-    started=time.monotonic(); peak=0
+    started=time.monotonic(); peak=0; capacity_overflow=False
     with (folder/'stdout.log').open('w',encoding='utf-8') as stdout, (folder/'stderr.log').open('w',encoding='utf-8') as stderr:
         proc=subprocess.Popen(command,cwd=ROOT,env=env,stdout=stdout,stderr=stderr,creationflags=subprocess.CREATE_NO_WINDOW)
         try:
             while proc.poll() is None:
-                peak=max(peak,len(engines()))
+                total=len(engines()); peak=max(peak,total)
+                if total>3:
+                    capacity_overflow=True
+                    proc.kill()  # Only this invocation's Godot; external projects are untouched.
+                    break
                 if 'SCRIPT ERROR' in (folder/'stderr.log').read_text(encoding='utf-8') or time.monotonic()-started>7200:
                     proc.kill(); break
                 time.sleep(.3)
@@ -63,11 +67,11 @@ def run(scene, label, args):
             if proc.poll() is None: proc.kill(); proc.wait()
     unchanged=all(hashlib.sha256((ROOT/p).read_bytes()).hexdigest()==h for p,h in inputs.items())
     result=dict(scene=scene,label=label,args=args,exit_code=proc.returncode,seconds=round(time.monotonic()-started,2),
-                peak_godot=peak,owned_after=len(owned()),inputs=inputs,inputs_unchanged=unchanged,
+                peak_godot=peak,capacity_overflow=capacity_overflow,owned_after=len(owned()),inputs=inputs,inputs_unchanged=unchanged,
                 stderr=(folder/'stderr.log').read_text(encoding='utf-8'))
     (folder/'run.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
     print(json.dumps({k:v for k,v in result.items() if k!='inputs'}),flush=True)
-    return int(result['exit_code']!=0 or result['owned_after'] or not unchanged or bool(result['stderr'].strip()))
+    return int(result['exit_code']!=0 or capacity_overflow or result['owned_after'] or not unchanged or bool(result['stderr'].strip()))
 
 def suite(label):
     destination=OUT/label

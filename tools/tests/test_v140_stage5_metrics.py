@@ -1,6 +1,10 @@
 import sys
 from pathlib import Path
 import unittest
+import time
+import json
+from contextlib import ExitStack
+from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from summarize_v140_stage5 import project,aggregate,adjacent,hard_daily,read,ROOT,verify_label_parent_widening
 
@@ -91,5 +95,74 @@ class MetricsTest(unittest.TestCase):
         self.assertEqual(pair['time_pct'],-30)
         self.assertEqual(pair['damage_pct'],50)
         self.assertTrue(pair['passed'])
+
+class CapacityTest(unittest.TestCase):
+    """No real engine/process is started or stopped in these ownership checks."""
+    def fixture(self):
+        folder=ROOT/'tmp/v140_stage5c/capacity_unit'/str(time.time_ns())
+        (folder/'data').mkdir(parents=True)
+        (folder/'tmp').mkdir()
+        (folder/'data/difficulty.json').write_text('{}',encoding='utf-8')
+        (folder/'tools/tests').mkdir(parents=True)
+        for name in ['V130RB04Campaign','V140Baseline','V140Stage5Campaign',
+                     'V130RB04FastController','V130RB04FastUnit','V140Stage5Probe',
+                     'V140Stage45BBattleProbe','V140Stage4BattleProbe','V140Stage1BattleProbe']:
+            (folder/'tools/tests'/f'{name}.gd').write_text('# mock input',encoding='utf-8')
+        wrapper=folder/'godot.cmd'
+        wrapper.write_text('"C:/mock/Godot.exe"',encoding='utf-8')
+        return folder,wrapper
+
+    def drivers(self):
+        import run_v140_stage1
+        import run_v140_stage5
+        return [run_v140_stage1,run_v140_stage5]
+
+    def test_capacity_rise_stops_only_the_owned_process(self):
+        class OwnProcess:
+            returncode=None
+            kills=0
+            polls=0
+            def poll(self):
+                self.polls+=1
+                if self.polls>2 and self.returncode is None: self.returncode=0
+                return self.returncode
+            # A child that finishes during the capacity check can still exit zero.
+            def kill(self): self.kills+=1; self.returncode=0
+            def wait(self,timeout=None): return self.returncode
+        for driver in self.drivers():
+            with self.subTest(driver=driver.__name__):
+                folder,wrapper=self.fixture(); process=OwnProcess(); calls=[0]
+                before=2 if driver.__name__=='run_v140_stage1' else 1
+                def engines():
+                    calls[0]+=1
+                    return [None]*(2 if calls[0]<=before else 4)
+                with ExitStack() as stack:
+                    stack.enter_context(patch.object(driver,'ROOT',folder))
+                    stack.enter_context(patch.object(driver,'OUT',folder/'out'))
+                    stack.enter_context(patch.object(driver,'owned',return_value=[]))
+                    stack.enter_context(patch.object(driver,'engines',side_effect=engines))
+                    stack.enter_context(patch.object(driver.shutil,'which',return_value=str(wrapper)))
+                    stack.enter_context(patch.object(driver.subprocess,'check_output',return_value=b'data/difficulty.json\0'))
+                    stack.enter_context(patch.object(driver.subprocess,'Popen',return_value=process))
+                    code=driver.run('V140Stage1Test') if before==2 else driver.run('V140Stage5Campaign','mock',[])
+                result=json.loads(next((folder/'out').rglob('run.json')).read_text(encoding='utf-8'))
+                self.assertEqual((code,process.kills,result['capacity_overflow'],result['owned_after']),(1,1,True,0))
+
+    def test_full_capacity_times_out_without_launching(self):
+        for driver in self.drivers():
+            with self.subTest(driver=driver.__name__):
+                folder,wrapper=self.fixture()
+                with ExitStack() as stack:
+                    stack.enter_context(patch.object(driver,'ROOT',folder))
+                    stack.enter_context(patch.object(driver,'OUT',folder/'out'))
+                    stack.enter_context(patch.object(driver,'owned',return_value=[]))
+                    stack.enter_context(patch.object(driver,'engines',return_value=[None]*3))
+                    stack.enter_context(patch.object(driver.shutil,'which',return_value=str(wrapper)))
+                    stack.enter_context(patch.object(driver.subprocess,'check_output',return_value=b'data/difficulty.json\0'))
+                    launch=stack.enter_context(patch.object(driver.subprocess,'Popen'))
+                    stack.enter_context(patch.object(driver.time,'monotonic',side_effect=[0,3601]))
+                    with self.assertRaises(TimeoutError):
+                        driver.run('V140Stage1Test') if driver.__name__=='run_v140_stage1' else driver.run('V140Stage5Campaign','mock',[])
+                    launch.assert_not_called()
 
 if __name__=='__main__': unittest.main()
