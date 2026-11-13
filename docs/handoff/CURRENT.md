@@ -1,3 +1,13 @@
+# 현재 인계 — 0190e / 1.4.0 난이도 3차 (2026-11-14)
+
+- **STATUS partial**: 새 필수6기준 최종9개 모두PASS. 모든 난이도3/3 완주·미종료0, 보통 최고 날짜평균106.87초/개별최대136.75초·DAY12평균51.95초.
+- 어려움 첫승73.56%/승리HP84.83%, 재도전8/18/11회로 목표는미달. 필수PASS 최종값 유지·전체측정2회소진·5단계 미완료,6단계/출시 보류.
+- [0190e 인계](V140_STAGE5E_DIFFICULTY_TUNING_2026-11-13.md) / [4열 비교·날짜별 시간·회귀 결과](../qa/V140_STAGE5_DIFFICULTY_TUNING_ROUND3_2026-11-13.md).
+- 검증SHA `f95a5acd232729281e17f9c28ba1fe3ab43c7ccb`(이후인계만). 지정18씬 새실패0(난이도기존EN8유지),Python18PASS,옛저장/0189c두프로필이어하기PASS.
+- 다음: 헤드가 목표 차이와 압박 조정 방향을 결정. GUI·Android·패키지·전체검수 미실행, main/origin 승인차이유지·push/fetch/태그/merge/rebase0.
+
+---
+
 ## 2026-11-13 0190d / 1.4.0 보통 DAY16 미종료 수정 · TARGETED_PASS
 
 [인계·사용자 확인5단계](V140_STAGE5D_DAY16_NAVIGATION_FIX_2026-11-13.md), [동일 저장/난수 재생·다른2시드·전체6경로·최종검사](../qa/V140_STAGE5D_DAY16_NAVIGATION_FIX_2026-11-13.md). `codex/v140`, 마지막 구현·검사·QA `ed1a11a75b812e301eddbd049cf4cd2af410adcb`; 이후 인계/CURRENT뿐. **0190d 결함 수정 범위 완료. 5단계 수치 합격은0190c partial유지·6단계 보류**다.
