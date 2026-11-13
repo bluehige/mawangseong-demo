@@ -6,7 +6,7 @@ func run() -> void:
 	for flag in ["1","2","5","6","7","10"]: ProjectSettings.set_setting("debug/approved_map_step"+flag,true)
 	ProjectSettings.set_setting("debug/start_flow14",true)
 	await spawn(); game.set_process(false); game.set_physics_process(false)
-	await check_seal_fresh_screens()
+	if "seal_only=true" in OS.get_cmdline_user_args() or "seal_last=true" not in OS.get_cmdline_user_args(): await check_seal_fresh_screens()
 	if "seal_only=true" in OS.get_cmdline_user_args():
 		await release()
 		print("V140_SEAL checks=",checks," failures=",failures)
@@ -21,6 +21,7 @@ func run() -> void:
 	check_report()
 	await check_retry_flow()
 	await check_retry_first_ending()
+	if "seal_last=true" in OS.get_cmdline_user_args(): await check_seal_fresh_screens()
 	await begin_kernel()
 	check_actual_axes()
 	check_watch_slow_lifetime()
@@ -32,6 +33,8 @@ func run() -> void:
 
 func check_seal_fresh_screens() -> void:
 	# Independent persisted fixture: no dependence on lowering/roundtrip test order.
+	var previous_seal: bool=Difficulty.feature("clear_seal")
+	Difficulty.catalog.features.clear_seal=true
 	quiet_new_game(); GameState.day=6; GameState.player_name="SealRegression"; GameState.onboarding_complete=true
 	game.campaign_profile.difficulty_seals=[{"difficulty":"hard","cycle":1}]
 	game.start_flow.intro_complete=true; game.start_flow.fresh=false
@@ -60,6 +63,7 @@ func check_seal_fresh_screens() -> void:
 	expect(game.ui_layer.find_child("DifficultyClearSeal",true,false)==null,"actual old profile without seal builds title")
 	game.campaign_save_enabled=false
 	game.set_process(false); game.set_physics_process(false)
+	Difficulty.catalog.features.clear_seal=previous_seal
 
 func check_visible_seal(context: String, title: bool) -> void:
 	var badges: Array=game.ui_layer.find_children("DifficultyClearSeal","Label",true,false)
@@ -78,6 +82,14 @@ func check_visible_seal(context: String, title: bool) -> void:
 	expect(workspace!=null,"actual artwork workspace exists "+context)
 	if workspace!=null:
 		expect(badge.z_index>workspace.z_index or (badge.z_index==workspace.z_index and badge.get_index()>workspace.get_index()),"seal draws above background/logo workspace "+context)
+		for image in workspace.find_children("*","TextureRect",true,false):
+			var effective_z: int=image.z_index
+			var ancestor: CanvasItem=image.get_parent() as CanvasItem
+			while image.z_as_relative and ancestor!=null:
+				effective_z+=ancestor.z_index
+				if not ancestor.z_as_relative: break
+				ancestor=ancestor.get_parent() as CanvasItem
+			expect(badge.z_index>effective_z or (badge.z_index==effective_z and badge.get_index()>workspace.get_index()),"seal draws above actual art "+str(image.name)+context)
 
 func check_difficulty_axes() -> void:
 	var waves: Dictionary={}
