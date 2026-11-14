@@ -269,6 +269,9 @@ func spawn_enemy(enemy_id: String, wave_entry: Dictionary = {}) -> void:
 	root._update3_refresh_enemy_heart_control(unit)
 	council_objectives.spawn(unit)
 	if enemy_id=="thief": root.thieves_spawned_this_battle += 1
+	if enemy_id=="engineer":
+		root.engineers_spawned_this_battle += 1
+		if unit.goal_room!="throne": root.engineer_targeted_facility_rooms[unit.goal_room] = true
 	goal_events.append({"time":root.combat_time,"id":enemy_id,"goal":unit.goal_room,"spawn_cell":str(map.cell(unit.position)),"throne_door":unit.get_meta("throne_door","")})
 
 func goal_point(unit: Node) -> Vector2:
@@ -677,6 +680,12 @@ func update_room_effects(delta: float) -> void:
 		elif enemy.unit_id=="thief": tick_theft(enemy,delta)
 		elif str(enemy.get_meta("goal_type",""))=="facility" and (map.layout.get("grade","") not in ["D","C"] or enemy.goal_room not in ["entrance","throne","vault"]) and enemy.attack_cooldown<=0 and enemy.action_interrupt_timer<=0:
 			achievement_state.facility_disabled = int(achievement_state.facility_disabled)+1
+			if enemy.unit_id=="engineer":
+				# Count completed sabotage actions, including overlapping refreshes.
+				# These are reporting fields only; keep the existing effect and route.
+				root.engineers_reached_facility_this_battle += 1
+				root.facility_disables_this_battle += 1
+				root.engineer_disabled_facility_rooms[enemy.goal_room] = true
 			map.rooms[enemy.goal_room]["disabled_until"] = root.combat_time+ENGINEER_DISABLE_SECONDS*GameState.Difficulty.combat_multiplier(GameState.difficulty,"engineer_disable","duration_multiplier")
 			enemy.attack_cooldown = enemy.effective_attack_interval()
 			enemy.goal_room = "throne"
