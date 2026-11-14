@@ -139,14 +139,16 @@ func check_comparison_ui() -> void:
 				game._set_screen("title",false); game.start_flow.open_difficulty(); await settle(3)
 				var panel: Control=game.ui_layer.find_child("DifficultyPanel",true,false)
 				for id in Difficulty.IDS:
-					for key in ["enemy","resources","growth","retry"]:
-						var copy: Label=panel.find_child("DifficultyCompare_"+id+"_"+key,true,false)
-						expect(copy.get_visible_line_count()==copy.get_line_count() and copy.get_minimum_size().y<=copy.size.y+1,"comparison fits "+locale+str(size)+str(scale_value)+id+key)
+					var copy: Label=panel.find_child("DifficultyCompare_"+id,true,false)
+					expect(copy!=null and copy.get_line_count()<=3,"three short features "+locale+id)
+					expect(copy.get_visible_line_count()==copy.get_line_count() and copy.get_minimum_size().y<=copy.size.y+1,"comparison fits "+locale+str(size)+str(scale_value)+id)
+					expect(not copy.text.contains("%"),"comparison omits numeric table "+id)
+					expect(panel.find_children("*","ScrollContainer",true,false).is_empty(),"difficulty has no scroll")
 				game.start_flow.cancel_difficulty()
 	UISettings.text_scale=1.0; LanguageSettings.set_locale("ko",false)
 	Difficulty.catalog.features.comparison=false
 	game._set_screen("title",false); game.start_flow.open_difficulty()
-	expect(game.ui_layer.find_child("DifficultyComparisonScroll",true,false)==null,"comparison can be disabled via data")
+	expect(game.ui_layer.find_child("DifficultyCompare_easy",true,false)==null,"comparison can be disabled via data")
 	game.start_flow.cancel_difficulty(); game._set_screen("management",false)
 	expect(game.ui_layer.find_child("DifficultyBadge",true,false)==null,"management badge follows comparison data switch")
 	Difficulty.catalog.features.comparison=true

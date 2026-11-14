@@ -310,9 +310,9 @@ func build_chrome() -> void:
 		index += 1
 	build_drag_ghost = art_at(chrome,UI_ART+"build_barracks.png",Rect2(0,0,160*factor,160*factor))
 	build_drag_ghost.name = "BuildDragGhost"; build_drag_ghost.modulate.a = .96; build_drag_ghost.hide()
-	facility_preview=panel_image(chrome,Rect2(bar.position-Vector2(0,112*factor),Vector2(bar.size.x,104*factor)))
+	facility_preview=panel_image(chrome,Rect2(bar.position-Vector2(0,152*factor),Vector2(bar.size.x,144*factor)))
 	facility_preview.name="FacilityPlacementFeedback"; facility_preview.mouse_filter=Control.MOUSE_FILTER_IGNORE; facility_preview.hide()
-	facility_preview_text=tray_label(facility_preview,"",Rect2(Vector2(16,6)*factor,facility_preview.size-Vector2(32,12)*factor),22)
+	facility_preview_text=tray_label(facility_preview,"",Rect2(Vector2(24,24),facility_preview.size-Vector2(48,48)),22)
 	facility_preview_text.name="FacilityPlacementText"
 	scale_label = label_at(chrome,"",Vector2(28,size.y/ui_unit-32),14)
 	scale_label.hide()
@@ -763,14 +763,22 @@ func update_preview(point: Vector2) -> void:
 		if warning!="": status_text.text+=" · "+warning
 	if is_instance_valid(facility_preview):
 		facility_preview.visible=valid
+		# The feedback band already shows the route warning. Keep the original
+		# status text for diagnostics without repeating it above the card tray.
+		status_text.visible=not valid
 		if valid:
 			var row: Dictionary={} if build_kind in ["spikes","sticky"] else Placement.building(preview,moving_id if moving_id!="" else build_kind+("_owned_" if placement.get("grade","") in ["D","C"] else "_")+str(preview.serial))
 			var model:=Placement.Effects.preview_model(preview,row,monster_ui.assignments,cell,build_kind if build_kind in ["spikes","sticky"] else "")
-			facility_preview_text.text=model.text
+			var pieces: Array[String]=[]
+			if int(model.affected)>0:pieces.append(root.continuity.localized("수비 %d명","%d defenders","%d名守军")%int(model.affected))
+			pieces.append(root.continuity.localized("경로 %d칸","Route: %d tiles","距路径%d格")%int(model.distance))
+			for link in model.synergies:
+				pieces.append({"hospital":root.continuity.localized("야전 병원","Field hospital","野战医院"),"watch_trap":root.continuity.localized("망루·함정","Tower + trap","哨塔与陷阱"),"decoy_spike":root.continuity.localized("미끼·가시","Decoy + spikes","诱饵与尖刺")}.get(link,""))
+			facility_preview_text.text=" · ".join(pieces)
 			facility_preview.set_meta("facility_preview",model)
 			if build_kind in ["spikes","sticky"]:
 				var warning:=Placement.Effects.trap_warning(preview,cell)
-				if warning!="": facility_preview_text.text+="\n"+warning
+				if warning!="": facility_preview_text.text+="\n"+root.continuity.localized("경로 밖 함정","Off-path trap","陷阱远离路径");facility_preview.tooltip_text=warning
 
 func commit_preview() -> void:
 	if not preview.get("ok",false): return
@@ -783,7 +791,7 @@ func cancel_build() -> void:
 	if is_instance_valid(facility_preview): facility_preview.hide()
 	sites_generation += 1; sites_pending = false
 	build_kind = ""; moving_id = ""; preview = {}; pointer_down = false; click_armed = false
-	if is_instance_valid(status_text): status_text.text = ""
+	if is_instance_valid(status_text): status_text.text = "";status_text.show()
 	valid_build_cells.clear(); update_card_selection()
 	if is_instance_valid(build_drag_ghost): build_drag_ghost.hide()
 	for parent in [sites_layer,preview_layer]:
@@ -841,15 +849,13 @@ func show_info(mode: String) -> void:
 	panel_mode = mode
 	for child in info.get_children(): child.free()
 	var b := Placement.building(placement,selected_id)
-	var height := 490.0 if mode in ["menu_upgrade","menu_dismantle_refund"] else 330.0
+	var height := 700.0 if mode in ["menu_upgrade","menu_dismantle_refund"] else 540.0
 	info.set_meta("content_height",height)
-	info.size=Vector2(360,height)
-	panel_image(info,Rect2(0,0,360,height))
-	var body_scroll:=ScrollContainer.new();body_scroll.name="FacilityInfoScroll"
-	body_scroll.position=Vector2(16,16);body_scroll.size=Vector2(328,height-32)
-	body_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;info.add_child(body_scroll)
-	var body:=VBoxContainer.new();body.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	body.add_theme_constant_override("separation",16);body_scroll.add_child(body)
+	info.size=Vector2(480,height)
+	panel_image(info,Rect2(Vector2.ZERO,info.size))
+	var body:=VBoxContainer.new();body.name="FacilityInfoBody"
+	body.position=Vector2(24,24);body.size=info.size-Vector2(48,48)
+	body.add_theme_constant_override("separation",24);info.add_child(body)
 	var header:=HBoxContainer.new();header.add_theme_constant_override("separation",8);body.add_child(header)
 	var next := Placement.upgrade(placement,b.id) if mode=="menu_upgrade" else {}
 	var after := Placement.building(next,b.id) if next.get("ok",false) else {}
@@ -862,28 +868,27 @@ func show_info(mode: String) -> void:
 	close.name="CloseInfo";close.custom_minimum_size=Vector2(52,52);close.size_flags_vertical=Control.SIZE_SHRINK_BEGIN
 	var capacity := LanguageSettings.text("map.d_d_defenders") % [b.capacity,after.capacity] if not after.is_empty() and after.capacity!=b.capacity else LanguageSettings.text("map.d_defenders") % b.capacity
 	facility_copy(body,LanguageSettings.text("map.defender_capacity")+capacity)
-	var effect := effect_lines(b)
+	var effect := effect_comparison(b,next,after)
 	var scroll:=ScrollContainer.new();scroll.name="FacilityEffectScroll"
-	scroll.size_flags_horizontal=Control.SIZE_EXPAND_FILL;scroll.custom_minimum_size.y=136
+	scroll.size_flags_horizontal=Control.SIZE_EXPAND_FILL;scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.vertical_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;body.add_child(scroll)
-	var list:=VBoxContainer.new(); list.size_flags_horizontal=Control.SIZE_EXPAND_FILL; list.add_theme_constant_override("separation",12); scroll.add_child(list)
+	scroll.vertical_scroll_mode=ScrollContainer.SCROLL_MODE_AUTO;body.add_child(scroll)
+	var list:=VBoxContainer.new(); list.size_flags_horizontal=Control.SIZE_EXPAND_FILL; list.add_theme_constant_override("separation",24); scroll.add_child(list)
 	var lines: Array[String]=effect.duplicate()
 	var daily:=Placement.Effects.daily_description(str(b.kind))
 	if daily!="": lines.append(daily)
 	for link in Placement.Effects.synergy_ids(placement,b): lines.append(Placement.Effects.text(link))
-	if not after.is_empty() and Placement.Effects.catalog.facilities.has(b.kind):
-		lines.append(Placement.Effects.text("upgraded")); lines.append_array(Placement.Effects.description(next,after))
 	for line in lines:
-		facility_copy(list,line)
+		var copy:=facility_copy(list,line)
+		copy.tooltip_text="\n".join(effect_lines(b));copy.mouse_filter=Control.MOUSE_FILTER_PASS
+	var footer:=VBoxContainer.new();footer.name="FacilityInfoFooter";footer.add_theme_constant_override("separation",24);body.add_child(footer)
 	if mode=="menu_dismantle_refund":
-		facility_copy(body,LanguageSettings.text("map.dismantle_refund_99"))
-		facility_cost_row(body,Placement.refund(b,placement),false)
-		facility_confirm_row(body,"menu_dismantle_refund",confirm_dismantle,LanguageSettings.text("map.confirm_dismantle"))
+		facility_cost_row(footer,Placement.refund(b,placement),false)
+		facility_confirm_row(footer,"menu_dismantle_refund",confirm_dismantle,LanguageSettings.text("map.confirm_dismantle"))
 	elif mode=="menu_upgrade":
-		facility_copy(body,LanguageSettings.text("map.upgrade_cost") if not after.is_empty() else " · ".join(next.get("errors",[LanguageSettings.text("map.upgrade_limit_reached")])))
-		facility_cost_row(body,Placement.upgrade_cost(placement,b),true)
-		var confirm := facility_confirm_row(body,"menu_upgrade",confirm_upgrade,LanguageSettings.text("map.confirm_upgrade"))
+		if after.is_empty(): facility_copy(list," · ".join(next.get("errors",[LanguageSettings.text("map.upgrade_limit_reached")])))
+		facility_cost_row(footer,Placement.upgrade_cost(placement,b),true)
+		var confirm := facility_confirm_row(footer,"menu_upgrade",confirm_upgrade,LanguageSettings.text("map.confirm_upgrade"))
 		confirm.disabled = after.is_empty()
 		if confirm.disabled: confirm.modulate = Color(.4,.4,.4)
 	else:
@@ -893,9 +898,29 @@ func show_info(mode: String) -> void:
 
 func facility_copy(parent: Node, text: String, heading: bool=false) -> Label:
 	var copy:=label_at(parent,text,Vector2.ZERO,26,heading)
-	copy.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	copy.autowrap_mode=TextServer.AUTOWRAP_WORD
+	copy.set_meta("reading_whole_words",true)
+	copy.add_theme_constant_override("line_spacing",ceili(copy.get_theme_font("font").get_height(copy.get_theme_font_size("font_size"))*.3))
 	copy.custom_minimum_size.x=0;copy.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	return copy
+
+func effect_comparison(b: Dictionary, next: Dictionary, after: Dictionary) -> Array[String]:
+	if after.is_empty() or not Placement.Effects.catalog.facilities.has(b.kind): return effect_lines(b)
+	var before_values:=Placement.Effects.effects(placement,b)
+	var after_values:=Placement.Effects.effects(next,after)
+	var rows: Array=[ ["radius",root.continuity.localized("범위","Range","范围"),false] ]
+	match str(b.kind):
+		"barracks":rows.append_array([["attack_bonus",root.continuity.localized("공격","Attack","攻击"),true],["damage_reduction",root.continuity.localized("피해 감소","Damage reduction","减伤"),true]])
+		"recovery_nest":rows.append(["heal_fraction",root.continuity.localized("초당 회복","Healing / sec","每秒治疗"),true])
+		"watchtower":rows.append_array([["slow_fraction",root.continuity.localized("적 둔화","Enemy slow","敌人减速"),true],["damage_bonus",root.continuity.localized("아군 피해","Ally damage","友军伤害"),true],["range_bonus",root.continuity.localized("사거리","Attack range","射程"),true]])
+		"ward_core":rows.append(["global_reduction",root.continuity.localized("전체 피해 감소","Castle reduction","全城减伤"),true]);before_values["local_total"]=1-(1-before_values.global_reduction)*before_values.local_multiplier;after_values["local_total"]=1-(1-after_values.global_reduction)*after_values.local_multiplier;rows.append(["local_total",root.continuity.localized("범위 내 감소","Local reduction","范围内减伤"),true])
+	var lines: Array[String]=[]
+	for row in rows:
+		var old_value: String=Placement.Effects.percent(before_values[row[0]])+"%" if row[2] else "%.1f"%float(before_values[row[0]])
+		var new_value: String=Placement.Effects.percent(after_values[row[0]])+"%" if row[2] else "%.1f"%float(after_values[row[0]])
+		if row[0] in ["attack_bonus","damage_bonus","range_bonus"]:old_value="+"+old_value;new_value="+"+new_value
+		lines.append(str(row[1])+" "+old_value+" → "+new_value)
+	return lines
 
 func facility_cost_row(parent: Node, values: Dictionary, affordable: bool) -> void:
 	var pixels:=UISettings.scaled_font_size(26)
@@ -964,11 +989,12 @@ func solve_context(center: Vector2, radius: float) -> Dictionary:
 	var building := building_screen_rect(Placement.building(placement,selected_id))
 	building.position += center-context_center()
 	if not ScreenLayout.free_rect(building,Rect2(Vector2(12,12),size/ui_unit-Vector2(24,24)),blocked): return {}
-	return ScreenLayout.radial_group(center,radius,size/ui_unit,blocked,info.get_child_count()>0,float(info.get_meta("content_height",268)))
+	return ScreenLayout.radial_group(center,radius,size/ui_unit,blocked,info.get_child_count()>0,float(info.get_meta("content_height",268)),info.size.x)
 
 func fit_context() -> void:
 	if selected_id=="": return
 	if context_tween!=null: context_tween.kill(); context_tween = null
+	if info.get_child_count()>0:update_context_position();return
 	var center := context_center()
 	var radius := context_radius()
 	if not solve_context(center,radius).is_empty(): update_context_position(); return
@@ -995,6 +1021,9 @@ func fit_context() -> void:
 
 func update_context_position() -> void:
 	if selected_id=="": return
+	if info.get_child_count()>0:
+		position_info_panel()
+		return
 	var center := context_center()
 	var radius := context_radius()
 	context_layout = solve_context(center,radius)
@@ -1002,26 +1031,11 @@ func update_context_position() -> void:
 	radial.visible = not context_layout.is_empty()
 	radial_backdrop.visible = radial.visible
 	info.visible = radial.visible and info.get_child_count()>0
-	if context_layout.is_empty():
-		# Camera bounds can prevent a complete radial group from fitting. Keep
-		# the selected facility's details reachable without covering HUD/tray.
-		if info.get_child_count()>0:
-			var blocked: Array[Rect2]=[]
-			for key in ui_rects:blocked.append(local_ui(key).grow(8))
-			var safe:=Rect2(Vector2(12,12),size/ui_unit-Vector2(24,24))
-			var best:=INF;var chosen:=Vector2.ZERO
-			for y in range(12,int(safe.end.y-info.size.y)+1,24):
-				for x in range(12,int(safe.end.x-info.size.x)+1,24):
-					var candidate:=Rect2(Vector2(x,y),info.size)
-					var distance:=candidate.get_center().distance_squared_to(center)
-					if distance<best and ScreenLayout.free_rect(candidate,safe,blocked):best=distance;chosen=candidate.position
-			if best<INF:info.position=chosen;info.show()
-		return
+	if context_layout.is_empty():return
 	context_rects.assign(context_layout.rects)
 	for button in radial.get_children():
 		var index: int = button.get_meta("action_index")
 		button.position = context_rects[index].position+Vector2(8,8)
-	if info.visible: info.position = context_layout.panel.position
 	# The existing GPT obsidian painting is clipped to one round backing.
 	var points := PackedVector2Array(); var uv := PackedVector2Array()
 	var disc_radius := radius
@@ -1031,6 +1045,22 @@ func update_context_position() -> void:
 		points.append(direction*disc_radius)
 		uv.append((direction+Vector2.ONE)*source_size/2)
 	radial_backdrop.position = center; radial_backdrop.polygon = points; radial_backdrop.uv = uv
+
+func position_info_panel() -> void:
+	# A tall reading panel is independent of the five-action radial menu. Fitting
+	# both as one rigid group can repeatedly zoom/search without a valid slot.
+	radial.hide();radial_backdrop.hide();context_rects.clear();context_layout={}
+	var blocked: Array[Rect2]=[]
+	for key in ui_rects:blocked.append(local_ui(key).grow(8))
+	var safe:=Rect2(Vector2(24,24),size/ui_unit-Vector2(48,48))
+	var best:=INF;var chosen:=(size/ui_unit-info.size)/2
+	var center:=context_center()
+	for y in range(24,int(safe.end.y-info.size.y)+1,24):
+		for x in range(24,int(safe.end.x-info.size.x)+1,24):
+			var candidate:=Rect2(Vector2(x,y),info.size)
+			var distance:=candidate.get_center().distance_squared_to(center)
+			if distance<best and ScreenLayout.free_rect(candidate,safe,blocked):best=distance;chosen=candidate.position
+	info.position=chosen;info.z_index=10;info.show()
 
 func confirm_dismantle() -> void:
 	apply_action(Placement.dismantle(placement,selected_id))

@@ -47,7 +47,8 @@ func run() -> void:
 			current_locale=language; current_scale=scale_value
 			LanguageSettings.set_locale(language,false); UISettings.set_text_scale(scale_value,false)
 			var before:=checks; var errors:=failures.size(); var start:=ui_rows.size(); var screens:=cases.size()
-			if "facilities=true" in OS.get_cmdline_user_args():await inspect_facility_screens()
+			if "capture_extra=true" in OS.get_cmdline_user_args():await inspect_extra_capture()
+			elif "facilities=true" in OS.get_cmdline_user_args():await inspect_facility_screens()
 			elif "supplement=true" in OS.get_cmdline_user_args():await inspect_selected_and_chrome()
 			else:await inspect_screens()
 			write_json("res://tmp/stage6/ui/"+suite+"_"+language+"_"+str(scale_value)+".json",{"suite":suite,"locale":language,"scale":scale_value,"physical_size":[get_window().size.x,get_window().size.y],"logical_size":str(get_viewport().get_visible_rect().size),"mobile":UISettings.is_mobile_input(),"quick":quick,"checks":checks-before,"failures":failures.slice(errors),"cases":cases.slice(screens),"rows":ui_rows.slice(start)})
@@ -82,8 +83,8 @@ func census(node: Node, screen: String) -> void:
 				if scroll.horizontal_scroll_mode==ScrollContainer.SCROLL_MODE_DISABLED and (rect.position.x<bounds.position.x-2 or rect.end.x>bounds.end.x+2):clipped=true
 			var height:=0.0; var width:=0.0; var available: Vector2=node.size
 			if node is Label:
-				height=node.get_line_count()*node.get_line_height()
-				if node.autowrap_mode==TextServer.AUTOWRAP_OFF:width=font.get_multiline_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,pixels).x
+				height=node.get_line_count()*node.get_line_height()+maxi(0,node.get_line_count()-1)*node.get_theme_constant("line_spacing")
+				if node.autowrap_mode==TextServer.AUTOWRAP_OFF and not node.get_meta("reading_single_line",false):width=font.get_multiline_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,pixels).x
 			elif node is RichTextLabel:
 				height=node.get_content_height() if not node.scroll_active else 0.0
 			elif node is Button:
@@ -122,9 +123,10 @@ func inspect(id: String, target: Node=null, shot: bool=false) -> void:
 	if target==null:return
 	ui_expect(not target is CanvasItem or target.is_visible_in_tree(),"real UI visible "+id)
 	var before:=checks;var errors:=failures.size()
+	density(target,id)
 	census(target,id)
 	ui_expect(checks>before,"real text inspected "+id)
-	if take_shots and shot and current_locale=="ko" and is_equal_approx(current_scale,1):await screenshot(id)
+	if take_shots and shot and is_equal_approx(current_scale,1):await screenshot(id)
 	for scroll in target.find_children("*","ScrollContainer",true,false):
 		if not scroll.is_visible_in_tree():continue
 		if scroll.horizontal_scroll_mode==ScrollContainer.SCROLL_MODE_DISABLED:
@@ -132,11 +134,80 @@ func inspect(id: String, target: Node=null, shot: bool=false) -> void:
 		elif scroll.get_h_scroll_bar().max_value>scroll.get_h_scroll_bar().page+2:
 			scroll.scroll_horizontal=roundi(scroll.get_h_scroll_bar().max_value);await settle(2);census(scroll,id+"_right_end");scroll.scroll_horizontal=0
 		if scroll.get_v_scroll_bar().max_value>scroll.get_v_scroll_bar().page+2:
-			scroll.scroll_vertical=roundi(scroll.get_v_scroll_bar().max_value);await settle(2);census(scroll,id+"_end");scroll.scroll_vertical=0
+			var footer: Control=target.find_child("FacilityInfoFooter",true,false)
+			var footer_bounds: Rect2=footer.get_global_rect() if footer!=null else Rect2()
+			scroll.scroll_vertical=roundi(scroll.get_v_scroll_bar().max_value);await settle(2);census(scroll,id+"_end")
+			if str(scroll.name)=="FacilityEffectScroll":ui_expect(footer!=null and footer.get_global_rect()==footer_bounds,"facility footer stays fixed at effect scroll end")
+			scroll.scroll_vertical=0
 	cases.append({"id":id,"locale":current_locale,"scale":current_scale,"checks":checks-before,"failures":failures.size()-errors})
+
+func density(target: Node, screen: String) -> void:
+	# These checks inspect actual slots and authored words, rather than reducing
+	# font size or accepting a clipped caption because its node fits the panel.
+	if screen.begins_with("care_") or screen.begins_with("traits_") or screen.begins_with("promotion_choice_"):
+		ui_expect(target.find_child("MonsterNicknameInput",true,false)==null,"nickname editor only belongs to records")
+	if screen.begins_with("care_"):
+		ui_expect(target.find_child("CareProgress",true,false)==null and target.find_child("CareHint",true,false)==null,"care omits fractional progress and duplicate instructions")
+		ui_expect(target.find_child("BondNextEffect",true,false)!=null,"care shows current and next bond rank")
+	for node in target.find_children("*","Control",true,false):
+		if not node.is_visible_in_tree():continue
+		if node is Button and node.get_meta("reading_whole_words",false):
+			var original: String=str(node.get_meta("authored_caption",node.text))
+			ui_expect(node.text.replace("\n"," ")==original.replace("\n"," "),screen+" button wraps at spaces only "+str(node.name))
+		if node is Label and node.get_meta("reading_single_line",false):
+			var row: Node=node.get_parent()
+			while row!=null and not row is Button:row=row.get_parent()
+			ui_expect(node.get_line_count()==1 and row!=null and row.tooltip_text.contains(node.text),screen+" roster single line retains full tooltip "+str(node.name))
+		if node is PanelContainer and node.get_meta("reading_panel",false):
+			var inset: StyleBox=node.get_theme_stylebox("panel")
+			for side in [SIDE_LEFT,SIDE_RIGHT,SIDE_TOP,SIDE_BOTTOM]:ui_expect(inset.get_content_margin(side)>=24,screen+" card inset >=24 "+str(node.name)+str(side))
+		if node is Label and (node.get_meta("reading_whole_words",false) or str(node.name).begins_with("Difficulty")):
+			if node.get_line_count()>1:ui_expect(node.get_theme_constant("line_spacing")>=floori(node.get_theme_font("font").get_height(node.get_theme_font_size("font_size"))*.3),screen+" text leading >=30% "+str(node.name))
+			if str(node.name).begins_with("TraitName_") or str(node.name) in ["PromotionName","MonsterRole","DifficultyHeading"]:
+				var words:=RegEx.new();words.compile("[A-Za-z][A-Za-z'-]*|[가-힣]+")
+				var shaped:=TextParagraph.new();shaped.width=node.size.x
+				shaped.break_flags=TextServer.BREAK_MANDATORY|TextServer.BREAK_WORD_BOUND
+				shaped.add_string(node.text,node.get_theme_font("font"),node.get_theme_font_size("font_size"),current_locale)
+				for word in words.search_all(node.text):
+					ui_expect(node.get_theme_font("font").get_string_size(word.get_string(),HORIZONTAL_ALIGNMENT_LEFT,-1,node.get_theme_font_size("font_size")).x<=node.size.x+2,screen+" whole heading word fits "+str(node.name))
+					for i in range(1,shaped.get_line_count()):
+						var boundary: int=shaped.get_line_range(i).x
+						ui_expect(boundary<=word.get_start() or boundary>=word.get_end(),screen+" no middle-word heading break "+str(node.name)+" "+word.get_string())
+				if current_locale=="zh_CN":ui_expect(node.get_line_count()==node.text.split("\n").size(),screen+" Chinese heading stays on authored lines "+str(node.name))
+	if screen=="difficulty_compare":
+		ui_expect(target.find_children("*","ScrollContainer",true,false).is_empty(),"difficulty selection never scrolls")
+		for copy in target.find_children("*","Label",true,false):ui_expect(not copy.text.contains("%"),"difficulty selection has no percentages")
+		for id in Difficulty.IDS:
+			var card: Control=target.find_child("DifficultyCard_"+id,true,false)
+			ui_expect(card!=null,"difficulty reading card exists "+id)
+			if card!=null:
+				for copy in card.get_children():
+					if copy is Label or copy is Button:ui_expect(Rect2(Vector2(24,24),card.size-Vector2(48,48)).encloses(copy.get_rect()),"difficulty card inset >=24 "+str(copy.name))
+	for id in ["ResultTitleBanner","ResultMetricsBanner","ResultRewards"]:
+		var panel: Control=target.find_child(id,true,false)
+		if panel==null or not panel.is_visible_in_tree():continue
+		for copy in panel.get_children():
+			if copy is Label:ui_expect(Rect2(Vector2(24,24),panel.size-Vector2(48,48)).grow(.5).encloses(copy.get_rect()),"result panel inset >=24 "+str(copy.name))
+	var growth_scroll: Control=target.find_child("ResultGrowthScroll",true,false)
+	if growth_scroll!=null:
+		var bounds:=Rect2(Vector2(24,24),growth_scroll.get_parent().size-Vector2(48,48))
+		ui_expect(bounds.encloses(growth_scroll.get_rect()),"result reading scroll inset >=24")
+		ui_expect(target.find_child("ResultColumn_0",true,false)==null,"detail cards omit unused table headings")
+	var preview: Control=target.find_child("ResultTrainingPreview",true,false)
+	if preview!=null and preview.is_visible_in_tree():
+		for child in preview.get_children():
+			if child is HBoxContainer:ui_expect(Rect2(Vector2(24,24),preview.size-Vector2(48,48)).encloses(child.get_rect()),"training preview inset >=24")
+	if screen.begins_with("facility_"):
+		var body: Control=target.find_child("FacilityInfoBody",true,false)
+		var footer: Control=target.find_child("FacilityInfoFooter",true,false)
+		if body!=null:
+			ui_expect(body.position==Vector2(24,24) and body.size==body.get_parent().size-Vector2(48,48),"facility body inset >=24")
+			ui_expect(footer!=null and footer.get_parent()==body,"facility costs and action outside effect scroll")
+			if footer!=null:ui_expect(body.get_global_rect().grow(1).encloses(footer.get_global_rect()),"facility footer always visible")
 
 func screenshot(id: String) -> void:
 	if DisplayServer.get_name()=="headless":return
+	print("STAGE6_CAPTURE_BEGIN ",suite," ",id)
 	# Capture the named feature, rather than the top of a long result list.
 	var focus_name: String={"result_levels":"ResultLevelUpCard_slime","result_bond":"ResultBondCard_slime","growth_review_20":"ResultGrowthReport","result_trait_notice":"ResultTraitNotice_slime"}.get(id,"")
 	if focus_name!="":
@@ -148,11 +219,19 @@ func screenshot(id: String) -> void:
 			await settle(3)
 	await RenderingServer.frame_post_draw
 	var picture:=get_viewport().get_texture().get_image()
-	var path: String="res://tmp/v140_stage6/shots/"+suite+"/"+id+".png"
+	var path: String="res://"+OS.get_environment("MAWANG_QA_OUTPUT")+"/shots/"+suite+"/"+id+".png"
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(path.get_base_dir()))
 	ui_expect(picture.save_png(path)==OK,"native viewport image saved "+id)
+	print("STAGE6_CAPTURE_SAVED ",suite," ",id)
 	shot_ids.append({"id":id,"path":path,"width":picture.get_width(),"height":picture.get_height()})
 	if id=="result_levels":await screenshot("result_trait_notice")
+
+func inspect_extra_capture() -> void:
+	GameState.day=20
+	open_monster("slime","care");await inspect("care_slime",null,true)
+	game._set_screen("title",false);game.start_flow.open_difficulty()
+	await inspect("difficulty_compare",game.ui_layer.find_child("DifficultySelection",true,false),true)
+	game.start_flow.cancel_difficulty()
 
 func inspect_screens() -> void:
 	GameState.day=20;GameState.difficulty="normal"
@@ -162,6 +241,13 @@ func inspect_screens() -> void:
 	game.result_summary={"win":true,"growth_report":{"key":"damage","value":125.5},"metrics":{"facility_effects":{"recovery_healing":12345,"ward_damage_reduced":6789}}}
 	game.growth_report_state={"day":20,"day1_damage":100}
 	game._set_screen("result",false);await inspect("result_levels",null,true)
+	ui_expect(game.ui_layer.find_child("ResultLevelUpCard_slime",true,false).size.y<=game.ui_layer.find_child("ResultGrowthScroll",true,false).size.y,"one level-up card fits the reading viewport")
+	game.ui_layer.find_child("ResultDetailsButton",true,false).pressed.emit();await settle()
+	await inspect("result_details")
+	for row in game.last_growth_summary:
+		var detail: Label=game.ui_layer.find_child("ResultDetail_"+str(row.monster_id),true,false)
+		ui_expect(detail!=null and detail.text.contains(str(int(row.get("damage_dealt",0)))),"detailed record retains damage for "+str(row.monster_id))
+	game.ui_layer.find_child("ResultDetailsClose",true,false).pressed.emit();await settle()
 	game._toggle_result_level_cards();await inspect("result_levels_expanded")
 	var scroll: ScrollContainer=game.ui_layer.find_child("ResultGrowthScroll",true,false)
 	var bond_card: Control=game.ui_layer.find_child("ResultBondCard_slime",true,false)
@@ -186,7 +272,19 @@ func inspect_screens() -> void:
 		var options: Array=game._evolution_rules_for_monster(species)
 		for index in options.size():
 			if str(options[index].id)==form:game.management_scene.monster_ui.promotion_choice=index
-		open_monster(species,"promotion");await inspect("promotion_choice_"+form,null,promoted==0)
+		open_monster(species,"promotion")
+		if promoted==0 and current_locale=="ko" and is_equal_approx(current_scale,1):
+			await settle()
+			var viewport_rect: Rect2=game.ui_layer.find_child("MonsterGrowthScroll",true,false).get_global_rect()
+			var button_rect: Rect2=game.ui_layer.find_child("PromotionStatsToggle",true,false).get_global_rect()
+			ui_expect(viewport_rect.grow(1).encloses(button_rect),"normal Korean promotion stats button is fully visible before scrolling "+str([viewport_rect,button_rect]))
+		await inspect("promotion_choice_"+form,null,promoted==0)
+		if promoted==0:
+			game.ui_layer.find_child("PromotionStatsToggle",true,false).pressed.emit();await settle()
+			ui_expect(game.ui_layer.find_child("PromotionStatChanges",true,false)!=null,"promotion stats expand through button")
+			ui_expect(game.ui_layer.find_child("MonsterGrowthScroll",true,false).get_global_rect().grow(1).encloses(game.ui_layer.find_child("PromotionStatChanges",true,false).get_global_rect()),"expanded promotion stats are fully revealed")
+			await inspect("promotion_stats_expanded")
+			game.ui_layer.find_child("PromotionStatsToggle",true,false).pressed.emit();await settle()
 		ui_expect(game.ui_layer.find_child("PromotionName",true,false).text==LanguageSettings.ui_text(str(rule.display_name)),"actual selected promotion branch "+form)
 		var scene:=Stage6Promotion.new();game.ui_layer.add_child(scene)
 		scene.setup(game,Stage6Promotion.from_rule(game,species,rule,game.management_scene.monster_portrait_path(species)))
@@ -205,6 +303,12 @@ func inspect_screens() -> void:
 		open_monster(species,"care");await inspect("care_"+species,null,i==0)
 		game.monster_roster[species].unlocked_memory_ids=["bond_%s_rank_4"%species]
 		open_monster(species,"memory");await inspect("memory_"+species,null,i==0)
+		if i==0:
+			game.ui_layer.find_child("MemoryBondEffectsToggle",true,false).pressed.emit();await settle()
+			ui_expect(game.ui_layer.find_child("MemoryBondEffects",true,false)!=null,"all bond effects expand through button")
+			ui_expect(game.ui_layer.find_child("MonsterGrowthScroll",true,false).get_global_rect().grow(1).encloses(game.ui_layer.find_child("MemoryBondEffects",true,false).get_global_rect()),"expanded bond effects are fully revealed")
+			await inspect("bond_effects_expanded")
+			game.ui_layer.find_child("MemoryBondEffectsToggle",true,false).pressed.emit();await settle()
 	game.monster_roster=complete_roster.duplicate(true)
 	game.monster_roster.slime.personal_record=full_record()
 	open_monster("slime","records");await inspect("personal_records",null,true)
@@ -336,7 +440,7 @@ func inspect_preparation() -> void:
 	game.result_summary={"win":true,"management_only":true}
 	game._set_screen("result",false)
 	await inspect("preparation_result")
-	ui_expect(game.ui_layer.find_child("ResultPreviewUnavailable",true,false)!=null,"preparation-only guidance present")
+	ui_expect(not game.ui_layer.find_child("ResultTrainingPreview",true,false).visible,"preparation-only hides redundant training guidance")
 	ui_expect(game.ui_layer.find_child("ResultPreviewHeading",true,false)==null,"no overlapping duplicate preparation heading")
 
 func inspect_selected_and_chrome() -> void:
@@ -372,5 +476,7 @@ func inspect_preview(map_view: Node, kind: String, cell: Vector2i, expected: Str
 	map_view.update_preview(map_view.screen_cell(Vector2(cell)+Vector2(.5,.5)))
 	ui_expect(map_view.preview.get("ok",false),"actual synergy preview placement "+expected)
 	ui_expect(map_view.facility_preview.visible,"actual synergy preview visible "+expected)
+	ui_expect(not map_view.status_text.visible,"placement warning is shown once in feedback band")
 	ui_expect(expected in map_view.facility_preview.get_meta("facility_preview",{}).get("synergies",[]),"actual displayed synergy "+expected)
 	await inspect("facility_synergy_"+expected,map_view.facility_preview,true);map_view.cancel_build()
+	ui_expect(map_view.status_text.visible,"placement cancellation restores normal status slot")

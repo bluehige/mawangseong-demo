@@ -64,7 +64,7 @@ func check_names() -> void:
 	expect(fallback==str(DataRegistry.monster("slime").display_name),"empty nickname defaults to species name")
 	for pair in [["  말랑 벽  ","말랑 벽"],["abcdefghijk","abcdef"],["スライムさんです","スライムさん"],[" \n\t ",""],["<>@#/\\\"😀",""]]:
 		expect(Bond.nickname(pair[0])==pair[1],"nickname sanitizer "+str(pair))
-	open_monster("slime"); await settle()
+	open_monster("slime","records"); await settle()
 	var input: LineEdit=game.ui_layer.find_child("MonsterNicknameInput",true,false)
 	input.text="말랑이"; game.ui_layer.find_child("MonsterNicknameSave",true,false).pressed.emit(); await settle()
 	expect(game.monster_roster.slime.nickname=="말랑이" and game.ui_layer.find_child("MonsterName",true,false).text=="말랑이","input persists and management name uses nickname")
@@ -88,7 +88,7 @@ func check_names() -> void:
 	game.last_growth_summary=[{"monster_id":"slime","bond_before":24,"bond_after":26,"bond_gain":2}]
 	game.result_summary={"win":true}; game._set_screen("result",false); await settle()
 	expect(game.ui_layer.find_child("ResultName_slime",true,false).text=="말랑이","result uses nickname")
-	open_monster("slime"); expect(game._set_monster_nickname("slime","  "),"clear nickname accepted")
+	open_monster("slime","records"); expect(game._set_monster_nickname("slime","  "),"clear nickname accepted")
 	expect(game._monster_companion_name("slime")==fallback,"blank restores existing species identity")
 	game._clear_units()
 

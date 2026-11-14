@@ -30,7 +30,9 @@ func run() -> void:
 		await spawn()
 		for locale in ["ko","en","zh_CN"]:
 			LanguageSettings.set_locale(locale,false)
-			for text_scale in [1.0,1.5]:
+			# Current presets plus the historical 1.5 probe that exposed eight
+			# English description failures before the copy was shortened.
+			for text_scale in [1.0,1.15,1.3,1.5]:
 				UISettings.text_scale=text_scale
 				game._set_screen("title",false); game.start_flow.open_difficulty()
 				await settle()
@@ -42,7 +44,7 @@ func run() -> void:
 					if str(label.name).begins_with("DifficultyDescription_"):
 						expect(label.get_line_count()==1,locale+" description stays on one line")
 						expect(label.get_theme_font("font").get_string_size(label.text,HORIZONTAL_ALIGNMENT_LEFT,-1,label.get_theme_font_size("font_size")).x<=label.size.x,locale+" no description horizontal overflow")
-						expect(label.position.y==392,locale+" description remains below its choice")
+						expect(label.position.y>=112 and label.position.y+label.size.y<=276,locale+" description remains below its choice")
 				for button in panel.find_children("*","Button",true,false):
 					var font: Font=button.get_theme_font("font")
 					expect(font.get_string_size(button.text,HORIZONTAL_ALIGNMENT_LEFT,-1,button.get_theme_font_size("font_size")).x<button.size.x-32,locale+" no button overflow "+button.name)

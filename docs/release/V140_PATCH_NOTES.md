@@ -14,7 +14,7 @@
 
 16종의 몬스터에 두 갈래씩, 총 32가지 승급 형태가 추가됐습니다. 각 분기는 모습뿐 아니라 행동도 달라집니다. 승급 장면은 건너뛸 수 있습니다.
 
-쉬움은 넉넉한 자원과 빠른 성장을, 어려움은 강한 적과 정예의 압박을 제공합니다. 난이도 비교표와 추천 안내, 난이도를 낮추는 선택, 패배 원인과 같은 배치로 재도전하는 기능을 마련했습니다. 한국어·영어·중국어 대사도 다듬었습니다. 기존 저장으로 이어서 플레이할 수 있습니다.
+쉬움은 넉넉한 자원과 빠른 성장을, 어려움은 강한 적과 정예의 압박을 제공합니다. 간결한 난이도 안내, 난이도를 낮추는 선택, 패배 원인과 같은 배치로 재도전하는 기능을 마련했습니다. 한국어·영어·중국어 대사도 다듬었습니다. 기존 저장으로 이어서 플레이할 수 있습니다.
 
 ## Steam / in-game announcement — English
 
@@ -28,7 +28,7 @@ Building upgrades now improve their combat effects. Use three facility synergies
 
 Discover 32 new promotion forms across 16 species, with two branches each. Their behavior changes along with their appearance. Promotion scenes can be skipped.
 
-Easy offers more resources and faster growth; Hard brings stronger enemies and elite pressure. Compare difficulty options and recommendations before starting. You can lower difficulty, review what went wrong after a defeat, and retry with the same formation or adjust it first. Korean, English and Simplified Chinese dialogue has also been refined. Continue your adventure with your existing save.
+Easy offers more resources and faster growth; Hard brings stronger enemies and elite pressure. See each difficulty’s main features before starting. You can lower difficulty, review what went wrong after a defeat, and retry with the same formation or adjust it first. Korean, English and Simplified Chinese dialogue has also been refined. Continue your adventure with your existing save.
 
 ## Steam／游戏公告 — 简体中文
 
@@ -42,7 +42,7 @@ Easy offers more resources and faster growth; Hard brings stronger enemies and e
 
 16种魔物各有两条新晋升路线，共新增32种形态。不同分支不只外形不同，行动方式也各有特点。晋升演出可以跳过。
 
-简单难度提供更充足的资源与更快成长，困难难度则带来更强的敌人与精英压力。新增难度对比与推荐说明。你可以降低难度，在失败后查看原因，并选择沿用原有布置重试，或调整后再战。韩语、英语及简体中文对话也经过润色。你可以读取原有存档，继续守护魔王城。
+简单难度提供更充足的资源与更快成长，困难难度则带来更强的敌人与精英压力。开始前可简明查看各难度的特点。你可以降低难度，在失败后查看原因，并选择沿用原有布置重试，或调整后再战。韩语、英语及简体中文对话也经过润色。你可以读取原有存档，继续守护魔王城。
 
 ## Google Play 출시 노트
 
@@ -55,7 +55,7 @@ Easy offers more resources and faster growth; Hard brings stronger enemies and e
 • 별명과 개인 전적, 하루 두 번 돌보기, 유대 효과와 새로운 추억을 만나보세요.
 • 건물 강화와 세 가지 시설 연계가 실제 전투를 돕습니다.
 • 16종의 몬스터에 두 갈래씩, 32가지 승급 형태가 추가됩니다.
-• 난이도 비교와 낮추기, 패배 원인 안내와 재도전이 편해졌습니다.
+• 난이도 안내와 낮추기, 패배 원인 안내와 재도전이 편해졌습니다.
 • 한국어·영어·중국어 대사를 다듬었습니다.
 </ko-KR>
 <en-US>
@@ -64,7 +64,7 @@ Grow closer to your companions in 1.4.0!
 • Add nicknames, track records, care for companions twice a day, and discover bond effects and memories.
 • Strengthen buildings and use three facility synergies.
 • Explore 32 promotion forms across 16 species.
-• Compare difficulty options, lower difficulty, and retry with clearer defeat reports.
+• Clear difficulty guidance, lowering options, and retries with defeat reports.
 • Refined Korean, English and Simplified Chinese dialogue.
 </en-US>
 <zh-CN>
@@ -73,7 +73,7 @@ Grow closer to your companions in 1.4.0!
 • 为伙伴起昵称、查看个人战绩，每天可照料两次，体验羁绊效果与新回忆。
 • 强化建筑，运用三种设施联动帮助战斗。
 • 16种魔物各有两条晋升路线，共新增32种形态。
-• 更清楚的难度对比、降低难度确认、败因说明与重试选项。
+• 简明的难度说明、降低难度确认、败因说明与重试选项。
 • 润色韩语、英语及简体中文对话。
 </zh-CN>
 ```

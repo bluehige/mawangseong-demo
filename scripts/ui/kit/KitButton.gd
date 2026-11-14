@@ -22,6 +22,7 @@ func _init() -> void:
 
 func configure(caption: String, variant: VariantStyle = VariantStyle.BASIC, icon_id: String = "", help: String = "") -> KitButton:
 	text = caption
+	set_meta("authored_caption",caption)
 	icon = Kit.Icons.get_icon(icon_id) if not icon_id.is_empty() else null
 	set_variant(variant)
 	tooltip_text = help if not help.is_empty() else caption

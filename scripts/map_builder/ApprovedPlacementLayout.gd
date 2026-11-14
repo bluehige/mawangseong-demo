@@ -89,7 +89,7 @@ static func free_rect(rect: Rect2, safe: Rect2, obstacles: Array[Rect2]) -> bool
 		if rect.intersects(obstacle): return false
 	return true
 
-static func radial_group(center: Vector2, radius: float, screen: Vector2, obstacles: Array[Rect2], with_info: bool, info_height: float = 268) -> Dictionary:
+static func radial_group(center: Vector2, radius: float, screen: Vector2, obstacles: Array[Rect2], with_info: bool, info_height: float = 268, info_width: float = 360) -> Dictionary:
 	# A candidate is always one rigid circle/arc, never five independent searches.
 	var safe := Rect2(Vector2(12,12),screen-Vector2(24,24))
 	var edge := minf(minf(center.x,screen.x-center.x),minf(center.y,screen.y-center.y))
@@ -117,8 +117,8 @@ static func radial_group(center: Vector2, radius: float, screen: Vector2, obstac
 			# Adjacent on the emptier side; never search remote map vacancies.
 			var sides := [1,-1] if center.x<screen.x/2 else [-1,1]
 			for side in sides:
-				var x: float = center.x+radius+56 if side>0 else center.x-radius-56-360
-				var panel := Rect2(Vector2(x,center.y-info_height/2),Vector2(360,info_height))
+				var x: float = center.x+radius+56 if side>0 else center.x-radius-56-info_width
+				var panel := Rect2(Vector2(x,center.y-info_height/2),Vector2(info_width,info_height))
 				if not free_rect(panel,safe,obstacles): continue
 				if rects.any(func(rect): return panel.intersects(rect.grow(4))): continue
 				result["panel"] = panel

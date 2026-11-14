@@ -343,7 +343,11 @@ func label(parent: Node, content: String, rect: Rect2, font_size: int, id: Strin
 	result.set_meta("hud_text_fit",true)
 	result.text = content; result.position = rect.position; result.size = rect.size
 	parent.add_child(result)
-	preload("res://scripts/ui/DialogueLayout.gd").fit_label(result,rect,20)
+	if id.begins_with("Difficulty"):
+		result.set_meta("dialogue_layout_managed",true)
+		result.autowrap_mode=TextServer.AUTOWRAP_WORD
+		result.add_theme_constant_override("line_spacing",ceili(result.get_theme_font("font").get_height(result.get_theme_font_size("font_size"))*.3))
+	else:preload("res://scripts/ui/DialogueLayout.gd").fit_label(result,rect,20)
 	return result
 
 func raster_panel(parent: Control, rect: Rect2, id: String) -> Panel:
@@ -363,6 +367,8 @@ func button(parent: Control, content: String, rect: Rect2, callback: Callable, i
 		result.add_theme_stylebox_override(state,style)
 	result.name = id; result.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	result.set_meta("uiux_external_button",true)
+	if id.begins_with("Difficulty"):
+		result.set_meta("reading_whole_words",true);result.set_meta("authored_caption",content)
 	parent.add_child(result); result.position = rect.position; result.custom_minimum_size = rect.size; result.size = rect.size
 	result.pressed.connect(callback)
 	return result
@@ -392,20 +398,23 @@ func open_difficulty() -> void:
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	for i in GameState.Difficulty.IDS.size():
 		var id: String = GameState.Difficulty.IDS[i]
-		var choice := button(panel,difficulty_text(id),Rect2(110+i*414,302,392,80),select_difficulty.bind(id),"Difficulty_"+id)
+		var card := Panel.new()
+		card.name="DifficultyCard_"+id;card.position=Vector2(112+i*416,254);card.size=Vector2(384,520)
+		panel.add_child(card)
+		var choice := button(card,difficulty_text(id),Rect2(24,32,336,88),select_difficulty.bind(id),"Difficulty_"+id)
 		choice.toggle_mode = true
 		choice.add_theme_color_override("font_pressed_color",Color("#ffe09a"))
 		choice.add_theme_color_override("font_hover_pressed_color",Color("#ffe09a"))
 		choice.set_pressed_no_signal(id == selected_difficulty)
-		var description := label(panel,difficulty_text(id+"_desc"),Rect2(106+i*414,392,400,180),26,"DifficultyDescription_"+id)
+		var description := label(card,difficulty_text(id+"_desc"),Rect2(24,156,336,84),26,"DifficultyDescription_"+id)
 		description.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var hint := label(panel,difficulty_text("locked"),Rect2(120,896,1200,60),26,"DifficultyLockedHint")
+	var hint := label(panel,difficulty_text("locked"),Rect2(120,820,1200,72),26,"DifficultyLockedHint")
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	button(panel,difficulty_text("cancel"),Rect2(190,958,420,64),cancel_difficulty,"DifficultyCancelButton")
-	button(panel,difficulty_text("start"),Rect2(830,958,420,64),confirm_difficulty,"DifficultyStartButton")
+	button(panel,difficulty_text("cancel"),Rect2(190,948,420,64),cancel_difficulty,"DifficultyCancelButton")
+	button(panel,difficulty_text("start"),Rect2(830,948,420,64),confirm_difficulty,"DifficultyStartButton")
 	preload("res://scripts/ui/DifficultyFeaturesUI.gd").comparison(root,panel)
-	panel.get_node("Difficulty_normal").grab_focus()
+	select_difficulty(selected_difficulty)
+	panel.find_child("Difficulty_normal",true,false).grab_focus()
 
 func difficulty_text(key: String) -> String:
 	return GameState.Difficulty.text(key,LanguageSettings.locale)
@@ -415,6 +424,13 @@ func select_difficulty(id: String) -> void:
 	for candidate in GameState.Difficulty.IDS:
 		var choice := root.ui_layer.find_child("Difficulty_"+candidate,true,false) as Button
 		if choice != null: choice.set_pressed_no_signal(candidate == id)
+		var card: Control=root.ui_layer.find_child("DifficultyCard_"+candidate,true,false)
+		if card!=null:
+			var style:=StyleBoxFlat.new()
+			style.bg_color=Color("25172ce8") if candidate==id else Color("110f1ad9")
+			style.border_color=Color("e8bd76") if candidate==id else Color("67546e")
+			style.set_border_width_all(3 if candidate==id else 1);style.set_corner_radius_all(16)
+			card.add_theme_stylebox_override("panel",style)
 
 func cancel_difficulty() -> void:
 	difficulty_open = false

@@ -1,4 +1,4 @@
-"""Stage-6 targeted checks. All generated files and isolated app data stay in tmp/v140_stage6.
+"""Stage-6 targeted checks. All generated files and isolated app data stay in tmp/v140_stage6c.
 
 legacy-fixtures: materialize unchanged 29990e4c product files and call its real writer.
 save: continue the three historical fixtures for one day each and reload.
@@ -12,13 +12,24 @@ run_v140_stage1's ownership / whole-PC capacity checks.
 import json, os, sys, subprocess, hashlib
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'tmp/v140_stage6'
-FROZEN_DIFFICULTY='ec647d07324316f1453ea23c64ee0cf5429c4cd154a56a8b84880a5f919704ab'
+OUT=ROOT/os.environ.get('MAWANG_QA_OUTPUT','tmp/v140_stage6c')
+FROZEN_RULES_REVISION='469a818b'
+
+def run_with_capacity_retry(runner,scene,args):
+    import time
+    began=time.monotonic()
+    while True:
+        status=runner.run(scene,args)
+        result=json.loads((runner.OUT/scene/'latest.json').read_text(encoding='utf-8'))
+        if not result['capacity_overflow']:return status
+        if time.monotonic()-began>=3600:raise TimeoutError('Capacity interruptions exceeded 60 minutes')
+        print('Capacity stop excluded; retrying after 60 seconds',flush=True)
+        time.sleep(60)
 
 def prepare_legacy():
     import io, json, hashlib, re, shutil, subprocess, zipfile
     from pathlib import Path
-    root=ROOT; target=root/'tmp/v140_stage6/legacy133'; sha='29990e4c'
+    root=ROOT; target=OUT/'legacy133'; sha='29990e4c'
     target.mkdir(parents=True,exist_ok=True)
     raw=subprocess.check_output(['git','archive','--format=zip',sha,'scripts','data','scenes','project.godot','tools/tests'])
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
@@ -45,14 +56,14 @@ def prepare_legacy():
     shutil.copy2(root/'.godot/uid_cache.bin',target/'.godot/uid_cache.bin')
     for extension in ['gd','tscn']:shutil.copy2(root/('tools/tests/V140Stage6Legacy133Fixture.'+extension),target/('tools/tests/V140Stage6Legacy133Fixture.'+extension))
     assert all(hashlib.sha256((target/n).read_bytes()).hexdigest()==digest for n,digest in provenance.items())
-    (root/'tmp/v140_stage6/legacy133_provenance.json').write_text(json.dumps({'revision':subprocess.check_output(['git','rev-parse',sha]).decode().strip(),'product_files':provenance,'product_files_unchanged':True},indent=2),encoding='utf-8')
+    (OUT/'legacy133_provenance.json').write_text(json.dumps({'revision':subprocess.check_output(['git','rev-parse',sha]).decode().strip(),'product_files':provenance,'product_files_unchanged':True},indent=2),encoding='utf-8')
     print('Historical product files verified:',len(provenance))
 
 def contact_sheets():
     from pathlib import Path
     from PIL import Image, ImageDraw, ImageFont
     import json, math
-    root=ROOT;base=root/'tmp/v140_stage6/shots'
+    root=ROOT;base=OUT/'shots'
     labels={
      'result_levels':'레벨업·성장 카드', 'result_trait_notice':'갈림길 도달 알림', 'result_bond':'유대·새 추억', 'growth_review_20':'DAY20 성장 돌아보기',
      'traits_slime':'성장 특성 선택', 'care_':'성격·돌보기', 'memory_':'추억 목록', 'personal_records':'별명·개인 전적',
@@ -63,7 +74,7 @@ def contact_sheets():
      'promotion_choice_':'승급 분기 선택', 'promotion_scene_':'승급 장면'}
     font=ImageFont.truetype('C:/Windows/Fonts/malgun.ttf',24)
     for suite,title in [('shots_pc','PC 1920×1080 · 한국어 · 보통'),('shots_android','Android 대표 2340×1080 · 한국어 · 보통')]:
-        info=json.loads((root/'tmp/v140_stage6/stage6/ui'/f'{suite}_summary.json').read_text(encoding='utf-8'))
+        info=json.loads((OUT/'stage6/ui'/f'{suite}_summary.json').read_text(encoding='utf-8'))
         shots=info['shots'];assert shots and not info['failures']
         frames=[]
         if suite=='shots_android':
@@ -100,9 +111,11 @@ def contact_sheets():
 def main():
     os.chdir(ROOT)
     OUT.mkdir(parents=True,exist_ok=True)
-    os.environ['MAWANG_QA_OUTPUT']='tmp/v140_stage6'
+    os.environ['MAWANG_QA_OUTPUT']=str(OUT.relative_to(ROOT))
     import run_v140_stage1 as runner
-    assert hashlib.sha256((ROOT/'data/difficulty.json').read_bytes()).hexdigest()==FROZEN_DIFFICULTY
+    before=json.loads(subprocess.check_output(['git','show',FROZEN_RULES_REVISION+':data/difficulty.json']))
+    current=json.loads((ROOT/'data/difficulty.json').read_text(encoding='utf-8'))
+    assert {k:v for k,v in current.items() if k!='text'}=={k:v for k,v in before.items() if k!='text'}
     old_wave=subprocess.check_output(['git','show','0303ffb9:scripts/combat/WaveManager.gd'],cwd=ROOT)
     (OUT/'LegacyWaveManager.gd').write_bytes(old_wave.replace(b'class_name WaveManager',b''))
     command=sys.argv[1] if len(sys.argv)>1 else 'save'
@@ -125,37 +138,42 @@ def main():
         return status
     if command=='save':return runner.run('V140Stage6SaveTest')
     if command=='ui-facilities':
-        # Keep each completed combination independently reviewable when another
-        # project starts Godot during a long matrix. Retry capacity stops only.
+        # Reuse each loaded game for its nine locale/scale combinations, just
+        # like ui-matrix. The scene resets facility state for every combination.
+        # Engines remain serial; only capacity interruptions are retried.
         import time
         manifest=[];capacity_started=None
         for suite,size,extra in [('pc720','1280x720',[]),('pc1080','1920x1080',[]),('android','2340x1080',['--mobile-touch-ui'])]:
-            for language in ['ko','en','zh_CN']:
-                for scale in ['1.0','1.15','1.3']:
-                    args=['size='+size,'suite='+suite+'_facilities','language='+language,'scale='+scale,'facilities=true',*extra]
-                    while True:
-                        status=runner.run('V140Stage6UITest',args)
-                        run=json.loads((OUT/'V140Stage6UITest/latest.json').read_text(encoding='utf-8'))
-                        if not run['capacity_overflow']:break
-                        if capacity_started is None:capacity_started=time.monotonic()
-                        if time.monotonic()-capacity_started>=3600:raise TimeoutError('Capacity interruptions exceeded 60 minutes')
-                        print('Capacity stop excluded; retrying this combination after 60 seconds',flush=True)
-                        time.sleep(60)
-                    manifest.append(dict(suite=suite+'_facilities',locale=language,scale=scale,run=run))
-                    (OUT/'ui_facilities_manifest.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8')
-                    if status:return status
+            args=['size='+size,'suite='+suite+'_facilities','facilities=true',*extra]
+            while True:
+                status=runner.run('V140Stage6UITest',args)
+                run=json.loads((OUT/'V140Stage6UITest/latest.json').read_text(encoding='utf-8'))
+                if not run['capacity_overflow']:break
+                if capacity_started is None:capacity_started=time.monotonic()
+                if time.monotonic()-capacity_started>=3600:raise TimeoutError('Capacity interruptions exceeded 60 minutes')
+                print('Capacity stop excluded; retrying after 60 seconds',flush=True)
+                time.sleep(60)
+            manifest.append(dict(suite=suite+'_facilities',run=run))
+            (OUT/'ui_facilities_manifest.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8')
+            if status:return status
         return 0
     if command in ['ui-matrix','ui-supplement']:
         manifest=[]
         for name,size,extra in [('pc720','1280x720',[]),('pc1080','1920x1080',[]),('android','2340x1080',['--mobile-touch-ui'])]:
             if command=='ui-supplement':name+='_supplement';extra=[*extra,'supplement=true']
-            status=runner.run('V140Stage6UITest',['size='+size,'suite='+name,*extra])
-            manifest.append(dict(suite=name,run=json.loads((OUT/'V140Stage6UITest/latest.json').read_text())))
-            manifest_name={'ui-matrix':'ui_matrix_manifest.json','ui-supplement':'ui_supplement_manifest.json','ui-facilities':'ui_facilities_manifest.json'}[command]
-            (OUT/manifest_name).write_text(json.dumps(manifest,indent=2),encoding='utf-8')
-            if status:return status
+            # Optional checkpoints for a PC shared with unrelated Godot jobs.
+            # The scene and its coverage stay identical; each completed locale /
+            # scale can finish before another project starts an engine.
+            combinations=[(locale,scale) for locale in ['ko','en','zh_CN'] for scale in ['1.0','1.15','1.3']] if 'individual' in sys.argv else [(None,None)]
+            for locale,scale in combinations:
+                selection=[] if locale is None else ['language='+locale,'scale='+scale]
+                status=run_with_capacity_retry(runner,'V140Stage6UITest',['size='+size,'suite='+name,*selection,*extra])
+                manifest.append(dict(suite=name,locale=locale,scale=scale,run=json.loads((OUT/'V140Stage6UITest/latest.json').read_text())))
+                manifest_name={'ui-matrix':'ui_matrix_manifest.json','ui-supplement':'ui_supplement_manifest.json'}[command]
+                (OUT/manifest_name).write_text(json.dumps(manifest,indent=2),encoding='utf-8')
+                if status:return status
         return 0
-    if command=='capture':
+    if command in ['capture','capture-extra']:
         original=runner.subprocess.Popen
         def graphical(arguments,*args,**kwargs):
             arguments=list(arguments);arguments.remove('--headless')
@@ -163,13 +181,29 @@ def main():
             return original(arguments,*args,**kwargs)
         runner.subprocess.Popen=graphical
         manifest=[]
+        if command=='capture-extra':
+            for locale in ['en','zh_CN']:
+                for name,size,extra in [('pc','1920x1080',[]),('android','2340x1080',['--mobile-touch-ui'])]:
+                    status=run_with_capacity_retry(runner,'V140Stage6UITest',['size='+size,'suite=shots_'+name+'_'+locale,'language='+locale,'scale=1','shots=true','capture_extra=true',*extra])
+                    if status:return status
+                    if name=='android':
+                        from PIL import Image
+                        summary=json.loads((OUT/'stage6/ui'/f'shots_android_{locale}_summary.json').read_text(encoding='utf-8'))
+                        geometry=json.loads((OUT/'stage6/ui'/f'shots_android_{locale}_geometry.json').read_text(encoding='utf-8'))
+                        assert geometry['window']=='(2340, 1080)' and geometry['viewport']=='(1920.0, 1080.0)'
+                        for shot in summary['shots']:
+                            path=ROOT/shot['path'].removeprefix('res://')
+                            native=Image.open(path).convert('RGB');assert native.size==(1920,1080)
+                            native_path=path.parent/'viewport'/path.name;native_path.parent.mkdir(exist_ok=True);native_path.write_bytes(path.read_bytes())
+                            frame=Image.new('RGB',(2340,1080),'black');frame.paste(native,(210,0));frame.save(path)
+            return 0
         suites=[('shots_pc','1920x1080',[]),('shots_android','2340x1080',['--mobile-touch-ui'])]
         if 'android-only' in sys.argv:
             manifest=[row for row in json.loads((OUT/'capture_manifest.json').read_text(encoding='utf-8')) if row['suite']=='shots_pc' and row['run']['exit_code']==0]
             assert len(manifest)==1
             suites=suites[1:]
         for name,size,extra in suites:
-            status=runner.run('V140Stage6UITest',['size='+size,'suite='+name,'language=ko','scale=1','shots=true',*extra])
+            status=run_with_capacity_retry(runner,'V140Stage6UITest',['size='+size,'suite='+name,'language=ko','scale=1','shots=true',*extra])
             manifest.append(dict(suite=name,run=json.loads((OUT/'V140Stage6UITest/latest.json').read_text())))
             (OUT/'capture_manifest.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8')
             if status:return status

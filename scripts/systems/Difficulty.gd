@@ -80,6 +80,9 @@ static func combat_multiplier(id: String, rule: String, key: String) -> float:
 	return float(config.get(key,1.0)) if config.get("enabled",false) else 1.0
 
 static func comparison(id: String, key: String, locale: String) -> String:
+	# The selection screen uses a short qualitative summary. Numeric axes remain
+	# available to existing diagnostic callers, never to the selection layout.
+	if key=="summary": return text(id+"_features",locale)
 	var values:=scales(id)
 	match key:
 		"enemy":
