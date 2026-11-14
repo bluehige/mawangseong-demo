@@ -264,16 +264,6 @@
       "date_ranges": [
         {
           "from_day": 1,
-          "to_day": 1,
-          "scales": {
-            "hp": 1.3,
-            "attack": 2.7,
-            "count": 1.25,
-            "timeline": 0.8
-          }
-        },
-        {
-          "from_day": 2,
           "to_day": 3,
           "scales": {
             "hp": 1.2,
@@ -377,7 +367,8 @@
           "to_day": 20,
           "scales": {
             "hp": 0.85,
-            "attack": 1.8
+            "attack": 1.8,
+            "timeline": 0.85
           }
         },
         {
@@ -403,7 +394,8 @@
           "to_day": 24,
           "scales": {
             "hp": 0.85,
-            "attack": 1.8
+            "attack": 2.2,
+            "timeline": 0.85
           }
         },
         {
@@ -411,9 +403,10 @@
           "to_day": 25,
           "scales": {
             "hp": 0.95,
-            "attack": 2.2,
+            "attack": 2.4,
             "count": 1.15,
-            "interval": 0.8
+            "interval": 0.8,
+            "timeline": 0.85
           }
         },
         {
