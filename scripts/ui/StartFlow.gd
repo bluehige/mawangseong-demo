@@ -388,7 +388,7 @@ func open_difficulty() -> void:
 	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	art.size = panel.size; art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	panel.add_child(art)
-	var heading := label(panel, difficulty_text("title"),Rect2(120,110,1200,84),44,"DifficultyHeading")
+	var heading := label(panel, difficulty_text("title"),Rect2(120,90,1200,100),44,"DifficultyHeading")
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	for i in GameState.Difficulty.IDS.size():
 		var id: String = GameState.Difficulty.IDS[i]

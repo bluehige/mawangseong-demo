@@ -20,14 +20,14 @@ func build_monster() -> void:
 	_background()
 	root._ensure_selected_monster_available_for_defense()
 	if inspected_id == "" or not root.monster_roster.has(inspected_id) or root._monster_available_for_defense(inspected_id): inspected_id = root.selected_monster_id
-	var rail := kit_panel(Rect2(24,16,1750,68),"MonsterResourceRail")
+	var rail := kit_panel(Rect2(24,16,1750,80),"MonsterResourceRail")
 	for i in range(4):
 		var resource: String = ["gold","mana","food","infamy"][i]
 		var icon := ManagementKit.image(resource,40)
 		icon.position = Vector2(20+i*320,14)
 		rail.add_child(icon)
-		kit_copy(rail,str(GameState.get(resource)),Rect2(78+i*320,12,220,44),28,PAPER,"MonsterResource_"+resource)
-	kit_copy(rail,"DAY %02d" % GameState.day,Rect2(1450,12,250,44),28,GOLD)
+		kit_copy(rail,str(GameState.get(resource)),Rect2(78+i*320,8,220,64),28,PAPER,"MonsterResource_"+resource)
+	kit_copy(rail,"DAY %02d" % GameState.day,Rect2(1450,8,250,64),28,GOLD)
 	_preserve_layout(rail)
 	var left := kit_panel(Rect2(24,100,400,956),"MonsterRosterPanel")
 	var column := kit_content(left,20)
@@ -74,6 +74,8 @@ func build_monster() -> void:
 		var name_copy := kit_line(words,caption,"",GOLD if id == inspected_id else PAPER)
 		if owned: root._apply_companion_label(name_copy,id)
 		kit_line(words,detail,"",MUTED)
+		var row_margin: Control=content.get_parent()
+		row_margin.minimum_size_changed.connect(func():row.custom_minimum_size.y=maxf(148 if UISettings.is_touch_ui() else 124,row_margin.get_combined_minimum_size().y))
 		row.set_meta("kit_selected",id == (codex_id if list_mode == "codex" else inspected_id))
 		row.theme_type_variation = "KitPrimary" if row.get_meta("kit_selected",false) else "Button"
 		row.surface.sync(row)
@@ -105,10 +107,11 @@ func build_monster() -> void:
 	hero.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	columns.add_child(hero)
 	# S1/tutorial callers read the first label of this named detail.
-	var header := Control.new()
+	var header := VBoxContainer.new()
 	header.name = "MonsterSelectedDetail"
 	header.position = Vector2(8,8)
 	header.size = Vector2(384,300)
+	header.add_theme_constant_override("separation",8)
 	hero.add_child(header)
 	root._apply_companion_label(kit_copy(header,root._monster_companion_name(id),Rect2(0,0,384,60),42,GOLD,"MonsterName"),id)
 	var status: Dictionary = root._monster_roster_status(id)
@@ -134,6 +137,11 @@ func build_monster() -> void:
 	art.custom_minimum_size = fitted
 	art.size = fitted
 	art.position = Vector2((400-fitted.x)/2,730-fitted.y)
+	var fit_portrait := func():
+		var available: float=maxf(32,730-header.position.y-header.size.y-12)
+		var extent: Vector2=art.texture.get_size()*minf(400.0/art.texture.get_width(),minf(416,available)/art.texture.get_height())
+		art.custom_minimum_size=extent;art.size=extent;art.position=Vector2((400-extent.x)/2,730-extent.y)
+	header.resized.connect(fit_portrait);fit_portrait.call()
 	kit_copy(hero,LanguageSettings.ui_text(str(status.label)),Rect2(8,796,384,92),24,PAPER,"MonsterDeployment")
 	var tools := kit_flow(columns,true)
 	var tabs := Tabs.new()
@@ -152,6 +160,10 @@ func build_monster() -> void:
 		tab.name = "MonsterTab_"+key
 		tab.add_theme_font_size_override("font_size",UISettings.scaled_font_size(24))
 		tab.add_theme_constant_override("icon_max_width",32)
+		# Keep flow tabs wide enough for the original caption. Deferred button
+		# wrapping must not shrink a two-line caption into an icon-only slot.
+		var caption: String=entries.filter(func(entry):return str(entry.id)==str(key))[0].label
+		tab.custom_minimum_size.x=tab.get_theme_font("font").get_string_size(caption,HORIZONTAL_ALIGNMENT_LEFT,-1,tab.get_theme_font_size("font_size")).x+tab.get_theme_stylebox("normal").get_minimum_size().x+32+tab.get_theme_constant("h_separation")+12
 	var body_scroll := ScrollContainer.new()
 	body_scroll.name = "MonsterGrowthScroll"
 	body_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -187,7 +199,8 @@ func _nickname(parent: Control, id: String, roster: Dictionary) -> void:
 	nickname_input.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	nickname_input.add_theme_font_size_override("font_size",UISettings.scaled_font_size(26))
 	row.add_child(nickname_input)
-	kit_button(row,service.text("save_name"),Rect2(),_save_nickname.bind(id),"MonsterNicknameSave")
+	var save_name:=kit_button(row,service.text("save_name"),Rect2(),_save_nickname.bind(id),"MonsterNicknameSave")
+	save_name.custom_minimum_size.x=save_name.get_theme_font("font").get_string_size(service.text("save_name"),HORIZONTAL_ALIGNMENT_LEFT,-1,UISettings.scaled_font_size(26)).x+save_name.get_theme_stylebox("normal").get_minimum_size().x+12
 	nickname_input.text_submitted.connect(func(_value): _save_nickname(id))
 
 func _care(parent: Control, id: String) -> void:

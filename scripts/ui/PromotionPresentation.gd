@@ -25,7 +25,7 @@ func setup(root: Node, data: Dictionary) -> void:
 	before=_portrait(root,str(packet.before_portrait)); after=_portrait(root,str(packet.after_portrait))
 	after.modulate.a=0
 	var kit=root.management_scene.monster_ui
-	var title: Label=kit.kit_copy(self,View.text("promotion") % str(packet.display_name),Rect2(360,800,1200,112),36,kit.GOLD,"PromotionName")
+	var title: Label=kit.kit_copy(self,View.text("promotion") % str(packet.display_name),Rect2(160,770,1600,160),36,kit.GOLD,"PromotionName")
 	title.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	kit.kit_button(self,View.text("skip"),Rect2(750,934,420,76),finish,"PromotionSkipButton")
 	stage=preload("res://scripts/ui/SkillActionStage.gd").new(); stage.advance=advance; add_child(stage)
@@ -33,7 +33,7 @@ func setup(root: Node, data: Dictionary) -> void:
 
 func _portrait(root: Node, path: String) -> TextureRect:
 	var art := TextureRect.new(); art.texture=root._load_png(path)
-	art.position=Vector2(660,180); art.size=Vector2(600,600); art.pivot_offset=art.size/2
+	art.position=Vector2(660,140); art.size=Vector2(600,600); art.pivot_offset=art.size/2
 	art.expand_mode=TextureRect.EXPAND_IGNORE_SIZE; art.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	art.mouse_filter=Control.MOUSE_FILTER_IGNORE; add_child(art)
 	return art

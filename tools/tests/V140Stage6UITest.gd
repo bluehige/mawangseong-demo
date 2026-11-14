@@ -1,0 +1,376 @@
+extends "res://tools/tests/V140Stage5ATest.gd"
+## Inspect actual laid-out controls, including scroll ends and mobile input paths.
+const Stage6Paragraph=preload("res://scripts/ui/DialogueLayout.gd")
+const Stage6Promotion=preload("res://scripts/ui/PromotionPresentation.gd")
+var ui_rows: Array=[]
+var cases: Array=[]
+var suite:="pc1080"
+var take_shots:=false
+var quick:=false
+var current_locale:="ko"
+var current_scale:=1.0
+var shot_ids: Array=[]
+
+func run() -> void:
+	var languages: Array=["ko","en","zh_CN"]
+	var scales: Array=[1.0,1.15,1.3]
+	var requested_size:=Vector2i(1920,1080)
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("size="):
+			var parts:=arg.trim_prefix("size=").split("x");requested_size=Vector2i(int(parts[0]),int(parts[1]));get_window().size=requested_size
+		if arg.begins_with("suite="): suite=arg.trim_prefix("suite=")
+		if arg.begins_with("language="): languages=[arg.trim_prefix("language=")]
+		if arg.begins_with("scale="): scales=[float(arg.trim_prefix("scale="))]
+	take_shots="shots=true" in OS.get_cmdline_user_args()
+	quick="quick=true" in OS.get_cmdline_user_args()
+	for flag in ["1","2","5","6","7","10"]: ProjectSettings.set_setting("debug/approved_map_step"+flag,true)
+	ProjectSettings.set_setting("debug/start_flow14",true)
+	await spawn(); game.set_process(false); game.set_physics_process(false); game.start_flow.set_process(false)
+	quiet_new_game(); await settle()
+	if take_shots:
+		# Synthetic milestones can enqueue unrelated achievement toasts. Keep
+		# the native feature capture clear without editing any rendered pixels.
+		AchievementService.toast.hide()
+		ui_expect(not AchievementService.toast.visible,"capture fixture hides transient achievement layer")
+		# Apply after the game's initial window-mode restoration, not before it.
+		get_window().mode=Window.MODE_WINDOWED;get_window().size=requested_size
+		await settle(5)
+		write_json("res://tmp/stage6/ui/"+suite+"_geometry.json",{"requested":str(requested_size),"window":str(get_window().size),"viewport":str(get_viewport().get_visible_rect().size),"texture":str(get_viewport().get_texture().get_size())})
+	game.start_flow.fresh=false; game.start_flow.guide_step=5; game.start_flow.command_seen=true
+	GameState.onboarding_complete=true; GameState.gold=99999; GameState.mana=99999; GameState.food=999
+	game.campaign_cycle_index=1
+	for species in DataRegistry.monsters:
+		game.monster_roster[species]={"level":10,"exp":17,"bond":100,"room":"barracks","selected_traits":[],"promotion_id":"","unlocked_memory_ids":["bond_%s_rank_4"%species],"personal_record":{"joined_day":1,"days_together":29,"kills":9999,"blocked_damage":99999,"healing":99999,"mvp_count":29,"promotion_day":12,"growth_origin":{"day":1,"level":1},"best":{"damage":{"value":99999,"day":20}}}}
+	game._normalize_monster_roster_legacy_fields()
+	for language in languages:
+		for scale_value in scales:
+			current_locale=language; current_scale=scale_value
+			LanguageSettings.set_locale(language,false); UISettings.set_text_scale(scale_value,false)
+			var before:=checks; var errors:=failures.size(); var start:=ui_rows.size(); var screens:=cases.size()
+			if "facilities=true" in OS.get_cmdline_user_args():await inspect_facility_screens()
+			elif "supplement=true" in OS.get_cmdline_user_args():await inspect_selected_and_chrome()
+			else:await inspect_screens()
+			write_json("res://tmp/stage6/ui/"+suite+"_"+language+"_"+str(scale_value)+".json",{"suite":suite,"locale":language,"scale":scale_value,"physical_size":[get_window().size.x,get_window().size.y],"logical_size":str(get_viewport().get_visible_rect().size),"mobile":UISettings.is_mobile_input(),"quick":quick,"checks":checks-before,"failures":failures.slice(errors),"cases":cases.slice(screens),"rows":ui_rows.slice(start)})
+			print("STAGE6_UI ",suite," ",language," ",scale_value," checks=",checks-before," failures=",failures.size()-errors)
+	await release()
+	write_json("res://tmp/stage6/ui/"+suite+"_summary.json",{"checks":checks,"failures":failures,"quick":quick,"shots":shot_ids,"cases":cases.size()})
+	print("V140Stage6UITest checks=",checks," failures=",failures.size())
+	get_tree().quit(0 if failures.is_empty() else 1)
+
+func ui_expect(ok: bool, message: String) -> void:
+	checks+=1
+	if ok:return
+	failures.append(message)
+	if failures.size()<=24:print("FAIL: ",message)
+
+func census(node: Node, screen: String) -> void:
+	if node is Control and not node.is_visible_in_tree():return
+	if node is Label or node is RichTextLabel or node is Button:
+		var text: String=node.get_parsed_text() if node is RichTextLabel else node.text
+		if not text.strip_edges().is_empty():
+			var rect: Rect2=node.get_global_rect()
+			var font: Font=node.get_theme_font("normal_font" if node is RichTextLabel else "font")
+			var pixels: int=node.get_theme_font_size("normal_font_size" if node is RichTextLabel else "font_size")
+			var scroll: ScrollContainer=null; var parent: Node=node.get_parent(); var clipped:=false
+			while parent!=null:
+				if parent is ScrollContainer and scroll==null:scroll=parent
+				if parent is Control and scroll==null and parent.size.x>1 and parent.size.y>1 and (parent.clip_contents or not parent is Container) and not parent.get_global_rect().grow(2).encloses(rect):clipped=true
+				parent=parent.get_parent()
+			if scroll==null and not get_viewport().get_visible_rect().grow(2).encloses(rect):clipped=true
+			if scroll!=null:
+				var bounds: Rect2=scroll.get_global_rect()
+				if scroll.horizontal_scroll_mode==ScrollContainer.SCROLL_MODE_DISABLED and (rect.position.x<bounds.position.x-2 or rect.end.x>bounds.end.x+2):clipped=true
+			var height:=0.0; var width:=0.0; var available: Vector2=node.size
+			if node is Label:
+				height=node.get_line_count()*node.get_line_height()
+				if node.autowrap_mode==TextServer.AUTOWRAP_OFF:width=font.get_multiline_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,pixels).x
+			elif node is RichTextLabel:
+				height=node.get_content_height() if not node.scroll_active else 0.0
+			elif node is Button:
+				available-=node.get_theme_stylebox("normal").get_minimum_size()
+				if node.icon!=null:
+					var icon_width: float=node.icon.get_width()
+					var cap: int=node.get_theme_constant("icon_max_width")
+					if cap>0:icon_width=minf(icon_width,cap)
+					if node.expand_icon:icon_width=minf(icon_width,maxf(0,available.y)*node.icon.get_width()/node.icon.get_height())
+					available.x-=icon_width+node.get_theme_constant("h_separation")
+				if node is OptionButton:available.x-=node.get_theme_icon("arrow").get_width()+node.get_theme_constant("arrow_margin")*2
+				if node.autowrap_mode!=TextServer.AUTOWRAP_OFF:
+					var shaped:=Stage6Paragraph.paragraph(text,font,pixels,maxf(1,available.x)); height=shaped.get_size().y; width=shaped.get_size().x
+				else:
+					var measured:=font.get_multiline_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,pixels);height=measured.y;width=measured.x
+			var too_tall: bool=height>available.y+2;var too_wide: bool=width>available.x+2
+			var row: Dictionary={"screen":screen,"node":str(node.get_path()).trim_prefix(str(game.get_path())),"text":text,"font":pixels,"size":[node.size.x,node.size.y],"content":[width,height],"available":[available.x,available.y],"in_scroll":scroll!=null,"clipped":clipped,"too_tall":too_tall,"too_wide":too_wide}
+			ui_rows.append(row)
+			ui_expect(not clipped and not too_tall and not too_wide,suite+" "+current_locale+" "+str(current_scale)+" "+screen+" "+row.node+" "+str([clipped,too_tall,too_wide]))
+	if node is Control and not node is Container:
+		var slots: Array=[]
+		for child in node.get_children():
+			if (child is Label or child is RichTextLabel or child is Button) and child.is_visible_in_tree() and not child.text.strip_edges().is_empty():slots.append(child)
+		for i in slots.size():
+			for j in range(i+1,slots.size()):
+				ui_expect(not slots[i].get_rect().grow(-2).intersects(slots[j].get_rect().grow(-2)),suite+" "+current_locale+" "+str(current_scale)+" "+screen+" overlapping text slots "+str(slots[i].name)+" / "+str(slots[j].name))
+	for child in node.get_children():census(child,screen)
+
+func inspect(id: String, target: Node=null, shot: bool=false) -> void:
+	await settle(5)
+	if id in ["difficulty_badge","difficulty_compare","difficulty_settings","difficulty_lower"]:
+		ui_expect(target!=null,"named feature exists "+id)
+		if target==null:return
+	if target==null:target=game.ui_layer
+	ui_expect(target!=null,"real UI exists "+id)
+	if target==null:return
+	ui_expect(not target is CanvasItem or target.is_visible_in_tree(),"real UI visible "+id)
+	var before:=checks;var errors:=failures.size()
+	census(target,id)
+	ui_expect(checks>before,"real text inspected "+id)
+	if take_shots and shot and current_locale=="ko" and is_equal_approx(current_scale,1):await screenshot(id)
+	for scroll in target.find_children("*","ScrollContainer",true,false):
+		if not scroll.is_visible_in_tree():continue
+		if scroll.horizontal_scroll_mode==ScrollContainer.SCROLL_MODE_DISABLED:
+			ui_expect(scroll.get_h_scroll_bar().max_value<=scroll.get_h_scroll_bar().page+2,id+" no horizontal clipping "+str(scroll.name))
+		elif scroll.get_h_scroll_bar().max_value>scroll.get_h_scroll_bar().page+2:
+			scroll.scroll_horizontal=roundi(scroll.get_h_scroll_bar().max_value);await settle(2);census(scroll,id+"_right_end");scroll.scroll_horizontal=0
+		if scroll.get_v_scroll_bar().max_value>scroll.get_v_scroll_bar().page+2:
+			scroll.scroll_vertical=roundi(scroll.get_v_scroll_bar().max_value);await settle(2);census(scroll,id+"_end");scroll.scroll_vertical=0
+	cases.append({"id":id,"locale":current_locale,"scale":current_scale,"checks":checks-before,"failures":failures.size()-errors})
+
+func screenshot(id: String) -> void:
+	if DisplayServer.get_name()=="headless":return
+	# Capture the named feature, rather than the top of a long result list.
+	var focus_name: String={"result_levels":"ResultLevelUpCard_slime","result_bond":"ResultBondCard_slime","growth_review_20":"ResultGrowthReport","result_trait_notice":"ResultTraitNotice_slime"}.get(id,"")
+	if focus_name!="":
+		var scroll: ScrollContainer=game.ui_layer.find_child("ResultGrowthScroll",true,false)
+		var focus: Control=game.ui_layer.find_child(focus_name,true,false)
+		ui_expect(scroll!=null and focus!=null,"capture feature exists "+id)
+		if scroll!=null and focus!=null:
+			scroll.scroll_vertical=roundi(scroll.scroll_vertical+focus.get_global_rect().position.y-scroll.get_global_rect().position.y)
+			await settle(3)
+	await RenderingServer.frame_post_draw
+	var picture:=get_viewport().get_texture().get_image()
+	var path: String="res://tmp/v140_stage6/shots/"+suite+"/"+id+".png"
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(path.get_base_dir()))
+	ui_expect(picture.save_png(path)==OK,"native viewport image saved "+id)
+	shot_ids.append({"id":id,"path":path,"width":picture.get_width(),"height":picture.get_height()})
+	if id=="result_levels":await screenshot("result_trait_notice")
+
+func inspect_screens() -> void:
+	GameState.day=20;GameState.difficulty="normal"
+	game.last_growth_summary=result_rows(["slime","goblin","crumpled_map","river_frog","bridge_troll"])
+	for row in game.last_growth_summary:
+		row.merge({"bond_before":74,"bond_after":75,"bond_gain":1,"unlocked_memory_id":"bond_%s_rank_3"%row.monster_id},true)
+	game.result_summary={"win":true,"growth_report":{"key":"damage","value":125.5},"metrics":{"facility_effects":{"recovery_healing":12345,"ward_damage_reduced":6789}}}
+	game.growth_report_state={"day":20,"day1_damage":100}
+	game._set_screen("result",false);await inspect("result_levels",null,true)
+	game._toggle_result_level_cards();await inspect("result_levels_expanded")
+	var scroll: ScrollContainer=game.ui_layer.find_child("ResultGrowthScroll",true,false)
+	var bond_card: Control=game.ui_layer.find_child("ResultBondCard_slime",true,false)
+	if bond_card!=null:scroll.scroll_vertical=roundi(bond_card.position.y)
+	await inspect("result_bond",game.ui_layer,true)
+	game._toggle_result_bond_cards();await inspect("result_bond_expanded")
+	for day in [10,20,30]:
+		GameState.day=day;game._set_screen("result",false);await inspect("growth_review_"+str(day),null,day==20)
+	GameState.day=30
+	for species in ["slime","goblin","crumpled_map"]:
+		game.monster_roster[species].level=10;game.monster_roster[species].selected_traits=[]
+		open_monster(species,"traits");await inspect("traits_"+species,null,species=="slime")
+	var complete_roster: Dictionary=game.monster_roster.duplicate(true)
+	var forms: Array=DataRegistry.evolution_rules.keys();forms.sort()
+	var promoted:=0
+	for form in forms:
+		var rule: Dictionary=DataRegistry.evolution_rule(form)
+		if not rule.has("behavior_id"):continue
+		if quick and promoted>=2:break
+		var species: String=rule.monster_id
+		game.monster_roster=focused_roster(complete_roster,species)
+		var options: Array=game._evolution_rules_for_monster(species)
+		for index in options.size():
+			if str(options[index].id)==form:game.management_scene.monster_ui.promotion_choice=index
+		open_monster(species,"promotion");await inspect("promotion_choice_"+form,null,promoted==0)
+		ui_expect(game.ui_layer.find_child("PromotionName",true,false).text==LanguageSettings.ui_text(str(rule.display_name)),"actual selected promotion branch "+form)
+		var scene:=Stage6Promotion.new();game.ui_layer.add_child(scene)
+		scene.setup(game,Stage6Promotion.from_rule(game,species,rule,game.management_scene.monster_portrait_path(species)))
+		scene.stage.set_process(false);scene.advance(float(scene.packet.seconds)*.55)
+		await inspect("promotion_scene_"+form,scene,promoted==0);scene.free();promoted+=1
+	var ids: Array=DataRegistry.monsters.keys();ids.sort()
+	for i in ids.size():
+		if quick and i>=3:break
+		var species: String=ids[i]
+		game.monster_roster=focused_roster(complete_roster,species)
+		var longest:=""
+		for action in Bond.catalog.care.actions:
+			var cue: String=Bond.care_response(game,species,action)
+			if cue.length()>longest.length():longest=cue
+		game.bond_care_state={"day":30,"used":1,"monster_id":species,"response":longest,"bond_amount":.5}
+		open_monster(species,"care");await inspect("care_"+species,null,i==0)
+		game.monster_roster[species].unlocked_memory_ids=["bond_%s_rank_4"%species]
+		open_monster(species,"memory");await inspect("memory_"+species,null,i==0)
+	game.monster_roster=complete_roster.duplicate(true)
+	game.monster_roster.slime.personal_record=full_record()
+	open_monster("slime","records");await inspect("personal_records",null,true)
+	game.monster_roster.slime.unlocked_memory_ids=["bond_slime_rank_4"]
+	game.current_screen="result";ui_expect(game._open_result_memory("slime","bond_slime_rank_4"),"memory opens actual dialogue");await settle()
+	await inspect("memory_dialogue",null,true);await finish_memory()
+	game.story_feature_enabled=false;game.onboarding_enabled=false;game.tutorial_gate_enabled=false
+	game.onboarding_dialogue_queue.clear();game.story_director.cancel_active_scene()
+	GameState.day=20
+	game._set_screen("management",false)
+	# This screen-only fixture owns all species, so suppress deferred recruitment.
+	var prepared=game.ui_layer.find_child("ApprovedMapManagement",true,false)
+	if prepared!=null:prepared.monster_ui.unlock_all=true
+	await settle()
+	var map_view: Node=game.ui_layer.find_child("ApprovedMapManagement",true,false)
+	ui_expect(map_view!=null,"actual management view "+game.current_screen)
+	if map_view==null:return
+	map_view.set_physics_process(false)
+	await inspect("difficulty_badge",game.ui_layer.find_child("DifficultyBadge",true,false),true)
+	await inspect_facility_levels(map_view)
+	map_view.clear_context();map_view.placement=Facilities.initial(game,"F")
+	map_view.state=preload("res://scripts/map_builder/ApprovedMapLayout.gd").read("F");map_view.render_map();await settle()
+	await inspect_preview(map_view,"recovery_nest",Vector2i(8,0),"hospital")
+	map_view.placement=Facilities.preview(map_view.placement,"recovery_nest",Vector2i(8,0))
+	var watched: Vector2i=map_view.placement.influence.watchtower[0]
+	for cell in map_view.placement.influence.watchtower:
+		if Facilities.preview(map_view.placement,"sticky",cell).ok:watched=cell;break
+	await inspect_preview(map_view,"sticky",watched,"watch_trap")
+	var decoy:=Facilities.building(map_view.placement,"bait_treasure")
+	var side: Vector2i=decoy.rect.position+Vector2i(-1,0)
+	for candidate in map_view.placement.road_cells:
+		if "decoy_spike" in Facilities.Effects.synergy_ids(map_view.placement,{},candidate,"spikes") and Facilities.preview(map_view.placement,"spikes",candidate).ok:side=candidate;break
+	await inspect_preview(map_view,"spikes",side,"decoy_spike")
+	game._set_screen("title",false);game.start_flow.open_difficulty()
+	await inspect("difficulty_compare",game.ui_layer.find_child("DifficultySelection",true,false),true)
+	game.start_flow.cancel_difficulty();GameState.difficulty="hard";game._set_screen("management",false)
+	prepared=game.ui_layer.find_child("ApprovedMapManagement",true,false)
+	if prepared!=null:prepared.monster_ui.unlock_all=true
+	game._open_settings_screen();await settle()
+	await inspect("difficulty_settings",game.ui_layer.find_child("SettingsDifficultyLabel",true,false))
+	preload("res://scripts/ui/DifficultyFeaturesUI.gd").confirm(game,"normal")
+	await inspect("difficulty_lower",game.ui_layer.find_child("DifficultyLowerConfirmation",true,false),true)
+	game.result_summary={"win":false,"difficulty_report":{"causes":[{"id":"selen_trainee_paladin","amount":999},{"id":"engineer","amount":888},{"id":"thief","amount":777}],"first_down":{"id":"crumpled_map","time":12.5},"missed":["explorer","shieldbearer","engineer","thief","selen_trainee_paladin","official_hero_leon"]}}
+	game.last_growth_summary=[];GameState.day=20;game._set_screen("result",false)
+	await inspect("defeat_retry",null,true)
+	await inspect_preparation()
+	for nickname in ["가나다라마바","WWWWWW"]:
+		GameState.day=20;game.last_growth_summary=result_rows(["slime"])
+		game.monster_roster.slime.nickname=nickname
+		game.result_summary={"win":true};game._set_screen("result",false)
+		await inspect("nickname_result_"+nickname)
+		open_monster("slime","care");await inspect("nickname_monster_"+nickname)
+	game.monster_roster.slime.nickname=""
+
+func full_record() -> Dictionary:
+	return {"joined_day":1,"days_together":29,"kills":9999,"blocked_damage":99999,"healing":99999,"mvp_count":29,"promotion_day":12,"growth_origin":{"day":1,"level":1},"best":{"damage":{"value":99999,"day":20},"kills":{"value":9999,"day":20},"healing":{"value":99999,"day":20},"blocked":{"value":99999,"day":20}}}
+
+func inspect_facility_screens() -> void:
+	GameState.day=20;GameState.difficulty="normal"
+	game.story_director.cancel_active_scene();game.onboarding_dialogue_queue.clear()
+	game._set_screen("management",false)
+	var map_view: Node=game.ui_layer.find_child("ApprovedMapManagement",true,false)
+	if map_view!=null:map_view.monster_ui.unlock_all=true
+	await settle()
+	ui_expect(map_view!=null,"facility management exists")
+	if map_view!=null:await inspect_facility_levels(map_view)
+
+func inspect_facility_levels(map_view: Node) -> void:
+	map_view.placement=Facilities.initial(game,"D");map_view.placement.day=20
+	map_view.state=preload("res://scripts/map_builder/ApprovedMapLayout.gd").read("D")
+	map_view.render_map();await settle()
+	for kind in ["barracks","recovery_nest","watchtower","ward_core","bait_treasure"]:
+		var building: Dictionary=Facilities.building(map_view.placement,kind)
+		ui_expect(not building.is_empty(),"facility coverage "+kind)
+		if building.is_empty():continue
+		for level in ([1] if quick else [1,2,3,4]):
+			for row in map_view.placement.buildings:
+				if row.id==building.id:row.level=level
+			map_view.placement=Facilities.rebuild(map_view.placement)
+			map_view.select_building(building.id);map_view.show_info("menu_upgrade")
+			# The existing camera moves the complete facility/menu as one group.
+			if map_view.context_tween!=null and map_view.context_tween.is_valid():map_view.context_tween.pause();map_view.context_tween.custom_step(1.0)
+			await settle()
+			ui_expect(map_view.info.is_visible_in_tree() and map_view.info.find_children("*","Label",true,false).size()>0,"visible nonempty facility upgrade "+kind+str(level))
+			ui_expect(get_viewport().get_visible_rect().encloses(map_view.info.get_global_rect()),"facility panel stays on screen "+kind+str(level))
+			if not map_view.info.is_visible_in_tree():write_json("res://tmp/stage6/ui/hidden_"+suite+"_"+kind+str(level)+".json",{"selected":map_view.selected_id,"scale":map_view.camera_scale,"context":map_view.context_layout,"center":str(map_view.context_center()),"radius":map_view.context_radius(),"screen":str(map_view.size),"blocked":str(map_view.ui_rects)})
+			await inspect("facility_"+kind+"_"+str(level),map_view.info,kind=="barracks" and level==1)
+	# The responsive panel retains the actual upgrade, inspection and close paths.
+	for row in map_view.placement.buildings:
+		if row.id=="barracks":row.level=1
+	map_view.placement=Facilities.rebuild(map_view.placement)
+	map_view.select_building("barracks");map_view.show_info("menu_upgrade");await settle()
+	var confirm: Node=map_view.info.find_child("FacilityConfirmAction",true,false)
+	ui_expect(confirm!=null and not confirm.disabled,"real upgrade action remains available")
+	if confirm!=null and not confirm.disabled:
+		confirm.pressed.emit();await settle()
+		if map_view.context_tween!=null and map_view.context_tween.is_valid():map_view.context_tween.pause();map_view.context_tween.custom_step(1.0)
+		ui_expect(Facilities.building(map_view.placement,"barracks").level==2,"real upgrade callback still applies level")
+		await inspect("facility_info_after_upgrade",map_view.info)
+	map_view.show_info("menu_dismantle_refund");await settle()
+	if map_view.context_tween!=null and map_view.context_tween.is_valid():map_view.context_tween.pause();map_view.context_tween.custom_step(1.0)
+	await inspect("facility_refund",map_view.info)
+	var close: Node=map_view.info.find_child("CloseInfo",true,false)
+	ui_expect(close!=null,"real facility close action exists")
+	if close!=null:
+		close.pressed.emit();await settle()
+		ui_expect(map_view.info.get_child_count()==0 and map_view.panel_mode=="","facility close action clears panel")
+	if "facilities=true" in OS.get_cmdline_user_args() and current_locale=="ko" and is_equal_approx(current_scale,1):
+		var refund: Dictionary=Facilities.refund(Facilities.building(map_view.placement,"barracks"),map_view.placement)
+		var wallet_before: Dictionary=map_view.placement.resources.duplicate()
+		map_view.select_building("barracks");map_view.show_info("menu_dismantle_refund");await settle()
+		var dismantle: Node=map_view.info.find_child("FacilityConfirmAction",true,false)
+		ui_expect(dismantle!=null,"actual dismantle callback available")
+		if dismantle!=null:
+			dismantle.pressed.emit();await settle()
+			ui_expect(Facilities.building(map_view.placement,"barracks").is_empty(),"actual dismantle removes selected facility")
+			for key in refund:ui_expect(int(map_view.placement.resources[key])==int(wallet_before.get(key,0))+int(refund[key]),"actual UI refunds paid upgrades only "+str(key))
+
+func focused_roster(complete: Dictionary, species: String) -> Dictionary:
+	# Full-list text is checked in all trait/record/boundary screens. Rebuilding
+	# that identical list for each of 32 forms adds no coverage to the form panel.
+	var subset: Dictionary={}
+	for id in ["slime","goblin","imp",species]:
+		if complete.has(id):subset[id]=complete[id].duplicate(true)
+	return subset
+
+func inspect_preparation() -> void:
+	GameState.day=29;game.last_growth_summary=[]
+	game.result_summary={"win":true,"management_only":true}
+	game._set_screen("result",false)
+	await inspect("preparation_result")
+	ui_expect(game.ui_layer.find_child("ResultPreviewUnavailable",true,false)!=null,"preparation-only guidance present")
+	ui_expect(game.ui_layer.find_child("ResultPreviewHeading",true,false)==null,"no overlapping duplicate preparation heading")
+
+func inspect_selected_and_chrome() -> void:
+	await inspect_preparation()
+	GameState.day=30;GameState.difficulty="normal"
+	for species in ["slime","goblin","crumpled_map"]:
+		game.monster_roster[species].selected_traits=[]
+		open_monster(species,"traits")
+		var traits=preload("res://scripts/systems/monsters/MonsterTraits.gd")
+		var first: Dictionary=traits.choices(species,3)[0]
+		ui_expect(game._choose_monster_trait(species,str(first.id)),"selected trait shown legally "+species)
+		open_monster(species,"traits");await inspect("selected_traits_"+species)
+	game.story_feature_enabled=false;game.onboarding_enabled=false;game.tutorial_gate_enabled=false
+	game.onboarding_dialogue_queue.clear();game.story_director.cancel_active_scene()
+	game._set_screen("management",false)
+	var prepared: Node=game.ui_layer.find_child("ApprovedMapManagement",true,false)
+	if prepared!=null:prepared.monster_ui.unlock_all=true
+	await settle()
+	var badge: Node=game.ui_layer.find_child("DifficultyBadge",true,false)
+	ui_expect(badge!=null,"badge context exists")
+	if badge!=null:await inspect("difficulty_badge_context",badge.get_parent())
+	game._open_settings_screen();await settle()
+	var setting: Node=game.ui_layer.find_child("SettingsDifficultyLabel",true,false)
+	ui_expect(setting!=null,"settings difficulty context exists")
+	if setting!=null:await inspect("difficulty_settings_context",setting.get_parent())
+	var version: Node=game.ui_layer.find_child("SettingsInstalledVersionLabel",true,false)
+	ui_expect(version!=null and version.text=="v1.4.0","actual in-game installed version")
+	game.monster_roster.slime.personal_record=full_record()
+	open_monster("slime","records");await inspect("personal_records_populated")
+
+func inspect_preview(map_view: Node, kind: String, cell: Vector2i, expected: String) -> void:
+	map_view.build_kind=kind;map_view.valid_build_cells.clear();map_view.hover_cell=Vector2i(-999,-999)
+	map_view.update_preview(map_view.screen_cell(Vector2(cell)+Vector2(.5,.5)))
+	ui_expect(map_view.preview.get("ok",false),"actual synergy preview placement "+expected)
+	ui_expect(map_view.facility_preview.visible,"actual synergy preview visible "+expected)
+	ui_expect(expected in map_view.facility_preview.get_meta("facility_preview",{}).get("synergies",[]),"actual displayed synergy "+expected)
+	await inspect("facility_synergy_"+expected,map_view.facility_preview,true);map_view.cancel_build()

@@ -491,6 +491,7 @@ func layout_wallet() -> void:
 	day.add_theme_font_size_override("font_size",UISettings.scaled_font_size(26))
 	wallet.position = Vector2(18,68)
 	var x := 0.0
+	var wallet_height := 50.0
 	for key in ["gold","mana","food"]:
 		var number := wallet.get_node_or_null(key+"Number") as Label
 		if number==null: continue
@@ -498,18 +499,48 @@ func layout_wallet() -> void:
 		var icon: Control = wallet.get_node(key+"Icon")
 		icon.position = Vector2(x,5); icon.size = Vector2(32,32)
 		number.position = Vector2(x+38,0)
-		number.size = Vector2(number.get_theme_font("font").get_string_size(number.text,HORIZONTAL_ALIGNMENT_LEFT,-1,number.get_theme_font_size("font_size")).x+8,50)
+		number.size = Vector2(number.get_theme_font("font").get_string_size(number.text,HORIZONTAL_ALIGNMENT_LEFT,-1,number.get_theme_font_size("font_size")).x+8,maxf(50,number.get_line_height()+2))
+		wallet_height=maxf(wallet_height,number.size.y)
 		x += number.size.x+62
-	hud.size = Vector2(maxf(x+24,470),128)
+	hud.size = Vector2(maxf(x+24,470),maxf(128,68+wallet_height+12))
 	ui_rects.hud = Rect2(hud.position*ui_unit,hud.size*ui_unit)
 	if is_instance_valid(monster_ui.food_detail):
 		monster_ui.food_detail.position = Vector2(42,154)
 		monster_ui.food_detail.size = Vector2(700,50)
 	monster_ui.warning.position.y = 154
+	var campaign_buttons: Array[Button]=[]
+	var button_height := 128.0 if UISettings.is_mobile_input() else 80.0
 	for child in chrome.get_children():
-		if str(child.name).begins_with("ApprovedCampaign_"):
-			child.position.y = maxf(218,child.position.y)
-			child.size = Vector2(230,80)
+		if child is Button and str(child.name).begins_with("ApprovedCampaign_"):
+			child.set_meta("readable_button_width",230.0)
+			child.size=Vector2(230,button_height)
+			preload("res://scripts/ui/FontReadability.gd").apply(child)
+			button_height=maxf(button_height,child.size.y)
+			campaign_buttons.append(child)
+			child.resized.connect(_layout_campaign_buttons,CONNECT_DEFERRED)
+	var badge: Control=chrome.get_node_or_null("DifficultyBadge")
+	if badge!=null: badge.resized.connect(_layout_campaign_buttons,CONNECT_DEFERRED)
+	_layout_campaign_buttons()
+
+func _layout_campaign_buttons() -> void:
+	if not is_instance_valid(chrome): return
+	var campaign_buttons: Array[Button]=[]
+	var button_height := 128.0 if UISettings.is_mobile_input() else 80.0
+	var campaign_y := 218.0
+	var badge: Control=chrome.get_node_or_null("DifficultyBadge")
+	if badge!=null: campaign_y=maxf(campaign_y,badge.position.y+badge.size.y+12)
+	for child in chrome.get_children():
+		if child is Button and str(child.name).begins_with("ApprovedCampaign_"):
+			button_height=maxf(button_height,child.size.y)
+			campaign_buttons.append(child)
+	# Wrap into another column before reaching the construction tray. Growing
+	# text keeps its font size and touch targets without overlapping neighbours.
+	var rows := maxi(1,floori((local_ui("build").position.y-12-campaign_y+8)/(button_height+8)))
+	for i in campaign_buttons.size():
+		var button: Button=campaign_buttons[i]
+		button.position=Vector2(24+(i/rows)*242,campaign_y+(i%rows)*(button_height+8))
+		button.size=Vector2(230,button_height)
+		ui_rects["campaign_"+str(button.name).trim_prefix("ApprovedCampaign_")]=Rect2(button.position*ui_unit,button.size*ui_unit)
 
 func update_wallet() -> void:
 	if wallet==null: return
@@ -812,19 +843,30 @@ func show_info(mode: String) -> void:
 	var b := Placement.building(placement,selected_id)
 	var height := 490.0 if mode in ["menu_upgrade","menu_dismantle_refund"] else 330.0
 	info.set_meta("content_height",height)
+	info.size=Vector2(360,height)
 	panel_image(info,Rect2(0,0,360,height))
+	var body_scroll:=ScrollContainer.new();body_scroll.name="FacilityInfoScroll"
+	body_scroll.position=Vector2(16,16);body_scroll.size=Vector2(328,height-32)
+	body_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;info.add_child(body_scroll)
+	var body:=VBoxContainer.new();body.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	body.add_theme_constant_override("separation",16);body_scroll.add_child(body)
+	var header:=HBoxContainer.new();header.add_theme_constant_override("separation",8);body.add_child(header)
 	var next := Placement.upgrade(placement,b.id) if mode=="menu_upgrade" else {}
 	var after := Placement.building(next,b.id) if next.get("ok",false) else {}
 	var level := "Lv%d → Lv%d" % [b.level,after.level] if not after.is_empty() else "Lv%d" % b.level
-	var title := label_at(info,LanguageSettings.text(Placement.NAMES[b.kind])+"  "+level,Vector2(22,18),20,true)
-	title.size=Vector2(270,96); title.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	while title.get_minimum_size().x>270 and title.get_theme_font_size("font_size")>UISettings.scaled_font_size(26):
-		title.add_theme_font_size_override("font_size",title.get_theme_font_size("font_size")-1)
+	var title := facility_copy(header,LanguageSettings.text(Placement.NAMES[b.kind])+"  "+level,true)
+	title.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	var close := image_button(header,"place_clear_all",Vector2.ZERO,52,func():
+		for child in info.get_children(): child.free()
+		panel_mode = ""; fit_context(), LanguageSettings.text("map.close"))
+	close.name="CloseInfo";close.custom_minimum_size=Vector2(52,52);close.size_flags_vertical=Control.SIZE_SHRINK_BEGIN
 	var capacity := LanguageSettings.text("map.d_d_defenders") % [b.capacity,after.capacity] if not after.is_empty() and after.capacity!=b.capacity else LanguageSettings.text("map.d_defenders") % b.capacity
-	fit_label(label_at(info,LanguageSettings.text("map.defender_capacity")+capacity,Vector2(22,118),26),316)
+	facility_copy(body,LanguageSettings.text("map.defender_capacity")+capacity)
 	var effect := effect_lines(b)
-	var scroll:=ScrollContainer.new(); scroll.name="FacilityEffectScroll"; scroll.position=Vector2(22,168); scroll.size=Vector2(316,136)
-	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED; info.add_child(scroll)
+	var scroll:=ScrollContainer.new();scroll.name="FacilityEffectScroll"
+	scroll.size_flags_horizontal=Control.SIZE_EXPAND_FILL;scroll.custom_minimum_size.y=136
+	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.vertical_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;body.add_child(scroll)
 	var list:=VBoxContainer.new(); list.size_flags_horizontal=Control.SIZE_EXPAND_FILL; list.add_theme_constant_override("separation",12); scroll.add_child(list)
 	var lines: Array[String]=effect.duplicate()
 	var daily:=Placement.Effects.daily_description(str(b.kind))
@@ -833,29 +875,42 @@ func show_info(mode: String) -> void:
 	if not after.is_empty() and Placement.Effects.catalog.facilities.has(b.kind):
 		lines.append(Placement.Effects.text("upgraded")); lines.append_array(Placement.Effects.description(next,after))
 	for line in lines:
-		var label:=label_at(list,line,Vector2.ZERO,26)
-		label.size_flags_horizontal=Control.SIZE_EXPAND_FILL; label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+		facility_copy(list,line)
 	if mode=="menu_dismantle_refund":
-		label_at(info,LanguageSettings.text("map.dismantle_refund_99"),Vector2(22,330),22)
-		resource_line(info,Placement.refund(b,placement),Vector2(22,375),88,false)
-		image_button(info,"menu_dismantle_refund",Vector2(280,370),58,confirm_dismantle,LanguageSettings.text("map.confirm_dismantle"))
+		facility_copy(body,LanguageSettings.text("map.dismantle_refund_99"))
+		facility_cost_row(body,Placement.refund(b,placement),false)
+		facility_confirm_row(body,"menu_dismantle_refund",confirm_dismantle,LanguageSettings.text("map.confirm_dismantle"))
 	elif mode=="menu_upgrade":
-		fit_label(label_at(info,LanguageSettings.text("map.upgrade_cost") if not after.is_empty() else " · ".join(next.get("errors",[LanguageSettings.text("map.upgrade_limit_reached")])),Vector2(22,310),22),316)
-		resource_line(info,Placement.upgrade_cost(placement,b),Vector2(22,375),88)
-		var confirm := image_button(info,"menu_upgrade",Vector2(280,370),58,confirm_upgrade,LanguageSettings.text("map.confirm_upgrade"))
+		facility_copy(body,LanguageSettings.text("map.upgrade_cost") if not after.is_empty() else " · ".join(next.get("errors",[LanguageSettings.text("map.upgrade_limit_reached")])))
+		facility_cost_row(body,Placement.upgrade_cost(placement,b),true)
+		var confirm := facility_confirm_row(body,"menu_upgrade",confirm_upgrade,LanguageSettings.text("map.confirm_upgrade"))
 		confirm.disabled = after.is_empty()
 		if confirm.disabled: confirm.modulate = Color(.4,.4,.4)
 	else:
 		for c in placement.influence.get(b.id,[]): cell_highlight(preview_layer,c,Color(.6,.45,1,.12))
-	var close := image_button(info,"place_clear_all",Vector2(304,18),30,func():
-		for child in info.get_children(): child.free()
-		panel_mode = ""; fit_context(), LanguageSettings.text("map.close"))
-	close.name = "CloseInfo"
-	label_at(info,LanguageSettings.text("map.close"),Vector2(304,51),12)
-	if mode in ["menu_upgrade","menu_dismantle_refund"]:
-		label_at(info,LanguageSettings.text("map.confirm_upgrade") if mode=="menu_upgrade" else LanguageSettings.text("map.confirm_dismantle"),Vector2(276,450),12)
 	update_wallet()
 	fit_context()
+
+func facility_copy(parent: Node, text: String, heading: bool=false) -> Label:
+	var copy:=label_at(parent,text,Vector2.ZERO,26,heading)
+	copy.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	copy.custom_minimum_size.x=0;copy.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	return copy
+
+func facility_cost_row(parent: Node, values: Dictionary, affordable: bool) -> void:
+	var pixels:=UISettings.scaled_font_size(26)
+	var step:=88.0
+	for value in values.values():step=maxf(step,BODY_FONT.get_string_size(str(value),HORIZONTAL_ALIGNMENT_LEFT,-1,pixels).x+40)
+	var row:=resource_line(parent,values,Vector2.ZERO,step,affordable)
+	row.custom_minimum_size=Vector2(316,maxf(52,BODY_FONT.get_height(pixels)+8))
+
+func facility_confirm_row(parent: Node, icon: String, callback: Callable, text: String) -> TextureButton:
+	var row:=HBoxContainer.new();row.add_theme_constant_override("separation",12);parent.add_child(row)
+	var button:=image_button(row,icon,Vector2.ZERO,64,callback,text)
+	button.name="FacilityConfirmAction"
+	button.custom_minimum_size=Vector2(64,64);button.size_flags_vertical=Control.SIZE_SHRINK_BEGIN
+	facility_copy(row,text)
+	return button
 
 func effect_lines(b: Dictionary) -> Array[String]:
 	if Placement.Effects.catalog.facilities.has(b.kind): return Placement.Effects.description(placement,b)
@@ -930,6 +985,7 @@ func fit_context() -> void:
 		# A very close zoom can exceed the viewport even as a semicircle.
 		if camera_scale>.2*ui_unit:
 			set_camera(camera_center,camera_scale*.85); fit_context()
+		update_context_position()
 		return
 	var destination := camera_center+(center-chosen)*ui_unit/camera_scale
 	context_tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
@@ -946,7 +1002,21 @@ func update_context_position() -> void:
 	radial.visible = not context_layout.is_empty()
 	radial_backdrop.visible = radial.visible
 	info.visible = radial.visible and info.get_child_count()>0
-	if context_layout.is_empty(): return
+	if context_layout.is_empty():
+		# Camera bounds can prevent a complete radial group from fitting. Keep
+		# the selected facility's details reachable without covering HUD/tray.
+		if info.get_child_count()>0:
+			var blocked: Array[Rect2]=[]
+			for key in ui_rects:blocked.append(local_ui(key).grow(8))
+			var safe:=Rect2(Vector2(12,12),size/ui_unit-Vector2(24,24))
+			var best:=INF;var chosen:=Vector2.ZERO
+			for y in range(12,int(safe.end.y-info.size.y)+1,24):
+				for x in range(12,int(safe.end.x-info.size.x)+1,24):
+					var candidate:=Rect2(Vector2(x,y),info.size)
+					var distance:=candidate.get_center().distance_squared_to(center)
+					if distance<best and ScreenLayout.free_rect(candidate,safe,blocked):best=distance;chosen=candidate.position
+			if best<INF:info.position=chosen;info.show()
+		return
 	context_rects.assign(context_layout.rects)
 	for button in radial.get_children():
 		var index: int = button.get_meta("action_index")
@@ -1082,6 +1152,10 @@ func sync_campaign_wallet() -> void:
 	if food_enabled(): GameState.food_state = placement.food_state.duplicate(true)
 	Grade.stash(root,placement,monster_ui.assignments)
 	root.deployed_instance_ids.assign(monster_ui.assignments.keys())
+	# The approved map owns deployment capacity. Update only its complementary
+	# reserve metadata; the legacy roster cap must not trim these placements.
+	if root._update4_council_mode_active() or root.selected_contract_ids.size()==2:
+		root.reserve_instance_ids.assign(preload("res://scripts/systems/contracts/ContractRosterService.gd").reserve_instance_ids(root._contract_owned_instance_ids(false),root.deployed_instance_ids))
 
 func open_campaign_action(action: String) -> void:
 	sync_campaign_wallet()

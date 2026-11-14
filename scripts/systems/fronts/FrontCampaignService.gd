@@ -82,18 +82,28 @@ static func normalize_active_run(value, cycle_index: int = 1) -> Dictionary:
 	if not (value is Dictionary):
 		return result
 	for key in result.keys():
-		if value.has(key) and typeof(value.get(key)) == typeof(result.get(key)):
-			result[key] = value.get(key).duplicate(true) if value.get(key) is Dictionary or value.get(key) is Array else value.get(key)
+		if value.has(key):
+			result[key] = _saved_value_or_default(value.get(key), result[key])
 	var normalized_heart := _empty_heart()
 	var saved_heart = value.get("heart", {})
 	if saved_heart is Dictionary:
 		for key in normalized_heart.keys():
-			if saved_heart.has(key) and typeof(saved_heart.get(key)) == typeof(normalized_heart.get(key)):
-				normalized_heart[key] = saved_heart.get(key).duplicate(true) if saved_heart.get(key) is Dictionary else saved_heart.get(key)
+			if saved_heart.has(key):
+				normalized_heart[key] = _saved_value_or_default(saved_heart.get(key), normalized_heart[key])
 	result["heart"] = normalized_heart
 	result["heart_event_candidate_id"] = str(value.get("heart_event_candidate_id", result.get("heart_event_candidate_id", "")))
 	result["cycle_index"] = maxi(1, int(value.get("cycle_index", cycle_index)))
 	return result
+
+
+static func _saved_value_or_default(value, fallback):
+	# JSON reads integral numbers as floats. Preserve them in the declared type;
+	# strings and booleans must still fail the original strict type check.
+	if (value is int or value is float) and (fallback is int or fallback is float):
+		return int(value) if fallback is int else float(value)
+	if typeof(value) != typeof(fallback):
+		return fallback
+	return value.duplicate(true) if value is Dictionary or value is Array else value
 
 
 static func normalize_update3_profile(value) -> Dictionary:
