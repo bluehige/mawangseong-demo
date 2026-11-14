@@ -367,8 +367,7 @@
           "to_day": 20,
           "scales": {
             "hp": 0.85,
-            "attack": 1.8,
-            "timeline": 0.85
+            "attack": 1.8
           }
         },
         {
@@ -394,8 +393,7 @@
           "to_day": 24,
           "scales": {
             "hp": 0.85,
-            "attack": 2.2,
-            "timeline": 0.85
+            "attack": 1.8
           }
         },
         {
@@ -403,10 +401,9 @@
           "to_day": 25,
           "scales": {
             "hp": 0.95,
-            "attack": 2.4,
+            "attack": 2.2,
             "count": 1.15,
-            "interval": 0.8,
-            "timeline": 0.85
+            "interval": 0.8
           }
         },
         {
