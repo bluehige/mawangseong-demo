@@ -46,6 +46,7 @@ func build_monster() -> void:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.set_meta("readable_compact_padding",true); b._sync_surface()
 		b.set_meta("kit_selected",list_mode == scope[0])
+		b.selected_marker=list_mode == scope[0]
 		b.theme_type_variation = "KitPrimary" if list_mode == scope[0] else "Button"
 		b.surface.sync(b)
 	var scroll := ScrollContainer.new()
@@ -85,6 +86,7 @@ func build_monster() -> void:
 		var row_margin: Control=content.get_parent()
 		row_margin.minimum_size_changed.connect(func():row.custom_minimum_size.y=maxf(148 if UISettings.is_touch_ui() else 124,row_margin.get_combined_minimum_size().y))
 		row.set_meta("kit_selected",id == (codex_id if list_mode == "codex" else inspected_id))
+		row.selected_marker=row.get_meta("kit_selected",false)
 		row.theme_type_variation = "KitPrimary" if row.get_meta("kit_selected",false) else "Button"
 		row.surface.sync(row)
 	if root._contract_roster_available():
@@ -96,6 +98,7 @@ func build_monster() -> void:
 	_preserve_layout(left)
 	if list_mode == "codex":
 		_codex()
+		ManagementKit.design_screen(left,"")
 		return
 	var id: String = inspected_id
 	var pane := kit_panel(Rect2(448,pane_top,1448,1056-pane_top),"MonsterGrowthTools")
@@ -193,7 +196,7 @@ func build_monster() -> void:
 		"memory": root.management_scene.memory_archive_ui.build_tab(body,id)
 		"records": _personal_records(body,id,roster)
 		"care": _care(body,id)
-	var primary_id: String={"training":"MonsterTrainingButton","traits":"TraitConfirmButton","promotion":"PromotionOption%d"%promotion_choice,"records":"MonsterNicknameSave"}.get(active_tab,"MonsterBackButton")
+	var primary_id: String={"training":"MonsterTrainingButton","traits":"TraitConfirmButton","promotion":"PromotionOption%d"%promotion_choice,"records":"MonsterNicknameSave"}.get(active_tab,"")
 	ManagementKit.design_screen(root.ui_layer,primary_id)
 	_preserve_layout(pane)
 

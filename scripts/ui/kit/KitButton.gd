@@ -8,6 +8,7 @@ const Surface = preload("res://scripts/ui/kit/KitSurface.gd")
 var surface := Surface.new()
 var selected_marker := false
 var jewel := false
+var selection_style := StyleBoxFlat.new()
 
 func _init() -> void:
 	theme = Kit.base_theme()
@@ -17,6 +18,8 @@ func _init() -> void:
 	expand_icon = false
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	add_child(surface)
+	selection_style.bg_color=Color.TRANSPARENT
+	selection_style.border_color=Kit.Tokens.DESIGN_GOLD;selection_style.set_border_width_all(2)
 	resized.connect(func(): surface.sync(self))
 	_sync_surface()
 
@@ -52,6 +55,9 @@ func _sync_surface() -> void:
 
 func _draw() -> void:
 	surface.sync(self)
+	if get_meta("design_navigation_selection",false) and get_meta("kit_selected",false):
+		selection_style.set_corner_radius_all(int(get_meta("kit_surface_radius",Kit.Tokens.DESIGN_RADIUS)))
+		selection_style.draw(get_canvas_item(),Rect2(Vector2.ZERO,size))
 	if selected_marker or jewel:
 		var scale: float = theme.get_meta("kit_geometry_scale", 1.0)
 		var center := Vector2(size.x / 2, size.y + 3 if selected_marker else 0)

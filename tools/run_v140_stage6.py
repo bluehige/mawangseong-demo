@@ -203,7 +203,8 @@ def main():
             assert len(manifest)==1
             suites=suites[1:]
         for name,size,extra in suites:
-            status=run_with_capacity_retry(runner,'V140Stage6UITest',['size='+size,'suite='+name,'language=ko','scale=1','shots=true',*extra])
+            capture_filter=['management_capture=true','quick=true'] if 'management-only' in sys.argv else []
+            status=run_with_capacity_retry(runner,'V140Stage6UITest',['size='+size,'suite='+name,'language=ko','scale=1','shots=true',*capture_filter,*extra])
             manifest.append(dict(suite=name,run=json.loads((OUT/'V140Stage6UITest/latest.json').read_text())))
             (OUT/'capture_manifest.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8')
             if status:return status

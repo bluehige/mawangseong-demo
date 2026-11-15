@@ -69,7 +69,19 @@ static func defeat(root: Node, parent: Control) -> void:
 	for i in range(3):
 		var value: Label=root.start_flow.label(columns,caption(["throne_causes","first_down","missed"][i])+"\n"+str(values[i]),Rect2(0,0,580,180),26,"DifficultyDefeat_"+str(i))
 		value.remove_meta("dialogue_layout_managed")
-		value.custom_minimum_size=Vector2(580,180); value.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		value.custom_minimum_size=Vector2(580,0); value.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		value.vertical_alignment=VERTICAL_ALIGNMENT_TOP;value.size_flags_vertical=Control.SIZE_SHRINK_BEGIN
+	# A scroll page ends between complete lines even with the largest font.
+	var viewport: ScrollContainer=parent.get_parent() as ScrollContainer
+	if viewport!=null:
+		var limit: float=viewport.size.y
+		var fit_page:=func():
+			var sample: Label=columns.get_child(0)
+			var spacing: int=sample.get_theme_constant("line_spacing")
+			var height: float=sample.get_line_height()
+			var rows: int=maxi(1,floori((limit+spacing-2)/(height+spacing)))
+			viewport.size.y=rows*height+(rows-1)*spacing+2
+		columns.resized.connect(fit_page,CONNECT_DEFERRED);fit_page.call_deferred()
 	var gap:=Control.new();gap.custom_minimum_size.y=24;parent.add_child(gap)
 	var actions:=Control.new(); actions.custom_minimum_size=Vector2(1800,128); parent.add_child(actions)
 	lower_buttons(root,actions,Vector2.ZERO)

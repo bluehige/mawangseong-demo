@@ -52,6 +52,14 @@ static func design_button(button: BaseButton, primary: bool = false, skin: Strin
 		button.gui_input.connect(design_pad.bind(button))
 		button.focus_exited.connect(design_pad_clear.bind(button))
 	if button is Button:design_text(button,"body")
+	var navigation: bool=str(button.name).begins_with("MonsterTab_") or str(button.name).begins_with("MonsterScope_") or not button.find_children("RosterName_*","Label",true,false).is_empty()
+	button.set_meta("design_navigation_selection",navigation)
+	if navigation and button.get_meta("kit_selected",false):
+		button.add_theme_color_override("font_color",Tokens.DESIGN_GOLD)
+		button.add_theme_color_override("font_pressed_color",Tokens.DESIGN_GOLD)
+		button.add_theme_color_override("font_hover_color",Tokens.DESIGN_GOLD)
+		button.add_theme_color_override("font_hover_pressed_color",Tokens.DESIGN_GOLD)
+		for copy in button.find_children("RosterName_*","Label",true,false):copy.add_theme_color_override("font_color",Tokens.DESIGN_GOLD)
 	if button.has_method("_sync_surface") and skin=="glass":
 		button.theme_type_variation="KitPrimary" if primary else "Button"
 		button._sync_surface()

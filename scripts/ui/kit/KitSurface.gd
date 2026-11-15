@@ -43,7 +43,8 @@ func sync(parent: Control, emphasized: bool = false) -> void:
 	if primary:
 		top = T.GRADIENT_TOP; bottom = T.GRADIENT_BOTTOM; border = T.PRIMARY_RIM; glow = 0.8
 	elif selected:
-		top=Color("382344");bottom=Color("20162c");border=T.DESIGN_GOLD;glow=.3
+		top=Color("493b48") if parent.get_meta("design_navigation_selection",false) else Color("382344")
+		bottom=Color("302632") if parent.get_meta("design_navigation_selection",false) else Color("20162c");border=T.DESIGN_GOLD;glow=.3
 	if danger:
 		top = T.DANGER_TOP; bottom = T.DANGER_BOTTOM; border = T.DANGER
 	if state == "hover":

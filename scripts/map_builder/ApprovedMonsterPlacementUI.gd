@@ -72,11 +72,11 @@ func build_controls(hud: Control, tab_parent: Control, bar: Control) -> void:
 	food_label = hud.get_node("foodNumber") if hud.has_node("foodNumber") else view.wallet.get_node("foodNumber")
 	food_label.position.x -= 5; food_label.add_theme_font_size_override("font_size",UISettings.scaled_font_size(28))
 	food_label.size = Vector2(160,28)
-	warning = view.art_at(view.chrome,view.KIT+"warning_64.png",Rect2(27,89,28,28))
+	warning = view.art_at(hud,view.KIT+"warning_64.png",Rect2(27,89,28,28))
 	warning.name = "FoodWarning"
 	if view.food_enabled():
-		var backing: Control=view.panel_image(view.chrome,Rect2(24,224,600,160))
-		food_detail=view.label_at(backing,"",Vector2(24,18),22)
+		food_detail=view.label_at(hud,"",Vector2(24,144),22)
+		food_detail.name="FoodIncomeDetail"
 		food_detail.size=Vector2(552,118);food_detail.autowrap_mode=TextServer.AUTOWRAP_WORD
 		preload("res://scripts/ui/kit/UIKit.gd").design_text(food_detail,"support")
 	var warning_text: Label = view.label_at(warning,LanguageSettings.text("map.hunger_risk"),Vector2(32,3),17,true)

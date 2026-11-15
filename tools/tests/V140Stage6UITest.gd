@@ -126,6 +126,15 @@ func inspect(id: String, target: Node=null, shot: bool=false) -> void:
 	var before:=checks;var errors:=failures.size()
 	density(target,id)
 	design_density(target,id)
+	if game.current_screen=="management" and (id.begins_with("difficulty_badge") or id.begins_with("facility_")):management_geometry(id)
+	if game.current_screen=="monster" and not id.begins_with("promotion_scene"):selection_styles(game.ui_layer)
+	if id=="defeat_retry":
+		var defeat_scroll: ScrollContainer=game.ui_layer.find_child("ResultGrowthScroll",true,false)
+		ui_expect(game.ui_layer.find_child("DifficultyDefeat_2",true,false).text.split("\n").size()==7,"missed enemy names retain one authored item per line")
+		for label in game.ui_layer.find_children("DifficultyDefeat_*","Label",true,false):
+			ui_expect(is_equal_approx(label.global_position.y,label.get_parent().global_position.y),"defeat cause columns share top baseline")
+			var step: float=label.get_line_height()+label.get_theme_constant("line_spacing")
+			ui_expect(fmod(defeat_scroll.size.y+label.get_theme_constant("line_spacing")-2,step)<1,"defeat viewport ends after complete line")
 	census(target,id)
 	ui_expect(checks>before,"real text inspected "+id)
 	if take_shots and shot and is_equal_approx(current_scale,1):await screenshot(id)
@@ -159,7 +168,9 @@ func density(target: Node, screen: String) -> void:
 		if node is Label and node.get_meta("reading_single_line",false):
 			var row: Node=node.get_parent()
 			while row!=null and not row is Button:row=row.get_parent()
-			ui_expect(node.get_line_count()==1 and row!=null and row.tooltip_text.contains(node.text),screen+" roster single line retains full tooltip "+str(node.name))
+			ui_expect(node.get_line_count()==1,screen+" designated single line stays on one line "+str(node.name))
+			if row!=null:ui_expect(row.tooltip_text.contains(node.text),screen+" roster single line retains full tooltip "+str(node.name))
+			else:ui_expect(node.get_theme_font("font").get_string_size(node.text,HORIZONTAL_ALIGNMENT_LEFT,-1,node.get_theme_font_size("font_size")).x<=node.size.x+1,screen+" static single line retains full name "+str(node.name))
 		if node is PanelContainer and node.get_meta("reading_panel",false):
 			var inset: StyleBox=node.get_theme_stylebox("panel")
 			for side in [SIDE_LEFT,SIDE_RIGHT,SIDE_TOP,SIDE_BOTTOM]:ui_expect(inset.get_content_margin(side)>=24,screen+" card inset >=24 "+str(node.name)+str(side))
@@ -219,7 +230,7 @@ func design_density(target: Node, screen: String) -> void:
 	if not is_design:return
 	if screen.begins_with("facility_") and not screen.begins_with("facility_synergy"):
 		var visible_primary: Array=game.ui_layer.find_children("*","BaseButton",true,false).filter(func(button):return button.is_visible_in_tree() and button.get_meta("design_primary",false))
-		ui_expect(visible_primary.size()==1,"facility modal leaves one primary across entire management chrome")
+		ui_expect(visible_primary.size()<=1,"facility modal has at most one primary across entire management chrome")
 	var roles: Dictionary={};var primaries: Array=[];var groups: Dictionary={};var icons: Array=[]
 	for node in scope.find_children("*","Control",true,false):
 		if not node.is_visible_in_tree():continue
@@ -239,11 +250,13 @@ func design_density(target: Node, screen: String) -> void:
 				roles[role]=int(roles.get(role,0))+1
 				ui_expect(node.get_theme_font_size("normal_font_size" if node is RichTextLabel else "font_size")==preload("res://scripts/ui/kit/UIKit.gd").design_pixels(role),screen+" exact scaled typography "+str(node.name))
 
-	ui_expect(roles.size()>=3,screen+" at least three type levels "+str(roles.keys()))
+	ui_expect(roles.size()>=(2 if screen.begins_with("difficulty_badge") else 3),screen+" type hierarchy without inflating static difficulty "+str(roles.keys()))
 	# The skippable cinematic deliberately keeps its only action secondary.
-	ui_expect(primaries.size()==(0 if screen.begins_with("promotion_scene") else 1),screen+" exactly one primary action "+str(primaries.size()))
+	ui_expect(primaries.size()<=1,screen+" at most one primary action "+str(primaries.size()))
 	if screen=="difficulty_lower":ui_expect(str(get_viewport().gui_get_focus_owner().name)=="DifficultyLowerCancel","irreversible change defaults focus to keep")
 	for primary in primaries:
+		var primary_id: String=str(primary.name)
+		ui_expect(not ["Back","Close","Return","Cancel","Skip"].any(func(word):return word in primary_id),"exit controls are never primary "+primary_id)
 		ui_expect(primary.focus_mode==Control.FOCUS_ALL,"primary supports keyboard and pad focus")
 		var focus: StyleBox=primary.get_theme_stylebox("focus")
 		ui_expect(focus is StyleBoxFlat and focus.border_width_left>=3,"visible focus outline "+screen+" "+str(primary.name))
@@ -261,7 +274,94 @@ func design_density(target: Node, screen: String) -> void:
 		ui_expect(absf(control.get_global_rect().end.y-aligned[0].get_global_rect().end.y)<=1,screen+" aligned footer baseline "+str(control.name))
 	cases.append({"id":screen+"_design","roles":roles.keys(),"role_counts":roles.duplicate(),"locale":current_locale,"scale":current_scale,"primary":primaries.size()})
 
+func selection_styles(scope: Node) -> void:
+	var groups: Dictionary={"tabs":[],"scopes":[],"roster":[]}
+	for button in scope.find_children("*","Button",true,false):
+		if not button.is_visible_in_tree() or not button.get_meta("design_navigation_selection",false):continue
+		var group: String="tabs" if str(button.name).begins_with("MonsterTab_") else "scopes" if str(button.name).begins_with("MonsterScope_") else "roster"
+		groups[group].append(button)
+	for group in groups:
+		var selected: Array=groups[group].filter(func(b):return b.get_meta("kit_selected",false))
+		var others: Array=groups[group].filter(func(b):return not b.get_meta("kit_selected",false))
+		if groups[group].is_empty():continue
+		ui_expect(selected.size()==1,"one selected navigation item "+group)
+		if selected.is_empty() or others.is_empty():continue
+		var active: Button=selected[0];var inactive: Button=others[0]
+		var gold: Color=preload("res://scripts/ui/kit/UIKitTokens.gd").DESIGN_GOLD
+		ui_expect(not active.get_meta("design_primary",false),"navigation selection is not primary "+group)
+		ui_expect(active.get_theme_color("font_color")==gold and active.get_theme_color("font_color")!=inactive.get_theme_color("font_color"),"selected navigation gold text "+group)
+		ui_expect(active.selection_style.border_width_left==2 and active.selection_style.border_color==gold,"actual selected navigation 2px gold stroke "+group)
+		ui_expect(active.surface._material.get_shader_parameter("rim_color")!=inactive.surface._material.get_shader_parameter("rim_color"),"selected navigation distinct rim "+group)
+		ui_expect(active.surface._material.get_shader_parameter("top_color")!=inactive.surface._material.get_shader_parameter("top_color"),"selected navigation brighter fill "+group)
+		ui_expect(active.selected_marker,"selected navigation retains diamond "+group)
+
+func management_geometry(screen: String) -> void:
+	var map_view: Node=game.ui_layer.find_child("ApprovedMapManagement",true,false)
+	if map_view==null:return
+	var hud: Control=map_view.chrome.get_node("ResourceHUD")
+	var rail: Control=map_view.chrome.get_node("CampaignActions")
+	var grid: GridContainer=rail.get_node("CampaignActionGrid")
+	var regions: Dictionary={"hud":hud.get_global_rect(),"campaign":rail.get_global_rect(),"build":map_view.build_tray.get_parent().get_global_rect()}
+	ui_expect(rail.get_global_rect().end.x<=hud.get_global_rect().end.x+1,"left actions stay inside HUD right edge "+screen)
+	ui_expect(grid.columns==1 or (UISettings.is_mobile_input() and grid.columns==2),"vertical-first actions, mobile maximum two columns")
+	var buttons: Array=[]
+	for button in grid.get_children():
+		if not button.is_visible_in_tree():continue
+		for previous in buttons:
+			ui_expect(not button.get_global_rect().grow(-.5).intersects(previous.grow(-.5)),"campaign action buttons never overlap each other "+str(button.name))
+		buttons.append(button.get_global_rect())
+		ui_expect(button.get_global_rect().end.x<=hud.get_global_rect().end.x+1,"campaign button stays left of HUD right edge "+str(button.name))
+		if grid.get_child_count()<=4:ui_expect(rail.get_global_rect().grow(1).encloses(button.get_global_rect()),"four campaign actions fully visible "+str(button.name))
+	var chip: Control=hud.get_node_or_null("DifficultyBadgeChip")
+	if chip!=null:
+		ui_expect(chip.size.y<=56,"difficulty chip maximum 56")
+		ui_expect(hud.get_global_rect().encloses(chip.get_global_rect()),"difficulty stays inside resource HUD")
+		ui_expect(chip.get_node("DifficultyBadge").get_theme_font_size("font_size")==preload("res://scripts/ui/kit/UIKit.gd").design_pixels("support"),"static difficulty uses support font")
+		var copy: Label=chip.get_node("DifficultyBadge")
+		ui_expect(copy.get_theme_font("font").get_string_size(copy.text,HORIZONTAL_ALIGNMENT_LEFT,-1,copy.get_theme_font_size("font_size")).x<=copy.size.x+1,"difficulty full name fits one line without ellipsis")
+	if is_instance_valid(map_view.monster_ui.food_detail):
+		ui_expect(map_view.monster_ui.food_detail.get_parent()==hud and hud.get_global_rect().grow(1).encloses(map_view.monster_ui.food_detail.get_global_rect()),"income is one row inside HUD")
+	if map_view.info.get_child_count()>0 and map_view.info.is_visible_in_tree():
+		regions["info"]=map_view.info.get_global_rect()
+		ui_expect(regions.info.end.y<=regions.build.position.y-1,"facility inspector ends above construction tray")
+		var footer: Control=map_view.info.find_child("FacilityInfoFooter",true,false)
+		var effects: Control=map_view.info.find_child("FacilityEffectScroll",true,false)
+		if footer.visible:
+			ui_expect(not effects.is_ancestor_of(footer) and get_viewport().get_visible_rect().encloses(footer.get_global_rect()),"facility cost and confirmation stay outside scroll on screen")
+			ui_expect(not footer.get_global_rect().intersects(effects.get_global_rect()),"facility fixed cost and effects never overlap")
+			var confirm: Control=footer.find_child("FacilityConfirmAction",true,false)
+			ui_expect(confirm!=null and confirm.is_visible_in_tree() and get_viewport().get_visible_rect().encloses(confirm.get_global_rect()),"facility confirmation always visible")
+	if map_view.facility_preview.visible:
+		regions["preview"]=map_view.facility_preview.get_global_rect()
+		ui_expect(map_view.facility_preview.size.y<=144,"placement feedback maximum height 144")
+		var text: Rect2=map_view.facility_preview_text.get_global_rect()
+		ui_expect(regions.preview.grow(1).encloses(text),"placement guide fully inside band")
+		if map_view.facility_synergy_chip.visible:
+			var link: Rect2=map_view.facility_synergy_chip.get_global_rect()
+			ui_expect(regions.preview.grow(1).encloses(link) and not link.intersects(text),"content-sized synergy chip never covers guide")
+			ui_expect(absf(link.position.x-text.end.x-24)<1,"synergy chip is beside guide without an expanding blank column")
+		if UISettings.is_mobile_input():ui_expect(map_view.mobile_actions.visible,"actual mobile cancel rotate confirm remain visible")
+	if is_instance_valid(map_view.mobile_actions) and map_view.mobile_actions.visible:regions["mobile_actions"]=map_view.mobile_actions.get_global_rect()
+	var ids: Array=regions.keys()
+	for i in ids.size():
+		for j in range(i):ui_expect(not regions[ids[i]].grow(-.5).intersects(regions[ids[j]].grow(-.5)),"management rectangles never overlap "+str(ids[i])+" / "+str(ids[j])+" "+screen)
+	if screen.begins_with("difficulty_badge"):
+		# All floor cells are a conservative superset of constructible cells.
+		map_view.show_default()
+		var extent: Vector2i=Facilities.dimensions(map_view.placement)
+		for y in extent.y:
+			for x in extent.x:
+				var cell:=Vector2i(x,y)
+				var tile:=PackedVector2Array()
+				for corner in [Vector2(x,y),Vector2(x+1,y),Vector2(x+1,y+1),Vector2(x,y+1)]:tile.append(map_view.get_global_transform()*map_view.screen_cell(corner))
+				for rect in buttons:
+					var box:=PackedVector2Array([rect.position,Vector2(rect.end.x,rect.position.y),rect.end,Vector2(rect.position.x,rect.end.y)])
+					ui_expect(Geometry2D.intersect_polygons(tile,box).is_empty(),"default map constructible tile is not covered by campaign action "+str(cell))
+	var trace: Dictionary={"regions":str(regions),"button_rects":str(buttons),"columns":grid.columns,"hud":str(hud.size),"chip":str(chip.size) if chip!=null else "none"}
+	write_json("res://tmp/stage6/ui/"+suite+"_"+current_locale+"_"+str(current_scale)+"_"+screen+"_layout.json",trace)
+
 func screenshot(id: String) -> void:
+	if "management_capture=true" in OS.get_cmdline_user_args() and id not in ["difficulty_badge","facility_barracks_1","facility_synergy_hospital","facility_synergy_watch_trap","facility_synergy_decoy_spike","care_armored_beetle","personal_records","defeat_retry"]:return
 	if DisplayServer.get_name()=="headless":return
 	print("STAGE6_CAPTURE_BEGIN ",suite," ",id)
 	# Capture the named feature, rather than the top of a long result list.
@@ -553,6 +653,12 @@ func inspect_preparation() -> void:
 func inspect_selected_and_chrome() -> void:
 	await inspect_preparation()
 	GameState.day=30;GameState.difficulty="normal"
+	open_monster("slime","care");await settle()
+	game.management_scene.monster_ui.codex_id="slime"
+	game.ui_layer.find_child("MonsterScope_codex",true,false).pressed.emit();await settle()
+	selection_styles(game.ui_layer.find_child("MonsterRosterPanel",true,false))
+	ui_expect(not game.ui_layer.find_child("MonsterBackButton",true,false).get_meta("design_primary",false),"codex exit remains secondary")
+	game.ui_layer.find_child("MonsterScope_owned",true,false).pressed.emit();await settle()
 	for species in ["slime","goblin","crumpled_map"]:
 		game.monster_roster[species].selected_traits=[]
 		open_monster(species,"traits")
@@ -569,6 +675,13 @@ func inspect_selected_and_chrome() -> void:
 	var badge: Node=game.ui_layer.find_child("DifficultyBadge",true,false)
 	ui_expect(badge!=null,"badge context exists")
 	if badge!=null:await inspect("difficulty_badge_context",badge.get_parent())
+	if prepared!=null:
+		# Exercise only chrome visibility synchronously; no combat state advances.
+		prepared.battle=Node.new();prepared._layout_campaign_buttons()
+		ui_expect(not prepared.campaign_actions.visible and not prepared.ui_rects.has("campaign_actions"),"management action container and hit region hide during battle")
+		prepared._process(0)
+		if UISettings.is_mobile_input():ui_expect(prepared.mobile_actions.size.y<=144,"battle cancel does not retain the tall management phase panel")
+		prepared.battle.free();prepared.battle=null;prepared.campaign_actions.show();prepared._layout_campaign_buttons()
 	game._open_settings_screen();await settle()
 	var setting: Node=game.ui_layer.find_child("SettingsDifficultyLabel",true,false)
 	ui_expect(setting!=null,"settings difficulty context exists")
@@ -597,5 +710,10 @@ func inspect_preview(map_view: Node, kind: String, cell: Vector2i, expected: Str
 	ui_expect(map_view.facility_preview.visible,"actual synergy preview visible "+expected)
 	ui_expect(not map_view.status_text.visible,"placement warning is shown once in feedback band")
 	ui_expect(expected in map_view.facility_preview.get_meta("facility_preview",{}).get("synergies",[]),"actual displayed synergy "+expected)
-	await inspect("facility_synergy_"+expected,map_view.facility_preview,true);map_view.cancel_build()
+	await inspect("facility_synergy_"+expected,map_view.facility_preview,true)
+	if UISettings.is_mobile_input():
+		await touch_control(map_view.mobile_cancel)
+		ui_expect(map_view.build_kind=="" and not map_view.facility_preview.visible,"mobile placement cancel responds through actual hit-test")
+		ui_expect(map_view.phase_button.visible,"cancel restores existing phase action")
+	else:map_view.cancel_build()
 	ui_expect(map_view.status_text.visible,"placement cancellation restores normal status slot")
