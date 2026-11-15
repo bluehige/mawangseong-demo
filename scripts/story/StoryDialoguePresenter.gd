@@ -192,6 +192,24 @@ func build_legacy() -> void:
 	var text: String = root._onboarding_line_text(line) if not line.is_empty() else root.continuity.localized("표시할 대사가 없습니다.", "No dialogue is available.", "没有可显示的对白。")
 	root.continuity.record("legacy:%s:%d" % [str(root.onboarding_dialogue_queue.hash()), root.onboarding_dialogue_index], speaker_name, text)
 	_build_shared_frame(screen, speaker_id, speaker_name, str(line.get("emotion", "")), text, false, true)
+	var memory: bool=str(line.get("v130r_scene_id","")).begins_with("V130R_BOND_")
+	if not memory:
+		for entry in preload("res://scripts/systems/monsters/MonsterBond.gd").memories.values():
+			if str(line.get("dialogue_header",""))==str(entry.title.get(LanguageSettings.locale,entry.title.en)):memory=true;break
+	if not memory and str(line.get("dialogue_header",""))!="":
+		for companion in root.monster_roster.values():
+			for memory_id in companion.get("unlocked_memory_ids",[]):
+				var entry: Dictionary=DataRegistry.memory_entry(str(memory_id))
+				if str(line.dialogue_header)==LanguageSettings.ui_text(str(entry.get("title",""))):memory=true;break
+	if memory:
+		var strip: Control=screen.find_child("DialogueTextPanel",true,false)
+		strip.anchor_top=.60
+		var context:=Kit.label(root.continuity.localized("추억","Memory","回忆"),"support",true)
+		context.name="MemoryDialogueContext";context.set_meta("design_font_role","support")
+		strip.content.add_child(context);strip.content.move_child(context,0)
+		speaker_label.set_meta("design_font_role","key");page_counter.set_meta("design_font_role","support")
+		Kit.design_screen(screen,"LegacyNextButton","stone")
+		_queue_paginate()
 
 func build_combat_overlay() -> void:
 	if root.ui_layer == null or not root.story_director.is_active() or root.current_screen != "combat": return

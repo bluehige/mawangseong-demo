@@ -4,6 +4,7 @@ const SUPPORT := 22
 const BODY := 26
 
 static func floor_for(node: Control) -> int:
+	if node.get_meta("design_font_role","")=="support":return SUPPORT
 	var id := str(node.name).to_lower()
 	if node is Button or "number" in id or "speaker" in id or "resource" in id or "gradeday" in id:
 		return BODY
@@ -13,6 +14,9 @@ static func apply(node: Node) -> void:
 	if node is Label or node is RichTextLabel or node is Button:
 		var key := "normal_font_size" if node is RichTextLabel else "font_size"
 		var pixels := maxi(node.get_theme_font_size(key), UISettings.scaled_font_size(floor_for(node)))
+		if node.has_meta("design_font_role"):
+			var role: String=str(node.get_meta("design_font_role"))
+			pixels=UISettings.scaled_font_size(18 if role=="support" else int(preload("res://scripts/ui/kit/UIKitTokens.gd").DESIGN_FONTS[role]))
 		node.add_theme_font_size_override(key,pixels)
 		if node is RichTextLabel:
 			for style_key in ["bold_font_size","italics_font_size","bold_italics_font_size","mono_font_size"]:

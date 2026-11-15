@@ -9,6 +9,8 @@ var codex_id := ""
 var last_training: Dictionary = {}
 var promotion_choice := 0
 var promotion_stats_open := false
+var trait_pending_id := ""
+var trait_pending_monster := ""
 var action_footer: VBoxContainer
 var nickname_input: LineEdit
 
@@ -21,16 +23,18 @@ func build_monster() -> void:
 	_background()
 	root._ensure_selected_monster_available_for_defense()
 	if inspected_id == "" or not root.monster_roster.has(inspected_id) or root._monster_available_for_defense(inspected_id): inspected_id = root.selected_monster_id
-	var rail := kit_panel(Rect2(24,16,1750,112),"MonsterResourceRail")
+	var rail_height := maxf(112,ceilf(ManagementKit.base_theme().default_font.get_height(ManagementKit.design_pixels("key"))+48))
+	var pane_top := 32+rail_height
+	var rail := kit_panel(Rect2(24,16,1750,rail_height),"MonsterResourceRail")
 	for i in range(4):
 		var resource: String = ["gold","mana","food","infamy"][i]
 		var icon := ManagementKit.image(resource,40)
-		icon.position = Vector2(24+i*320,30)
+		icon.position = Vector2(24+i*340,(rail_height-40)/2)
 		rail.add_child(icon)
-		kit_copy(rail,str(GameState.get(resource)),Rect2(80+i*320,24,220,64),28,PAPER,"MonsterResource_"+resource)
-	kit_copy(rail,"DAY %02d" % GameState.day,Rect2(1450,24,250,64),28,GOLD)
+		kit_copy(rail,str(GameState.get(resource)),Rect2(80+i*340,24,248,rail_height-48),42,PAPER,"MonsterResource_"+resource).set_meta("design_font_role","key")
+	kit_copy(rail,"DAY %02d" % GameState.day,Rect2(1450,24,250,rail_height-48),28,GOLD)
 	_preserve_layout(rail)
-	var left := kit_panel(Rect2(24,144,400,912),"MonsterRosterPanel")
+	var left := kit_panel(Rect2(24,pane_top,400,1056-pane_top),"MonsterRosterPanel")
 	var column := kit_content(left,24)
 	kit_line(column,loc("동료","Companions","伙伴"),"",GOLD)
 	var scopes := HFlowContainer.new()
@@ -94,7 +98,7 @@ func build_monster() -> void:
 		_codex()
 		return
 	var id: String = inspected_id
-	var pane := kit_panel(Rect2(448,144,1448,912),"MonsterGrowthTools")
+	var pane := kit_panel(Rect2(448,pane_top,1448,1056-pane_top),"MonsterGrowthTools")
 	if id == "" or not root.monster_roster.has(id): return
 	var roster: Dictionary = root.monster_roster[id]
 	var data := DataRegistry.monster(id)
@@ -105,49 +109,43 @@ func build_monster() -> void:
 	var columns := kit_flow(main)
 	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	columns.add_theme_constant_override("separation",24)
-	var hero := Control.new()
+	var display_name: String=root._monster_companion_name(id)
+	if str(roster.get("nickname",""))=="":display_name=LanguageSettings.ui_text(display_name)
+	var hero_width := 400.0
+	var name_font: Font=ManagementKit.Fonts.font_for_role(ManagementKit.Fonts.ROLE_EMPHASIS)
+	for word in display_name.split(" ",false):hero_width=maxf(hero_width,name_font.get_string_size(word,HORIZONTAL_ALIGNMENT_LEFT,-1,ManagementKit.design_pixels("key")).x+56)
+	hero_width=ceilf(hero_width/8)*8
+	var hero := Panel.new()
+	var hero_style:=StyleBoxFlat.new();hero_style.bg_color=Color("151020df");hero_style.border_color=LINE;hero_style.set_border_width_all(1);hero_style.set_corner_radius_all(ManagementKit.Tokens.DESIGN_RADIUS)
+	hero.add_theme_stylebox_override("panel",hero_style)
 	hero.name = "MonsterHero"
-	hero.custom_minimum_size.x = 400
+	hero.custom_minimum_size.x = hero_width
 	hero.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	columns.add_child(hero)
 	# S1/tutorial callers read the first label of this named detail.
 	var header := VBoxContainer.new()
 	header.name = "MonsterSelectedDetail"
-	header.position = Vector2(8,8)
-	header.size = Vector2(384,300)
+	header.position = Vector2(24,24)
+	header.size = Vector2(hero_width-48,300)
 	header.add_theme_constant_override("separation",24)
 	hero.add_child(header)
-	root._apply_companion_label(kit_copy(header,root._monster_companion_name(id),Rect2(0,0,384,60),42,GOLD,"MonsterName"),id)
+	root._apply_companion_label(kit_copy(header,root._monster_companion_name(id),Rect2(0,0,352,70),42,GOLD,"MonsterName"),id)
 	var status: Dictionary = root._monster_roster_status(id)
 	var role_copy: String=LanguageSettings.presentation_text(hud.role_display_name(str(root._monster_promotion_rule(id).get("role_tag",roster.get("role_tag",data.get("role",""))))))
-	kit_copy(header,role_copy.replace("·","\n").replace("、","\n").replace("，","\n").replace(",","\n"),Rect2(0,70,384,80),30,PAPER,"MonsterRole")
-	kit_copy(header,"Lv.%d" % int(roster.get("level",1)),Rect2(0,160,384,52),36,GOLD,"MonsterLevel")
-	kit_copy(header,loc("유대 %d/100 · %s","Bond %d/100 · %s","羁绊 %d/100 · %s") % [int(roster.get("bond",0)),LanguageSettings.ui_text(root._monster_bond_rank_name(int(roster.get("bond",0))))],Rect2(0,224,384,68),26,MUTED,"MonsterBond")
-	var pedestal := Panel.new()
-	pedestal.name = "MonsterPedestal"
-	pedestal.position = Vector2(16,704)
-	pedestal.size = Vector2(368,42)
-	var base := StyleBoxFlat.new()
-	base.bg_color = Color(0.13,0.08,0.20,0.88)
-	base.border_color = GOLD.darkened(0.35)
-	base.set_border_width_all(2)
-	base.set_corner_radius_all(24)
-	base.shadow_color = Color(0.45,0.18,0.75,0.28)
-	base.shadow_size = 18
-	pedestal.add_theme_stylebox_override("panel",base)
-	pedestal.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hero.add_child(pedestal)
+	kit_copy(header,role_copy.replace("·","\n").replace("、","\n").replace("，","\n").replace(",","\n"),Rect2(0,70,352,80),30,PAPER,"MonsterRole")
+	kit_copy(header,"Lv.%d" % int(roster.get("level",1)),Rect2(0,160,352,68),36,GOLD,"MonsterLevel")
+	kit_copy(header,loc("유대 %d/100 · %s","Bond %d/100 · %s","羁绊 %d/100 · %s") % [int(roster.get("bond",0)),LanguageSettings.ui_text(root._monster_bond_rank_name(int(roster.get("bond",0))))],Rect2(0,224,352,68),26,MUTED,"MonsterBond")
+	kit_copy(header,LanguageSettings.ui_text(str(status.label)),Rect2(0,0,352,60),22,MUTED,"MonsterDeployment")
 	var art := _art(hero,id,Vector2(400,416))
 	var fitted: Vector2 = art.texture.get_size()*minf(400.0/art.texture.get_width(),416.0/art.texture.get_height())
 	art.custom_minimum_size = fitted
 	art.size = fitted
-	art.position = Vector2((400-fitted.x)/2,710-fitted.y)
+	art.position = Vector2((hero_width-fitted.x)/2,710-fitted.y)
 	var fit_portrait := func():
 		var available: float=maxf(32,710-header.position.y-header.size.y-24)
 		var extent: Vector2=art.texture.get_size()*minf(400.0/art.texture.get_width(),minf(416,available)/art.texture.get_height())
-		art.custom_minimum_size=extent;art.size=extent;art.position=Vector2((400-extent.x)/2,710-extent.y)
+		art.custom_minimum_size=extent;art.size=extent;art.position=Vector2((hero_width-extent.x)/2,710-extent.y)
 	header.resized.connect(fit_portrait);fit_portrait.call()
-	kit_copy(hero,LanguageSettings.ui_text(str(status.label)),Rect2(8,752,384,88),24,PAPER,"MonsterDeployment")
 	var tools := kit_flow(columns,true)
 	tools.add_theme_constant_override("separation",32)
 	var tabs := Tabs.new()
@@ -156,10 +154,10 @@ func build_monster() -> void:
 	tabs.add_theme_constant_override("h_separation",12)
 	tools.add_child(tabs)
 	var entries: Array = []
-	for item in [["training",loc("훈련","Train","训练"),"experience"],["traits",loc("특성","Traits","特性"),"tactics"],["skills",loc("스킬","Skills","技能"),"tactics"],["promotion",loc("승급","Promote","晋升"),"tactics"],["duo",loc("합동기","Duo","合击"),"monster"],["memory",loc("추억","Memory","回忆"),"log"]]:
+	for item in [["training",loc("훈련","Train","训练"),"experience"],["traits",loc("특성","Traits","特性"),""],["skills",loc("스킬","Skills","技能"),"tactics"],["promotion",loc("승급","Promote","晋升"),""],["duo",loc("합동기","Duo","合击"),""],["memory",loc("추억","Memory","回忆"),"encyclopedia"]]:
 		entries.append({"id":item[0],"label":item[1],"icon":item[2]})
 	entries.append({"id":"records","label":loc("전적","Records","战绩"),"icon":"log"})
-	entries.append({"id":"care","label":loc("돌봄","Care","照料"),"icon":"monster"})
+	entries.append({"id":"care","label":loc("돌봄","Care","照料"),"icon":""})
 	tabs.set_tabs(entries,active_tab)
 	tabs.tab_selected.connect(_tab)
 	ManagementKit.inherit_theme(tabs,kit_theme())
@@ -195,6 +193,8 @@ func build_monster() -> void:
 		"memory": root.management_scene.memory_archive_ui.build_tab(body,id)
 		"records": _personal_records(body,id,roster)
 		"care": _care(body,id)
+	var primary_id: String={"training":"MonsterTrainingButton","traits":"TraitConfirmButton","promotion":"PromotionOption%d"%promotion_choice,"records":"MonsterNicknameSave"}.get(active_tab,"MonsterBackButton")
+	ManagementKit.design_screen(root.ui_layer,primary_id)
 	_preserve_layout(pane)
 
 func _nickname(parent: Control, id: String, roster: Dictionary) -> void:
@@ -217,10 +217,12 @@ func _nickname(parent: Control, id: String, roster: Dictionary) -> void:
 func _care(parent: Control, id: String) -> void:
 	var service = preload("res://scripts/systems/monsters/MonsterBond.gd")
 	var used: int = int(root.bond_care_state.get("used",0)) if int(root.bond_care_state.get("day",0))==GameState.day else 0
-	kit_line(parent,loc("오늘 남은 돌보기 %d회","Care left today: %d","今日剩余照料%d次") % maxi(0,int(service.catalog.care.daily_limit)-used),"CareLimit",GOLD)
+	kit_line(parent,loc("오늘 돌보기","Care today","今日照料")+"  "+("● ".repeat(maxi(0,int(service.catalog.care.daily_limit)-used))+"○ ".repeat(mini(used,int(service.catalog.care.daily_limit)))),"CareLimit",GOLD)
 	var actions:=HBoxContainer.new();actions.add_theme_constant_override("separation",24);parent.add_child(actions)
 	for action in service.catalog.care.actions:
 		var button := kit_button(actions,service.text(str(action)),Rect2(),_care_action.bind(id,str(action)),"Care_"+str(action))
+		button.set_meta("design_equal_height_group","care")
+		button.custom_minimum_size.y=112
 		button.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 		button.disabled = used>=int(service.catalog.care.daily_limit) or root.result_trait_return or (root.records_companion_return and root.records_return_screen!=Constants.SCREEN_MANAGEMENT) or (action=="snack" and GameState.food<int(service.catalog.care.actions.snack.food))
 	var rank:=clampi(int(root.monster_roster[id].get("bond",0))/25,0,4)
@@ -229,7 +231,7 @@ func _care(parent: Control, id: String) -> void:
 	now.tooltip_text=service.text("effects_hint");now.mouse_filter=Control.MOUSE_FILTER_PASS
 	kit_line(parent,loc("다음 · 유대 %d에서 %s","Next · At %d bond: %s","下阶段 · 羁绊%d：%s") % [(rank+1)*25,effects[rank+1]] if rank<4 else loc("마지막 유대 단계입니다","Highest bond rank","已达最高羁绊阶段"),"BondNextEffect",MUTED)
 	if int(root.bond_care_state.get("day",0))==GameState.day and str(root.bond_care_state.get("monster_id",""))==id:
-		kit_line(parent,root._monster_companion_name(id)+" · "+str(root.bond_care_state.get("response","")),"CareResponse",GOLD)
+		kit_line(parent,root._monster_companion_name(id)+" · "+str(root.bond_care_state.get("response","")),"CareResponse",PAPER)
 
 func _care_action(id: String, action: String) -> void:
 	if root._care_for_monster(id,action).get("ok",false): root._set_screen(Constants.SCREEN_MONSTER,false)
@@ -242,12 +244,17 @@ func _personal_records(parent: Control, id: String, roster: Dictionary) -> void:
 	if not record.has("days_together") and not record.has("joined_day"):
 		kit_line(body,service.text("no_records"),"PersonalRecordEmpty",MUTED)
 	for key in ["days_together","kills","blocked_damage","healing","mvp_count","joined_day","promotion_day"]:
+		var row:=kit_flow(body);row.add_theme_constant_override("separation",24)
 		var caption: String=loc("함께한 날","Days together","相伴天数") if key=="days_together" else service.text(key)
-		var line:=kit_line(body,caption+" · "+(str(int(record[key])) if record.has(key) else "—"),"PersonalRecord_"+key)
-		line.tooltip_text=service.text(key);line.mouse_filter=Control.MOUSE_FILTER_PASS
+		var label:=kit_line(row,caption,"PersonalRecord_"+key,MUTED);label.set_meta("design_font_role","support")
+		label.size_flags_vertical=Control.SIZE_SHRINK_CENTER
+		var value:=kit_line(row,str(int(record[key])) if record.has(key) else "—","PersonalRecordValue_"+key)
+		value.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
+	var best_body:=card(parent,"PersonalBestCard")
+	kit_line(best_body,loc("최고 기록","Personal best","最佳纪录"),"PersonalBestTitle",GOLD)
 	for key in ["damage","kills","healing","blocked"]:
 		var best: Dictionary = record.get("best",{}).get(key,{})
-		if not best.is_empty(): kit_line(body,service.text("best_"+key) % [int(best.value),int(best.day)],"PersonalBest_"+key,GOLD)
+		if not best.is_empty():kit_line(best_body,service.text("best_"+key) % [int(best.value),int(best.day)],"PersonalBest_"+key,PAPER)
 
 func _save_nickname(id: String) -> void:
 	root._set_monster_nickname(id,nickname_input.text)
@@ -263,14 +270,30 @@ func _traits(parent: Control, id: String, roster: Dictionary) -> void:
 		kit_line(group,"Lv.%d · %s" % [int(tier),loc("선택 가능", "Available", "可选择") if unlocked else loc("미도달", "Locked", "未达到")],"",GOLD)
 		var alternatives:=HBoxContainer.new();alternatives.add_theme_constant_override("separation",32);group.add_child(alternatives)
 		for entry in service.choices(id,int(tier)):
-			var option:=VBoxContainer.new();option.size_flags_horizontal=Control.SIZE_EXPAND_FILL;alternatives.add_child(option)
 			var taken: bool = selected.has(entry)
-			kit_line(option,service.text(entry,"name")+(" ✓" if taken else ""),"TraitName_"+str(entry.id))
-			kit_line(option,service.text(entry,"description"),"TraitDescription_"+str(entry.id),MUTED)
 			var replace: bool = selected.any(func(value): return int(value.level)==int(tier))
-			var caption := loc("선택됨", "Selected", "已选") if taken else (loc("변경 · 금화 %d", "Change · %d gold", "更换 · %d金币") % int(service.catalog.respec_gold) if replace else loc("선택", "Choose", "选择"))
-			var choice := kit_button(option,caption,Rect2(),_choose_trait.bind(id,str(entry.id)),"TraitChoice_"+str(entry.id))
+			var choice := kit_button(alternatives,"",Rect2(),_preview_trait.bind(id,str(entry.id)),"TraitChoice_"+str(entry.id))
+			choice.size_flags_horizontal=Control.SIZE_EXPAND_FILL;choice.set_meta("design_equal_height_group","tier"+str(tier))
+			choice.set_meta("kit_selected",taken or (trait_pending_monster==id and trait_pending_id==str(entry.id)))
+			var option:=kit_content(choice,24)
+			fit_choice_card(choice,option)
+			kit_line(option,service.text(entry,"name")+(" ✓" if taken else ""),"TraitName_"+str(entry.id))
+			kit_line(option,service.text(entry,"description"),"TraitDescription_"+str(entry.id),PAPER)
 			choice.disabled = not unlocked or taken or (replace and GameState.gold < int(service.catalog.respec_gold))
+	var confirm:=kit_button(action_footer,loc("선택 확정","Confirm trait","确认特性"),Rect2(),_confirm_trait.bind(id),"TraitConfirmButton","primary")
+	confirm.disabled=trait_pending_monster!=id or trait_pending_id==""
+
+func _preview_trait(id: String, trait_id: String) -> void:
+	trait_pending_monster=id;trait_pending_id=trait_id
+	root._set_screen(Constants.SCREEN_MONSTER,false)
+
+func _confirm_trait(id: String) -> void:
+	var choice:=trait_pending_id;trait_pending_id="";trait_pending_monster=""
+	_choose_trait(id,choice)
+
+func fit_choice_card(button: Button, content: Control) -> void:
+	var margin: Control=content.get_parent()
+	margin.minimum_size_changed.connect(func():button.custom_minimum_size.y=maxf(112,margin.get_combined_minimum_size().y))
 
 func _choose_trait(id: String, trait_id: String) -> void:
 	if root._choose_monster_trait(id,trait_id): root._set_screen(Constants.SCREEN_MONSTER)
@@ -292,7 +315,7 @@ func _glass(pane: Control, opacity: float) -> void:
 			child._material.set_shader_parameter("bottom_color",Color(0.05,0.03,0.09,opacity))
 
 func card(parent: Control, id: String, padding: int = 18) -> VBoxContainer:
-	padding=maxi(24,padding)
+	padding=maxi(ManagementKit.Tokens.DESIGN_INSET,padding)
 	var pane := PanelContainer.new()
 	pane.name = id
 	pane.set_meta("reading_panel",true)
@@ -303,7 +326,7 @@ func card(parent: Control, id: String, padding: int = 18) -> VBoxContainer:
 	style.bg_color = Color(0.075,0.045,0.115,0.80)
 	style.border_color = Color(0.47,0.35,0.55,0.8)
 	style.set_border_width_all(1)
-	style.set_corner_radius_all(18)
+	style.set_corner_radius_all(ManagementKit.Tokens.DESIGN_RADIUS)
 	for side in [SIDE_LEFT,SIDE_RIGHT,SIDE_TOP,SIDE_BOTTOM]: style.set_content_margin(side,padding)
 	pane.add_theme_stylebox_override("panel",style)
 	parent.add_child(pane)
@@ -313,7 +336,8 @@ func chip(parent: Control, text: String, id: String = "", color: Color = PAPER, 
 	var content := card(parent,id+"Chip",10)
 	var row := kit_flow(content)
 	if icon != "": row.add_child(ManagementKit.image(icon,32))
-	kit_line(row,text,id,color)
+	var copy:=kit_line(row,text,id,color)
+	if id.begins_with("MemoryLocked"):copy.set_meta("design_font_role","support");copy.set_meta("design_ink",ManagementKit.Tokens.DESIGN_MUTED)
 
 func _preserve_layout(node: Node) -> void:
 	if node is Label:
@@ -322,7 +346,7 @@ func _preserve_layout(node: Node) -> void:
 		node.autowrap_mode=TextServer.AUTOWRAP_WORD
 		node.add_theme_constant_override("line_spacing",ceili(node.get_theme_font("font").get_height(node.get_theme_font_size("font_size"))*.3))
 	if node is Button:node.set_meta("reading_whole_words",true)
-	if node is VBoxContainer:node.add_theme_constant_override("separation",maxi(24,node.get_theme_constant("separation")))
+	if node is VBoxContainer:node.add_theme_constant_override("separation",maxi(ManagementKit.Tokens.DESIGN_GAP,node.get_theme_constant("separation")))
 	for child in node.get_children(): _preserve_layout(child)
 
 func _scope(mode: String) -> void:
@@ -538,25 +562,30 @@ func reveal_content(id: String) -> void:
 
 func _promotion(parent: Control, id: String) -> void:
 	var limit: int=root._promotion_limit_for_current_day()
-	var capacity := kit_line(parent,loc("승급 %d / %s","Promoted %d / %s","已晋升 %d / %s") % [root._promotion_count(),str(limit) if limit>0 else "∞"],"PromotionCapacity",GOLD)
+	var overview := kit_flow(parent)
+	var capacity := kit_line(overview,loc("승급 %d / %s","Promoted %d / %s","已晋升 %d / %s") % [root._promotion_count(),str(limit) if limit>0 else "∞"],"PromotionCapacity",GOLD)
 	capacity.tooltip_text = promotion_capacity()+"\n"+loc("선택 후 변경 불가","Permanent choice","选择后不可更改")
 	var active: Dictionary = root._monster_promotion_rule(id)
 	capacity.mouse_filter = Control.MOUSE_FILTER_PASS
+	capacity.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	kit_button(overview,loc("능력치 접기","Hide stats","收起能力") if promotion_stats_open else loc("능력치 보기","View stats","查看能力"),Rect2(),_toggle_promotion_stats,"PromotionStatsToggle").size_flags_vertical=Control.SIZE_SHRINK_CENTER
 	if not active.is_empty(): capacity.tooltip_text += "\n"+loc("진화 완료","Evolution complete","已进化")+" · "+LanguageSettings.ui_text(str(active.get("display_name","")))
 	var options: Array = root._evolution_rules_for_monster(id)
 	if options.is_empty():
 		kit_line(parent,loc("승급 규칙이 없습니다.","No promotion rule available.","暂无晋升规则。"))
 		return
 	promotion_choice = clampi(promotion_choice,0,options.size()-1)
-	var choices := HFlowContainer.new()
+	var choices := HBoxContainer.new()
 	choices.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	choices.add_theme_constant_override("h_separation",24)
-	choices.add_theme_constant_override("v_separation",24)
+	choices.add_theme_constant_override("separation",24)
 	parent.add_child(choices)
 	for index in range(options.size()):
-		var choice: Button = kit_button(choices,LanguageSettings.ui_text(str(options[index].get("display_name",""))),Rect2(),_choose_promotion.bind(index),"PromotionChoice%d" % index,"primary" if index == promotion_choice else "utility")
-		choice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		choice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		var choice: Button = kit_button(choices,"",Rect2(),_choose_promotion.bind(index),"PromotionChoice%d" % index)
+		choice.size_flags_horizontal=Control.SIZE_EXPAND_FILL;choice.set_meta("kit_selected",index==promotion_choice);choice.set_meta("design_equal_height_group","promotions")
+		var content:=kit_content(choice,24)
+		fit_choice_card(choice,content)
+		var name_copy:=kit_line(content,LanguageSettings.ui_text(str(options[index].get("display_name",""))),"PromotionChoiceName%d"%index)
+		name_copy.set_meta("design_font_role","key")
 	var option: Dictionary = options[promotion_choice]
 	var preview := card(parent,"PromotionPreviewCard",14)
 	var row := kit_flow(preview)
@@ -572,11 +601,10 @@ func _promotion(parent: Control, id: String) -> void:
 	var upgrade: Dictionary = option.get("skill_upgrade",{})
 	var summary_key: String="role_summary" if LanguageSettings.locale=="ko" else "role_summary_"+LanguageSettings.locale
 	var skill_copy: String=str(option.get(summary_key,option.get("role_summary",upgrade.get("summary",""))))
-	var skill:=kit_line(preview,LanguageSettings.ui_text(skill_copy),"PromotionSkill",MUTED)
+	var skill:=kit_line(preview,LanguageSettings.ui_text(skill_copy),"PromotionSkill",PAPER)
 	var detail_key: String="summary" if LanguageSettings.locale=="ko" else "summary_"+LanguageSettings.locale
 	skill.tooltip_text=LanguageSettings.ui_text(str(upgrade.get(detail_key,upgrade.get("summary","")))).trim_prefix("초안: ").trim_prefix("Draft: ").trim_prefix("草案：")
 	skill.mouse_filter=Control.MOUSE_FILTER_PASS
-	kit_button(words,loc("능력치 접기","Hide stats","收起能力") if promotion_stats_open else loc("능력치 보기","View stats","查看能力"),Rect2(),_toggle_promotion_stats,"PromotionStatsToggle")
 	if promotion_stats_open:chip(preview," · ".join(changes),"PromotionStatChanges",GOLD,"shield")
 	var conditions := GridContainer.new()
 	conditions.name = "PromotionConditions"

@@ -58,6 +58,7 @@ func check_bundle_and_route() -> void:
 	notice.pressed.emit(); await settle()
 	expect(game.current_screen=="monster" and game.result_trait_return,"result routes to management trait screen")
 	game.ui_layer.find_child("TraitChoice_shield_endure",true,false).pressed.emit(); await settle()
+	game.ui_layer.find_child("TraitConfirmButton",true,false).pressed.emit(); await settle()
 	game.ui_layer.find_child("MonsterBackButton",true,false).pressed.emit(); await settle()
 	expect(game.current_screen=="result" and GameState.day==5,"choice returns to same result without skipping a day")
 	expect(game.ui_layer.find_child("ResultTraitNotice_slime",true,false)==null,"selected milestone notice clears")

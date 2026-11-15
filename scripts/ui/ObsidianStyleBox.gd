@@ -9,6 +9,7 @@ var strong := false
 var outline_only := false
 var button_shape := false
 var tint := Color.WHITE
+var wash := Color.TRANSPARENT
 
 func _init() -> void:
 	set_content_margin_all(8)
@@ -53,6 +54,7 @@ func _draw(item: RID, rect: Rect2) -> void:
 			var region := Rect2(Vector2(sx[x],sy[y]),Vector2(sx[x+1]-sx[x],sy[y+1]-sy[y]))
 			var color := tint
 			RenderingServer.canvas_item_add_texture_rect_region(item,destination,draw_texture.get_rid(),region,color,false,true)
+	if wash.a>0:RenderingServer.canvas_item_add_polygon(item,contour,PackedColorArray([wash]))
 	if strong:
 		RenderingServer.canvas_item_add_polyline(item,contour,PackedColorArray([accent]),1.4,true)
 		var center := p + Vector2(9,s.y*0.5)

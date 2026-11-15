@@ -1,4 +1,4 @@
-"""Stage-6 targeted checks. All generated files and isolated app data stay in tmp/v140_stage6c.
+"""Stage-6 targeted checks. All generated files and isolated app data stay in tmp/v140_stage6d.
 
 legacy-fixtures: materialize unchanged 29990e4c product files and call its real writer.
 save: continue the three historical fixtures for one day each and reload.
@@ -12,8 +12,8 @@ run_v140_stage1's ownership / whole-PC capacity checks.
 import json, os, sys, subprocess, hashlib
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/os.environ.get('MAWANG_QA_OUTPUT','tmp/v140_stage6c')
-FROZEN_RULES_REVISION='469a818b'
+OUT=ROOT/os.environ.get('MAWANG_QA_OUTPUT','tmp/v140_stage6d')
+FROZEN_RULES_REVISION='1bebca96'
 
 def run_with_capacity_retry(runner,scene,args):
     import time
@@ -115,7 +115,7 @@ def main():
     import run_v140_stage1 as runner
     before=json.loads(subprocess.check_output(['git','show',FROZEN_RULES_REVISION+':data/difficulty.json']))
     current=json.loads((ROOT/'data/difficulty.json').read_text(encoding='utf-8'))
-    assert {k:v for k,v in current.items() if k!='text'}=={k:v for k,v in before.items() if k!='text'}
+    assert current==before, '0191d must preserve all difficulty data, including text'
     old_wave=subprocess.check_output(['git','show','0303ffb9:scripts/combat/WaveManager.gd'],cwd=ROOT)
     (OUT/'LegacyWaveManager.gd').write_bytes(old_wave.replace(b'class_name WaveManager',b''))
     command=sys.argv[1] if len(sys.argv)>1 else 'save'

@@ -22,12 +22,14 @@ func sync(parent: Control, emphasized: bool = false) -> void:
 	var scale: float = parent.theme.get_meta("kit_geometry_scale", 1.0)
 	var state := preview_state
 	if parent is BaseButton and state.is_empty():
-		state = "disabled" if parent.disabled else ("pressed" if parent.is_pressed() else ("hover" if parent.is_hovered() else "normal"))
+		state = "disabled" if parent.disabled else ("pressed" if parent.is_pressed() or parent.get_meta("design_pad_down",false) else ("hover" if parent.is_hovered() else "normal"))
 	var primary: bool = parent.theme_type_variation == "KitPrimary"
+	if parent.get_meta("design_button",false):primary=parent.get_meta("design_primary",false)
+	var selected: bool=parent.get_meta("design_button",false) and parent.get_meta("kit_selected",false)
 	var danger: bool = parent.theme_type_variation == "KitDanger"
 	var chip: bool = parent.theme_type_variation == "KitChipPanel"
 	var corner: float = parent.get_meta("kit_surface_radius",48.0 if chip else (T.RADIUS if parent is Button else T.RADIUS_LARGE))
-	var key := "%s/%s/%s/%s/%s/%s/%s" % [state, primary, danger, emphasized, chip, scale, corner]
+	var key := "%s/%s/%s/%s/%s/%s/%s/%s" % [state, primary, danger, emphasized, chip, scale, corner,selected]
 	if _extent != parent.size:
 		_extent = parent.size
 		_material.set_shader_parameter("surface_size", _extent)
@@ -40,6 +42,8 @@ func sync(parent: Control, emphasized: bool = false) -> void:
 	var glow := 0.18
 	if primary:
 		top = T.GRADIENT_TOP; bottom = T.GRADIENT_BOTTOM; border = T.PRIMARY_RIM; glow = 0.8
+	elif selected:
+		top=Color("382344");bottom=Color("20162c");border=T.DESIGN_GOLD;glow=.3
 	if danger:
 		top = T.DANGER_TOP; bottom = T.DANGER_BOTTOM; border = T.DANGER
 	if state == "hover":

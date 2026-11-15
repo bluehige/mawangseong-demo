@@ -59,7 +59,7 @@ func check_choice_flow() -> void:
 		roster.exp=needed; game._apply_monster_levelups("slime")
 		game._set_screen("management",false); await settle()
 		var open: Button=game.ui_layer.find_child("ApprovedCampaign_traits",true,false)
-		expect(open!=null and open.text.contains("1"),"management milestone indication Lv"+str(row[0]))
+		expect(open!=null and open.find_child("PendingTraitBadge",true,false)!=null,"management milestone indication Lv"+str(row[0]))
 		if open==null: continue
 		open.pressed.emit(); await settle()
 		expect(game.current_screen=="monster" and game.management_scene.monster_ui.active_tab=="traits","milestone opens actual choice screen")
@@ -70,6 +70,8 @@ func check_choice_flow() -> void:
 		open=game.ui_layer.find_child("ApprovedCampaign_traits",true,false); open.pressed.emit(); await settle()
 		var gold_before: int=GameState.gold
 		game.ui_layer.find_child("TraitChoice_"+str(row[2]),true,false).pressed.emit(); await settle()
+		expect(not str(row[2]) in game.monster_roster.slime.get("selected_traits",[]),"preview alone does not apply a trait")
+		game.ui_layer.find_child("TraitConfirmButton",true,false).pressed.emit(); await settle()
 		expect(str(row[2]) in game.monster_roster.slime.selected_traits and GameState.gold==gold_before,"first actual selection free Lv"+str(row[0]))
 		expect(game._pending_trait_choices().is_empty(),"selected milestone clears pending")
 	GameState.gold=59

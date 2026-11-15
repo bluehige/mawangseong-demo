@@ -8,6 +8,7 @@ static func lower_buttons(root: Node, parent: Control, origin: Vector2) -> void:
 	for id in Rules.lower_choices(GameState.difficulty):
 		var index: int=Rules.lower_choices(GameState.difficulty).find(id)
 		var button: Button=root.start_flow.button(parent,"↓ "+Rules.name_for(id,LanguageSettings.locale),Rect2(origin+Vector2(index*310,0),Vector2(300,56)),func(): confirm(root,id),"DifficultyLower_"+id)
+		preload("res://scripts/ui/kit/UIKit.gd").design_button(button,false)
 		button.add_theme_font_size_override("font_size",UISettings.scaled_font_size(22))
 		button.tooltip_text=caption("lower")
 		for state in ["normal","hover","pressed","disabled","focus"]:
@@ -25,11 +26,24 @@ static func confirm(root: Node, id: String) -> void:
 	var box: Panel=root.hud.panel(Rect2(450,270,1020,540),Color("#1a1326"),Color("#d7bd7a"),"DifficultyLowerBox","flat")
 	box.reparent(overlay,false); box.position=Vector2(450,270)
 	root.start_flow.label(box,caption("lower_title"),Rect2(40,28,940,62),36,"DifficultyLowerHeading")
-	root.start_flow.label(box,caption("lower_warning")%[Rules.name_for(GameState.difficulty,LanguageSettings.locale),Rules.name_for(id,LanguageSettings.locale)],Rect2(40,114,940,240),28,"DifficultyLowerWarning")
-	root.start_flow.button(box,caption("cancel_lower"),Rect2(40,400,440,84),func(): overlay.queue_free(),"DifficultyLowerCancel")
+	var warning: PackedStringArray=(caption("lower_warning")%[Rules.name_for(GameState.difficulty,LanguageSettings.locale),Rules.name_for(id,LanguageSettings.locale)]).split("\n",true,1)
+	var change: Label=root.start_flow.label(box,warning[0],Rect2(40,114,940,80),42,"DifficultyLowerChange")
+	change.set_meta("design_font_role","key")
+	root.start_flow.label(box,warning[1] if warning.size()>1 else "",Rect2(40,218,940,160),28,"DifficultyLowerWarning")
+	var cancel: Button=root.start_flow.button(box,caption("cancel_lower"),Rect2(40,400,440,84),func(): overlay.queue_free(),"DifficultyLowerCancel")
 	root.start_flow.button(box,caption("confirm_lower"),Rect2(540,400,440,84),func():
 		if root._lower_campaign_difficulty(id):
 			if is_instance_valid(overlay): overlay.queue_free(),"DifficultyLowerConfirm")
+	var kit=preload("res://scripts/ui/kit/UIKit.gd")
+	kit.design_screen(overlay,"DifficultyLowerConfirm")
+	kit.design_text(box.find_child("DifficultyLowerHeading",true,false),"section")
+	var confirm_button: Button=box.find_child("DifficultyLowerConfirm",true,false)
+	for state in ["normal","hover","pressed"]:
+		var style: StyleBoxFlat=confirm_button.get_theme_stylebox(state).duplicate()
+		style.bg_color=Color("672b43") if state=="normal" else Color("82405a") if state=="hover" else Color("4c1b30")
+		style.border_color=kit.Tokens.DESIGN_DOWN;confirm_button.add_theme_stylebox_override(state,style)
+	cancel.grab_focus()
+
 
 static func comparison(root: Node, panel: Control) -> void:
 	if not Rules.feature("comparison"): return
@@ -57,7 +71,7 @@ static func defeat(root: Node, parent: Control) -> void:
 		value.remove_meta("dialogue_layout_managed")
 		value.custom_minimum_size=Vector2(580,180); value.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	var gap:=Control.new();gap.custom_minimum_size.y=24;parent.add_child(gap)
-	var actions:=Control.new(); actions.custom_minimum_size=Vector2(1800,88); parent.add_child(actions)
+	var actions:=Control.new(); actions.custom_minimum_size=Vector2(1800,128); parent.add_child(actions)
 	lower_buttons(root,actions,Vector2.ZERO)
 
 static func seal(root: Node) -> void:

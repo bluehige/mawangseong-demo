@@ -42,7 +42,7 @@ func build_tab(parent: Control, id: String) -> void:
 		var memory_id := str(custom.get(str(rank),"bond_%s_rank_%d" % [id,rank]))
 		var threshold := rank*25
 		if rank<=events.size(): memory_id = str(events[rank-1].memory_id); threshold = int(events[rank-1].bond_threshold)
-		if memory_id != "" and not ids.has(memory_id): ui.chip(locks,loc("유대 %d · 추억 %d","Bond %d · Memory %d","羁绊%d · 回忆%d") % [threshold,rank],"MemoryLocked%d" % rank,MUTED)
+		if memory_id != "" and not ids.has(memory_id): ui.chip(locks,loc("유대 %d · 추억 %d","Bond %d · Memory %d","羁绊%d · 回忆%d") % [threshold,rank],"MemoryLocked%d" % rank,MUTED,"lock")
 	for value in ids:
 		var memory_id := str(value)
 		var entry := DataRegistry.memory_entry(memory_id)

@@ -413,6 +413,10 @@ func open_difficulty() -> void:
 	button(panel,difficulty_text("cancel"),Rect2(190,948,420,64),cancel_difficulty,"DifficultyCancelButton")
 	button(panel,difficulty_text("start"),Rect2(830,948,420,64),confirm_difficulty,"DifficultyStartButton")
 	preload("res://scripts/ui/DifficultyFeaturesUI.gd").comparison(root,panel)
+	preload("res://scripts/ui/kit/UIKit.gd").design_screen(overlay,"DifficultyStartButton","ornate")
+	heading.set_meta("design_font_role","title")
+	for difficulty in GameState.Difficulty.IDS:
+		preload("res://scripts/ui/kit/UIKit.gd").design_text(panel.find_child("Difficulty_"+difficulty,true,false),"key")
 	select_difficulty(selected_difficulty)
 	panel.find_child("Difficulty_normal",true,false).grab_focus()
 
@@ -431,6 +435,7 @@ func select_difficulty(id: String) -> void:
 			style.border_color=Color("e8bd76") if candidate==id else Color("67546e")
 			style.set_border_width_all(3 if candidate==id else 1);style.set_corner_radius_all(16)
 			card.add_theme_stylebox_override("panel",style)
+			card.pivot_offset=card.size/2;card.scale=Vector2.ONE*(1.025 if candidate==id else 1.0)
 
 func cancel_difficulty() -> void:
 	difficulty_open = false

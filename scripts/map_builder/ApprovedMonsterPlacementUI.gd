@@ -74,7 +74,11 @@ func build_controls(hud: Control, tab_parent: Control, bar: Control) -> void:
 	food_label.size = Vector2(160,28)
 	warning = view.art_at(view.chrome,view.KIT+"warning_64.png",Rect2(27,89,28,28))
 	warning.name = "FoodWarning"
-	if view.food_enabled(): food_detail = view.label_at(view.chrome,"",Vector2(42,154),22)
+	if view.food_enabled():
+		var backing: Control=view.panel_image(view.chrome,Rect2(24,224,600,160))
+		food_detail=view.label_at(backing,"",Vector2(24,18),22)
+		food_detail.size=Vector2(552,118);food_detail.autowrap_mode=TextServer.AUTOWRAP_WORD
+		preload("res://scripts/ui/kit/UIKit.gd").design_text(food_detail,"support")
 	var warning_text: Label = view.label_at(warning,LanguageSettings.text("map.hunger_risk"),Vector2(32,3),17,true)
 	warning_text.modulate = Color(1,.55,.4)
 	var factor := UISettings.text_scale * (1.15 if UISettings.is_mobile_input() else 1.0)

@@ -47,7 +47,8 @@ func run() -> void:
 			current_locale=language; current_scale=scale_value
 			LanguageSettings.set_locale(language,false); UISettings.set_text_scale(scale_value,false)
 			var before:=checks; var errors:=failures.size(); var start:=ui_rows.size(); var screens:=cases.size()
-			if "capture_extra=true" in OS.get_cmdline_user_args():await inspect_extra_capture()
+			if "input_only=true" in OS.get_cmdline_user_args():await inspect_design_input()
+			elif "capture_extra=true" in OS.get_cmdline_user_args():await inspect_extra_capture()
 			elif "facilities=true" in OS.get_cmdline_user_args():await inspect_facility_screens()
 			elif "supplement=true" in OS.get_cmdline_user_args():await inspect_selected_and_chrome()
 			else:await inspect_screens()
@@ -101,7 +102,7 @@ func census(node: Node, screen: String) -> void:
 				else:
 					var measured:=font.get_multiline_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,pixels);height=measured.y;width=measured.x
 			var too_tall: bool=height>available.y+2;var too_wide: bool=width>available.x+2
-			var row: Dictionary={"screen":screen,"node":str(node.get_path()).trim_prefix(str(game.get_path())),"text":text,"font":pixels,"size":[node.size.x,node.size.y],"content":[width,height],"available":[available.x,available.y],"in_scroll":scroll!=null,"clipped":clipped,"too_tall":too_tall,"too_wide":too_wide}
+			var row: Dictionary={"screen":screen,"node":str(node.get_path()).trim_prefix(str(game.get_path())),"text":text,"font":pixels,"size":[node.size.x,node.size.y],"content":[width,height],"available":[available.x,available.y],"design_role":str(node.get_meta("design_font_role","")),"in_scroll":scroll!=null,"clipped":clipped,"too_tall":too_tall,"too_wide":too_wide}
 			ui_rows.append(row)
 			ui_expect(not clipped and not too_tall and not too_wide,suite+" "+current_locale+" "+str(current_scale)+" "+screen+" "+row.node+" "+str([clipped,too_tall,too_wide]))
 	if node is Control and not node is Container:
@@ -110,7 +111,7 @@ func census(node: Node, screen: String) -> void:
 			if (child is Label or child is RichTextLabel or child is Button) and child.is_visible_in_tree() and not child.text.strip_edges().is_empty():slots.append(child)
 		for i in slots.size():
 			for j in range(i+1,slots.size()):
-				ui_expect(not slots[i].get_rect().grow(-2).intersects(slots[j].get_rect().grow(-2)),suite+" "+current_locale+" "+str(current_scale)+" "+screen+" overlapping text slots "+str(slots[i].name)+" / "+str(slots[j].name))
+				ui_expect(not slots[i].get_rect().grow(-minf(2,minf(slots[i].size.x,slots[i].size.y)/2)).intersects(slots[j].get_rect().grow(-minf(2,minf(slots[j].size.x,slots[j].size.y)/2))),suite+" "+current_locale+" "+str(current_scale)+" "+screen+" overlapping text slots "+str(slots[i].name)+" / "+str(slots[j].name))
 	for child in node.get_children():census(child,screen)
 
 func inspect(id: String, target: Node=null, shot: bool=false) -> void:
@@ -124,6 +125,7 @@ func inspect(id: String, target: Node=null, shot: bool=false) -> void:
 	ui_expect(not target is CanvasItem or target.is_visible_in_tree(),"real UI visible "+id)
 	var before:=checks;var errors:=failures.size()
 	density(target,id)
+	design_density(target,id)
 	census(target,id)
 	ui_expect(checks>before,"real text inspected "+id)
 	if take_shots and shot and is_equal_approx(current_scale,1):await screenshot(id)
@@ -205,6 +207,60 @@ func density(target: Node, screen: String) -> void:
 			ui_expect(footer!=null and footer.get_parent()==body,"facility costs and action outside effect scroll")
 			if footer!=null:ui_expect(body.get_global_rect().grow(1).encloses(footer.get_global_rect()),"facility footer always visible")
 
+func design_density(target: Node, screen: String) -> void:
+	var scope: Node=target
+	# Full workspaces are checked even when the requested capture is one card.
+	if game.current_screen=="monster" and not screen.begins_with("promotion_scene"):scope=game.ui_layer
+	var is_design: bool=game.current_screen in ["monster","result"] or screen in ["difficulty_compare","difficulty_lower"] or screen.begins_with("facility_") or screen.begins_with("promotion_scene") or screen=="memory_dialogue"
+	if screen=="difficulty_settings":is_design=false
+	if screen.begins_with("difficulty_badge") or screen.begins_with("facility_synergy"):
+		var map_view: Node=game.ui_layer.find_child("ApprovedMapManagement",true,false)
+		if map_view!=null:scope=map_view.chrome;is_design=true
+	if not is_design:return
+	if screen.begins_with("facility_") and not screen.begins_with("facility_synergy"):
+		var visible_primary: Array=game.ui_layer.find_children("*","BaseButton",true,false).filter(func(button):return button.is_visible_in_tree() and button.get_meta("design_primary",false))
+		ui_expect(visible_primary.size()==1,"facility modal leaves one primary across entire management chrome")
+	var roles: Dictionary={};var primaries: Array=[];var groups: Dictionary={};var icons: Array=[]
+	for node in scope.find_children("*","Control",true,false):
+		if not node.is_visible_in_tree():continue
+		if (screen.begins_with("difficulty_badge") or screen.begins_with("facility_synergy")) and not node.has_meta("design_font_role") and not node.has_meta("design_button"):continue
+		if node is BaseButton:
+			if node.get_meta("design_primary",false):primaries.append(node)
+			if node.has_meta("design_equal_height_group"):
+				var group: String=str(node.get_meta("design_equal_height_group"));var siblings: Array=groups.get(group,[]);siblings.append(node);groups[group]=siblings
+			if str(node.name).begins_with("MonsterTab_") and node.icon!=null:
+				ui_expect(not icons.has(node.icon.resource_path),"tab icons have one meaning "+str(node.name));icons.append(node.icon.resource_path)
+		if node is Label or node is RichTextLabel or node is Button or node is LineEdit:
+			var text: String=node.text if not node is RichTextLabel else node.get_parsed_text()
+			if text.strip_edges().is_empty():continue
+			var role: String=str(node.get_meta("design_font_role",""))
+			ui_expect(preload("res://scripts/ui/kit/UIKitTokens.gd").DESIGN_FONTS.has(role),screen+" text has one of five roles "+str(node.name))
+			if role!="":
+				roles[role]=int(roles.get(role,0))+1
+				ui_expect(node.get_theme_font_size("normal_font_size" if node is RichTextLabel else "font_size")==preload("res://scripts/ui/kit/UIKit.gd").design_pixels(role),screen+" exact scaled typography "+str(node.name))
+
+	ui_expect(roles.size()>=3,screen+" at least three type levels "+str(roles.keys()))
+	# The skippable cinematic deliberately keeps its only action secondary.
+	ui_expect(primaries.size()==(0 if screen.begins_with("promotion_scene") else 1),screen+" exactly one primary action "+str(primaries.size()))
+	if screen=="difficulty_lower":ui_expect(str(get_viewport().gui_get_focus_owner().name)=="DifficultyLowerCancel","irreversible change defaults focus to keep")
+	for primary in primaries:
+		ui_expect(primary.focus_mode==Control.FOCUS_ALL,"primary supports keyboard and pad focus")
+		var focus: StyleBox=primary.get_theme_stylebox("focus")
+		ui_expect(focus is StyleBoxFlat and focus.border_width_left>=3,"visible focus outline "+screen+" "+str(primary.name))
+	for siblings in groups.values():
+		for button in siblings:ui_expect(absf(button.size.y-siblings[0].size.y)<=1,screen+" equal-height choice cards")
+	var aligned: Array=[]
+	if game.current_screen=="result":
+		for id in ["ResultTrainingPreview","GrowthReviewButton","NextDayButton","ResultEditPlacement","ResultRetrySamePlacement"]:
+			var control: Control=scope.find_child(id,true,false)
+			if control!=null and control.is_visible_in_tree():aligned.append(control)
+	elif screen=="difficulty_lower":
+		for id in ["DifficultyLowerCancel","DifficultyLowerConfirm"]:aligned.append(scope.find_child(id,true,false))
+	for control in aligned:
+		ui_expect(absf(control.size.y-aligned[0].size.y)<=1,screen+" aligned footer height "+str(control.name))
+		ui_expect(absf(control.get_global_rect().end.y-aligned[0].get_global_rect().end.y)<=1,screen+" aligned footer baseline "+str(control.name))
+	cases.append({"id":screen+"_design","roles":roles.keys(),"role_counts":roles.duplicate(),"locale":current_locale,"scale":current_scale,"primary":primaries.size()})
+
 func screenshot(id: String) -> void:
 	if DisplayServer.get_name()=="headless":return
 	print("STAGE6_CAPTURE_BEGIN ",suite," ",id)
@@ -224,17 +280,68 @@ func screenshot(id: String) -> void:
 	ui_expect(picture.save_png(path)==OK,"native viewport image saved "+id)
 	print("STAGE6_CAPTURE_SAVED ",suite," ",id)
 	shot_ids.append({"id":id,"path":path,"width":picture.get_width(),"height":picture.get_height()})
-	if id=="result_levels":await screenshot("result_trait_notice")
+	if id=="result_levels" and not "capture_extra=true" in OS.get_cmdline_user_args():await screenshot("result_trait_notice")
 
 func inspect_extra_capture() -> void:
 	GameState.day=20
-	open_monster("slime","care");await inspect("care_slime",null,true)
+	open_monster("slime","traits");await inspect("traits_slime",null,true)
+	game.last_growth_summary=result_rows(["slime","goblin"]);game.result_summary={"win":true};game._set_screen("result",false);await inspect("result_levels",null,true)
 	game._set_screen("title",false);game.start_flow.open_difficulty()
 	await inspect("difficulty_compare",game.ui_layer.find_child("DifficultySelection",true,false),true)
 	game.start_flow.cancel_difficulty()
 
+func push_key(key: Key) -> void:
+	for pressed in [true,false]:
+		var event:=InputEventKey.new();event.keycode=key;event.pressed=pressed;get_viewport().push_input(event,true)
+	await settle()
+
+func push_pad(button: JoyButton) -> void:
+	for pressed in [true,false]:
+		var event:=InputEventJoypadButton.new();event.button_index=button;event.pressed=pressed;Input.parse_input_event(event)
+		await settle(1)
+	await settle()
+
+func inspect_design_input() -> void:
+	GameState.day=20;open_monster("slime","traits");await settle()
+	var selected: Array=game.monster_roster.slime.selected_traits.duplicate();var gold_before: int=GameState.gold
+	var first: Button=game.ui_layer.find_child("TraitChoice_shield_endure",true,false)
+	first.grab_focus();await push_key(KEY_TAB)
+	ui_expect(get_viewport().gui_get_focus_owner()!=null and get_viewport().gui_get_focus_owner()!=first,"keyboard Tab moves focus")
+	first.grab_focus();await push_key(KEY_ENTER)
+	ui_expect(game.management_scene.monster_ui.trait_pending_id=="shield_endure","keyboard Enter previews card")
+	var second: Button=game.ui_layer.find_child("TraitChoice_shield_march",true,false)
+	second.grab_focus();await push_pad(JOY_BUTTON_DPAD_LEFT)
+	ui_expect(get_viewport().gui_get_focus_owner()!=null and get_viewport().gui_get_focus_owner()!=second,"pad directional focus moves")
+	second.grab_focus();await push_pad(JOY_BUTTON_A)
+	ui_expect(game.management_scene.monster_ui.trait_pending_id=="shield_march","pad accept previews other card")
+	ui_expect(game.monster_roster.slime.selected_traits==selected and GameState.gold==gold_before,"preview input never changes saved trait or gold")
+	first=game.ui_layer.find_child("TraitChoice_shield_endure",true,false)
+	first.grab_focus()
+	var held:=InputEventJoypadButton.new();held.button_index=JOY_BUTTON_A;held.pressed=true;Input.parse_input_event(held);await settle(1)
+	second=game.ui_layer.find_child("TraitChoice_shield_march",true,false);second.grab_focus();await settle(1)
+	ui_expect(not first.get_meta("design_pad_down",false),"pad held appearance clears on focus exit")
+	held.pressed=false;Input.parse_input_event(held);await settle(1)
+	first=game.ui_layer.find_child("TraitChoice_shield_endure",true,false)
+	await touch_control(first)
+	ui_expect(game.management_scene.monster_ui.trait_pending_id=="shield_endure","touch hit-test previews new trait card")
+	ui_expect(game.monster_roster.slime.selected_traits==selected and GameState.gold==gold_before,"touch preview preserves trait and gold")
+	var tab: Button=game.ui_layer.find_child("MonsterTab_care",true,false)
+	await touch_control(tab)
+	ui_expect(game.management_scene.monster_ui.active_tab=="care","touch hit-test opens care tab")
+
+func touch_control(control: Control) -> void:
+	var point: Vector2=control.get_global_transform_with_canvas()*(control.size/2)
+	for pressed in [true,false]:
+		var touch:=InputEventScreenTouch.new();touch.position=point;touch.pressed=pressed;touch.index=0;get_viewport().push_input(touch,true)
+		# Viewport injection does not run the OS mouse-from-touch adapter. Feed
+		# its normal emulated mouse event through the same GUI hit-test path.
+		var mouse:=InputEventMouseButton.new();mouse.position=point;mouse.global_position=point;mouse.button_index=MOUSE_BUTTON_LEFT;mouse.pressed=pressed;mouse.device=-1;get_viewport().push_input(mouse,true)
+	await settle()
+
 func inspect_screens() -> void:
+	await inspect_design_input()
 	GameState.day=20;GameState.difficulty="normal"
+	game.result_growth_reviewed=true;game.result_growth_choice_applied=true
 	game.last_growth_summary=result_rows(["slime","goblin","crumpled_map","river_frog","bridge_troll"])
 	for row in game.last_growth_summary:
 		row.merge({"bond_before":74,"bond_after":75,"bond_gain":1,"unlocked_memory_id":"bond_%s_rank_3"%row.monster_id},true)
@@ -470,6 +577,18 @@ func inspect_selected_and_chrome() -> void:
 	ui_expect(version!=null and version.text=="v1.4.0","actual in-game installed version")
 	game.monster_roster.slime.personal_record=full_record()
 	open_monster("slime","records");await inspect("personal_records_populated")
+
+	var previous_nickname: String=str(game.monster_roster.slime.get("nickname",""))
+	for sample in ["말랑한방패곰","WWWWWW","中文名字六字"]:
+		game.monster_roster.slime.nickname=sample
+		for tab in ["care","traits","promotion","records"]:
+			open_monster("slime",tab);await inspect("nickname_"+tab)
+			var name_copy: Label=game.ui_layer.find_child("MonsterName",true,false)
+			var hero: Control=game.ui_layer.find_child("MonsterHero",true,false)
+			var bounds:=Rect2(name_copy.global_position-hero.global_position,name_copy.size)
+			ui_expect(Rect2(Vector2(24,24),hero.size-Vector2(48,48)).grow(1).encloses(bounds),"maximum nickname retains 24 inset "+tab)
+			ui_expect(name_copy.get_theme_font("font").get_string_size(sample,HORIZONTAL_ALIGNMENT_LEFT,-1,name_copy.get_theme_font_size("font_size")).x<=name_copy.size.x+1,"maximum nickname never splits a word "+tab)
+	game.monster_roster.slime.nickname=previous_nickname
 
 func inspect_preview(map_view: Node, kind: String, cell: Vector2i, expected: String) -> void:
 	map_view.build_kind=kind;map_view.valid_build_cells.clear();map_view.hover_cell=Vector2i(-999,-999)

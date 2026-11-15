@@ -67,6 +67,16 @@ const LEGACY_LINE := Color("#67546e")
 const LEGACY_PAPER := Color("#f4eadc")
 const LEGACY_MUTED := Color("#c0b2c6")
 const LEGACY_GOLD := Color("#e8bd76")
+# Scoped to the v1.4.0 revised workspaces; legacy theme sizes stay unchanged.
+const DESIGN_FONTS := {"title":64,"key":42,"section":34,"body":28,"support":22}
+const DESIGN_GOLD := Color("#edc981")
+const DESIGN_PAPER := Color("#f4eadc")
+const DESIGN_MUTED := Color("#b7a9c5")
+const DESIGN_UP := Color("#85d6a0")
+const DESIGN_DOWN := Color("#ed8b9e")
+const DESIGN_INSET := 24
+const DESIGN_GAP := 24
+const DESIGN_RADIUS := 16
 
 static func font_size(base: int, text_scale: float = 1.0, touch: bool = false) -> int:
 	var minimum := 22 if base <= 22 else BODY_SIZE

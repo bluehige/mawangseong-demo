@@ -34,6 +34,8 @@ func _portrait(parent: Control, id: String, rect: Rect2, victory: bool = false) 
 func build_result(model: Dictionary, title: String, final_battle: bool) -> void:
 	shared_theme = null
 	var layout := Layout.design_layout_contract(false,false,true)
+	layout.growth_review=Rect2(1052,896,300,160);layout.actions=Rect2(1380,896,516,160)
+	layout.training_preview=Rect2(24,896,1000,160)
 	var win: bool = model.get("win",false)
 	root.management_scene.monster_ui._background()
 	var background: TextureRect = root.ui_layer.get_node("MonsterCastleBackground")
@@ -52,14 +54,16 @@ func build_result(model: Dictionary, title: String, final_battle: bool) -> void:
 	if ids.is_empty(): ids = root.monster_roster.keys()
 	if not bool(root.result_summary.get("management_only",false)):
 		for i in range(mini(3,ids.size())):
-			_portrait(hero,str(ids[i]),[Rect2(370,332,350,174),Rect2(12,12,440,494),Rect2(1432,12,428,494)][i],win)
-	var banner := _child(hero,Rect2(496,8,880,300),"ResultTitleBanner")
-	var day := kit_copy(banner,"DAY %d" % GameState.day,Rect2(24,96,200,108),36,GOLD,"ResultDay")
+			_portrait(hero,str(ids[i]),[Rect2(370,268,350,148),Rect2(12,12,440,406),Rect2(1432,12,428,406)][i],win)
+	var heading_caption: String=loc("준비 완료","Ready","准备完成") if bool(root.result_summary.get("management_only",false)) else loc("최종 승리","Final victory","最终胜利") if win and final_battle else loc("방어 성공","Defense held","防守成功") if win else loc("방어 실패","Defense breached","防守失败")
+	var title_width := maxf(880,ManagementKit.Fonts.font_for_role(ManagementKit.Fonts.ROLE_EMPHASIS).get_string_size(heading_caption,HORIZONTAL_ALIGNMENT_LEFT,-1,ManagementKit.design_pixels("title")).x+56)
+	var banner := _child(hero,Rect2((1872-title_width)/2,8,title_width,268),"ResultTitleBanner")
+	var day := kit_copy(banner,"DAY %d" % GameState.day,Rect2(24,24,title_width-48,48),22,MUTED,"ResultDay")
+	day.set_meta("design_font_role","support")
 	day.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	day.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
-	var title_size := 44 if LanguageSettings.locale == "en" else (64 if final_battle else 88)
-	var heading_caption: String=loc("준비 완료","Ready","准备完成") if bool(root.result_summary.get("management_only",false)) else loc("최종 승리","Final victory","最终胜利") if win and final_battle else loc("방어 성공","Defense held","防守成功") if win else loc("방어 실패","Defense breached","防守失败")
-	var heading := kit_copy(banner,heading_caption,Rect2(248,48,608,204),title_size,PAPER,"ResultTitle")
+	var heading := kit_copy(banner,heading_caption,Rect2(24,96,title_width-48,148),64,ManagementKit.Tokens.DESIGN_GOLD if win else ManagementKit.Tokens.DESIGN_DOWN,"ResultTitle")
+	heading.set_meta("design_ink",ManagementKit.Tokens.DESIGN_GOLD if win else ManagementKit.Tokens.DESIGN_DOWN)
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	heading.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	var core: Array[String] = []
@@ -69,14 +73,14 @@ func build_result(model: Dictionary, title: String, final_battle: bool) -> void:
 		if str(row.get("value",""))=="기록 없음": continue
 		var caption := loc("생존","Survived","存活") if str(row.id) == "monster_survival" else LanguageSettings.ui_text(str(row.label))
 		core.append(caption+" "+LanguageSettings.ui_text(str(row.value)))
-	var metrics_pane := _child(hero,Rect2(24,310,688,196),"ResultMetricsBanner")
-	var metrics := kit_copy(metrics_pane," · ".join(core),Rect2(24,24,640,148),28,PAPER,"ResultCoreMetrics")
+	var metrics_pane := _child(hero,Rect2(24,284,688,182),"ResultMetricsBanner")
+	var metrics := kit_copy(metrics_pane," · ".join(core),Rect2(24,24,640,134),28,PAPER,"ResultCoreMetrics")
 	metrics.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	metrics.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	metrics_pane.visible=not core.is_empty()
 	_rewards(hero,model.get("rewards",{}))
 	_growth(screen)
-	var toggle := kit_button(screen,loc("상세 기록","Details","详细记录"),Rect2(1548,440,300,72),Callable(),"ResultDetailsButton")
+	var toggle := kit_button(screen,loc("상세 기록","Details","详细记录"),Rect2(1548,350,300,72),Callable(),"ResultDetailsButton")
 	_compact_button(toggle,Vector2(300,72))
 	toggle.tooltip_text = loc("동료 상세 성과·배치·시설·자원 순변동 기록","Companion details, placement, facilities and net resource changes","伙伴详细战绩、部署、设施与资源净变化记录")
 	var preview_rect: Rect2 = layout.training_preview
@@ -94,30 +98,40 @@ func build_result(model: Dictionary, title: String, final_battle: bool) -> void:
 		if not win and id in ["edit_placement","retry_same_placement"] and GameState.Difficulty.feature("retry_assistance"): text=GameState.Difficulty.text("retry_edit" if id=="edit_placement" else "retry_same",LanguageSettings.locale)
 		if id == "continue" and win: text = loc("엔딩 보기","View ending","查看结局") if final_battle else loc("다음 DAY","Next DAY","下一天")
 		var rect: Rect2 = layout.actions
-		if actions.size() > 1: rect = Rect2(940+i*478,916,454,140)
-		var b := kit_button(screen,text,rect,Callable(root,str(action.callback)),target,"primary" if i == 0 else "utility")
+		if actions.size() > 1: rect = Rect2(940+i*478,896,454,160)
+		var b := kit_button(screen,text,rect,Callable(root,str(action.callback)),target,"primary" if id in ["continue","edit_placement"] else "utility")
 		if id == "continue":
 			b.disabled = (root._result_growth_choice_required() and (not root.result_growth_choice_applied or not root.result_growth_reviewed)) or (root.onboarding_enabled and root.tutorial_gate_enabled and root.tutorial_manager.is_active_for_stage(root.onboarding_stage_id) and root.tutorial_manager.expected_action() == "growth_reviewed")
 		if i == 0 and not b.disabled: call_deferred("focus_if_visible",b)
 	_details(screen,model)
 	toggle.pressed.connect(Callable(details,"show"))
+	ManagementKit.design_screen(screen,"NextDayButton" if win else "ResultEditPlacement")
 	_preserve(screen)
 
 func _rewards(hero: Control, rewards: Dictionary) -> void:
 	var resources: Array[String] = ["gold","mana","infamy"]
 	if int(rewards.get("food",0)) > 0: resources.append("food")
-	var pane := _child(hero,Rect2(752,304,624,202),"ResultRewards")
-	var caption := kit_copy(pane,loc("획득 보상","Rewards","获得奖励"),Rect2(24,24,576,56),24,GOLD,"ResultRewardHeading")
+	var pane := _child(hero,Rect2(752,284,624,182),"ResultRewards")
+	var caption := kit_copy(pane,loc("획득 보상","Rewards","获得奖励"),Rect2(24,24,576,52),24,GOLD,"ResultRewardHeading")
 	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if resources.all(func(id):return int(rewards.get(id,0))==0):
+		caption.hide()
+		var empty:=kit_copy(pane,loc("획득 없음","No rewards","未获得奖励"),Rect2(24,24,576,134),28,MUTED,"ResultNoRewards")
+		empty.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;empty.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+		pane.modulate.a=.7;return
+	caption.hide()
+	pane.tooltip_text=loc("획득 보상","Rewards","获得奖励")
+	resources=resources.filter(func(id):return int(rewards.get(id,0))>0)
 	var width := 576.0/resources.size()
 	for i in range(resources.size()):
 		var id := resources[i]
 		var x := 24+i*width
 		var icon := ManagementKit.image(id,32)
-		icon.name = "ResultRewardIcon_"+id; icon.position = Vector2(x,108)
+		icon.name = "ResultRewardIcon_"+id; icon.position = Vector2(x,75)
 		pane.add_child(icon)
-		var value := kit_copy(pane,"+%d" % int(rewards.get(id,0)),Rect2(x+40,96,width-40,82),36,PAPER,"ResultRewardValue_"+id)
+		var value := kit_copy(pane,"+%d" % int(rewards.get(id,0)),Rect2(x+40,24,width-40,134),36,PAPER,"ResultRewardValue_"+id)
 		value.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		value.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 
 func _cell(parent: Control, text: String, rect: Rect2, id: String, color: Color = PAPER) -> Label:
 	var label := kit_copy(parent,text,rect,24,color,id)
@@ -153,12 +167,12 @@ func _preparation(id: String) -> String:
 	return LanguageSettings.ui_text(root._result_growth_preparation_preview(id))
 
 func _growth(screen: Control) -> void:
-	var pane := _child(screen,Layout.design_layout_contract(false,false,true).performance,"ResultGrowthPanel")
+	var pane := _child(screen,Rect2(24,506,1872,374),"ResultGrowthPanel")
 	var defeat_help: bool=not root.result_summary.get("win",false) and GameState.Difficulty.feature("retry_assistance")
 	pane.tooltip_text = loc("동료 성과 · 승리 후 한 명 집중성장 +8 · 세부는 상세 기록","Companion performance · One free focus growth +8 after victory · Details in records","伙伴战绩 · 胜利后为一名伙伴集中成长+8 · 细节见详细记录")
 	if defeat_help: kit_copy(pane,GameState.Difficulty.text("defeat_heading",LanguageSettings.locale),Rect2(24,24,1400,56),30,GOLD,"DifficultyDefeatHeading")
 	var scroll := ScrollContainer.new()
-	scroll.name = "ResultGrowthScroll"; scroll.position = Vector2(24,104 if defeat_help else 24); scroll.size = Vector2(1824,222 if defeat_help else 302)
+	scroll.name = "ResultGrowthScroll"; scroll.position = Vector2(24,104 if defeat_help else 24); scroll.size = Vector2(1824,246 if defeat_help else 326)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED; scroll.follow_focus = true
 	pane.add_child(scroll)
 	var list := kit_flow(scroll,true)
@@ -200,7 +214,7 @@ func _growth(screen: Control) -> void:
 		exp.mouse_filter = Control.MOUSE_FILTER_STOP
 		_cell(card,"EXP +%d" % int(row.get("exp_gain",0)),Rect2(930,42,350,38),"ResultExpGain_"+id,GOLD)
 		if root._result_growth_choice_required() and root._monster_available_for_defense(id):
-			var b := kit_button(card,loc("집중성장 선택됨","Focus growth selected","已选择集中成长") if selected else loc("집중성장 +8","Focus growth +8","集中成长+8"),Rect2(1294,4,494,40),Callable(root,"_choose_result_growth").bind(id),"GrowthChoice_"+id,"primary" if selected else "tactical")
+			var b := kit_button(card,loc("집중성장 선택됨","Focus growth selected","已选择集中成长") if selected else loc("집중성장 +8","Focus growth +8","集中成长+8"),Rect2(1294,4,494,40),Callable(root,"_choose_result_growth").bind(id),"GrowthChoice_"+id,"tactical")
 			b.disabled = root.result_growth_choice_applied
 			_compact_button(b,Vector2(494,40))
 			b.tooltip_text = LanguageSettings.ui_text(root.management_scene._growth_choice_preview_text(row,root._result_growth_choice_bonus()))+"\n"+LanguageSettings.ui_text(root._result_growth_preparation_summary(id))+"\n"+_row_details(row)
@@ -283,13 +297,14 @@ func _build_growth_card(parent: Control, row: Dictionary) -> void:
 	var body: VBoxContainer=root.management_scene.monster_ui.card(parent,"ResultLevelUpCard_"+id,16)
 	body.get_parent().set_meta("level_card",model)
 	var columns:=HBoxContainer.new();columns.add_theme_constant_override("separation",32);body.add_child(columns)
+	_portrait(columns,id,Rect2(0,0,72,80))
 	var summary:=VBoxContainer.new();summary.size_flags_horizontal=Control.SIZE_EXPAND_FILL;summary.size_flags_stretch_ratio=1.6;columns.add_child(summary)
 	var progress:=VBoxContainer.new();progress.size_flags_horizontal=Control.SIZE_EXPAND_FILL;columns.add_child(progress)
 	var caption: String = GrowthView.text("level_up") % [root._monster_companion_name(id),model.before_level,model.after_level]
 	root._apply_companion_label(kit_line(summary,caption,"LevelUpTitle_"+id,GOLD),id,caption)
-	kit_line(summary,GrowthView.text("stats") % [model.before.max_hp,model.after.max_hp,model.before.atk,model.after.atk,model.before.def,model.after.def],"LevelUpStats_"+id)
+	kit_line(summary,GrowthView.text("stats") % [model.before.max_hp,model.after.max_hp,model.before.atk,model.after.atk,model.before.def,model.after.def],"LevelUpStats_"+id).set_meta("design_ink",ManagementKit.Tokens.DESIGN_UP)
 	if GrowthView.Growth.catalog.species_types.get(id,"")=="support":
-		kit_line(summary,GrowthView.text("support") % [roundi(model.before.support_effect_multiplier*100),roundi(model.after.support_effect_multiplier*100)],"LevelUpSupport_"+id)
+		kit_line(summary,GrowthView.text("support") % [roundi(model.before.support_effect_multiplier*100),roundi(model.after.support_effect_multiplier*100)],"LevelUpSupport_"+id).set_meta("design_ink",ManagementKit.Tokens.DESIGN_UP)
 	var exp_row:=HBoxContainer.new();exp_row.add_theme_constant_override("separation",24);progress.add_child(exp_row)
 	var exp_copy:=kit_line(exp_row,"EXP %d / %d" % [model.exp,model.next_exp],"LevelUpExp_"+id)
 	exp_copy.custom_minimum_size.x=exp_copy.get_theme_font("font").get_string_size(exp_copy.text,HORIZONTAL_ALIGNMENT_LEFT,-1,ManagementKit.Tokens.font_size(26,UISettings.text_scale,UISettings.is_touch_ui())).x+4
@@ -334,9 +349,11 @@ func _growth_report(parent: Control) -> void:
 	if review.is_empty(): return
 	var body: VBoxContainer=root.management_scene.monster_ui.card(parent,"ResultGrowthRetrospect",16)
 	kit_line(body,GrowthView.text("retrospect") % GameState.day,"GrowthRetrospectTitle",GOLD)
-	kit_line(body,GrowthView.text("average") % [review.before,review.after],"GrowthRetrospectAverage")
-	if review.best_id!="": kit_line(body,GrowthView.text("most") % [root._monster_companion_name(review.best_id),review.gain],"GrowthRetrospectMost")
-	kit_line(body,GrowthView.text("traits") % review.traits,"GrowthRetrospectTraits")
+	var row:=HBoxContainer.new();row.add_theme_constant_override("separation",24);body.add_child(row)
+	for item in [[loc("평균 레벨","Average level","平均等级"),"%.1f → %.1f"%[review.before,review.after],"Average"],[loc("가장 큰 성장","Most growth","成长最多"),root._monster_companion_name(review.best_id)+" +"+str(review.gain) if review.best_id!="" else "—","Most"],[loc("고른 특성","Chosen traits","已选特性"),str(review.traits),"Traits"]]:
+		var cell: VBoxContainer=root.management_scene.monster_ui.card(row,"GrowthStat"+str(item[2]))
+		kit_line(cell,str(item[0]),"GrowthRetrospectLabel"+str(item[2]),MUTED).set_meta("design_font_role","support")
+		kit_line(cell,str(item[1]),"GrowthRetrospect"+str(item[2])).set_meta("design_font_role","key")
 
 func _training_preview(screen: Control, rect: Rect2, final_battle: bool) -> void:
 	var pane := _child(screen,rect,"ResultTrainingPreview")
@@ -351,7 +368,7 @@ func _training_preview(screen: Control, rect: Rect2, final_battle: bool) -> void
 		# The action buttons already explain how to proceed.
 		pane.hide()
 		return
-	var body:=HBoxContainer.new();body.position=Vector2(144,24);body.size=Vector2(width,92)
+	var body:=HBoxContainer.new();body.position=Vector2(144,24);body.size=Vector2(width,112)
 	body.add_theme_constant_override("separation",24);pane.add_child(body)
 	var companion := kit_line(body,loc("다음 DAY 훈련","Next DAY training","下一天训练"),"ResultTrainingCompanion",GOLD)
 	companion.size_flags_horizontal=Control.SIZE_EXPAND_FILL;companion.size_flags_vertical=Control.SIZE_SHRINK_CENTER
@@ -360,9 +377,13 @@ func _training_preview(screen: Control, rect: Rect2, final_battle: bool) -> void
 	cost_row.size_flags_vertical=Control.SIZE_SHRINK_CENTER
 	var icon := ManagementKit.image("gold",32)
 	icon.size_flags_vertical=Control.SIZE_SHRINK_CENTER;cost_row.add_child(icon)
-	var price := kit_line(cost_row,"%d   ·   EXP +%d" % [root.MONSTER_TRAINING_COST.gold,root.MONSTER_TRAINING_EXP],"ResultTrainingCost")
+	var price := kit_line(cost_row,str(root.MONSTER_TRAINING_COST.gold),"ResultTrainingCost")
+	price.set_meta("design_font_role","key")
+	var experience:=kit_line(cost_row,"EXP +%d"%root.MONSTER_TRAINING_EXP,"ResultTrainingExperience",MUTED)
+	experience.set_meta("design_font_role","support")
+	experience.custom_minimum_size.x=experience.get_theme_font("font").get_string_size(experience.text,HORIZONTAL_ALIGNMENT_LEFT,-1,ManagementKit.design_pixels("support")).x+8
 	price.add_theme_font_size_override("font_size",ManagementKit.Tokens.font_size(26,UISettings.text_scale,UISettings.is_touch_ui()))
-	price.custom_minimum_size.x=price.get_theme_font("font").get_string_size(price.text,HORIZONTAL_ALIGNMENT_LEFT,-1,price.get_theme_font_size("font_size")).x+4
+	price.custom_minimum_size.x=price.get_theme_font("font").get_string_size(price.text,HORIZONTAL_ALIGNMENT_LEFT,-1,ManagementKit.design_pixels("key")).x+8
 	pane.tooltip_text = root._monster_companion_name(id)+" · "+loc("다음 DAY 준비에서 훈련","Train during next DAY preparation","下一天备战时训练")
 	if root.result_growth_choice_applied:
 		var next: Dictionary = root.management_scene.monster_ui.training_preview(id)

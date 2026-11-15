@@ -6,6 +6,7 @@ const Assembly = preload("res://scripts/map_builder/ApprovedTileAssembler.gd")
 const ScreenLayout = preload("res://scripts/map_builder/ApprovedPlacementLayout.gd")
 const Monsters = preload("res://scripts/map_builder/ApprovedMonsterPlacement.gd")
 const MonsterUI = preload("res://scripts/map_builder/ApprovedMonsterPlacementUI.gd")
+const Design=preload("res://scripts/ui/kit/UIKit.gd")
 const KIT := "res://assets/ui/kit/icons/icon_"
 var MINIMAP_BOUNDS := Rect2(-144,135,4000,2319)
 const UI_ART := "res://assets/maps/v130r_step2/ui/"
@@ -73,6 +74,8 @@ var pointer_position := Vector2.ZERO
 var valid_build_cells: Array[Vector2i] = []
 var facility_preview: Control
 var facility_preview_text: Label
+var facility_synergy_chip: PanelContainer
+var facility_synergy_name: Label
 
 func setup(game: Node) -> void:
 	root = game; name = "ApprovedMapManagement"
@@ -256,8 +259,12 @@ func build_chrome() -> void:
 	var day_label := label_at(hud,LanguageSettings.text("map.day_d_grade_s") % [placement.day,placement.get("grade","E")],Vector2(18,21),18)
 	day_label.name = "GradeDayLabel"
 	if GameState.Difficulty.feature("comparison"):
-		var difficulty_badge:=label_at(chrome,GameState.Difficulty.current(GameState.difficulty,LanguageSettings.locale),Vector2(24,210),20,true)
-		difficulty_badge.name="DifficultyBadge"
+		var badge_height:=maxf(112,Design.Fonts.font_for_role(Design.Fonts.ROLE_EMPHASIS).get_height(Design.design_pixels("key"))+48)
+		var chip:=panel_image(chrome,Rect2(24,152,512,badge_height));chip.name="DifficultyBadgeChip"
+		var caption:=label_at(chip,root.continuity.localized("난이도","Difficulty","难度"),Vector2(24,24),22)
+		caption.size=Vector2(184,badge_height-48);caption.vertical_alignment=VERTICAL_ALIGNMENT_CENTER;Design.design_text(caption,"support")
+		var difficulty_badge:=label_at(chip,GameState.Difficulty.name_for(GameState.difficulty,LanguageSettings.locale),Vector2(232,24),42,true)
+		difficulty_badge.name="DifficultyBadge";difficulty_badge.size=Vector2(256,badge_height-48);difficulty_badge.vertical_alignment=VERTICAL_ALIGNMENT_CENTER;Design.design_text(difficulty_badge,"key")
 	wallet = resource_line(hud,placement.resources,Vector2(175,21),98,false)
 	phase_steps.clear()
 	var tabs := panel_image(chrome,local_ui("tabs")); tabs.name = "PhasePanel"; phase_panel = tabs
@@ -273,15 +280,18 @@ func build_chrome() -> void:
 		var actions := [["records",root.continuity.localized("기록실","Records","记录室")]]
 		if placement.buildings.any(func(b): return b.kind=="watchtower"): actions.append(["forecast",Placement.Effects.text("forecast")])
 		var pending_traits: int = root._pending_trait_choices().size()
-		actions.append(["traits",root.continuity.localized("특성", "Traits", "特性") + (" (%d)" % pending_traits if pending_traits > 0 else "")])
+		actions.append(["traits",root.continuity.localized("특성", "Traits", "特性")])
 		if root._raid_unlocked(): actions.append(["raid",root.continuity.localized("원정","Expedition","远征")])
 		if root._update4_council_mode_active(): actions.append(["council",root.continuity.localized("의회 결정","Council decision","议会决策")])
 		if root._campaign_final_declaration_pending(): actions.append(["declaration",root.continuity.localized("최후 선언","Final declaration","最终宣言")])
 		for i in actions.size():
 			var entry: Array = actions[i]
 			var button := Button.new(); button.name = "ApprovedCampaign_"+str(entry[0])
-			button.text = str(entry[1]); button.position = Vector2(24,160+i*132 if UISettings.is_mobile_input() else 132+i*48); button.size = Vector2(180,128 if UISettings.is_mobile_input() else 42)
+			button.text = str(entry[1]); button.position = Vector2(24+(i%2)*292,408+(i/2)*136); button.size = Vector2(280,128 if UISettings.is_mobile_input() else 80)
 			button.pressed.connect(open_campaign_action.bind(str(entry[0]))); chrome.add_child(button)
+			Design.design_button(button,false,"stone")
+			if str(entry[0])=="traits" and pending_traits>0:
+				var badge:=Label.new();badge.name="PendingTraitBadge";badge.text=str(pending_traits);badge.position=Vector2(216,24);badge.size=Vector2(52,40);badge.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;button.add_child(badge);Design.design_text(badge,"support",Design.Tokens.DESIGN_GOLD)
 			ui_rects["campaign_"+str(entry[0])] = Rect2(button.position*ui_unit,button.size*ui_unit)
 	var bar := panel_image(chrome,local_ui("build")); bar.name = "BuildBar"
 	var factor := UISettings.text_scale * (1.15 if UISettings.is_mobile_input() else 1.0)
@@ -310,10 +320,14 @@ func build_chrome() -> void:
 		index += 1
 	build_drag_ghost = art_at(chrome,UI_ART+"build_barracks.png",Rect2(0,0,160*factor,160*factor))
 	build_drag_ghost.name = "BuildDragGhost"; build_drag_ghost.modulate.a = .96; build_drag_ghost.hide()
-	facility_preview=panel_image(chrome,Rect2(bar.position-Vector2(0,152*factor),Vector2(bar.size.x,144*factor)))
-	facility_preview.name="FacilityPlacementFeedback"; facility_preview.mouse_filter=Control.MOUSE_FILTER_IGNORE; facility_preview.hide()
-	facility_preview_text=tray_label(facility_preview,"",Rect2(Vector2(24,24),facility_preview.size-Vector2(48,48)),22)
-	facility_preview_text.name="FacilityPlacementText"
+	facility_preview=panel_image(chrome,Rect2(bar.position-Vector2(0,184*factor),Vector2(bar.size.x,176*factor)))
+	facility_preview.name="FacilityPlacementFeedback";facility_preview.mouse_filter=Control.MOUSE_FILTER_IGNORE;facility_preview.hide()
+	var feedback_row:=HBoxContainer.new();feedback_row.position=Vector2(24,24);feedback_row.size=facility_preview.size-Vector2(48,48);feedback_row.add_theme_constant_override("separation",24);facility_preview.add_child(feedback_row)
+	facility_preview_text=tray_label(feedback_row,"",Rect2(Vector2.ZERO,Vector2(300,80)),22)
+	facility_preview_text.name="FacilityPlacementText";facility_preview_text.size_flags_horizontal=Control.SIZE_EXPAND_FILL;Design.design_text(facility_preview_text,"support")
+	facility_synergy_chip=PanelContainer.new();facility_synergy_chip.name="FacilitySynergyChip";facility_synergy_chip.size_flags_horizontal=Control.SIZE_EXPAND_FILL;feedback_row.add_child(facility_synergy_chip)
+	var link_style:=StyleBoxFlat.new();link_style.bg_color=Color("342919");link_style.border_color=Design.Tokens.DESIGN_GOLD;link_style.set_border_width_all(1);link_style.set_corner_radius_all(Design.Tokens.DESIGN_RADIUS);link_style.set_content_margin_all(24);facility_synergy_chip.add_theme_stylebox_override("panel",link_style)
+	facility_synergy_name=Label.new();facility_synergy_name.name="FacilitySynergyName";facility_synergy_chip.add_child(facility_synergy_name);Design.design_text(facility_synergy_name,"section")
 	scale_label = label_at(chrome,"",Vector2(28,size.y/ui_unit-32),14)
 	scale_label.hide()
 	radial = Control.new(); radial.name = "BuildingRadial"; radial.mouse_filter = Control.MOUSE_FILTER_IGNORE; chrome.add_child(radial)
@@ -425,6 +439,7 @@ func update_phase_controls() -> void:
 	if current==1 and not preparation_only():
 		var ready: Dictionary = root._management_start_state(true)
 		if not ready.can_start: phase_status.text = battle_block_reason(ready)
+	Design.design_button(phase_button,not is_instance_valid(info) or info.get_child_count()==0,"stone")
 
 func update_card_selection() -> void:
 	for kind in palette_buttons:
@@ -505,20 +520,27 @@ func layout_wallet() -> void:
 	hud.size = Vector2(maxf(x+24,470),maxf(128,68+wallet_height+12))
 	ui_rects.hud = Rect2(hud.position*ui_unit,hud.size*ui_unit)
 	if is_instance_valid(monster_ui.food_detail):
-		monster_ui.food_detail.position = Vector2(42,154)
-		monster_ui.food_detail.size = Vector2(700,50)
+		var backing: Control=monster_ui.food_detail.get_parent()
+		var badge_chip: Control=chrome.get_node_or_null("DifficultyBadgeChip")
+		var start_y: float=hud.position.y+hud.size.y+16
+		if badge_chip!=null:badge_chip.position.y=start_y;start_y+=badge_chip.size.y+16
+		backing.position=Vector2(24,start_y)
+		backing.size=Vector2(600,maxf(112,monster_ui.food_detail.get_theme_font("font").get_height(Design.design_pixels("support"))*2.6+48))
+		monster_ui.food_detail.position = Vector2(24,24)
+		monster_ui.food_detail.size = backing.size-Vector2(48,48)
+		monster_ui.food_detail.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	monster_ui.warning.position.y = 154
 	var campaign_buttons: Array[Button]=[]
 	var button_height := 128.0 if UISettings.is_mobile_input() else 80.0
 	for child in chrome.get_children():
 		if child is Button and str(child.name).begins_with("ApprovedCampaign_"):
-			child.set_meta("readable_button_width",230.0)
-			child.size=Vector2(230,button_height)
+			child.set_meta("readable_button_width",280.0)
+			child.size=Vector2(280,button_height)
 			preload("res://scripts/ui/FontReadability.gd").apply(child)
 			button_height=maxf(button_height,child.size.y)
 			campaign_buttons.append(child)
 			child.resized.connect(_layout_campaign_buttons,CONNECT_DEFERRED)
-	var badge: Control=chrome.get_node_or_null("DifficultyBadge")
+	var badge: Control=chrome.get_node_or_null("DifficultyBadgeChip")
 	if badge!=null: badge.resized.connect(_layout_campaign_buttons,CONNECT_DEFERRED)
 	_layout_campaign_buttons()
 
@@ -527,7 +549,10 @@ func _layout_campaign_buttons() -> void:
 	var campaign_buttons: Array[Button]=[]
 	var button_height := 128.0 if UISettings.is_mobile_input() else 80.0
 	var campaign_y := 218.0
-	var badge: Control=chrome.get_node_or_null("DifficultyBadge")
+	if is_instance_valid(monster_ui.food_detail):
+		var backing: Control=monster_ui.food_detail.get_parent()
+		campaign_y=backing.position.y+backing.size.y+24
+	var badge: Control=chrome.get_node_or_null("DifficultyBadgeChip")
 	if badge!=null: campaign_y=maxf(campaign_y,badge.position.y+badge.size.y+12)
 	for child in chrome.get_children():
 		if child is Button and str(child.name).begins_with("ApprovedCampaign_"):
@@ -535,11 +560,11 @@ func _layout_campaign_buttons() -> void:
 			campaign_buttons.append(child)
 	# Wrap into another column before reaching the construction tray. Growing
 	# text keeps its font size and touch targets without overlapping neighbours.
-	var rows := maxi(1,floori((local_ui("build").position.y-12-campaign_y+8)/(button_height+8)))
+	var rows := maxi(1,floori((local_ui("build").position.y-12-campaign_y+8)/(button_height+24)))
 	for i in campaign_buttons.size():
 		var button: Button=campaign_buttons[i]
-		button.position=Vector2(24+(i/rows)*242,campaign_y+(i%rows)*(button_height+8))
-		button.size=Vector2(230,button_height)
+		button.position=Vector2(24+(i/rows)*304,campaign_y+(i%rows)*(button_height+24))
+		button.size=Vector2(280,button_height)
 		ui_rects["campaign_"+str(button.name).trim_prefix("ApprovedCampaign_")]=Rect2(button.position*ui_unit,button.size*ui_unit)
 
 func update_wallet() -> void:
@@ -772,9 +797,11 @@ func update_preview(point: Vector2) -> void:
 			var pieces: Array[String]=[]
 			if int(model.affected)>0:pieces.append(root.continuity.localized("수비 %d명","%d defenders","%d名守军")%int(model.affected))
 			pieces.append(root.continuity.localized("경로 %d칸","Route: %d tiles","距路径%d格")%int(model.distance))
+			var link_names: Array[String]=[]
 			for link in model.synergies:
-				pieces.append({"hospital":root.continuity.localized("야전 병원","Field hospital","野战医院"),"watch_trap":root.continuity.localized("망루·함정","Tower + trap","哨塔与陷阱"),"decoy_spike":root.continuity.localized("미끼·가시","Decoy + spikes","诱饵与尖刺")}.get(link,""))
+				link_names.append({"hospital":root.continuity.localized("야전 병원","Field hospital","野战医院"),"watch_trap":root.continuity.localized("망루·함정","Tower + trap","哨塔与陷阱"),"decoy_spike":root.continuity.localized("미끼·가시","Decoy + spikes","诱饵与尖刺")}.get(link,""))
 			facility_preview_text.text=" · ".join(pieces)
+			facility_synergy_chip.visible=not link_names.is_empty();facility_synergy_name.text=" · ".join(link_names)
 			facility_preview.set_meta("facility_preview",model)
 			if build_kind in ["spikes","sticky"]:
 				var warning:=Placement.Effects.trap_warning(preview,cell)
@@ -799,6 +826,7 @@ func cancel_build() -> void:
 			for child in parent.get_children(): child.free()
 
 func clear_context() -> void:
+	if is_instance_valid(phase_button):Design.design_button(phase_button,true,"stone")
 	if context_tween!=null: context_tween.kill(); context_tween = null
 	selected_id = ""; panel_mode = ""
 	context_rects.clear(); context_layout.clear()
@@ -849,9 +877,9 @@ func show_info(mode: String) -> void:
 	panel_mode = mode
 	for child in info.get_children(): child.free()
 	var b := Placement.building(placement,selected_id)
-	var height := 700.0 if mode in ["menu_upgrade","menu_dismantle_refund"] else 540.0
+	var height := 780.0 if mode in ["menu_upgrade","menu_dismantle_refund"] else 620.0
 	info.set_meta("content_height",height)
-	info.size=Vector2(480,height)
+	info.size=Vector2(640,height)
 	panel_image(info,Rect2(Vector2.ZERO,info.size))
 	var body:=VBoxContainer.new();body.name="FacilityInfoBody"
 	body.position=Vector2(24,24);body.size=info.size-Vector2(48,48)
@@ -861,13 +889,15 @@ func show_info(mode: String) -> void:
 	var after := Placement.building(next,b.id) if next.get("ok",false) else {}
 	var level := "Lv%d → Lv%d" % [b.level,after.level] if not after.is_empty() else "Lv%d" % b.level
 	var title := facility_copy(header,LanguageSettings.text(Placement.NAMES[b.kind])+"  "+level,true)
+	title.name="FacilityTitle";Design.design_text(title,"key",Design.Tokens.DESIGN_GOLD)
 	title.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	var close := image_button(header,"place_clear_all",Vector2.ZERO,52,func():
 		for child in info.get_children(): child.free()
 		panel_mode = ""; fit_context(), LanguageSettings.text("map.close"))
 	close.name="CloseInfo";close.custom_minimum_size=Vector2(52,52);close.size_flags_vertical=Control.SIZE_SHRINK_BEGIN
 	var capacity := LanguageSettings.text("map.d_d_defenders") % [b.capacity,after.capacity] if not after.is_empty() and after.capacity!=b.capacity else LanguageSettings.text("map.d_defenders") % b.capacity
-	facility_copy(body,LanguageSettings.text("map.defender_capacity")+capacity)
+	var capacity_copy:=facility_copy(body,LanguageSettings.text("map.defender_capacity")+capacity)
+	Design.design_text(capacity_copy,"support")
 	var effect := effect_comparison(b,next,after)
 	var scroll:=ScrollContainer.new();scroll.name="FacilityEffectScroll"
 	scroll.size_flags_horizontal=Control.SIZE_EXPAND_FILL;scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL
@@ -881,6 +911,7 @@ func show_info(mode: String) -> void:
 	for line in lines:
 		var copy:=facility_copy(list,line)
 		copy.tooltip_text="\n".join(effect_lines(b));copy.mouse_filter=Control.MOUSE_FILTER_PASS
+		if line.contains("→"):Design.design_text(copy,"body",Design.Tokens.DESIGN_UP)
 	var footer:=VBoxContainer.new();footer.name="FacilityInfoFooter";footer.add_theme_constant_override("separation",24);body.add_child(footer)
 	if mode=="menu_dismantle_refund":
 		facility_cost_row(footer,Placement.refund(b,placement),false)
@@ -894,6 +925,7 @@ func show_info(mode: String) -> void:
 	else:
 		for c in placement.influence.get(b.id,[]): cell_highlight(preview_layer,c,Color(.6,.45,1,.12))
 	update_wallet()
+	Design.design_screen(info,"FacilityConfirmAction" if mode in ["menu_upgrade","menu_dismantle_refund"] else "CloseInfo","stone")
 	fit_context()
 
 func facility_copy(parent: Node, text: String, heading: bool=false) -> Label:
@@ -902,6 +934,7 @@ func facility_copy(parent: Node, text: String, heading: bool=false) -> Label:
 	copy.set_meta("reading_whole_words",true)
 	copy.add_theme_constant_override("line_spacing",ceili(copy.get_theme_font("font").get_height(copy.get_theme_font_size("font_size"))*.3))
 	copy.custom_minimum_size.x=0;copy.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	Design.design_text(copy,"body")
 	return copy
 
 func effect_comparison(b: Dictionary, next: Dictionary, after: Dictionary) -> Array[String]:
@@ -923,18 +956,19 @@ func effect_comparison(b: Dictionary, next: Dictionary, after: Dictionary) -> Ar
 	return lines
 
 func facility_cost_row(parent: Node, values: Dictionary, affordable: bool) -> void:
-	var pixels:=UISettings.scaled_font_size(26)
-	var step:=88.0
+	var pixels:=Design.design_pixels("key")
+	var step:=112.0
 	for value in values.values():step=maxf(step,BODY_FONT.get_string_size(str(value),HORIZONTAL_ALIGNMENT_LEFT,-1,pixels).x+40)
 	var row:=resource_line(parent,values,Vector2.ZERO,step,affordable)
-	row.custom_minimum_size=Vector2(316,maxf(52,BODY_FONT.get_height(pixels)+8))
+	row.custom_minimum_size=Vector2(316,maxf(64,BODY_FONT.get_height(pixels)+8))
+	for number in row.find_children("*Number","Label",true,false):
+		Design.design_text(number,"key",Design.Tokens.DESIGN_DOWN if affordable and values.keys().any(func(key):return int(placement.resources.get(key,0))<int(values[key])) else Design.Tokens.DESIGN_GOLD)
 
-func facility_confirm_row(parent: Node, icon: String, callback: Callable, text: String) -> TextureButton:
-	var row:=HBoxContainer.new();row.add_theme_constant_override("separation",12);parent.add_child(row)
-	var button:=image_button(row,icon,Vector2.ZERO,64,callback,text)
-	button.name="FacilityConfirmAction"
-	button.custom_minimum_size=Vector2(64,64);button.size_flags_vertical=Control.SIZE_SHRINK_BEGIN
-	facility_copy(row,text)
+func facility_confirm_row(parent: Node, icon: String, callback: Callable, text: String) -> Button:
+	var button:=Button.new();button.name="FacilityConfirmAction";button.text=text
+	button.icon=texture(UI_ART+icon+".png");button.add_theme_constant_override("icon_max_width",48)
+	button.custom_minimum_size=Vector2(0,88);button.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	button.pressed.connect(func():callback.call_deferred());parent.add_child(button);Design.design_button(button,true,"stone")
 	return button
 
 func effect_lines(b: Dictionary) -> Array[String]:
@@ -992,6 +1026,7 @@ func solve_context(center: Vector2, radius: float) -> Dictionary:
 	return ScreenLayout.radial_group(center,radius,size/ui_unit,blocked,info.get_child_count()>0,float(info.get_meta("content_height",268)),info.size.x)
 
 func fit_context() -> void:
+	if is_instance_valid(phase_button):Design.design_button(phase_button,not is_instance_valid(info) or info.get_child_count()==0,"stone")
 	if selected_id=="": return
 	if context_tween!=null: context_tween.kill(); context_tween = null
 	if info.get_child_count()>0:update_context_position();return
