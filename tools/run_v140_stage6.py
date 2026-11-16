@@ -13,7 +13,7 @@ import json, os, sys, subprocess, hashlib
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/os.environ.get('MAWANG_QA_OUTPUT','tmp/v140_stage6d')
-FROZEN_DIFFICULTY_SHA256='5f2ca995b614164f5a13073b8ecae488cb9d95f3600f6ea1534fc569b5004080'
+FROZEN_DIFFICULTY_SHA256='07c16de0b42343e3ac899dceb995d8b053575c1f1dbf252af94ba6cf9c03eae5'
 UNCHANGED_DIFFICULTIES_REVISION='875a8784'
 
 def run_with_capacity_retry(runner,scene,args):
@@ -116,7 +116,7 @@ def main():
     import run_v140_stage1 as runner
     before=json.loads(subprocess.check_output(['git','show',UNCHANGED_DIFFICULTIES_REVISION+':data/difficulty.json']))
     current=json.loads((ROOT/'data/difficulty.json').read_text(encoding='utf-8'))
-    assert hashlib.sha256((ROOT/'data/difficulty.json').read_bytes()).hexdigest()==FROZEN_DIFFICULTY_SHA256, 'Use the explicitly reviewed 0192a difficulty input'
+    assert hashlib.sha256((ROOT/'data/difficulty.json').read_bytes()).hexdigest()==FROZEN_DIFFICULTY_SHA256, 'Use the explicitly measured 0192b difficulty input'
     assert all(current['levels'][x]==before['levels'][x] for x in ['easy','normal']), '0192a preserves easy and normal definitions'
     old_wave=subprocess.check_output(['git','show','0303ffb9:scripts/combat/WaveManager.gd'],cwd=ROOT)
     (OUT/'LegacyWaveManager.gd').write_bytes(old_wave.replace(b'class_name WaveManager',b''))
