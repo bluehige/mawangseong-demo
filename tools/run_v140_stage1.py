@@ -129,6 +129,10 @@ if __name__ == "__main__":
     parser.add_argument("args", nargs="*")
     options = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
+    if options.scene == "V140Stage5GTest":
+        # Differential oracle: the unchanged pre-resource-pressure ration service.
+        (OUT / "LegacyFoodBeforeG.gd").write_bytes(subprocess.check_output(
+            ["git", "show", "875a8784:scripts/systems/MonsterFoodService.gd"], cwd=ROOT))
     original = subprocess.check_output(["git", "show", "0303ffb9:scripts/combat/WaveManager.gd"], cwd=ROOT)
     (OUT / "LegacyWaveManager.gd").write_bytes(original.replace(b"class_name WaveManager", b""))
     if options.scene == "V140Stage4BattleProbe":

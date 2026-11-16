@@ -335,18 +335,23 @@ static func can_pay(s: Dictionary, cost: Dictionary) -> bool:
 static func pay(s: Dictionary, cost: Dictionary, signum: int = -1) -> void:
 	for resource in cost: s.resources[resource] = int(s.resources.get(resource,0))+int(cost[resource])*signum
 
+static func construction_cost(s: Dictionary, kind: String) -> Dictionary:
+	# Keep catalog prices unscaled: legacy free-grant migration subtracts them.
+	return GameState.Difficulty.facility_cost(s.catalog[kind].cost,GameState.difficulty,int(s.day))
+
 static func preview(s: Dictionary, kind: String, origin: Vector2i, moving: String = "") -> Dictionary:
 	var candidate := s.duplicate(true)
 	var rule: Dictionary = s.catalog[kind]
+	var cost := construction_cost(s,kind)
 	if moving=="":
 		if s.stage<int(rule.stage): return {"ok":false,"errors":[LanguageSettings.text("map.castle_stage_not_unlocked")]}
-		if not can_pay(s,rule.cost): return {"ok":false,"errors":[LanguageSettings.text("map.not_enough_resources")]}
+		if not can_pay(s,cost): return {"ok":false,"errors":[LanguageSettings.text("map.not_enough_resources")]}
 		if kind in ["spikes","sticky"]:
 			if not s.road_cells.has(origin) or s.water.has(origin): return {"ok":false,"errors":[LanguageSettings.text("map.place_only_on_dry_roads")]}
 			for t in s.traps:
 				if Vector2i(t.cell[0],t.cell[1])==origin: return {"ok":false,"errors":[LanguageSettings.text("map.overlaps_a_trap")]}
 			candidate.traps.append({"cell":[origin.x,origin.y],"kind":kind})
-			pay(candidate,rule.cost)
+			pay(candidate,cost)
 			return rebuild(candidate)
 		if construction_count(s)>=int(stage_rule(s).get("area_room_count",construction_count(s)+1)):
 			return {"ok":false,"errors":[LanguageSettings.text("map.building_limit_for_this_stage_reached")]}
@@ -359,12 +364,12 @@ static func preview(s: Dictionary, kind: String, origin: Vector2i, moving: Strin
 		candidate.serial += 1
 		var capacity: int = int(rule.capacity)+int(stage_rule(s).get("facility_capacity_bonus",0))
 		var prefix := "_owned_" if s.get("grade","") in ["D","C"] else "_"
-		candidate.buildings.append({"id":kind+prefix+str(candidate.serial),"kind":kind,"rect":Rect2i(origin,rule.size),"fixed":false,"capacity":capacity,"aura":rule.aura,"level":1,"preferred":"S","paid":rule.cost.duplicate(),"payment_recorded":true,"free_initial":false})
+		candidate.buildings.append({"id":kind+prefix+str(candidate.serial),"kind":kind,"rect":Rect2i(origin,rule.size),"fixed":false,"capacity":capacity,"aura":rule.aura,"level":1,"preferred":"S","paid":cost.duplicate(),"payment_recorded":true,"free_initial":false})
 		candidate.buildings[-1]["capacity_bonus"] = int(stage_rule(s).get("facility_capacity_bonus",0))
 		for site_id in s.get("plan_defense",{}):
 			var site: Dictionary = s.plan_defense[site_id]
 			if site.get("kind","")==kind and site.rect.position==origin: candidate.buildings[-1]["plan_site_id"] = site_id
-		pay(candidate,rule.cost)
+		pay(candidate,cost)
 	else:
 		var found := building(candidate,moving)
 		if found.is_empty() or found.fixed: return {"ok":false,"errors":[LanguageSettings.text("map.fixed_facility")]}
@@ -417,7 +422,7 @@ static func dismantle(s: Dictionary, id: String) -> Dictionary:
 static func upgrade_cost(s: Dictionary, b: Dictionary) -> Dictionary:
 	var days = JSON.parse_string(FileAccess.get_file_as_string("res://data/campaign_days.json"))
 	var base: Dictionary = days.get("day_7",{}).get("facility_upgrade_cost",{"gold":90,"mana":30})
-	return {"gold":int(base.get("gold",90))*int(b.level),"mana":int(base.get("mana",30))*int(b.level)}
+	return GameState.Difficulty.facility_cost({"gold":int(base.get("gold",90))*int(b.level),"mana":int(base.get("mana",30))*int(b.level)},GameState.difficulty,int(s.day))
 
 static func upgrade(s: Dictionary, id: String) -> Dictionary:
 	var b := building(s,id)

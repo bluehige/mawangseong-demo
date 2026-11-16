@@ -11,7 +11,8 @@ func run() -> void:
 	ProjectSettings.set_setting("debug/start_flow14",true)
 	for entry in [{"id":"run1_day2","day":2,"cycle":1},{"id":"run1_day12","day":12,"cycle":1},{"id":"run2_day16","day":16,"cycle":2}]:
 		await spawn();game.set_process(false);game.set_physics_process(false)
-		game._onboarding_start_new_game("normal");quiet()
+		var difficulty:=OS.get_environment("STAGE6_FIXTURE_DIFFICULTY")
+		game._onboarding_start_new_game(difficulty if difficulty in ["easy","normal","hard"] else "normal");quiet()
 		GameState.player_name="Legacy133";GameState.onboarding_complete=true
 		use_paths(output+"/"+entry.id+"/")
 		if entry.cycle==2:

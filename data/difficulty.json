@@ -231,7 +231,9 @@
         "training_cap_bonus": 0
       },
       "resources": {
-        "kill_gold": 1.0
+        "kill_gold": 1.0,
+        "food_income": 1.0,
+        "facility_cost": 1.0
       },
       "defeat": {
         "unlimited_retries": true,

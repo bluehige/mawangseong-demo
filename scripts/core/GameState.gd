@@ -188,7 +188,7 @@ func damage_throne(amount: int) -> void:
 
 
 func settle_food(deployed_species: Array) -> Dictionary:
-	var result := Food.settle(food,day,deployed_species,food_state,maxi(0,food_income-Food.income(day)),float(Difficulty.scales(difficulty).income))
+	var result := Food.settle(food,day,deployed_species,food_state,maxi(0,food_income-Food.income(day)),Difficulty.food_income_scale(difficulty,day))
 	food = int(result.food); food_state = result.state
 	SignalBus.resources_changed.emit()
 	return result.ledger
@@ -225,4 +225,4 @@ func hard_clear_eligible() -> bool:
 
 func effective_food_income(for_day: int) -> int:
 	var bonus := maxi(0, food_income - Food.income(day))
-	return Difficulty.amount(Food.income(for_day) + bonus, difficulty, "income")
+	return Food.daily_income(for_day, bonus, Difficulty.food_income_scale(difficulty,for_day))

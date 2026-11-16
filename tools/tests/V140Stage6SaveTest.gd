@@ -23,7 +23,7 @@ func run() -> void:
 		await create_game();set_paths(folder)
 		expect(game.campaign_save_status=="valid","current store accepts real 1.3.3 "+id+game.campaign_save_error)
 		game._continue_campaign_save();await drain();await auxiliary();await frames(4)
-		expect(GameState.day==int(fixture.day) and game.campaign_cycle_index==int(fixture.cycle) and GameState.difficulty=="normal","old day/cycle/difficulty retained "+id)
+		expect(GameState.day==int(fixture.day) and game.campaign_cycle_index==int(fixture.cycle) and GameState.difficulty==fixture.get("difficulty","normal"),"old day/cycle/difficulty retained "+id)
 		expect(game.current_screen=="management" and view()!=null,"real Continue reaches management "+id)
 		if int(fixture.cycle)>1:
 			expect(game.update3_active_run.heart.chamber_spawned and int(game.update3_active_run.heart.chamber_max_hp)==420,"JSON Continue preserves selected heart chamber HP "+id)
@@ -41,6 +41,7 @@ func run() -> void:
 			var current: Dictionary=Buildings.building(session.layout,old.id)
 			expect(not current.is_empty(),"legacy facility preserved "+id+str(old.id))
 			for key in ["kind","level"]:expect(current.get(key)==old.get(key),"legacy facility state "+id+str(old.id)+key)
+			expect(Buildings.refund(current,session.layout)==Buildings.refund(old,session.layout),"legacy actual paid refund is not repriced "+id+str(old.id))
 		expect(canonical(session.defenders)==canonical(fixture.placement.defenders),"legacy facility assignments retained "+id)
 		expect(GameState.difficulty_lowered_history.is_empty(),"legacy lowering history defaults empty "+id)
 		expect(GameState.difficulty_retry_state.is_empty(),"legacy retry state defaults empty "+id)

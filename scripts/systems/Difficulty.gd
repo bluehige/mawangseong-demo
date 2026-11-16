@@ -41,6 +41,19 @@ static func amount(value: int, id: String, key: String, day: int = 1) -> int:
 	var multiplier := float(scales(id, day).get(key, 1.0))
 	return value if multiplier == 1.0 else maxi(0, roundi(value * multiplier))
 
+static func food_income_scale(id: String, day: int) -> float:
+	var values := scales(id, day)
+	# Multiply before rounding, shared by the daily ledger and deployment HUD.
+	return float(values.get("income", 1.0)) * float(values.get("food_income", 1.0))
+
+static func facility_cost(base: Dictionary, id: String, day: int) -> Dictionary:
+	var result := base.duplicate(true)
+	var multiplier := float(scales(id, day).get("facility_cost", 1.0))
+	if multiplier == 1.0: return result
+	for key in ["gold", "mana"]:
+		if result.has(key): result[key] = maxi(0, roundi(int(base[key]) * multiplier))
+	return result
+
 static func text(key: String, locale: String) -> String:
 	return str(catalog.text.get(locale, catalog.text.ko).get(key, key))
 

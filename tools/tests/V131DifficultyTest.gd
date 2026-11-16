@@ -16,7 +16,7 @@ func run() -> void:
 		expect(GameState.gold-int(before.gold)==Difficulty.amount(32,id,"income"),id+" daily gold")
 		expect(GameState.mana-int(before.mana)==Difficulty.amount(18,id,"income"),id+" daily mana")
 		var ledger: Dictionary=GameState.settle_food([])
-		expect(ledger.income==Difficulty.amount(15,id,"income"),id+" daily food")
+		expect(ledger.income==roundi(15*float(Difficulty.scales(id).income)*float(Difficulty.scales(id).get("food_income",1.0))),id+" daily food including optional resource pressure")
 		expect(GameState.restore_campaign_snapshot(before),id+" snapshot restores")
 		expect(GameState.campaign_snapshot()==before,id+" restoration never scales wallet twice")
 		before.erase("difficulty"); GameState.difficulty="hard"

@@ -319,7 +319,7 @@ func build_chrome() -> void:
 		tray_label(card,LanguageSettings.text(Placement.NAMES[kind]),Rect2(Vector2(8,102)*factor,Vector2(184,84)*factor),26,true)
 		var effect:=tray_label(card,Placement.Effects.card_text(placement,kind),Rect2(Vector2(8,188)*factor,Vector2(184,84)*factor),26)
 		effect.name="FacilityCardEffect_"+kind
-		var price: Dictionary = placement.catalog[kind].cost
+		var price: Dictionary = Placement.construction_cost(placement,kind)
 		costs[kind] = resource_line(card,price,Vector2(12,6)*factor,88*factor)
 		for number in costs[kind].get_children():
 			if number is Label: number.add_theme_font_size_override("font_size",UISettings.scaled_font_size(30)); number.position.y = 0; number.size = Vector2(56*factor,40*factor)
@@ -328,7 +328,7 @@ func build_chrome() -> void:
 	build_drag_ghost.name = "BuildDragGhost"; build_drag_ghost.modulate.a = .96; build_drag_ghost.hide()
 	facility_preview=panel_image(chrome,Rect2(0,bar.position.y-152,800,144))
 	facility_preview.name="FacilityPlacementFeedback";facility_preview.mouse_filter=Control.MOUSE_FILTER_IGNORE;facility_preview.hide()
-	var feedback_row:=HBoxContainer.new();feedback_row.position=Vector2(24,12);feedback_row.size=facility_preview.size-Vector2(48,24);feedback_row.add_theme_constant_override("separation",24);facility_preview.add_child(feedback_row)
+	var feedback_row:=HBoxContainer.new();feedback_row.position=Vector2(48,12);feedback_row.size=facility_preview.size-Vector2(72,24);feedback_row.add_theme_constant_override("separation",24);facility_preview.add_child(feedback_row)
 	facility_preview_text=tray_label(feedback_row,"",Rect2(Vector2.ZERO,Vector2(300,80)),22)
 	facility_preview_text.remove_meta("ux0176_slot") # The row container now owns this responsive width.
 	facility_preview_text.name="FacilityPlacementText";facility_preview_text.size_flags_horizontal=Control.SIZE_SHRINK_BEGIN;Design.design_text(facility_preview_text,"support")
@@ -553,7 +553,7 @@ func layout_wallet() -> void:
 	if is_instance_valid(facility_preview):
 		facility_preview.position=Vector2(hud.position.x+hud.size.x+24,local_ui("build").position.y-152)
 		facility_preview.size=Vector2(size.x/ui_unit-facility_preview.position.x-24,144)
-		var feedback: Control=facility_preview.get_child(0);feedback.size=facility_preview.size-Vector2(48,24)
+		var feedback: Control=facility_preview.get_child(0);feedback.position=Vector2(48,12);feedback.size=facility_preview.size-Vector2(72,24)
 
 func _layout_campaign_buttons() -> void:
 	if not is_instance_valid(campaign_actions):return
@@ -590,7 +590,10 @@ func update_wallet() -> void:
 			row.get_node(key+"Icon").modulate = Color.WHITE if enough else Color(.32,.32,.38)
 	for kind in palette_buttons:
 		var rule: Dictionary = placement.catalog[kind]
-		palette_buttons[kind].modulate = Color.WHITE if Placement.can_pay(placement,rule.cost) and placement.stage>=rule.stage else Color(.5,.5,.5)
+		var price := Placement.construction_cost(placement,kind)
+		costs[kind].set_meta("values",price)
+		for key in price: costs[kind].get_node(key+"Number").text=str(price[key])
+		palette_buttons[kind].modulate = Color.WHITE if Placement.can_pay(placement,Placement.construction_cost(placement,kind)) and placement.stage>=rule.stage else Color(.5,.5,.5)
 		preload("res://scripts/ui/FontReadability.gd").readable_card_copy(palette_buttons[kind])
 	if is_instance_valid(monster_ui): monster_ui.update_food()
 	update_phase_controls()

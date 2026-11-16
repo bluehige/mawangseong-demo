@@ -336,6 +336,7 @@ func management_geometry(screen: String) -> void:
 		ui_expect(map_view.facility_preview.size.y<=144,"placement feedback maximum height 144")
 		var text: Rect2=map_view.facility_preview_text.get_global_rect()
 		ui_expect(regions.preview.grow(1).encloses(text),"placement guide fully inside band")
+		ui_expect(text.position.x-regions.preview.position.x>=24*map_view.ui_unit,"placement guide has left inset at least 24 beyond ornamental edge")
 		if map_view.facility_synergy_chip.visible:
 			var link: Rect2=map_view.facility_synergy_chip.get_global_rect()
 			ui_expect(regions.preview.grow(1).encloses(link) and not link.intersects(text),"content-sized synergy chip never covers guide")
