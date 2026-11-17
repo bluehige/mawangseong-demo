@@ -400,6 +400,10 @@ func open_difficulty() -> void:
 		var id: String = GameState.Difficulty.IDS[i]
 		var card := Panel.new()
 		card.name="DifficultyCard_"+id;card.position=Vector2(112+i*416,254);card.size=Vector2(384,520)
+		card.mouse_filter=Control.MOUSE_FILTER_STOP;card.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
+		card.gui_input.connect(difficulty_card_input.bind(id,card))
+		card.mouse_entered.connect(difficulty_card_hover.bind(id,true))
+		card.mouse_exited.connect(difficulty_card_hover.bind(id,false))
 		panel.add_child(card)
 		var choice := button(card,difficulty_text(id),Rect2(24,32,336,88),select_difficulty.bind(id),"Difficulty_"+id)
 		choice.toggle_mode = true
@@ -429,13 +433,30 @@ func select_difficulty(id: String) -> void:
 		var choice := root.ui_layer.find_child("Difficulty_"+candidate,true,false) as Button
 		if choice != null: choice.set_pressed_no_signal(candidate == id)
 		var card: Control=root.ui_layer.find_child("DifficultyCard_"+candidate,true,false)
-		if card!=null:
-			var style:=StyleBoxFlat.new()
-			style.bg_color=Color("25172ce8") if candidate==id else Color("110f1ad9")
-			style.border_color=Color("e8bd76") if candidate==id else Color("67546e")
-			style.set_border_width_all(3 if candidate==id else 1);style.set_corner_radius_all(16)
-			card.add_theme_stylebox_override("panel",style)
-			card.pivot_offset=card.size/2;card.scale=Vector2.ONE*(1.025 if candidate==id else 1.0)
+		if card!=null: style_difficulty_card(card,candidate)
+
+func difficulty_card_input(event: InputEvent, id: String, card: Control) -> void:
+	if (event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and event.pressed) or (event is InputEventScreenTouch and event.pressed):
+		select_difficulty(id)
+		var choice: Control=card.get_node("Difficulty_"+id)
+		choice.grab_focus()
+		card.accept_event()
+
+func difficulty_card_hover(id: String, hovered: bool) -> void:
+	var card: Control=root.ui_layer.find_child("DifficultyCard_"+id,true,false)
+	if card==null:return
+	card.set_meta("difficulty_hovered",hovered)
+	style_difficulty_card(card,id)
+
+func style_difficulty_card(card: Control, id: String) -> void:
+	var selected: bool=id==selected_difficulty
+	var hovered: bool=card.get_meta("difficulty_hovered",false)
+	var style:=StyleBoxFlat.new()
+	style.bg_color=Color("25172ce8") if selected else Color("211a2be8") if hovered else Color("110f1ad9")
+	style.border_color=Color("e8bd76") if selected or hovered else Color("67546e")
+	style.set_border_width_all(3 if selected else 2 if hovered else 1);style.set_corner_radius_all(16)
+	card.add_theme_stylebox_override("panel",style)
+	card.pivot_offset=card.size/2;card.scale=Vector2.ONE*(1.025 if selected else 1.0)
 
 func cancel_difficulty() -> void:
 	difficulty_open = false

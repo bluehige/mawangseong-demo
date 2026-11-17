@@ -21,6 +21,10 @@ func setup(view: Control) -> void:
 		var asset := str(item.get_meta("map_asset",""))
 		for pixel in FLAME_PIXELS.get(asset,[]): flames.append(item.transform*pixel)
 	UISettings.color_harmony_changed.connect(set_enabled)
+	# Desktop animations can advance after this node's idle processing. Bind
+	# coverage, contact shadow and torch direction only once the live pose is final.
+	if not UISettings.is_mobile_input():
+		RenderingServer.frame_pre_draw.connect(sync_desktop_draw)
 	set_enabled(UISettings.color_harmony_enabled)
 
 func material_for(actor: bool, chroma: bool = false, ground: bool = false) -> ShaderMaterial:
@@ -97,7 +101,10 @@ func set_enabled(value: bool) -> void:
 		if is_instance_valid(row.unit):
 			row.unit.sprite.material = row.material if enabled else row.original
 			row.shadow.visible = enabled
-	set_process(enabled)
+	set_process(enabled and UISettings.is_mobile_input())
+
+func sync_desktop_draw() -> void:
+	if enabled: _process(0.0)
 
 func _process(_delta: float) -> void:
 	for index in range(actors.size()-1,-1,-1):

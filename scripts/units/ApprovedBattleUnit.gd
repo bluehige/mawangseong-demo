@@ -66,6 +66,11 @@ func attach_map_visuals(parent: Node2D) -> void:
 	material.shader = preload("res://scripts/units/approved_battle_silhouette.gdshader")
 	silhouette.material = material
 	battle_runtime.occlusion.bind(self)
+	# Wall contours also sample an atlas cell. Keep their texture/coverage in
+	# step with desktop animation transitions, even when harmony is switched off.
+	if not UISettings.is_mobile_input():
+		sprite.frame_changed.connect(update_silhouette)
+		sprite.animation_changed.connect(update_silhouette)
 	map_visual.position = position
 	refresh_depth_slot()
 
@@ -137,11 +142,7 @@ func _apply_visual_pose() -> void:
 	super._apply_visual_pose()
 	attack_anim_timer = saved_attack; hit_anim_timer = saved_hit
 	if quarter_art:
-		if not unit_visual_profile.is_empty() and not unit_visual_profile.has("legacy_pose"):
-			var direction: Dictionary = unit_visual_profile.directions.get("NE" if facing.y<0 else "SE",{})
-			sprite.flip_h = facing.x<0 if direction.get("native_facing_right",true) else facing.x>0
-		else:
-			sprite.flip_h = facing.x>0 if facing.y>=0 else facing.x<0
+		_sync_facing_flip()
 	if sprite==null or idle_frame==null: return
 	# Preserve motion/squash/recoil from Unit, but normalize the visible idle body.
 	var ratio := body_factor/legacy_factor
@@ -375,7 +376,16 @@ func trap_duration_multiplier(c: Vector2i) -> float:
 
 func face_direction(direction: Vector2) -> void:
 	if direction.length()>0.01: facing = direction
-	sprite.flip_h = facing.x>0 if facing.y>=0 else facing.x<0
+	_sync_facing_flip()
+
+func _sync_facing_flip() -> void:
+	if quarter_art and not unit_visual_profile.is_empty() and not unit_visual_profile.has("legacy_pose"):
+		var direction: Dictionary = unit_visual_profile.directions.get("NE" if facing.y<0 else "SE",{})
+		sprite.flip_h = facing.x<0 if direction.get("native_facing_right",true) else facing.x>0
+	else:
+		sprite.flip_h = facing.x>0 if facing.y>=0 else facing.x<0
+	if not UISettings.is_mobile_input() and is_instance_valid(silhouette) and silhouette.flip_h!=sprite.flip_h:
+		update_silhouette()
 
 func _update_animation() -> void:
 	if not quarter_art: super._update_animation(); return

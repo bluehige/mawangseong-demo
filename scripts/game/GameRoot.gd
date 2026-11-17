@@ -4659,10 +4659,10 @@ func _on_ui_button_audio(button: BaseButton) -> void:
 	if bool(button.get_meta("ui_audio_silent", false)):
 		return
 	var lowered_text: String
-	if UISettings.is_mobile_input() and not button is Button:
-		lowered_text = button.tooltip_text.to_lower()
+	if button is Button:
+		lowered_text = button.text.to_lower()
 	else:
-		lowered_text = str(button.text).to_lower()
+		lowered_text = button.tooltip_text.to_lower()
 	var action_id := "click"
 	var semantic_state := str(button.get_meta("ui_semantic_state", "default"))
 	var grade := str(button.get_meta("ui_button_grade", "legacy"))
