@@ -27,12 +27,13 @@ def owned():
             " ".join(p.info["cmdline"] or []).lower()]
 
 
-def run(scene, args=()):
+def run(scene, args=(), wait_minutes=60):
+    assert wait_minutes > 0, "Capacity wait must be positive"
     assert not owned(), "This worktree already owns Godot"
     started = time.monotonic()
     while len(engines()) >= 3:
-        if time.monotonic() - started >= 3600:
-            raise TimeoutError("Godot capacity wait exceeded 60 minutes")
+        if time.monotonic() - started >= wait_minutes*60:
+            raise TimeoutError(f"Godot capacity wait exceeded {wait_minutes} minutes")
         print("Waiting 60 seconds: PC Godot capacity is full", flush=True)
         time.sleep(60)
     folder = OUT / scene / str(time.time_ns())
@@ -66,16 +67,16 @@ def run(scene, args=()):
         # Required preprocessing for newly copied textures; same ownership,
         # capacity, isolation and error checks as every headless test.
         cmd = [exe, "--path", str(ROOT), "--headless", "--editor", "--import"]
-    started = time.monotonic()
     peak = 0
     capacity_overflow = False
     # Historical preparation can take time: recheck immediately before launch.
     capacity_started = time.monotonic()
     while len(engines()) >= 3:
-        if time.monotonic()-capacity_started >= 3600: raise TimeoutError("Godot capacity wait exceeded 60 minutes")
+        if time.monotonic()-capacity_started >= wait_minutes*60: raise TimeoutError(f"Godot capacity wait exceeded {wait_minutes} minutes")
         print("Waiting 60 seconds: PC Godot capacity is full", flush=True)
         time.sleep(60)
     assert not owned(), "This worktree already owns Godot"
+    started = time.monotonic()
     with (folder / "stdout.log").open("w", encoding="utf-8") as stdout, \
          (folder / "stderr.log").open("w", encoding="utf-8") as stderr:
         proc = subprocess.Popen(cmd, cwd=project_root, env=env, stdout=stdout, stderr=stderr,
@@ -126,6 +127,7 @@ def run(scene, args=()):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("scene", nargs="?", default="V140Stage1Test")
+    parser.add_argument("--wait-minutes", type=int, default=60)
     parser.add_argument("args", nargs="*")
     options = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
@@ -143,4 +145,4 @@ if __name__ == "__main__":
         (OUT / "Stage4LegacyFastController.gd").write_text(fast.replace(
             'extends "res://scripts/game/ApprovedBattleController.gd"',
             'extends "res://tmp/v140_stage1/Stage4LegacyController.gd"'), encoding="utf-8")
-    raise SystemExit(run(options.scene, options.args))
+    raise SystemExit(run(options.scene, options.args, wait_minutes=options.wait_minutes))

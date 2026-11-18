@@ -1,4 +1,5 @@
 import sys
+import os
 from pathlib import Path
 import unittest
 import time
@@ -99,7 +100,7 @@ class MetricsTest(unittest.TestCase):
 class CapacityTest(unittest.TestCase):
     """No real engine/process is started or stopped in these ownership checks."""
     def fixture(self):
-        folder=ROOT/'tmp/v140_stage5c/capacity_unit'/str(time.time_ns())
+        folder=ROOT/os.environ.get('MAWANG_QA_OUTPUT','tmp/v140_stage5c')/'capacity_unit'/str(time.time_ns())
         (folder/'data').mkdir(parents=True)
         (folder/'tmp').mkdir()
         (folder/'data/difficulty.json').write_text('{}',encoding='utf-8')
@@ -164,5 +165,50 @@ class CapacityTest(unittest.TestCase):
                     with self.assertRaises(TimeoutError):
                         driver.run('V140Stage1Test') if driver.__name__=='run_v140_stage1' else driver.run('V140Stage5Campaign','mock',[])
                     launch.assert_not_called()
+
+    def test_extended_capacity_wait_keeps_sixty_second_interval(self):
+        for driver in self.drivers():
+            with self.subTest(driver=driver.__name__):
+                folder,wrapper=self.fixture()
+                with ExitStack() as stack:
+                    stack.enter_context(patch.object(driver,'ROOT',folder))
+                    stack.enter_context(patch.object(driver,'OUT',folder/'out'))
+                    stack.enter_context(patch.object(driver,'owned',return_value=[]))
+                    stack.enter_context(patch.object(driver,'engines',return_value=[None]*3))
+                    stack.enter_context(patch.object(driver.shutil,'which',return_value=str(wrapper)))
+                    stack.enter_context(patch.object(driver.subprocess,'check_output',return_value=b'data/difficulty.json\0'))
+                    stack.enter_context(patch.object(driver.time,'monotonic',side_effect=[0,3601,10801]))
+                    sleep=stack.enter_context(patch.object(driver.time,'sleep'))
+                    launch=stack.enter_context(patch.object(driver.subprocess,'Popen'))
+                    with self.assertRaisesRegex(TimeoutError,'180 minutes'):
+                        if driver.__name__=='run_v140_stage1':driver.run('V140Stage1Test',wait_minutes=180)
+                        else:driver.run('V140Stage5Campaign','extended',[],wait_minutes=180)
+                    sleep.assert_called_once_with(60)
+                    launch.assert_not_called()
+
+    def test_prelaunch_capacity_wait_is_not_execution_time(self):
+        import run_v140_stage1 as driver
+        class OwnProcess:
+            returncode=0
+            kills=0
+            polls=0
+            def poll(self):
+                self.polls+=1
+                return None if self.polls==1 else 0
+            def kill(self):self.kills+=1
+            def wait(self,timeout=None):return 0
+        folder,wrapper=self.fixture();process=OwnProcess()
+        with ExitStack() as stack:
+            stack.enter_context(patch.object(driver,'ROOT',folder))
+            stack.enter_context(patch.object(driver,'OUT',folder/'out'))
+            stack.enter_context(patch.object(driver,'owned',return_value=[]))
+            stack.enter_context(patch.object(driver,'engines',side_effect=[[],[None]*3,[],[None]]))
+            stack.enter_context(patch.object(driver.shutil,'which',return_value=str(wrapper)))
+            stack.enter_context(patch.object(driver.subprocess,'Popen',return_value=process))
+            stack.enter_context(patch.object(driver.time,'monotonic',side_effect=[0,10,3610,3670,3671,3672]))
+            stack.enter_context(patch.object(driver.time,'sleep'))
+            code=driver.run('V140Stage1Test',wait_minutes=180)
+        result=json.loads(next((folder/'out').rglob('run.json')).read_text(encoding='utf-8'))
+        self.assertEqual((code,process.kills,result['seconds']),(0,0,2))
 
 if __name__=='__main__': unittest.main()

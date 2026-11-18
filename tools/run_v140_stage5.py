@@ -22,7 +22,8 @@ def engines():
 def owned():
     return [p for p in engines() if str(ROOT).lower() in ' '.join(p['cmdline'] or []).lower()]
 
-def run(scene, label, args):
+def run(scene, label, args, wait_minutes=60):
+    assert wait_minutes > 0, 'Capacity wait must be positive'
     folder = OUT / label
     folder.mkdir(parents=True, exist_ok=True)
     assert not (folder/'run.json').exists(), 'Preserve prior evidence; use a new label'
@@ -47,7 +48,7 @@ def run(scene, label, args):
     (folder/'difficulty.json').write_bytes((ROOT/'data/difficulty.json').read_bytes())
     waited=time.monotonic()
     while len(engines())>=3:
-        if time.monotonic()-waited>=3600: raise TimeoutError('Godot capacity wait exceeded 60 minutes')
+        if time.monotonic()-waited>=wait_minutes*60: raise TimeoutError(f'Godot capacity wait exceeded {wait_minutes} minutes')
         print('Waiting 60 seconds: PC Godot capacity full',flush=True); time.sleep(60)
     started=time.monotonic(); peak=0; capacity_overflow=False
     with (folder/'stdout.log').open('w',encoding='utf-8') as stdout, (folder/'stderr.log').open('w',encoding='utf-8') as stderr:
@@ -73,7 +74,7 @@ def run(scene, label, args):
     print(json.dumps({k:v for k,v in result.items() if k!='inputs'}),flush=True)
     return int(result['exit_code']!=0 or capacity_overflow or result['owned_after'] or not unchanged or bool(result['stderr'].strip()))
 
-def suite(label):
+def suite(label, wait_minutes=60):
     destination=OUT/label
     destination.mkdir(parents=True,exist_ok=True)
     manifest=destination/'suite.json'
@@ -88,7 +89,7 @@ def suite(label):
     for seed in [130401,130402,130403]:
         for level in ['easy','normal','hard']:
             name=f'{label}/{level}_{seed}'
-            code=run('V140Stage5Campaign',name,[f'seeds={seed}',f'difficulty={level}','last_day=30','retries='+('3' if level=='hard' else '1')])
+            code=run('V140Stage5Campaign',name,[f'seeds={seed}',f'difficulty={level}','last_day=30','retries='+('3' if level=='hard' else '1')],wait_minutes=wait_minutes)
             results.append(dict(label=name,difficulty=level,seed=seed,runner_status=code))
             manifest.write_text(json.dumps(results,indent=2),encoding='utf-8')
             if code: return code
@@ -98,7 +99,8 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('mode',choices=['probe','campaign','suite'])
     parser.add_argument('--label',required=True)
+    parser.add_argument('--wait-minutes',type=int,default=60)
     parser.add_argument('args',nargs='*')
     options,extra=parser.parse_known_args()
-    raise SystemExit(suite(options.label) if options.mode=='suite' else
-                     run('V140Stage5Probe' if options.mode=='probe' else 'V140Stage5Campaign',options.label,options.args+extra))
+    raise SystemExit(suite(options.label,options.wait_minutes) if options.mode=='suite' else
+                     run('V140Stage5Probe' if options.mode=='probe' else 'V140Stage5Campaign',options.label,options.args+extra,wait_minutes=options.wait_minutes))
