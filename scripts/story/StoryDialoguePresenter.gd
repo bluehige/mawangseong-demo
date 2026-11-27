@@ -26,6 +26,7 @@ var text_pages: Array[String] = []
 var page_body: RichTextLabel
 var page_counter: Label
 var standing_bounds_cache: Dictionary = {}
+static var _bounds_by_path: Dictionary = {}
 var frame_parent: Control
 var frame_legacy := false
 var frame_combat := false
@@ -64,12 +65,16 @@ func _standing_texture(id: String, emotion: String) -> Texture2D:
 	return standing_textures[path]
 
 func _prepare_resources(legacy: bool) -> void:
-	# Hold the most recent dialogue's textures. ResourceLoader's weak
-	# cache otherwise drops backgrounds when the old screen is destroyed.
-	portrait_paths.clear(); standing_textures.clear(); background_textures.clear()
-	pagination_cache.clear()
+	# Retain decoded textures and layout caches across dialogues; only bound growth.
+	if portrait_paths.size() > 128: portrait_paths.clear()
+	if standing_textures.size() > 96: standing_textures.clear()
+	if background_textures.size() > 32: background_textures.clear()
+	if pagination_cache.size() > 512: pagination_cache.clear()
 	var cues: Array = root.onboarding_dialogue_queue if legacy else root.story_director.current_scene().get("cues", [])
-	for cue in cues:
+	var start_index: int = clampi(root.onboarding_dialogue_index if legacy else root.story_director.cursor, 0, maxi(0, cues.size() - 1))
+	var preload_end: int = mini(cues.size(), start_index + 3)
+	for i in range(start_index, preload_end):
+		var cue: Dictionary = cues[i]
 		var resolved: Dictionary = cue if legacy else root._story_resolve_cue_speaker(cue)
 		_standing_texture(str(resolved.get("speaker" if legacy else "speaker_id", "")), str(resolved.get("emotion" if legacy else "portrait_emotion", "")))
 		if legacy: _background_texture(cue)
@@ -129,12 +134,21 @@ func _refresh_frame(id: String, speaker: String, emotion: String, text: String) 
 	next_button.tooltip_text = root.continuity.localized("자동 재생 완료 · 마지막 대사를 읽고 계속합니다.", "Auto finished · read the final line and continue.", "自动播放完成 · 阅读最后一句后继续。") if auto_at_end else root.continuity.localized("다음 대사 · 수동 입력은 자동 재생을 끕니다.", "Next line · manual input turns auto off.", "下一句 · 手动操作会关闭自动播放。")
 
 func standing_visible_bounds(texture: Texture2D) -> Rect2i:
+	if texture == null: return Rect2i()
 	var key := texture.get_instance_id()
 	if standing_bounds_cache.has(key): return standing_bounds_cache[key]
+	var path_key := ""
+	if texture is AtlasTexture and texture.atlas != null and texture.atlas.resource_path != "":
+		path_key = "%s|%s" % [texture.atlas.resource_path, str(texture.region)]
+	elif texture.resource_path != "":
+		path_key = texture.resource_path
+	if path_key != "" and _bounds_by_path.has(path_key):
+		standing_bounds_cache[key] = _bounds_by_path[path_key]
+		return _bounds_by_path[path_key]
 	var pixels := texture.get_image()
 	if pixels == null: return Rect2i()
 	if pixels.is_compressed(): pixels.decompress()
-	pixels.convert(Image.FORMAT_RGBA8)
+	if pixels.get_format() != Image.FORMAT_RGBA8: pixels.convert(Image.FORMAT_RGBA8)
 	var data := pixels.get_data()
 	var width := pixels.get_width()
 	var bounds := pixels.get_used_rect()
@@ -159,6 +173,7 @@ func standing_visible_bounds(texture: Texture2D) -> Rect2i:
 				if edge == 2: bounds.position.x += 1
 				bounds.size.x -= 1
 	standing_bounds_cache[key] = bounds
+	if path_key != "": _bounds_by_path[path_key] = bounds
 	return bounds
 
 func setup(root_node, hud_controller) -> void:
@@ -223,7 +238,8 @@ func build_combat_overlay() -> void:
 	var overlay = hud.panel(Rect2(0, 0, 1920, 1080), Color("#00000040"), Color.TRANSPARENT, "StoryCombatDialogueOverlay", "flat")
 	overlay.name = "StoryCombatDialogueOverlay"
 	overlay.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	overlay.z_index = 3500
+	overlay.z_as_relative = false
+	overlay.z_index = 4094
 	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
 	_build_frame(overlay, root.story_director.current_cue(), root.story_director.current_scene(), true)
 

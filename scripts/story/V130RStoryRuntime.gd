@@ -4,6 +4,7 @@ const FOLDER := "res://data/v130r/story/"
 const TextLayout = preload("res://scripts/ui/DialogueLayout.gd")
 var documents: Dictionary = {}
 var translations: Dictionary = {}
+var _localized_index: Dictionary = {}
 var bark_clock := 0.0
 var bark_last: Dictionary = {}
 var bark_queue: Array = []
@@ -30,12 +31,16 @@ func entries(scene: Dictionary, block: Dictionary = {}) -> Array:
 	return result
 
 func localized_entry(id: String) -> Dictionary:
-	for kind in documents:
-		for scene in scenes(kind):
-			for block in scene.get("segments",[scene]):
-				for line in entries(scene,block):
-					if line.id==id: return line
-	return {}
+	var locale: String = "zh_cn" if LanguageSettings.locale == "zh_CN" else LanguageSettings.locale
+	if not _localized_index.has(locale):
+		var index: Dictionary = {}
+		for kind in documents:
+			for scene in scenes(kind):
+				for block in scene.get("segments",[scene]):
+					for line in entries(scene,block):
+						index[str(line.id)] = line
+		_localized_index[locale] = index
+	return _localized_index[locale].get(id,{})
 
 func restore_pending(game: Node) -> void:
 	var ids: Array = []
@@ -101,6 +106,7 @@ func management(game: Node) -> bool:
 		var result: Dictionary = game.DuoLinkServiceScript.complete_memory_event(game.update3_profile,event,DataRegistry.update3_duo_links)
 		if result.get("ok",false):
 			game.update3_profile = result.profile
+			game._auto_equip_duo_link_if_room(str(result.get("link_id","")))
 			game._record_update3_metric_count("new_duo_memories_this_run",1)
 			var flags: Dictionary = game.update3_active_run.get("front_flags",{}).duplicate(true)
 			flags["event_%s_choice" % event] = "remember_together"
@@ -179,15 +185,16 @@ func tick_barks(game: Node, delta: float) -> void:
 		var unit = next.unit.get_ref()
 		if not is_instance_valid(unit) or not unit.is_alive() or float(next.expires)<bark_clock: continue
 		# Same dark bordered panel, portrait and typography as CombatStoryFeed.
-		bark_panel = game.hud.panel(Rect2(32,360,1080,160),Color("#0b0e18ec"),Color("#655578"),"V130RCombatBark","flat")
-		bark_panel.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED; bark_panel.z_index = 116
+		bark_panel = game.hud.panel(Rect2(32,360,720,148),Color("#0b0e18ec"),Color("#655578"),"V130RCombatBark","flat")
+		bark_panel.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		bark_panel.z_as_relative = false; bark_panel.z_index = 4092
 		AchievementService.count("STAT_BARK_SPECIES",1,str(unit.unit_id))
 		var cue: Dictionary = next.cue
 		var path: String = game._onboarding_speaker_portrait_path(cue.speaker_id,cue.portrait_emotion,true)
 		if path!="": game.hud.texture(bark_panel,path,Rect2(16,20,100,112))
-		var heading: Label = game.hud.label(bark_panel,game._companion_speaker_name(cue.speaker_id,cue.speaker_label),Vector2(132,12),Vector2(912,32),22,Color("#e8bd76"))
+		var heading: Label = game.hud.label(bark_panel,game._companion_speaker_name(cue.speaker_id,cue.speaker_label),Vector2(132,12),Vector2(552,32),22,Color("#e8bd76"))
 		game._apply_companion_speaker_label(heading,str(cue.speaker_id))
-		var label: Label = game.hud.label(bark_panel,cue.text,Vector2(132,48),Vector2(912,96),23,Color("#f4eadc"))
+		var label: Label = game.hud.label(bark_panel,cue.text,Vector2(132,48),Vector2(552,84),23,Color("#f4eadc"))
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		TextLayout.grow_feed(bark_panel,heading,label)
 		if is_instance_valid(game.combat_story_feed.panel):
@@ -204,7 +211,8 @@ func show_victory(game: Node) -> void:
 	var cue: Dictionary = victory_cue
 	var panel: Control = game.hud.panel(Rect2(32,320,1080,112),Color("#0b0e18ec"),Color("#655578"),"V130RVictoryBark","flat")
 	panel.name = "V130RVictoryBark"
-	panel.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED; panel.z_index = 116
+	panel.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	panel.z_as_relative = false; panel.z_index = 4092
 	var heading: Label = game.hud.label(panel,game._companion_speaker_name(cue.speaker_id,cue.speaker_label),Vector2(24,24),Vector2(1032,30),22,Color("#e8bd76"))
 	game._apply_companion_speaker_label(heading,str(cue.speaker_id))
 	var text: Label = game.hud.label(panel,cue.text,Vector2(20,44),Vector2(1040,62),23,Color("#f4eadc"))

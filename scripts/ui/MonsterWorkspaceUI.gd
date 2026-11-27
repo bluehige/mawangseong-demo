@@ -2,7 +2,15 @@ extends "res://scripts/ui/ManagementWorkspaceUI.gd"
 const Tabs = preload("res://scripts/ui/kit/KitTabs.gd")
 const StatBar = preload("res://scripts/ui/kit/KitStatBar.gd")
 const Contracts = preload("res://scripts/systems/contracts/ContractRosterService.gd")
-var active_tab := "training"
+var active_tab := "growth"
+
+static func normalize_tab(tab: String) -> String:
+	match tab:
+		"training","traits","growth": return "growth"
+		"skills","promotion","combat": return "combat"
+		"care","records","family": return "family"
+		"memory","duo","bonds": return "bonds"
+	return "growth"
 var list_mode := "owned"
 var inspected_id := ""
 var codex_id := ""
@@ -156,12 +164,15 @@ func build_monster() -> void:
 	tabs.add_theme_constant_override("v_separation",24)
 	tabs.add_theme_constant_override("h_separation",12)
 	tools.add_child(tabs)
-	var entries: Array = []
-	for item in [["training",loc("훈련","Train","训练"),"experience"],["traits",loc("특성","Traits","特性"),""],["skills",loc("스킬","Skills","技能"),"tactics"],["promotion",loc("승급","Promote","晋升"),""],["duo",loc("합동기","Duo","合击"),""],["memory",loc("추억","Memory","回忆"),"encyclopedia"]]:
-		entries.append({"id":item[0],"label":item[1],"icon":item[2]})
-	entries.append({"id":"records","label":loc("전적","Records","战绩"),"icon":"log"})
-	entries.append({"id":"care","label":loc("돌봄","Care","照料"),"icon":""})
-	tabs.set_tabs(entries,active_tab)
+	var current_tab := normalize_tab(active_tab)
+	var has_pending_traits: bool = not root.MonsterGrowth.Traits.pending(id, roster).is_empty()
+	var entries: Array = [
+		{"id":"growth","label":loc("성장","Growth","成长")+(" ◇" if has_pending_traits else ""),"icon":"experience"},
+		{"id":"combat","label":loc("전투","Combat","战斗"),"icon":"tactics"},
+		{"id":"family","label":loc("식구","Family","家人"),"icon":"log"},
+		{"id":"bonds","label":loc("인연","Bonds","羁绊"),"icon":"encyclopedia"},
+	]
+	tabs.set_tabs(entries,current_tab)
 	tabs.tab_selected.connect(_tab)
 	ManagementKit.inherit_theme(tabs,kit_theme())
 	for key in tabs._buttons:
@@ -181,22 +192,37 @@ func build_monster() -> void:
 	body_scroll.follow_focus = true
 	tools.add_child(body_scroll)
 	var body := kit_flow(body_scroll,true)
-	if active_tab=="records":_nickname(body,id,roster)
-	if active_tab=="care":
-		var bond_service = preload("res://scripts/systems/monsters/MonsterBond.gd")
-		kit_line(body,bond_service.text("personality") % bond_service.personality(id),"MonsterPersonality",MUTED)
 	action_footer = kit_flow(tools,true) as VBoxContainer
 	action_footer.name = "MonsterActionFooter"
-	match active_tab:
-		"training": _training(body,id,roster,root._scaled_monster_stats(id))
-		"traits": _traits(body,id,roster)
-		"skills": _skills(body,id); _specialization(body,id)
-		"promotion": _promotion(body,id)
-		"duo": _duo(body,id)
-		"memory": root.management_scene.memory_archive_ui.build_tab(body,id)
-		"records": _personal_records(body,id,roster)
-		"care": _care(body,id)
-	var primary_id: String={"training":"MonsterTrainingButton","traits":"TraitConfirmButton","promotion":"PromotionOption%d"%promotion_choice,"records":"MonsterNicknameSave"}.get(active_tab,"")
+	match current_tab:
+		"growth":
+			_training(body,id,roster,root._scaled_monster_stats(id))
+			_traits(body,id,roster)
+		"combat":
+			if active_tab == "promotion" or GameState.day >= 12:
+				_promotion(body,id)
+				_skills(body,id)
+				_specialization(body,id)
+			else:
+				_skills(body,id)
+				_specialization(body,id)
+				_promotion(body,id)
+		"family":
+			var bond_service = preload("res://scripts/systems/monsters/MonsterBond.gd")
+			kit_line(body,bond_service.text("personality") % bond_service.personality(id),"MonsterPersonality",MUTED)
+			_care(body,id)
+			_nickname(body,id,roster)
+			_personal_records(body,id,roster)
+		"bonds":
+			root.management_scene.memory_archive_ui.build_tab(body,id)
+			_duo(body,id)
+	var primary_id: String = ""
+	if current_tab == "growth":
+		primary_id = "TraitConfirmButton" if active_tab == "traits" or (has_pending_traits and trait_pending_id != "") else "MonsterTrainingButton"
+	elif current_tab == "combat":
+		primary_id = "PromotionOption%d" % promotion_choice
+	elif current_tab == "family":
+		primary_id = "MonsterNicknameSave"
 	ManagementKit.design_screen(root.ui_layer,primary_id)
 	_preserve_layout(pane)
 
@@ -229,7 +255,10 @@ func _care(parent: Control, id: String) -> void:
 		button.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 		button.disabled = used>=int(service.catalog.care.daily_limit) or root.result_trait_return or (root.records_companion_return and root.records_return_screen!=Constants.SCREEN_MANAGEMENT) or (action=="snack" and GameState.food<int(service.catalog.care.actions.snack.food))
 	var rank:=clampi(int(root.monster_roster[id].get("bond",0))/25,0,4)
-	var effects: Array[String]=[loc("전투 효과 없음","No battle effect","暂无战斗效果"),loc("전투 시작 시 보호막","Shield at battle start","开战时获得护盾"),loc("첫 공격 피해 경감","Guard the first hit","减少首次受击伤害"),loc("위기에서 한 번 버팀","Survive one fatal hit","危急时抵挡一次致命伤"),loc("위기에서 자신 회복","Heal self in danger","危急时自我恢复")]
+	var effects: Array[String]=[loc("전투 효과 없음","No battle effect","暂无战斗效果"),loc("전투 시작 시 보호막 8%","8% max HP shield at start","开战时获得8%生命护盾"),loc("첫 공격 피해 -25%","First hit -25% damage","首次受击伤害-25%"),loc("HP 35% 이하 치명타 1회 버팀","Survive 1 fatal hit <=35% HP","HP35%以下抵挡1次致命伤"),loc("위기 시 체력 12% 회복","Heal 12% HP in danger","危急时恢复12%生命")]
+	var buff_val = root.monster_roster[id].get("care_battle_buff",{})
+	if buff_val is Dictionary and not buff_val.is_empty():
+		kit_line(parent,service.text("care_snack_buff"),"CareSnackBuff",GOLD)
 	var now:=kit_line(parent,loc("지금 · %s","Now · %s","当前 · %s") % effects[rank],"BondEffectsHint",GOLD)
 	now.tooltip_text=service.text("effects_hint");now.mouse_filter=Control.MOUSE_FILTER_PASS
 	kit_line(parent,loc("다음 · 유대 %d에서 %s","Next · At %d bond: %s","下阶段 · 羁绊%d：%s") % [(rank+1)*25,effects[rank+1]] if rank<4 else loc("마지막 유대 단계입니다","Highest bond rank","已达最高羁绊阶段"),"BondNextEffect",MUTED)
@@ -283,7 +312,11 @@ func _traits(parent: Control, id: String, roster: Dictionary) -> void:
 			kit_line(option,service.text(entry,"name")+(" ✓" if taken else ""),"TraitName_"+str(entry.id))
 			kit_line(option,service.text(entry,"description"),"TraitDescription_"+str(entry.id),PAPER)
 			choice.disabled = not unlocked or taken or (replace and GameState.gold < int(service.catalog.respec_gold))
-	var confirm:=kit_button(action_footer,loc("선택 확정","Confirm trait","确认特性"),Rect2(),_confirm_trait.bind(id),"TraitConfirmButton","primary")
+	var footer_row: Control = action_footer.get_node_or_null("GrowthFooterActions")
+	var confirm_parent: Control = footer_row if footer_row != null else action_footer
+	var confirm:=kit_button(confirm_parent,loc("선택 확정","Confirm trait","确认特性"),Rect2(),_confirm_trait.bind(id),"TraitConfirmButton","primary")
+	confirm.custom_minimum_size.y = 112
+	confirm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	confirm.disabled=trait_pending_monster!=id or trait_pending_id==""
 
 func _preview_trait(id: String, trait_id: String) -> void:
@@ -449,11 +482,18 @@ func _training(parent: Control, id: String, roster: Dictionary, current: Diction
 		var result: Dictionary = last_training[id]
 		kit_line(parent,loc("이번 훈련 완료 · EXP +%d · Lv.%d → %d","Last training · EXP +%d · Lv.%d → %d","本次训练完成 · EXP +%d · %d级 → %d级") % [result.gain,result.before.level,result.after.level],"TrainingReceipt",GOLD)
 	kit_line(action_footer,loc("현재 장 훈련 상한 Lv.%d","Chapter training cap Lv.%d","当前章节训练上限 %d级") % root._training_level_cap(),"TrainingCap",MUTED)
-	var b := kit_button(action_footer,"",Rect2(),_train.bind(id),"MonsterTrainingButton","primary")
+	var footer_row := HBoxContainer.new()
+	footer_row.name = "GrowthFooterActions"
+	footer_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	footer_row.add_theme_constant_override("separation",16)
+	action_footer.add_child(footer_row)
+	var b := kit_button(footer_row,"",Rect2(),_train.bind(id),"MonsterTrainingButton","primary")
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.custom_minimum_size.y = 112
 	b.tooltip_text = loc("훈련하기","Train","训练")+(" · "+LanguageSettings.ui_text(reason) if reason != "" else "")
 	b.disabled = reason != ""
 	var button_words := kit_content(b,24)
+	fit_choice_card(b,button_words)
 	var caption := kit_line(button_words,loc("훈련하기","Train","训练"),"TrainingButtonCaption",MUTED if b.disabled else PAPER)
 	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	caption.add_theme_font_size_override("font_size",UISettings.scaled_font_size(30))
@@ -636,7 +676,7 @@ func _promotion(parent: Control, id: String) -> void:
 func _duo(parent: Control, id: String) -> void:
 	var b := kit_button(parent,loc("팀 합동기 편성","Edit team duo links","编组合击"),Rect2(),Callable(root,"_open_update3_duo_link_loadout"),"MonsterDuoEditButton")
 	b.disabled = not root._update3_duo_loadout_edit_available()
-	if b.disabled: kit_line(parent,loc("편성: 2회차 이후 · 기존 편성 확정 뒤 · 포스트게임 제외","Editing: cycle 2+ · After loadout confirmation · Outside postgame","编组：第二周目起 · 已确认编组 · 非通关后模式"),"DuoEditLock",MUTED)
+	if b.disabled: kit_line(parent,loc("편성: 1회차 DAY 8 이후 또는 합동기 1개 해금 시 · 포스트게임 제외","Editing: Cycle 1 DAY 8+ or 1+ unlocked duo · Outside postgame","编组：第1周目第8天起或解锁1个合击技 · 非通关后模式"),"DuoEditLock",MUTED)
 
 	var screen: Control = load("res://scenes/ui/screens/DuoLinkLoadoutScreen.gd").new()
 	screen.profile = root.update3_profile.duplicate(true)

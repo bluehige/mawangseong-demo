@@ -15,7 +15,9 @@ static var alpha_pixels: Dictionary = {}
 static func pixels(texture: Texture2D) -> Dictionary:
 	var key := texture.get_instance_id()
 	if not alpha_pixels.has(key):
-		var image := texture.get_image(); image.convert(Image.FORMAT_RGBA8)
+		var image := texture.get_image()
+		if image.get_format() != Image.FORMAT_RGBA8:
+			image.convert(Image.FORMAT_RGBA8)
 		alpha_pixels[key] = {"data":image.get_data(),"width":image.get_width(),"height":image.get_height()}
 	return alpha_pixels[key]
 

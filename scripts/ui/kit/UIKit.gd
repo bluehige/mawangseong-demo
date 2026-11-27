@@ -6,6 +6,7 @@ const Icons = preload("res://scripts/ui/kit/UIKitIcons.gd")
 const THEME_PATH := "res://assets/ui/kit/StyleB.tres"
 static var _base_theme: Theme
 static var _design_bold: Dictionary={}
+static var _scaled_arrow_cache: Dictionary={}
 
 static func design_pixels(role: String) -> int:
 	# The existing support path yields 22 (scaled_font_size(22) has a 26 floor).
@@ -143,9 +144,12 @@ static func scaled_theme(text_scale: float = 1.0, touch: bool = false) -> Theme:
 	var arrow: Texture2D = result.get_icon("arrow","OptionButton")
 	if arrow!=null:
 		var pixels := roundi(28*scale)
-		var bitmap := arrow.get_image()
-		bitmap.resize(pixels,pixels,Image.INTERPOLATE_LANCZOS)
-		result.set_icon("arrow","OptionButton",ImageTexture.create_from_image(bitmap))
+		var arrow_key := "%d:%d" % [arrow.get_instance_id(), pixels]
+		if not _scaled_arrow_cache.has(arrow_key):
+			var bitmap := arrow.get_image()
+			bitmap.resize(pixels,pixels,Image.INTERPOLATE_LANCZOS)
+			_scaled_arrow_cache[arrow_key] = ImageTexture.create_from_image(bitmap)
+		result.set_icon("arrow","OptionButton",_scaled_arrow_cache[arrow_key])
 	for type in result.get_type_list():
 		for item in result.get_font_size_list(type):
 			result.set_font_size(item, type, Tokens.font_size(base_theme().get_font_size(item, type), text_scale, touch))

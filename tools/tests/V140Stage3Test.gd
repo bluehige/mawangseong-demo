@@ -18,6 +18,7 @@ func run() -> void:
 	await check_bond_typography()
 	await check_save_compatibility()
 	expect(game.bond_care_state.is_empty(),"old saves have no fabricated care usage")
+	await check_v141_features()
 	await release()
 	bond_proof["checks"]=checks; bond_proof["failures"]=failures
 	write_json("res://tmp/v140_stage1/stage3_checks.json",bond_proof)
@@ -49,7 +50,15 @@ func check_bond_catalog() -> void:
 			for locale in ["ko","en","zh_CN"]:
 				LanguageSettings.set_locale(locale,false)
 				var cue:=Bond.care_cue(game,species,action)
-				expect(not cue.is_empty() and not str(cue.text).is_empty(),"reuse authored personality bark "+species+action+locale)
+				expect(not cue.is_empty() and not str(cue.text).is_empty(),"v141 reaction bark "+species+action+locale)
+	expect(Bond.reactions.size()==24,"v141 care reactions cover all 24 species")
+	for species in Bond.reactions:
+		for trg in ["care_pet","care_talk","care_snack","endure"]:
+			expect(Bond.reactions[species].has(trg),"v141 reaction trigger "+species+":"+trg)
+			for locale in ["ko","en","ja","zh_CN"]:
+				var txt := str(Bond.reactions[species][trg].get(locale,""))
+				var cap := 72 if locale=="en" else 34
+				expect(txt!="" and txt.length()<=cap,"v141 reaction length "+species+":"+trg+":"+locale)
 	LanguageSettings.set_locale("ko",false)
 
 func open_monster(id: String, tab: String = "care") -> void:
@@ -183,9 +192,16 @@ func check_care() -> void:
 	expect(not game._care_for_monster("slime","snack").ok and game.bond_care_state.is_empty(),"insufficient food spends no usage")
 	expect(not game._care_for_monster("slime","bad_action").ok,"unknown care rejected")
 	GameState.food=2
+	var base_stats: Dictionary=game._monster_combat_stats("slime")
 	var response: Dictionary=game._care_for_monster("slime","snack")
-	expect(response.ok and GameState.food==1 and response.source_id==Bond.care_cue(game,"slime","snack").id,"snack consumes one food with species-authored response")
-	expect(game._care_for_monster("goblin","pet").ok and not game._care_for_monster("imp","talk").ok,"two-per-day cap shared by whole roster")
+	expect(response.ok and response.gain==4 and response.buff_applied and GameState.food==1 and response.source_id==Bond.care_cue(game,"slime","snack").id,"snack grants +4 bond, +8% buff, and consumes 1 food")
+	var buffed_stats: Dictionary=game._monster_combat_stats("slime")
+	expect(buffed_stats.max_hp==roundi(float(base_stats.max_hp)*1.08) and buffed_stats.atk==roundi(float(base_stats.atk)*1.08),"snack buff increases combat max_hp and atk by 8%")
+	Bond.settle_records(game,false)
+	expect(game.monster_roster.slime.has("care_battle_buff"),"defeat retains snack battle buff for retry")
+	Bond.settle_records(game,true)
+	expect(not game.monster_roster.slime.has("care_battle_buff"),"victory clears snack battle buff")
+	expect(game._care_for_monster("goblin","pet").ok and game.monster_roster.goblin.bond==2 and not game._care_for_monster("imp","talk").ok,"two-per-day cap shared by whole roster with +2 pet")
 	game.current_screen="result"; GameState.day=5
 	expect(not game._care_for_monster("slime","talk").ok,"care unavailable on result")
 	game.current_screen="monster"; game.result_trait_return=true
@@ -198,12 +214,12 @@ func check_care() -> void:
 	for difficulty in ["normal","easy"]:
 		game.monster_roster.slime.bond=0; game.monster_roster.slime.personal_record={}; game.bond_care_state={}
 		GameState.difficulty=difficulty; game.current_screen="management"
-		for day in range(1,31):
+		for day in range(1,6):
 			GameState.day=day
 			for repeat in range(2): expect(game._care_for_monster("slime","talk").ok,"optional care daily "+difficulty+str(day))
-		var total: float=game.monster_roster.slime.bond+float(game.monster_roster.slime.personal_record.care_bond_fraction)
-		expect(is_equal_approx(total,15.0 if difficulty=="normal" else 18.75) and game.monster_roster.slime.bond_rank==0,"care alone cannot skip a rank in thirty days "+difficulty)
-		bond_proof["care_30_"+difficulty]=total
+		var expected_total := 20 if difficulty=="normal" else 30
+		expect(game.monster_roster.slime.bond==expected_total,"v141 integer care bond accumulates "+difficulty)
+		bond_proof["care_5_"+difficulty]=game.monster_roster.slime.bond
 	GameState.difficulty="normal"
 
 func bonded_actor(rank: int) -> Node:
@@ -219,8 +235,8 @@ func check_combat_effects() -> void:
 		var unit=bonded_actor(rank)
 		var hp: int=unit.hp
 		unit.receive_damage(100)
-		var expected_barrier: int=roundi(unit.max_hp*0.02) if rank>=1 else 0
-		var expected_first: int=5 if rank>=2 else 0
+		var expected_barrier: int=roundi(unit.max_hp*0.08) if rank>=1 else 0
+		var expected_first: int=25 if rank>=2 else 0
 		expect(unit.hp==hp-100+expected_barrier+expected_first,"actual bond barrier/first-hit math rank "+str(rank))
 		expect(int(game.battle_contribution_stats.slime.get("bond_barrier_absorbed",0))==expected_barrier,"measured shield absorption rank "+str(rank))
 		unit.receive_damage(10)
@@ -230,7 +246,7 @@ func check_combat_effects() -> void:
 			unit.receive_damage(1000)
 			expect(unit.hp==1 and not unit.down and unit.bond_combat.endure_used,"family endures fatal hit at low HP")
 			expect(game.battle_contribution_stats.slime.bond_endure==1,"endurance recorded once")
-			if rank==4: expect(game.battle_contribution_stats.slime.bond_rally_healing==roundi(unit.max_hp*0.03),"rank-four actual crisis heal measured")
+			if rank==4: expect(game.battle_contribution_stats.slime.bond_rally_healing==roundi(unit.max_hp*0.12),"rank-four actual crisis heal measured")
 			unit.receive_damage(1000)
 			expect(unit.down and game.battle_contribution_stats.slime.bond_endure==1,"second fatal hit downs normally without permanent loss")
 		game._clear_units()
@@ -354,7 +370,55 @@ func check_bond_typography() -> void:
 
 func strip_new_fields(value) -> void:
 	if value is Dictionary:
-		for key in ["nickname","personal_record","selected_traits","difficulty_lowered_history","battle_experience","growth_activity_ids","growth_report_state","trait_return_to_result","growth_report","bond_care_state","bond_effects"]: value.erase(key)
+		for key in ["nickname","personal_record","selected_traits","difficulty_lowered_history","battle_experience","growth_activity_ids","growth_report_state","trait_return_to_result","growth_report","bond_care_state","bond_effects","care_battle_buff"]: value.erase(key)
 		for child in value.values(): strip_new_fields(child)
 	elif value is Array:
 		for child in value: strip_new_fields(child)
+
+func check_v141_features() -> void:
+	game.campaign_save_enabled = false
+	quiet_new_game(); GameState.day = 8; GameState.food = 3; GameState.player_name = "Stage3"
+	GameState.onboarding_complete = true; game.tutorial_gate_enabled = false; game.tutorial_manager.active = false
+	game.campaign_cycle_index = 1
+	expect(Bond.endure_line("slime") != "" and Bond.endure_line("slime") != Bond.text("endure_line"),"species-specific endure line")
+	# 1) Cycle 1 duo loadout availability at DAY 8+ and auto-equip on first unlock.
+	expect(game._update3_duo_loadout_edit_available(),"cycle 1 duo loadout opens at day 8+")
+	var duo_unlock = game.DuoLinkServiceScript.complete_memory_event(game.update3_profile,"event_link_spore_jelly_shelter",DataRegistry.update3_duo_links)
+	expect(bool(duo_unlock.get("ok",false)),"cycle 1 duo link unlocked")
+	game.update3_profile = duo_unlock.profile
+	game._auto_equip_duo_link_if_room(str(duo_unlock.get("link_id","")))
+	expect(game.update3_active_run.get("equipped_duo_links",[]).has("link_spore_jelly_shelter"),"first duo auto-equipped cleanly")
+	game._set_screen("management",false); await settle()
+	use_paths("user://v141_duo_save/"); game.campaign_save_enabled = true
+	game._schedule_campaign_autosave("management")
+	expect(game._flush_campaign_autosave(),"cycle 1 equipped duo saves cleanly across v1..v6: "+game.campaign_save_error)
+	game.campaign_save_enabled = false
+	# 2) Unified 4-tab MonsterWorkspaceUI & legacy compatibility.
+	open_monster("slime","growth"); await settle()
+	var tabs := ["MonsterTab_growth","MonsterTab_combat","MonsterTab_family","MonsterTab_bonds"]
+	for tname in tabs:
+		expect(game.ui_layer.find_child(tname,true,false) != null,"4-tab button exists "+tname)
+	expect(game.ui_layer.find_children("MonsterTab_*","Button",true,false).size()==4,"only 4 tabs in 1 row")
+	open_monster("slime","traits"); await settle()
+	expect(game.ui_layer.find_child("TraitConfirmButton",true,false) != null,"legacy traits tab maps to growth")
+	# 3) Management map animated idle sprites + quick care buttons.
+	game._set_screen("management",false); await settle()
+	var view = game.ui_layer.find_child("ApprovedMapManagement",true,false)
+	expect(view != null,"management view active")
+	if view != null:
+		view.set_physics_process(false)
+		view.monster_ui.set_mode("place"); view.monster_ui.auto_place(); await settle()
+		var pudding_node = view.monster_ui.units.get("mon_core_pudding")
+		var anim_sprite = pudding_node.get_node_or_null("Sprite") if pudding_node != null else null
+		expect(anim_sprite is AnimatedSprite2D and anim_sprite.animation=="idle_down" and anim_sprite.is_playing(),"management sprite plays idle_down")
+		view.monster_ui.show_info("mon_core_pudding"); await settle()
+		var pet_btn: Button = view.monster_ui.detail.find_child("V141QuickCarePet",true,false)
+		var snack_btn: Button = view.monster_ui.detail.find_child("V141QuickCareSnack",true,false)
+		expect(pet_btn != null and snack_btn != null,"quick care buttons rendered on map card")
+		if pet_btn != null:
+			pet_btn.pressed.emit(); await settle()
+			expect(game.monster_roster.slime.bond==2 and GameState.food==3,"quick pet adds +2 bond cleanly")
+		if snack_btn != null:
+			snack_btn = view.monster_ui.detail.find_child("V141QuickCareSnack",true,false)
+			snack_btn.pressed.emit(); await settle()
+			expect(game.monster_roster.slime.bond==6 and GameState.food==2 and game.monster_roster.slime.has("care_battle_buff"),"quick snack adds +4 bond, +8% buff, and spends 1 food")

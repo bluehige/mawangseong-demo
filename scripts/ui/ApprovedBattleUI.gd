@@ -327,8 +327,11 @@ func layout_vitals() -> void:
 	if is_instance_valid(view.mini_clip): occupied.append(view.world.global_transform.affine_inverse()*view.mini_clip.get_global_rect())
 	var screen_bounds := Rect2(Vector2.ZERO,view.size)
 	var safe: Rect2 = view.world.global_transform.affine_inverse()*Rect2(Vector2(12,354)*view.ui_unit,Vector2(view.size.x-24*view.ui_unit,maxf(80,(bar.position.y-378)*view.ui_unit)))
-	for control in [battle_status,health_status,target_banner,command_notice]:
-		if control.is_visible_in_tree(): occupied.append(view.world.global_transform.affine_inverse()*control.get_global_rect())
+	var avoid: Array = [battle_status,health_status,target_banner,command_notice]
+	if battle.root.get("combat_story_feed")!=null: avoid.append(battle.root.combat_story_feed.panel)
+	if battle.root.get("v130r_story")!=null: avoid.append(battle.root.v130r_story.bark_panel)
+	for control in avoid:
+		if is_instance_valid(control) and control.is_visible_in_tree(): occupied.append(view.world.global_transform.affine_inverse()*control.get_global_rect())
 	var bodies: Array[Rect2] = []
 	for actor in units:
 		if actor.is_alive(): bodies.append(actor.visible_body_rect())

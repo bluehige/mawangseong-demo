@@ -4,6 +4,7 @@ const Model = preload("res://scripts/map_builder/ApprovedMonsterPlacement.gd")
 const Layout = preload("res://scripts/map_builder/ApprovedMapLayout.gd")
 const ActorArt = preload("res://scripts/ui/UIUXActorArt.gd")
 const Presentation = preload("res://scripts/map_builder/ApprovedActorPresentation.gd")
+const VisualProfiles = preload("res://scripts/units/UnitVisualProfiles.gd")
 const PORTRAITS := {"slime":"uiux3d/pudding_base","goblin":"uiux3d/gob_base","imp":"uiux3d/pynn_base","kobold_scout":"uiux3d/rolo_base","spore_healer":"uiux3d/mori_base","stone_sentinel":"uiux3d/dolkong_base","war_drummer":"uiux3d/dudum_base","moon_tracker":"uiux3d/moon_base","mimic_porter":"uiux3d/mimi_base","ghost_housemaid":"update3/portrait_ghost_housemaid_base","graveyard_hound":"update3/portrait_graveyard_hound_base","armored_beetle":"update3/portrait_armored_beetle_base","spider_tailor":"update4/portrait_spider_tailor_base","bat_courier":"update4/portrait_bat_courier_base"}
 var view: Control
 var members := {}
@@ -34,6 +35,7 @@ var tap_selected := ""
 var drop_preview: Node2D
 var nearest_target := {}
 var pointer_held := false
+var _active_care_bubble: Control
 const Spec = preload("res://scripts/systems/SpecializationEffects.gd")
 var info_height := 324.0
 var skills: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/skills.json"))
@@ -151,29 +153,74 @@ func update_food() -> void:
 
 func render_units() -> void:
 	assignments = Model.sanitize(view.placement,assignments,members)
-	unit_layer = Node2D.new(); unit_layer.name = "IndividualDefenders"; unit_layer.z_index = 20; view.world.add_child(unit_layer); units.clear()
+	unit_layer = Node2D.new(); unit_layer.name = "IndividualDefenders"; unit_layer.z_index = 0; view.world.add_child(unit_layer); units.clear()
 	for id in assignments:
 		var row: Dictionary = members[id]
-		var sprite := Sprite2D.new(); sprite.name = id
+		var species := str(row.species_id)
 		var c := Model.cell(view.placement,assignments[id])
 		var foot: Vector2 = view.project(Vector2(c)+Vector2(.5,.5))
 		var entrance_cell: Vector2i = view.placement.doors.entrance.front[0]
 		var direction: Vector2 = view.project(Vector2(entrance_cell)+Vector2(.5,.5))-foot
-		var path: String = row.stats.sprite_ne if direction.y<0 else row.stats.sprite
-		var sheet: Texture2D = view.texture(path)
-		var atlas := ActorArt.frame(sheet,0)
-		sprite.texture = atlas
-		var used := Presentation.visible_bounds(atlas)
-		var factor := Presentation.body_scale(used,row.species_id)
-		sprite.scale = Vector2.ONE*factor
-		sprite.centered = true
-		sprite.flip_h = direction.x>0 if direction.y>=0 else direction.x<0
-		var anchor := Vector2(used.get_center().x,used.end.y)-atlas.get_size()/2
-		if sprite.flip_h: anchor.x *= -1
-		sprite.offset = -anchor
-		sprite.position = foot
-		sprite.z_index = Presentation.depth(foot)
-		unit_layer.add_child(sprite); units[id] = sprite
+		var combat_stats: Dictionary = view.root._monster_combat_stats(species) if view.root.monster_roster.has(species) else row.stats
+		var active_sprite := str(combat_stats.get("sprite",row.stats.sprite))
+		var profile := VisualProfiles.for_unit(species,active_sprite)
+		if not profile.is_empty():
+			var dir_key := "NE" if direction.y<0 and profile.directions.has("NE") else "SE"
+			var dir_entry: Dictionary = profile.directions[dir_key]
+			var sheet: Texture2D = view.texture(str(dir_entry.sheet))
+			var frames: SpriteFrames = VisualProfiles.build_frames(sheet,dir_entry)
+			var holder := Node2D.new(); holder.name = id; holder.position = foot; holder.z_index = Presentation.depth(foot)
+			unit_layer.add_child(holder)
+			var sprite := AnimatedSprite2D.new(); sprite.name = "Sprite"; sprite.sprite_frames = frames
+			sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+			var idle_frames: Array = dir_entry.get("animations",{}).get("idle",{}).get("frames",[0])
+			var idle_key := str(idle_frames[0]) if not idle_frames.is_empty() else "0"
+			var geom: Dictionary = dir_entry.get("frame_geometry",{}).get(idle_key,{})
+			var bounds: Rect2
+			if geom.has("bounds"):
+				bounds = VisualProfiles.rect(geom.bounds)
+			else:
+				var p: Array = dir_entry.get("pivot",[0,0])
+				var bh := float(dir_entry.get("body_height",1))
+				var bw := float(dir_entry.get("body_width",bh))
+				bounds = Rect2(float(p[0])-bw/2.0,float(p[1])-bh,bw,bh)
+			var display_h: float = float(profile.get("display_height",Presentation.battle_height(species)))
+			var factor: float = display_h/maxf(1.0,bounds.size.y)
+			sprite.scale = Vector2.ONE*factor; sprite.centered = true
+			sprite.flip_h = direction.x<0 if dir_entry.get("native_facing_right",true) else direction.x>0
+			var frame_tex: Texture2D = frames.get_frame_texture("idle_down",0)
+			var pivot_arr: Array = geom.get("pivot",dir_entry.get("pivot",[]))
+			var declared_foot: Vector2 = Vector2(float(pivot_arr[0]),float(pivot_arr[1])) if pivot_arr.size()==2 else Vector2(bounds.get_center().x,bounds.end.y)
+			var anchor: Vector2 = (declared_foot-frame_tex.get_size()/2.0)*sprite.scale
+			if sprite.flip_h: anchor.x *= -1.0
+			sprite.position = -anchor
+			if profile.has("saturation"):
+				var sat := ShaderMaterial.new(); sat.shader = preload("res://scripts/units/profile_saturation.gdshader")
+				sat.set_shader_parameter("saturation",float(profile.saturation)); sprite.material = sat
+			holder.add_child(sprite)
+			sprite.play("idle_down")
+			var count := frames.get_frame_count("idle_down")
+			if count>1: sprite.frame = absi(id.hash())%count
+			if is_instance_valid(view.get("management_harmony")):
+				view.management_harmony.bind_preview(holder,sprite,species,float(profile.get("saturation",1.0)))
+			units[id] = holder
+		else:
+			var sprite := Sprite2D.new(); sprite.name = id
+			var path: String = row.stats.sprite_ne if direction.y<0 else row.stats.sprite
+			var sheet: Texture2D = view.texture(path)
+			var atlas := ActorArt.frame(sheet,0)
+			sprite.texture = atlas
+			var used := Presentation.visible_bounds(atlas)
+			var factor := Presentation.battle_body_scale(used,species)
+			sprite.scale = Vector2.ONE*factor
+			sprite.centered = true
+			sprite.flip_h = direction.x>0 if direction.y>=0 else direction.x<0
+			var anchor := Vector2(used.get_center().x,used.end.y)-atlas.get_size()/2
+			if sprite.flip_h: anchor.x *= -1
+			sprite.offset = -anchor
+			sprite.position = foot
+			sprite.z_index = Presentation.depth(foot)
+			unit_layer.add_child(sprite); units[id] = sprite
 	render_sites()
 
 func render_sites() -> void:
@@ -185,7 +232,7 @@ func render_sites() -> void:
 		for slot in range(view.placement.defense_points[b.id].size()):
 			var target := {"building":b.id,"slot":slot}
 			var empty := Model.occupant(assignments,target)==""
-			view.cell_highlight(view.sites_layer,Model.cell(view.placement,target),Color(.88,.8,.63,.85 if drag_started and empty else .25))
+			view.cell_highlight(view.sites_layer,Model.cell(view.placement,target),Color(.88,.8,.63,.78 if drag_started and empty else .22))
 		if drag_started and b.capacity>0:
 			var front: Vector2i = view.placement.doors[b.id].front[0]
 			var extra := 0
@@ -304,7 +351,7 @@ func clear_all() -> void:
 
 func unit_rect(id: String) -> Rect2:
 	var point: Vector2 = view.screen_cell(Vector2(Model.cell(view.placement,assignments[id]))+Vector2(.5,.5))/view.ui_unit
-	return Rect2(point-Vector2(42,90)*view.camera_scale/view.ui_unit,Vector2(84,90)*view.camera_scale/view.ui_unit)
+	return Rect2(point-Vector2(56,128)*view.camera_scale/view.ui_unit,Vector2(112,128)*view.camera_scale/view.ui_unit)
 
 func close_info() -> void:
 	selected = ""
@@ -340,8 +387,38 @@ func show_info(id: String) -> void:
 	for child in detail.get_children():
 		if child == panel or not child is Control: continue
 		bottom = maxf(bottom,child.position.y+maxf(child.size.y,child.get_combined_minimum_size().y))
-	var footer := bottom+82
-	info_height = clampf(footer+46,324,740)
+	if view.battle == null and view.root.monster_roster.has(row.species_id):
+		var bond_service = preload("res://scripts/systems/monsters/MonsterBond.gd")
+		var used: int = int(view.root.bond_care_state.get("used",0)) if int(view.root.bond_care_state.get("day",0))==GameState.day else 0
+		var limit: int = int(bond_service.catalog.care.daily_limit)
+		var dots := "● ".repeat(maxi(0,limit-used))+"○ ".repeat(mini(used,limit))
+		var roster_entry: Dictionary = view.root.monster_roster[row.species_id]
+		var buff_val = roster_entry.get("care_battle_buff",{})
+		var has_buff: bool = buff_val is Dictionary and not buff_val.is_empty()
+		var care_line: String = "%s %s · %s %d/100%s" % [
+			bond_service.text("care"),
+			dots.strip_edges(),
+			view.root.continuity.localized("유대","Bond","羁绊"),
+			int(roster_entry.get("bond",0)),
+			" · "+view.root.continuity.localized("특식 +8%","Snack +8%","特餐 +8%") if has_buff else ""
+		]
+		var care_status: Label = view.label_at(detail,care_line,Vector2(24,bottom+8),14,true)
+		care_status.name = "V141QuickCareStatus"; care_status.size = Vector2(352,22)
+		var pet_btn := Button.new(); detail.add_child(pet_btn)
+		pet_btn.name = "V141QuickCarePet"
+		pet_btn.position = Vector2(24,bottom+32); pet_btn.size = Vector2(164,34)
+		pet_btn.text = bond_service.text("pet")
+		pet_btn.disabled = used >= limit
+		pet_btn.pressed.connect(func(): _quick_care.call_deferred(id,"pet"))
+		var snack_btn := Button.new(); detail.add_child(snack_btn)
+		snack_btn.name = "V141QuickCareSnack"
+		snack_btn.position = Vector2(204,bottom+32); snack_btn.size = Vector2(164,34)
+		snack_btn.text = bond_service.text("snack")
+		snack_btn.disabled = used >= limit or GameState.food < int(bond_service.catalog.care.actions.snack.food)
+		snack_btn.pressed.connect(func(): _quick_care.call_deferred(id,"snack"))
+		bottom += 72
+	var footer := bottom+72
+	info_height = clampf(footer+42,324,724)
 	panel.size.y = info_height
 	var memory_button := Button.new(); detail.add_child(memory_button)
 	memory_button.name = "V130RBondMemoryButton"
@@ -417,3 +494,64 @@ func choose_specialization(id: String, spec_id: String) -> bool:
 	if not view.root._choose_early_specialization(species,spec_id,false): return false
 	persist(); show_info(id); view.update_battle_readiness()
 	return true
+
+func _quick_care(id: String, action: String) -> void:
+	if not members.has(id) or view.battle != null: return
+	var species: String = members[id].species_id
+	var result: Dictionary = view.root._care_for_monster(species,action)
+	if not bool(result.get("ok",false)): return
+	if view.placement.has("resources") and view.placement.resources is Dictionary:
+		view.placement.resources["food"] = GameState.food
+	view.update_wallet()
+	play_care_feedback(id,result)
+	show_info(id)
+
+func play_care_feedback(id: String, result: Dictionary) -> void:
+	var node: Node2D = units.get(id)
+	if is_instance_valid(node) and node.is_inside_tree():
+		var base_y: float = float(node.get_meta("care_base_y",node.position.y))
+		node.set_meta("care_base_y",base_y)
+		node.position.y = base_y
+		var bounce := node.create_tween()
+		bounce.tween_property(node,"position:y",base_y-14.0,0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		bounce.tween_property(node,"position:y",base_y,0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	if not is_instance_valid(view.chrome) or not view.chrome.is_inside_tree(): return
+	var anchor: Vector2 = unit_rect(id).get_center() if assignments.has(id) else (detail.position+Vector2(detail.size.x*0.5,40.0))
+	var bounds: Vector2 = view.size/view.ui_unit
+	var gain_text: String = "♥ +%d%s" % [int(result.get("gain",0))," · +8%" if bool(result.get("buff_applied",false)) else ""]
+	var gain_label: Label = view.label_at(view.chrome,gain_text,Vector2(clampf(anchor.x-60.0,12.0,bounds.x-150.0),clampf(anchor.y-52.0,24.0,bounds.y-80.0)),20,true)
+	gain_label.name = "V141CareGainFloat"
+	gain_label.modulate = Color("#ffd5a1")
+	gain_label.z_as_relative = false; gain_label.z_index = 4093
+	var ft := gain_label.create_tween()
+	ft.tween_property(gain_label,"position:y",gain_label.position.y-36.0,0.9)
+	ft.parallel().tween_property(gain_label,"modulate:a",0.0,0.9)
+	ft.tween_callback(func():
+		if is_instance_valid(gain_label): gain_label.queue_free())
+	var response := str(result.get("response",""))
+	if response == "": return
+	if is_instance_valid(_active_care_bubble): _active_care_bubble.queue_free()
+	var bubble := PanelContainer.new(); bubble.name = "V141CareBubble"
+	bubble.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bubble.z_as_relative = false; bubble.z_index = 4093
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.11,0.08,0.16,0.95)
+	style.border_color = Color(0.85,0.72,0.42,0.9)
+	style.set_border_width_all(1); style.set_corner_radius_all(8)
+	for side in [SIDE_LEFT,SIDE_RIGHT,SIDE_TOP,SIDE_BOTTOM]: style.set_content_margin(side,8)
+	bubble.add_theme_stylebox_override("panel",style)
+	var speech := Label.new(); speech.text = response
+	speech.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	speech.custom_minimum_size = Vector2(220,0)
+	speech.add_theme_font_override("font",view.BODY_FONT)
+	speech.add_theme_font_size_override("font_size",UISettings.scaled_font_size(15))
+	speech.add_theme_color_override("font_color",Color("#fff3d9"))
+	bubble.add_child(speech)
+	bubble.position = Vector2(clampf(anchor.x-120.0,12.0,bounds.x-260.0),clampf(anchor.y-112.0,24.0,bounds.y-120.0))
+	view.chrome.add_child(bubble)
+	_active_care_bubble = bubble
+	var bt := bubble.create_tween()
+	bt.tween_interval(3.0)
+	bt.tween_property(bubble,"modulate:a",0.0,0.25)
+	bt.tween_callback(func():
+		if is_instance_valid(bubble): bubble.queue_free())

@@ -77,6 +77,15 @@ var facility_preview: Control
 var facility_preview_text: Label
 var facility_synergy_chip: PanelContainer
 var facility_synergy_name: Label
+var management_harmony: Node
+static var _cached_mini_outline_texture: ImageTexture = null
+static var _cached_start_target_rects: Dictionary = {}
+static var _cached_interior_used_rects: Dictionary = {}
+
+func _interior_used_rect(asset: String) -> Rect2i:
+	if not _cached_interior_used_rects.has(asset):
+		_cached_interior_used_rects[asset] = texture(Layout.ART+asset).get_image().get_used_rect()
+	return _cached_interior_used_rects[asset]
 
 func setup(game: Node) -> void:
 	root = game; name = "ApprovedMapManagement"
@@ -137,7 +146,14 @@ func texture(path: String) -> Texture2D:
 	if not textures.has(path): textures[path] = load(path)
 	return textures[path]
 
+func clear_management_harmony() -> void:
+	if is_instance_valid(management_harmony):
+		management_harmony.set_enabled(false)
+		management_harmony.free()
+	management_harmony = null
+
 func render_map() -> void:
+	clear_management_harmony()
 	if placement.get("grade","") in ["D","C"]:
 		terrain_data = JSON.parse_string(FileAccess.get_file_as_string("res://data/maps/v130r_step10/terrain_"+str(placement.grade).to_lower()+".json"))
 		var extent := Placement.dimensions(placement)
@@ -154,10 +170,15 @@ func render_map() -> void:
 			var r: Rect2 = child.transform*child.get_rect()
 			MINIMAP_BOUNDS = r if first else MINIMAP_BOUNDS.merge(r); first = false
 		MINIMAP_BOUNDS = MINIMAP_BOUNDS.grow(45)
-	sites_layer = Node2D.new(); sites_layer.name = "ValidPlacementCells"; world.add_child(sites_layer)
-	preview_layer = Node2D.new(); preview_layer.name = "PlacementGhost"; world.add_child(preview_layer)
-	selection_layer = Node2D.new(); selection_layer.name = "SelectedBuildingOutline"; world.add_child(selection_layer)
+	sites_layer = Node2D.new(); sites_layer.name = "ValidPlacementCells"; sites_layer.z_index = 1; world.add_child(sites_layer)
+	preview_layer = Node2D.new(); preview_layer.name = "PlacementGhost"; preview_layer.z_index = 3600; world.add_child(preview_layer)
+	selection_layer = Node2D.new(); selection_layer.name = "SelectedBuildingOutline"; selection_layer.z_index = 2; world.add_child(selection_layer)
 	root.graph.layout["approved_map_step2"] = placement
+	if battle==null:
+		management_harmony = preload("res://scripts/combat/V131ColorHarmony.gd").new()
+		management_harmony.name = "ManagementColorHarmony"
+		world.add_child(management_harmony)
+		management_harmony.setup_management(self)
 	if is_instance_valid(monster_ui): monster_ui.render_units(); monster_ui.refresh_cards()
 	# Rebuilt cave sprites must cover the current camera after construction too.
 	if is_instance_valid(chrome): set_camera(camera_center,camera_scale)
@@ -171,7 +192,7 @@ func cell_highlight(parent: Node, cell: Vector2i, tint: Color) -> Sprite2D:
 	parent.add_child(sprite)
 	var outline := Line2D.new(); outline.name = "PlacementCellBorder"
 	outline.points = PackedVector2Array([Vector2(-64,0),Vector2(0,-32),Vector2(64,0),Vector2(0,32),Vector2(-64,0)])
-	outline.width = 5; outline.default_color = Color("e6cf9e") if tint.get_luminance()>.4 else Color("80745f")
+	outline.width = 2.5; outline.default_color = Color("e6cf9e") if tint.get_luminance()>.4 else Color("80745f")
 	outline.antialiased = true; sprite.add_child(outline)
 	return sprite
 
@@ -620,9 +641,11 @@ func build_minimap() -> void:
 	mini_outline = NinePatchRect.new()
 	# Scale the existing GPT frame before nine-slice assembly, so its painted
 	# brass rim remains within each 8px slice even at the smallest viewport box.
-	var frame := texture("res://assets/ui/uiux/obsidian_panel.png").get_image()
-	frame.resize(256,256,Image.INTERPOLATE_LANCZOS)
-	mini_outline.texture = ImageTexture.create_from_image(frame)
+	if _cached_mini_outline_texture == null:
+		var frame := texture("res://assets/ui/uiux/obsidian_panel.png").get_image()
+		frame.resize(256,256,Image.INTERPOLATE_LANCZOS)
+		_cached_mini_outline_texture = ImageTexture.create_from_image(frame)
+	mini_outline.texture = _cached_mini_outline_texture
 	mini_outline.draw_center = false
 	for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]: mini_outline.set_patch_margin(side,8)
 	mini_outline.modulate = Color(2.5,2.4,1.7); mini_outline.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -633,7 +656,7 @@ func rebuild_minimap() -> void:
 	if not is_instance_valid(mini_viewport): return
 	for child in mini_viewport.get_children(): child.free()
 	var miniature := world.duplicate() as Node2D
-	for layer in ["ValidPlacementCells","PlacementGhost","SelectedBuildingOutline"]:
+	for layer in ["ValidPlacementCells","PlacementGhost","SelectedBuildingOutline","ManagementColorHarmony"]:
 		var child := miniature.get_node_or_null(layer)
 		if child!=null: child.free()
 	var ratio := Vector2(mini_viewport.size)/MINIMAP_BOUNDS.size
@@ -688,7 +711,9 @@ func start_targets() -> Array[Rect2]:
 	var result: Array[Rect2] = []
 	for asset in ["interiors/throne.png","interiors/entrance.png"]:
 		var sprite: Sprite2D = world.get_node(asset.replace("/","_").trim_suffix(".png"))
-		var used := sprite.texture.get_image().get_used_rect()
+		if not _cached_start_target_rects.has(asset):
+			_cached_start_target_rects[asset] = sprite.texture.get_image().get_used_rect()
+		var used: Rect2i = _cached_start_target_rects[asset]
 		result.append(Rect2(sprite.position+Vector2(used.position),Vector2(used.size)))
 	return result
 
@@ -1019,7 +1044,7 @@ func building_screen_rect(b: Dictionary) -> Rect2:
 	var details: Dictionary = state.assets[asset]
 	var anchor := project(Vector2(.25,9)) if b.kind=="entrance" else project(Vector2(r.position.x,r.end.y))
 	var pivot := Vector2(details.pivot[0],details.pivot[1])
-	var used := texture(Layout.ART+asset).get_image().get_used_rect()
+	var used := _interior_used_rect(asset)
 	bounds = bounds.merge(Rect2((world.position+(anchor-pivot+Vector2(used.position))*camera_scale)/ui_unit,Vector2(used.size)*camera_scale/ui_unit))
 	return bounds.grow(8)
 
@@ -1031,7 +1056,7 @@ func facility_screen_rect() -> Rect2:
 	var details: Dictionary = state.assets[asset]
 	var anchor := project(Vector2(.25,9)) if b.kind=="entrance" else project(Vector2(r.position.x,r.end.y))
 	var pivot := Vector2(details.pivot[0],details.pivot[1])
-	var used := texture(Layout.ART+asset).get_image().get_used_rect()
+	var used := _interior_used_rect(asset)
 	return Rect2((world.position+(anchor-pivot+Vector2(used.position))*camera_scale)/ui_unit,Vector2(used.size)*camera_scale/ui_unit)
 
 func context_center() -> Vector2:
@@ -1367,6 +1392,7 @@ func start_battle() -> bool:
 	root._ensure_story_battle_scope()
 	root._apply_campaign_combat_entry(GameState.day)
 	monster_ui.set_mode("battle"); monster_ui.unit_layer.hide()
+	clear_management_harmony()
 	if bool(ProjectSettings.get_setting("debug/start_flow14",false)) and int(placement.day)<=3:
 		root._onboarding_set_stage(root._onboarding_battle_stage_for_day(int(placement.day)))
 	battle = load("res://scripts/game/ApprovedBattleController.gd").new()

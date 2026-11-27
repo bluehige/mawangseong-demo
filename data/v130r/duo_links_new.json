@@ -14,10 +14,10 @@
       "수비"
     ],
     "unlock_condition": {
-      "bond_each": 45,
+      "bond_each": 35,
       "personal_memory_each": 1,
-      "deployed_together_days": 3,
-      "role_combo_count": 5,
+      "deployed_together_days": 2,
+      "role_combo_count": 3,
       "event_id": "event_planned_web_bridge"
     },
     "gauge_sources": [
@@ -75,10 +75,10 @@
       "수비"
     ],
     "unlock_condition": {
-      "bond_each": 45,
+      "bond_each": 35,
       "personal_memory_each": 1,
-      "deployed_together_days": 3,
-      "role_combo_count": 5,
+      "deployed_together_days": 2,
+      "role_combo_count": 3,
       "event_id": "event_planned_slippery_flame"
     },
     "gauge_sources": [
@@ -136,10 +136,10 @@
       "수비"
     ],
     "unlock_condition": {
-      "bond_each": 45,
+      "bond_each": 35,
       "personal_memory_each": 1,
-      "deployed_together_days": 3,
-      "role_combo_count": 5,
+      "deployed_together_days": 2,
+      "role_combo_count": 3,
       "event_id": "event_planned_toll_vault"
     },
     "gauge_sources": [
@@ -196,10 +196,10 @@
       "수비"
     ],
     "unlock_condition": {
-      "bond_each": 45,
+      "bond_each": 35,
       "personal_memory_each": 1,
-      "deployed_together_days": 3,
-      "role_combo_count": 5,
+      "deployed_together_days": 2,
+      "role_combo_count": 3,
       "event_id": "event_planned_marked_ambush"
     },
     "gauge_sources": [
@@ -256,10 +256,10 @@
       "수비"
     ],
     "unlock_condition": {
-      "bond_each": 45,
+      "bond_each": 35,
       "personal_memory_each": 1,
-      "deployed_together_days": 3,
-      "role_combo_count": 5,
+      "deployed_together_days": 2,
+      "role_combo_count": 3,
       "event_id": "event_planned_plate_exchange"
     },
     "gauge_sources": [
@@ -316,10 +316,10 @@
       "수비"
     ],
     "unlock_condition": {
-      "bond_each": 45,
+      "bond_each": 35,
       "personal_memory_each": 1,
-      "deployed_together_days": 3,
-      "role_combo_count": 5,
+      "deployed_together_days": 2,
+      "role_combo_count": 3,
       "event_id": "event_planned_candle_ember"
     },
     "gauge_sources": [
@@ -376,10 +376,10 @@
       "수비"
     ],
     "unlock_condition": {
-      "bond_each": 45,
+      "bond_each": 35,
       "personal_memory_each": 1,
-      "deployed_together_days": 3,
-      "role_combo_count": 5,
+      "deployed_together_days": 2,
+      "role_combo_count": 3,
       "event_id": "event_planned_underground_march"
     },
     "gauge_sources": [
@@ -438,10 +438,10 @@
       "수비"
     ],
     "unlock_condition": {
-      "bond_each": 45,
+      "bond_each": 35,
       "personal_memory_each": 1,
-      "deployed_together_days": 3,
-      "role_combo_count": 5,
+      "deployed_together_days": 2,
+      "role_combo_count": 3,
       "event_id": "event_planned_false_map"
     },
     "gauge_sources": [
@@ -498,10 +498,10 @@
       "수비"
     ],
     "unlock_condition": {
-      "bond_each": 45,
+      "bond_each": 35,
       "personal_memory_each": 1,
-      "deployed_together_days": 3,
-      "role_combo_count": 5,
+      "deployed_together_days": 2,
+      "role_combo_count": 3,
       "event_id": "event_planned_false_treasure"
     },
     "gauge_sources": [
@@ -558,10 +558,10 @@
       "수비"
     ],
     "unlock_condition": {
-      "bond_each": 45,
+      "bond_each": 35,
       "personal_memory_each": 1,
-      "deployed_together_days": 3,
-      "role_combo_count": 5,
+      "deployed_together_days": 2,
+      "role_combo_count": 3,
       "event_id": "event_planned_sewn_bond"
     },
     "gauge_sources": [

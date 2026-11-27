@@ -57,15 +57,16 @@ static func populate(view: Control, s: Dictionary) -> void:
 	# Every site is empty until an individual roster member occupies it.
 	for id in s.defense_points:
 		for c in s.defense_points[id]:
-			var highlight: Sprite2D = view.cell_highlight(view.world,c,Color(.9,.65,.15,.35))
+			var highlight: Sprite2D = view.cell_highlight(view.world,c,Color(.9,.65,.15,.18))
 			highlight.set_meta("defense_site",id)
 	for i in range(objects.size()): objects[i]["insertion"] = i
 	objects.sort_custom(func(a,b): return a.depth<b.depth or (a.depth==b.depth and a.insertion<b.insertion))
 	for r in objects:
 		var sprite := piece(view,r.asset,r.anchor)
 		sprite.flip_h = bool(r.get("flip_h",false))
-		# Keep management's existing overlays; battle activates this shared depth.
-		sprite.set_meta("map_depth",Presentation.depth(Vector2(0,r.depth)))
+		var depth_slot := Presentation.depth(Vector2(0,r.depth))
+		sprite.z_index = depth_slot
+		sprite.set_meta("map_depth",depth_slot)
 		sprite.set_meta("map_asset",r.asset)
 	piece(view,"bridge/entrance_bridge.png",view.project(Vector2(-1.7,9)))
 

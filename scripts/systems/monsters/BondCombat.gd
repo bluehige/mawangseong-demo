@@ -35,7 +35,22 @@ func record(unit: Node, key: String, amount: int) -> void:
 	if amount<=0: return
 	var root = unit._game_root()
 	if root!=null: root._record_monster_contribution(unit.unit_id,key,amount)
+	if is_instance_valid(badge): badge.show()
 	label_text(Bond.text(key)+" "+str(amount))
+
+func _play_endure_visual(unit: Node) -> void:
+	if not is_instance_valid(unit) or not unit.is_inside_tree(): return
+	var sprite = unit.get("sprite")
+	if sprite != null and is_instance_valid(sprite):
+		sprite.modulate = Color(1.4, 1.25, 0.7)
+		var st := unit.create_tween()
+		st.tween_property(sprite, "modulate", Color.WHITE, 0.45)
+	if is_instance_valid(badge):
+		badge.add_theme_color_override("font_color", Color("#ffe98a"))
+		badge.pivot_offset = badge.size * 0.5
+		badge.scale = Vector2(1.25, 1.25)
+		var bt := badge.create_tween()
+		bt.tween_property(badge, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 func incoming(unit: Node, amount: int) -> int:
 	if amount<=0 or effects.is_empty(): return amount
@@ -48,6 +63,8 @@ func incoming(unit: Node, amount: int) -> int:
 	var blocked := mini(barrier,remaining)
 	barrier -= blocked; remaining -= blocked
 	record(unit,"bond_barrier_absorbed",blocked)
+	if barrier <= 0 and is_instance_valid(badge) and badge.text.begins_with(Bond.text("bond_barrier_absorbed")):
+		badge.hide()
 	if float(unit.hp)/maxi(1,unit.max_hp)<=float(effects.get("low_hp_threshold",0)):
 		if not rally_used and float(effects.get("rally_heal_ratio",0))>0:
 			rally_used = true
@@ -58,8 +75,9 @@ func incoming(unit: Node, amount: int) -> int:
 			endure_used = true
 			remaining = maxi(0,unit.hp-1)
 			record(unit,"bond_endure",1)
+			_play_endure_visual(unit)
 			var root = unit._game_root()
 			if root!=null:
-				root._log(root._monster_companion_name(unit.unit_id)+": "+Bond.text("endure_line"))
+				root._log(root._monster_companion_name(unit.unit_id)+": "+Bond.endure_line(unit.unit_id))
 				root.v130r_story.bark(root,unit,"hp_below_30")
 	return remaining

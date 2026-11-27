@@ -174,6 +174,8 @@ func confirm_name() -> void:
 func enter_day1() -> void:
 	GameState.day = 1
 	root._onboarding_set_stage("LV03_DAY01_MANAGEMENT_TUTORIAL")
+	if fresh and not intro_complete and root._story_begin_trigger("management_entered",{},"management","start_guide",false,1):
+		return
 	root._set_screen("management",false)
 	management_intro.call_deferred()
 

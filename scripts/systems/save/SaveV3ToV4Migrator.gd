@@ -139,8 +139,14 @@ static func validate_v4(envelope: Dictionary, instance_templates: Dictionary, me
 				return front_only_error
 		elif str(active_run.get("front_id", "")) != LEGACY_FRONT_ID or str(heart.get("heart_id", "")) != "":
 			return "진행 중 v3 변환 회차는 레거시 레온 전선이며 심장이 없어야 합니다."
-		if (not front_selected and bool(heart.get("chamber_spawned", false))) or not active_run.get("equipped_duo_links", []).is_empty():
-			return "3차 비활성 회차에 심장방 또는 합동기를 넣을 수 없습니다."
+		if not front_selected and bool(heart.get("chamber_spawned", false)):
+			return "3차 비활성 회차에 심장방을 넣을 수 없습니다."
+		if selection_pending and not active_run.get("equipped_duo_links", []).is_empty():
+			return "새 회차 선택 대기 상태에는 합동기를 미리 넣을 수 없습니다."
+		if not front_selected:
+			var duo_error := _validate_equipped_duo_links(profile, active_run, update3_catalogs)
+			if duo_error != "":
+				return duo_error
 	else:
 		if selection_pending:
 			return "3차 활성 회차는 선택 대기 상태일 수 없습니다."
@@ -277,19 +283,8 @@ static func _validate_profile_progress(profile: Dictionary) -> String:
 	return ""
 
 
-static func _validate_enabled_run(profile: Dictionary, active_run: Dictionary, catalogs: Dictionary) -> String:
-	var front_id := str(active_run.get("front_id", ""))
-	var heart_id := str(active_run.get("heart", {}).get("heart_id", ""))
-	var fronts: Dictionary = catalogs.get("fronts", {}) if catalogs.get("fronts") is Dictionary else {}
-	var hearts: Dictionary = catalogs.get("castle_hearts", {}) if catalogs.get("castle_hearts") is Dictionary else {}
+static func _validate_equipped_duo_links(profile: Dictionary, active_run: Dictionary, catalogs: Dictionary) -> String:
 	var links: Dictionary = catalogs.get("duo_links", {}) if catalogs.get("duo_links") is Dictionary else {}
-	if front_id == "" or not fronts.has(front_id) or not profile.get("fronts", {}).get("unlocked", []).has(front_id):
-		return "잠겼거나 존재하지 않는 전선입니다: %s" % front_id
-	if heart_id == "" or not hearts.has(heart_id) or not profile.get("hearts", {}).get("unlocked", []).has(heart_id):
-		return "잠겼거나 존재하지 않는 심장입니다: %s" % heart_id
-	var stage_id := str(active_run.get("legacy_payload", {}).get("world", {}).get("castle_art_stage", "stage_01_cave"))
-	if stage_id in ["stage_02_castle", "stage_03_keep", "stage_04_citadel"] and not bool(active_run.get("heart", {}).get("chamber_spawned", false)):
-		return "Stage 02 이상 3차 회차에는 heart_chamber 배치가 필요합니다."
 	var used_members: Dictionary = {}
 	for link_id_value in active_run.get("equipped_duo_links", []):
 		var link_id := str(link_id_value)
@@ -302,6 +297,24 @@ static func _validate_enabled_run(profile: Dictionary, active_run: Dictionary, c
 			if used_members.has(member):
 				return "동일 monster instance가 두 합동기에 중복됩니다: %s" % member
 			used_members[member] = true
+	return ""
+
+
+static func _validate_enabled_run(profile: Dictionary, active_run: Dictionary, catalogs: Dictionary) -> String:
+	var front_id := str(active_run.get("front_id", ""))
+	var heart_id := str(active_run.get("heart", {}).get("heart_id", ""))
+	var fronts: Dictionary = catalogs.get("fronts", {}) if catalogs.get("fronts") is Dictionary else {}
+	var hearts: Dictionary = catalogs.get("castle_hearts", {}) if catalogs.get("castle_hearts") is Dictionary else {}
+	if front_id == "" or not fronts.has(front_id) or not profile.get("fronts", {}).get("unlocked", []).has(front_id):
+		return "잠겼거나 존재하지 않는 전선입니다: %s" % front_id
+	if heart_id == "" or not hearts.has(heart_id) or not profile.get("hearts", {}).get("unlocked", []).has(heart_id):
+		return "잠겼거나 존재하지 않는 심장입니다: %s" % heart_id
+	var stage_id := str(active_run.get("legacy_payload", {}).get("world", {}).get("castle_art_stage", "stage_01_cave"))
+	if stage_id in ["stage_02_castle", "stage_03_keep", "stage_04_citadel"] and not bool(active_run.get("heart", {}).get("chamber_spawned", false)):
+		return "Stage 02 이상 3차 회차에는 heart_chamber 배치가 필요합니다."
+	var duo_error := _validate_equipped_duo_links(profile, active_run, catalogs)
+	if duo_error != "":
+		return duo_error
 	var expected_rival := str(fronts.get(front_id, {}).get("final_rival_id", ""))
 	if expected_rival != "" and str(active_run.get("rival_finale", {}).get("rival_id", "")) != expected_rival:
 		return "DAY 30 라이벌과 front_id가 일치하지 않습니다."

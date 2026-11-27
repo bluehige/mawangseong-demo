@@ -1,0 +1,626 @@
+{
+  "slime": {
+    "care_pet": {
+      "ko": "말랑하게 손에 감겨서 떨어지기 싫어요!",
+      "en": "Squishing gently around your hand—I never want to let go!",
+      "ja": "もちっと手に寄り添って離れたくないです！",
+      "zh_CN": "软乎乎地贴着你的手，好舍不得松开！"
+    },
+    "care_talk": {
+      "ko": "마왕님 목소리 들으면 걱정이 싹 사라져요.",
+      "en": "Hearing your voice melts every worry right away.",
+      "ja": "魔王様の声を聞くと不安がすっと溶けます。",
+      "zh_CN": "听到魔王大人的声音，烦恼一下子全散了。"
+    },
+    "care_snack": {
+      "ko": "달콤해! 오늘 방어는 저한테 맡겨 주세요!",
+      "en": "So sweet! Leave today's frontline defense to me!",
+      "ja": "甘くておいしい！今日の守りは任せてください！",
+      "zh_CN": "好甜呀！今天的防线就放心交给我吧！"
+    },
+    "endure": {
+      "ko": "아직 안 녹아! 다들 내 뒤로 숨어!",
+      "en": "Not melting yet! Everyone get behind me!",
+      "ja": "まだ溶けないよ！みんな僕の後ろへ！",
+      "zh_CN": "我才不会散架！大家快躲到我身后！"
+    }
+  },
+  "goblin": {
+    "care_pet": {
+      "ko": "히히, 머리 쓰다듬을 줄은 몰랐는데 기분 좋네요!",
+      "en": "Hehe, didn't expect headpats, but I'll take 'em!",
+      "ja": "へへっ、頭なでられるのって悪くないですね！",
+      "zh_CN": "嘿嘿，没想到还会摸头，感觉还真不赖！"
+    },
+    "care_talk": {
+      "ko": "수입 계산은 끝났어요. 오늘은 더 크게 남길게요!",
+      "en": "Ran the numbers already—today's haul will be bigger!",
+      "ja": "勘定はバッチリです。今日はもっと稼ぎますよ！",
+      "zh_CN": "账早就盘算好了，今天一定大赚一笔！"
+    },
+    "care_snack": {
+      "ko": "공짜 특식이라니 남는 장사! 힘 두 배로 쓸게요!",
+      "en": "A free feast? Pure profit! Time to go twice as hard!",
+      "ja": "タダのごちそうとは儲けもの！二倍働きます！",
+      "zh_CN": "白拿的特餐血赚不亏！力气得加倍使才行！"
+    },
+    "endure": {
+      "ko": "본전도 못 뽑았는데 쓰러질 수야 없지!",
+      "en": "No way I'm dropping before I break even!",
+      "ja": "元も取ってないのに倒れてたまるか！",
+      "zh_CN": "本钱还没捞回来呢，怎么能倒在这儿！"
+    }
+  },
+  "imp": {
+    "care_pet": {
+      "ko": "흐흥, 딱히 좋아서 꼬리 흔드는 거 아니거든요!",
+      "en": "Hmph! My tail isn't wagging because I like it or anything!",
+      "ja": "ふ、ふん、べつに嬉しくて尻尾振ってるんじゃないし！",
+      "zh_CN": "哼，我才不是因为开心才晃尾巴的呢！"
+    },
+    "care_talk": {
+      "ko": "제 화력이 제일 믿음직하죠? 더 닦아 둘게요.",
+      "en": "My flames are the sharpest here, right? I'll stoke 'em more.",
+      "ja": "ボクの炎が一番頼りになるでしょ？もっと磨いとくね。",
+      "zh_CN": "我的火力最靠谱对吧？我这就再去擦亮些。"
+    },
+    "care_snack": {
+      "ko": "마왕님이 챙겨 준 특식이면 불꽃도 펄펄 끓죠!",
+      "en": "A treat straight from you makes my flames roar hotter!",
+      "ja": "魔王様特製なら炎だって倍は燃え上がるってば！",
+      "zh_CN": "魔王大人赏的点心，吃下去火焰都旺了三分！"
+    },
+    "endure": {
+      "ko": "이 정도로 물러서면 자존심이 허락 안 해!",
+      "en": "My pride won't let me go down over a scratch like that!",
+      "ja": "この程度で引いたらプライドが許さないんだから！",
+      "zh_CN": "这点伤就想让我退下？我的骄傲可不答应！"
+    }
+  },
+  "kobold_scout": {
+    "care_pet": {
+      "ko": "귀가 쫑긋 서네요. 주변 경계도 이상 없습니다.",
+      "en": "My ears perked right up. Perimeter looks all clear.",
+      "ja": "耳がピンと立ちますね。周囲の警戒も異常なしです。",
+      "zh_CN": "耳朵一下子竖起来了，周边警戒一切正常。"
+    },
+    "care_talk": {
+      "ko": "지름길과 적 발자국까지 전부 기록해 두었어요.",
+      "en": "Logged every shortcut and enemy footprint in advance.",
+      "ja": "近道も敵の足跡もすべて記録済みです。",
+      "zh_CN": "捷径和敌人的脚印，我都提前记在本子上了。"
+    },
+    "care_snack": {
+      "ko": "휴대 식량으로 딱이네요. 정찰 속도 올리겠습니다!",
+      "en": "Ideal trail rations. Boosting scouting pace right away!",
+      "ja": "携帯食にぴったりですね。偵察速度を上げます！",
+      "zh_CN": "正适合当行军口粮。我这就把侦察速度提上去！"
+    },
+    "endure": {
+      "ko": "퇴로 확보는 내 몫이야! 아직 못 쓰러져!",
+      "en": "Securing the escape route is my job—I'm staying up!",
+      "ja": "退路確保は僕の役目だ！まだ倒れられない！",
+      "zh_CN": "确保退路是我的职责！我还不能倒下！"
+    }
+  },
+  "spore_healer": {
+    "care_pet": {
+      "ko": "포자가 놀라지 않게 살살 쓰다듬어 주셔서 고마워요.",
+      "en": "Thank you for patting gently so my spores stay calm.",
+      "ja": "胞子が驚かないよう優しく撫でてくれてありがとう。",
+      "zh_CN": "谢谢您轻手轻脚地摸我，孢子都没有受惊呢。"
+    },
+    "care_talk": {
+      "ko": "다들 긁힌 데 없나 틈틈이 약초를 챙겨 두고 있어요.",
+      "en": "Keeping herbs handy in case anyone gets a scrape.",
+      "ja": "みんなが怪我をしないよう薬草を分けておきました。",
+      "zh_CN": "我一直备着草药，免得大家擦伤了没处敷。"
+    },
+    "care_snack": {
+      "ko": "따뜻한 간식 덕분에 치유 포자까지 튼튼해졌어요.",
+      "en": "This warm treat made my healing spores bloom stronger.",
+      "ja": "温かいおやつで癒やしの胞子まで元気になりました。",
+      "zh_CN": "吃了暖呼呼的点心，治愈孢子都更有精神啦。"
+    },
+    "endure": {
+      "ko": "치유사가 먼저 쓰러질 순 없으니까요...!",
+      "en": "The healer can't be the first one to fall...!",
+      "ja": "癒やし手が先に倒れるわけにはいきませんから…！",
+      "zh_CN": "治疗者怎么能先倒下呢……！"
+    }
+  },
+  "stone_sentinel": {
+    "care_pet": {
+      "ko": "...차가운 돌인데, 손이 따뜻하군.",
+      "en": "...Only cold stone here, yet your hand feels warm.",
+      "ja": "…冷たい石のはずだが、お前の手は温かいな。",
+      "zh_CN": "……明明是冰冷的石身，你的手却很暖。"
+    },
+    "care_talk": {
+      "ko": "문은 내가 지킨다. 안심하고 쉬어도 된다.",
+      "en": "I hold the gate. Rest easy behind me.",
+      "ja": "門は私が守る。安心して休むといい。",
+      "zh_CN": "门由我来守。尽管安心歇着。"
+    },
+    "care_snack": {
+      "ko": "정성이 돌 틈까지 스미는군. 더 단단해지겠다.",
+      "en": "Your care seeps into the stone. I stand firmer.",
+      "ja": "その思いが石の芯まで染みる。さらに堅くなろう。",
+      "zh_CN": "这份心意渗进了石缝里。我会守得更稳。"
+    },
+    "endure": {
+      "ko": "성문이 무너지기 전엔 한 걸음도 안 물러선다!",
+      "en": "Not one step back until the castle gate itself falls!",
+      "ja": "城門が砕けるまで一歩も退かぬ！",
+      "zh_CN": "只要城门还在，我绝不退后半步！"
+    }
+  },
+  "war_drummer": {
+    "care_pet": {
+      "ko": "둥둥! 기분이 좋아서 심장도 박자를 맞추네요!",
+      "en": "Boom-boom! Happy heartbeats keeping right in rhythm!",
+      "ja": "ドンドン！嬉しくて心臓までリズムを刻みます！",
+      "zh_CN": "咚咚！一开心连心跳都踩上拍子啦！"
+    },
+    "care_talk": {
+      "ko": "오늘 출진 곡은 어때요? 사기가 쭉 오를 거예요!",
+      "en": "How's today's war beat? Watch everyone's morale soar!",
+      "ja": "今日の行進曲はどうです？士気がぐんと上がりますよ！",
+      "zh_CN": "今天这首出阵曲怎么样？士气肯定一路飙高！"
+    },
+    "care_snack": {
+      "ko": "배부르니 팔힘이 짱짱해졌어요! 세게 울려 볼게요!",
+      "en": "Full belly, strong arms! Time to thunder louder!",
+      "ja": "お腹いっぱいで腕が鳴ります！力いっぱい叩きますよ！",
+      "zh_CN": "吃饱了胳膊特别有劲！这就敲出更响的鼓点！"
+    },
+    "endure": {
+      "ko": "고막이 찢어져도 진격 박자는 안 멈춰!",
+      "en": "Even cracked drums won't stop this battle rhythm!",
+      "ja": "太鼓が裂けても進軍の拍子は止めないぞ！",
+      "zh_CN": "就算鼓面破了，进军的鼓点也绝不停下！"
+    }
+  },
+  "moon_tracker": {
+    "care_pet": {
+      "ko": "밤바람 속에서 이렇게 쉴 틈이 있으니 좋군요.",
+      "en": "A quiet pause under the night breeze feels welcome.",
+      "ja": "夜風の中でこうして息を抜けるのは悪くないですね。",
+      "zh_CN": "能在夜风里这样歇上一会儿，感觉真不错。"
+    },
+    "care_talk": {
+      "ko": "달빛 아래 빈틈은 다 보입니다. 걱정 마세요.",
+      "en": "Under moonlight every weak spot shows. Leave it to me.",
+      "ja": "月明かりの下では隙はすべて見えます。ご安心を。",
+      "zh_CN": "月光底下敌人的破绽一览无余，请放心。"
+    },
+    "care_snack": {
+      "ko": "따뜻한 간식이네요. 눈빛이 한결 또렷해집니다.",
+      "en": "Warm rations indeed. My sight grows sharper already.",
+      "ja": "温かい差し入れですね。目がいっそう冴えてきます。",
+      "zh_CN": "点心真暖心。眼神一下子清明了不少。"
+    },
+    "endure": {
+      "ko": "표적에서 눈 떼지 마... 아직 안 끝났어.",
+      "en": "Never lose the mark... this hunt isn't over.",
+      "ja": "標的から目を離すな…まだ終わっていない。",
+      "zh_CN": "别把视线从猎物身上移开……还没结束。"
+    }
+  },
+  "mimic_porter": {
+    "care_pet": {
+      "ko": "어머, 뚜껑 광까지 내 주시니 쑥스럽잖아요!",
+      "en": "Oh my, polishing my lid too? You're making me blush!",
+      "ja": "あら、蓋まで磨いてくれて恥ずかしいじゃないですか！",
+      "zh_CN": "哎呀，连箱盖都帮我擦亮，怪不好意思的！"
+    },
+    "care_talk": {
+      "ko": "금고도 식구들도 제가 꽉 끌어안고 지킬게요.",
+      "en": "Vault gold and family alike—I'll guard them all tight.",
+      "ja": "金庫も仲間もこの私がしっかり抱えて守りますよ。",
+      "zh_CN": "金库也好同伴也好，我都紧紧护在怀里！"
+    },
+    "care_snack": {
+      "ko": "꿀꺽! 금화보다 달콤하네요. 더 단단히 잠글게요!",
+      "en": "Gulp! Sweeter than gold coins! Latching tighter today!",
+      "ja": "ごっくん！金貨より甘いですね。しっかり守ります！",
+      "zh_CN": "咕咚！比金币还香甜呢。今天锁得更牢实！"
+    },
+    "endure": {
+      "ko": "내 보물들이랑 식구는 못 뺏어가!",
+      "en": "You're not taking my treasures or my family!",
+      "ja": "あたしの宝物も家族も渡さないんだから！",
+      "zh_CN": "我的宝贝和家人们，一个都别想抢走！"
+    }
+  },
+  "ghost_housemaid": {
+    "care_pet": {
+      "ko": "어머, 차가운 손인데도 다정히 잡아 주시네요.",
+      "en": "Oh my, holding even these chilly hands so kindly.",
+      "ja": "まあ、冷たい手なのに優しく触れてくださるのですね。",
+      "zh_CN": "哎呀，明明我的手这样冰凉，您还温柔地握着呢。"
+    },
+    "care_talk": {
+      "ko": "복도 먼지는 다 닦았습니다. 손님맞이도 끝났지요.",
+      "en": "Halls dusted spotless. Ready to welcome any intruders.",
+      "ja": "廊下の埃は残らず掃きました。お出迎えも万全です。",
+      "zh_CN": "走廊灰尘都擦干净了，迎接客人的准备也妥当了。"
+    },
+    "care_snack": {
+      "ko": "귀한 대접 감사합니다. 성 안 구석구석 보살필게요.",
+      "en": "Thank you kindly. I'll tend every corner of the castle.",
+      "ja": "お心遣い感謝します。お城の隅々まで整えますね。",
+      "zh_CN": "多谢您的款待，城里的里里外外我都会打理好的。"
+    },
+    "endure": {
+      "ko": "아직 청소가 덜 끝난 손님이 남았답니다!",
+      "en": "I still have rude guests left to sweep out!",
+      "ja": "まだお掃除の済んでいないお客様がおりますのよ！",
+      "zh_CN": "还有没来得及清扫出门的客人呢！"
+    }
+  },
+  "graveyard_hound": {
+    "care_pet": {
+      "ko": "컹컹! 턱 밑을 긁어 주니 꼬리가 프로펠러예요!",
+      "en": "Woof! Chin scratches got my tail spinning fast!",
+      "ja": "ワンッ！顎の下を撫でられて尻尾が止まりません！",
+      "zh_CN": "汪汪！挠下巴挠得尾巴转成小风扇啦！"
+    },
+    "care_talk": {
+      "ko": "코끝으로 냄새는 다 잡았어요. 신호만 주세요!",
+      "en": "Caught their scent already. Just give the signal!",
+      "ja": "鼻で匂いは追えています。いつでも合図をどうぞ！",
+      "zh_CN": "味道早被我闻出来了，您随时下令就行！"
+    },
+    "care_snack": {
+      "ko": "와작와작! 뼈다귀보다 훨씬 맛있어요!",
+      "en": "Crunch-munch! Way tastier than an old bone!",
+      "ja": "バリバリ！骨っこよりずっと美味しいです！",
+      "zh_CN": "咔嚓咔嚓！比骨头香多了！"
+    },
+    "endure": {
+      "ko": "주인님 앞길은 내가 물고 뜯어서 지킨다!",
+      "en": "I'll bite and claw to keep your path clear!",
+      "ja": "ご主人の前途は噛みついてでも守り抜く！",
+      "zh_CN": "主人面前的路，我拼着牙碎也要咬着守住！"
+    }
+  },
+  "armored_beetle": {
+    "care_pet": {
+      "ko": "딱딱한 등껍질도 닦아 주시니 윤이 반짝나네요.",
+      "en": "Buffing this thick shell makes it shine like new.",
+      "ja": "硬い甲羅まで拭いてくれてツヤが出ました。",
+      "zh_CN": "连硬壳都帮我擦了擦，亮堂了不少。"
+    },
+    "care_talk": {
+      "ko": "성벽 균열이랑 장갑 못까지 꼼꼼히 조여 놨습니다.",
+      "en": "Checked wall cracks and tightened every armor rivet.",
+      "ja": "城壁のひびも装甲の鋲も抜かりなく締めました。",
+      "zh_CN": "城墙裂缝和盔甲铆钉，我都仔细拧紧了。"
+    },
+    "care_snack": {
+      "ko": "든든하게 먹었으니 망치질에도 탄력이 붙겠습니다.",
+      "en": "Well fed and ready—my hammer swings twice as steady.",
+      "ja": "しっかり食べました。槌の振りにも力が入ります。",
+      "zh_CN": "吃得饱饱的，抡起锤子也更有准头了。"
+    },
+    "endure": {
+      "ko": "껍질에 금 좀 간 걸론 꿈쩍도 안 해!",
+      "en": "A few cracks in the shell won't budge me an inch!",
+      "ja": "甲羅にヒビが入ったくらいじゃビクともしないぞ！",
+      "zh_CN": "外壳裂了道缝而已，动都别想动摇我！"
+    }
+  },
+  "spider_tailor": {
+    "care_pet": {
+      "ko": "고운 손이 상할라, 거미줄에 긁히지 않게 조심하세요.",
+      "en": "Mind your gentle hands around these silk threads.",
+      "ja": "綺麗なお手が荒れますわ、糸にお気をつけください。",
+      "zh_CN": "您手皮肤嫩，小心别让丝线勒着了。"
+    },
+    "care_talk": {
+      "ko": "다들 옷매무새는 제가 다듬었어요. 참 곱더군요.",
+      "en": "Mended everyone's cloaks already. They look lovely.",
+      "ja": "みんなの衣装は直しておきました。よくお似合いですよ。",
+      "zh_CN": "大伙儿的衣摆我都缝好了，穿起来挺精神的。"
+    },
+    "care_snack": {
+      "ko": "달달한 차 한 모금 같네요. 바느질 속도가 배가 돼요.",
+      "en": "Like warm sweet tea—my stitching flies twice as fast.",
+      "ja": "甘いお茶のようですわ。針運びが倍になります。",
+      "zh_CN": "像是喝了口甜茶，穿针引线都快了一倍。"
+    },
+    "endure": {
+      "ko": "식구들 옷을 마저 깁기 전엔 실이 끊어질 수 없어요.",
+      "en": "These threads won't snap while family still needs mending!",
+      "ja": "家族の服を縫い終えるまで糸は切れませんわ。",
+      "zh_CN": "给家人们缝补完之前，我的丝线绝不能断。"
+    }
+  },
+  "bat_courier": {
+    "care_pet": {
+      "ko": "꺄르륵! 날개 접고 있으니까 간지럽잖아요!",
+      "en": "Ehehe! Tickles right between my folded wings!",
+      "ja": "きゃはっ！羽を畳んでるところくすぐったいですよ！",
+      "zh_CN": "嘻嘻！翅膀合着的时候挠我好痒呀！"
+    },
+    "care_talk": {
+      "ko": "전선 소식 열 건이나 물어왔는데 먼저 들으실래요?",
+      "en": "Brought ten fresh front rumors—want the juicy one first?",
+      "ja": "前線の噂を十件仕入れました！どれから聞きます？",
+      "zh_CN": "刚衔来十条前线八卦，您先听哪一条？"
+    },
+    "care_snack": {
+      "ko": "한입 베어 무니까 야간 비행 엔진 풀가동이에요!",
+      "en": "One bite and my night-flight wings hit top speed!",
+      "ja": "一口で夜飛のエンジン全開です！びゅーん！",
+      "zh_CN": "咬下一口，夜航翅膀立刻马力全开！"
+    },
+    "endure": {
+      "ko": "전령이 도중에 추락하면 배달 사고라고요!",
+      "en": "No crashing mid-route—this courier always delivers!",
+      "ja": "伝令が途中で落ちたら配達事故じゃないですか！",
+      "zh_CN": "信使半路摔下来那可就是派送事故了！"
+    }
+  },
+  "river_frog": {
+    "care_pet": {
+      "ko": "개굴... 젖은 등인데도 신경 안 쓰시네. 꽤 괜찮군.",
+      "en": "Ribbit... don't mind my damp back? Not bad at all.",
+      "ja": "ケロ…濡れた背中なのに気にしないのか。悪くない。",
+      "zh_CN": "呱……背还湿漉漉的也不嫌弃，挺不错嘛。"
+    },
+    "care_talk": {
+      "ko": "서둘러 봐야 헛발질이지. 내 자리는 내가 버텨.",
+      "en": "Rushing only makes you slip. I hold my ground steady.",
+      "ja": "急ぐと足を取られるぞ。ここは俺が踏ん張る。",
+      "zh_CN": "毛毛躁躁才容易打滑。我这摊阵地我稳着呢。"
+    },
+    "care_snack": {
+      "ko": "개굴, 목도 축이고 배도 차니 혀 뻗기 딱 좋구먼.",
+      "en": "Ribbit—throat quenched, belly full. Ready to snap.",
+      "ja": "ケロ、喉も腹も潤った。舌のキレが良さそうだ。",
+      "zh_CN": "呱，嗓子润了肚子也暖了，甩舌头正好使。"
+    },
+    "endure": {
+      "ko": "개굴... 두 발 붙인 자리는 쉽게 안 내줘!",
+      "en": "Ribbit... never giving up the lily pad I stand on!",
+      "ja": "ケロ…踏みしめた場所は簡単には譲らんぞ！",
+      "zh_CN": "呱……我双脚站稳的地方，没那么容易让出来！"
+    }
+  },
+  "glue_snail": {
+    "care_pet": {
+      "ko": "흐응... 천천히 손길을 느끼니 마음까지 편안해요.",
+      "en": "Mmm... feeling your slow pat makes me feel right at home.",
+      "ja": "ふぅ…ゆっくり撫でられると心までほぐれます。",
+      "zh_CN": "唔……慢慢被摸着的感觉，心里真踏实。"
+    },
+    "care_talk": {
+      "ko": "발걸음은 느려도 끝까지 멈추지 않고 버텨 낼게요.",
+      "en": "Slow steps, maybe, but I'll never stop holding on.",
+      "ja": "歩みは遅くても最後まで止まらず耐え抜きます。",
+      "zh_CN": "步子虽慢，可不到最后我绝不会停下来。"
+    },
+    "care_snack": {
+      "ko": "끈적한 점액도 한층 찰져졌어요. 꼼짝 못 할 거예요!",
+      "en": "My slime got extra sticky—enemies won't budge a step!",
+      "ja": "粘液もいっそうネバネバです。誰も動けませんよ！",
+      "zh_CN": "黏液变得更有韧劲啦，保证叫他们挪不动腿！"
+    },
+    "endure": {
+      "ko": "껍데기 안으로 살짝만 버티면... 아직 갈 수 있어!",
+      "en": "Just brace inside the shell... I can still keep going!",
+      "ja": "殻の中で少し耐えれば…まだ踏ん張れます！",
+      "zh_CN": "缩进壳里硬扛一下……我还能继续撑！"
+    }
+  },
+  "bridge_troll": {
+    "care_pet": {
+      "ko": "어이쿠, 내 무릎 높이에서 닿으려고 발돋움하네. 고마워.",
+      "en": "Whoa, reaching up on tiptoes just to pat me—thanks.",
+      "ja": "おっと、俺に届くよう背伸びしてくれてありがとな。",
+      "zh_CN": "哎哟，为了够着我还特意垫了垫脚，谢谢啊。"
+    },
+    "care_talk": {
+      "ko": "다들 안 다치게 내가 앞에서 다 받아 낼게.",
+      "en": "I'll take the hits up front so the small ones stay safe.",
+      "ja": "みんなが怪我しないよう俺が前で全部受け止めるさ。",
+      "zh_CN": "大伙儿别受伤，前面砸过来的都让我兜着。"
+    },
+    "care_snack": {
+      "ko": "큼직해서 좋네! 다리 밑까지 힘줄이 불끈거려!",
+      "en": "Nice and hearty! Feel the strength down to my knees!",
+      "ja": "デカくてうまい！膝の裏まで力が湧いてくるぜ！",
+      "zh_CN": "够大份真过瘾！全身从头到脚都冒劲儿了！"
+    },
+    "endure": {
+      "ko": "꼬마들 뒤에 두고 이 덩치가 쓰러질 순 없지!",
+      "en": "A big guy like me won't drop with family behind him!",
+      "ja": "チビたちを後ろに置いて俺が倒れるわけにはいかねえ！",
+      "zh_CN": "身后全是小家伙，我这么大块头怎能先倒！"
+    }
+  },
+  "under_bed_shadow": {
+    "care_pet": {
+      "ko": "으, 어둠인데도 무서워하지 않고 만져 줬어...",
+      "en": "Ah... you reached out into the dark without flinching...",
+      "ja": "あ、暗闇なのに怖がらずに触れてくれた…",
+      "zh_CN": "啊……明明是一团黑影，您也没有害怕还摸了我……"
+    },
+    "care_talk": {
+      "ko": "목소리 작아서 잘 들릴지 모르지만... 늘 지켜보고 있어요.",
+      "en": "My voice is quiet, yet I'm always watching out for you.",
+      "ja": "声は小さいけれど…いつも見守っています。",
+      "zh_CN": "我说话声音小……不过一直都在悄悄守着大家。"
+    },
+    "care_snack": {
+      "ko": "어두운 구석까지 챙겨 주시니... 그림자가 커져요.",
+      "en": "Remembering even dark corners makes my shadow grow.",
+      "ja": "暗い隅まで気にかけてくれて…影が大きくなります。",
+      "zh_CN": "连暗处的角落您都记挂着……影子都变厚实了。"
+    },
+    "endure": {
+      "ko": "빛에 흩어지기 싫어... 모두 곁에 있을래!",
+      "en": "Don't fade in the light... I'll stay by everyone's side!",
+      "ja": "光に消されたくない…みんなのそばにいるんだ！",
+      "zh_CN": "不要被光吹散……我还想留在大家身边！"
+    }
+  },
+  "hollow_armor": {
+    "care_pet": {
+      "ko": "철컥! 투구를 쓰다듬어 주시니 기사 서임식 같군요!",
+      "en": "Clank! Patting my helm feels like a royal knighting!",
+      "ja": "ガシャン！兜を撫でられると叙勲式のようですな！",
+      "zh_CN": "哐当！您轻拍头盔时，真像骑士授勋一样荣耀！"
+    },
+    "care_talk": {
+      "ko": "전설의 용사처럼 늠름하게 대열을 이끌겠습니다!",
+      "en": "I shall lead the line with legendary knightly valor!",
+      "ja": "伝説の勇者のごとく堂々と陣を率いましょうぞ！",
+      "zh_CN": "我定如传说勇者一般昂首挺胸率领战阵！"
+    },
+    "care_snack": {
+      "ko": "비어 있는 갑옷이지만 기분만큼은 배부른 기사입니다!",
+      "en": "Hollow inside, yet my knightly spirit feasts full!",
+      "ja": "中身は空でも心は満腹の騎士であります！",
+      "zh_CN": "虽说盔甲里空空的，可我这骑士之心已经饱足！"
+    },
+    "endure": {
+      "ko": "진정한 기사는 갑옷이 찌그러져도 무릎 꿇지 않는다!",
+      "en": "A true knight never kneels, no matter how dented!",
+      "ja": "真の騎士は鎧が凹もうとも膝はつかぬのだ！",
+      "zh_CN": "真正的骑士就算铁甲变形也绝不跪倒！"
+    }
+  },
+  "candle_wisp": {
+    "care_pet": {
+      "ko": "앗, 뜨겁진 않으세요? 살살 만져 줘서 안 꺼졌어요!",
+      "en": "Careful, not too hot? Your gentle touch kept my flame lit!",
+      "ja": "あっ、熱くないですか？そっとなでてくれて安心です！",
+      "zh_CN": "呀，烫不烫手呀？您轻轻碰着火苗反而更稳了！"
+    },
+    "care_talk": {
+      "ko": "심지가 짧아질까 봐 걱정했는데 같이 있으니 든든해요!",
+      "en": "I worried my wick would burn low, yet with you I'm brave!",
+      "ja": "芯が短くなるのが怖かったけど一緒なら心強いです！",
+      "zh_CN": "我还怕烛芯烧太快呢，有您在身边就踏实多了！"
+    },
+    "care_snack": {
+      "ko": "기름진 특식이네요! 불빛이 환하게 두 배 밝아져요!",
+      "en": "Rich fuel! My little flame burns twice as bright now!",
+      "ja": "いい油分です！炎がぱっと二倍も明るくなります！",
+      "zh_CN": "好滋润的点心！火光一下子亮堂了两倍！"
+    },
+    "endure": {
+      "ko": "바람 좀 불었다고 이 불씨가 꺼질 줄 알고!",
+      "en": "Think one gust can snuff out this spark? Not today!",
+      "ja": "風ごときでこの火種が消えてたまるものですか！",
+      "zh_CN": "以为吹这点风就能熄灭这簇火苗吗？休想！"
+    }
+  },
+  "mole_digger": {
+    "care_pet": {
+      "ko": "안전모 벗고 땀 닦아 주시니 현장 사기 백 점입니다!",
+      "en": "Helmet wipe from the boss—crew morale hits a hundred!",
+      "ja": "ヘルメットを拭いてくれるとは現場の士気百点満点です！",
+      "zh_CN": "头儿亲自帮擦安全帽，工地士气直接满分！"
+    },
+    "care_talk": {
+      "ko": "함정 지반은 이상 무! 무너질 틈 없이 다져 뒀어요.",
+      "en": "Trap foundations solid! Packed down with zero cracks.",
+      "ja": "罠の地盤は異常なし！びっしり固めておきました。",
+      "zh_CN": "陷阱地基一切正常！全夯得严严实实不留缝。"
+    },
+    "care_snack": {
+      "ko": "새참 최고죠! 굴착 속도 두 배 올리고 복귀하겠습니다!",
+      "en": "Best site break snack! Doubling dig speed right away!",
+      "ja": "おやつの差し入れ最高！掘削速度を倍に上げます！",
+      "zh_CN": "工地加餐最顶用了！吃完掘进速度翻倍！"
+    },
+    "endure": {
+      "ko": "안전 제일! 내 구역 붕괴는 절대 불허야!",
+      "en": "Safety first! No cave-in allowed on my watch!",
+      "ja": "安全第一！俺の現場で崩落は絶対許さんぞ！",
+      "zh_CN": "安全第一！我负责的工区绝对不许塌方！"
+    }
+  },
+  "crumpled_map": {
+    "care_pet": {
+      "ko": "구겨진 모서리 펴 주시니까 새 지도처럼 쌩쌩하네요!",
+      "en": "Smoothing my creases out makes me feel brand new!",
+      "ja": "折れ目を伸ばしてもらえて新品同然の気分です！",
+      "zh_CN": "把皱巴巴的边角抚平，简直像新图纸一样精神！"
+    },
+    "care_talk": {
+      "ko": "이번 길은 진짜예요! 이쪽만 따라오면 지름길이라니까요!",
+      "en": "Trust me this time—this direction is 100% the shortcut!",
+      "ja": "今度こそ本当です！こっちが間違いなく近道ですって！",
+      "zh_CN": "这次绝对靠谱！听我的准没错，这边才是近道！"
+    },
+    "care_snack": {
+      "ko": "잉크가 반짝반짝 살아나네요! 새 경로도 표시할게요!",
+      "en": "My ink is glowing bright! Plotting bold new routes now!",
+      "ja": "インクがツヤツヤ蘇ります！新ルートも描き込みますね！",
+      "zh_CN": "墨迹一下子鲜亮起来啦！我这就再标条新路线！"
+    },
+    "endure": {
+      "ko": "아직 절반도 안 찢어졌어! 출구는 바로 저쪽이야!",
+      "en": "Not even half torn yet! The exit is right over there!",
+      "ja": "まだ半分も破れていないぞ！出口はあっちだ！",
+      "zh_CN": "还没撕破一半呢！出口一定就在那边！"
+    }
+  },
+  "rat_union": {
+    "care_pet": {
+      "ko": "셋이 나란히 머리 대니까 손이 바쁘시죠? 찍찍!",
+      "en": "Three heads lined up—keeping your hand busy? Squeak!",
+      "ja": "三匹並んで撫でられて大忙しですね！チュー！",
+      "zh_CN": "三只凑一块儿让您摸，忙不过来吧？吱吱！"
+    },
+    "care_talk": {
+      "ko": "노조 만장일치 통과! 오늘 야근 수당도 없이 열심히 뜁니다!",
+      "en": "Union unanimous vote: zero overtime pay needed today!",
+      "ja": "組合満場一致で可決！今日は残業代なしで働きます！",
+      "zh_CN": "工会全票通过！今天不要加班费照样拼命干！"
+    },
+    "care_snack": {
+      "ko": "셋이 사이좋게 딱 삼등분! 협동력 최고치 찍었습니다!",
+      "en": "Split cleanly in three! Union synergy at peak capacity!",
+      "ja": "三匹で仲良く三等分！団結力は最高潮です！",
+      "zh_CN": "三个平分正正好！团队默契瞬间拉满！"
+    },
+    "endure": {
+      "ko": "하나가 흔들려도 셋이 모이면 절대 안 무너져!",
+      "en": "Even if one wobbles, all three together never fall!",
+      "ja": "一匹が揺らいでも三匹揃えば絶対に倒れないぞ！",
+      "zh_CN": "就算有一只晃了神，三只凑在一起也绝不倒下！"
+    }
+  },
+  "curse_doll": {
+    "care_pet": {
+      "ko": "바늘 자국 조심해요... 그래도 만져 주면 따뜻해...",
+      "en": "Mind my loose stitches... your gentle pat still feels warm...",
+      "ja": "針の跡に気をつけて…でも触れてもらうと温かい…",
+      "zh_CN": "小心别扎着手……可被您摸着还是觉得好暖……"
+    },
+    "care_talk": {
+      "ko": "무서운 저주 같아도, 사실은 식구 지키는 부적이야...",
+      "en": "Looks like a dark curse, really a charm guarding family...",
+      "ja": "怖い呪いに見えても、ほんとは家族を守るお守りなの…",
+      "zh_CN": "看着像可怕的诅咒，其实我是保护家人的护身符……"
+    },
+    "care_snack": {
+      "ko": "고마워... 내 몫 대신 적에게 저주를 듬뿍 돌려줄게...",
+      "en": "Thank you... I'll send all my extra curses at the foes...",
+      "ja": "ありがとう…お礼に敵へ呪いをたっぷり贈るね…",
+      "zh_CN": "谢谢……我会连本带利把诅咒加倍送给敌人的……"
+    },
+    "endure": {
+      "ko": "실밥이 풀려도 식구를 지킬 틈엔 바늘이 남아 있어...",
+      "en": "Even unsewn, one needle remains to guard my family...",
+      "ja": "糸がほつれても家族を守る針は残っているよ…",
+      "zh_CN": "就算线头散开，保护家人的针脚也还留着呢……"
+    }
+  }
+}

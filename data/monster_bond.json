@@ -170,10 +170,16 @@
       "zh_CN": "今日照料 %d/%d · 全体同伴合计"
     },
     "care_hint": {
-      "ko": "작은 시간이 쌓여 유대가 됩니다. 간식은 식량 1 소모.",
-      "en": "Small moments build bond. Snacks cost 1 food.",
-      "ja": "小さな時間が絆に。おやつは食料1個。",
-      "zh_CN": "点滴相处会化作羁绊。喂点心消耗1份口粮。"
+      "ko": "작은 시간이 쌓여 유대가 됩니다. 쓰다듬기·대화 +2, 간식(식량 1) +4 및 다음 전투 체력·공격 +8%.",
+      "en": "Small moments build bond. Pet/Talk +2, Snack (1 food) +4 & +8% HP/ATK next battle.",
+      "ja": "小さな時間が絆に。なでる・話す +2、おやつ(食料1) +4＆次の戦闘HP・攻撃+8%。",
+      "zh_CN": "点滴相处化作羁绊。抚摸/交谈 +2，点心(口粮1) +4并获下场战斗生命与攻击+8%。"
+    },
+    "care_snack_buff": {
+      "ko": "특식 효과 · 다음 방어전 최대 체력·공격 +8%",
+      "en": "Snack boost · Next battle Max HP & ATK +8%",
+      "ja": "特製おやつ · 次の防衛戦で最大HP・攻撃+8%",
+      "zh_CN": "特制点心 · 下场防御战最大生命与攻击+8%"
     },
     "pet": {
       "ko": "쓰다듬기",
@@ -224,10 +230,10 @@
       "zh_CN": "怎能丢下家人倒在这里。"
     },
     "effects_hint": {
-      "ko": "유대 효과 · 신뢰: 보호막 2% / 동료: 첫 피격 -5% / 식구: HP 30% 이하 치명타 1회 버팀 / 운명 공동체: 위기 회복 3%",
-      "en": "Bond · Trust: 2% shield / Companions: 1st hit -5% / Family: survive 1 fatal hit <=30% HP / Destiny: 3% heal",
-      "ja": "絆効果 · 信頼: 開始時2%の盾 / 仲間: 初撃5%軽減 / 家族: HP30%以下で致命傷を1回耐える / 運命共同体: 危機に3%回復を1回",
-      "zh_CN": "羁绊效果 · 信赖:2%护盾 / 同伴:首击-5% / 家人:HP30%以下免死1次 / 命运共同体:危急恢复3%"
+      "ko": "유대 효과 · 신뢰: 보호막 8% / 동료: 첫 피격 -25% / 식구: HP 35% 이하 치명타 1회 버팀 / 운명 공동체: 위기 회복 12%",
+      "en": "Bond · Trust: 8% shield / Companions: 1st hit -25% / Family: survive 1 fatal hit <=35% HP / Destiny: 12% heal",
+      "ja": "絆効果 · 信頼: 開始時8%の盾 / 仲間: 初撃25%軽減 / 家族: HP35%以下で致命傷を1回耐える / 運命共同体: 危機に12%回復を1回",
+      "zh_CN": "羁绊效果 · 信赖:8%护盾 / 同伴:首击-25% / 家人:HP35%以下免死1次 / 命运共同体:危急恢复12%"
     },
     "care_progress": {
       "ko": "돌보기 유대 누적 %.2f / 1",
@@ -236,10 +242,10 @@
       "zh_CN": "照料羁绊累计 %.2f / 1"
     },
     "care_gain": {
-      "ko": "이번 돌보기 유대 +%.2f",
-      "en": "Bond gained +%.2f",
-      "ja": "今回のお世話の絆 +%.2f",
-      "zh_CN": "本次照料羁绊 +%.2f"
+      "ko": "이번 돌보기 유대 +%d",
+      "en": "Bond gained +%d",
+      "ja": "今回のお世話の絆 +%d",
+      "zh_CN": "本次照料羁绊 +%d"
     }
   },
   "personalities": {
@@ -392,42 +398,46 @@
     "daily_limit": 2,
     "actions": {
       "pet": {
-        "bond": 0.25,
+        "bond": 2,
         "food": 0,
-        "trigger": "victory"
+        "trigger": "care_pet"
       },
       "snack": {
-        "bond": 0.25,
+        "bond": 4,
         "food": 1,
-        "trigger": "hungry"
+        "trigger": "care_snack",
+        "battle_buff": {
+          "max_hp_mult": 1.08,
+          "atk_mult": 1.08
+        }
       },
       "talk": {
-        "bond": 0.25,
+        "bond": 2,
         "food": 0,
-        "trigger": "deployed"
+        "trigger": "care_talk"
       }
     }
   },
   "effects": {
     "1": {
-      "barrier_ratio": 0.02
+      "barrier_ratio": 0.08
     },
     "2": {
-      "barrier_ratio": 0.02,
-      "first_hit_reduction": 0.05
+      "barrier_ratio": 0.08,
+      "first_hit_reduction": 0.25
     },
     "3": {
-      "barrier_ratio": 0.02,
-      "first_hit_reduction": 0.05,
-      "low_hp_threshold": 0.3,
+      "barrier_ratio": 0.08,
+      "first_hit_reduction": 0.25,
+      "low_hp_threshold": 0.35,
       "endure": true
     },
     "4": {
-      "barrier_ratio": 0.02,
-      "first_hit_reduction": 0.05,
-      "low_hp_threshold": 0.3,
+      "barrier_ratio": 0.08,
+      "first_hit_reduction": 0.25,
+      "low_hp_threshold": 0.35,
       "endure": true,
-      "rally_heal_ratio": 0.03
+      "rally_heal_ratio": 0.12
     }
   }
 }

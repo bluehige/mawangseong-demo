@@ -155,7 +155,7 @@ func inspect(id: String, target: Node=null, shot: bool=false) -> void:
 func density(target: Node, screen: String) -> void:
 	# These checks inspect actual slots and authored words, rather than reducing
 	# font size or accepting a clipped caption because its node fits the panel.
-	if screen.begins_with("care_") or screen.begins_with("traits_") or screen.begins_with("promotion_choice_"):
+	if screen.begins_with("traits_") or screen.begins_with("promotion_choice_"):
 		ui_expect(target.find_child("MonsterNicknameInput",true,false)==null,"nickname editor only belongs to records")
 	if screen.begins_with("care_"):
 		ui_expect(target.find_child("CareProgress",true,false)==null and target.find_child("CareHint",true,false)==null,"care omits fractional progress and duplicate instructions")
@@ -426,9 +426,9 @@ func inspect_design_input() -> void:
 	await touch_control(first)
 	ui_expect(game.management_scene.monster_ui.trait_pending_id=="shield_endure","touch hit-test previews new trait card")
 	ui_expect(game.monster_roster.slime.selected_traits==selected and GameState.gold==gold_before,"touch preview preserves trait and gold")
-	var tab: Button=game.ui_layer.find_child("MonsterTab_care",true,false)
+	var tab: Button=game.ui_layer.find_child("MonsterTab_family",true,false)
 	await touch_control(tab)
-	ui_expect(game.management_scene.monster_ui.active_tab=="care","touch hit-test opens care tab")
+	ui_expect(game.management_scene.monster_ui.active_tab=="family","touch hit-test opens family tab")
 
 func touch_control(control: Control) -> void:
 	var point: Vector2=control.get_global_transform_with_canvas()*(control.size/2)

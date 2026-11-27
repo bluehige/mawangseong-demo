@@ -6698,13 +6698,30 @@ func _cancel_update3_duo_link_loadout() -> void:
 
 
 func _update3_duo_loadout_edit_available() -> bool:
-	return campaign_cycle_index >= 2 and bool(update3_active_run.get("update3_enabled", false)) and bool(update3_active_run.get("duo_link_loadout_confirmed", false)) and not campaign_postgame_active
+	if campaign_postgame_active:
+		return false
+	if campaign_cycle_index >= 2:
+		return bool(update3_active_run.get("update3_enabled", false)) and bool(update3_active_run.get("duo_link_loadout_confirmed", false))
+	return GameState.day >= 8 or not update3_profile.get("duo_links", {}).get("unlocked", []).is_empty()
 
 
 func _open_update3_duo_link_loadout() -> void:
 	if not _update3_duo_loadout_edit_available():
 		return
+	if campaign_cycle_index < 2:
+		set_meta("v130r_duo_loadout", true)
 	_set_screen(Constants.SCREEN_DUO_LINK_LOADOUT)
+
+
+func _auto_equip_duo_link_if_room(link_id: String) -> void:
+	if link_id == "":
+		return
+	var equipped: Array = update3_active_run.get("equipped_duo_links", [])
+	if equipped.size() >= DuoLinkServiceScript.MAX_EQUIPPED or equipped.has(link_id):
+		return
+	var result := DuoLinkServiceScript.equip(update3_profile, update3_active_run, link_id, DataRegistry.update3_duo_links)
+	if bool(result.get("ok", false)):
+		update3_active_run = result.get("active_run", update3_active_run).duplicate(true)
 
 
 func _update3_duo_link_hud_state() -> Dictionary:
@@ -9220,6 +9237,7 @@ func _choose_update3_event(event_id: String, choice_id: String) -> void:
 			_log(str(memory_result.get("error", "합동 기억을 해금하지 못했습니다.")))
 			return
 		update3_profile = memory_result.get("profile", update3_profile).duplicate(true)
+		_auto_equip_duo_link_if_room(str(memory_result.get("link_id", "")))
 		_record_update3_metric_count("new_duo_memories_this_run", 1)
 		_log("합동 기억 해금 · %s" % str(DataRegistry.update3_duo_links.get(str(memory_result.get("link_id", "")), {}).get("display_name", "")))
 	_apply_update3_event_resource_effects(result.get("effects", {}))
@@ -13072,6 +13090,10 @@ func _monster_combat_stats(monster_id: String) -> Dictionary:
 		stats.max_hp = roundi(float(stats.max_hp)*1.1)
 	if GameState.is_hungry(monster_id):
 		stats.atk = maxi(1, roundi(float(stats.atk) * .8))
+	var care_buff = monster_roster.get(monster_id, {}).get("care_battle_buff", {})
+	if care_buff is Dictionary and not care_buff.is_empty():
+		stats.max_hp = maxi(1, roundi(float(stats.max_hp) * float(care_buff.get("max_hp_mult", 1.0))))
+		stats.atk = maxi(1, roundi(float(stats.atk) * float(care_buff.get("atk_mult", 1.0))))
 	return stats
 
 
@@ -13327,14 +13349,23 @@ func _care_for_monster(monster_id: String, action: String) -> Dictionary:
 	if not GameState.pay({"food":int(rule.food)}): return {"ok":false}
 	var roster: Dictionary = monster_roster[monster_id]
 	MonsterGrowth.optional_defaults(roster)
-	var fraction := float(roster.personal_record.get("care_bond_fraction",0))+float(rule.bond)*GameState.Difficulty.growth(GameState.difficulty,"bond")
-	var gain := floori(fraction)
-	roster.personal_record["care_bond_fraction"] = fraction-gain
+	var leftover := float(roster.personal_record.get("care_bond_fraction",0.0))
+	var bond_amount := float(rule.bond)*GameState.Difficulty.growth(GameState.difficulty,"bond")
+	var gain := maxi(1,roundi(bond_amount+leftover))
+	roster.personal_record["care_bond_fraction"] = 0.0
+	var buff_applied := false
+	if rule.has("battle_buff") and rule.battle_buff is Dictionary:
+		roster["care_battle_buff"] = {
+			"day": GameState.day,
+			"max_hp_mult": float(rule.battle_buff.get("max_hp_mult", 1.0)),
+			"atk_mult": float(rule.battle_buff.get("atk_mult", 1.0))
+		}
+		buff_applied = true
 	var bond := _grant_monster_bond(monster_id,gain,false)
 	var response := service.care_response(self,monster_id,action)
-	bond_care_state = {"day":GameState.day,"used":used+1,"monster_id":monster_id,"action":action,"response":response,"gain":int(bond.get("gain",0)),"bond_amount":float(rule.bond)*GameState.Difficulty.growth(GameState.difficulty,"bond")}
+	bond_care_state = {"day":GameState.day,"used":used+1,"monster_id":monster_id,"action":action,"response":response,"gain":int(bond.get("gain",0)),"bond_amount":bond_amount,"buff_applied":buff_applied}
 	_schedule_campaign_autosave(current_screen)
-	return {"ok":true,"gain":int(bond.get("gain",0)),"response":response,"source_id":service.care_cue(self,monster_id,action).get("id","")}
+	return {"ok":true,"gain":int(bond.get("gain",0)),"response":response,"source_id":service.care_cue(self,monster_id,action).get("id",""),"buff_applied":buff_applied}
 
 func _monster_roster_status(monster_id: String) -> Dictionary:
 	var roster: Dictionary = monster_roster.get(monster_id, {})
