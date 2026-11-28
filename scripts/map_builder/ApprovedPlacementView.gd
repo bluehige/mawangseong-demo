@@ -1594,3 +1594,9 @@ func check_recruits() -> void:
 		return
 	Grade.stash(root,placement,monster_ui.assignments)
 	recruits.begin(root,pending)
+
+func _exit_tree() -> void:
+	if battle != null:
+		if battle.telegraphs != null: battle.telegraphs.clear()
+		if battle.demon_powers != null: battle.demon_powers.clear()
+		battle = null

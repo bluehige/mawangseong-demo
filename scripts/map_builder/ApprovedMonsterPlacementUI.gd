@@ -42,11 +42,168 @@ var info_custom_pos := Vector2.ZERO
 var info_has_custom_pos := false
 var info_dragging := false
 var info_drag_touch_index := -1
+var _home_positions := {}
+var _wander_state := {}
+var _chatter_layer: Node2D
+var _chatter_bubbles := {}
+var _chatter_cooldown := 1.8
+var _chatter_rng := RandomNumberGenerator.new()
+static var _chatter_cache: Dictionary = {}
 var skills: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/skills.json"))
 
 func _ready() -> void:
 	skills = DataRegistry.skills.duplicate(true)
 	unlock_all = OS.get_cmdline_user_args().has("--unlock-all")
+	_chatter_rng.seed = 1506
+
+static func _chatter_data() -> Dictionary:
+	if _chatter_cache.is_empty():
+		var parsed = JSON.parse_string(FileAccess.get_file_as_string("res://data/v150_castle_chatter.json"))
+		if parsed is Dictionary:
+			_chatter_cache = parsed
+	return _chatter_cache
+
+static func localized_chatter(entry: Dictionary) -> String:
+	return str(entry.get(LanguageSettings.locale, entry.get("en", entry.get("ko", ""))))
+
+func clear_chatter_bubbles() -> void:
+	for key in _chatter_bubbles.keys():
+		var row = _chatter_bubbles[key]
+		if row is Dictionary and is_instance_valid(row.get("node")):
+			row.node.queue_free()
+	_chatter_bubbles.clear()
+
+func spawn_chatter_for_test(id: String) -> Control:
+	if not units.has(id) or not members.has(id) or not is_instance_valid(_chatter_layer):
+		return null
+	var species := str(members[id].species_id)
+	var solo_map: Dictionary = _chatter_data().get("solo", {})
+	var pool: Array = solo_map.get(species, solo_map.get("_default", []))
+	if pool.is_empty():
+		return null
+	var entry: Dictionary = pool[_chatter_rng.randi() % pool.size()]
+	return _spawn_chatter_bubble(id, localized_chatter(entry), 3.6)
+
+func _spawn_chatter_bubble(id: String, message: String, duration: float = 3.6) -> Control:
+	if not units.has(id) or not is_instance_valid(units[id]) or not is_instance_valid(_chatter_layer):
+		return null
+	if message.strip_edges() == "":
+		return null
+	if _chatter_bubbles.has(id):
+		var old_row: Dictionary = _chatter_bubbles[id]
+		if is_instance_valid(old_row.get("node")):
+			old_row.node.queue_free()
+		_chatter_bubbles.erase(id)
+	var bubble := PanelContainer.new()
+	bubble.name = "CastleChatterBubble_" + id
+	bubble.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.09, 0.08, 0.14, 0.90)
+	style.border_color = Color(0.84, 0.72, 0.44, 0.85)
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(8)
+	for side in [SIDE_LEFT, SIDE_RIGHT, SIDE_TOP, SIDE_BOTTOM]:
+		style.set_content_margin(side, 7)
+	bubble.add_theme_stylebox_override("panel", style)
+	var speech := Label.new()
+	speech.name = "ChatterText"
+	speech.text = message
+	speech.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	speech.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	speech.custom_minimum_size = Vector2(180, 0)
+	speech.size = Vector2(180, 36)
+	speech.add_theme_font_override("font", view.BODY_FONT)
+	speech.add_theme_font_size_override("font_size", UISettings.scaled_font_size(14))
+	speech.add_theme_color_override("font_color", Color("#fff2da"))
+	bubble.add_child(speech)
+	var unit_node: Node2D = units[id]
+	bubble.position = unit_node.position + Vector2(-96, -108)
+	_chatter_layer.add_child(bubble)
+	_chatter_bubbles[id] = {"node": bubble, "left": duration, "unit": unit_node}
+	return bubble
+
+func step_castle_life(delta: float) -> void:
+	if delta <= 0.0 or not is_instance_valid(view) or not is_instance_valid(unit_layer):
+		return
+	if view.battle != null or not view.is_visible_in_tree() or drag_id != "" or tap_selected != "" or info_dragging:
+		if not _chatter_bubbles.is_empty():
+			clear_chatter_bubbles()
+		return
+	if not UISettings.castle_chatter_enabled:
+		if not _chatter_bubbles.is_empty():
+			clear_chatter_bubbles()
+		for id in units:
+			var node: Node2D = units[id]
+			var home: Vector2 = _home_positions.get(id, node.position if is_instance_valid(node) else Vector2.ZERO)
+			if is_instance_valid(node) and node.position.distance_to(home) > 0.5:
+				node.position = node.position.move_toward(home, 28.0 * delta)
+		return
+	for id in units:
+		var node: Node2D = units[id]
+		if not is_instance_valid(node):
+			continue
+		var home: Vector2 = _home_positions.get(id, node.position)
+		if not _wander_state.has(id):
+			_wander_state[id] = {"target": home, "wait": _chatter_rng.randf_range(0.4, 2.0)}
+		var st: Dictionary = _wander_state[id]
+		if float(st.wait) > 0.0:
+			st.wait = float(st.wait) - delta
+			if float(st.wait) <= 0.0:
+				var ang := _chatter_rng.randf_range(0.0, TAU)
+				var rad := _chatter_rng.randf_range(3.0, 13.5)
+				var offset := Vector2(cos(ang), sin(ang) * 0.6) * rad
+				if offset.length() > 14.0:
+					offset = offset.normalized() * 14.0
+				st.target = home + offset
+		else:
+			var target_pos: Vector2 = st.target
+			node.position = node.position.move_toward(target_pos, 14.0 * delta)
+			node.z_index = 3510 + clampi(roundi(node.position.y / 30.0), 0, 80)
+			if node.position.distance_to(target_pos) <= 0.8:
+				st.wait = _chatter_rng.randf_range(2.0, 4.5)
+	for key in _chatter_bubbles.keys():
+		var row: Dictionary = _chatter_bubbles[key]
+		row["left"] = float(row.get("left", 0.0)) - delta
+		var b: Control = row.get("node")
+		var u: Node2D = row.get("unit")
+		if float(row["left"]) <= 0.0 or not is_instance_valid(b) or not is_instance_valid(u):
+			if is_instance_valid(b):
+				b.queue_free()
+			_chatter_bubbles.erase(key)
+		else:
+			b.position = u.position + Vector2(-96, -108)
+	_chatter_cooldown -= delta
+	if _chatter_cooldown <= 0.0 and _chatter_bubbles.size() < 2 and not units.is_empty():
+		_chatter_cooldown = _chatter_rng.randf_range(2.2, 4.0)
+		_trigger_random_chatter()
+
+func _trigger_random_chatter() -> void:
+	var ids: Array = units.keys()
+	if ids.is_empty():
+		return
+	if _chatter_bubbles.is_empty() and ids.size() >= 2 and _chatter_rng.randf() < 0.45:
+		var pairs: Array = _chatter_data().get("pairs", [])
+		for entry in pairs:
+			var pair_species: Array = entry.get("pair", [])
+			if pair_species.size() < 2:
+				continue
+			var first_id := ""
+			var second_id := ""
+			for uid in ids:
+				var sp := str(members[uid].species_id)
+				if sp == str(pair_species[0]) and first_id == "":
+					first_id = str(uid)
+				elif sp == str(pair_species[1]) and second_id == "":
+					second_id = str(uid)
+			if first_id != "" and second_id != "" and units[first_id].position.distance_to(units[second_id].position) <= 220.0:
+				var pair_ids := [first_id, second_id]
+				for line in entry.get("lines", []):
+					var speaker_idx := clampi(int(line.get("speaker", 0)), 0, 1)
+					_spawn_chatter_bubble(pair_ids[speaker_idx], localized_chatter(line), 3.8)
+				return
+	var pick := str(ids[_chatter_rng.randi() % ids.size()])
+	if not _chatter_bubbles.has(pick):
+		spawn_chatter_for_test(pick)
 
 func unlocked() -> Array:
 	var ids := []
@@ -162,6 +319,9 @@ func update_food() -> void:
 func render_units() -> void:
 	assignments = Model.sanitize(view.placement,assignments,members)
 	unit_layer = Node2D.new(); unit_layer.name = "IndividualDefenders"; unit_layer.z_index = 0; view.world.add_child(unit_layer); units.clear()
+	_home_positions.clear(); _wander_state.clear(); _chatter_bubbles.clear()
+	_chatter_layer = Node2D.new(); _chatter_layer.name = "CastleChatterLayer"; _chatter_layer.z_index = 3650
+	unit_layer.add_child(_chatter_layer)
 	for id in assignments:
 		var row: Dictionary = members[id]
 		var species := str(row.species_id)
@@ -211,6 +371,7 @@ func render_units() -> void:
 			if count>1: sprite.frame = absi(id.hash())%count
 			if is_instance_valid(view.get("management_harmony")):
 				view.management_harmony.bind_preview(holder,sprite,species,float(profile.get("saturation",1.0)))
+			_home_positions[id] = foot
 			units[id] = holder
 		else:
 			var sprite := Sprite2D.new(); sprite.name = id
@@ -228,6 +389,7 @@ func render_units() -> void:
 			sprite.offset = -anchor
 			sprite.position = foot
 			sprite.z_index = 3510 + clampi(roundi(foot.y / 30.0), 0, 80)
+			_home_positions[id] = foot
 			unit_layer.add_child(sprite); units[id] = sprite
 	render_sites()
 
@@ -397,7 +559,12 @@ func clear_all() -> void:
 	close_info(); assignments.clear(); refresh()
 
 func unit_rect(id: String) -> Rect2:
-	var point: Vector2 = view.screen_cell(Vector2(Model.cell(view.placement,assignments[id]))+Vector2(.5,.5))/view.ui_unit
+	var point: Vector2
+	if units.has(id) and is_instance_valid(units[id]):
+		var node: Node2D = units[id]
+		point = (view.world.position + node.position * view.camera_scale) / view.ui_unit
+	else:
+		point = view.screen_cell(Vector2(Model.cell(view.placement,assignments[id]))+Vector2(.5,.5))/view.ui_unit
 	return Rect2(point-Vector2(44,92)*view.camera_scale/view.ui_unit,Vector2(88,92)*view.camera_scale/view.ui_unit)
 
 func _on_detail_gui_input(event: InputEvent) -> void:
@@ -542,8 +709,9 @@ func position_info() -> void:
 		x = r.position.x - 412.0
 	detail.position = _clamp_info_position(Vector2(x, r.position.y - 60.0), true)
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	position_info()
+	step_castle_life(delta)
 
 func build_specialization(id: String, y: float) -> void:
 	var species: String = members[id].species_id

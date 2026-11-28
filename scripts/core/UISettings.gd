@@ -38,6 +38,7 @@ var text_scale := DEFAULT_TEXT_SCALE
 var layout_mode := DEFAULT_LAYOUT_MODE
 var window_mode := DEFAULT_WINDOW_MODE
 const DEFAULT_REMEMBER_COMBAT_SPEED := true
+const DEFAULT_CASTLE_CHATTER_ENABLED := true
 const COMBAT_CUTIN_MODES := ["off", "simple", "full"]
 const DEFAULT_COMBAT_CUTIN_MODE := "simple"
 var combat_cutin_mode := DEFAULT_COMBAT_CUTIN_MODE
@@ -52,6 +53,7 @@ var combat_effect_intensity := DEFAULT_COMBAT_EFFECT_INTENSITY
 var color_harmony_enabled := true
 var spectator_auto_camera := true
 var hide_noncombat_hp_bars := false
+var castle_chatter_enabled := DEFAULT_CASTLE_CHATTER_ENABLED
 var remember_combat_speed := DEFAULT_REMEMBER_COMBAT_SPEED
 var preferred_combat_speed := 1.0
 var _windowed_size := Vector2i(1280, 720)
@@ -165,6 +167,7 @@ func reset_defaults(persist: bool = true) -> void:
 	combat_effect_intensity = DEFAULT_COMBAT_EFFECT_INTENSITY
 	spectator_auto_camera = true
 	hide_noncombat_hp_bars = false
+	castle_chatter_enabled = DEFAULT_CASTLE_CHATTER_ENABLED
 	text_scale = DEFAULT_TEXT_SCALE
 	ThemeDB.fallback_font_size = scaled_font_size(18)
 	layout_mode = DEFAULT_LAYOUT_MODE
@@ -194,6 +197,7 @@ func snapshot() -> Dictionary:
 		"color_harmony_enabled": color_harmony_enabled,
 		"spectator_auto_camera": spectator_auto_camera,
 		"hide_noncombat_hp_bars": hide_noncombat_hp_bars,
+		"castle_chatter_enabled": castle_chatter_enabled,
 		"tutorial_guidance_level": tutorial_guidance_level
 	}
 
@@ -216,6 +220,7 @@ func apply_snapshot(value: Dictionary, persist: bool = false) -> void:
 	set_color_harmony_enabled(bool(value.get("color_harmony_enabled",true)),false)
 	set_spectator_auto_camera(bool(value.get("spectator_auto_camera",true)),false)
 	set_hide_noncombat_hp_bars(bool(value.get("hide_noncombat_hp_bars",false)),false)
+	set_castle_chatter_enabled(bool(value.get("castle_chatter_enabled",DEFAULT_CASTLE_CHATTER_ENABLED)),false)
 	tutorial_guidance_level = normalize_tutorial_guidance_level(str(value.get(
 		"tutorial_guidance_level",
 		DEFAULT_TUTORIAL_GUIDANCE_LEVEL
@@ -235,6 +240,10 @@ func set_combat_cutin_mode(value: String, persist: bool = true) -> void:
 
 func set_hide_noncombat_hp_bars(value: bool, persist: bool = true) -> void:
 	hide_noncombat_hp_bars = value
+	if persist: _save_settings()
+
+func set_castle_chatter_enabled(value: bool, persist: bool = true) -> void:
+	castle_chatter_enabled = value
 	if persist: _save_settings()
 
 func set_spectator_auto_camera(value: bool, persist: bool = true) -> void:
@@ -333,6 +342,7 @@ func _load_settings() -> void:
 	set_color_harmony_enabled(bool(config.get_value(SETTINGS_SECTION,"color_harmony_enabled",true)),false)
 	set_spectator_auto_camera(bool(config.get_value(SETTINGS_SECTION,"spectator_auto_camera",true)),false)
 	set_hide_noncombat_hp_bars(bool(config.get_value(SETTINGS_SECTION,"hide_noncombat_hp_bars",false)),false)
+	set_castle_chatter_enabled(bool(config.get_value(SETTINGS_SECTION,"castle_chatter_enabled",DEFAULT_CASTLE_CHATTER_ENABLED)),false)
 	tutorial_guidance_level = normalize_tutorial_guidance_level(str(config.get_value(
 		SETTINGS_SECTION,
 		"tutorial_guidance_level",
@@ -355,6 +365,7 @@ func _save_settings() -> bool:
 	config.set_value(SETTINGS_SECTION, "color_harmony_enabled", color_harmony_enabled)
 	config.set_value(SETTINGS_SECTION,"spectator_auto_camera",spectator_auto_camera)
 	config.set_value(SETTINGS_SECTION,"hide_noncombat_hp_bars",hide_noncombat_hp_bars)
+	config.set_value(SETTINGS_SECTION,"castle_chatter_enabled",castle_chatter_enabled)
 	config.set_value(SETTINGS_SECTION, "tutorial_guidance_level", tutorial_guidance_level)
 	var error := config.save(SETTINGS_PATH)
 	if error != OK:
