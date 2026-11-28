@@ -76,8 +76,8 @@ func setup(owner_view: Control, controller) -> void:
 	var factor := UISettings.text_scale * (1.15 if UISettings.is_mobile_input() else 1.0)
 	gold_material = ShaderMaterial.new(); gold_material.shader = preload("res://scripts/ui/CommandGold.gdshader")
 	var width := 1260*factor
-	bar = view.panel_image(view.chrome,Rect2((view.size.x/view.ui_unit-width)/2,view.size.y/view.ui_unit-310*factor-12,width,310*factor)); bar.name = "BattleCommandBar"
-	power_bar = view.panel_image(view.chrome,Rect2(bar.position.x,bar.position.y-84*factor,width,76*factor)); power_bar.name = "DemonPowerBar"
+	bar = view.panel_image(view.chrome,Rect2((view.size.x/view.ui_unit-width)/2,view.size.y/view.ui_unit-164*factor-12,width,164*factor)); bar.name = "BattleCommandBar"
+	power_bar = view.panel_image(view.chrome,Rect2(bar.position.x,bar.position.y-82*factor,width,76*factor)); power_bar.name = "DemonPowerBar"
 	power_mana_label = view.tray_label(power_bar,words("마력 %d","MP %d","魔力 %d") % GameState.mana,Rect2(Vector2(14,12)*factor,Vector2(174,52)*factor),21,true)
 	power_mana_label.name = "DemonPowerManaLabel"
 	if battle != null and battle.demon_powers != null:
@@ -92,30 +92,31 @@ func setup(owner_view: Control, controller) -> void:
 			view.tray_label(pbtn,battle.demon_powers.localized_text(def.get("name",{})),Rect2(Vector2(56,8)*factor,Vector2(124,44)*factor),18,true).name = "PowerName"
 			var meta_lbl: Label = view.tray_label(pbtn,"%d MP" % int(def.get("mana",0)),Rect2(Vector2(182,8)*factor,Vector2(66,44)*factor),17,false)
 			meta_lbl.name = "PowerMeta"; meta_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	command_hint = view.tray_label(bar,words("대상 = 누른 뒤 지도에서 고르기 · 즉시 = 바로 발동 · 6초","Target = press, then choose on map · Instant = acts now · 6s","目标＝按下后在地图选择 · 即时＝立即生效 · 6秒"),Rect2(16*factor,2*factor,width-32*factor,36*factor),21)
+	command_hint = view.tray_label(bar,words("대상 = 누른 뒤 지도에서 고르기 · 즉시 = 바로 발동 · 6초","Target = press, then choose on map · Instant = acts now · 6s","目标＝按下后在地图选择 · 即时＝立即生效 · 6秒"),Rect2(14*factor,4*factor,868*factor,34*factor),18)
+	command_hint.name = "CommandHint"
 	for i in range(TACTICS.size()):
 		var id: String = TACTICS[i]
-		var control := text_button(bar,Rect2(Vector2(16+i*210,42)*factor,Vector2(200,260)*factor),"",func(): choose_command(id))
+		var control := text_button(bar,Rect2(Vector2(14+i*218,42)*factor,Vector2(210,112)*factor),"",func(): choose_command(id))
 		control.name = "Command_"+id; control.tooltip_text = LanguageSettings.text(TITLES[i])
 		command_buttons[id] = control
-		var icon: TextureRect = view.art_at(control,ART+"tactic_"+id+".png",Rect2(Vector2(12,16)*factor,Vector2(68,68)*factor)); icon.material = gold_material
-		var tag: Label = view.tray_label(control,words("대상","Target","目标") if i<2 else words("즉시","Instant","即时"),Rect2(Vector2(82,8)*factor,Vector2(108,38)*factor),21,true)
+		var icon: TextureRect = view.art_at(control,ART+"tactic_"+id+".png",Rect2(Vector2(8,6)*factor,Vector2(42,42)*factor)); icon.material = gold_material
+		var tag: Label = view.tray_label(control,words("대상","Target","目标") if i<2 else words("즉시","Instant","即时"),Rect2(Vector2(54,30)*factor,Vector2(88,24)*factor),18,true)
 		tag.name = "CommandMode"; tag.add_theme_color_override("font_color",Color("d6bf92"))
-		view.tray_label(control,command_name(id),Rect2(Vector2(8,100)*factor,Vector2(184,54)*factor),32,true).name = "CommandName"
-		view.tray_label(control,descriptions()[i],Rect2(Vector2(8,160)*factor,Vector2(184,94)*factor),20).name = "CommandDescription"
-		var timer: Label = view.tray_label(control,"",Rect2(Vector2(82,52)*factor,Vector2(108,42)*factor),20,true)
+		view.tray_label(control,command_name(id),Rect2(Vector2(54,4)*factor,Vector2(148,26)*factor),20,true).name = "CommandName"
+		view.tray_label(control,descriptions()[i],Rect2(Vector2(6,54)*factor,Vector2(198,54)*factor),15).name = "CommandDescription"
+		var timer: Label = view.tray_label(control,"",Rect2(Vector2(144,30)*factor,Vector2(58,24)*factor),18,true)
 		timer.name = "CommandRemaining"
 		command_timers[id] = timer
-		var ring := preload("res://scripts/ui/CommandTimer.gd").new(); ring.position = Vector2(8,12)*factor; ring.size = Vector2(76,76)*factor
+		var ring := preload("res://scripts/ui/CommandTimer.gd").new(); ring.position = Vector2(4,3)*factor; ring.size = Vector2(50,50)*factor
 		ring.mouse_filter = Control.MOUSE_FILTER_IGNORE; control.add_child(ring); command_rings[id] = ring
-	var divider := ColorRect.new(); divider.color = Color("88734e"); divider.position = Vector2(862,52)*factor; divider.size = Vector2(2,140)*factor; divider.mouse_filter = Control.MOUSE_FILTER_IGNORE; bar.add_child(divider)
-	speed_heading = view.tray_label(bar,words("속도","Speed","速度"),Rect2(Vector2(880,42)*factor,Vector2(360,34)*factor),22,true)
+	var divider := ColorRect.new(); divider.color = Color("88734e"); divider.position = Vector2(890,42)*factor; divider.size = Vector2(2,112)*factor; divider.mouse_filter = Control.MOUSE_FILTER_IGNORE; bar.add_child(divider)
+	speed_heading = view.tray_label(bar,words("속도","Speed","速度"),Rect2(Vector2(902,4)*factor,Vector2(344,34)*factor),20,true)
 	for i in range(4):
 		var id: String = ["pause","1","2","3"][i]
-		var speed := text_button(bar,Rect2(Vector2(882+i*90,80)*factor,Vector2(82,112)*factor),"",func(): choose_speed(id))
+		var speed := text_button(bar,Rect2(Vector2(904+i*86,42)*factor,Vector2(80,112)*factor),"",func(): choose_speed(id))
 		speed_buttons[id] = speed
-		var icon: TextureRect = view.art_at(speed,ART+"speed_"+id+".png",Rect2(Vector2(13,6)*factor,Vector2(56,56)*factor)); icon.material = gold_material
-		view.tray_label(speed,words("정지","Pause","暂停") if i==0 else words(id+"배",id+"×",id+"倍"),Rect2(Vector2(2,70)*factor,Vector2(78,34)*factor),21,true).name = "SpeedName"
+		var icon: TextureRect = view.art_at(speed,ART+"speed_"+id+".png",Rect2(Vector2(12,6)*factor,Vector2(56,56)*factor)); icon.material = gold_material
+		view.tray_label(speed,words("정지","Pause","暂停") if i==0 else words(id+"배",id+"×",id+"倍"),Rect2(Vector2(2,70)*factor,Vector2(76,34)*factor),21,true).name = "SpeedName"
 	feedback = preload("res://scripts/ui/CommandMapFeedback.gd").new(); feedback.name = "CommandMapFeedback"; feedback.ui = self
 	feedback.mouse_filter = Control.MOUSE_FILTER_IGNORE; view.chrome.add_child(feedback); view.chrome.move_child(feedback,0)
 	target_banner = view.panel_image(view.chrome,Rect2(view.size.x/view.ui_unit-544,320,520,230)); target_banner.name = "CommandTargetBanner"

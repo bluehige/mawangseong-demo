@@ -118,6 +118,10 @@ func check_demon_powers() -> void:
 		var bar_rect: Rect2 = view.battle_ui.bar.get_global_rect()
 		var pbar_rect: Rect2 = view.battle_ui.power_bar.get_global_rect()
 		expect(not pbar_rect.intersects(bar_rect), "DemonPowerBar never overlaps BattleCommandBar")
+		var ref_speed_btn: Button = view.battle_ui.speed_buttons["1"]
+		for cid in view.battle_ui.command_buttons:
+			var cbtn: Button = view.battle_ui.command_buttons[cid]
+			expect(is_equal_approx(cbtn.position.y, ref_speed_btn.position.y) and is_equal_approx(cbtn.size.y, ref_speed_btn.size.y), "Command_%s matches speed button Y/height (%.1f==%.1f, %.1f==%.1f)" % [cid, cbtn.position.y, ref_speed_btn.position.y, cbtn.size.y, ref_speed_btn.size.y])
 		for loc in ["ko", "en", "zh_CN"]:
 			LanguageSettings.set_locale(loc, false)
 			view.battle_ui.refresh(); await settle(2)
@@ -128,6 +132,16 @@ func check_demon_powers() -> void:
 				if ctrl is Label and not str(ctrl.text).strip_edges().is_empty():
 					var lh: float = float(ctrl.get_line_count() * ctrl.get_line_height())
 					expect(lh <= ctrl.size.y + 2.0, "DemonPowerBar label fits height %s (%s)" % [ctrl.name, loc])
+			for ctrl in view.battle_ui.bar.find_children("*", "Control", true, false):
+				if not ctrl.is_visible_in_tree(): continue
+				if ctrl is Button:
+					expect(bar_rect.grow(2).encloses(ctrl.get_global_rect()), "BattleCommandBar encloses %s (%s)" % [ctrl.name, loc])
+				elif ctrl is Label and not str(ctrl.text).strip_edges().is_empty():
+					var pbox: Control = ctrl.get_parent() as Control
+					if pbox != null:
+						expect(pbox.get_global_rect().grow(2).encloses(ctrl.get_global_rect()), "BattleCommandBar parent encloses %s (%s) child=%s parent=%s text=%s" % [ctrl.name, loc, str(ctrl.get_global_rect()), str(pbox.get_global_rect()), str(ctrl.text)])
+					var blh: float = float(ctrl.get_line_count() * ctrl.get_line_height())
+					expect(blh <= ctrl.size.y + 2.0, "BattleCommandBar label fits height %s (%s)" % [ctrl.name, loc])
 		LanguageSettings.set_locale("ko", false)
 		view.battle_ui.refresh(); await settle(2)
 	for u in game.monster_units:
