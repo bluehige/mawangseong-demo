@@ -20,13 +20,16 @@ static func finish(battle: RefCounted, win: bool) -> void:
 	if not win: service.run.defeats = int(service.run.get("defeats",0))+1
 	service.remember_run()
 	var buildings := {}; var full: bool = not battle.assignments.is_empty()
-	for assignment in battle.assignments.values(): buildings[str(assignment.building)] = true
+	for assignment in battle.assignments.values():
+		var b_key := str(assignment.get("building", ""))
+		if b_key == "": b_key = "road:" + str(assignment.get("road", ""))
+		buildings[b_key] = true
 	for building in battle.view.placement.buildings:
 		var capacity := int(building.get("capacity",0))
 		if capacity <= 0: continue
 		var used := 0
 		for assignment in battle.assignments.values():
-			if assignment.building == building.id: used += 1
+			if str(assignment.get("building", "")) == building.id: used += 1
 		if used < capacity: full = false
 	var c_grade: bool = battle.view.placement.grade == "C"
 	var held: bool = battle.achievement_state.final_lines.is_empty()

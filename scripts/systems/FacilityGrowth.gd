@@ -116,12 +116,12 @@ static func card_text(s: Dictionary, kind: String) -> String:
 	return line
 
 static func preview_model(s: Dictionary, b: Dictionary, assignments: Dictionary, cell: Vector2i, trap: String = "") -> Dictionary:
+	var members_model = preload("res://scripts/map_builder/ApprovedMonsterPlacement.gd")
 	var affected:=0
 	for assignment in assignments.values():
-		var points: Array=s.defense_points.get(str(assignment.get("building","")),[])
-		var slot:=int(assignment.get("slot",-1))
-		if slot<0 or slot>=points.size(): continue
-		if b.get("kind")=="ward_core" or points[slot] in s.influence.get(str(b.get("id","")),[]) or points[slot] in s.defense_points.get(str(b.get("id","")),[]): affected+=1
+		var pos: Vector2i = members_model.cell(s, assignment)
+		if pos == Vector2i(-999, -999): continue
+		if b.get("kind")=="ward_core" or pos in s.influence.get(str(b.get("id","")),[]) or pos in s.defense_points.get(str(b.get("id","")),[]): affected+=1
 	var distance:=2147483647
 	for route in enemy_route_cells(s):
 		var nearest: Vector2i=cell if b.is_empty() else route.clamp(b.rect.position,b.rect.end-Vector2i.ONE)

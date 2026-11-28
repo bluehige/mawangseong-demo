@@ -206,10 +206,14 @@ func make_unit(id: String, stats: Dictionary, faction: String, room_id: String) 
 func spawn_monsters() -> void:
 	for id in assignments:
 		var row: Dictionary = members[id]; var species := str(row.species_id)
-		var building := str(assignments[id].building)
+		var is_road := Members.is_road_target(assignments[id])
+		var home_pos := defense_home(assignments[id])
+		var building := str(assignments[id].get("building",""))
+		var room_id := map.room_at_world(home_pos) if building=="" else building
 		if not root.monster_roster.has(species): root.monster_roster[species] = {"level":1,"exp":0}
 		var stats: Dictionary = root._monster_combat_stats(species)
-		var unit = make_unit(species,stats,Constants.FACTION_MONSTER,building)
+		var unit = make_unit(species,stats,Constants.FACTION_MONSTER,room_id)
+		unit.set_meta("road_deployed",is_road)
 		unit.set_meta("food_hungry",GameState.is_hungry(species))
 		if root._growth_preparation_active(species):
 			unit.activate_growth_preparation(root._growth_preparation_combat_name(species),root._result_growth_preparation_preview(species))
@@ -219,10 +223,10 @@ func spawn_monsters() -> void:
 		root._apply_companion_label(unit.name_label,species,unit.display_name+suffix)
 		unit.set_meta("instance_id",id); unit.set_meta("base_attack_range",unit.attack_range)
 		_configure_combat_feel(unit)
-		unit.position = defense_home(assignments[id])
+		unit.position = home_pos
 		homes[unit.get_instance_id()] = unit.position
 		root.monster_roster[species] = root.monster_roster.get(species,{"level":1,"exp":0}).duplicate(true)
-		root.monster_roster[species]["room"] = building
+		root.monster_roster[species]["room"] = room_id
 		unit.face_direction(map.center("entrance")-unit.position)
 		root.monster_units.append(unit)
 
@@ -336,13 +340,24 @@ func physics_process(delta: float) -> void:
 	check_combat_end()
 
 func defense_home(assignment: Dictionary) -> Vector2:
+	if Members.is_road_target(assignment):
+		return map.world(Members.cell(view.placement,assignment))
 	# Stable slot-specific offsets stay strictly inside the assigned diamond.
 	var offsets := [Vector2(-24,0),Vector2(0,-12),Vector2(0,12),Vector2(24,0),
 		Vector2(-12,-6),Vector2(12,-6),Vector2(-12,6),Vector2(12,6)]
 	return map.world(Members.cell(view.placement,assignment))+offsets[int(assignment.slot)%offsets.size()]
 
 func home(unit: Node) -> Vector2: return homes.get(unit.get_instance_id(),unit.position)
-func leash_radius(_unit: Node) -> float: return 3.0*71.554175 # Three orthogonal cells.
+func leash_radius(unit: Node) -> float:
+	const CELL_PX := 71.554175
+	var radius := 4.5 * CELL_PX
+	if unit != null and (str(unit.unit_id) in Members.RANGED or str(unit.unit_id) in Members.SUPPORT):
+		radius = 4.0 * CELL_PX
+	if unit != null and bool(unit.get_meta("road_deployed", false)):
+		radius += 0.5 * CELL_PX
+	if command_remaining() > 0 and command == "focus_attack":
+		radius += 2.5 * CELL_PX
+	return radius
 
 func local_target(unit: Node) -> Node:
 	var promoted_target: Node=promotions.preferred_target(unit)

@@ -2,6 +2,7 @@ extends RefCounted
 ## Individual branch-preview defenders. Only an isolated test copy is written.
 const Buildings = preload("res://scripts/map_builder/ApprovedPlacement.gd")
 const SAVE_PATH := "res://tmp/v130r_step3/copies/placement_test.json"
+const ENTRANCE_ROAD_SAFE_DISTANCE := 2
 static var COSTS = preload("res://scripts/systems/MonsterFoodService.gd").COSTS
 const SUPPORT := ["spore_healer","ghost_housemaid","spider_tailor","curse_doll","crumpled_map"]
 const RANGED := ["imp","moon_tracker","bat_courier","candle_wisp","river_frog"]
@@ -24,27 +25,71 @@ static func income(stage: int) -> int:
 	# This preview's approved map is E, regardless of legacy castle stage=3.
 	return [15,23,30,34][clampi(stage-1,0,3)]
 
+static func is_road_target(target: Dictionary) -> bool:
+	return target.has("road") and target.road is Array and target.road.size() == 2
+
+static func is_building_defense_cell(layout: Dictionary, c: Vector2i) -> bool:
+	for points in layout.get("defense_points", {}).values():
+		if c in points:
+			return true
+	return false
+
+static func road_cell_valid(layout: Dictionary, c: Vector2i) -> bool:
+	if not layout.get("road_cells", {}).has(c):
+		return false
+	if layout.get("water", {}).has(c):
+		return false
+	if is_building_defense_cell(layout, c):
+		return false
+	for t in layout.get("traps", []):
+		var tc := Vector2i(int(t.cell[0]), int(t.cell[1]))
+		if tc == c:
+			return false
+	var front: Array = layout.get("doors", {}).get("entrance", {}).get("front", [])
+	for f in front:
+		if absi(c.x - f.x) + absi(c.y - f.y) <= ENTRANCE_ROAD_SAFE_DISTANCE:
+			return false
+	return true
+
+static func valid_road_cells(layout: Dictionary) -> Array[Vector2i]:
+	var cells: Array[Vector2i] = []
+	for c in layout.get("road_cells", {}):
+		if c is Vector2i and road_cell_valid(layout, c):
+			cells.append(c)
+	return cells
+
+static func same_target(a: Dictionary, b: Dictionary) -> bool:
+	if is_road_target(a) and is_road_target(b):
+		return int(a.road[0]) == int(b.road[0]) and int(a.road[1]) == int(b.road[1])
+	if is_road_target(a) or is_road_target(b):
+		return false
+	return str(a.get("building", "")) == str(b.get("building", "")) and int(a.get("slot", -1)) == int(b.get("slot", -1))
+
 static func cell(layout: Dictionary, target: Dictionary) -> Vector2i:
+	if is_road_target(target):
+		var c := Vector2i(int(target.road[0]), int(target.road[1]))
+		return c if road_cell_valid(layout, c) else Vector2i(-999, -999)
 	var points: Array = layout.defense_points.get(target.get("building",""),[])
 	var index := int(target.get("slot",-1))
 	return points[index] if index>=0 and index<points.size() else Vector2i(-999,-999)
 
 static func occupant(assignments: Dictionary, target: Dictionary) -> String:
 	for id in assignments:
-		if assignments[id]==target: return id
+		if same_target(assignments[id], target): return id
 	return ""
 
 static func put(layout: Dictionary, assignments: Dictionary, id: String, target: Dictionary, members: Dictionary, unlocked: Array) -> Dictionary:
 	var next := assignments.duplicate(true)
 	if not members.has(id) or id not in unlocked: return {"ok":false,"assignments":next}
 	if target.is_empty(): next.erase(id); return {"ok":true,"assignments":next}
-	if cell(layout,target)==Vector2i(-999,-999): return {"ok":false,"assignments":next}
-	var other := occupant(next,target)
+	var normalized := {"road": [int(target.road[0]), int(target.road[1])]} if is_road_target(target) else target.duplicate()
+	if cell(layout,normalized)==Vector2i(-999,-999): return {"ok":false,"assignments":next}
+	var other := occupant(next,normalized)
 	var old: Dictionary = next.get(id,{})
 	if other!="" and other!=id:
 		if old.is_empty(): next.erase(other)
 		else: next[other] = old.duplicate()
-	next[id] = target.duplicate()
+	next[id] = normalized
 	return {"ok":true,"assignments":next}
 
 static func upkeep(assignments: Dictionary, members: Dictionary) -> int:
@@ -183,7 +228,11 @@ static func sanitize(layout: Dictionary, assignments: Dictionary, members: Dicti
 		if not members.has(id) or not assignments[id] is Dictionary: continue
 		var point := cell(layout,assignments[id])
 		if point==Vector2i(-999,-999) or used.has(point): continue
-		used[point] = true; clean[id] = {"building":str(assignments[id].building),"slot":int(assignments[id].slot)}
+		used[point] = true
+		if is_road_target(assignments[id]):
+			clean[id] = {"road":[point.x,point.y]}
+		else:
+			clean[id] = {"building":str(assignments[id].building),"slot":int(assignments[id].slot)}
 	return clean
 
 static func save_copy(layout: Dictionary, assignments: Dictionary, path: String = SAVE_PATH) -> Error:

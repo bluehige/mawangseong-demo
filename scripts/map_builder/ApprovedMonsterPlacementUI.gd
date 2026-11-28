@@ -245,19 +245,20 @@ func render_sites() -> void:
 				view.cell_highlight(view.sites_layer,Model.cell(view.placement,target),Color(1.0,0.85,0.35,0.62) if active_pick else Color(0.20,0.90,0.72,0.46),Color("#fff3a8") if active_pick else Color("#6bffd8"),3.8 if active_pick else 3.0,true)
 			else:
 				view.cell_highlight(view.sites_layer,Model.cell(view.placement,target),Color(0.92,0.76,0.34,0.28),Color(0.96,0.84,0.48,0.72),2.2,false)
-		if drag_started and b.capacity>0:
-			var front: Vector2i = view.placement.doors[b.id].front[0]
-			var extra := 0
-			for delta in [Vector2i(-1,0),Vector2i(0,-1),Vector2i(2,0),Vector2i(0,2),Vector2i(-2,0)]:
-				var c: Vector2i = front+delta
-				if view.placement.road_cells.has(c) and target_at(c).is_empty() and not view.placement.water.has(c):
-					view.cell_highlight(view.sites_layer,c,Color(.32,.28,.24,.8)); overflow_cells[c] = true; extra += 1
-				if extra==2: break
+	if active_pick:
+		for c in Model.valid_road_cells(view.placement):
+			var target := {"road":[c.x,c.y]}
+			if Model.occupant(assignments,target)=="":
+				view.cell_highlight(view.sites_layer,c,Color(0.24,0.78,0.96,0.30),Color("#7ae7ff"),2.0,false)
+			else:
+				view.cell_highlight(view.sites_layer,c,Color(0.92,0.76,0.34,0.28),Color(0.96,0.84,0.48,0.72),2.2,false)
 
 func target_at(c: Vector2i) -> Dictionary:
 	for b in view.placement.defense_points:
 		var slot: int = view.placement.defense_points[b].find(c)
 		if slot>=0: return {"building":b,"slot":slot}
+	if Model.road_cell_valid(view.placement,c):
+		return {"road":[c.x,c.y]}
 	return {}
 
 func begin_drag(id: String, point: Vector2) -> void:
@@ -282,6 +283,10 @@ func preview_drop(point: Vector2) -> Dictionary:
 				var candidate := {"building":building,"slot":slot}
 				var d: float = view.screen_cell(Vector2(Model.cell(view.placement,candidate))+Vector2(.5,.5)).distance_to(point)
 				if d<distance: distance = d; target = candidate
+		for c in Model.valid_road_cells(view.placement):
+			var candidate := {"road":[c.x,c.y]}
+			var d: float = view.screen_cell(Vector2(c)+Vector2(.5,.5)).distance_to(point)
+			if d<distance: distance = d; target = candidate
 	var cell: Vector2i = view.cell_at(point) if target.is_empty() else Model.cell(view.placement,target)
 	view.cell_highlight(drop_preview,cell,Color(.3,.27,.23,.9) if target.is_empty() else Color(.92,.85,.67,.95))
 	nearest_target = target
