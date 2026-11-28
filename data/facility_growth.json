@@ -14,6 +14,33 @@
       "gold": 60,
       "seconds": 2.0,
       "speed_factor": 0.55
+    },
+    "push_pad": {
+      "gold": 55,
+      "knockback_cells": 2,
+      "cooldown": 3.5,
+      "interrupt_seconds": 0.6
+    },
+    "blast_mine": {
+      "gold": 75,
+      "damage": 34,
+      "stage_scale": [
+        1.0,
+        1.25,
+        1.5,
+        1.75
+      ],
+      "radius_cells": 1.6,
+      "cooldown": 6.0,
+      "stun_seconds": 0.5,
+      "max_charges": 3
+    },
+    "fear_statue": {
+      "gold": 80,
+      "fear_seconds": 2.0,
+      "boss_fear_scale": 0.35,
+      "radius_cells": 1.8,
+      "cooldown": 5.5
     }
   },
   "facilities": {
@@ -116,7 +143,10 @@
     "hospital_healing": 1.25,
     "watch_trap_effect": 1.5,
     "decoy_spike_thief_damage": 1.5,
-    "trap_neighbor_distance": 1
+    "trap_neighbor_distance": 1,
+    "sticky_blast_bonus": 1.35,
+    "push_spike_bonus": 1.4,
+    "watch_fear_bonus": 1.35
   },
   "text": {
     "card_barracks": {
@@ -161,6 +191,24 @@
       "ja": "減速 %s%%\n%s秒持続",
       "zh_CN": "减速 %s%%\n持续%s秒"
     },
+    "card_push_pad": {
+      "ko": "입구 방향 %d칸 밀치기\n%.1f초 재발동",
+      "en": "Push %d tiles back\n%.1fs cooldown",
+      "ja": "入口方向へ%dマス押し戻し\n間隔%.1f秒",
+      "zh_CN": "击退%d格\n冷却%.1f秒"
+    },
+    "card_blast_mine": {
+      "ko": "피해 %d · 경직\n전투당 %d회",
+      "en": "AoE %d · Stun\n%d uses",
+      "ja": "範囲%d・硬直\n戦闘中%d回",
+      "zh_CN": "爆伤%d · 眩晕\n每战%d次"
+    },
+    "card_fear_statue": {
+      "ko": "주변 적 공포 %.1f초\n%.1f초 재발동",
+      "en": "AoE Fear %.1fs\n%.1fs cooldown",
+      "ja": "周囲に恐怖%.1f秒\n間隔%.1f秒",
+      "zh_CN": "范围恐惧%.1f秒\n冷却%.1f秒"
+    },
     "preview": {
       "ko": "수비 %d명 효과 / 적 경로까지 %d칸 / 연계: %s",
       "en": "Defenders affected: %d / Route: %d tiles / Links: %s",
@@ -202,6 +250,24 @@
       "en": "Decoy link: spikes deal +50% to thieves",
       "ja": "囮連携：棘の盗賊ダメージ +50%",
       "zh_CN": "诱饵联动：尖刺对盗贼伤害 +50%"
+    },
+    "sticky_blast": {
+      "ko": "끈적·폭발 연계: 폭발 피해 +35%",
+      "en": "Sticky + blast: blast damage +35%",
+      "ja": "粘液・爆裂連携：爆破ダメージ +35%",
+      "zh_CN": "黏液与爆裂联动：爆裂伤害 +35%"
+    },
+    "push_spike": {
+      "ko": "밀치기·가시 연계: 가시 피해 +40%",
+      "en": "Push + spikes: spike damage +40%",
+      "ja": "押し戻し・棘連携：棘ダメージ +40%",
+      "zh_CN": "弹射与尖刺联动：尖刺伤害 +40%"
+    },
+    "watch_fear": {
+      "ko": "망루·공포 연계: 공포 지속 +35%",
+      "en": "Watchtower + fear: fear duration +35%",
+      "ja": "見張り塔・恐怖連携：恐怖時間 +35%",
+      "zh_CN": "瞭望塔与恐惧联动：恐惧持续 +35%"
     },
     "daily_barracks": {
       "ko": "주둔 공유 EXP +15%",

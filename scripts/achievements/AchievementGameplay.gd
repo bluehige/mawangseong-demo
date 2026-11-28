@@ -49,7 +49,7 @@ static func construction(before: Dictionary, after: Dictionary, kind: String, mo
 			if old.id != moving: continue
 			for next in after.buildings:
 				if next.id == moving and next.rect.position != old.rect.position: AchievementService.count("STAT_BUILDING_MOVES")
-	elif kind in ["spikes","sticky"]:
+	elif preload("res://scripts/map_builder/ApprovedPlacement.gd").is_trap(kind):
 		if after.traps.size() > before.traps.size(): AchievementService.count("STAT_TRAPS_PLACED")
 	elif after.buildings.size() > before.buildings.size():
 		AchievementService.run.buildings_built = int(AchievementService.run.get("buildings_built",0))+1

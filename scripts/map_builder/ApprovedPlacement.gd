@@ -6,9 +6,13 @@ const Defense = preload("res://scripts/map_builder/DefenseLayout.gd")
 const Effects = preload("res://scripts/systems/FacilityGrowth.gd")
 const SIZE := Vector2i(32,18)
 const FIXED := ["entrance","throne","vault"]
+const TRAP_KINDS := ["spikes","sticky","push_pad","blast_mine","fear_statue"]
 const ROLES := {"watchtower":"watch_post","bait_treasure":"treasure","recovery_nest":"recovery","barracks":"barracks","ward_core":"ward_core"}
-const NAMES := {"watchtower":"map.watchtower","bait_treasure":"map.decoy_treasury","recovery_nest":"map.recovery_nest","barracks":"map.barracks","ward_core":"map.ward_core","entrance":"map.entrance","throne":"map.throne","vault":"map.vault","spikes":"map.spike_trap","sticky":"map.sticky_trap"}
+const NAMES := {"watchtower":"map.watchtower","bait_treasure":"map.decoy_treasury","recovery_nest":"map.recovery_nest","barracks":"map.barracks","ward_core":"map.ward_core","entrance":"map.entrance","throne":"map.throne","vault":"map.vault","spikes":"map.spike_trap","sticky":"map.sticky_trap","push_pad":"map.push_pad_trap","blast_mine":"map.blast_mine_trap","fear_statue":"map.fear_statue_trap"}
 const SAVE_PATH := "res://tmp/v130r_step2/copies/layout_test.json"
+
+static func is_trap(kind: String) -> bool:
+	return kind in TRAP_KINDS
 
 static func enabled() -> bool:
 	return bool(ProjectSettings.get_setting("debug/approved_map_step2",false))
@@ -33,7 +37,7 @@ static func initial(game: Node, grade: String = "E") -> Dictionary:
 				state.catalog[id].stage = int(stage.index); break
 	# Keep the established 40/60 prices: one early wave's gold buys a spike,
 	# while reusable crowd control costs 50% more. Stage-5 tuning is separate.
-	for id in ["spikes","sticky"]:
+	for id in TRAP_KINDS:
 		state.catalog[id] = {"name":NAMES[id],"size":Vector2i.ONE,"capacity":0,"cost":{"gold":int(Effects.catalog.traps[id].gold)},"unique":false,"stage":1,"aura":0.0}
 	for b in plan.buildings:
 		var r: Array = b.rect
@@ -346,7 +350,7 @@ static func preview(s: Dictionary, kind: String, origin: Vector2i, moving: Strin
 	if moving=="":
 		if s.stage<int(rule.stage): return {"ok":false,"errors":[LanguageSettings.text("map.castle_stage_not_unlocked")]}
 		if not can_pay(s,cost): return {"ok":false,"errors":[LanguageSettings.text("map.not_enough_resources")]}
-		if kind in ["spikes","sticky"]:
+		if is_trap(kind):
 			if not s.road_cells.has(origin) or s.water.has(origin): return {"ok":false,"errors":[LanguageSettings.text("map.place_only_on_dry_roads")]}
 			for t in s.traps:
 				if Vector2i(t.cell[0],t.cell[1])==origin: return {"ok":false,"errors":[LanguageSettings.text("map.overlaps_a_trap")]}
@@ -495,7 +499,7 @@ static func restore(data: Variant, baseline: Dictionary) -> Dictionary:
 	for row in s.buildings: row.paid.erase("food")
 	s.traps = []
 	for trap in data.get("traps",baseline.traps):
-		if not trap is Dictionary or not trap.get("cell") is Array or trap.cell.size()!=2 or trap.get("kind","") not in ["spikes","sticky"]: return {"ok":false,"errors":[LanguageSettings.text("map.invalid_saved_trap_format")]}
+		if not trap is Dictionary or not trap.get("cell") is Array or trap.cell.size()!=2 or not is_trap(str(trap.get("kind",""))): return {"ok":false,"errors":[LanguageSettings.text("map.invalid_saved_trap_format")]}
 		var restored: Dictionary = trap.duplicate(true)
 		restored.kind = str(trap.kind); restored.cell = [int(trap.cell[0]),int(trap.cell[1])]
 		if restored.has("owned_count"): restored.owned_count = int(restored.owned_count)

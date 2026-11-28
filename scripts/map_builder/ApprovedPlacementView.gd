@@ -14,7 +14,7 @@ const TITLE_FONT = preload("res://assets/fonts/NEXON_Maplestory_Bold.otf")
 const BODY_FONT = preload("res://assets/fonts/NEXON_Maplestory_Light.otf")
 const START_CENTER := Vector2(1930,1390)
 const START_ZOOM := .75
-const ICONS := {"barracks":"build_barracks","recovery_nest":"build_recovery_nest","ward_core":"build_ward_core","watchtower":"build_watchtower","bait_treasure":"build_decoy_treasure","spikes":"build_spike_trap","sticky":"build_sticky_trap"}
+const ICONS := {"barracks":"build_barracks","recovery_nest":"build_recovery_nest","ward_core":"build_ward_core","watchtower":"build_watchtower","bait_treasure":"build_decoy_treasure","spikes":"build_spike_trap","sticky":"build_sticky_trap","push_pad":"build_push_pad","blast_mine":"build_blast_mine","fear_statue":"build_fear_statue"}
 var placement: Dictionary
 var baseline: Dictionary
 var terrain_data: Dictionary
@@ -542,7 +542,7 @@ func _process(_delta: float) -> void:
 	mobile_actions.visible = build_kind!="" or monster_ui.drag_id!="" or command_pending
 	mobile_confirm.visible = build_kind!=""
 	mobile_confirm.disabled = not preview.get("ok",false)
-	mobile_rotate.visible = build_kind!="" and build_kind not in ["spikes","sticky"]
+	mobile_rotate.visible = build_kind!="" and not Placement.is_trap(build_kind)
 	if battle==null:
 		# Reuse the right phase panel while placing; leave the map feedback readable.
 		mobile_actions.columns=2
@@ -854,7 +854,7 @@ func update_preview(point: Vector2) -> void:
 	if cell==hover_cell: return
 	hover_cell = cell
 	preview = Placement.preview(placement,build_kind,cell,moving_id)
-	if UISettings.is_mobile_input() and preview.get("ok",false) and build_kind not in ["spikes","sticky"]:
+	if UISettings.is_mobile_input() and preview.get("ok",false) and not Placement.is_trap(build_kind):
 		var id := moving_id if moving_id!="" else build_kind+("_owned_" if placement.get("grade","") in ["D","C"] else "_")+str(preview.serial)
 		Placement.building(preview,id)["preferred"] = mobile_facing
 		preview = Placement.rebuild(preview)
@@ -867,7 +867,7 @@ func update_preview(point: Vector2) -> void:
 	if valid:
 		for c in preview.road_cells:
 			if not placement.road_cells.has(c): cell_highlight(preview_layer,c,Color(.8,.74,.59,.7))
-		if build_kind not in ["spikes","sticky"]:
+		if not Placement.is_trap(build_kind):
 			var id := moving_id if moving_id!="" else build_kind+("_owned_" if placement.get("grade","") in ["D","C"] else "_")+str(preview.serial)
 			for c in preview.influence.get(id,[]): cell_highlight(preview_layer,c,Color(.55,.45,1,.13))
 			var b := Placement.building(preview,id)
@@ -879,12 +879,12 @@ func update_preview(point: Vector2) -> void:
 	else:
 		status_text.text = LanguageSettings.text(Placement.NAMES[build_kind])+" · "+str(preview.get("errors",[LanguageSettings.text("map.cannot_place_here")])[0])
 	# Keep the ghost visible even over an invalid surface.
-	var asset := "traps/"+build_kind+".png" if build_kind in ["spikes","sticky"] else "interiors/"+build_kind+".png"
-	if not valid or build_kind in ["spikes","sticky"]:
+	var asset := "traps/"+build_kind+".png" if Placement.is_trap(build_kind) else "interiors/"+build_kind+".png"
+	if not valid or Placement.is_trap(build_kind):
 		var anchor := project(Vector2(cell)+Vector2(.5,.5)) if side==Vector2i.ONE else project(Vector2(cell.x,cell.y+side.y))
 		var ghost := Assembly.piece(self,asset,anchor,preview_layer); ghost.modulate = Color(1,1,1,.8) if valid else Color(.55,.51,.45,.75)
 	if valid: status_text.text = LanguageSettings.text(Placement.NAMES[build_kind])+LanguageSettings.text("map.ready_to_place")
-	if valid and build_kind in ["spikes","sticky"]:
+	if valid and Placement.is_trap(build_kind):
 		var warning:=Placement.Effects.trap_warning(preview,cell)
 		if warning!="": status_text.text+=" · "+warning
 	if is_instance_valid(facility_preview):
@@ -893,19 +893,33 @@ func update_preview(point: Vector2) -> void:
 		# status text for diagnostics without repeating it above the card tray.
 		status_text.visible=not valid
 		if valid:
-			var row: Dictionary={} if build_kind in ["spikes","sticky"] else Placement.building(preview,moving_id if moving_id!="" else build_kind+("_owned_" if placement.get("grade","") in ["D","C"] else "_")+str(preview.serial))
-			var model:=Placement.Effects.preview_model(preview,row,monster_ui.assignments,cell,build_kind if build_kind in ["spikes","sticky"] else "")
+			var row: Dictionary={} if Placement.is_trap(build_kind) else Placement.building(preview,moving_id if moving_id!="" else build_kind+("_owned_" if placement.get("grade","") in ["D","C"] else "_")+str(preview.serial))
+			var trap_kind_arg := build_kind if Placement.is_trap(build_kind) else ""
+			var model:=Placement.Effects.preview_model(preview,row,monster_ui.assignments,cell,trap_kind_arg)
+			var origin_world := project(Vector2(cell)+Vector2(.5,.5)) if Placement.is_trap(build_kind) else project(Vector2(row.rect.get_center()))
+			for slink in Placement.Effects.synergy_links(preview,row,cell,trap_kind_arg):
+				var line := Line2D.new()
+				line.points = PackedVector2Array([origin_world, project(Vector2(slink.target_cell)+Vector2(.5,.5))])
+				line.width = 4.0; line.default_color = Color(1.0, 0.85, 0.35, 0.9); line.antialiased = true
+				preview_layer.add_child(line)
 			var pieces: Array[String]=[]
 			if int(model.affected)>0:pieces.append(root.continuity.localized("수비 %d명","%d defenders","%d名守军")%int(model.affected))
 			pieces.append(root.continuity.localized("경로 %d칸","Route: %d tiles","距路径%d格")%int(model.distance))
 			var link_names: Array[String]=[]
 			for link in model.synergies:
-				link_names.append({"hospital":root.continuity.localized("야전 병원","Field hospital","野战医院"),"watch_trap":root.continuity.localized("망루·함정","Tower + trap","哨塔与陷阱"),"decoy_spike":root.continuity.localized("미끼·가시","Decoy + spikes","诱饵与尖刺")}.get(link,""))
+				link_names.append({
+					"hospital":root.continuity.localized("야전 병원","Field hospital","野战医院"),
+					"watch_trap":root.continuity.localized("망루·함정","Tower + trap","哨塔与陷阱"),
+					"decoy_spike":root.continuity.localized("미끼·가시","Decoy + spikes","诱饵与尖刺"),
+					"sticky_blast":root.continuity.localized("끈적·폭발","Sticky + blast","黏液与爆裂"),
+					"push_spike":root.continuity.localized("밀치기·가시","Push + spikes","弹射与尖刺"),
+					"watch_fear":root.continuity.localized("망루·공포","Tower + fear","哨塔与恐惧")
+				}.get(link,""))
 			facility_preview_text.text=" · ".join(pieces)
 			facility_synergy_chip.visible=not link_names.is_empty();facility_synergy_name.text=" · ".join(link_names)
 			facility_synergy_chip.custom_minimum_size.x=facility_synergy_name.get_theme_font("font").get_string_size(facility_synergy_name.text,HORIZONTAL_ALIGNMENT_LEFT,-1,facility_synergy_name.get_theme_font_size("font_size")).x+48
 			facility_preview.set_meta("facility_preview",model)
-			if build_kind in ["spikes","sticky"]:
+			if Placement.is_trap(build_kind):
 				var warning:=Placement.Effects.trap_warning(preview,cell)
 				if warning!="": facility_preview_text.text+=" · "+root.continuity.localized("경로 밖 함정","Off-path trap","陷阱远离路径");facility_preview.tooltip_text=warning
 			var available: float=facility_preview.get_child(0).size.x-(facility_synergy_chip.custom_minimum_size.x+24 if facility_synergy_chip.visible else 0)

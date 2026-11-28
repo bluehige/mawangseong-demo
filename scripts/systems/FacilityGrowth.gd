@@ -10,6 +10,10 @@ static func spike_damage(stage: int) -> int:
 	var row: Dictionary=catalog.traps.spikes
 	return roundi(float(row.damage)*float(row.stage_scale[clampi(stage-1,0,row.stage_scale.size()-1)]))
 
+static func blast_damage(stage: int) -> int:
+	var row: Dictionary=catalog.traps.blast_mine
+	return roundi(float(row.damage)*float(row.stage_scale[clampi(stage-1,0,row.stage_scale.size()-1)]))
+
 static func effects(s: Dictionary, b: Dictionary) -> Dictionary:
 	var result: Dictionary={"radius":0.0}
 	for key in catalog.facilities.get(str(b.get("kind","")),{}):
@@ -113,6 +117,9 @@ static func card_text(s: Dictionary, kind: String) -> String:
 		"bait_treasure": return line % int(catalog.daily.decoy_gold)
 		"spikes": return line % spike_damage(int(s.stage))
 		"sticky": return line % [percent(1.0-float(catalog.traps.sticky.speed_factor)),str(catalog.traps.sticky.seconds)]
+		"push_pad": return line % [int(catalog.traps.push_pad.knockback_cells),float(catalog.traps.push_pad.cooldown)]
+		"blast_mine": return line % [blast_damage(int(s.stage)),int(catalog.traps.blast_mine.max_charges)]
+		"fear_statue": return line % [float(catalog.traps.fear_statue.fear_seconds),float(catalog.traps.fear_statue.cooldown)]
 	return line
 
 static func preview_model(s: Dictionary, b: Dictionary, assignments: Dictionary, cell: Vector2i, trap: String = "") -> Dictionary:
@@ -148,16 +155,42 @@ static func trap_neighbor(rect: Rect2i, cell: Vector2i) -> bool:
 	var nearest:=cell.clamp(rect.position,rect.end-Vector2i.ONE)
 	return absi(cell.x-nearest.x)+absi(cell.y-nearest.y)==int(catalog.synergies.trap_neighbor_distance)
 
-static func synergy_ids(s: Dictionary, b: Dictionary = {}, cell: Vector2i = Vector2i(-999,-999), trap: String = "", disabled: Array = []) -> Array[String]:
-	var ids: Array[String]=[]
+static func synergy_links(s: Dictionary, b: Dictionary = {}, cell: Vector2i = Vector2i(-999,-999), trap: String = "", disabled: Array = []) -> Array[Dictionary]:
+	var links: Array[Dictionary] = []
+	var seen := {}
 	if b.get("kind")=="recovery_nest" and str(b.get("id","")) not in disabled:
 		for other in s.buildings:
-			if other.kind=="barracks" and other.id not in disabled and adjacent(b.rect,other.rect): ids.append("hospital"); break
+			if other.kind=="barracks" and other.id not in disabled and adjacent(b.rect,other.rect) and not seen.has("hospital"):
+				seen["hospital"] = true
+				links.append({"id":"hospital","target_cell":Vector2i(other.rect.get_center())})
+				break
 	if trap!="":
 		for other in s.buildings:
 			if other.id in disabled: continue
-			if other.kind=="watchtower" and cell in s.influence.get(other.id,[]) and "watch_trap" not in ids: ids.append("watch_trap")
-			if other.kind=="bait_treasure" and trap=="spikes" and trap_neighbor(other.rect,cell) and "decoy_spike" not in ids: ids.append("decoy_spike")
+			if other.kind=="watchtower" and cell in s.influence.get(other.id,[]):
+				var w_id := "watch_fear" if trap=="fear_statue" else "watch_trap"
+				if not seen.has(w_id):
+					seen[w_id] = true
+					links.append({"id":w_id,"target_cell":Vector2i(other.rect.get_center())})
+			if other.kind=="bait_treasure" and trap=="spikes" and trap_neighbor(other.rect,cell) and not seen.has("decoy_spike"):
+				seen["decoy_spike"] = true
+				links.append({"id":"decoy_spike","target_cell":Vector2i(other.rect.get_center())})
+		for other_trap in s.get("traps",[]):
+			var tc := Vector2i(int(other_trap.cell[0]),int(other_trap.cell[1]))
+			if absi(tc.x-cell.x)+absi(tc.y-cell.y)!=1: continue
+			var ok_kind := str(other_trap.get("kind",""))
+			if ((trap=="blast_mine" and ok_kind=="sticky") or (trap=="sticky" and ok_kind=="blast_mine")) and not seen.has("sticky_blast"):
+				seen["sticky_blast"] = true
+				links.append({"id":"sticky_blast","target_cell":tc})
+			elif ((trap=="push_pad" and ok_kind=="spikes") or (trap=="spikes" and ok_kind=="push_pad")) and not seen.has("push_spike"):
+				seen["push_spike"] = true
+				links.append({"id":"push_spike","target_cell":tc})
+	return links
+
+static func synergy_ids(s: Dictionary, b: Dictionary = {}, cell: Vector2i = Vector2i(-999,-999), trap: String = "", disabled: Array = []) -> Array[String]:
+	var ids: Array[String]=[]
+	for row in synergy_links(s,b,cell,trap,disabled):
+		ids.append(str(row.id))
 	return ids
 
 static func enemy_route_cells(s: Dictionary) -> Dictionary:

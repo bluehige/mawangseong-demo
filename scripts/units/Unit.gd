@@ -181,6 +181,8 @@ var duo_redirect_target: UnitActor = null
 var damage_redirect_in_progress := false
 var rescue_phase_timer: float = 0.0
 var action_interrupt_timer: float = 0.0
+var fear_timer: float = 0.0
+var fear_immunity_timer: float = 0.0
 var seal_move_lock_timer: float = 0.0
 var seal_skill_lock_timer: float = 0.0
 var seal_target_immunity_timer: float = 0.0
@@ -354,6 +356,8 @@ func _physics_process(delta: float) -> void:
 	_refresh_night_relay_multipliers()
 	royal_jelly_redirect_timer = maxf(0.0, royal_jelly_redirect_timer - delta)
 	action_interrupt_timer = maxf(0.0, action_interrupt_timer - delta)
+	fear_timer = maxf(0.0, fear_timer - delta)
+	fear_immunity_timer = maxf(0.0, fear_immunity_timer - delta)
 	seal_move_lock_timer = maxf(0.0, seal_move_lock_timer - delta)
 	seal_skill_lock_timer = maxf(0.0, seal_skill_lock_timer - delta)
 	seal_target_immunity_timer = maxf(0.0, seal_target_immunity_timer - delta)
@@ -543,6 +547,17 @@ func _record_blocked_damage(amount: int) -> void:
 	var game = _game_root()
 	if faction=="monster" and game!=null and amount>0:
 		game._record_monster_contribution(unit_id,"blocked_damage",amount)
+
+func apply_interrupt(seconds: float) -> void:
+	action_interrupt_timer = maxf(action_interrupt_timer, seconds)
+
+func apply_fear(seconds: float, immunity_after: float = 4.0) -> bool:
+	if fear_immunity_timer > 0.0 or seconds <= 0.0:
+		return false
+	fear_timer = maxf(fear_timer, seconds)
+	fear_immunity_timer = maxf(fear_immunity_timer, seconds + immunity_after)
+	stop_navigation()
+	return true
 
 func is_alive() -> bool:
 	_sync_crown_body()

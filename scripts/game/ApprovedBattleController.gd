@@ -30,6 +30,8 @@ var direct_unit: Node
 var temporary_traps: Array[Dictionary] = []
 var duration_modifiers: Array[Dictionary] = []
 var trap_next_hits := {}
+var trap_charges := {}
+var telegraphs: RefCounted = null
 var trap_events: Array[Dictionary] = []
 var skill_events: Array[Dictionary] = []
 var goal_events: Array[Dictionary] = []
@@ -126,6 +128,7 @@ func begin(map_view: Control) -> void:
 	root.current_screen = Constants.SCREEN_COMBAT
 	root._update_combat_music(Constants.SCREEN_MANAGEMENT, Constants.SCREEN_COMBAT)
 	reset_command()
+	trap_next_hits.clear(); trap_charges.clear()
 	root.combat_time = 0.0; root.combat_speed = UISettings.preferred_combat_speed if UISettings.remember_combat_speed else 1.0; root.combat_paused = false
 	root.spawned_count = 0; root.thief_steal_timers.clear(); root.treasure_gold_stolen_this_battle = 0
 	root.thieves_spawned_this_battle = 0; root.thieves_escaped_this_battle = 0
@@ -481,6 +484,9 @@ func _update_hero_dashes(delta: float) -> void:
 
 func update_enemy_path(unit: Node) -> void:
 	if promotions.contracts.swallowed(unit): return
+	if unit.fear_timer > 0.0:
+		move_unit_to_point(unit, map.center("entrance"), true)
+		return
 	# Resolve illusion expiry even during melee, but never consume a real
 	# waypoint when the actor has only reached its temporary false destination.
 	var following_false_goal: bool=promotions.false_path(unit) or monster_skills.update_false_goal(unit)
@@ -537,6 +543,7 @@ func _hold_attack_position(unit: Node, target: Node) -> bool:
 
 func try_attack(attacker: Node, opponents: Array) -> void:
 	if promotions.contracts.swallowed(attacker) or promotions.contracts.rolling(attacker): return
+	if attacker.faction == Constants.FACTION_ENEMY and attacker.fear_timer > 0.0: return
 	if promotions.charging_stealth(attacker): return
 	if attacker.combat_feel!=null and attacker.combat_feel.locked(): return
 	if attacker.faction==Constants.FACTION_ENEMY and enemy_engagement_target(attacker)==null: return
@@ -740,30 +747,90 @@ func tick_theft(enemy: Node, delta: float) -> void:
 		root.treasure_gold_stolen_this_battle += stolen; root.thieves_completed_theft_this_battle += 1
 		root.thief_steal_timers[enemy] = -999.0; enemy.goal_room = "entrance"
 
+func apply_road_knockback(enemy: Node, cells_back: int) -> bool:
+	if not is_instance_valid(enemy) or not enemy.is_alive() or cells_back <= 0:
+		return false
+	var effective_cells := mini(1, cells_back) if enemy.unit_id in Presentation.BOSSES else cells_back
+	var start_cell: Vector2i = map.nearest_cell(enemy.position)
+	var ent_cell: Vector2i = map.layout.doors.entrance.front[0]
+	var back_path: Array = map.path_cells(start_cell, ent_cell)
+	if back_path.size() <= 1:
+		return false
+	var step_idx := mini(effective_cells, back_path.size() - 1)
+	enemy.position = map.clamp_to_walkable(map.world(back_path[step_idx]))
+	enemy.stop_navigation()
+	enemy.remove_meta("road_destination")
+	enemy.apply_interrupt(0.35)
+	enemy.set_meta("pushed_until", root.combat_time + 2.5)
+	return true
+
 func apply_cell_traps(enemy: Node) -> void:
 	var c: Vector2i = map.cell(enemy.position); var kind: String = map.trap_cells.get(c,"")
 	if kind=="": return
 	var key := str(enemy.get_instance_id())+":"+str(c)
+	if kind in ["push_pad","blast_mine","fear_statue"]: key = "cell:"+kind+":"+str(c)
 	if root.combat_time<float(trap_next_hits.get(key,0)): return
-	trap_next_hits[key] = root.combat_time+2.0*root._update2_cycle_effect_value("trap_cooldown_multiplier",1.0)
 	var damage := 0
 	var links:=trap_synergies(c,kind)
 	var effect:=float(FacilityGrowth.catalog.synergies.watch_trap_effect) if "watch_trap" in links else 1.0
 	if kind=="spikes":
+		trap_next_hits[key] = root.combat_time+2.0*root._update2_cycle_effect_value("trap_cooldown_multiplier",1.0)
 		if enemy.unit_id=="thief" and "decoy_spike" in links: effect*=float(FacilityGrowth.catalog.synergies.decoy_spike_thief_damage)
+		if "push_spike" in links or float(enemy.get_meta("pushed_until",-1.0))>root.combat_time:
+			effect*=float(FacilityGrowth.catalog.synergies.push_spike_bonus)
 		var before:=int(enemy.hp)
 		enemy.receive_damage(roundi(FacilityGrowth.spike_damage(int(view.placement.stage))*effect))
 		damage=maxi(0,before-int(enemy.hp))
 		if not enemy.is_alive(): AchievementService.count("STAT_TRAP_KILLS")
-	else:
+	elif kind=="sticky":
+		trap_next_hits[key] = root.combat_time+2.0*root._update2_cycle_effect_value("trap_cooldown_multiplier",1.0)
 		enemy.apply_slow((float(FacilityGrowth.catalog.traps.sticky.seconds)*trap_duration_multiplier(c)+monster_skills.sticky_extra(c))*effect,float(FacilityGrowth.catalog.traps.sticky.speed_factor))
 		if temporary_traps.any(func(t): return t.cell == c and str(t.source_id) == "slime_trail"):
 			AchievementService.count("STAT_SNAIL_SLOW")
+	elif kind=="push_pad":
+		var rule: Dictionary = FacilityGrowth.catalog.traps.push_pad
+		trap_next_hits[key] = root.combat_time + float(rule.cooldown) * root._update2_cycle_effect_value("trap_cooldown_multiplier", 1.0)
+		apply_road_knockback(enemy, int(rule.knockback_cells))
+		enemy.apply_interrupt(float(rule.interrupt_seconds))
+		if telegraphs != null: telegraphs.try_counter(enemy, "trap_push")
+	elif kind=="blast_mine":
+		var rule: Dictionary = FacilityGrowth.catalog.traps.blast_mine
+		var charges := int(trap_charges.get(c, int(rule.max_charges)))
+		if charges <= 0: return
+		trap_charges[c] = charges - 1
+		trap_next_hits[key] = root.combat_time + float(rule.cooldown) * root._update2_cycle_effect_value("trap_cooldown_multiplier", 1.0)
+		var radius_px := float(rule.radius_cells) * 71.554175
+		var center_world := map.world(c)
+		var base_blast := float(FacilityGrowth.blast_damage(int(view.placement.stage))) * effect
+		for target_enemy in root.enemy_units:
+			if not is_instance_valid(target_enemy) or not target_enemy.is_alive(): continue
+			if target_enemy.position.distance_to(center_world) <= radius_px:
+				var mult := float(FacilityGrowth.catalog.synergies.sticky_blast_bonus) if ("sticky_blast" in links or target_enemy.slow_timer > 0.0) else 1.0
+				var before := int(target_enemy.hp)
+				target_enemy.receive_damage(roundi(base_blast * mult))
+				damage += maxi(0, before - int(target_enemy.hp))
+				target_enemy.apply_interrupt(float(rule.stun_seconds))
+				if telegraphs != null: telegraphs.try_counter(target_enemy, "trap_blast")
+				if not target_enemy.is_alive(): AchievementService.count("STAT_TRAP_KILLS")
+	elif kind=="fear_statue":
+		var rule: Dictionary = FacilityGrowth.catalog.traps.fear_statue
+		trap_next_hits[key] = root.combat_time + float(rule.cooldown) * root._update2_cycle_effect_value("trap_cooldown_multiplier", 1.0)
+		var radius_px := float(rule.radius_cells) * 71.554175
+		var center_world := map.world(c)
+		var fear_link_mult := float(FacilityGrowth.catalog.synergies.watch_fear_bonus) if "watch_fear" in links else 1.0
+		for target_enemy in root.enemy_units:
+			if not is_instance_valid(target_enemy) or not target_enemy.is_alive(): continue
+			if target_enemy.position.distance_to(center_world) <= radius_px:
+				var dur := float(rule.fear_seconds) * fear_link_mult
+				if target_enemy.unit_id in Presentation.BOSSES: dur *= float(rule.boss_fear_scale)
+				target_enemy.apply_fear(dur)
+				if telegraphs != null: telegraphs.try_counter(target_enemy, "trap_fear")
 	trap_events.append({"time":root.combat_time,"kind":kind,"cell":str(c),"damage":damage,"enemy":enemy.unit_id,"synergies":links})
 	root._record_facility_effect_stat("trap_damage",damage)
 	if not links.is_empty(): root._record_facility_effect_stat("synergy_applications",1)
 	# Existing GPT tile artwork flashes; no procedural geometry or new drawing.
-	var flash: Sprite2D = view.cell_highlight(visuals,c,Color(1,.5,.15,.8) if kind=="spikes" else Color(.35,1,.6,.8))
+	var flash_color := Color(1,.5,.15,.8) if kind in ["spikes","blast_mine"] else (Color(.7,.45,1,.85) if kind=="fear_statue" else (Color(.35,.85,1,.85) if kind=="push_pad" else Color(.35,1,.6,.8)))
+	var flash: Sprite2D = view.cell_highlight(visuals,c,flash_color)
 	flash.z_index = 3500
 	var tween := view.create_tween(); tween.tween_property(flash,"modulate:a",0,.55); tween.tween_callback(flash.queue_free)
 
@@ -1109,6 +1176,7 @@ func issue_command(id: String, point: Vector2 = Vector2.INF, target: Node = null
 	if id not in ["rally","focus_attack","emergency_retreat","hold_ground","lure_retreat"] or not running: return false
 	if id=="focus_attack" and (not is_instance_valid(target) or target not in root.enemy_units or not target.is_alive()): return false
 	reset_command()
+	trap_next_hits.clear(); trap_charges.clear()
 	command = id; command_target = target if id=="focus_attack" else null; command_until = root.combat_time+COMMAND_SECONDS
 	command_point = map.clamp_to_walkable(point) if point!=Vector2.INF else map.center("recovery_nest" if map.layout.doors.has("recovery_nest") else "throne")
 	if id=="emergency_retreat" and point==Vector2.INF:
@@ -1162,6 +1230,7 @@ func finish_combat(win: bool, reason: String) -> void:
 		for unit in root.monster_units: root.v130r_story.bark(root,unit,"victory")
 	Ach.finish(self,win)
 	reset_command()
+	trap_next_hits.clear(); trap_charges.clear()
 	if camera_shake_left>0:
 		view.set_camera(view.camera_center-camera_shake_offset,view.camera_scale)
 		camera_shake_left = 0; camera_shake_offset = Vector2.ZERO
