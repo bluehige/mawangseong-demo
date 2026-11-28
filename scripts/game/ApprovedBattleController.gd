@@ -31,7 +31,7 @@ var temporary_traps: Array[Dictionary] = []
 var duration_modifiers: Array[Dictionary] = []
 var trap_next_hits := {}
 var trap_charges := {}
-var telegraphs: RefCounted = null
+var telegraphs = preload("res://scripts/combat/EnemyTelegraphRuntime.gd").new()
 var trap_events: Array[Dictionary] = []
 var skill_events: Array[Dictionary] = []
 var goal_events: Array[Dictionary] = []
@@ -165,6 +165,7 @@ func begin(map_view: Control) -> void:
 	promotions.setup(self)
 	spec_effects.setup(self)
 	duos.setup(self)
+	telegraphs.setup(self)
 	root.v130r_story.reset_battle()
 	for unit in root.monster_units:
 		if not root._retry_skip_presentation(): root.v130r_story.bark(root,unit,"deployed")
@@ -311,6 +312,7 @@ func physics_process(delta: float) -> void:
 	monster_skills.tick(sim_delta)
 	promotions.tick(sim_delta)
 	spec_effects.tick(sim_delta)
+	telegraphs.tick(sim_delta)
 	_update_sfx_cooldowns(delta); damage_presentation.tick(delta)
 	spawn_ready_enemies(sim_delta); refresh_unit_rooms()
 	root._update_facility_disables(sim_delta,delta)
@@ -544,12 +546,29 @@ func _hold_attack_position(unit: Node, target: Node) -> bool:
 func try_attack(attacker: Node, opponents: Array) -> void:
 	if promotions.contracts.swallowed(attacker) or promotions.contracts.rolling(attacker): return
 	if attacker.faction == Constants.FACTION_ENEMY and attacker.fear_timer > 0.0: return
+	if attacker.faction == Constants.FACTION_ENEMY and telegraphs.is_casting(attacker): return
 	if promotions.charging_stealth(attacker): return
 	if attacker.combat_feel!=null and attacker.combat_feel.locked(): return
 	if attacker.faction==Constants.FACTION_ENEMY and enemy_engagement_target(attacker)==null: return
 	if attacker==direct_unit and not attacker.path_points.is_empty(): return
 	if attacker.faction==Constants.FACTION_MONSTER and root.combat_time<command_until and command in ["rally","emergency_retreat","lure_retreat"] and not attacker.path_points.is_empty(): return
+	if attacker.faction==Constants.FACTION_ENEMY and (bool(attacker.get_meta("difficulty_elite",false)) or attacker.unit_id in Presentation.BOSSES) and attacker.attack_cooldown<=0.0 and attacker.action_interrupt_timer<=0.0:
+		var surge_target := _combat_action_target(attacker, opponents, attacker.attack_range)
+		if surge_target != null:
+			var cast_kind := "boss_special" if attacker.unit_id in Presentation.BOSSES else "elite_surge"
+			var mult := float(telegraphs.catalog.get("casts", {}).get(cast_kind, {}).get("damage_mult", 1.6))
+			if telegraphs.start_cast(attacker, cast_kind, _finish_telegraph_strike.bind(attacker, surge_target, mult)):
+				return
 	super.try_attack(attacker,opponents)
+
+func _finish_telegraph_strike(attacker: Node, target: Node, mult: float) -> void:
+	if not running or not is_instance_valid(attacker) or not attacker.is_alive() or not is_instance_valid(target) or not target.is_alive():
+		return
+	attacker.attack_cooldown = attacker.effective_attack_interval()
+	var dmg := maxi(1, roundi(float(attacker.effective_atk()) * mult))
+	target.receive_damage(dmg)
+	if combat_feel_enabled and skill_presentation != null:
+		skill_presentation.impact(target, true, false)
 
 func prioritizes_throne(enemy: Node) -> bool:
 	return enemy.faction==Constants.FACTION_ENEMY and enemy.goal_room=="throne" and bool(enemy.get_meta("attack_throne",false)) and bool(enemy.get_meta("objective_priority",false)) and enemy_engagement_target(enemy)==null
@@ -702,17 +721,23 @@ func update_room_effects(delta: float) -> void:
 			else: _finish_throne_hit(enemy,damage)
 		elif enemy.unit_id=="thief": tick_theft(enemy,delta)
 		elif str(enemy.get_meta("goal_type",""))=="facility" and (map.layout.get("grade","") not in ["D","C"] or enemy.goal_room not in ["entrance","throne","vault"]) and enemy.attack_cooldown<=0 and enemy.action_interrupt_timer<=0:
-			achievement_state.facility_disabled = int(achievement_state.facility_disabled)+1
-			if enemy.unit_id=="engineer":
-				# Count completed sabotage actions, including overlapping refreshes.
-				# These are reporting fields only; keep the existing effect and route.
-				root.engineers_reached_facility_this_battle += 1
-				root.facility_disables_this_battle += 1
-				root.engineer_disabled_facility_rooms[enemy.goal_room] = true
-			map.rooms[enemy.goal_room]["disabled_until"] = root.combat_time+ENGINEER_DISABLE_SECONDS*GameState.Difficulty.combat_multiplier(GameState.difficulty,"engineer_disable","duration_multiplier")
-			enemy.attack_cooldown = enemy.effective_attack_interval()
-			enemy.goal_room = "throne"
-			move_unit_to_room(enemy,"throne")
+			if telegraphs.is_casting(enemy): continue
+			telegraphs.start_cast(enemy, "engineer_sabotage", _complete_engineer_sabotage.bind(enemy))
+
+func _complete_engineer_sabotage(enemy: Node) -> void:
+	if not is_instance_valid(enemy) or not enemy.is_alive(): return
+	if not map.rooms.has(enemy.goal_room): return
+	achievement_state.facility_disabled = int(achievement_state.facility_disabled)+1
+	if enemy.unit_id=="engineer":
+		# Count completed sabotage actions, including overlapping refreshes.
+		# These are reporting fields only; keep the existing effect and route.
+		root.engineers_reached_facility_this_battle += 1
+		root.facility_disables_this_battle += 1
+		root.engineer_disabled_facility_rooms[enemy.goal_room] = true
+	map.rooms[enemy.goal_room]["disabled_until"] = root.combat_time+ENGINEER_DISABLE_SECONDS*GameState.Difficulty.combat_multiplier(GameState.difficulty,"engineer_disable","duration_multiplier")
+	enemy.attack_cooldown = enemy.effective_attack_interval()
+	enemy.goal_room = "throne"
+	move_unit_to_room(enemy,"throne")
 
 func _finish_throne_hit(enemy: Node, damage: int) -> void:
 	if promotions.contracts.swallowed(enemy): return
@@ -741,6 +766,9 @@ func tick_theft(enemy: Node, delta: float) -> void:
 	if not root.thief_steal_timers.has(enemy): root.thieves_reached_treasure_this_battle += 1
 	var time: float = float(root.thief_steal_timers.get(enemy,0))+delta*monster_skills.slow_theft(enemy)
 	root.thief_steal_timers[enemy] = time
+	if time>=2.5 and time<5.0 and not telegraphs.is_casting(enemy):
+		telegraphs.start_cast(enemy, "thief_steal", Callable(), func():
+			if is_instance_valid(enemy): root.thief_steal_timers[enemy] = 0.0)
 	if time>=5:
 		var stolen: int = mini(roundi(100*GameState.Difficulty.combat_multiplier(GameState.difficulty,"thief_theft","multiplier")),GameState.gold); GameState.gold -= stolen
 		enemy.set_meta("stolen_gold",int(enemy.get_meta("stolen_gold",0))+stolen)
@@ -908,6 +936,9 @@ func _commit_and_notify_skill(intent: Dictionary) -> bool:
 		duos.skill(intent.caster,str(intent.skill_id))
 		var recipients: Array = intent.get("zone_targets",[]).duplicate()
 		if recipients.is_empty(): recipients.append(intent.get("target"))
+		for recipient in recipients:
+			if is_instance_valid(recipient) and recipient is Node and recipient.faction == Constants.FACTION_ENEMY:
+				telegraphs.try_counter(recipient, "skill_" + str(intent.skill_id))
 		present_skill(intent.caster,str(intent.skill_id),recipients)
 	return applied
 
@@ -1176,7 +1207,6 @@ func issue_command(id: String, point: Vector2 = Vector2.INF, target: Node = null
 	if id not in ["rally","focus_attack","emergency_retreat","hold_ground","lure_retreat"] or not running: return false
 	if id=="focus_attack" and (not is_instance_valid(target) or target not in root.enemy_units or not target.is_alive()): return false
 	reset_command()
-	trap_next_hits.clear(); trap_charges.clear()
 	command = id; command_target = target if id=="focus_attack" else null; command_until = root.combat_time+COMMAND_SECONDS
 	command_point = map.clamp_to_walkable(point) if point!=Vector2.INF else map.center("recovery_nest" if map.layout.doors.has("recovery_nest") else "throne")
 	if id=="emergency_retreat" and point==Vector2.INF:
@@ -1225,6 +1255,7 @@ func reset_command() -> void:
 
 func finish_combat(win: bool, reason: String) -> void:
 	if not running: return
+	if telegraphs != null: telegraphs.clear()
 	promotions.contracts.dispose()
 	if win:
 		for unit in root.monster_units: root.v130r_story.bark(root,unit,"victory")
@@ -1259,6 +1290,7 @@ func call_deferred_result(win: bool, reason: String) -> void:
 
 func dispose_mobile_presentation() -> void:
 	# Abandon/retry kills lifetimes as well as tweens. EffectRoot survives screens.
+	if telegraphs != null: telegraphs.clear()
 	_dispose_mobile_cutins()
 	if is_instance_valid(skill_presentation): skill_presentation.dispose(); skill_presentation = null
 	if combat_effects!=null: combat_effects.dispose(); combat_effects = null
@@ -1308,7 +1340,10 @@ func _perform_standard_attack(attacker: Node, target: Node, fighting_retreat: bo
 	attacker.remove_meta("feel_basic_stealth")
 	var result := super._perform_standard_attack(attacker,target,fighting_retreat,contact_callback)
 	if result.get("queued",false): return result
-	if result.get("applied",false): monster_skills.on_hit(attacker,target)
+	if result.get("applied",false):
+		monster_skills.on_hit(attacker,target)
+		if attacker.faction == Constants.FACTION_MONSTER and command_remaining() > 0 and command == "focus_attack" and target == command_target:
+			telegraphs.try_counter(target, "focus_attack")
 	duos.hit(attacker,target,result.get("applied",false))
 	return result
 
@@ -1329,7 +1364,34 @@ func _finish_feel_contact(attacker: Node, target: Node, damage: int, impact: Dic
 	# Keep the committed target and original damage computation/cooldown values.
 	_resolve_standard_melee_contact(attacker,target,damage,impact,callback)
 	monster_skills.on_hit(attacker,target)
+	if attacker.faction == Constants.FACTION_MONSTER and command_remaining() > 0 and command == "focus_attack" and target == command_target:
+		telegraphs.try_counter(target, "focus_attack")
 	duos.hit(attacker,target,true)
+
+func show_counter_banner(enemy: Node) -> void:
+	if not is_instance_valid(enemy) or not is_instance_valid(visuals) or not visuals.is_inside_tree():
+		return
+	var banner := Label.new()
+	banner.name = "V150CounterBanner"
+	banner.text = telegraphs.localized(telegraphs.catalog.get("counter_banner", {}))
+	banner.add_theme_font_override("font", view.TITLE_FONT)
+	banner.add_theme_font_size_override("font_size", UISettings.scaled_font_size(22))
+	banner.add_theme_color_override("font_color", Color("#ffe066"))
+	banner.add_theme_color_override("font_outline_color", Color(0.15, 0.06, 0.0, 1.0))
+	banner.add_theme_constant_override("outline_size", 4)
+	banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	banner.z_as_relative = false; banner.z_index = 3950
+	banner.position = enemy.position + Vector2(-56, -96)
+	visuals.add_child(banner)
+	var tw := _create_combat_tween()
+	tw.tween_property(banner, "position:y", banner.position.y - 28.0, 0.9)
+	tw.parallel().tween_property(banner, "modulate:a", 0.0, 0.9)
+	tw.tween_callback(func():
+		if is_instance_valid(banner): banner.queue_free())
+	if is_instance_valid(enemy.sprite):
+		enemy.sprite.modulate = Color(1.6, 1.4, 0.7, 1.0)
+		var st := _create_combat_tween()
+		st.tween_property(enemy.sprite, "modulate", Color.WHITE, 0.35)
 
 func on_unit_downed(unit: Node) -> void:
 	promotions.contracts.on_downed(unit)

@@ -75,7 +75,8 @@ static func record(asset: String, anchor: Vector2, extra: float = 0) -> Dictiona
 
 static func piece(view: Control, asset: String, anchor: Vector2, parent: Node = null) -> Sprite2D:
 	if asset.begins_with("dc/"): view.textures[asset] = view.texture("res://assets/maps/v130r_step10/"+asset.trim_prefix("dc/"))
-	var pivot: Array = view.state.assets[asset].pivot
+	var default_pivot: Array = [64, 80] if asset == "traps/fear_statue.png" else [64, 56]
+	var pivot: Array = view.state.assets.get(asset, {}).get("pivot", default_pivot)
 	var sprite: Sprite2D = view.image_node(asset,(anchor-Vector2(pivot[0],pivot[1])).round())
 	if parent!=null: sprite.reparent(parent)
 	return sprite

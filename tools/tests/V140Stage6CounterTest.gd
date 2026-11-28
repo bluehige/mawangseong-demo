@@ -16,7 +16,7 @@ func run() -> void:
 	first.position=battle.goal_point(first); first.attack_cooldown=0; first.action_interrupt_timer=1
 	battle.update_room_effects(.1)
 	expect(game.facility_disables_this_battle==0,"interrupted action contributes no disable")
-	first.action_interrupt_timer=0; battle.update_room_effects(.1)
+	first.action_interrupt_timer=0; battle.update_room_effects(.1); battle.telegraphs.tick(2.6)
 	expect(game.engineers_reached_facility_this_battle==1 and game.facility_disables_this_battle==1,"completed action increments actual counters once")
 	expect(is_equal_approx(float(battle.map.rooms.barracks.disabled_until)-time,12.5),"reporting preserves actual hard disable duration")
 	expect(first.goal_room=="throne","reporting preserves existing post-action objective")
@@ -25,7 +25,7 @@ func run() -> void:
 	battle.spawn_enemy("engineer",{"target_room_id":"barracks"})
 	var second: Node=game.enemy_units[-1]
 	second.position=battle.goal_point(second); second.attack_cooldown=0
-	battle.update_room_effects(.1)
+	battle.update_room_effects(.1); battle.telegraphs.tick(2.6)
 	expect(game.engineers_spawned_this_battle==2 and game.engineers_reached_facility_this_battle==2,"overlapping arrivals have independent denominators")
 	expect(game.facility_disables_this_battle==2 and game.engineer_disabled_facility_rooms.size()==1,"two actual actions on one facility remain two actions and one unique room")
 	expect(game._engineer_facilities_saved_count()==0,"disabled target is not incorrectly reported as saved")
