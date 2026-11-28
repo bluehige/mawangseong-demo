@@ -33,6 +33,7 @@ var trap_next_hits := {}
 var trap_charges := {}
 var telegraphs = preload("res://scripts/combat/EnemyTelegraphRuntime.gd").new()
 var demon_powers = preload("res://scripts/combat/DemonPowerRuntime.gd").new()
+var decoration_bonuses: Dictionary = {}
 var trap_events: Array[Dictionary] = []
 var skill_events: Array[Dictionary] = []
 var goal_events: Array[Dictionary] = []
@@ -168,6 +169,8 @@ func begin(map_view: Control) -> void:
 	duos.setup(self)
 	telegraphs.setup(self)
 	demon_powers.setup(self)
+	decoration_bonuses = preload("res://scripts/map_builder/PlotDecorationRules.gd").combat_bonuses(view.placement.get("decorations", []))
+	demon_powers.bonus_mana = int(decoration_bonuses.get("mana_bonus", 0))
 	root.v130r_story.reset_battle()
 	for unit in root.monster_units:
 		if not root._retry_skip_presentation(): root.v130r_story.bark(root,unit,"deployed")
@@ -613,6 +616,8 @@ func _facility_attack_multiplier(attacker: Node, target: Node) -> float:
 	var base := 1.0+facility_value(attacker,"barracks","attack_bonus") if attacker.faction==Constants.FACTION_MONSTER else 1.0
 	if attacker.faction==Constants.FACTION_MONSTER and is_instance_valid(target) and target.faction==Constants.FACTION_ENEMY:
 		base*=1.0+facility_value(target,"watchtower","damage_bonus")
+	if attacker.faction == Constants.FACTION_MONSTER:
+		base *= 1.0 + float(decoration_bonuses.get("attack_bonus", 0.0)) + float(decoration_bonuses.get("crit_bonus", 0.0)) * 0.5
 	base *= demon_powers.attack_bonus(attacker) * demon_powers.damage_taken_multiplier(target)
 	return base
 
@@ -712,7 +717,7 @@ func update_room_effects(delta: float) -> void:
 			if not bool(enemy.get_meta("facility_watch_slow",false)): root._record_facility_effect_stat("watch_post_slow_applications",1)
 		# An aura has no timed status lifetime: refreshing apply_slow would
 		# also keep stronger, unrelated skill/trap slows alive indefinitely.
-		enemy.set_meta("facility_move_factor",1.0-watch_slow)
+		enemy.set_meta("facility_move_factor",(1.0-watch_slow)*(1.0-float(decoration_bonuses.get("enemy_slow_bonus",0.0))))
 		enemy.set_meta("facility_watch_slow",watch_slow>0.0)
 		apply_cell_traps(enemy)
 		var reached: bool = enemy.position.distance_to(goal_point(enemy))<18
@@ -752,7 +757,7 @@ func _complete_engineer_sabotage(enemy: Node) -> void:
 func _finish_throne_hit(enemy: Node, damage: int) -> void:
 	if promotions.contracts.swallowed(enemy): return
 	if not running or not is_instance_valid(enemy) or not enemy.is_alive(): return
-	var reduced:=maxi(1,roundi(damage*ward_multiplier()*demon_powers.throne_damage_multiplier()))
+	var reduced:=maxi(1,roundi(damage*ward_multiplier()*demon_powers.throne_damage_multiplier()*(1.0-float(decoration_bonuses.get("throne_reduction",0.0)))))
 	root._record_facility_effect_stat("ward_damage_reduced",maxi(0,damage-reduced))
 	var actual:=mini(GameState.demon_lord_hp,reduced)
 	root._record_difficulty_breach("throne",str(enemy.unit_id),actual)
@@ -817,7 +822,7 @@ func apply_cell_traps(enemy: Node) -> void:
 		if "push_spike" in links or float(enemy.get_meta("pushed_until",-1.0))>root.combat_time:
 			effect*=float(FacilityGrowth.catalog.synergies.push_spike_bonus)
 		var before:=int(enemy.hp)
-		enemy.receive_damage(roundi(FacilityGrowth.spike_damage(int(view.placement.stage))*effect))
+		enemy.receive_damage(roundi(FacilityGrowth.spike_damage(int(view.placement.stage))*effect*(1.0+float(decoration_bonuses.get("trap_damage_bonus",0.0)))))
 		damage=maxi(0,before-int(enemy.hp))
 		if not enemy.is_alive(): AchievementService.count("STAT_TRAP_KILLS")
 	elif kind=="sticky":
@@ -839,7 +844,7 @@ func apply_cell_traps(enemy: Node) -> void:
 		trap_next_hits[key] = root.combat_time + float(rule.cooldown) * root._update2_cycle_effect_value("trap_cooldown_multiplier", 1.0)
 		var radius_px := float(rule.radius_cells) * 71.554175
 		var center_world := map.world(c)
-		var base_blast := float(FacilityGrowth.blast_damage(int(view.placement.stage))) * effect
+		var base_blast := float(FacilityGrowth.blast_damage(int(view.placement.stage))) * effect * (1.0 + float(decoration_bonuses.get("trap_damage_bonus", 0.0)))
 		for target_enemy in root.enemy_units:
 			if not is_instance_valid(target_enemy) or not target_enemy.is_alive(): continue
 			if target_enemy.position.distance_to(center_world) <= radius_px:
@@ -1280,6 +1285,7 @@ func finish_combat(win: bool, reason: String) -> void:
 	spec_effects.refund_tolls()
 	last_result = {"win":win,"reason":reason,"duration":root.combat_time,"spawned":root.spawned_count,"trap_hits":trap_events.size(),"skills":skill_events.size(),"gold_stolen":root.treasure_gold_stolen_this_battle,"combat_end_hp":GameState.demon_lord_hp,"combat_max_hp":GameState.demon_lord_max_hp,"demon_powers_cast":demon_powers.casts.size(),"demon_power_mana_spent":demon_powers.total_mana_spent}
 	if demon_powers != null: demon_powers.clear()
+	decoration_bonuses.clear()
 	# Restore the campaign graph before existing result/settlement services run.
 	# All campaign save flags remain disabled by the isolated preview entry.
 	root.graph = original_graph; root.rooms = original_rooms
@@ -1303,6 +1309,7 @@ func dispose_mobile_presentation() -> void:
 	# Abandon/retry kills lifetimes as well as tweens. EffectRoot survives screens.
 	if telegraphs != null: telegraphs.clear()
 	if demon_powers != null: demon_powers.clear()
+	decoration_bonuses.clear()
 	_dispose_mobile_cutins()
 	if is_instance_valid(skill_presentation): skill_presentation.dispose(); skill_presentation = null
 	if combat_effects!=null: combat_effects.dispose(); combat_effects = null

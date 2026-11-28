@@ -17,7 +17,7 @@
           "id": "STORY_D14_MANAGEMENT_001",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "소마왕성 승격 심사는 금화 720, 악명 720 보유 여부만 봅니다. 지출은 없습니다.",
+          "text_ko": "소마왕성 승격 확정 시 금화 720, 악명 720이 실제로 지출됩니다.",
           "emotion_direction": "엄숙함",
           "portrait_emotion": "accounting",
           "source_line": 1001
@@ -35,7 +35,7 @@
           "id": "STORY_D14_MANAGEMENT_003",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "장부상 보유량만 확인합니다. 금화도 악명도 차감하지 않습니다.",
+          "text_ko": "장부상 승격 비용입니다. 승격 확정 전까지는 보유만 하면 되고 확정 시 1회 차감됩니다.",
           "emotion_direction": "진지",
           "portrait_emotion": "accounting",
           "source_line": 1003

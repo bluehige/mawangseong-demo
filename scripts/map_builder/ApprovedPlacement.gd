@@ -19,7 +19,7 @@ static func enabled() -> bool:
 
 static func initial(game: Node, grade: String = "E") -> Dictionary:
 	var plan := Layout.read(grade)
-	var state := {"grade":grade,"size":Vector2i(plan.size[0],plan.size[1]),"buildings":[],"traps":[],"water":{},"catalog":{},"stage":1 if grade=="F" else 3,"day":1 if grade=="F" else 7,"resources":{"gold":1245,"mana":320,"food":18},"serial":0}
+	var state := {"grade":grade,"size":Vector2i(plan.size[0],plan.size[1]),"buildings":[],"traps":[],"decorations":[],"water":{},"catalog":{},"stage":1 if grade=="F" else 3,"day":1 if grade=="F" else 7,"resources":{"gold":1245,"mana":320,"food":18},"serial":0}
 	if grade == "F" and GameState.difficulty != "normal":
 		for key in state.resources:
 			state.resources[key] = GameState.Difficulty.amount(int(state.resources[key]), GameState.difficulty, "starting_resources")
@@ -453,7 +453,7 @@ static func snapshot(s: Dictionary) -> Dictionary:
 		var row: Dictionary = b.duplicate(true)
 		row.rect = [b.rect.position.x,b.rect.position.y,b.rect.size.x,b.rect.size.y]
 		rows.append(row)
-	return {"facility_daily":s.get("facility_daily",{}).duplicate(true),"specializations":s.get("specializations",{}).duplicate(true),"food_state":s.get("food_state",{}).duplicate(true),"schema":"v130r_step2_placement_1","grade":s.get("grade","E"),"buildings":rows,"traps":s.traps,"resources":s.resources,"stage":s.stage,"day":s.day,"serial":s.serial}
+	return {"facility_daily":s.get("facility_daily",{}).duplicate(true),"specializations":s.get("specializations",{}).duplicate(true),"food_state":s.get("food_state",{}).duplicate(true),"schema":"v130r_step2_placement_1","grade":s.get("grade","E"),"buildings":rows,"traps":s.traps,"decorations":s.get("decorations",[]).duplicate(true),"resources":s.resources,"stage":s.stage,"day":s.day,"serial":s.serial}
 
 static func restore(data: Variant, baseline: Dictionary) -> Dictionary:
 	# Legacy v5/v6 or a campaign JSON has no branch extension: safe baseline.
@@ -504,7 +504,58 @@ static func restore(data: Variant, baseline: Dictionary) -> Dictionary:
 		restored.kind = str(trap.kind); restored.cell = [int(trap.cell[0]),int(trap.cell[1])]
 		if restored.has("owned_count"): restored.owned_count = int(restored.owned_count)
 		s.traps.append(restored)
+	s["decorations"] = []
+	var decor_rules = preload("res://scripts/map_builder/PlotDecorationRules.gd")
+	for dec in data.get("decorations", []):
+		if not dec is Dictionary or not dec.get("cell") is Array or dec.cell.size() != 2: continue
+		var dec_id := str(dec.get("id", ""))
+		if decor_rules.item(dec_id).is_empty(): continue
+		s.decorations.append({"id": dec_id, "cell": [int(dec.cell[0]), int(dec.cell[1])], "paid": integer_values(dec.get("paid", {}))})
 	return rebuild(s)
+
+static func place_decoration(s: Dictionary, id: String, cell: Vector2i) -> Dictionary:
+	var decor_rules = preload("res://scripts/map_builder/PlotDecorationRules.gd")
+	var dims := Vector2i(int(s.get("size", SIZE).x), int(s.get("size", SIZE).y))
+	if cell.x < 0 or cell.y < 0 or cell.x >= dims.x or cell.y >= dims.y:
+		return {"ok": false, "errors": ["outside_bounds"]}
+	if s.get("water", {}).has(cell) or s.get("road_cells", {}).has(cell):
+		return {"ok": false, "errors": ["invalid_cell"]}
+	for b in s.get("buildings", []):
+		if b.rect.has_point(cell):
+			return {"ok": false, "errors": ["occupied_by_building"]}
+	var entries: Array = s.get("decorations", [])
+	for d in entries:
+		if d is Dictionary and d.get("cell") is Array and d.cell.size() == 2 and Vector2i(int(d.cell[0]), int(d.cell[1])) == cell:
+			return {"ok": false, "errors": ["occupied_by_decoration"]}
+	var cap_check: Dictionary = decor_rules.can_add_decoration(entries, id)
+	if not bool(cap_check.get("ok", false)):
+		return {"ok": false, "errors": [str(cap_check.get("reason", "cap_reached"))]}
+	var dec_cost: Dictionary = decor_rules.cost(id)
+	if not can_pay(s, dec_cost):
+		return {"ok": false, "errors": [LanguageSettings.text("map.not_enough_resources")]}
+	var next := s.duplicate(true)
+	if not next.has("decorations"):
+		next["decorations"] = []
+	next.decorations.append({"id": id, "cell": [cell.x, cell.y], "paid": dec_cost.duplicate()})
+	pay(next, dec_cost)
+	return rebuild(next)
+
+static func remove_decoration(s: Dictionary, cell: Vector2i) -> Dictionary:
+	var decor_rules = preload("res://scripts/map_builder/PlotDecorationRules.gd")
+	var entries: Array = s.get("decorations", [])
+	var found_idx := -1
+	for i in range(entries.size()):
+		var d = entries[i]
+		if d is Dictionary and d.get("cell") is Array and d.cell.size() == 2 and Vector2i(int(d.cell[0]), int(d.cell[1])) == cell:
+			found_idx = i
+			break
+	if found_idx < 0:
+		return {"ok": false, "errors": ["not_found"]}
+	var next := s.duplicate(true)
+	var removed: Dictionary = next.decorations[found_idx]
+	next.decorations.remove_at(found_idx)
+	pay(next, decor_rules.refund(str(removed.get("id", "")), removed.get("paid", {})), 1)
+	return rebuild(next)
 
 static func integer_values(data: Dictionary) -> Dictionary:
 	var result := {}

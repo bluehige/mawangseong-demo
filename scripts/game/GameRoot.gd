@@ -362,6 +362,7 @@ var campaign_chapter_one_clear := false
 var campaign_stage_two_prepared := false
 var campaign_chapter_two_started := false
 var campaign_stage_two_upgrade_funded := false
+var campaign_stage_two_upgrade_paid := false
 var campaign_stage_two_unlock_ready := false
 var campaign_chapter_three_clear := false
 var campaign_chapter_four_clear := false
@@ -442,6 +443,7 @@ var engineer_disabled_facility_rooms: Dictionary = {}
 var last_security_grade := ""
 var battle_growth_start: Dictionary = {}
 var battle_resource_start: Dictionary = {}
+var battle_stage_two_upgrade_paid_start := false
 var last_growth_summary: Array = []
 var result_growth_reviewed := false
 var result_growth_choice_monster_id := ""
@@ -986,6 +988,7 @@ func _campaign_save_payload(checkpoint: String) -> Dictionary:
 			"stage_two_prepared": campaign_stage_two_prepared,
 			"chapter_two_started": campaign_chapter_two_started,
 			"stage_two_upgrade_funded": campaign_stage_two_upgrade_funded,
+			"stage_two_upgrade_paid": campaign_stage_two_upgrade_paid,
 			"stage_two_unlock_ready": campaign_stage_two_unlock_ready,
 			"chapter_three_clear": campaign_chapter_three_clear,
 			"chapter_four_clear": campaign_chapter_four_clear,
@@ -1376,6 +1379,8 @@ func _restore_campaign_payload(payload: Dictionary) -> bool:
 	campaign_chapter_two_started = bool(campaign.get("chapter_two_started", false))
 	campaign_stage_two_upgrade_funded = bool(campaign.get("stage_two_upgrade_funded", false))
 	campaign_stage_two_unlock_ready = bool(campaign.get("stage_two_unlock_ready", false))
+	var stage_idx_loaded := _castle_stage_index(castle_art_stage)
+	campaign_stage_two_upgrade_paid = bool(campaign.get("stage_two_upgrade_paid", false)) if campaign.has("stage_two_upgrade_paid") else (stage_idx_loaded >= 2 or campaign_stage_two_unlock_ready)
 	campaign_chapter_three_clear = bool(campaign.get("chapter_three_clear", false))
 	campaign_chapter_four_clear = bool(campaign.get("chapter_four_clear", false))
 	campaign_final_chapter_unlocked = bool(campaign.get("final_chapter_unlocked", false))
@@ -7465,6 +7470,7 @@ func _reset_raid_state() -> void:
 	campaign_stage_two_prepared = false
 	campaign_chapter_two_started = false
 	campaign_stage_two_upgrade_funded = false
+	campaign_stage_two_upgrade_paid = false
 	campaign_stage_two_unlock_ready = false
 	campaign_chapter_three_clear = false
 	campaign_chapter_four_clear = false
@@ -7619,6 +7625,7 @@ func _story_context(extra: Dictionary = {}) -> Dictionary:
 		"treasure_gold_stolen_this_battle": treasure_gold_stolen_this_battle,
 		"facility_damaged": facility_disables_this_battle > 0,
 		"stage_two_upgrade_funded": campaign_stage_two_upgrade_funded,
+		"stage_two_upgrade_paid": campaign_stage_two_upgrade_paid,
 		"first_promotion_monster_id": _story_promoted_monster_id(0),
 		"second_promotion_monster_id": _story_promoted_monster_id(1),
 		"day29_declaration": _campaign_final_declaration_id(),
@@ -9344,11 +9351,12 @@ func _apply_campaign_result_flags(win: bool) -> void:
 		campaign_stage_two_prepared = true
 	if bool(info.get("chapter_two_started", false)):
 		campaign_chapter_two_started = true
-	if bool(info.get("stage_two_upgrade_review", false)) and GameState.can_pay(_stage_two_upgrade_cost()):
+	if bool(info.get("stage_two_upgrade_review", false)) and (campaign_stage_two_upgrade_paid or GameState.can_pay(_stage_two_upgrade_cost())):
 		campaign_stage_two_upgrade_funded = true
-	if bool(info.get("stage_two_unlock_review", false)) and _stage_two_upgrade_budget_ready():
-		campaign_stage_two_upgrade_funded = true
-		campaign_stage_two_unlock_ready = true
+	if (bool(info.get("stage_two_unlock_review", false)) or (GameState.day >= 15 and not campaign_stage_two_unlock_ready)) and _stage_two_upgrade_budget_ready():
+		if _pay_stage_two_upgrade_if_needed():
+			campaign_stage_two_upgrade_funded = true
+			campaign_stage_two_unlock_ready = true
 	if bool(info.get("chapter_three_clear", false)):
 		campaign_chapter_three_clear = true
 	if bool(info.get("chapter_four_clear", false)):
@@ -9381,8 +9389,10 @@ func _apply_council_plot_progression(win: bool) -> void:
 	var info: Dictionary = DataRegistry.campaign_day(GameState.day)
 	if bool(info.get("chapter_two_started",false)): campaign_chapter_two_started = true
 	if bool(info.get("stage_two_prepared",false)): campaign_stage_two_prepared = true
-	if GameState.day >= 14 and GameState.can_pay(_stage_two_upgrade_cost()): campaign_stage_two_upgrade_funded = true
-	if GameState.day >= 15 and campaign_stage_two_upgrade_funded and GameState.can_pay(_stage_two_upgrade_cost()): campaign_stage_two_unlock_ready = true
+	if GameState.day >= 14 and (campaign_stage_two_upgrade_paid or GameState.can_pay(_stage_two_upgrade_cost())):
+		campaign_stage_two_upgrade_funded = true
+	if GameState.day >= 15 and campaign_stage_two_upgrade_funded and _pay_stage_two_upgrade_if_needed():
+		campaign_stage_two_unlock_ready = true
 	if bool(info.get("chapter_three_clear",false)): campaign_chapter_three_clear = true
 	if bool(info.get("final_upgrade_ready",false)): campaign_final_upgrade_ready = true
 	for id in DataRegistry.castle_evolution_stage_ids():
@@ -9545,7 +9555,20 @@ func _stage_two_upgrade_cost() -> Dictionary:
 func _stage_two_upgrade_cost_label() -> String:
 	return _cost_label(_stage_two_upgrade_cost())
 
+func _pay_stage_two_upgrade_if_needed() -> bool:
+	if campaign_stage_two_upgrade_paid:
+		return true
+	var cost := _stage_two_upgrade_cost()
+	if not GameState.can_pay(cost):
+		return false
+	if not GameState.pay(cost):
+		return false
+	campaign_stage_two_upgrade_paid = true
+	return true
+
 func _stage_two_upgrade_budget_ready() -> bool:
+	if campaign_stage_two_upgrade_paid:
+		return true
 	# DAY14's result is historical. DAY15 income/Undo may finish funding later.
 	# Recheck the balance without mutating save flags from a UI/preflight query.
 	var review_available := campaign_stage_two_upgrade_funded or (
@@ -12372,7 +12395,7 @@ func _management_start_state(approved_map: bool = false) -> Dictionary:
 		result.merge({"blocked_reason": "첫 승급을 먼저 완료하세요.", "reason_code": "first_promotion", "required_action_id": "monsters"}, true)
 		return result
 	if (not onboarding_enabled or GameState.onboarding_complete) and _stage_two_upgrade_required_for_current_day() and not _stage_two_upgrade_budget_ready():
-		result.merge({"blocked_reason": "Stage 02 심사에 필요한 금화 720·악명 720을 보유하세요. 심사 시 차감되지 않습니다.", "reason_code": "stage_two_budget"}, true)
+		result.merge({"blocked_reason": "Stage 02 승격에 필요한 금화 720·악명 720을 보유하세요. 승격 확정 시 소모됩니다.", "reason_code": "stage_two_budget"}, true)
 		return result
 	if (not onboarding_enabled or GameState.onboarding_complete) and not _has_defense_wave_for_day(GameState.day):
 		result.merge({"blocked_reason": "오늘 진행할 방어 일정이 없습니다.", "reason_code": "no_wave"}, true)
@@ -12534,7 +12557,7 @@ func _start_combat() -> void:
 		_open_monster_screen()
 		return
 	if (not onboarding_enabled or GameState.onboarding_complete) and _stage_two_upgrade_required_for_current_day() and not _stage_two_upgrade_budget_ready():
-		_log("DAY %d 전투는 Stage 02 심사에 필요한 금화 720·악명 720을 보유한 뒤 시작할 수 있습니다. 심사 시 차감되지 않습니다." % GameState.day)
+		_log("DAY %d 전투는 Stage 02 승격에 필요한 금화 720·악명 720을 보유한 뒤 시작할 수 있습니다. 승격 확정 시 소모됩니다." % GameState.day)
 		return
 	if not _ensure_required_main_route_for_current_layout("전투 시작"):
 		return
@@ -13826,6 +13849,7 @@ func _capture_battle_growth_start() -> void:
 		"food": GameState.food,
 		"infamy": GameState.infamy
 	}
+	battle_stage_two_upgrade_paid_start = campaign_stage_two_upgrade_paid
 	last_growth_summary.clear()
 	result_growth_reviewed = false
 	result_growth_choice_monster_id = ""
@@ -13874,6 +13898,7 @@ func _commit_or_rollback_battle_progress(win: bool) -> Array:
 	for resource_key in ["gold", "mana", "food", "infamy"]:
 		if battle_resource_start.has(resource_key):
 			GameState.set(resource_key, int(battle_resource_start.get(resource_key, GameState.get(resource_key))))
+	campaign_stage_two_upgrade_paid = battle_stage_two_upgrade_paid_start
 	for monster_id_value in battle_growth_start.keys():
 		var monster_id := str(monster_id_value)
 		if not monster_roster.has(monster_id):
