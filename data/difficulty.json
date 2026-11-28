@@ -46,9 +46,25 @@
       "date_ranges": [
         {
           "from_day": 1,
-          "to_day": 30,
+          "to_day": 4,
           "scales": {
             "hp": 0.75,
+            "attack": 0.65
+          }
+        },
+        {
+          "from_day": 5,
+          "to_day": 10,
+          "scales": {
+            "hp": 0.38,
+            "attack": 0.65
+          }
+        },
+        {
+          "from_day": 11,
+          "to_day": 30,
+          "scales": {
+            "hp": 0.28,
             "attack": 0.65
           }
         }
