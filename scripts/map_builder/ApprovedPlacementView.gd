@@ -1525,12 +1525,18 @@ func show_battle_result(win: bool, reason: String) -> void:
 	var controller = battle
 	if Grade.enabled(): Grade.stash(root,placement,monster_ui.assignments)
 	controller.settle_result(win,reason)
-	if food_enabled():
-		var session := Grade.load_session(root)
-		session.layout.food_state = GameState.food_state.duplicate(true)
-		session.layout.resources.food = GameState.food
-		Grade.stash(root,session.layout,session.defenders)
-		Monsters.save_copy(session.layout,session.defenders,Grade.save_path())
+	placement.resources.mana = GameState.mana
+	placement.resources.gold = GameState.gold
+	if Grade.enabled():
+		var synced := Grade.load_session(root)
+		synced.layout.resources.mana = GameState.mana
+		synced.layout.resources.gold = GameState.gold
+		if food_enabled():
+			synced.layout.food_state = GameState.food_state.duplicate(true)
+			synced.layout.resources.food = GameState.food
+		Grade.stash(root,synced.layout,synced.defenders)
+		if food_enabled():
+			Monsters.save_copy(synced.layout,synced.defenders,Grade.save_path())
 	preload("res://scripts/ui/ApprovedBattleUI.gd").prepare_result_controls(root.ui_layer)
 	if food_enabled(): preload("res://scripts/ui/ApprovedBattleUI.gd").food_result_panel(root)
 	if win: root.v130r_story.show_victory(root)

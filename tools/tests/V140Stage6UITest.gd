@@ -688,7 +688,7 @@ func inspect_selected_and_chrome() -> void:
 	ui_expect(setting!=null,"settings difficulty context exists")
 	if setting!=null:await inspect("difficulty_settings_context",setting.get_parent())
 	var version: Node=game.ui_layer.find_child("SettingsInstalledVersionLabel",true,false)
-	ui_expect(version!=null and version.text=="v1.4.1","actual in-game installed version")
+	ui_expect(version!=null and version.text=="v"+str(ProjectSettings.get_setting("application/config/version","1.5.0")),"actual in-game installed version")
 	game.monster_roster.slime.personal_record=full_record()
 	open_monster("slime","records");await inspect("personal_records_populated")
 

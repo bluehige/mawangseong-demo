@@ -14,6 +14,19 @@ func reticle(point: Vector2, radius: float) -> void:
 func _draw() -> void:
 	if not is_instance_valid(ui) or not ui.battle.running: return
 	var v = ui.view
+	if ui.battle.demon_powers != null:
+		for zone in ui.battle.demon_powers.veil_zones:
+			var zp: Vector2 = screen_point(zone.pos)
+			var zr: float = float(zone.radius) * float(v.camera_scale) / float(v.ui_unit)
+			draw_circle(zp, zr, Color(0.45, 0.25, 0.85, 0.16))
+			draw_arc(zp, zr, 0, TAU, 48, Color(0.68, 0.45, 1.0, 0.72), 2.5, true)
+	if ui.pending_power != "" and ui.battle.demon_powers != null:
+		draw_rect(Rect2(Vector2.ZERO, v.size / v.ui_unit), Color(0, 0, 0, 0.18))
+		var pdef: Dictionary = ui.battle.demon_powers.definition(ui.pending_power)
+		var rad: float = float(pdef.get("radius", 160.0)) * float(v.camera_scale) / float(v.ui_unit)
+		var mpos: Vector2 = get_viewport().get_mouse_position() / float(v.ui_unit)
+		draw_circle(mpos, rad, Color(0.75, 0.55, 1.0, 0.14))
+		draw_arc(mpos, rad, 0, TAU, 48, GOLD, 2.5, true)
 	if ui.pending_command!="":
 		draw_rect(Rect2(Vector2.ZERO,v.size/v.ui_unit),Color(0,0,0,.22))
 		if ui.pending_command=="rally":

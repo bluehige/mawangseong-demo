@@ -32,6 +32,7 @@ var duration_modifiers: Array[Dictionary] = []
 var trap_next_hits := {}
 var trap_charges := {}
 var telegraphs = preload("res://scripts/combat/EnemyTelegraphRuntime.gd").new()
+var demon_powers = preload("res://scripts/combat/DemonPowerRuntime.gd").new()
 var trap_events: Array[Dictionary] = []
 var skill_events: Array[Dictionary] = []
 var goal_events: Array[Dictionary] = []
@@ -166,6 +167,7 @@ func begin(map_view: Control) -> void:
 	spec_effects.setup(self)
 	duos.setup(self)
 	telegraphs.setup(self)
+	demon_powers.setup(self)
 	root.v130r_story.reset_battle()
 	for unit in root.monster_units:
 		if not root._retry_skip_presentation(): root.v130r_story.bark(root,unit,"deployed")
@@ -313,6 +315,13 @@ func physics_process(delta: float) -> void:
 	promotions.tick(sim_delta)
 	spec_effects.tick(sim_delta)
 	telegraphs.tick(sim_delta)
+	demon_powers.tick(sim_delta)
+	if demon_powers.rally_left > 0.0:
+		for ally in root.monster_units:
+			if is_instance_valid(ally) and ally.is_alive() and ally.attack_cooldown > 0.0:
+				var extra: float = sim_delta * (demon_powers.attack_speed_multiplier(ally) - 1.0)
+				if extra > 0.0:
+					ally.attack_cooldown = maxf(0.0, ally.attack_cooldown - extra)
 	_update_sfx_cooldowns(delta); damage_presentation.tick(delta)
 	spawn_ready_enemies(sim_delta); refresh_unit_rooms()
 	root._update_facility_disables(sim_delta,delta)
@@ -604,6 +613,7 @@ func _facility_attack_multiplier(attacker: Node, target: Node) -> float:
 	var base := 1.0+facility_value(attacker,"barracks","attack_bonus") if attacker.faction==Constants.FACTION_MONSTER else 1.0
 	if attacker.faction==Constants.FACTION_MONSTER and is_instance_valid(target) and target.faction==Constants.FACTION_ENEMY:
 		base*=1.0+facility_value(target,"watchtower","damage_bonus")
+	base *= demon_powers.attack_bonus(attacker) * demon_powers.damage_taken_multiplier(target)
 	return base
 
 func facility_value(unit: Node, kind: String, key: String) -> float:
@@ -742,7 +752,7 @@ func _complete_engineer_sabotage(enemy: Node) -> void:
 func _finish_throne_hit(enemy: Node, damage: int) -> void:
 	if promotions.contracts.swallowed(enemy): return
 	if not running or not is_instance_valid(enemy) or not enemy.is_alive(): return
-	var reduced:=maxi(1,roundi(damage*ward_multiplier()))
+	var reduced:=maxi(1,roundi(damage*ward_multiplier()*demon_powers.throne_damage_multiplier()))
 	root._record_facility_effect_stat("ward_damage_reduced",maxi(0,damage-reduced))
 	var actual:=mini(GameState.demon_lord_hp,reduced)
 	root._record_difficulty_breach("throne",str(enemy.unit_id),actual)
@@ -1268,7 +1278,8 @@ func finish_combat(win: bool, reason: String) -> void:
 	running = false
 	set_pause_state(true,false)
 	spec_effects.refund_tolls()
-	last_result = {"win":win,"reason":reason,"duration":root.combat_time,"spawned":root.spawned_count,"trap_hits":trap_events.size(),"skills":skill_events.size(),"gold_stolen":root.treasure_gold_stolen_this_battle,"combat_end_hp":GameState.demon_lord_hp,"combat_max_hp":GameState.demon_lord_max_hp}
+	last_result = {"win":win,"reason":reason,"duration":root.combat_time,"spawned":root.spawned_count,"trap_hits":trap_events.size(),"skills":skill_events.size(),"gold_stolen":root.treasure_gold_stolen_this_battle,"combat_end_hp":GameState.demon_lord_hp,"combat_max_hp":GameState.demon_lord_max_hp,"demon_powers_cast":demon_powers.casts.size(),"demon_power_mana_spent":demon_powers.total_mana_spent}
+	if demon_powers != null: demon_powers.clear()
 	# Restore the campaign graph before existing result/settlement services run.
 	# All campaign save flags remain disabled by the isolated preview entry.
 	root.graph = original_graph; root.rooms = original_rooms
@@ -1291,6 +1302,7 @@ func call_deferred_result(win: bool, reason: String) -> void:
 func dispose_mobile_presentation() -> void:
 	# Abandon/retry kills lifetimes as well as tweens. EffectRoot survives screens.
 	if telegraphs != null: telegraphs.clear()
+	if demon_powers != null: demon_powers.clear()
 	_dispose_mobile_cutins()
 	if is_instance_valid(skill_presentation): skill_presentation.dispose(); skill_presentation = null
 	if combat_effects!=null: combat_effects.dispose(); combat_effects = null
@@ -1348,7 +1360,10 @@ func _perform_standard_attack(attacker: Node, target: Node, fighting_retreat: bo
 	return result
 
 func _promotion_basic_damage(attacker: Node,target: Node,damage: int) -> int:
-	return promotions.contracts.basic_damage(attacker,target,damage)
+	var updated: int = promotions.contracts.basic_damage(attacker,target,damage)
+	if demon_powers != null:
+		updated = demon_powers.absorb_ally_damage(target, updated)
+	return updated
 
 func _defer_standard_melee_contact(attacker: Node, target: Node, damage: int, impact: Dictionary, callback: Callable) -> bool:
 	if not _feel_pair(attacker,target): return false

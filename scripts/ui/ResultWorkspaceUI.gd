@@ -152,13 +152,39 @@ func build_result(model: Dictionary, title: String, final_battle: bool) -> void:
 	toggle.custom_minimum_size = Vector2(details_w, details_h)
 	toggle.size = Vector2(details_w, details_h)
 	toggle.tooltip_text = loc("동료 상세 성과·배치·시설·자원 순변동 기록","Companion details, placement, facilities and net resource changes","伙伴详细战绩、部署、设施与资源净变化记录")
+	var actions: Array = model.get("actions",[])
+	var action_rects: Array[Rect2] = []
+	var first_action_x := board_x + board_w
+	if actions.size() > 1:
+		var specs: Array[Dictionary] = []
+		for i in range(actions.size()):
+			var action: Dictionary = actions[i]
+			var id := str(action.id)
+			var text := LanguageSettings.ui_text(str(action.label))
+			if not win and id in ["edit_placement","retry_same_placement"] and GameState.Difficulty.feature("retry_assistance"):
+				text = GameState.Difficulty.text("retry_edit" if id=="edit_placement" else "retry_same", LanguageSettings.locale)
+			if id == "continue" and win:
+				text = loc("엔딩 보기","View ending","查看结局") if final_battle else loc("다음 DAY","Next DAY","下一天")
+			var is_primary := id in ["continue","edit_placement"]
+			var measure_font: Font = emph_font if is_primary else body_font
+			var measure_px: int = section_px if is_primary else body_px
+			var btn_w: float = ceilf(maxf(280.0, measure_font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, measure_px).x + 68.0 * geo_scale))
+			specs.append({"w": btn_w})
+		var cursor_x := board_x + board_w
+		action_rects.resize(specs.size())
+		for i in range(specs.size() - 1, -1, -1):
+			var btn_w: float = float(specs[i].w)
+			cursor_x -= btn_w
+			action_rects[i] = Rect2(cursor_x, footer_y, btn_w, footer_h)
+			cursor_x -= 16.0
+		first_action_x = action_rects[0].position.x
 	var preview_rect: Rect2 = layout.training_preview
-	if model.get("actions",[]).size() > 1: preview_rect.size.x = 590.0
+	if actions.size() > 1:
+		preview_rect.size.x = minf(590.0, maxf(320.0, first_action_x - board_x - 16.0))
 	_training_preview(screen,preview_rect,final_battle)
 	if win and not root.last_growth_summary.is_empty():
 		var review := kit_button(screen,loc("확인 완료","Reviewed","已确认") if root.result_growth_reviewed else loc("성장 확인","Review","确认成长"),layout.growth_review,Callable(root,"_review_growth_from_result"),"GrowthReviewButton")
 		review.disabled = root.result_growth_reviewed or (root._result_growth_choice_required() and not root.result_growth_choice_applied)
-	var actions: Array = model.get("actions",[])
 	for i in range(actions.size()):
 		var action: Dictionary = actions[i]
 		var id := str(action.id)
@@ -166,8 +192,7 @@ func build_result(model: Dictionary, title: String, final_battle: bool) -> void:
 		var text := LanguageSettings.ui_text(str(action.label))
 		if not win and id in ["edit_placement","retry_same_placement"] and GameState.Difficulty.feature("retry_assistance"): text=GameState.Difficulty.text("retry_edit" if id=="edit_placement" else "retry_same",LanguageSettings.locale)
 		if id == "continue" and win: text = loc("엔딩 보기","View ending","查看结局") if final_battle else loc("다음 DAY","Next DAY","下一天")
-		var rect: Rect2 = layout.actions
-		if actions.size() > 1: rect = Rect2(board_x + board_w - 572.0 + i * 292.0, footer_y, 280.0, footer_h)
+		var rect: Rect2 = action_rects[i] if actions.size() > 1 else layout.actions
 		var is_primary := id in ["continue","edit_placement"]
 		var b := kit_button(screen,text,rect,Callable(root,str(action.callback)),target,"primary" if is_primary else "utility")
 		if is_primary: b.set_meta("design_font_role","section")
