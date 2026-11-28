@@ -280,7 +280,7 @@ func visible_body_rect() -> Rect2:
 	return rect
 
 func declared_display_height() -> float:
-	return float(unit_visual_profile.display_height) if not unit_visual_profile.is_empty() else Presentation.battle_height(unit_id)
+	return Presentation.scaled_display_height(unit_visual_profile,unit_id)
 
 func current_frame_geometry() -> Dictionary:
 	return frame_geometry(sprite.animation,sprite.frame)

@@ -101,6 +101,8 @@ New-Item -ItemType Directory -Path $licenseDir -Force | Out-Null
 Copy-Item -LiteralPath (Join-Path $repoRoot 'legal/THIRD_PARTY_NOTICES.txt') -Destination (Join-Path $outputFull 'THIRD_PARTY_NOTICES.txt')
 Copy-Item -LiteralPath (Join-Path $repoRoot 'assets/fonts/NotoSansCJK_LICENSE.txt') -Destination (Join-Path $licenseDir 'NotoSansCJK_LICENSE.txt')
 Copy-Item -LiteralPath (Join-Path $repoRoot 'assets/fonts/NEXON_Maplestory_LICENSE.txt') -Destination (Join-Path $licenseDir 'NEXON_Maplestory_LICENSE.txt')
+Copy-Item -LiteralPath (Join-Path $repoRoot 'legal/Godot-COPYRIGHT.txt') -Destination (Join-Path $licenseDir 'Godot-COPYRIGHT.txt')
+Copy-Item -LiteralPath (Join-Path $repoRoot 'addons/godotsteam/license.md') -Destination (Join-Path $licenseDir 'GodotSteam_LICENSE.txt')
 
 $sourceCommit = (git -C $repoRoot rev-parse HEAD).Trim()
 if ($LASTEXITCODE -ne 0 -or $sourceCommit -notmatch '^[0-9a-f]{40}$') {

@@ -23,8 +23,8 @@ func candidates(scene: String) -> Array[String]:
 func next_event(scene: String, preferred: String = "") -> String:
 	var events := candidates(scene)
 	if events.is_empty(): return ""
-	var index := int(cursor_by_scene.get(scene,0)) % events.size()
-	if events.has(preferred): index = events.find(preferred)
+	var index := int(cursor_by_scene[scene]) % events.size() if cursor_by_scene.has(scene) else randi() % events.size()
+	if preferred != "" and events.has(preferred): index = events.find(preferred)
 	for offset in events.size():
 		var candidate := (index+offset)%events.size()
 		var path := str(Catalog.resolve_event(events[candidate]).get("runtime_path",""))

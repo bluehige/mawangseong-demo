@@ -1,7 +1,7 @@
 extends RefCounted
 ## Shared readability floor. Bounds grow or wrap; fitting never reduces type.
-const SUPPORT := 22
-const BODY := 26
+const SUPPORT := 15
+const BODY := 18
 
 static func floor_for(node: Control) -> int:
 	if node.get_meta("design_font_role","")=="support":return SUPPORT
@@ -16,7 +16,7 @@ static func apply(node: Node) -> void:
 		var pixels := maxi(node.get_theme_font_size(key), UISettings.scaled_font_size(floor_for(node)))
 		if node.has_meta("design_font_role"):
 			var role: String=str(node.get_meta("design_font_role"))
-			pixels=UISettings.scaled_font_size(18 if role=="support" else int(preload("res://scripts/ui/kit/UIKitTokens.gd").DESIGN_FONTS[role]))
+			pixels=UISettings.scaled_font_size(int(preload("res://scripts/ui/kit/UIKitTokens.gd").DESIGN_FONTS[role]))
 		node.add_theme_font_size_override(key,pixels)
 		if node is RichTextLabel:
 			for style_key in ["bold_font_size","italics_font_size","bold_italics_font_size","mono_font_size"]:
@@ -57,8 +57,11 @@ static func fit_label(label: Label) -> void:
 	label.custom_minimum_size.y = maxf(float(label.get_meta("font_minimum_height",0)),needed)
 	# Stretched labels receive their height from anchors/containers. The minimum
 	# above grows their slot without fighting that layout or emitting warnings.
-	if is_equal_approx(label.anchor_top,label.anchor_bottom) and is_equal_approx(label.anchor_left,label.anchor_right) and needed>label.size.y:
-		label.size.y = needed
+	if is_equal_approx(label.anchor_top,label.anchor_bottom) and is_equal_approx(label.anchor_left,label.anchor_right):
+		if label.has_meta("ux0176_slot"):
+			label.size.y = maxf(Vector2(label.get_meta("ux0176_slot")).y, needed)
+		elif needed>label.size.y:
+			label.size.y = needed
 
 static func settle_slot(label) -> void:
 	# A queued resize may outlive its screen; validate before typed conversion.

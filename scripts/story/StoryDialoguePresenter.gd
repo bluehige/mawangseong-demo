@@ -218,11 +218,13 @@ func build_legacy() -> void:
 				if str(line.dialogue_header)==LanguageSettings.ui_text(str(entry.get("title",""))):memory=true;break
 	if memory:
 		var strip: Control=screen.find_child("DialogueTextPanel",true,false)
-		strip.anchor_top=.60
+		strip.anchor_top=.75
+		strip.offset_left=260;strip.offset_right=-260
 		var context:=Kit.label(root.continuity.localized("추억","Memory","回忆"),"support",true)
 		context.name="MemoryDialogueContext";context.set_meta("design_font_role","support")
 		strip.content.add_child(context);strip.content.move_child(context,0)
 		speaker_label.set_meta("design_font_role","key");page_counter.set_meta("design_font_role","support")
+		page_body.set_meta("design_font_role","section");page_body.set_meta("design_ink",Kit.Tokens.DESIGN_PAPER)
 		Kit.design_screen(screen,"LegacyNextButton","stone")
 		_queue_paginate()
 
@@ -239,7 +241,7 @@ func build_combat_overlay() -> void:
 	overlay.name = "StoryCombatDialogueOverlay"
 	overlay.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	overlay.z_as_relative = false
-	overlay.z_index = 4094
+	overlay.z_index = 4020
 	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
 	_build_frame(overlay, root.story_director.current_cue(), root.story_director.current_scene(), true)
 

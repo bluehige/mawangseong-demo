@@ -119,11 +119,7 @@ func build_prologue() -> void:
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; hint.modulate.a = .6
 	screen.gui_input.connect(func(event):
 		if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT: next_prologue())
-	# Existing cave ambience includes water drips. No external audio is introduced.
 	root._shutdown_audio_for_exit()
-	if root.stage_ambience_player!=null:
-		root.stage_ambience_player.stream = load("res://assets/audio/ambience/stage01_cave.ogg")
-		root.stage_ambience_player.play()
 
 func next_prologue() -> void:
 	if root.current_screen!="prologue": return
@@ -204,12 +200,16 @@ func _process(delta: float) -> void:
 				clear_guide()
 				if not command_pause_owned: command_paused = root.combat_paused; command_pause_owned = true
 				view.battle.set_pause_state(true)
-				show_guide(view,"command",text("commands"),Rect2(600,580,900,330),ack_commands)
+				var view_w: float = view.size.x / view.ui_unit
+				show_guide(view,"command",text("commands"),Rect2((view_w-760.0)*0.5,410.0,760.0,248.0),ack_commands)
 		else: clear_guide()
 		return
 	if guide_step>4 or not (replaying or (fresh and GameState.day==1)): clear_guide(); return
 	if guide_step==2 and view.placement.buildings.any(func(b): return not b.fixed): advance_guide(); return
 	if guide_step==3:
+		if view.monster_ui.mode!="place" and guide_key=="":
+			view.monster_ui.set_mode("place")
+			view.focus_day1_entrance()
 		var placed := 0
 		for id in view.monster_ui.assignments:
 			if view.monster_ui.members[id].species_id in ["slime","goblin","imp"]: placed += 1
@@ -219,47 +219,122 @@ func _process(delta: float) -> void:
 	if is_instance_valid(guide): update_highlights(view)
 
 func guide_rect(view: Node) -> Rect2:
-	return Rect2(42,180,720,290) if guide_step==1 else Rect2(1010,170,790,290)
+	var view_w: float = view.size.x / view.ui_unit
+	var dock_y: float = view.local_ui("build").position.y
+	if guide_step == 1 or guide_step == 4:
+		var w := 740.0 if guide_step == 1 else 720.0
+		var h := 286.0 if guide_step == 1 else 240.0
+		var x := (view_w - w) * 0.5
+		var y := clampf((dock_y - h) * 0.5, 48.0, dock_y - h - 24.0)
+		return Rect2(x, y, w, h)
+	var w := 860.0
+	return Rect2((view_w - w) * 0.5, 16.0, w, 204.0)
+
+func _guide_pill_style(bg: Color = Color(0.08,0.065,0.12,0.94), border: Color = Color("#c8a86b"), radius: int = 12, border_w: int = 1) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = bg; style.border_color = border
+	style.set_border_width_all(border_w); style.set_corner_radius_all(radius)
+	style.shadow_color = Color(0,0,0,0.46); style.shadow_size = 8; style.shadow_offset = Vector2(0,2)
+	return style
+
+func _guide_label(parent: Node, content: String, rect: Rect2, font_size: int, id: String) -> Label:
+	var result := Label.new()
+	result.name = id; result.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	result.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; result.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	result.add_theme_font_override("font",UIFont.font_for_role(UIFont.ROLE_BODY))
+	result.add_theme_font_size_override("font_size",UISettings.scaled_font_size(font_size))
+	result.add_theme_color_override("font_color",Color("#f4eadc"))
+	result.text = content; result.position = rect.position; result.size = rect.size
+	parent.add_child(result)
+	return result
 
 func show_guide(view: Node, key: String, content: String, rect: Rect2, callback: Callable) -> void:
 	clear_guide(); guide_key = key
-	guide = Control.new(); guide.name = "StartGuide"; guide.mouse_filter = Control.MOUSE_FILTER_IGNORE; guide.z_index = 4095
+	guide = Control.new(); guide.name = "StartGuide"; guide.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	guide.z_as_relative = false; guide.z_index = 3940
 	guide.scale = Vector2.ONE*view.ui_unit
 	view.add_child(guide)
-	var box := raster_panel(guide,rect,"StartGuidePanel")
+	var box := Panel.new(); box.name = "StartGuidePanel"; box.position = rect.position; box.size = rect.size
 	box.mouse_filter = Control.MOUSE_FILTER_STOP
-	label(box,text("guide_title")+"  "+("4 / 4" if key=="command" else str(guide_step)+" / 4"),Rect2(28,18,rect.size.x-56,40),25,"StartGuideHeading")
-	root.hud.rich_label(box,content,Vector2(28,78),Vector2(rect.size.x-56,rect.size.y-168),26,Color("#f4eadc"),UIFont.ROLE_BODY,TextServer.AUTOWRAP_WORD_SMART,VERTICAL_ALIGNMENT_TOP,"StartGuideText")
-	if callback.is_valid(): button(box,text("understood"),Rect2(rect.size.x-248,rect.size.y-68,220,52),callback,"StartGuideNext")
-	else: label(box,text("guide_do"),Rect2(28,rect.size.y-62,rect.size.x-56,44),20,"StartGuideAction")
+	box.add_theme_stylebox_override("panel",_guide_pill_style(Color(0.075,0.062,0.115,0.95),Color("#c8a86b"),12,1))
+	guide.add_child(box)
+	var accent := ColorRect.new(); accent.color = Color("#d8b672"); accent.position = Vector2(14,0); accent.size = Vector2(rect.size.x-28,2)
+	accent.mouse_filter = Control.MOUSE_FILTER_IGNORE; box.add_child(accent)
+	var step_label := ""
+	if key == "command":
+		step_label = text("battle")
+	elif view.placement.buildings.any(func(b): return not b.fixed):
+		step_label = "1 / 3" if guide_step == 1 else "2 / 3" if guide_step == 3 else "3 / 3"
+	else:
+		step_label = str(guide_step)+" / 4"
+	var heading := _guide_label(box,text("guide_title")+"  ·  "+step_label,Rect2(24,16,rect.size.x-48,36),24,"StartGuideHeading")
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heading.add_theme_font_override("font",UIFont.font_for_role(UIFont.ROLE_EMPHASIS))
+	heading.add_theme_color_override("font_color",Color("#f2d590"))
+	var body_h: float = rect.size.y - 126.0 if callback.is_valid() else rect.size.y - 108.0
+	var body := _guide_label(box,content,Rect2(32,58,rect.size.x-64,body_h),22,"StartGuideText")
+	body.add_theme_color_override("font_color",Color("#fff6e8"))
+	body.add_theme_constant_override("line_spacing",6)
+	body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	body.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	root.hud._register_target("StartGuideText",body)
+	if callback.is_valid():
+		var next_btn := Button.new(); next_btn.name = "StartGuideNext"; next_btn.text = text("understood")
+		next_btn.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		next_btn.position = Vector2((rect.size.x-184)*0.5,rect.size.y-62); next_btn.size = Vector2(184,48)
+		next_btn.add_theme_font_override("font",UIFont.font_for_role(UIFont.ROLE_BUTTON))
+		next_btn.add_theme_font_size_override("font_size",UISettings.scaled_font_size(20))
+		next_btn.add_theme_color_override("font_color",Color("#ffe6ab"))
+		next_btn.add_theme_stylebox_override("normal",_guide_pill_style(Color("#2a221b"),Color("#e6c373"),8,2))
+		next_btn.add_theme_stylebox_override("hover",_guide_pill_style(Color("#3b3024"),Color("#ffe7a3"),8,2))
+		next_btn.add_theme_stylebox_override("pressed",_guide_pill_style(Color("#211a14"),Color("#ffe7a3"),8,2))
+		next_btn.add_theme_stylebox_override("focus",_guide_pill_style(Color("#3b3024"),Color("#ffe7a3"),8,2))
+		next_btn.pressed.connect(callback); box.add_child(next_btn)
+	else:
+		var action_lbl := _guide_label(box,text("guide_do"),Rect2(24,rect.size.y-38,rect.size.x-48,28),17,"StartGuideAction")
+		action_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		action_lbl.add_theme_color_override("font_color",Color("#e6c98a"))
 	if key!="command": update_highlights(view)
-	else: ButtonGlow.attach(box.find_child("StartGuideNext",true,false))
 
 func update_highlights(view: Node) -> void:
 	if not is_instance_valid(guide): return
 	var old := guide.get_node_or_null("Targets")
 	if old!=null: old.free()
-	var targets := Control.new(); targets.name = "Targets"; targets.mouse_filter = Control.MOUSE_FILTER_IGNORE; guide.add_child(targets)
+	var targets := Control.new(); targets.name = "Targets"; targets.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	targets.z_as_relative = false; targets.z_index = 3850 if guide_step == 1 else 3945
+	guide.add_child(targets)
 	if guide_step==1:
+		var play_area := Rect2(Vector2(20,20),Vector2(view.size.x/view.ui_unit-40,view.local_ui("build").position.y-40))
 		for id in ["throne","entrance","vault"]:
 			var b := Buildings.building(view.placement,id)
 			var point: Vector2 = view.screen_cell(Vector2(b.rect.position)+Vector2(b.rect.size)/2)/view.ui_unit
-			var mark := raster_panel(targets,Rect2(point-Vector2(90,30),Vector2(180,60)),"Highlight_"+id)
-			label(mark,text(id),Rect2(8,5,164,50),24,"MapLabel_"+id).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			var mark := Panel.new(); mark.name = "Highlight_"+id
+			mark.position = point-Vector2(51,44); mark.size = Vector2(102,32)
+			mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			mark.visible = (id == "entrance") or play_area.has_point(point)
+			mark.add_theme_stylebox_override("panel",_guide_pill_style(Color(0.08,0.065,0.12,0.92),Color("#deb974"),16,1))
+			targets.add_child(mark)
+			var ml := _guide_label(mark,text(id),Rect2(6,3,90,26),15,"MapLabel_"+id)
+			ml.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			ml.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			ml.add_theme_font_override("font",UIFont.font_for_role(UIFont.ROLE_EMPHASIS))
+			ml.add_theme_color_override("font_color",Color("#ffe7a8"))
 	elif guide_step==2:
-		label(targets,"▼ "+text("build"),Rect2(view.local_ui("build").position-Vector2(0,54),Vector2(670,50)),30,"BuildHighlight")
+		var bh := _guide_label(targets,"▼ "+text("build"),Rect2(view.local_ui("build").position-Vector2(0,34),Vector2(560,28)),16,"BuildHighlight")
+		bh.add_theme_color_override("font_color",Color("#ffe29a"))
 		ButtonGlow.attach(view.chrome.find_child("BuildTab",true,false))
 		for control in view.palette_buttons.values(): ButtonGlow.attach(control)
 	elif guide_step==3:
-		label(targets,"▼ "+text("place"),Rect2(view.local_ui("tabs").position-Vector2(60,58),Vector2(440,50)),28,"PlaceHighlight")
+		var ph := _guide_label(targets,"▼ "+text("place"),Rect2(view.local_ui("tabs").position-Vector2(20,36),Vector2(360,28)),16,"PlaceHighlight")
+		ph.add_theme_color_override("font_color",Color("#ffe29a"))
 		ButtonGlow.attach(view.phase_button)
 		ButtonGlow.attach(view.chrome.find_child("PlaceTab",true,false))
 		ButtonGlow.attach(view.monster_ui.roster_panel.find_child("place_auto",true,false))
 		# The live placement mode owns its glowing legal defense cells.
 	elif guide_step==4:
-		label(targets,"▼ "+text("battle"),Rect2(view.local_ui("tabs").position-Vector2(60,58),Vector2(440,50)),28,"BattleHighlight")
+		var btl := _guide_label(targets,"▼ "+text("battle"),Rect2(view.local_ui("tabs").position-Vector2(20,36),Vector2(360,28)),16,"BattleHighlight")
+		btl.add_theme_color_override("font_color",Color("#ffe29a"))
 		ButtonGlow.attach(view.chrome.find_child("ApprovedDayAction",true,false))
-	if guide_step==1: ButtonGlow.attach(guide.find_child("StartGuideNext",true,false))
 
 func advance_guide() -> void:
 	guide_step += 1; guide_key = ""; clear_guide()
@@ -327,7 +402,7 @@ func restore(value: Dictionary) -> void:
 
 func build_reset_confirmation() -> void:
 	var overlay: Panel = root.hud.panel(Rect2(0,0,1920,1080),Color("#000000c0"),Color.TRANSPARENT,"TitleResetConfirmation","flat")
-	overlay.name = "TitleResetConfirmation"; overlay.z_index = 500
+	overlay.name = "TitleResetConfirmation"; overlay.z_as_relative = false; overlay.z_index = 4080
 	var box := raster_panel(overlay,Rect2(520,320,880,430),"OverwritePanel")
 	box.mouse_filter = Control.MOUSE_FILTER_STOP
 	label(box,text("overwrite_title"),Rect2(48,38,784,60),36,"OverwriteHeading")
@@ -412,8 +487,9 @@ func open_difficulty() -> void:
 		choice.add_theme_color_override("font_pressed_color",Color("#ffe09a"))
 		choice.add_theme_color_override("font_hover_pressed_color",Color("#ffe09a"))
 		choice.set_pressed_no_signal(id == selected_difficulty)
-		var description := label(card,difficulty_text(id+"_desc"),Rect2(24,156,336,84),26,"DifficultyDescription_"+id)
+		var description := label(card,difficulty_text(id+"_desc"),Rect2(24,140,336,68),26,"DifficultyDescription_"+id)
 		description.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		description.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	var hint := label(panel,difficulty_text("locked"),Rect2(120,820,1200,72),26,"DifficultyLockedHint")
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button(panel,difficulty_text("cancel"),Rect2(190,948,420,64),cancel_difficulty,"DifficultyCancelButton")

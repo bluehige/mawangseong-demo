@@ -9,8 +9,7 @@ static var _design_bold: Dictionary={}
 static var _scaled_arrow_cache: Dictionary={}
 
 static func design_pixels(role: String) -> int:
-	# The existing support path yields 22 (scaled_font_size(22) has a 26 floor).
-	return UISettings.scaled_font_size(18 if role=="support" else int(Tokens.DESIGN_FONTS[role]))
+	return UISettings.scaled_font_size(int(Tokens.DESIGN_FONTS[role]))
 
 static func design_text(node: Control, role: String, color: Color = Color.TRANSPARENT) -> void:
 	node.set_meta("design_font_role",role)
@@ -52,7 +51,7 @@ static func design_button(button: BaseButton, primary: bool = false, skin: Strin
 		button.set_meta("design_pad_hooked",true)
 		button.gui_input.connect(design_pad.bind(button))
 		button.focus_exited.connect(design_pad_clear.bind(button))
-	if button is Button:design_text(button,"body")
+	if button is Button:design_text(button,str(button.get_meta("design_font_role","body")))
 	var navigation: bool=str(button.name).begins_with("MonsterTab_") or str(button.name).begins_with("MonsterScope_") or not button.find_children("RosterName_*","Label",true,false).is_empty()
 	button.set_meta("design_navigation_selection",navigation)
 	if navigation and button.get_meta("kit_selected",false):
@@ -77,11 +76,11 @@ static func design_button(button: BaseButton, primary: bool = false, skin: Strin
 				style.tint=Color(.45,.42,.5) if state=="disabled" else Color(1.35,1.16,.75) if primary else Color(1.1,1.05,.95) if state=="hover" else Color(.68,.65,.7) if state=="pressed" else Color.WHITE
 			else:
 				style=StyleBoxFlat.new();style.set_corner_radius_all(Tokens.DESIGN_RADIUS)
-				style.bg_color=Color("693599") if primary else Color("191323")
-				if state=="disabled":style.bg_color=Color("292330")
-				elif state=="hover":style.bg_color=style.bg_color.lightened(.14)
+				style.bg_color=Color("735220") if primary else Color("171221")
+				if state=="disabled":style.bg_color=Color("221e2b")
+				elif state=="hover":style.bg_color=style.bg_color.lightened(.12)
 				elif state=="pressed":style.bg_color=style.bg_color.darkened(.2)
-				style.border_color=Tokens.DESIGN_GOLD if state=="focus" else Tokens.BORDER
+				style.border_color=Tokens.DESIGN_GOLD if state=="focus" else (Tokens.PRIMARY_RIM if primary else Tokens.BORDER)
 				style.set_border_width_all(3 if state=="focus" else 1)
 			style.set_content_margin_all(12)
 			button.add_theme_stylebox_override(state,style)

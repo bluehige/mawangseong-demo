@@ -61,7 +61,7 @@ var _foreground_max_fps := 0
 
 func _ready() -> void:
 	_load_settings()
-	ThemeDB.fallback_font_size = scaled_font_size(26)
+	ThemeDB.fallback_font_size = scaled_font_size(18)
 	_apply_window_mode()
 	_last_effective_layout_mode = effective_layout_mode()
 	if not get_tree().root.size_changed.is_connected(_on_root_size_changed):
@@ -85,7 +85,7 @@ func set_text_scale(value: float, persist: bool = true) -> void:
 	if is_equal_approx(text_scale, next_value):
 		return
 	text_scale = next_value
-	ThemeDB.fallback_font_size = scaled_font_size(26)
+	ThemeDB.fallback_font_size = scaled_font_size(18)
 	if persist:
 		_save_settings()
 	text_scale_changed.emit(text_scale)
@@ -166,7 +166,7 @@ func reset_defaults(persist: bool = true) -> void:
 	spectator_auto_camera = true
 	hide_noncombat_hp_bars = false
 	text_scale = DEFAULT_TEXT_SCALE
-	ThemeDB.fallback_font_size = scaled_font_size(26)
+	ThemeDB.fallback_font_size = scaled_font_size(18)
 	layout_mode = DEFAULT_LAYOUT_MODE
 	window_mode = DEFAULT_WINDOW_MODE
 	remember_combat_speed = DEFAULT_REMEMBER_COMBAT_SPEED
@@ -202,7 +202,7 @@ func apply_snapshot(value: Dictionary, persist: bool = false) -> void:
 	var previous_layout_mode := layout_mode
 	var previous_tutorial_guidance_level := tutorial_guidance_level
 	text_scale = normalize_text_scale(float(value.get("text_scale", DEFAULT_TEXT_SCALE)))
-	ThemeDB.fallback_font_size = scaled_font_size(26)
+	ThemeDB.fallback_font_size = scaled_font_size(18)
 	var requested_layout := str(value.get("layout_mode", DEFAULT_LAYOUT_MODE))
 	layout_mode = requested_layout if requested_layout in LAYOUT_MODES else DEFAULT_LAYOUT_MODE
 	set_window_mode(str(value.get("window_mode", DEFAULT_WINDOW_MODE)), false)
@@ -293,8 +293,9 @@ func is_compact_layout(viewport_width: int = -1) -> bool:
 	return effective_layout_mode(viewport_width) == LAYOUT_COMPACT
 
 func scaled_font_size(value: int) -> int:
-	var platform_scale := MOBILE_TEXT_SCALE if is_touch_ui() else 1.0
-	var minimum := 22 if value <= 18 else 26
+	var touch := is_touch_ui()
+	var platform_scale := MOBILE_TEXT_SCALE if touch else 1.0
+	var minimum := (18 if value <= 18 else 20) if touch else (14 if value <= 16 else 16)
 	return maxi(1, int(ceil(float(maxi(value, minimum)) * text_scale * platform_scale)))
 
 func is_touch_ui() -> bool:
@@ -315,7 +316,7 @@ func _load_settings() -> void:
 	if config.load(SETTINGS_PATH) != OK:
 		return
 	text_scale = normalize_text_scale(float(config.get_value(SETTINGS_SECTION, "text_scale", DEFAULT_TEXT_SCALE)))
-	ThemeDB.fallback_font_size = scaled_font_size(26)
+	ThemeDB.fallback_font_size = scaled_font_size(18)
 	var requested_layout := str(config.get_value(SETTINGS_SECTION, "layout_mode", DEFAULT_LAYOUT_MODE))
 	layout_mode = requested_layout if requested_layout in LAYOUT_MODES else DEFAULT_LAYOUT_MODE
 	var requested_window := str(config.get_value(SETTINGS_SECTION, "window_mode", DEFAULT_WINDOW_MODE))

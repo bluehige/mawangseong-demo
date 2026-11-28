@@ -4830,22 +4830,11 @@ func _update_world_render_visibility() -> void:
 func _update_stage_ambience() -> void:
 	if stage_ambience_player == null:
 		return
-	var ambience_event_id := _stage_ambience_event_for_stage(castle_art_stage)
-	var should_play := ambience_event_id != "" and current_screen in WORLD_RENDER_SCREENS
-	if not should_play:
-		if stage_ambience_player.playing:
-			stage_ambience_player.stop()
-		return
-	if stage_ambience_event_id != ambience_event_id or stage_ambience_player.stream == null:
-		if stage_ambience_player.playing:
-			stage_ambience_player.stop()
-		stage_ambience_player.stream = _stage_ambience_stream(ambience_event_id)
-		stage_ambience_event_id = ambience_event_id
-	if stage_ambience_player.stream == null:
-		return
-	stage_ambience_player.bus = AudioSettings.AMBIENCE_BUS
-	if not stage_ambience_player.playing:
-		stage_ambience_player.play()
+	# Legacy stage ambience tracks contain rhythmic clapping artifacts that clash with management/combat BGM.
+	if stage_ambience_player.playing:
+		stage_ambience_player.stop()
+	stage_ambience_player.stream = null
+	stage_ambience_event_id = ""
 
 
 func _stage_ambience_event_for_stage(stage_id: String) -> String:
@@ -4888,7 +4877,12 @@ func _update_combat_music(_previous_screen: String, next_screen: String) -> void
 		return
 	if state == music_rotation_state and scene == music_rotation_scene and combat_music_active: return
 	music_rotation_state = state; music_rotation_scene = scene
-	_play_rotation_event(music_rotation.next_event(scene,MusicStateResolverScript.event_for_state(state)),"state")
+	var preferred := MusicStateResolverScript.event_for_state(state) if state in [
+		MusicStateResolverScript.STATE_COMBAT_LATE_RISK,
+		MusicStateResolverScript.STATE_COMBAT_BOSS,
+		MusicStateResolverScript.STATE_FINAL_ENDING
+	] else ""
+	_play_rotation_event(music_rotation.next_event(scene,preferred),"state")
 
 func _music_rotation_scene_for(screen_name: String, state: String) -> String:
 	if state == MusicStateResolverScript.STATE_FINAL_ENDING: return "final_ending"

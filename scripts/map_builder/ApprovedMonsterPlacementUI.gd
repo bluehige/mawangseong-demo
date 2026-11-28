@@ -38,6 +38,10 @@ var pointer_held := false
 var _active_care_bubble: Control
 const Spec = preload("res://scripts/systems/SpecializationEffects.gd")
 var info_height := 324.0
+var info_custom_pos := Vector2.ZERO
+var info_has_custom_pos := false
+var info_dragging := false
+var info_drag_touch_index := -1
 var skills: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/skills.json"))
 
 func _ready() -> void:
@@ -68,49 +72,53 @@ func role_icon(row: Dictionary) -> String:
 
 func build_controls(hud: Control, tab_parent: Control, bar: Control) -> void:
 	tabs = tab_parent; build_bar = bar; cards.clear()
-	# Expand the existing food row without overlapping tabs.
-	hud.size.x = 580
-	view.ui_rects.hud.size.x = 580*view.ui_unit
+	hud.size.x = 456
+	view.ui_rects.hud.size.x = 456*view.ui_unit
 	food_label = hud.get_node("foodNumber") if hud.has_node("foodNumber") else view.wallet.get_node("foodNumber")
-	food_label.position.x -= 5; food_label.add_theme_font_size_override("font_size",UISettings.scaled_font_size(28))
-	food_label.size = Vector2(160,28)
-	warning = view.art_at(hud,view.KIT+"warning_64.png",Rect2(27,89,28,28))
+	food_label.add_theme_font_size_override("font_size",UISettings.scaled_font_size(18))
+	food_label.size = Vector2(120,26)
+	warning = view.art_at(hud,view.KIT+"warning_64.png",Rect2(18,80,22,22))
 	warning.name = "FoodWarning"
 	if view.food_enabled():
-		food_detail=view.label_at(hud,"",Vector2(24,144),22)
+		food_detail=view.label_at(hud,"",Vector2(18,80),15)
 		food_detail.name="FoodIncomeDetail"
-		food_detail.size=Vector2(552,118);food_detail.autowrap_mode=TextServer.AUTOWRAP_WORD
+		food_detail.size=Vector2(420,28);food_detail.autowrap_mode=TextServer.AUTOWRAP_WORD
 		preload("res://scripts/ui/kit/UIKit.gd").design_text(food_detail,"support")
-	var warning_text: Label = view.label_at(warning,LanguageSettings.text("map.hunger_risk"),Vector2(32,3),17,true)
+	var warning_text: Label = view.label_at(warning,LanguageSettings.text("map.hunger_risk"),Vector2(26,1),15,true)
 	warning_text.modulate = Color(1,.55,.4)
 	var factor := UISettings.text_scale * (1.15 if UISettings.is_mobile_input() else 1.0)
 	roster_panel = view.panel_image(view.chrome,view.local_ui("build")); roster_panel.name = "MonsterRoster"
-	count_label = view.label_at(roster_panel,"",Vector2.ZERO,17,true); count_label.hide()
-	view.tray_label(roster_panel,view.root.continuity.localized("끌어다 놓거나, 눌러서 고른 뒤 바닥을 누르세요","Drag a card, or select it and tap the floor.","拖放卡牌，或选中后点击地面。"),Rect2(20,5,roster_panel.size.x-40,36*factor),22)
-	tray = view.create_card_tray(roster_panel,members.size(),120*factor)
+	count_label = view.label_at(roster_panel,"",Vector2.ZERO,15,true); count_label.hide()
+	var roster_hint: Label = view.tray_label(roster_panel,view.root.continuity.localized("끌어다 놓거나, 눌러서 고른 뒤 바닥을 누르세요","Drag a card, or select it and tap the floor.","拖放卡牌，或选中后点击地面。"),Rect2(16,6,roster_panel.size.x-32,24*factor),15,false,"support")
+	roster_hint.add_theme_color_override("font_color",Color("#cfc3ae"))
+	tray = view.create_card_tray(roster_panel,members.size(),98*factor)
 	var index := 0
 	for id in members:
 		var row: Dictionary = members[id]
 		var card: Control = view.create_tray_card(tray.get_node("Cards"),index,id)
-		view.art_at(card,portrait(id),Rect2(Vector2(36,44)*factor,Vector2(128,128)*factor))
-		view.art_at(card,view.KIT+"food_64.png",Rect2(Vector2(45,8)*factor,Vector2(30,30)*factor))
-		view.tray_label(card,str(row.upkeep),Rect2(Vector2(80,3)*factor,Vector2(65,40)*factor),30)
-		view.root._apply_companion_label(view.tray_label(card,row.display_name,Rect2(Vector2(8,178)*factor,Vector2(184,94)*factor),30,true),row.species_id)
+		view.art_at(card,portrait(id),Rect2(Vector2(38,34)*factor,Vector2(86,86)*factor))
+		view.art_at(card,view.KIT+"food_64.png",Rect2(Vector2(12,8)*factor,Vector2(18,18)*factor))
+		view.tray_label(card,str(row.upkeep),Rect2(Vector2(34,4)*factor,Vector2(56,28)*factor),16)
+		var cname: Label = view.tray_label(card,row.display_name,Rect2(Vector2(6,124)*factor,Vector2(150,58)*factor),16,true)
+		cname.add_theme_color_override("font_color",Color("#fff2db"))
+		view.root._apply_companion_label(cname,row.species_id)
 		card.gui_input.connect(func(event):
 			if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and event.pressed:
 				begin_drag(id,view.get_global_transform_with_canvas().affine_inverse()*event.global_position); card.accept_event())
 		cards[id] = card; index += 1
-	var action_x: float = roster_panel.size.x-112*factor
-	view.image_button(roster_panel,"place_auto",Vector2(action_x,52*factor),80*factor,auto_place,LanguageSettings.text("map.auto_deploy_suggested_roles_within_food_income"))
-	view.tray_label(roster_panel,LanguageSettings.text("map.auto"),Rect2(action_x,134*factor,96*factor,46*factor),26)
-	view.image_button(roster_panel,"place_clear_all",Vector2(action_x,168*factor),64*factor,clear_all,LanguageSettings.text("map.clear_all"))
-	view.tray_label(roster_panel,LanguageSettings.text("map.clear_all"),Rect2(action_x-6,236*factor,108*factor,76*factor),26)
+	var action_x: float = roster_panel.size.x-86*factor
+	view.image_button(roster_panel,"place_auto",Vector2(action_x+15*factor,34*factor),50*factor,auto_place,LanguageSettings.text("map.auto_deploy_suggested_roles_within_food_income"))
+	view.tray_label(roster_panel,LanguageSettings.text("map.auto"),Rect2(action_x-4*factor,86*factor,88*factor,30*factor),15)
+	view.image_button(roster_panel,"place_clear_all",Vector2(action_x+19*factor,122*factor),42*factor,clear_all,LanguageSettings.text("map.clear_all"))
+	view.tray_label(roster_panel,LanguageSettings.text("map.clear_all"),Rect2(action_x-4*factor,166*factor,88*factor,40*factor),15)
 	detail = Control.new(); detail.name = "MonsterAdjacentInfo"; detail.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	detail.gui_input.connect(_on_detail_gui_input)
 	view.chrome.add_child(detail)
-	ghost = view.art_at(view.chrome,portrait(members.keys()[0]),Rect2(0,0,160*factor,160*factor)); ghost.name = "MonsterDragGhost"; ghost.modulate.a = .96; ghost.hide()
+	ghost = view.art_at(view.chrome,portrait(members.keys()[0]),Rect2(0,0,120*factor,120*factor)); ghost.name = "MonsterDragGhost"; ghost.modulate.a = .96; ghost.hide()
 	set_mode(mode)
 
 func set_mode(next: String) -> void:
+	info_has_custom_pos = false
 	cancel_drag(); close_info(); view.clear_context(); view.cancel_build(); mode = next
 	if not is_instance_valid(roster_panel): return
 	roster_panel.visible = mode=="place"; build_bar.visible = mode=="build"
@@ -169,7 +177,7 @@ func render_units() -> void:
 			var dir_entry: Dictionary = profile.directions[dir_key]
 			var sheet: Texture2D = view.texture(str(dir_entry.sheet))
 			var frames: SpriteFrames = VisualProfiles.build_frames(sheet,dir_entry)
-			var holder := Node2D.new(); holder.name = id; holder.position = foot; holder.z_index = Presentation.depth(foot)
+			var holder := Node2D.new(); holder.name = id; holder.position = foot; holder.z_index = 3510 + clampi(roundi(foot.y / 30.0), 0, 80)
 			unit_layer.add_child(holder)
 			var sprite := AnimatedSprite2D.new(); sprite.name = "Sprite"; sprite.sprite_frames = frames
 			sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
@@ -184,7 +192,7 @@ func render_units() -> void:
 				var bh := float(dir_entry.get("body_height",1))
 				var bw := float(dir_entry.get("body_width",bh))
 				bounds = Rect2(float(p[0])-bw/2.0,float(p[1])-bh,bw,bh)
-			var display_h: float = float(profile.get("display_height",Presentation.battle_height(species)))
+			var display_h: float = Presentation.scaled_display_height(profile,species)
 			var factor: float = display_h/maxf(1.0,bounds.size.y)
 			sprite.scale = Vector2.ONE*factor; sprite.centered = true
 			sprite.flip_h = direction.x<0 if dir_entry.get("native_facing_right",true) else direction.x>0
@@ -219,7 +227,7 @@ func render_units() -> void:
 			if sprite.flip_h: anchor.x *= -1
 			sprite.offset = -anchor
 			sprite.position = foot
-			sprite.z_index = Presentation.depth(foot)
+			sprite.z_index = 3510 + clampi(roundi(foot.y / 30.0), 0, 80)
 			unit_layer.add_child(sprite); units[id] = sprite
 	render_sites()
 
@@ -228,11 +236,15 @@ func render_sites() -> void:
 	if not is_instance_valid(view.sites_layer): return
 	for child in view.sites_layer.get_children(): child.free()
 	if mode!="place": return
+	var active_pick := drag_started or tap_selected != ""
 	for b in view.placement.buildings:
 		for slot in range(view.placement.defense_points[b.id].size()):
 			var target := {"building":b.id,"slot":slot}
 			var empty := Model.occupant(assignments,target)==""
-			view.cell_highlight(view.sites_layer,Model.cell(view.placement,target),Color(.88,.8,.63,.78 if drag_started and empty else .22))
+			if empty:
+				view.cell_highlight(view.sites_layer,Model.cell(view.placement,target),Color(1.0,0.85,0.35,0.62) if active_pick else Color(0.20,0.90,0.72,0.46),Color("#fff3a8") if active_pick else Color("#6bffd8"),3.8 if active_pick else 3.0,true)
+			else:
+				view.cell_highlight(view.sites_layer,Model.cell(view.placement,target),Color(0.92,0.76,0.34,0.28),Color(0.96,0.84,0.48,0.72),2.2,false)
 		if drag_started and b.capacity>0:
 			var front: Vector2i = view.placement.doors[b.id].front[0]
 			var extra := 0
@@ -251,7 +263,7 @@ func target_at(c: Vector2i) -> Dictionary:
 func begin_drag(id: String, point: Vector2) -> void:
 	close_info(); tap_selected = id; pointer_held = true
 	view.dragging = false; drag_id = id; drag_origin = point; drag_started = false
-	refresh_cards()
+	refresh_cards(); render_sites()
 
 func cancel_drag() -> void:
 	drag_id = ""; tap_selected = ""; drag_started = false; pointer_held = false; nearest_target = {}
@@ -276,6 +288,35 @@ func preview_drop(point: Vector2) -> Dictionary:
 	return target
 
 func input_event(event: InputEvent) -> bool:
+	if info_dragging:
+		if not is_instance_valid(detail) or selected == "":
+			info_dragging = false; info_drag_touch_index = -1
+			return false
+		if info_drag_touch_index != -1:
+			if event is InputEventScreenDrag and event.index == info_drag_touch_index:
+				var local_drag: InputEventScreenDrag = event.xformed_by(view.get_global_transform_with_canvas().affine_inverse())
+				info_custom_pos = _clamp_info_position(detail.position + local_drag.relative / view.ui_unit)
+				detail.position = info_custom_pos
+				view.get_viewport().set_input_as_handled()
+				return true
+			if event is InputEventScreenTouch and not event.pressed and event.index == info_drag_touch_index:
+				info_dragging = false; info_drag_touch_index = -1
+				view.get_viewport().set_input_as_handled()
+				return true
+			if event is InputEventMouseMotion or (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT):
+				view.get_viewport().set_input_as_handled()
+				return true
+			return false
+		if event is InputEventMouseMotion:
+			info_custom_pos = _clamp_info_position(detail.position + event.relative / view.ui_unit)
+			detail.position = info_custom_pos
+			view.get_viewport().set_input_as_handled()
+			return true
+		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+			info_dragging = false
+			view.get_viewport().set_input_as_handled()
+			return true
+		return false
 	if mode!="place" or drag_id=="": return false
 	if event is InputEventMouseMotion and pointer_held:
 		if event.position.distance_to(drag_origin)>12:
@@ -301,11 +342,12 @@ func input_event(event: InputEvent) -> bool:
 				if not target.is_empty(): apply_drop(id,target)
 				cancel_drag()
 			else:
-				show_info(id); tap_selected = id; refresh_cards()
+				show_info(id); tap_selected = id; refresh_cards(); render_sites()
 			view.get_viewport().set_input_as_handled(); return true
 	return false
 
 func map_input(event: InputEvent) -> bool:
+	if info_dragging: return true
 	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and event.pressed:
 		if tap_selected!="" and not pointer_held:
 			var id := tap_selected; var target := preview_drop(event.position)
@@ -351,11 +393,29 @@ func clear_all() -> void:
 
 func unit_rect(id: String) -> Rect2:
 	var point: Vector2 = view.screen_cell(Vector2(Model.cell(view.placement,assignments[id]))+Vector2(.5,.5))/view.ui_unit
-	return Rect2(point-Vector2(56,128)*view.camera_scale/view.ui_unit,Vector2(112,128)*view.camera_scale/view.ui_unit)
+	return Rect2(point-Vector2(44,92)*view.camera_scale/view.ui_unit,Vector2(88,92)*view.camera_scale/view.ui_unit)
+
+func _on_detail_gui_input(event: InputEvent) -> void:
+	if selected == "" or not is_instance_valid(detail): return
+	if event is InputEventScreenTouch and event.pressed:
+		info_dragging = true; info_has_custom_pos = true; info_drag_touch_index = event.index
+		info_custom_pos = detail.position
+		detail.accept_event()
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		if info_drag_touch_index == -1:
+			info_dragging = true; info_has_custom_pos = true
+			info_custom_pos = detail.position
+		detail.accept_event()
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
+		detail.accept_event()
 
 func close_info() -> void:
 	selected = ""
+	info_dragging = false; info_drag_touch_index = -1
 	if is_instance_valid(detail):
+		detail.size = Vector2.ZERO
+		detail.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		detail.mouse_default_cursor_shape = Control.CURSOR_ARROW
 		for child in detail.get_children(): child.free()
 
 func show_info(id: String) -> void:
@@ -363,12 +423,12 @@ func show_info(id: String) -> void:
 	var row: Dictionary = members[id]
 	var panel: TextureRect = view.art_at(detail,"res://assets/maps/v130r_step3/monster_info_panel.png",Rect2(0,0,400,1))
 	panel.stretch_mode = TextureRect.STRETCH_SCALE
-	panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	view.art_at(detail,portrait(id),Rect2(18,18,66,66))
 	var title: String = row.display_name+"  Lv"+str(int(view.root.monster_roster.get(row.species_id,{}).get("level",row.level)))
 	view.root._apply_companion_label(view.label_at(detail,LanguageSettings.ui_text(title),Vector2(96,24),22,true),row.species_id,title)
 	var role: Label = view.label_at(detail,row.stats.role,Vector2(96,56),15)
-	role.size.x = 250; role.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	role.size.x = 186; role.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	var actual: Dictionary = view.root._monster_combat_stats(row.species_id) if view.root.monster_roster.has(row.species_id) else row.stats.duplicate(true)
 	view.label_at(detail,LanguageSettings.text("map.hp_d_atk_d_def_d") % [actual.max_hp,actual.atk,actual.def],Vector2(24,99),18,true)
 	var y := 139
@@ -420,6 +480,9 @@ func show_info(id: String) -> void:
 	var footer := bottom+72
 	info_height = clampf(footer+42,324,724)
 	panel.size.y = info_height
+	detail.size = Vector2(400, info_height)
+	detail.mouse_filter = Control.MOUSE_FILTER_STOP
+	detail.mouse_default_cursor_shape = Control.CURSOR_MOVE
 	var memory_button := Button.new(); detail.add_child(memory_button)
 	memory_button.name = "V130RBondMemoryButton"
 	memory_button.position = Vector2(24,footer-56); memory_button.size = Vector2(164,40)
@@ -441,18 +504,38 @@ func show_info(id: String) -> void:
 	view.label_at(detail,LanguageSettings.text("map.upkeep_d_day") % row.upkeep,Vector2(57,footer+4),17)
 	view.image_button(detail,"place_clear_all",Vector2(314,footer-12),42,func(): close_info(); apply_drop(id,{}),LanguageSettings.text("map.remove_this_defender"))
 	view.label_at(detail,LanguageSettings.text("map.remove"),Vector2(358,footer+2),15)
-	var close: TextureButton = view.image_button(detail,"place_clear_all",Vector2(352,22),25,close_info,LanguageSettings.text("map.close")); close.name = "CloseMonsterInfo"
+	var drag_hint: Label = view.label_at(detail, view.root.continuity.localized("⠿ 이동", "⠿ Move", "⠿ 拖动"), Vector2(288, 56), 13)
+	drag_hint.name = "DragMonsterInfoHint"
+	drag_hint.size = Vector2(94, 28)
+	drag_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	drag_hint.add_theme_color_override("font_color", Color("#c8b07a"))
+	var close: TextureButton = view.image_button(detail,"place_clear_all",Vector2(352,18),30,close_info,LanguageSettings.text("map.close")); close.name = "CloseMonsterInfo"
 	position_info()
 
+func _clamp_info_position(pos: Vector2, reserve_guide_hint: bool = false) -> Vector2:
+	var bounds: Vector2 = view.size / view.ui_unit
+	var dock_top: float = minf(view.local_ui("build").position.y, view.local_ui("tabs").position.y) if mode == "place" else bounds.y
+	var bottom_margin: float = (42.0 if reserve_guide_hint else 12.0) if mode == "place" else 12.0
+	var safe_bottom: float = dock_top - bottom_margin
+	var max_x: float = maxf(12.0, bounds.x - 412.0)
+	var max_y: float = maxf(16.0, safe_bottom - info_height)
+	return Vector2(roundf(clampf(pos.x, 12.0, max_x)), roundf(clampf(pos.y, 16.0, max_y)))
+
 func position_info() -> void:
-	if selected=="": return
-	var r := unit_rect(selected) if assignments.has(selected) else Rect2(Vector2(1160,530),Vector2(80,90))
-	var bounds: Vector2 = view.size/view.ui_unit
-	var height := info_height
-	var x := r.end.x+12
-	if x+400>bounds.x-12 or (x<1584 and r.position.y+324>866): x = r.position.x-412
-	var safe_bottom := bounds.y-226 if mode=="place" else bounds.y-12
-	detail.position = Vector2(clampf(x,12,bounds.x-412),clampf(r.position.y-60,126,maxf(126,safe_bottom-height)))
+	if selected == "": return
+	if info_has_custom_pos:
+		detail.position = _clamp_info_position(info_custom_pos, false)
+		return
+	var bounds: Vector2 = view.size / view.ui_unit
+	if not assignments.has(selected):
+		var top_y: float = maxf(view.local_ui("minimap").end.y, view.local_ui("tools").end.y) + 8.0
+		detail.position = _clamp_info_position(Vector2(bounds.x - 416.0, top_y), true)
+		return
+	var r := unit_rect(selected)
+	var x := r.end.x + 12.0
+	if x + 400.0 > bounds.x - 12.0 or (x < 1584.0 and r.position.y + 324.0 > 866.0):
+		x = r.position.x - 412.0
+	detail.position = _clamp_info_position(Vector2(x, r.position.y - 60.0), true)
 
 func _process(_delta: float) -> void:
 	position_info()
@@ -522,7 +605,7 @@ func play_care_feedback(id: String, result: Dictionary) -> void:
 	var gain_label: Label = view.label_at(view.chrome,gain_text,Vector2(clampf(anchor.x-60.0,12.0,bounds.x-150.0),clampf(anchor.y-52.0,24.0,bounds.y-80.0)),20,true)
 	gain_label.name = "V141CareGainFloat"
 	gain_label.modulate = Color("#ffd5a1")
-	gain_label.z_as_relative = false; gain_label.z_index = 4093
+	gain_label.z_as_relative = false; gain_label.z_index = 3925
 	var ft := gain_label.create_tween()
 	ft.tween_property(gain_label,"position:y",gain_label.position.y-36.0,0.9)
 	ft.parallel().tween_property(gain_label,"modulate:a",0.0,0.9)
@@ -533,7 +616,7 @@ func play_care_feedback(id: String, result: Dictionary) -> void:
 	if is_instance_valid(_active_care_bubble): _active_care_bubble.queue_free()
 	var bubble := PanelContainer.new(); bubble.name = "V141CareBubble"
 	bubble.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	bubble.z_as_relative = false; bubble.z_index = 4093
+	bubble.z_as_relative = false; bubble.z_index = 3925
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(0.11,0.08,0.16,0.95)
 	style.border_color = Color(0.85,0.72,0.42,0.9)

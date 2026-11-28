@@ -7,13 +7,13 @@ static func unit(screen: Vector2) -> float:
 static func panels(screen: Vector2) -> Dictionary:
 	var u := unit(screen)
 	var touch := UISettings.text_scale * (1.15 if UISettings.is_mobile_input() else 1.0)
-	var h := 326*touch*u
-	var action_width := 384*touch*u
-	return {"hud":Rect2(24*u,18*u,580*u,66*u),
-		"tabs":Rect2(screen.x-action_width-12*u,screen.y-h-10*u,action_width,h),
-		"tools":Rect2(screen.x-416*u,18*u,100*u,196*u),
-		"build":Rect2(12*u,screen.y-h-10*u,screen.x-action_width-36*u,h),
-		"minimap":Rect2(screen.x-304*u,18*u,280*u,196*u)}
+	var h := 238*touch*u
+	var action_width := 320*touch*u
+	return {"hud":Rect2(20*u,16*u,456*u,114*u),
+		"tabs":Rect2(screen.x-action_width-14*u,screen.y-h-12*u,action_width,h),
+		"tools":Rect2(screen.x-332*u,16*u,54*u,168*u),
+		"build":Rect2(14*u,screen.y-h-12*u,screen.x-action_width-40*u,h),
+		"minimap":Rect2(screen.x-270*u,16*u,256*u,168*u)}
 
 
 static func cut(region: Rect2, obstacle: Rect2) -> Array[Rect2]:

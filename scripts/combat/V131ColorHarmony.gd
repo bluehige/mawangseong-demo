@@ -153,7 +153,7 @@ func _sync_preview_frame(row: Dictionary) -> void:
 	row.shadow.flip_v = sprite.flip_v
 	row.shadow.centered = sprite.centered; row.shadow.offset = sprite.offset
 	row.shadow.scale = Vector2(sprite.scale.x,absf(sprite.scale.y)*0.16)
-	row.shadow.position = Vector2(-sprite.position.x*0.1,5)
+	row.shadow.position = Vector2(sprite.position.x,sprite.position.y*0.16+2.0)
 
 func set_enabled(value: bool) -> void:
 	if value and not enabled:
@@ -207,7 +207,7 @@ func _process(_delta: float) -> void:
 		row.shadow.flip_v = unit.sprite.flip_v
 		row.shadow.centered = unit.sprite.centered; row.shadow.offset = unit.sprite.offset
 		row.shadow.scale = Vector2(unit.sprite.scale.x,absf(unit.sprite.scale.y)*0.16)
-		row.shadow.position = Vector2(-unit.visual_body.position.x*0.1,5)
+		row.shadow.position = Vector2(unit.visual_body.position.x,unit.visual_body.position.y*0.16+2.0)
 		row.shadow.visible = unit.is_alive() and unit.sprite.visible
 		if UISettings.is_mobile_input():
 			var torch_key := [unit.position,unit.sprite.flip_h,profile]

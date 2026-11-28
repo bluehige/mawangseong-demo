@@ -93,7 +93,7 @@ func setup(actor: Node) -> void:
 	shield_clip = layer("shield",-1,3); shield_clip.hide()
 	ribbon = patch(self,"name_ribbon_compact",Rect2(-4,-22,78,19),Vector2(48,48))
 	actor.name_label.reparent(self,false)
-	var name_pixels := UISettings.scaled_font_size(26)
+	var name_pixels := UISettings.scaled_font_size(16)
 	actor.name_label.add_theme_font_size_override("font_size",name_pixels)
 	var name_font: Font = actor.name_label.get_theme_font("font")
 	var name_copy: String = actor.name_label.text if actor.name_label.auto_translate_mode==Node.AUTO_TRANSLATE_MODE_DISABLED else LanguageSettings.ui_text(actor.name_label.text)

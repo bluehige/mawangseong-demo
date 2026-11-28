@@ -46,8 +46,8 @@ func _sync_surface() -> void:
 	var horizontal: float = 8 if get_meta("readable_compact_padding",false) else 12 if get_meta("kit_icon_button",false) else Kit.Tokens.PADDING.x
 	var vertical: float = Kit.Tokens.PADDING.y
 	if get_meta("kit_button_height",0) == Kit.Tokens.TAB_HEIGHT:
-		horizontal = 18
-		vertical = 11
+		horizontal = 14
+		vertical = 8
 	for side in [SIDE_LEFT, SIDE_RIGHT]: empty.set_content_margin(side, horizontal * scale)
 	for side in [SIDE_TOP, SIDE_BOTTOM]: empty.set_content_margin(side, vertical * scale)
 	for state in ["normal", "hover", "pressed", "hover_pressed", "disabled"]: add_theme_stylebox_override(state, empty)

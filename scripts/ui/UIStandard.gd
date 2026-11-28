@@ -6,14 +6,14 @@ const KitIcons = preload("res://scripts/ui/kit/UIKitIcons.gd")
 
 # Logical pixels at 1920x1080. Small text is supporting copy, never a fit escape.
 ## Existing S1/S2 screens keep their measured layout until U5 migration.
-const BODY_SIZE := 26
-const SUPPORT_SIZE := 22
-const BUTTON_SIZE := 26
+const BODY_SIZE := 18
+const SUPPORT_SIZE := 15
+const BUTTON_SIZE := 19
 const BUTTON_HEIGHT := 52
 const BUTTON_PADDING := Vector2(12, 8)
 const ICON_SIZE := 32
 const ICON_BUTTON_SIZE := 48
-const TOOLTIP_SIZE := 26
+const TOOLTIP_SIZE := 16
 const TOOLTIP_WIDTH := Tokens.TOOLTIP_WIDTH
 const ICON_ATLAS := KitIcons.COMMON_ATLAS
 const ICONS := KitIcons.COMMON_IDS

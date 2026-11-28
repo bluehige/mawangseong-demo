@@ -133,6 +133,9 @@ func setup(game: Node) -> void:
 	render_map()
 	build_chrome()
 	show_default()
+	if root.start_flow != null and (root.start_flow.replaying or (root.start_flow.fresh and int(placement.day) == 1)) and root.start_flow.guide_step <= 4:
+		if placement.buildings.any(func(b): return not b.fixed): monster_ui.set_mode("place")
+		focus_day1_entrance()
 	game.get_viewport().size_changed.connect(resize_workspace)
 	# Existing menu uses drawn controls. This branch's image controls own input.
 	call_deferred("hide_legacy_menu")
@@ -170,7 +173,7 @@ func render_map() -> void:
 			var r: Rect2 = child.transform*child.get_rect()
 			MINIMAP_BOUNDS = r if first else MINIMAP_BOUNDS.merge(r); first = false
 		MINIMAP_BOUNDS = MINIMAP_BOUNDS.grow(45)
-	sites_layer = Node2D.new(); sites_layer.name = "ValidPlacementCells"; sites_layer.z_index = 1; world.add_child(sites_layer)
+	sites_layer = Node2D.new(); sites_layer.name = "ValidPlacementCells"; sites_layer.z_index = 25; world.add_child(sites_layer)
 	preview_layer = Node2D.new(); preview_layer.name = "PlacementGhost"; preview_layer.z_index = 3600; world.add_child(preview_layer)
 	selection_layer = Node2D.new(); selection_layer.name = "SelectedBuildingOutline"; selection_layer.z_index = 2; world.add_child(selection_layer)
 	root.graph.layout["approved_map_step2"] = placement
@@ -184,16 +187,22 @@ func render_map() -> void:
 	if is_instance_valid(chrome): set_camera(camera_center,camera_scale)
 	if is_instance_valid(mini_viewport): call_deferred("rebuild_minimap")
 
-func cell_highlight(parent: Node, cell: Vector2i, tint: Color) -> Sprite2D:
+func cell_highlight(parent: Node, cell: Vector2i, tint: Color, border_color: Color = Color.TRANSPARENT, border_width: float = 2.5, show_center_mark: bool = false) -> Sprite2D:
 	var sprite := Sprite2D.new()
 	sprite.texture = texture(UI_ART+"cell_highlight.png")
 	sprite.position = project(Vector2(cell)+Vector2(.5,.5))
-	sprite.scale = Vector2(.94,.94); sprite.modulate = tint
+	sprite.scale = Vector2(.94,.94); sprite.self_modulate = tint
 	parent.add_child(sprite)
 	var outline := Line2D.new(); outline.name = "PlacementCellBorder"
 	outline.points = PackedVector2Array([Vector2(-64,0),Vector2(0,-32),Vector2(64,0),Vector2(0,32),Vector2(-64,0)])
-	outline.width = 2.5; outline.default_color = Color("e6cf9e") if tint.get_luminance()>.4 else Color("80745f")
+	outline.width = border_width
+	outline.default_color = border_color if border_color.a > 0.0 else (Color("e6cf9e") if tint.get_luminance()>.4 else Color("80745f"))
 	outline.antialiased = true; sprite.add_child(outline)
+	if show_center_mark:
+		var inner := Line2D.new(); inner.name = "PlacementCellInnerMark"
+		inner.points = PackedVector2Array([Vector2(-24,0),Vector2(0,-12),Vector2(24,0),Vector2(0,12),Vector2(-24,0)])
+		inner.width = 2.0; inner.default_color = Color(1,1,1,0.72)
+		inner.antialiased = true; sprite.add_child(inner)
 	return sprite
 
 func label_at(parent: Node, text: String, point: Vector2, font_size: int = 18, heading: bool = false) -> Label:
@@ -225,13 +234,23 @@ func image_button(parent: Node, icon: String, point: Vector2, width: float, call
 		if not button.disabled: button.modulate = Color.WHITE)
 	parent.add_child(button); return button
 
-func panel_image(parent: Node, rect: Rect2) -> TextureRect:
-	var panel := preload("res://scripts/ui/ReadableTooltipTextureRect.gd").new()
-	panel.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	panel.texture = texture("res://assets/ui/uiux/obsidian_panel.png")
+func _glass_style(bg: Color = Color(0.075,0.062,0.105,0.92), border: Color = Color("#7d6846"), radius: int = 10, border_w: int = 1) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = bg
+	style.border_color = border
+	style.set_border_width_all(border_w)
+	style.set_corner_radius_all(radius)
+	style.shadow_color = Color(0,0,0,0.42)
+	style.shadow_size = 6
+	style.shadow_offset = Vector2(0,2)
+	return style
+
+func panel_image(parent: Node, rect: Rect2) -> Panel:
+	var panel := Panel.new()
 	panel.position = rect.position; panel.size = rect.size
-	panel.stretch_mode = TextureRect.STRETCH_SCALE
-	panel.mouse_filter = Control.MOUSE_FILTER_STOP; parent.add_child(panel); return panel
+	panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	panel.add_theme_stylebox_override("panel",_glass_style())
+	parent.add_child(panel); return panel
 
 func art_at(parent: Node, path: String, rect: Rect2) -> TextureRect:
 	var image := preload("res://scripts/ui/ReadableTooltipTextureRect.gd").new(); image.texture = texture(path)
@@ -247,8 +266,8 @@ func resource_line(parent: Node, values: Dictionary, point: Vector2, step: float
 	var i := 0
 	for key in ["gold","mana","food"]:
 		if not values.has(key): continue
-		var icon := art_at(row,KIT+key+"_64.png",Rect2(i*step,0,24,24)); icon.name = key+"Icon"
-		var number := label_at(row,str(values[key]),Vector2(i*step+25,1),26); number.name = key+"Number"
+		var icon := art_at(row,KIT+key+"_64.png",Rect2(i*step,1,18,18)); icon.name = key+"Icon"
+		var number := label_at(row,str(values[key]),Vector2(i*step+22,0),16); number.name = key+"Number"
 		i += 1
 	resource_rows.append(row)
 	return row
@@ -264,41 +283,42 @@ func resize_workspace() -> void:
 func build_chrome() -> void:
 	ui_unit = ScreenLayout.unit(size); ui_rects = ScreenLayout.panels(size)
 	chrome = Control.new(); chrome.name = "MapControls"; chrome.scale = Vector2.ONE*ui_unit
-	chrome.z_as_relative = false; chrome.z_index = 4090
+	chrome.z_as_relative = false; chrome.z_index = 3900
 	chrome.mouse_filter = Control.MOUSE_FILTER_IGNORE; add_child(chrome)
 	radial_backdrop = Polygon2D.new(); radial_backdrop.name = "RadialObsidianDisc"
 	radial_backdrop.texture = texture("res://assets/ui/uiux/obsidian_panel.png")
 	radial_backdrop.modulate = Color(.32,.34,.42,.46); radial_backdrop.hide(); chrome.add_child(radial_backdrop)
 	var tooltip_theme := Theme.new()
-	var tooltip_panel := StyleBoxTexture.new(); tooltip_panel.texture = texture("res://assets/ui/uiux/obsidian_panel.png")
+	var tooltip_panel := _glass_style(Color(0.06,0.05,0.09,0.96),Color("#9e8355"),8,1)
 	for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]:
-		tooltip_panel.set_texture_margin(side,40); tooltip_panel.set_content_margin(side,12)
+		tooltip_panel.set_content_margin(side,10)
 	tooltip_theme.set_stylebox("panel","TooltipPanel",tooltip_panel)
 	tooltip_theme.default_font = BODY_FONT
-	tooltip_theme.set_font("font","TooltipLabel",BODY_FONT); tooltip_theme.set_font_size("font_size","TooltipLabel",UISettings.scaled_font_size(26))
+	tooltip_theme.set_font("font","TooltipLabel",BODY_FONT); tooltip_theme.set_font_size("font_size","TooltipLabel",UISettings.scaled_font_size(16))
 	chrome.theme = tooltip_theme
 	var hud := panel_image(chrome,local_ui("hud"))
-	var day_label := label_at(hud,LanguageSettings.text("map.day_d_grade_s") % [placement.day,placement.get("grade","E")],Vector2(18,21),18)
+	var day_label := label_at(hud,LanguageSettings.text("map.day_d_grade_s") % [placement.day,placement.get("grade","E")],Vector2(18,12),18,true)
 	day_label.name = "GradeDayLabel"
+	day_label.add_theme_color_override("font_color",Color("#f0d394"))
 	if GameState.Difficulty.feature("comparison"):
 		var chip:=Panel.new();chip.name="DifficultyBadgeChip";hud.add_child(chip)
-		var style:=StyleBoxFlat.new();style.bg_color=Color("28231f");style.border_color=Color("756448");style.set_border_width_all(1);style.set_corner_radius_all(8)
+		var style:=StyleBoxFlat.new();style.bg_color=Color(0.14,0.11,0.19,0.95);style.border_color=Color("#806c4c");style.set_border_width_all(1);style.set_corner_radius_all(8)
 		chip.add_theme_stylebox_override("panel",style)
-		var badge:=label_at(chip,root.continuity.localized("난이도 · ","Difficulty · ","难度 · ")+GameState.Difficulty.name_for(GameState.difficulty,LanguageSettings.locale),Vector2(8,0),22)
+		var badge:=label_at(chip,root.continuity.localized("난이도 · ","Difficulty · ","难度 · ")+GameState.Difficulty.name_for(GameState.difficulty,LanguageSettings.locale),Vector2(10,0),15)
 		badge.name="DifficultyBadge";badge.vertical_alignment=VERTICAL_ALIGNMENT_CENTER;Design.design_text(badge,"support")
 		badge.set_meta("reading_single_line",true);badge.autowrap_mode=TextServer.AUTOWRAP_OFF
 		badge.minimum_size_changed.connect(layout_wallet,CONNECT_DEFERRED)
-	wallet = resource_line(hud,placement.resources,Vector2(175,21),98,false)
+	wallet = resource_line(hud,placement.resources,Vector2(18,46),116,false)
 	phase_steps.clear()
 	var tabs := panel_image(chrome,local_ui("tabs")); tabs.name = "PhasePanel"; phase_panel = tabs
 	build_phase_controls(tabs)
 	var tools := panel_image(chrome,local_ui("tools"))
-	image_button(tools,"place_auto",Vector2(20,4),56,show_full,LanguageSettings.text("map.full_map_f"))
-	image_button(tools,"frame_selected",Vector2(20,68),56,show_default,LanguageSettings.text("map.starting_view_2"))
+	image_button(tools,"place_auto",Vector2(11,14),32,show_full,LanguageSettings.text("map.full_map_f"))
+	image_button(tools,"frame_selected",Vector2(11,68),32,show_default,LanguageSettings.text("map.starting_view_2"))
 	if bool(ProjectSettings.get_setting("debug/start_flow14",false)):
-		var menu_button := image_button(tools,"place_clear_all",Vector2(20,138),44,Callable(root,"_open_pause_menu"),LanguageSettings.text("map.game_menu"))
+		var menu_button := image_button(tools,"place_clear_all",Vector2(11,122),32,Callable(root,"_open_pause_menu"),LanguageSettings.text("map.game_menu"))
 		menu_button.texture_normal = preload("res://scripts/ui/kit/UIKitIcons.gd").get_icon("menu",64)
-	else: image_button(tools,"place_clear_all",Vector2(20,138),44,func(): get_tree().quit(),LanguageSettings.text("map.close_test_window"))
+	else: image_button(tools,"place_clear_all",Vector2(11,122),32,func(): get_tree().quit(),LanguageSettings.text("map.close_test_window"))
 	if bool(ProjectSettings.get_setting("debug/start_flow14",false)):
 		var actions := [["records",root.continuity.localized("기록실","Records","记录室")]]
 		if placement.buildings.any(func(b): return b.kind=="watchtower"): actions.append(["forecast",Placement.Effects.text("forecast")])
@@ -310,25 +330,26 @@ func build_chrome() -> void:
 		campaign_actions=ScrollContainer.new();campaign_actions.name="CampaignActions";campaign_actions.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
 		campaign_actions.follow_focus=true;chrome.add_child(campaign_actions)
 		var grid:=GridContainer.new();grid.name="CampaignActionGrid";grid.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-		grid.add_theme_constant_override("h_separation",8);grid.add_theme_constant_override("v_separation",8);campaign_actions.add_child(grid)
+		grid.add_theme_constant_override("h_separation",8);grid.add_theme_constant_override("v_separation",6);campaign_actions.add_child(grid)
 		for i in actions.size():
 			var entry: Array = actions[i]
 			var button := Button.new(); button.name = "ApprovedCampaign_"+str(entry[0])
-			button.text = str(entry[1]); button.position = Vector2(24+(i%2)*292,408+(i/2)*136); button.size = Vector2(280,128 if UISettings.is_mobile_input() else 80)
+			button.text = str(entry[1]); button.position = Vector2(20+(i%2)*228,140+(i/2)*60); button.size = Vector2(220,96 if UISettings.is_mobile_input() else 52)
 			button.pressed.connect(open_campaign_action.bind(str(entry[0]))); grid.add_child(button)
 			Design.design_button(button,false,"stone")
 			if str(entry[0])=="traits" and pending_traits>0:
-				var badge:=Label.new();badge.name="PendingTraitBadge";badge.text=str(pending_traits);badge.position=Vector2(216,24);badge.size=Vector2(52,40);badge.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;button.add_child(badge);Design.design_text(badge,"support",Design.Tokens.DESIGN_GOLD)
+				var badge:=Label.new();badge.name="PendingTraitBadge";badge.text=str(pending_traits);badge.position=Vector2(170,12);badge.size=Vector2(40,28);badge.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;button.add_child(badge);Design.design_text(badge,"support",Design.Tokens.DESIGN_GOLD)
 			ui_rects["campaign_"+str(entry[0])] = Rect2(button.position*ui_unit,button.size*ui_unit)
 	var bar := panel_image(chrome,local_ui("build")); bar.name = "BuildBar"
 	var factor := UISettings.text_scale * (1.15 if UISettings.is_mobile_input() else 1.0)
-	tray_instruction = tray_label(bar,root.continuity.localized("끌어다 놓거나, 눌러서 고른 뒤 바닥을 누르세요","Drag a card, or select it and tap the floor.","拖放卡牌，或选中后点击地面。"),Rect2(20,5,bar.size.x-40,36*factor),22)
-	status_text = tray_label(bar,"",Rect2(20,5,bar.size.x-40,36*factor),22)
+	tray_instruction = tray_label(bar,root.continuity.localized("끌어다 놓거나, 눌러서 고른 뒤 바닥을 누르세요","Drag a card, or select it and tap the floor.","拖放卡牌，或选中后点击地面。"),Rect2(16,6,bar.size.x-32,24*factor),15,false,"support")
+	tray_instruction.add_theme_color_override("font_color",Color("#cfc3ae"))
+	status_text = tray_label(bar,"",Rect2(16,6,bar.size.x-32,24*factor),15,false,"support")
 	build_tray = create_card_tray(bar,ICONS.size())
 	var index := 0
 	for kind in ICONS:
 		var card := create_tray_card(build_tray.get_node("Cards"),index,kind)
-		var button := image_button(card,ICONS[kind],Vector2(72,44)*factor,56*factor,func(): pass,LanguageSettings.text(Placement.NAMES[kind]))
+		var button := image_button(card,ICONS[kind],Vector2(51,28)*factor,60*factor,func(): pass,LanguageSettings.text(Placement.NAMES[kind]))
 		button.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		card.tooltip_text = button.tooltip_text+"\n"+"\n".join(Placement.Effects.description(placement,{"kind":kind,"level":1}))+"\n"+Placement.Effects.daily_description(kind) if Placement.Effects.catalog.facilities.has(kind) else button.tooltip_text+"\n"+Placement.Effects.card_text(placement,kind)
 		card.gui_input.connect(func(event):
@@ -337,20 +358,22 @@ func build_chrome() -> void:
 				pointer_down = true; press_position = get_global_transform_with_canvas().affine_inverse()*event.global_position; pointer_position = press_position; click_armed = false
 				card.accept_event())
 		palette_buttons[kind] = card
-		tray_label(card,LanguageSettings.text(Placement.NAMES[kind]),Rect2(Vector2(8,102)*factor,Vector2(184,84)*factor),26,true)
-		var effect:=tray_label(card,Placement.Effects.card_text(placement,kind),Rect2(Vector2(8,188)*factor,Vector2(184,84)*factor),26)
+		var title_lbl := tray_label(card,LanguageSettings.text(Placement.NAMES[kind]),Rect2(Vector2(6,92)*factor,Vector2(150,28)*factor),16,true)
+		title_lbl.add_theme_color_override("font_color",Color("#fff2db"))
+		var effect:=tray_label(card,Placement.Effects.card_text(placement,kind),Rect2(Vector2(6,122)*factor,Vector2(150,64)*factor),15,false,"support")
 		effect.name="FacilityCardEffect_"+kind
+		effect.add_theme_color_override("font_color",Color("#cbbdd6"))
 		var price: Dictionary = Placement.construction_cost(placement,kind)
-		costs[kind] = resource_line(card,price,Vector2(12,6)*factor,88*factor)
+		costs[kind] = resource_line(card,price,Vector2(10,8)*factor,72*factor)
 		for number in costs[kind].get_children():
-			if number is Label: number.add_theme_font_size_override("font_size",UISettings.scaled_font_size(30)); number.position.y = 0; number.size = Vector2(56*factor,40*factor)
+			if number is Label: number.add_theme_font_size_override("font_size",UISettings.scaled_font_size(16)); number.position.y = 0; number.size = Vector2(46*factor,24*factor)
 		index += 1
-	build_drag_ghost = art_at(chrome,UI_ART+"build_barracks.png",Rect2(0,0,160*factor,160*factor))
+	build_drag_ghost = art_at(chrome,UI_ART+"build_barracks.png",Rect2(0,0,128*factor,128*factor))
 	build_drag_ghost.name = "BuildDragGhost"; build_drag_ghost.modulate.a = .96; build_drag_ghost.hide()
-	facility_preview=panel_image(chrome,Rect2(0,bar.position.y-152,800,144))
+	facility_preview=panel_image(chrome,Rect2(0,bar.position.y-122,680,114))
 	facility_preview.name="FacilityPlacementFeedback";facility_preview.mouse_filter=Control.MOUSE_FILTER_IGNORE;facility_preview.hide()
-	var feedback_row:=HBoxContainer.new();feedback_row.position=Vector2(48,12);feedback_row.size=facility_preview.size-Vector2(72,24);feedback_row.add_theme_constant_override("separation",24);facility_preview.add_child(feedback_row)
-	facility_preview_text=tray_label(feedback_row,"",Rect2(Vector2.ZERO,Vector2(300,80)),22)
+	var feedback_row:=HBoxContainer.new();feedback_row.position=Vector2(24,10);feedback_row.size=facility_preview.size-Vector2(48,20);feedback_row.add_theme_constant_override("separation",24);facility_preview.add_child(feedback_row)
+	facility_preview_text=tray_label(feedback_row,"",Rect2(Vector2.ZERO,Vector2(280,72)),15)
 	facility_preview_text.remove_meta("ux0176_slot") # The row container now owns this responsive width.
 	facility_preview_text.name="FacilityPlacementText";facility_preview_text.size_flags_horizontal=Control.SIZE_SHRINK_BEGIN;Design.design_text(facility_preview_text,"support")
 	facility_synergy_chip=PanelContainer.new();facility_synergy_chip.name="FacilitySynergyChip";facility_synergy_chip.size_flags_horizontal=Control.SIZE_SHRINK_CENTER;feedback_row.add_child(facility_synergy_chip)
@@ -367,13 +390,14 @@ func build_chrome() -> void:
 	update_battle_readiness()
 	if UISettings.is_mobile_input(): build_mobile_actions()
 
-func tray_label(parent: Node, text: String, rect: Rect2, px: int, heading: bool = false) -> Label:
+func tray_label(parent: Node, text: String, rect: Rect2, px: int, heading: bool = false, role: String = "") -> Label:
 	var label := label_at(parent,text,rect.position,px,heading)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.size = rect.size; label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.set_meta("ux0176_slot",rect.size)
 	label.set_meta("hud_text_fit",true)
+	if not role.is_empty(): Design.design_text(label,role)
 	preload("res://scripts/ui/FontReadability.gd").apply(label)
 	preload("res://scripts/ui/FontReadability.gd").settle_slot.call_deferred(label)
 	return label
@@ -381,22 +405,30 @@ func tray_label(parent: Node, text: String, rect: Rect2, px: int, heading: bool 
 func create_card_tray(parent: Control, count: int, reserved_width: float = 0) -> ScrollContainer:
 	var factor := UISettings.text_scale * (1.15 if UISettings.is_mobile_input() else 1.0)
 	var scroll := preload("res://scripts/ui/PlacementCardTray.gd").new()
-	scroll.name = "CardTray"; scroll.position = Vector2(12,42*factor)
-	scroll.size = Vector2(parent.size.x-24-reserved_width,276*factor)
-	scroll.pitch = 212*factor; parent.add_child(scroll)
+	scroll.name = "CardTray"; scroll.position = Vector2(12,32*factor)
+	scroll.size = Vector2(parent.size.x-24-reserved_width,198*factor)
+	scroll.pitch = 172*factor; parent.add_child(scroll)
 	var content := Control.new(); content.name = "Cards"
-	content.custom_minimum_size = Vector2(count*scroll.pitch-12*factor,276*factor)
+	content.custom_minimum_size = Vector2(count*scroll.pitch-10*factor,194*factor)
 	content.mouse_filter = Control.MOUSE_FILTER_PASS; scroll.add_child(content)
 	return scroll
 
 func create_tray_card(parent: Node, index: int, id: String) -> Control:
 	var factor := UISettings.text_scale * (1.15 if UISettings.is_mobile_input() else 1.0)
-	var card := panel_image(parent,Rect2(Vector2(index*212,0)*factor,Vector2(200,276)*factor)); card.name = id
+	var card := panel_image(parent,Rect2(Vector2(index*172,0)*factor,Vector2(162,192)*factor)); card.name = id
+	card.add_theme_stylebox_override("panel",_glass_style(Color(0.11,0.095,0.155,0.95),Color("#5f4f39"),10,1))
 	card.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	var frame := NinePatchRect.new(); frame.name = "SelectedFrame"
-	frame.texture = texture("res://assets/ui/uiux/obsidian_panel.png"); frame.draw_center = false
-	for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]: frame.set_patch_margin(side,32)
-	frame.modulate = Color(2.4,1.9,.8); frame.size = card.size
+	card.mouse_entered.connect(func():
+		card.add_theme_stylebox_override("panel",_glass_style(Color(0.15,0.13,0.205,0.98),Color("#b89a64"),10,1)))
+	card.mouse_exited.connect(func():
+		card.add_theme_stylebox_override("panel",_glass_style(Color(0.11,0.095,0.155,0.95),Color("#5f4f39"),10,1)))
+	var frame := Panel.new(); frame.name = "SelectedFrame"
+	var sel_style := StyleBoxFlat.new()
+	sel_style.bg_color = Color(0,0,0,0)
+	sel_style.border_color = Color("#f2cf7e")
+	sel_style.set_border_width_all(2); sel_style.set_corner_radius_all(10)
+	frame.add_theme_stylebox_override("panel",sel_style)
+	frame.size = card.size
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE; frame.hide(); card.add_child(frame)
 	return card
 
@@ -404,24 +436,23 @@ func build_phase_controls(parent: Control) -> void:
 	var factor := UISettings.text_scale * (1.15 if UISettings.is_mobile_input() else 1.0)
 	for i in 3:
 		var button := Button.new(); button.name = ["BuildTab","PlaceTab","CombatStep"][i]
-		button.position = Vector2(14+i*120,8)*factor; button.size = Vector2(116,64)*factor
-		button.add_theme_font_override("font",TITLE_FONT); button.add_theme_font_size_override("font_size",UISettings.scaled_font_size(30))
+		button.position = Vector2(14+i*99,12)*factor; button.size = Vector2(94,40)*factor
+		button.add_theme_font_override("font",TITLE_FONT); button.add_theme_font_size_override("font_size",UISettings.scaled_font_size(15))
 		button.pressed.connect(func():
 			if battle!=null: return
 			if i<2: monster_ui.set_mode("build" if i==0 else "place")
 			else: activate_phase_action())
 		parent.add_child(button); phase_steps.append(button)
 	phase_button = Button.new(); phase_button.name = "ApprovedDayAction"
-	phase_button.position = Vector2(17,82)*factor; phase_button.size = Vector2(350,120)*factor
+	phase_button.position = Vector2(14,62)*factor; phase_button.size = Vector2(292,96)*factor
 	phase_button.add_theme_font_override("font",TITLE_FONT)
-	phase_button.add_theme_font_size_override("font_size",UISettings.scaled_font_size(30))
+	phase_button.add_theme_font_size_override("font_size",UISettings.scaled_font_size(19))
 	phase_button.pressed.connect(activate_phase_action); parent.add_child(phase_button)
-	for state_name in ["normal","hover","pressed","focus"]:
-		var style := StyleBoxTexture.new(); style.texture = texture("res://assets/ui/uiux/obsidian_panel.png")
-		style.modulate_color = Color(1.35,1.15,.72) if state_name in ["hover","focus"] else Color(1.12,1.03,.85)
-		for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]: style.set_texture_margin(side,32); style.set_content_margin(side,14)
-		phase_button.add_theme_stylebox_override(state_name,style)
-	phase_status = tray_label(parent,"",Rect2(Vector2(18,211)*factor,Vector2(348,96)*factor),20)
+	phase_button.add_theme_stylebox_override("normal",_glass_style(Color("#2a221b"),Color("#b89a60"),10,2))
+	phase_button.add_theme_stylebox_override("hover",_glass_style(Color("#3a2f24"),Color("#ebd090"),10,2))
+	phase_button.add_theme_stylebox_override("pressed",_glass_style(Color("#231c16"),Color("#ebd090"),10,2))
+	phase_button.add_theme_stylebox_override("focus",_glass_style(Color("#3a2f24"),Color("#ebd090"),10,2))
+	phase_status = tray_label(parent,"",Rect2(Vector2(14,168)*factor,Vector2(292,58)*factor),15)
 	phase_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 func activate_phase_action() -> void:
@@ -439,26 +470,26 @@ func update_phase_controls() -> void:
 		step.text = titles[i]
 		step.modulate = Color.WHITE if i==current else Color(.90,.88,.83) if i<current else Color(.80,.78,.72)
 		step.add_theme_color_override("font_disabled_color",Color("d0c3a6"))
-		var step_style := StyleBoxFlat.new(); step_style.bg_color = Color("514532") if i==current else Color("24221f")
-		step_style.border_color = Color("dfc58e") if i==current else Color("66573e"); step_style.set_border_width_all(3 if i==current else 1)
+		var step_style := StyleBoxFlat.new(); step_style.bg_color = Color("4c3f2a") if i==current else Color("1d1826")
+		step_style.border_color = Color("e8cb8b") if i==current else Color("4f4234"); step_style.set_border_width_all(2 if i==current else 1); step_style.set_corner_radius_all(8)
 		for state_name in ["normal","hover","pressed","disabled","focus"]: step.add_theme_stylebox_override(state_name,step_style)
-		step.add_theme_font_size_override("font_size",UISettings.scaled_font_size(26))
+		step.add_theme_font_size_override("font_size",UISettings.scaled_font_size(15))
 		step.disabled = current==2
 	phase_panel.visible = current<2; phase_button.visible = current<2; phase_status.visible = current<2
 	if current==2:
 		var factor := UISettings.text_scale * (1.15 if UISettings.is_mobile_input() else 1.0)
 		phase_panel.size.y = 80*factor
-		phase_panel.position.y = size.y/ui_unit-298*factor-12
+		phase_panel.position.y = size.y/ui_unit-246*factor-12
 		ui_rects["phases"] = Rect2(phase_panel.position*ui_unit,phase_panel.size*ui_unit)
 	phase_button.text = root.continuity.localized("다음: 몬스터 배치 ▶","Next: Deploy ▶","下一步：布置怪物 ▶") if current==0 else LanguageSettings.text("map.ready") if preparation_only() else root.continuity.localized("전투 시작","Start battle","开始战斗")
 	phase_button.add_theme_color_override("font_color",Color("ffe29a") if current==0 else Color("ffd05c"))
 	for state_name in ["normal","hover","pressed","focus"]:
-		var style := StyleBoxFlat.new(); style.bg_color = Color("66563b") if current==1 else Color("302b23")
-		style.border_color = Color("e8ce98") if current==1 else Color("a48c5b")
-		style.set_border_width_all(5 if current==1 else 2); style.set_corner_radius_all(9)
+		var style := StyleBoxFlat.new(); style.bg_color = Color("52432c") if current==1 else Color("2a221b")
+		style.border_color = Color("e8ce98") if current==1 else Color("b89a60")
+		style.set_border_width_all(2); style.set_corner_radius_all(10)
 		phase_button.add_theme_stylebox_override(state_name,style)
 	var font: Font = phase_button.get_theme_font("font")
-	phase_button.add_theme_font_size_override("font_size",UISettings.scaled_font_size(30))
+	phase_button.add_theme_font_size_override("font_size",UISettings.scaled_font_size(19))
 	preload("res://scripts/ui/FontReadability.gd").wrap_button(phase_button)
 	if current==0:
 		phase_status.text = root.continuity.localized("시설 %d개 건설됨","%d facilities built","已建造%d座设施") % placement.buildings.filter(func(b): return not b.fixed).size()
@@ -540,41 +571,49 @@ func layout_wallet() -> void:
 	var hud := wallet.get_parent() as Control
 	hud.name="ResourceHUD"
 	var day: Label=hud.get_node("GradeDayLabel")
-	day.position=Vector2(24,12);day.add_theme_font_size_override("font_size",UISettings.scaled_font_size(26))
-	day.size=Vector2(day.get_theme_font("font").get_string_size(day.text,HORIZONTAL_ALIGNMENT_LEFT,-1,day.get_theme_font_size("font_size")).x+8,maxf(48,day.get_line_height()))
-	var row_height:=maxf(56,day.size.y)
-	wallet.position=Vector2(24,12+row_height+8)
-	var x:=0.0;var wallet_height:=50.0
+	day.position=Vector2(18,12);day.add_theme_font_size_override("font_size",UISettings.scaled_font_size(18))
+	day.size=Vector2(day.get_theme_font("font").get_string_size(day.text,HORIZONTAL_ALIGNMENT_LEFT,-1,day.get_theme_font_size("font_size")).x+8,maxf(28,day.get_line_height()+2))
+	var row_height := maxf(30.0,day.size.y)
+	var chip: Control=hud.get_node_or_null("DifficultyBadgeChip")
+	var chip_w := 0.0
+	if chip!=null:
+		var badge: Label=chip.get_node("DifficultyBadge")
+		var badge_font_h := badge.get_theme_font("font").get_height(badge.get_theme_font_size("font_size"))
+		var badge_h := clampf(maxf(32.0,ceilf(maxf(badge.get_combined_minimum_size().y,badge_font_h))+8.0),32.0,54.0)
+		var badge_w := maxf(badge.get_combined_minimum_size().x,badge.get_theme_font("font").get_string_size(badge.text,HORIZONTAL_ALIGNMENT_LEFT,-1,badge.get_theme_font_size("font_size")).x)
+		chip.size=Vector2(badge_w+20.0,badge_h)
+		badge.position=Vector2(10.0,0.0);badge.size=Vector2(badge_w,badge_h)
+		chip_w=chip.size.x
+		row_height=maxf(row_height,badge_h)
+	wallet.position=Vector2(18,12+row_height+6)
+	var x:=0.0;var wallet_height:=28.0
 	for key in ["gold","mana","food"]:
 		var number: Label=wallet.get_node_or_null(key+"Number")
 		if number==null:continue
-		number.add_theme_font_size_override("font_size",UISettings.scaled_font_size(28))
-		var icon: Control=wallet.get_node(key+"Icon");icon.position=Vector2(x,5);icon.size=Vector2(32,32)
-		number.position=Vector2(x+38,0)
-		number.size=Vector2(number.get_theme_font("font").get_string_size(number.text,HORIZONTAL_ALIGNMENT_LEFT,-1,number.get_theme_font_size("font_size")).x+8,maxf(50,number.get_line_height()+2))
-		wallet_height=maxf(wallet_height,number.size.y);x+=number.size.x+62
-	var width:=maxf(x+24,470)
-	var chip: Control=hud.get_node_or_null("DifficultyBadgeChip")
+		number.add_theme_font_size_override("font_size",UISettings.scaled_font_size(18))
+		var icon: Control=wallet.get_node(key+"Icon");icon.position=Vector2(x,4);icon.size=Vector2(20,20)
+		number.position=Vector2(x+25,0)
+		number.size=Vector2(number.get_theme_font("font").get_string_size(number.text,HORIZONTAL_ALIGNMENT_LEFT,-1,number.get_theme_font_size("font_size")).x+8,maxf(28,number.get_line_height()+2))
+		wallet_height=maxf(wallet_height,number.size.y);x+=number.size.x+44
+	var width:=maxf(x+18,456)
 	if chip!=null:
-		var badge: Label=chip.get_node("DifficultyBadge")
-		chip.size=Vector2(maxf(badge.get_combined_minimum_size().x,badge.get_theme_font("font").get_string_size(badge.text,HORIZONTAL_ALIGNMENT_LEFT,-1,badge.get_theme_font_size("font_size")).x)+16,56)
-		width=maxf(width,day.size.x+chip.size.x+64)
-		badge.size=chip.size-Vector2(16,0);chip.position=Vector2(width-chip.size.x-24,12)
-	var bottom:=wallet.position.y+wallet_height+8
+		width=maxf(width,day.size.x+chip_w+48)
+		chip.position=Vector2(width-chip_w-18,10)
+	var bottom:=wallet.position.y+wallet_height+6
 	if is_instance_valid(monster_ui.food_detail):
 		var detail: Label=monster_ui.food_detail
 		var measured:=detail.get_theme_font("font").get_string_size(detail.text,HORIZONTAL_ALIGNMENT_LEFT,-1,detail.get_theme_font_size("font_size"))
-		width=maxf(width,measured.x+48);detail.position=Vector2(24,bottom);detail.size=Vector2(width-48,maxf(48,detail.get_line_height()))
+		width=maxf(width,measured.x+36);detail.position=Vector2(18,bottom);detail.size=Vector2(width-36,maxf(24,detail.get_line_height()+2))
 		detail.vertical_alignment=VERTICAL_ALIGNMENT_CENTER;bottom+=detail.size.y
-	if chip!=null:chip.position.x=width-chip.size.x-24
-	monster_ui.warning.position=Vector2(24,bottom+8)
-	if monster_ui.warning.visible:bottom+=maxf(48,monster_ui.warning.get_child(0).size.y)+8
-	hud.size=Vector2(width,bottom+12);ui_rects.hud=Rect2(hud.position*ui_unit,hud.size*ui_unit)
+	if chip!=null:chip.position.x=width-chip.size.x-18
+	monster_ui.warning.position=Vector2(18,bottom+4)
+	if monster_ui.warning.visible:bottom+=maxf(28,monster_ui.warning.get_child(0).size.y)+6
+	hud.size=Vector2(width,bottom+10);ui_rects.hud=Rect2(hud.position*ui_unit,hud.size*ui_unit)
 	_layout_campaign_buttons()
 	if is_instance_valid(facility_preview):
-		facility_preview.position=Vector2(hud.position.x+hud.size.x+24,local_ui("build").position.y-152)
-		facility_preview.size=Vector2(size.x/ui_unit-facility_preview.position.x-24,144)
-		var feedback: Control=facility_preview.get_child(0);feedback.position=Vector2(48,12);feedback.size=facility_preview.size-Vector2(72,24)
+		facility_preview.position=Vector2(hud.position.x+hud.size.x+20,local_ui("build").position.y-122)
+		facility_preview.size=Vector2(size.x/ui_unit-facility_preview.position.x-20,114)
+		var feedback: Control=facility_preview.get_child(0);feedback.position=Vector2(24,10);feedback.size=facility_preview.size-Vector2(48,20)
 
 func _layout_campaign_buttons() -> void:
 	if not is_instance_valid(campaign_actions):return
@@ -582,8 +621,8 @@ func _layout_campaign_buttons() -> void:
 		campaign_actions.hide();ui_rects.erase("campaign_actions");return
 	var hud: Control=wallet.get_parent();var grid: GridContainer=campaign_actions.get_node("CampaignActionGrid")
 	var top:=hud.position.y+hud.size.y+8
-	var height:=128.0 if UISettings.is_mobile_input() else 80.0
-	grid.columns=2 if UISettings.is_mobile_input() and grid.get_child_count()*(height+8)>local_ui("build").position.y-12-top else 1
+	var height:=96.0 if UISettings.is_mobile_input() else 52.0
+	grid.columns=2 if UISettings.is_mobile_input() and grid.get_child_count()*(height+6)>local_ui("build").position.y-12-top else 1
 	campaign_actions.position=Vector2(hud.position.x,top)
 	campaign_actions.size=Vector2(hud.size.x,maxf(0,local_ui("build").position.y-12-top))
 	var column_width: float=(hud.size.x-8*(grid.columns-1))/grid.columns
@@ -592,7 +631,7 @@ func _layout_campaign_buttons() -> void:
 		button.set_meta("readable_button_width",column_width);button.autowrap_mode=TextServer.AUTOWRAP_WORD
 		preload("res://scripts/ui/FontReadability.gd").apply(button)
 		if button.has_node("PendingTraitBadge"):
-			var badge: Control=button.get_node("PendingTraitBadge");badge.position=Vector2(column_width-badge.size.x-12,8)
+			var badge: Control=button.get_node("PendingTraitBadge");badge.position=Vector2(column_width-badge.size.x-10,8)
 	ui_rects["campaign_actions"]=Rect2(campaign_actions.position*ui_unit,campaign_actions.size*ui_unit)
 	for key in ui_rects.keys():
 		if str(key).begins_with("campaign_") and key!="campaign_actions":ui_rects.erase(key)
@@ -627,14 +666,15 @@ func cost_text(cost: Dictionary) -> String:
 
 func build_minimap() -> void:
 	var panel := panel_image(chrome,local_ui("minimap")); panel.name = "Minimap"
-	label_at(panel,LanguageSettings.text("map.minimap"),Vector2(18,10),16,true)
-	mini_clip = Control.new(); mini_clip.position = Vector2(16,60); mini_clip.size = Vector2(248,128)
+	var mini_title := label_at(panel,LanguageSettings.text("map.minimap"),Vector2(12,6),15,true)
+	mini_title.add_theme_color_override("font_color",Color("#f0d394"))
+	mini_clip = Control.new(); mini_clip.position = Vector2(10,32); mini_clip.size = Vector2(236,126)
 	mini_clip.clip_contents = true; panel.add_child(mini_clip)
 	mini_viewport = SubViewport.new(); mini_viewport.name = "AssembledMapOverview"
 	mini_viewport.size = Vector2i(1000,580); mini_viewport.world_2d = World2D.new()
 	mini_viewport.disable_3d = true; mini_viewport.gui_disable_input = true
 	mini_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE; panel.add_child(mini_viewport)
-	mini_picture = TextureRect.new(); mini_picture.position = Vector2(0,10); mini_picture.size = Vector2(248,143.778)
+	mini_picture = TextureRect.new(); mini_picture.position = Vector2(9,0); mini_picture.size = Vector2(218,126)
 	mini_picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; mini_picture.texture = mini_viewport.get_texture()
 	mini_picture.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	mini_picture.gui_input.connect(minimap_input); mini_clip.add_child(mini_picture)
@@ -706,6 +746,23 @@ func show_default() -> void:
 	center += (size/2-workspace.get_center())/zoom
 	start_solution = {"center":center,"zoom":zoom}
 	set_camera(start_solution.center,start_solution.zoom)
+
+func focus_day1_entrance() -> void:
+	var points: Array[Vector2] = []
+	for b in placement.buildings:
+		if str(b.get("id","")) in ["entrance","barracks","watchtower","bait_treasure"]:
+			points.append(project(Vector2(b.rect.position)+Vector2(b.rect.size)*0.5))
+	if points.is_empty():
+		var ent: Dictionary = Placement.building(placement,"entrance")
+		if not ent.is_empty(): points.append(project(Vector2(ent.rect.position)+Vector2(ent.rect.size)*0.5))
+	if points.is_empty(): return
+	var bounds := Rect2(points[0],Vector2.ZERO)
+	for p in points: bounds = bounds.expand(p)
+	bounds = bounds.grow(150.0)
+	var workspace := Rect2(Vector2(220,56)*ui_unit,Vector2(size.x-260*ui_unit,ui_rects.build.position.y-76*ui_unit))
+	var zoom := clampf(minf(workspace.size.x/bounds.size.x,workspace.size.y/bounds.size.y),1.04*ui_unit,1.12*ui_unit)
+	var center := bounds.get_center()+(size/2-workspace.get_center())/zoom
+	set_camera(center,zoom)
 
 func start_targets() -> Array[Rect2]:
 	var result: Array[Rect2] = []
@@ -926,43 +983,58 @@ func show_info(mode: String) -> void:
 	var b := Placement.building(placement,selected_id)
 	var left: float=local_ui("hud").end.x+24
 	var top: float=maxf(local_ui("minimap").end.y,local_ui("tools").end.y)+12
-	var height: float=local_ui("build").position.y-top-12
+	var max_w: float=size.x/ui_unit-left-24.0
+	var max_h: float=local_ui("build").position.y-top-12.0
+	var desired_h: float=396.0 if UISettings.is_touch_ui() or UISettings.text_scale > 1.1 else 340.0
+	var height: float=minf(desired_h, max_h)
 	info.set_meta("content_height",height)
-	info.size=Vector2(minf(1100,size.x/ui_unit-left-24),height)
+	info.size=Vector2(roundf(minf(700.0, max_w)),roundf(height))
 	panel_image(info,Rect2(Vector2.ZERO,info.size))
-	var body:=HBoxContainer.new();body.name="FacilityInfoBody"
-	body.position=Vector2(24,24);body.size=info.size-Vector2(48,48)
-	body.add_theme_constant_override("separation",24);info.add_child(body)
-	var reading:=VBoxContainer.new();reading.size_flags_horizontal=Control.SIZE_EXPAND_FILL;reading.add_theme_constant_override("separation",24);body.add_child(reading)
-	var header:=HBoxContainer.new();header.add_theme_constant_override("separation",8);reading.add_child(header)
+	var body:=VBoxContainer.new();body.name="FacilityInfoBody"
+	info.add_child(body)
+	body.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	body.offset_left=24;body.offset_top=24;body.offset_right=-24;body.offset_bottom=-24
+	body.add_theme_constant_override("separation",14)
+	var header:=HBoxContainer.new();header.add_theme_constant_override("separation",14);body.add_child(header)
 	var next := Placement.upgrade(placement,b.id) if mode=="menu_upgrade" else {}
 	var after := Placement.building(next,b.id) if next.get("ok",false) else {}
 	var level := "Lv%d → Lv%d" % [b.level,after.level] if not after.is_empty() else "Lv%d" % b.level
 	var title := facility_copy(header,LanguageSettings.text(Placement.NAMES[b.kind]),true)
 	title.name="FacilityTitle";Design.design_text(title,"section",Design.Tokens.DESIGN_GOLD)
-	title.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	var close := image_button(header,"place_clear_all",Vector2.ZERO,52,func():
+	title.custom_minimum_size.x = ceilf(Design.Fonts.font_for_role(Design.Fonts.ROLE_EMPHASIS).get_string_size(title.text,HORIZONTAL_ALIGNMENT_LEFT,-1,Design.design_pixels("section")).x) + 8.0
+	title.size_flags_horizontal=Control.SIZE_SHRINK_BEGIN
+	title.size_flags_vertical=Control.SIZE_SHRINK_CENTER
+	var capacity := LanguageSettings.text("map.d_d_defenders") % [b.capacity,after.capacity] if not after.is_empty() and after.capacity!=b.capacity else LanguageSettings.text("map.d_defenders") % b.capacity
+	var capacity_copy:=facility_copy(header,level+" · "+LanguageSettings.text("map.defender_capacity")+capacity)
+	Design.design_text(capacity_copy,"support")
+	capacity_copy.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	capacity_copy.size_flags_vertical=Control.SIZE_SHRINK_CENTER
+	var close := image_button(header,"place_clear_all",Vector2.ZERO,40,func():
 		for child in info.get_children(): child.free()
 		panel_mode = ""; fit_context(), LanguageSettings.text("map.close"))
-	close.name="CloseInfo";close.custom_minimum_size=Vector2(52,52);close.size_flags_vertical=Control.SIZE_SHRINK_BEGIN
-	var capacity := LanguageSettings.text("map.d_d_defenders") % [b.capacity,after.capacity] if not after.is_empty() and after.capacity!=b.capacity else LanguageSettings.text("map.d_defenders") % b.capacity
-	var capacity_copy:=facility_copy(reading,level+" · "+LanguageSettings.text("map.defender_capacity")+capacity)
-	Design.design_text(capacity_copy,"support")
+	close.name="CloseInfo";close.custom_minimum_size=Vector2(40,40);close.size_flags_vertical=Control.SIZE_SHRINK_CENTER
 	var effect := effect_comparison(b,next,after)
 	var scroll:=ScrollContainer.new();scroll.name="FacilityEffectScroll"
 	scroll.size_flags_horizontal=Control.SIZE_EXPAND_FILL;scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.vertical_scroll_mode=ScrollContainer.SCROLL_MODE_AUTO;reading.add_child(scroll)
-	var list:=VBoxContainer.new(); list.size_flags_horizontal=Control.SIZE_EXPAND_FILL; list.add_theme_constant_override("separation",24); scroll.add_child(list)
+	scroll.vertical_scroll_mode=ScrollContainer.SCROLL_MODE_AUTO;body.add_child(scroll)
+	var list:=GridContainer.new(); list.columns = 2; list.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	list.add_theme_constant_override("h_separation",12); list.add_theme_constant_override("v_separation",10); scroll.add_child(list)
 	var lines: Array[String]=effect.duplicate()
 	var daily:=Placement.Effects.daily_description(str(b.kind))
 	if daily!="": lines.append(daily)
 	for link in Placement.Effects.synergy_ids(placement,b): lines.append(Placement.Effects.text(link))
 	for line in lines:
-		var copy:=facility_copy(list,line)
+		var chip := PanelContainer.new(); chip.size_flags_horizontal=Control.SIZE_EXPAND_FILL; chip.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		var chip_style := StyleBoxFlat.new(); chip_style.bg_color=Color(0.08,0.06,0.12,0.86); chip_style.border_color=Color("#4a3c59")
+		chip_style.set_border_width_all(1); chip_style.set_corner_radius_all(8)
+		for side in [SIDE_LEFT,SIDE_RIGHT]: chip_style.set_content_margin(side,14)
+		for side in [SIDE_TOP,SIDE_BOTTOM]: chip_style.set_content_margin(side,8)
+		chip.add_theme_stylebox_override("panel",chip_style); list.add_child(chip)
+		var copy:=facility_copy(chip,line)
 		copy.tooltip_text="\n".join(effect_lines(b));copy.mouse_filter=Control.MOUSE_FILTER_PASS
 		if line.contains("→"):Design.design_text(copy,"body",Design.Tokens.DESIGN_UP)
-	var footer:=VBoxContainer.new();footer.name="FacilityInfoFooter";footer.add_theme_constant_override("separation",24);footer.custom_minimum_size.x=316;footer.size_flags_vertical=Control.SIZE_SHRINK_END;body.add_child(footer)
+	var footer:=HBoxContainer.new();footer.name="FacilityInfoFooter";footer.add_theme_constant_override("separation",16);footer.size_flags_horizontal=Control.SIZE_EXPAND_FILL;body.add_child(footer)
 	footer.visible=mode in ["menu_upgrade","menu_dismantle_refund"]
 	if mode=="menu_dismantle_refund":
 		facility_cost_row(footer,Placement.refund(b,placement),false)
@@ -1008,17 +1080,20 @@ func effect_comparison(b: Dictionary, next: Dictionary, after: Dictionary) -> Ar
 
 func facility_cost_row(parent: Node, values: Dictionary, affordable: bool) -> void:
 	var pixels:=Design.design_pixels("key")
-	var step:=112.0
-	for value in values.values():step=maxf(step,BODY_FONT.get_string_size(str(value),HORIZONTAL_ALIGNMENT_LEFT,-1,pixels).x+40)
+	var step:=104.0
+	for value in values.values():step=maxf(step,BODY_FONT.get_string_size(str(value),HORIZONTAL_ALIGNMENT_LEFT,-1,pixels).x+38)
 	var row:=resource_line(parent,values,Vector2.ZERO,step,affordable)
-	row.custom_minimum_size=Vector2(316,maxf(64,BODY_FONT.get_height(pixels)+8))
+	row.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	row.size_flags_vertical=Control.SIZE_SHRINK_CENTER
+	row.custom_minimum_size=Vector2(240,maxf(44,BODY_FONT.get_height(pixels)+6))
 	for number in row.find_children("*Number","Label",true,false):
 		Design.design_text(number,"key",Design.Tokens.DESIGN_DOWN if affordable and values.keys().any(func(key):return int(placement.resources.get(key,0))<int(values[key])) else Design.Tokens.DESIGN_GOLD)
 
 func facility_confirm_row(parent: Node, icon: String, callback: Callable, text: String) -> Button:
 	var button:=Button.new();button.name="FacilityConfirmAction";button.text=text
-	button.icon=texture(UI_ART+icon+".png");button.add_theme_constant_override("icon_max_width",48)
-	button.custom_minimum_size=Vector2(0,88);button.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	button.icon=texture(UI_ART+icon+".png");button.add_theme_constant_override("icon_max_width",32)
+	var btn_h := maxf(50.0, ceilf(BODY_FONT.get_height(Design.design_pixels("body")) + 26.0))
+	button.custom_minimum_size=Vector2(216,btn_h);button.size_flags_horizontal=Control.SIZE_SHRINK_END
 	button.pressed.connect(func():callback.call_deferred());parent.add_child(button);Design.design_button(button,true,"stone")
 	return button
 
@@ -1136,7 +1211,11 @@ func position_info_panel() -> void:
 	# A tall reading panel is independent of the five-action radial menu. Fitting
 	# both as one rigid group can repeatedly zoom/search without a valid slot.
 	radial.hide();radial_backdrop.hide();context_rects.clear();context_layout={}
-	info.position=Vector2(local_ui("hud").end.x+24,maxf(local_ui("minimap").end.y,local_ui("tools").end.y)+12)
+	var left: float=local_ui("hud").end.x+24
+	var top: float=maxf(local_ui("minimap").end.y,local_ui("tools").end.y)+12
+	var max_w: float=size.x/ui_unit-left-24.0
+	var max_h: float=local_ui("build").position.y-top-12.0
+	info.position=Vector2(roundf(left+maxf(0.0,(max_w-info.size.x)*0.5)),roundf(top+maxf(0.0,(max_h-info.size.y)*0.45)))
 	info.z_index=10;info.show()
 
 func confirm_dismantle() -> void:
@@ -1165,7 +1244,7 @@ func _input(event: InputEvent) -> void:
 		if root.current_screen!=Constants.SCREEN_COMBAT: return
 		# GameRoot normally disables its own map input during Approved combat;
 		# forward modal dialogue keys before considering battle shortcuts.
-		if root.story_combat_overlay_open or root.continuity.backlog_open or root.pause_menu_open:
+		if root.story_combat_overlay_open or root.continuity.backlog_open or root.pause_menu_open or root.continuity.confirmation_action != "":
 			root._input(event)
 			return
 		if handle_key(event): get_viewport().set_input_as_handled(); return
@@ -1286,21 +1365,23 @@ func show_invasion_forecast() -> void:
 	var model:=Placement.Effects.forecast(root,placement)
 	if model.is_empty(): return
 	var overlay:=Control.new(); overlay.name="FacilityForecast"
+	overlay.z_as_relative = false; overlay.z_index = 3980
 	overlay.size=size/ui_unit; overlay.mouse_filter=Control.MOUSE_FILTER_STOP; chrome.add_child(overlay); battle_start_notice=overlay
+	var dim:=ColorRect.new(); dim.color=Color(0.02,0.015,0.04,0.65); dim.size=overlay.size; dim.mouse_filter=Control.MOUSE_FILTER_STOP; overlay.add_child(dim)
 	var panel:=panel_image(overlay,Rect2((overlay.size-Vector2(860,600))/2,Vector2(860,600)))
-	var heading:=label_at(panel,Placement.Effects.text("forecast")+" · DAY %d" % int(model.day),Vector2(24,18),26,true)
-	heading.name="FacilityForecastTitle"
-	var scroll:=ScrollContainer.new(); scroll.position=Vector2(24,86); scroll.size=Vector2(812,410)
+	var heading:=label_at(panel,Placement.Effects.text("forecast")+" · DAY %d" % int(model.day),Vector2(24,18),20,true)
+	heading.name="FacilityForecastTitle"; heading.add_theme_color_override("font_color",Color("#f2d590"))
+	var scroll:=ScrollContainer.new(); scroll.position=Vector2(24,74); scroll.size=Vector2(812,434)
 	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED; panel.add_child(scroll)
-	var list:=VBoxContainer.new(); list.size_flags_horizontal=Control.SIZE_EXPAND_FILL; list.add_theme_constant_override("separation",16); scroll.add_child(list)
+	var list:=VBoxContainer.new(); list.size_flags_horizontal=Control.SIZE_EXPAND_FILL; list.add_theme_constant_override("separation",14); scroll.add_child(list)
 	for group in model.groups:
 		var line:=Label.new(); line.name="FacilityForecast_"+str(group.enemy_id)
 		line.text=Placement.Effects.text("forecast_row") % [LanguageSettings.ui_text(str(group.display_name)),int(group.count),float(group.first_arrival),float(group.last_arrival),LanguageSettings.ui_text(str(group.target_room_id)),int(group.min_hp),int(group.max_hp),int(group.min_atk),int(group.max_atk)]
 		line.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART; line.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-		line.add_theme_font_size_override("font_size",UISettings.scaled_font_size(26)); line.add_theme_font_override("font",BODY_FONT); list.add_child(line)
+		line.add_theme_font_size_override("font_size",UISettings.scaled_font_size(17)); line.add_theme_font_override("font",BODY_FONT); list.add_child(line)
 	var note:=Label.new(); note.text=Placement.Effects.text("forecast_note"); note.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	note.add_theme_font_size_override("font_size",UISettings.scaled_font_size(22)); list.add_child(note)
-	var close:=battle_notice_button(panel,LanguageSettings.text("map.close"),Vector2(234,520),close_battle_start_notice)
+	note.add_theme_font_size_override("font_size",UISettings.scaled_font_size(15)); note.add_theme_color_override("font_color",Color("#cfc3ae")); list.add_child(note)
+	var close:=battle_notice_button(panel,LanguageSettings.text("map.close"),Vector2((860-200)/2,530),close_battle_start_notice,200.0)
 	close.name="FacilityForecastClose"; close.grab_focus()
 
 func battle_block_reason(ready: Dictionary) -> String:
@@ -1328,15 +1409,26 @@ func show_battle_start_notice(ready: Dictionary) -> void:
 	var reason := battle_block_reason(ready)
 	status_text.text = reason
 	var overlay := Control.new(); overlay.name = "BattleStartNotice"
+	overlay.z_as_relative = false; overlay.z_index = 3980
 	overlay.size = size/ui_unit; overlay.mouse_filter = Control.MOUSE_FILTER_STOP
 	chrome.add_child(overlay); battle_start_notice = overlay
-	# Assemble the approved GPT raster panel and buttons, without drawing new art.
-	var panel := art_at(overlay,"res://assets/ui/uiux/obsidian_panel.png",Rect2((overlay.size-Vector2(880,300))/2,Vector2(880,300)))
-	panel.stretch_mode = TextureRect.STRETCH_SCALE; panel.mouse_filter = Control.MOUSE_FILTER_STOP
-	label_at(panel,root.continuity.localized("전투 준비 확인", "Before battle", "战斗准备确认"),Vector2(36,28),28,true)
-	var words := label_at(panel,reason,Vector2(36,82),24)
-	words.name = "BattleStartBlockedReason"; words.size = Vector2(808,90)
+	var dim := ColorRect.new(); dim.color = Color(0.02,0.015,0.04,0.65); dim.size = overlay.size
+	dim.mouse_filter = Control.MOUSE_FILTER_STOP; overlay.add_child(dim)
+	var box_size := Vector2(560,236)
+	var panel := Panel.new(); panel.position = (overlay.size-box_size)/2; panel.size = box_size
+	panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	panel.add_theme_stylebox_override("panel",_glass_style(Color(0.08,0.065,0.12,0.96),Color("#c8a86b"),14,2))
+	overlay.add_child(panel)
+	var accent := ColorRect.new(); accent.color = Color("#d8b672"); accent.position = Vector2(16,0); accent.size = Vector2(box_size.x-32,2)
+	accent.mouse_filter = Control.MOUSE_FILTER_IGNORE; panel.add_child(accent)
+	var title := label_at(panel,root.continuity.localized("전투 준비 확인", "Before battle", "战斗准备确认"),Vector2(28,22),20,true)
+	title.size = Vector2(504,34); title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_color_override("font_color",Color("#f2d590"))
+	var words := label_at(panel,reason,Vector2(36,66),17)
+	words.name = "BattleStartBlockedReason"; words.size = Vector2(488,84)
 	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; words.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	words.add_theme_color_override("font_color",Color("#f4eadc"))
 	var action: String = str(ready.get("required_action_id",""))
 	var caption := ""
 	match action:
@@ -1344,25 +1436,31 @@ func show_battle_start_notice(ready: Dictionary) -> void:
 		"monsters": caption = root.continuity.localized("몬스터 성장하러 가기", "Open monster growth", "前往怪物成长")
 		"raid_choice": caption = root.continuity.localized("원정 선택하러 가기", "Choose expedition", "前往选择远征")
 		"council_choice": caption = root.continuity.localized("의회 결정하러 가기", "Open council decision", "前往议会决策")
-	var close := battle_notice_button(panel,root.continuity.localized("닫기", "Close", "关闭"),Vector2(36,208),close_battle_start_notice)
-	close.name = "BattleStartNoticeClose"
-	if caption!="":
-		var go := battle_notice_button(panel,caption,Vector2(452,208),func():
+	if caption == "":
+		var close := battle_notice_button(panel,root.continuity.localized("닫기", "Close", "关闭"),Vector2(190,166),close_battle_start_notice,180.0,true)
+		close.name = "BattleStartNoticeClose"
+		close.grab_focus()
+	else:
+		var close := battle_notice_button(panel,root.continuity.localized("닫기", "Close", "关闭"),Vector2(62,166),close_battle_start_notice,160.0,false)
+		close.name = "BattleStartNoticeClose"
+		var go := battle_notice_button(panel,caption,Vector2(238,166),func():
 			close_battle_start_notice()
-			open_campaign_action({"raid_choice":"raid","council_choice":"council"}.get(action,action)))
+			open_campaign_action({"raid_choice":"raid","council_choice":"council"}.get(action,action)),260.0,true)
 		go.name = "BattleStartNoticeGo"
 		if int(placement.day) in [2,3]: preload("res://scripts/ui/TutorialButtonGlow.gd").attach(go)
 		close.focus_next = close.get_path_to(go); close.focus_previous = close.get_path_to(go)
 		go.focus_next = go.get_path_to(close); go.focus_previous = go.get_path_to(close)
-	close.grab_focus()
+		close.grab_focus()
 
-func battle_notice_button(parent: Control, caption: String, point: Vector2, callback: Callable) -> Button:
+func battle_notice_button(parent: Control, caption: String, point: Vector2, callback: Callable, width: float = 200.0, primary: bool = false) -> Button:
 	var button := Button.new(); parent.add_child(button)
-	button.position = point; button.size = Vector2(392,56); button.text = caption
-	button.add_theme_font_override("font",TITLE_FONT); button.add_theme_font_size_override("font_size",UISettings.scaled_font_size(24))
-	var surface := StyleBoxTexture.new(); surface.texture = texture("res://assets/ui/uiux/obsidian_button.png")
-	for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]: surface.set_texture_margin(side,18)
-	for state_name in ["normal","hover","pressed","focus"]: button.add_theme_stylebox_override(state_name,surface)
+	button.position = point; button.size = Vector2(width,48); button.text = caption
+	button.add_theme_font_override("font",TITLE_FONT); button.add_theme_font_size_override("font_size",UISettings.scaled_font_size(17))
+	button.add_theme_color_override("font_color",Color("#ffe6ab") if primary else Color("#efe5d5"))
+	button.add_theme_stylebox_override("normal",_glass_style(Color("#2a221b") if primary else Color(0.14,0.12,0.19,0.95),Color("#caa867") if primary else Color("#7d6846"),8,2 if primary else 1))
+	button.add_theme_stylebox_override("hover",_glass_style(Color("#3b3024") if primary else Color(0.20,0.17,0.27,0.98),Color("#f0d394"),8,2))
+	button.add_theme_stylebox_override("pressed",_glass_style(Color("#211a14"),Color("#f0d394"),8,2))
+	button.add_theme_stylebox_override("focus",_glass_style(Color("#3b3024") if primary else Color(0.20,0.17,0.27,0.98),Color("#f0d394"),8,2))
 	button.pressed.connect(callback)
 	return button
 

@@ -177,24 +177,27 @@ func tick_barks(game: Node, delta: float) -> void:
 		clear_bark(); bark_queue.clear(); bark_locale = LanguageSettings.locale
 	bark_clock += delta; bark_gap = maxf(0,bark_gap-delta)
 	if is_instance_valid(bark_panel):
+		bark_panel.visible = not (game.pause_menu_open or game.story_combat_overlay_open or game.continuity.confirmation_action != "")
 		bark_remaining -= delta
 		if bark_remaining<=0: clear_bark()
-	if is_instance_valid(bark_panel) or bark_gap>0 or DisplayServer.get_name()=="headless": return
+	if is_instance_valid(bark_panel) or bark_gap>0 or DisplayServer.get_name()=="headless" or game.pause_menu_open or game.story_combat_overlay_open or game.continuity.confirmation_action != "": return
 	while not bark_queue.is_empty():
 		var next: Dictionary = bark_queue.pop_front()
 		var unit = next.unit.get_ref()
 		if not is_instance_valid(unit) or not unit.is_alive() or float(next.expires)<bark_clock: continue
-		# Same dark bordered panel, portrait and typography as CombatStoryFeed.
-		bark_panel = game.hud.panel(Rect2(32,360,720,148),Color("#0b0e18ec"),Color("#655578"),"V130RCombatBark","flat")
+		# Compact nonmodal side bark so main tactical UI stays primary.
+		bark_panel = game.hud.panel(Rect2(28,360,430,92),Color("#0b0e18e6"),Color("#655578"),"V130RCombatBark","flat")
 		bark_panel.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-		bark_panel.z_as_relative = false; bark_panel.z_index = 4092
+		bark_panel.z_as_relative = false; bark_panel.z_index = 3925
 		AchievementService.count("STAT_BARK_SPECIES",1,str(unit.unit_id))
 		var cue: Dictionary = next.cue
 		var path: String = game._onboarding_speaker_portrait_path(cue.speaker_id,cue.portrait_emotion,true)
-		if path!="": game.hud.texture(bark_panel,path,Rect2(16,20,100,112))
-		var heading: Label = game.hud.label(bark_panel,game._companion_speaker_name(cue.speaker_id,cue.speaker_label),Vector2(132,12),Vector2(552,32),22,Color("#e8bd76"))
+		if path!="": game.hud.texture(bark_panel,path,Rect2(12,12,68,68))
+		var heading: Label = game.hud.label(bark_panel,game._companion_speaker_name(cue.speaker_id,cue.speaker_label),Vector2(90,10),Vector2(322,24),15,Color("#e8bd76"))
+		heading.add_theme_font_size_override("font_size",UISettings.scaled_font_size(15))
 		game._apply_companion_speaker_label(heading,str(cue.speaker_id))
-		var label: Label = game.hud.label(bark_panel,cue.text,Vector2(132,48),Vector2(552,84),23,Color("#f4eadc"))
+		var label: Label = game.hud.label(bark_panel,cue.text,Vector2(90,36),Vector2(322,46),15,Color("#f4eadc"))
+		label.add_theme_font_size_override("font_size",UISettings.scaled_font_size(15))
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		TextLayout.grow_feed(bark_panel,heading,label)
 		if is_instance_valid(game.combat_story_feed.panel):
@@ -209,13 +212,15 @@ func ignore_input(node: Node) -> void:
 func show_victory(game: Node) -> void:
 	if victory_cue.is_empty(): return
 	var cue: Dictionary = victory_cue
-	var panel: Control = game.hud.panel(Rect2(32,320,1080,112),Color("#0b0e18ec"),Color("#655578"),"V130RVictoryBark","flat")
+	var panel: Control = game.hud.panel(Rect2(32,320,560,88),Color("#0b0e18e6"),Color("#655578"),"V130RVictoryBark","flat")
 	panel.name = "V130RVictoryBark"
 	panel.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	panel.z_as_relative = false; panel.z_index = 4092
-	var heading: Label = game.hud.label(panel,game._companion_speaker_name(cue.speaker_id,cue.speaker_label),Vector2(24,24),Vector2(1032,30),22,Color("#e8bd76"))
+	panel.z_as_relative = false; panel.z_index = 3925
+	var heading: Label = game.hud.label(panel,game._companion_speaker_name(cue.speaker_id,cue.speaker_label),Vector2(18,12),Vector2(524,24),15,Color("#e8bd76"))
+	heading.add_theme_font_size_override("font_size",UISettings.scaled_font_size(15))
 	game._apply_companion_speaker_label(heading,str(cue.speaker_id))
-	var text: Label = game.hud.label(panel,cue.text,Vector2(20,44),Vector2(1040,62),23,Color("#f4eadc"))
+	var text: Label = game.hud.label(panel,cue.text,Vector2(18,38),Vector2(524,40),16,Color("#f4eadc"))
+	text.add_theme_font_size_override("font_size",UISettings.scaled_font_size(16))
 	TextLayout.grow_feed(panel,heading,text)
 	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; ignore_input(panel)
 	game.get_tree().create_timer(3.5).timeout.connect(Callable(panel,"queue_free"))
