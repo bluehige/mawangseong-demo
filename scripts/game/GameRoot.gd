@@ -7254,7 +7254,7 @@ func _connect_dialogue_click(panel: Control, text: Control, advance: Callable) -
 		control.gui_input.connect(_on_dialogue_panel_input.bind(control, advance))
 
 func _on_dialogue_panel_input(event: InputEvent, control: Control, advance: Callable) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed and not event.double_click:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		control.accept_event()
 		advance.call()
 
@@ -7263,16 +7263,22 @@ func _onboarding_portrait_texture(path: String) -> Texture2D:
 		return onboarding_portrait_texture_cache[path]
 	var texture := _load_png(path)
 	if texture != null and path.contains("/portraits/uiux3d/"):
-		var image := texture.get_image()
-		if image != null:
-			if image.is_compressed():
-				image.decompress()
-			var bounds := image.get_used_rect()
-			if bounds.has_area():
-				var cropped := AtlasTexture.new()
-				cropped.atlas = texture
-				cropped.region = Rect2(bounds)
-				texture = cropped
+		var bounds := Rect2i()
+		var pre: Dictionary = StoryDialoguePresenterScript.precomputed_entry(path)
+		var u = pre.get("used", [])
+		if u is Array and u.size() == 4:
+			bounds = Rect2i(int(u[0]), int(u[1]), int(u[2]), int(u[3]))
+		else:
+			var image := texture.get_image()
+			if image != null:
+				if image.is_compressed():
+					image.decompress()
+				bounds = image.get_used_rect()
+		if bounds.has_area():
+			var cropped := AtlasTexture.new()
+			cropped.atlas = texture
+			cropped.region = Rect2(bounds)
+			texture = cropped
 	onboarding_portrait_texture_cache[path] = texture
 	return texture
 

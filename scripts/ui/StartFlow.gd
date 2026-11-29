@@ -123,7 +123,13 @@ func build_prologue() -> void:
 
 func next_prologue() -> void:
 	if root.current_screen!="prologue": return
-	if prologue_index<6: prologue_index += 1; root._set_screen("prologue",false)
+	if prologue_index<6:
+		prologue_index += 1
+		var lbl: Label = root.ui_layer.find_child("PrologueText",true,false) as Label
+		if is_instance_valid(lbl):
+			lbl.text = str(catalog[LanguageSettings.locale].prologue[prologue_index])
+		else:
+			root._set_screen("prologue",false)
 	else: begin_naming()
 
 func begin_naming() -> void:
@@ -134,7 +140,13 @@ func begin_naming() -> void:
 
 func next_naming() -> void:
 	preload("res://scripts/achievements/AchievementGameplay.gd").read_line("START_NAME_QUESTION_"+str(naming_turn),"CHR_BATI")
-	naming_turn += 1; root._set_screen("name_entry",false)
+	naming_turn += 1
+	if naming_turn == 1:
+		var lbl: Label = root.ui_layer.find_child("NamingTalk",true,false) as Label
+		if is_instance_valid(lbl):
+			lbl.text = str(catalog[LanguageSettings.locale].name_talk[1])
+			return
+	root._set_screen("name_entry",false)
 
 func build_naming_talk() -> void:
 	var screen: Panel = root.hud.panel(Rect2(0,0,1920,1080),Color("#08060d"),Color.TRANSPARENT,"NamingConversation","flat")
