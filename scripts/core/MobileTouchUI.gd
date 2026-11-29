@@ -138,13 +138,21 @@ func show_description(text: String) -> void:
 	tooltip = PanelContainer.new(); tooltip.name = "MobileHoldDescription"
 	tooltip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tooltip.z_index = 4096
-	var style := StyleBoxTexture.new()
-	style.texture = preload("res://assets/ui/uiux/obsidian_panel.png")
-	for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]:
-		style.set_texture_margin(side,32); style.set_content_margin(side,36 if side in [SIDE_LEFT,SIDE_RIGHT] else 24)
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("#100c19fa")
+	style.border_color = Color("#e8bd76")
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(14)
+	style.content_margin_left = 22
+	style.content_margin_right = 22
+	style.content_margin_top = 14
+	style.content_margin_bottom = 14
+	style.shadow_color = Color("#05030999")
+	style.shadow_size = 8
+	style.shadow_offset = Vector2(0, 4)
 	tooltip.add_theme_stylebox_override("panel",style)
 	var label := Standard.tooltip_label(text)
-	label.configure(label.text,label.get_theme_font("normal_font"),label.get_theme_font_size("normal_font_size"),minf(580,safe_rect.size.x-96))
+	label.configure(label.text,label.get_theme_font("normal_font"),label.get_theme_font_size("normal_font_size"),minf(580.0,safe_rect.size.x-96.0))
 	tooltip.add_child(label); game.ui_layer.add_child(tooltip)
 	tooltip.reset_size()
 	tooltip.position = (origin+Vector2(36,-tooltip.size.y-36)).clamp(safe_rect.position+Vector2(12,12),safe_rect.end-tooltip.size-Vector2(12,12))

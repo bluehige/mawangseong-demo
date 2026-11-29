@@ -73,5 +73,6 @@ func _make_custom_tooltip(for_text: String) -> Object:
 	var parts := for_text.split("\n", false, 1)
 	var width: float = minf(Kit.Tokens.TOOLTIP_WIDTH, get_viewport_rect().size.x - Kit.Tokens.SPACE_LARGE * 2) if is_inside_tree() else Kit.Tokens.TOOLTIP_WIDTH
 	var result := Tooltip.new().configure(parts[0] if not parts.is_empty() else text, parts[1] if parts.size() > 1 else "", tooltip_costs, width)
+	result.set_native_popup_mode()
 	Kit.inherit_theme(result, theme)
 	return result

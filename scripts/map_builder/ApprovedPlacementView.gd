@@ -1428,21 +1428,6 @@ func show_battle_start_notice(ready: Dictionary) -> void:
 	chrome.add_child(overlay); battle_start_notice = overlay
 	var dim := ColorRect.new(); dim.color = Color(0.02,0.015,0.04,0.65); dim.size = overlay.size
 	dim.mouse_filter = Control.MOUSE_FILTER_STOP; overlay.add_child(dim)
-	var box_size := Vector2(560,236)
-	var panel := Panel.new(); panel.position = (overlay.size-box_size)/2; panel.size = box_size
-	panel.mouse_filter = Control.MOUSE_FILTER_STOP
-	panel.add_theme_stylebox_override("panel",_glass_style(Color(0.08,0.065,0.12,0.96),Color("#c8a86b"),14,2))
-	overlay.add_child(panel)
-	var accent := ColorRect.new(); accent.color = Color("#d8b672"); accent.position = Vector2(16,0); accent.size = Vector2(box_size.x-32,2)
-	accent.mouse_filter = Control.MOUSE_FILTER_IGNORE; panel.add_child(accent)
-	var title := label_at(panel,root.continuity.localized("전투 준비 확인", "Before battle", "战斗准备确认"),Vector2(28,22),20,true)
-	title.size = Vector2(504,34); title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_color_override("font_color",Color("#f2d590"))
-	var words := label_at(panel,reason,Vector2(36,66),17)
-	words.name = "BattleStartBlockedReason"; words.size = Vector2(488,84)
-	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; words.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	words.add_theme_color_override("font_color",Color("#f4eadc"))
 	var action: String = str(ready.get("required_action_id",""))
 	var caption := ""
 	match action:
@@ -1450,16 +1435,37 @@ func show_battle_start_notice(ready: Dictionary) -> void:
 		"monsters": caption = root.continuity.localized("몬스터 성장하러 가기", "Open monster growth", "前往怪物成长")
 		"raid_choice": caption = root.continuity.localized("원정 선택하러 가기", "Choose expedition", "前往选择远征")
 		"council_choice": caption = root.continuity.localized("의회 결정하러 가기", "Open council decision", "前往议会决策")
+	var close_caption: String = root.continuity.localized("닫기", "Close", "关闭")
+	var btn_font_px: int = UISettings.scaled_font_size(17)
+	var close_w: float = maxf(160.0, ceilf(TITLE_FONT.get_string_size(close_caption, HORIZONTAL_ALIGNMENT_LEFT, -1, btn_font_px).x) + 40.0)
+	var go_w: float = maxf(260.0, ceilf(TITLE_FONT.get_string_size(caption, HORIZONTAL_ALIGNMENT_LEFT, -1, btn_font_px).x) + 48.0) if caption != "" else 0.0
+	var box_w: float = maxf(560.0, (close_w + 20.0 + go_w + 104.0) if caption != "" else (close_w + 120.0))
+	var box_size := Vector2(box_w, 246.0)
+	var panel := Panel.new(); panel.position = (overlay.size-box_size)/2; panel.size = box_size
+	panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	panel.add_theme_stylebox_override("panel",_glass_style(Color(0.08,0.065,0.12,0.96),Color("#c8a86b"),14,2))
+	overlay.add_child(panel)
+	var accent := ColorRect.new(); accent.color = Color("#d8b672"); accent.position = Vector2(16,0); accent.size = Vector2(box_size.x-32,2)
+	accent.mouse_filter = Control.MOUSE_FILTER_IGNORE; panel.add_child(accent)
+	var title := label_at(panel,root.continuity.localized("전투 준비 확인", "Before battle", "战斗准备确认"),Vector2(28,22),20,true)
+	title.size = Vector2(box_size.x-56,34); title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_color_override("font_color",Color("#f2d590"))
+	var words := label_at(panel,reason,Vector2(36,66),17)
+	words.name = "BattleStartBlockedReason"; words.size = Vector2(box_size.x-72,84)
+	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; words.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	words.add_theme_color_override("font_color",Color("#f4eadc"))
 	if caption == "":
-		var close := battle_notice_button(panel,root.continuity.localized("닫기", "Close", "关闭"),Vector2(190,166),close_battle_start_notice,180.0,true)
+		var close := battle_notice_button(panel,close_caption,Vector2((box_size.x-close_w)*0.5,168),close_battle_start_notice,close_w,true)
 		close.name = "BattleStartNoticeClose"
 		close.grab_focus()
 	else:
-		var close := battle_notice_button(panel,root.continuity.localized("닫기", "Close", "关闭"),Vector2(62,166),close_battle_start_notice,160.0,false)
+		var start_x := (box_size.x - (close_w + 20.0 + go_w)) * 0.5
+		var close := battle_notice_button(panel,close_caption,Vector2(start_x,168),close_battle_start_notice,close_w,false)
 		close.name = "BattleStartNoticeClose"
-		var go := battle_notice_button(panel,caption,Vector2(238,166),func():
+		var go := battle_notice_button(panel,caption,Vector2(start_x + close_w + 20.0,168),func():
 			close_battle_start_notice()
-			open_campaign_action({"raid_choice":"raid","council_choice":"council"}.get(action,action)),260.0,true)
+			open_campaign_action({"raid_choice":"raid","council_choice":"council"}.get(action,action)),go_w,true)
 		go.name = "BattleStartNoticeGo"
 		if int(placement.day) in [2,3]: preload("res://scripts/ui/TutorialButtonGlow.gd").attach(go)
 		close.focus_next = close.get_path_to(go); close.focus_previous = close.get_path_to(go)
