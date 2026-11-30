@@ -26,7 +26,8 @@ func frame(title: String, subtitle: String) -> void:
 	detail = panel(Rect2(620,184,1260,748),"CampaignChoiceDetail")
 	notice = copy(screen,"",Rect2(414,966,1040,86),22,MUTED,"CampaignActionNotice")
 	action = button(screen,"확정",Rect2(1480,976,400,64),confirm,"CampaignConfirmButton","primary")
-	button(screen,"선택 지우기 · ESC",Rect2(40,976,344,64),cancel,"CampaignCancelButton")
+	var cancel_text: String = root.continuity.localized("선택 지우기","Clear selection","清除选择") if UISettings.is_mobile_input() else root.continuity.localized("선택 지우기 · ESC","Clear selection · ESC","清除选择 · ESC")
+	button(screen,cancel_text,Rect2(40,976,344,64),cancel,"CampaignCancelButton")
 
 func contract_frame(title: String, subtitle: String) -> void:
 	expected_screen = root.current_screen

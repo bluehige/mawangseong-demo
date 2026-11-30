@@ -93,17 +93,21 @@ func _build() -> void:
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	content_root.add_child(shade)
 
-	_add_label(content_root, "마왕성의 심장을 깨워라", Rect2(132, 54, 1100, 64), 42, Color("#fff3d2"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_EMPHASIS)
-	_add_label(content_root, "%s · 이 회차에서 단 하나의 심장만 선택할 수 있습니다." % (front_name if front_name != "" else "선택한 전선"), Rect2(134, 122, 1280, 38), 19, Color("#d2c8d8"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_BODY)
-	_add_label(content_root, "강점과 대가는 같은 비중으로 표시되며 별도의 난이도 등급은 없습니다.", Rect2(134, 170, 1280, 34), 17, Color("#b9a9c4"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_BODY)
+	_add_label(content_root, _loc("마왕성의 심장을 깨워라", "Awaken the Castle Heart", "唤醒魔王城之心"), Rect2(132, 54, 1100, 64), 42, Color("#fff3d2"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_EMPHASIS)
+	_add_label(content_root, _loc("%s · 이 회차에서 단 하나의 심장만 선택할 수 있습니다.", "%s · Only one Castle Heart can be chosen per cycle.", "%s · 每次轮回只能选择一颗魔王城之心。") % (front_name if front_name != "" else _loc("선택한 전선", "Selected Front", "已选前线")), Rect2(134, 122, 1280, 38), 19, Color("#d2c8d8"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_BODY)
+	_add_label(content_root, _loc("강점과 대가는 같은 비중으로 표시되며 별도의 난이도 등급은 없습니다.", "Strengths and tradeoffs carry equal weight with no separate difficulty tier.", "优势与代价同等展示，不设额外难度评级。"), Rect2(134, 170, 1280, 34), 17, Color("#b9a9c4"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_BODY)
 	_add_label(content_root, "LIVING CASTLE / HEART COVENANT", Rect2(1370, 78, 418, 34), 16, Color("#d7a9ff"), HORIZONTAL_ALIGNMENT_RIGHT, UIFontScript.ROLE_EMPHASIS)
 
 	for heart_id in CARD_ORDER:
 		_build_heart_card(heart_id)
-	var cancel_button := _add_button(content_root, "나중에 선택하기", Rect2(760, 946, 400, 64), Callable(self, "_cancel"), false)
+	var cancel_button := _add_button(content_root, _loc("나중에 선택하기", "Decide later", "稍后再选"), Rect2(760, 940, 400, 72), Callable(self, "_cancel"), false)
 	cancel_button.name = "HeartSelectionCancelButton"
 	cancel_button.visible = allow_cancel
 	_fit_design_canvas()
+
+
+func _loc(ko: String, en: String, zh: String) -> String:
+	return zh if LanguageSettings.locale == "zh_CN" else en if LanguageSettings.locale == "en" else ko
 
 
 func _build_heart_card(heart_id: String) -> void:
@@ -138,24 +142,54 @@ func _build_heart_card(heart_id: String) -> void:
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	card.add_child(icon)
 	_add_label(card, str(definition.get("display_name", heart_id)), Rect2(92, 22, 394, 48), 29, Color("#fff6df"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_EMPHASIS)
-	_add_label(card, "선택 가능" if unlocked else "잠김", Rect2(310, 70, 176, 26), 14, accent if unlocked else Color("#81768a"), HORIZONTAL_ALIGNMENT_RIGHT, UIFontScript.ROLE_EMPHASIS)
+	_add_label(card, _loc("선택 가능", "Available", "可选") if unlocked else _loc("잠김", "Locked", "未解锁"), Rect2(310, 70, 176, 26), 14, accent if unlocked else Color("#81768a"), HORIZONTAL_ALIGNMENT_RIGHT, UIFontScript.ROLE_EMPHASIS)
 	_add_divider(card, 112, accent.darkened(0.35))
-	_add_section(card, "강점", definition.get("passives", []), 134, Color("#d9f2cf"))
-	_add_section(card, "대가", definition.get("tradeoffs", []), 312, Color("#ffd2cc"))
-	_add_divider(card, 466, Color("#5d4c67"))
-	_add_label(card, "추천 몬스터", Rect2(28, 486, 464, 26), 14, Color("#bea5ce"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_EMPHASIS)
-	_add_label(card, _join_labels(definition.get("recommended_monsters", [])), Rect2(28, 516, 464, 42), 16, Color("#eee5f1"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_BODY)
-	_add_label(card, "주의할 적", Rect2(28, 562, 174, 26), 14, Color("#d9a39e"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_EMPHASIS)
-	_add_label(card, _join_labels(definition.get("danger_enemies", [])), Rect2(28, 592, 464, 34), 15, Color("#f0d5d1"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_BODY)
+
+	var body := VBoxContainer.new()
+	body.name = "HeartCardBody_%s" % heart_id
+	body.position = Vector2(28, 118)
+	body.size = Vector2(464, 516)
+	body.clip_contents = true
+	body.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	body.add_theme_constant_override("separation", 4)
+	card.add_child(body)
+
+	_add_section(body, _loc("강점", "Strengths", "优势"), definition.get("passives", []), 0.0, Color("#d9f2cf"))
+	_add_section(body, _loc("대가", "Tradeoffs", "代价"), definition.get("tradeoffs", []), 0.0, Color("#ffd2cc"))
+	var mid_divider := ColorRect.new()
+	mid_divider.custom_minimum_size = Vector2(464, 1)
+	mid_divider.color = Color("#5d4c67")
+	mid_divider.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	body.add_child(mid_divider)
+	_add_flow_label(body, _loc("추천 몬스터", "Recommended monsters", "推荐魔物"), 14, Color("#bea5ce"), UIFontScript.ROLE_EMPHASIS)
+	_add_flow_label(body, _join_labels(definition.get("recommended_monsters", [])), 16, Color("#eee5f1"), UIFontScript.ROLE_BODY)
+	_add_flow_label(body, _loc("주의할 적", "Watch out for", "警惕敌人"), 14, Color("#d9a39e"), UIFontScript.ROLE_EMPHASIS)
+	_add_flow_label(body, _join_labels(definition.get("danger_enemies", [])), 16, Color("#f0d5d1"), UIFontScript.ROLE_BODY)
 
 
-func _add_section(parent: Control, title: String, values, y: float, color: Color) -> void:
-	_add_label(parent, title, Rect2(28, y, 120, 28), 15, color, HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_EMPHASIS)
+func _add_section(parent: Control, title: String, values, _y: float, color: Color) -> void:
+	_add_flow_label(parent, title, 15, color, UIFontScript.ROLE_EMPHASIS)
 	var lines: Array[String] = []
 	if values is Array:
 		for value in values:
 			lines.append("• %s" % str(value))
-	_add_label(parent, "\n".join(lines) if not lines.is_empty() else "-", Rect2(28, y + 34, 464, 132), 15, Color("#e6dfe9"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_BODY)
+	_add_flow_label(parent, "\n".join(lines) if not lines.is_empty() else "-", 16, Color("#e6dfe9"), UIFontScript.ROLE_BODY)
+
+
+func _add_flow_label(parent: Control, text_value: String, font_size: int, color: Color, role: String) -> Label:
+	var label := Label.new()
+	label.text = text_value
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.add_theme_font_override("font", UIFontScript.font_for_role(role))
+	label.add_theme_font_size_override("font_size", UISettings.scaled_font_size(maxi(16, font_size)))
+	label.add_theme_color_override("font_color", color)
+	label.tooltip_text = label.text
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(label)
+	return label
 
 
 func _choose_heart(heart_id: String) -> void:
