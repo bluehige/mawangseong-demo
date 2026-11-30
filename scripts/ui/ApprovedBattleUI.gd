@@ -162,7 +162,7 @@ func setup(owner_view: Control, controller) -> void:
 	target_label = view.tray_label(target_banner,"",Rect2(20,12,480,130),28,true)
 	text_button(target_banner,Rect2(20,150,480,64),words("× 취소","× Cancel","× 取消"),cancel_command).name = "CancelTarget"
 	target_banner.hide()
-	command_notice = view.tray_label(view.chrome,"",Rect2(view.size.x/view.ui_unit-544,320,520,120),28,true); command_notice.hide()
+	command_notice = view.tray_label(view.chrome,"",Rect2(view.size.x/view.ui_unit-620,320,596,120),24,true); command_notice.hide()
 	command_notice.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	LanguageSettings.locale_changed.connect(update_command_notice)
 	battle_status = view.label_at(view.chrome,"",Vector2(24,218 if view.food_enabled() else 154),20,true)
@@ -417,6 +417,7 @@ func refresh() -> void:
 		speed_buttons[id].add_theme_stylebox_override("normal",command_style(active))
 	if battle != null and battle.demon_powers != null and is_instance_valid(power_mana_label):
 		power_mana_label.text = words("마력 %d","MP %d","魔力 %d") % battle.demon_powers.available_mana()
+		var power_order: Array = battle.demon_powers.order()
 		for pid in power_buttons:
 			var pbtn: Button = power_buttons[pid]
 			var pdef: Dictionary = battle.demon_powers.definition(pid)
@@ -433,7 +434,8 @@ func refresh() -> void:
 			else:
 				pbtn.disabled = not battle.demon_powers.can_cast(pid)
 				pbtn.get_node("PowerMeta").text = "%d MP" % battle.demon_powers.cost(pid)
-			pbtn.tooltip_text = "%s (%d MP)\n%s" % [pname, battle.demon_powers.cost(pid), battle.demon_powers.localized_text(pdef.get("desc",{}))]
+			var key_hint: String = "[%d] " % (power_order.find(pid) + 1) if not UISettings.is_mobile_input() else ""
+			pbtn.tooltip_text = "%s%s (%d MP)\n%s" % [key_hint, pname, battle.demon_powers.cost(pid), battle.demon_powers.localized_text(pdef.get("desc",{}))]
 			var active_power: bool = pid == pending_power or (pid == "demon_rally" and battle.demon_powers.rally_left > 0.0) or (pid == "throne_aegis" and battle.demon_powers.aegis_left > 0.0)
 			pbtn.add_theme_stylebox_override("normal", command_style(active_power))
 	if is_instance_valid(heart_panel):

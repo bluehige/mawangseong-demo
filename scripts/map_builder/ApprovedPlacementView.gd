@@ -78,6 +78,7 @@ var facility_preview_text: Label
 var facility_synergy_chip: PanelContainer
 var facility_synergy_name: Label
 var management_harmony: Node
+var _mobile_actions_sig := ""
 static var _cached_mini_outline_texture: ImageTexture = null
 static var _cached_start_target_rects: Dictionary = {}
 static var _cached_interior_used_rects: Dictionary = {}
@@ -277,6 +278,7 @@ func resize_workspace() -> void:
 	size = get_viewport_rect().size
 	clear_context()
 	chrome.free(); palette_buttons.clear(); costs.clear(); resource_rows.clear()
+	_mobile_actions_sig = ""
 	mini_viewport = null; mini_picture = null
 	build_chrome(); show_default()
 
@@ -351,7 +353,10 @@ func build_chrome() -> void:
 		var card := create_tray_card(build_tray.get_node("Cards"),index,kind)
 		var button := image_button(card,ICONS[kind],Vector2(51,28)*factor,60*factor,func(): pass,LanguageSettings.text(Placement.NAMES[kind]))
 		button.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		card.tooltip_text = button.tooltip_text+"\n"+"\n".join(Placement.Effects.description(placement,{"kind":kind,"level":1}))+"\n"+Placement.Effects.daily_description(kind) if Placement.Effects.catalog.facilities.has(kind) else button.tooltip_text+"\n"+Placement.Effects.card_text(placement,kind)
+		var tip_text: String = button.tooltip_text+"\n"+"\n".join(Placement.Effects.description(placement,{"kind":kind,"level":1}))+"\n"+Placement.Effects.daily_description(kind) if Placement.Effects.catalog.facilities.has(kind) else button.tooltip_text+"\n"+Placement.Effects.card_text(placement,kind)
+		var syn_hint: String = _trap_synergy_hint(kind)
+		if syn_hint != "": tip_text += "\n" + syn_hint
+		card.tooltip_text = tip_text
 		card.gui_input.connect(func(event):
 			if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and event.pressed:
 				begin_build(kind)
@@ -538,7 +543,13 @@ func _process(_delta: float) -> void:
 		phase_button.self_modulate = Color(pulse,pulse,pulse)
 	if is_instance_valid(tray_instruction): tray_instruction.visible = status_text.text.is_empty()
 	if not UISettings.is_mobile_input() or not is_instance_valid(mobile_actions): return
-	var command_pending: bool = battle!=null and is_instance_valid(battle_ui) and battle_ui.pending_command!=""
+	var command_pending: bool = battle!=null and is_instance_valid(battle_ui) and (battle_ui.pending_command!="" or battle_ui.pending_power!="")
+	var power_top: float = battle_ui.power_bar.position.y if battle!=null and is_instance_valid(battle_ui) and is_instance_valid(battle_ui.power_bar) else local_ui("build").position.y
+	if battle!=null and is_instance_valid(battle_ui) and is_instance_valid(battle_ui.heart_panel) and battle_ui.heart_panel.visible:
+		power_top = minf(power_top, battle_ui.heart_panel.position.y)
+	var m_sig: String = "%s|%s|%s|%s|%s|%s" % [str(battle!=null), build_kind, monster_ui.drag_id, str(command_pending), str(bool(preview.get("ok",false))), str(int(roundf(power_top)))]
+	if m_sig == _mobile_actions_sig: return
+	_mobile_actions_sig = m_sig
 	mobile_actions.visible = build_kind!="" or monster_ui.drag_id!="" or command_pending
 	mobile_confirm.visible = build_kind!=""
 	mobile_confirm.disabled = not preview.get("ok",false)
@@ -552,10 +563,19 @@ func _process(_delta: float) -> void:
 		for step in phase_steps:step.visible=not mobile_actions.visible
 		phase_button.visible=not mobile_actions.visible;phase_status.visible=not mobile_actions.visible
 	else:
-		mobile_actions.columns=3;mobile_actions.position=Vector2(24,local_ui("build").position.y-144)
+		mobile_actions.columns=3;mobile_actions.position=Vector2(24,maxf(360.0,power_top-140.0))
 		mobile_actions.size=Vector2.ZERO
 	if mobile_actions.visible: ui_rects["mobile_actions"] = Rect2(mobile_actions.position*ui_unit,mobile_actions.size*ui_unit)
 	else: ui_rects.erase("mobile_actions")
+
+func _trap_synergy_hint(kind: String) -> String:
+	match kind:
+		"spikes": return root.continuity.localized("시너지: 둔화(끈끈이·감시탑) 상태 적에게 피해 1.5배","Synergy: 1.5× damage to slowed enemies (Sticky/Watchtower)","联动：对减速敌人造成1.5倍伤害（黏液/瞭望塔）")
+		"sticky": return root.continuity.localized("시너지: 가시 함정·감시탑과 연계해 둔화 적 추가 피해","Synergy: Enables Spike bonus damage + stronger slow fields","联动：与尖刺陷阱配合触发额外伤害并强化减速")
+		"push_pad": return root.continuity.localized("시너지: 폭발 지뢰·공포 석상과 연계해 반복 피해/공포 유발","Synergy: Knocks enemies into Blast Mines or Fear Statues","联动：将敌人推入爆炸地雷或恐惧石像再次触发效果")
+		"blast_mine": return root.continuity.localized("시너지: 밀치기 발판으로 지뢰 위에 밀어 넣으면 연쇄 폭발","Synergy: Pair with Push Pad to slam packs onto mines","联动：配合弹射踏板将敌群推上地雷引爆")
+		"fear_statue": return root.continuity.localized("시너지: 밀치기·둔화로 경로에 오래 묶어 사기 붕괴 유도","Synergy: Combines with Push Pad & slows for sustained panic","联动：配合弹射与减速延长恐惧并削弱敌方士气")
+	return ""
 
 func rotate_mobile_preview() -> void:
 	mobile_facing = ["N","E","S","W"][(["N","E","S","W"].find(mobile_facing)+1)%4]
@@ -1315,10 +1335,10 @@ func _gui_input(event: InputEvent) -> void:
 	else: super._gui_input(event)
 
 func handle_key(event: InputEvent) -> bool:
-	if battle!=null and event is InputEventKey and event.pressed and event.keycode==KEY_ESCAPE and battle_ui.pending_command!="":
+	if battle!=null and event is InputEventKey and event.pressed and event.keycode==KEY_ESCAPE and (battle_ui.pending_command!="" or battle_ui.pending_power!=""):
 		battle_ui.cancel_command(); return true
 	if UISettings.is_mobile_input() and event is InputEventKey and event.pressed and event.keycode==KEY_ESCAPE:
-		if build_kind!="" or monster_ui.drag_id!="" or monster_ui.selected!="" or (battle!=null and battle_ui.pending_command!=""):
+		if build_kind!="" or monster_ui.drag_id!="" or monster_ui.selected!="" or (battle!=null and (battle_ui.pending_command!="" or battle_ui.pending_power!="")):
 			cancel_mobile_action(); return true
 	if is_instance_valid(battle_start_notice):
 		if event is InputEventKey and event.pressed and event.keycode==KEY_ESCAPE: close_battle_start_notice()
@@ -1327,6 +1347,17 @@ func handle_key(event: InputEvent) -> bool:
 	if battle!=null and root.start_flow.guide_key=="command" and event is InputEventKey and event.pressed and event.keycode==KEY_SPACE:
 		root.start_flow.ack_commands(); return true
 	if battle!=null and event is InputEventKey and event.pressed:
+		if not event.echo and not root.combat_paused and is_instance_valid(battle_ui) and battle.demon_powers != null:
+			var power_index: int = -1
+			if event.keycode >= KEY_1 and event.keycode <= KEY_4:
+				power_index = event.keycode - KEY_1
+			elif event.keycode >= KEY_KP_1 and event.keycode <= KEY_KP_4:
+				power_index = event.keycode - KEY_KP_1
+			if power_index >= 0:
+				var order: Array = battle.demon_powers.order()
+				if power_index < order.size():
+					battle_ui.choose_power(str(order[power_index]))
+				return true
 		if event.keycode==KEY_J: root._activate_update3_duo_link(); return true
 		if event.keycode==KEY_K:
 			var links: Array = root.update3_active_run.get("equipped_duo_links",[])

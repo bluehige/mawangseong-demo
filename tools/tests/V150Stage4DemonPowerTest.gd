@@ -173,12 +173,21 @@ func check_demon_powers() -> void:
 		var uses_before: int = int(game.update3_active_run.get("run_metrics_update3", {}).get("heart_active_uses", 0))
 		hbtn.pressed.emit(); await settle(2)
 		expect(bool(game.update3_active_run.get("heart", {}).get("active_used_this_battle", false)), "CombatHeartActivate press activates Castle Heart")
-		expect(int(game.update3_active_run.get("run_metrics_update3", {}).get("heart_active_uses", 0)) >= uses_before + 1, "CombatHeartActivate increments heart_active_uses for E14")
+		expect(int(game.update3_active_run.get("run_metrics_update3", {}).get("heart_active_uses", 0)) == uses_before + 1, "CombatHeartActivate increments heart_active_uses cleanly by 1 for E14")
 		expect(hbtn.disabled and (view.battle_ui.heart_meta_label.text == "완료" or view.battle_ui.heart_meta_label.text.ends_with("s")), "CombatHeartActivate updates to used/countdown state")
 		game.combat_paused = prev_paused
 		game.update3_active_run = saved_u3
 		game.update3_profile = saved_u3_profile
 		view.battle_ui.refresh(); await settle(2)
+
+		# Verify PC hotkeys 1..4 toggle targeting Demon Power and ESC cancels it
+		prev_paused = game.combat_paused
+		game.combat_paused = false
+		var key1 := InputEventKey.new(); key1.keycode = KEY_1; key1.pressed = true
+		expect(view.handle_key(key1) and view.battle_ui.pending_power == "dark_shockwave", "KEY_1 arms targeting Demon Power dark_shockwave")
+		var key_esc := InputEventKey.new(); key_esc.keycode = KEY_ESCAPE; key_esc.pressed = true
+		expect(view.handle_key(key_esc) and view.battle_ui.pending_power == "", "KEY_ESCAPE cancels pending Demon Power")
+		game.combat_paused = prev_paused
 	for u in game.monster_units:
 		u.set_physics_process(false)
 	expect(view.battle.demon_powers.cast("demon_rally"), "victory battle casts demon_rally (30 mana)")

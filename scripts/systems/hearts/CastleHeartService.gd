@@ -91,9 +91,6 @@ static func record_active_use(profile_value: Dictionary, active_run_value: Dicti
 	records[heart_id] = record
 	hearts["records"] = records
 	profile["hearts"] = hearts
-	var metrics: Dictionary = active_run.get("run_metrics_update3", {}).duplicate(true)
-	metrics["heart_active_uses"] = int(metrics.get("heart_active_uses", 0)) + 1
-	active_run["run_metrics_update3"] = metrics
 	return {"profile": _refresh_mastery_score(profile, heart_id), "active_run": active_run}
 
 

@@ -28,6 +28,7 @@ var replaying := false
 var replay_on_continue := false
 var suspended_map: Control
 var suspended_battle_paused := false
+var _highlight_sig := ""
 
 func has_live_battle_view() -> bool:
 	var view: Node = root.ui_layer.get_node_or_null("ApprovedMapManagement")
@@ -228,7 +229,11 @@ func _process(delta: float) -> void:
 		if placed>=3: advance_guide(); return
 	var key := "%d:%s:%s" % [guide_step,LanguageSettings.locale,view.monster_ui.mode]
 	if key!=guide_key: show_guide(view,key,text("guide_"+str(guide_step)),guide_rect(view),advance_guide if guide_step==1 else Callable())
-	if is_instance_valid(guide): update_highlights(view)
+	if is_instance_valid(guide):
+		var hsig := "%d:%s:%s:%s:%s:%s:%.2f:%s" % [guide_step,LanguageSettings.locale,str(view.size),str(view.ui_unit),str(view.camera_center.round()),str(view.local_ui("build").position),snappedf(view.camera_scale,0.01),view.monster_ui.mode]
+		if hsig != _highlight_sig:
+			_highlight_sig = hsig
+			update_highlights(view)
 
 func guide_rect(view: Node) -> Rect2:
 	var view_w: float = view.size.x / view.ui_unit
@@ -261,7 +266,7 @@ func _guide_label(parent: Node, content: String, rect: Rect2, font_size: int, id
 	return result
 
 func show_guide(view: Node, key: String, content: String, rect: Rect2, callback: Callable) -> void:
-	clear_guide(); guide_key = key
+	clear_guide(); guide_key = key; _highlight_sig = ""
 	guide = Control.new(); guide.name = "StartGuide"; guide.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	guide.z_as_relative = false; guide.z_index = 3940
 	guide.scale = Vector2.ONE*view.ui_unit
@@ -359,6 +364,7 @@ func ack_commands() -> void:
 	command_pause_owned = false
 
 func clear_guide() -> void:
+	_highlight_sig = ""
 	if is_instance_valid(guide): guide.queue_free()
 	if is_instance_valid(guide) and root != null and root.ui_layer != null:
 		for glow in root.ui_layer.find_children("TutorialButtonGlow","",true,false):
