@@ -144,6 +144,41 @@ func check_demon_powers() -> void:
 					expect(blh <= ctrl.size.y + 2.0, "BattleCommandBar label fits height %s (%s)" % [ctrl.name, loc])
 		LanguageSettings.set_locale("ko", false)
 		view.battle_ui.refresh(); await settle(2)
+
+		# Verify Castle Heart HUD activation button stays hidden until awakened, then tracks charge and activates via press
+		var hp_panel: Control = view.battle_ui.heart_panel
+		var hbtn: Button = view.battle_ui.heart_button
+		expect(hp_panel != null and hbtn != null and not hp_panel.visible, "CastleHeartPanel hidden in Cycle 1 without awakened heart")
+		var saved_u3: Dictionary = game.update3_active_run.duplicate(true)
+		var saved_u3_profile: Dictionary = game.update3_profile.duplicate(true)
+		game.update3_active_run["update3_enabled"] = true
+		game.update3_active_run["heart"] = {
+			"heart_id": "heart_stonebone",
+			"awakened": true,
+			"charge": 50,
+			"active_used_this_battle": false,
+			"disabled_this_battle": false,
+			"active_remaining": 0.0,
+			"active_locked_remaining": 0.0,
+			"debt_disabled_remaining": 0.0
+		}
+		var prev_paused: bool = game.combat_paused
+		game.combat_paused = false
+		view.battle_ui.refresh(); await settle(2)
+		expect(hp_panel.visible and hbtn.disabled and view.battle_ui.heart_meta_label.text == "50%", "CastleHeartPanel shows 50% disabled state")
+		expect(not hp_panel.get_global_rect().intersects(pbar_rect), "CastleHeartPanel never overlaps DemonPowerBar")
+		game.update3_active_run["heart"]["charge"] = 100
+		view.battle_ui.refresh(); await settle(2)
+		expect(not hbtn.disabled and view.battle_ui.heart_meta_label.text == "발동!", "CombatHeartActivate enables at 100% charge")
+		var uses_before: int = int(game.update3_active_run.get("run_metrics_update3", {}).get("heart_active_uses", 0))
+		hbtn.pressed.emit(); await settle(2)
+		expect(bool(game.update3_active_run.get("heart", {}).get("active_used_this_battle", false)), "CombatHeartActivate press activates Castle Heart")
+		expect(int(game.update3_active_run.get("run_metrics_update3", {}).get("heart_active_uses", 0)) >= uses_before + 1, "CombatHeartActivate increments heart_active_uses for E14")
+		expect(hbtn.disabled and (view.battle_ui.heart_meta_label.text == "완료" or view.battle_ui.heart_meta_label.text.ends_with("s")), "CombatHeartActivate updates to used/countdown state")
+		game.combat_paused = prev_paused
+		game.update3_active_run = saved_u3
+		game.update3_profile = saved_u3_profile
+		view.battle_ui.refresh(); await settle(2)
 	for u in game.monster_units:
 		u.set_physics_process(false)
 	expect(view.battle.demon_powers.cast("demon_rally"), "victory battle casts demon_rally (30 mana)")
