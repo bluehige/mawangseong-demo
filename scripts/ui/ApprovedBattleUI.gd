@@ -44,6 +44,7 @@ var heart_meta_label: Label
 var heart_charge_fill: ColorRect
 var heart_charge_width := 0.0
 var heart_icon_id := ""
+var fixed_hp_panel: Control
 
 func _notification(what: int) -> void:
 	if what==NOTIFICATION_WM_GO_BACK_REQUEST: handle_back_request()
@@ -167,6 +168,9 @@ func setup(owner_view: Control, controller) -> void:
 	LanguageSettings.locale_changed.connect(update_command_notice)
 	battle_status = view.label_at(view.chrome,"",Vector2(24,218 if view.food_enabled() else 154),20,true)
 	health_status = view.label_at(view.chrome,"",Vector2(24,284 if view.food_enabled() else 220),18)
+	fixed_hp_panel = preload("res://scripts/ui/BattleFixedHPPanel.gd").new()
+	view.chrome.add_child(fixed_hp_panel)
+	fixed_hp_panel.setup(self, view, battle)
 	skills = Control.new(); skills.name = "SelectedMonsterSkills"; skills.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	view.chrome.add_child(skills)
 	view.update_phase_controls()
@@ -539,6 +543,8 @@ func refresh() -> void:
 		fitted_locale = LanguageSettings.locale
 	feedback.queue_redraw()
 	command_notice.visible = pending_command=="" and pending_power=="" and Time.get_ticks_msec()/1000.0<notice_until
+	if is_instance_valid(fixed_hp_panel):
+		fixed_hp_panel.sync(0.0, true)
 	view.placement.resources.mana = GameState.mana; view.placement.resources.gold = GameState.gold
 	view.update_wallet()
 	_maybe_show_combat_feature_guides()
@@ -554,6 +560,8 @@ func _process(delta: float) -> void:
 		mobile_vitals_clock = 0.0
 		return
 	position_skills()
+	if is_instance_valid(fixed_hp_panel):
+		fixed_hp_panel.sync(delta)
 	# Mobile HUD placement may run at 30Hz; actors and combat keep every tick.
 	# Carry the remainder so a 60Hz display does not drift to a 20Hz schedule.
 	var mobile := UISettings.is_mobile_input()
@@ -578,6 +586,7 @@ func layout_vitals() -> void:
 	var top_bar_y: float = power_bar.position.y if is_instance_valid(power_bar) else bar.position.y
 	var safe: Rect2 = view.world.global_transform.affine_inverse()*Rect2(Vector2(12,354)*view.ui_unit,Vector2(view.size.x-24*view.ui_unit,maxf(80,(top_bar_y-368)*view.ui_unit)))
 	var avoid: Array = [battle_status,health_status,target_banner,command_notice]
+	if is_instance_valid(fixed_hp_panel) and fixed_hp_panel.is_visible_in_tree(): avoid.append(fixed_hp_panel)
 	if is_instance_valid(power_bar): avoid.append(power_bar)
 	if is_instance_valid(heart_panel) and heart_panel.visible: avoid.append(heart_panel)
 	if is_instance_valid(view.get("feature_guide_toast")): avoid.append(view.feature_guide_toast)
@@ -608,6 +617,9 @@ func layout_vitals() -> void:
 		unit.vitals.visible = unit.health.should_show() and screen_bounds.intersects(view.world.global_transform*unit.visible_body_rect())
 		unit.update_silhouette()
 		if not unit.vitals.visible: unit.vitals_link.hide(); continue
+		if unit.health.simple_overhead:
+			unit.set_vitals_position(unit.fixed_overhead_position())
+			continue
 		var desired: Vector2 = unit.desired_vitals_position(view.camera_scale)
 		var chosen := desired
 		var extent: Vector2 = unit.vitals_rect().size+Vector2(8,8)

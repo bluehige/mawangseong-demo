@@ -186,7 +186,7 @@ func tick_barks(game: Node, delta: float) -> void:
 		var unit = next.unit.get_ref()
 		if not is_instance_valid(unit) or not unit.is_alive() or float(next.expires)<bark_clock: continue
 		# Compact nonmodal side bark so main tactical UI stays primary.
-		bark_panel = game.hud.panel(Rect2(28,360,430,92),Color("#0b0e18e6"),Color("#655578"),"V130RCombatBark","flat")
+		bark_panel = game.hud.panel(Rect2(1470,196,430,92),Color("#0b0e18e6"),Color("#655578"),"V130RCombatBark","flat")
 		bark_panel.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		bark_panel.z_as_relative = false; bark_panel.z_index = 3925
 		AchievementService.count("STAT_BARK_SPECIES",1,str(unit.unit_id))

@@ -82,7 +82,10 @@ func pick(point: Vector2, descriptions: bool = false) -> Control:
 	var nearest := INF
 	# Reverse tree order preserves modal/overlay priority. Clipped children stay clipped.
 	var controls: Array[Node] = game.ui_layer.find_children("*","Control",true,false)
-	var modal: Node = game.ui_layer.find_child("PauseMenuOverlay",true,false) if game.pause_menu_open else null
+	var modal: Node = game.ui_layer.find_child("TouchOptionPopupOverlay",true,false)
+	if modal!=null and not (modal is Control and modal.is_visible_in_tree()): modal = null
+	if modal==null and game.pause_menu_open:
+		modal = game.ui_layer.find_child("PauseMenuOverlay",true,false)
 	if modal==null:
 		var receipt: Control = game.ui_layer.find_child("FoodSettlementDrawer",true,false)
 		if receipt!=null and receipt.is_visible_in_tree(): modal = receipt

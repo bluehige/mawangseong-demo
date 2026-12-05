@@ -160,7 +160,9 @@ func next_naming() -> void:
 
 func build_naming_talk() -> void:
 	var screen: Panel = root.hud.panel(Rect2(0,0,1920,1080),Color("#08060d"),Color.TRANSPARENT,"NamingConversation","flat")
+	screen.name = "NamingConversation"
 	screen.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	screen.mouse_filter = Control.MOUSE_FILTER_STOP
 	root._onboarding_add_scene_illustration(screen,Rect2(0,0,1920,1080),root.ONBOARDING_START_SCENE)
 	var art: TextureRect = root.hud.texture(screen,root._onboarding_speaker_portrait_path("CHR_BATI","dry"),Rect2(650,160,620,530))
 	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -168,6 +170,10 @@ func build_naming_talk() -> void:
 	label(box,text("bati"),Rect2(42,24,400,44),28,"NamingSpeaker")
 	label(box,str(catalog[LanguageSettings.locale].name_talk[mini(naming_turn,1)]),Rect2(42,82,1216,100),32,"NamingTalk")
 	button(box,text("next"),Rect2(950,198,300,62),next_naming,"NamingNext")
+	screen.gui_input.connect(func(event):
+		if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
+			screen.accept_event()
+			next_naming())
 
 func input(event: InputEvent) -> bool:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_SPACE,KEY_ENTER]:
