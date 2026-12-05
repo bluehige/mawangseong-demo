@@ -1,14 +1,19 @@
-# 현재 인계 — v1.5.2 정식 출시 완성도 강화 완료 (`main` 병합 · `v1.5.2` 태그 · `2.0.0` M0 착수 대기, 2026-12-05)
+# 현재 인계 — v1.5.3 핫픽스 완료 (`main` 병합 · `v1.5.3` 태그 · `2.0.0` M0 착수 대기, 2026-12-05)
 
-- **최신 제품 기준선**: `mawangseong/` 단일 저장소 브랜치 `main` / `codex/v152`, 불변 태그 **`v1.5.2` (`versionCode: 10502`)**, 저장 스키마 **`v5` 하위 호환 유지**.
-- **완료 범위 (Stage 0~6)**:
+- **최신 제품 기준선**: `mawangseong/` 단일 저장소 브랜치 `main` / `codex/v153`, 불변 태그 **`v1.5.3` (`versionCode: 10503`)**, 저장 스키마 **`v5` 하위 호환 유지**.
+- **v1.5.3 변경 범위**:
+  - **전투 HP 시인성**: 좌측 중단 빈 공간에 아군·적군 고정 2열 HP 패널(`BattleFixedHPPanel.gd`)을 추가하고, 유닛 머리 위 HP바를 두꺼운 단순 HP바로 고정(`PortraitHealthBar.gd`, `ApprovedBattleUnit.gd`)하며 전투 말풍선(`CombatStoryFeed.gd`, `V130RStoryRuntime.gd`)을 우측 미니맵 아래로 이동.
+  - **안드로이드 드롭다운**: 터치 UI에서 `OptionButton`이 네이티브 `PopupMenu` 대신 `TouchOptionPopupOverlay.gd`를 열어 터치 선택·바깥 터치 취소·뒤로가기 닫기가 정상 작동하도록 수정(`ReadableTooltipOptionButton.gd`, `MobileTouchUI.gd`).
+  - **바티 이름 안내 대화창**: `StartFlow.build_naming_talk()` 화면 아무 곳이나 터치/클릭 시 다음으로 넘어가도록 수정.
+  - **검증**: `V153HotfixTest`(안드로이드 `283/0`, PC `268/0`), `V140Stage6FTest`(입력 `589/0`), `V140Stage6UITest`(안드로이드 `53,068/0`, PC `52,932/0`). 상세: `docs/release/V153_PATCH_NOTES.md`.
+- **v1.5.2 완료 요약 (Stage 0~6)**:
   - **Stage 1**: 확장 UI 5종(`CampaignModeSelectionScreen`, `FrontSelectionScreen`, `DuoLinkLoadoutScreen`, `ChronicleScreen`, `RegionSelectionScreen`) PC/모바일 통일, 건설 필터, 몬스터 탭 1줄 정리, 전투 HUD 경량화.
   - **Stage 2**: 신규 유저 4단계 방해 없는 1회성 온보딩 배너 + 설정(`게임플레이`) 다시 보기(`V152Stage2OnboardingTest`: PC 757/0, 모바일 841/0).
   - **Stage 3**: 마왕 권능 중후반 스케일링·어려움 후반 템포·장식/함정 균형 미세 조정(`V152Stage3BalanceTuningTest`: 44/0).
   - **Stage 4**: 의회 2·3회차 다회차·구 저장·전수 회귀 QA 완료(`V152Stage4CouncilAndSaveQATest` PC 904/0 · 모바일 3,510/0, `OutpostManagementScreen.gd` 감시 예고 영/중 한글 누락 수정, `V150Stage8ReleaseQATest` 850/0, `V140Stage6SaveTest` 786/0, `V140Stage6UITest` 모바일 485,800/0 · PC 479,686/0, `run_v140_stage6f` 한/영/중 각 589/0 · 렌더 31/0). 상세: `docs/design/reports/V152_STAGE4_QA_REPORT.md`.
   - **Stage 5**: 한/영/중 36장 `1920×1080` 스크린샷 + Steam `800×450`/`1920×622` 공지 아트워크 6종 + 상점 문구/Play 프로덕션 점검표 완료(`docs/store/v1.5.2/START_HERE_KO.md`, `validation.json` PASS).
   - **Stage 6**: 버전 `1.5.2` / `10502` 동기화, `release/Steam-1.5.2-Ready/` 및 `release/Android-1.5.2-Ready/` 패키징, `main` 병합 및 `v1.5.2` 태그 정렬 완료. 상세: `docs/release/V152_PATCH_NOTES.md`, 최상위 `HANDOFF_V140_HEAD.md`.
-- **다음 작업**: `v1.5.2` 태그가 고정된 `main`에서 **`2.0.0` 대형 DLC #1 (`M0: 저장 v6`)** 브랜치를 분기해 착수. 아래 1.4.0 인계 기록은 이력으로 보존한다.
+- **다음 작업**: `v1.5.3` 태그가 고정된 `main`에서 **`2.0.0` 대형 DLC #1 (`M0: 저장 v6`)** 브랜치를 분기해 착수. 아래 1.4.0 인계 기록은 이력으로 보존한다.
 
 ---
 
