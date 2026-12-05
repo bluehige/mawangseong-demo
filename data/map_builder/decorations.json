@@ -85,7 +85,7 @@
       ],
       "intimidation": 3,
       "color": "#9496ae",
-      "cost_gold": 60,
+      "cost_gold": 50,
       "max_count": 3,
       "effect": {
         "type": "throne_reduction",
@@ -101,7 +101,7 @@
       ],
       "intimidation": 2,
       "color": "#f58648",
-      "cost_gold": 55,
+      "cost_gold": 45,
       "max_count": 3,
       "effect": {
         "type": "trap_damage_bonus",

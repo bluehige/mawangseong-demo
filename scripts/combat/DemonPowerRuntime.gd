@@ -2,6 +2,7 @@ extends RefCounted
 ## Stage 4: Demon powers consuming GameState.mana during approved combat.
 
 const DATA_PATH := "res://data/demon_powers.json"
+const Presentation = preload("res://scripts/map_builder/ApprovedActorPresentation.gd")
 
 var battle
 var rules: Dictionary = {}
@@ -123,9 +124,23 @@ func cast(id: String, point: Vector2 = Vector2.ZERO) -> bool:
 	return true
 
 
+func shockwave_damage(enemy: Node = null) -> int:
+	var power := definition("dark_shockwave")
+	var base := float(power.get("damage", 55))
+	var scales: Array = power.get("stage_scale", [1.0])
+	var stage_mult := 1.0
+	if not scales.is_empty():
+		stage_mult = float(scales[clampi(stage_index() - 1, 0, scales.size() - 1)])
+	var total := base * stage_mult
+	if is_instance_valid(enemy):
+		var is_boss := str(enemy.unit_id) in Presentation.BOSSES
+		var hp_ratio := float(power.get("boss_max_hp_ratio", 0.025)) if is_boss else float(power.get("max_hp_ratio", 0.05))
+		total += float(enemy.max_hp) * maxf(0.0, hp_ratio)
+	return maxi(1, roundi(total))
+
+
 func _cast_dark_shockwave(power: Dictionary, point: Vector2) -> void:
 	var radius := float(power.get("radius", 170.0))
-	var dmg := maxi(1, int(power.get("damage", 55)))
 	var kb := maxi(1, roundi(float(power.get("knockback_cells", 2.0))))
 	var stun := float(power.get("stun", 0.7))
 	var do_counter := bool(power.get("counters_telegraph", true))
@@ -136,11 +151,12 @@ func _cast_dark_shockwave(power: Dictionary, point: Vector2) -> void:
 			continue
 		if do_counter and battle.telegraphs != null:
 			battle.telegraphs.try_counter(enemy, "demon_power_shockwave")
+		battle.apply_road_knockback(enemy, kb)
+		enemy.apply_interrupt(stun)
+		var dmg := shockwave_damage(enemy)
 		var dealt: int = enemy.receive_damage(dmg)
 		if dealt > 0 and battle.combat_effects != null and battle.combat_effects.frames.has("spark"):
 			battle.combat_effects.emit("spark", enemy.position, 64.0, 1.1)
-		battle.apply_road_knockback(enemy, kb)
-		enemy.apply_interrupt(stun)
 	if battle.combat_effects != null and battle.combat_effects.frames.has("spark"):
 		battle.combat_effects.emit("spark", point, 110.0, 1.4, 0.0, 2)
 

@@ -14,6 +14,14 @@
       "mode": "point",
       "radius": 170.0,
       "damage": 55,
+      "stage_scale": [
+        1.0,
+        1.45,
+        1.9,
+        2.4
+      ],
+      "max_hp_ratio": 0.05,
+      "boss_max_hp_ratio": 0.025,
       "knockback_cells": 2.0,
       "stun": 0.7,
       "counters_telegraph": true,
@@ -24,9 +32,9 @@
         "zh_CN": "暗影冲击"
       },
       "desc": {
-        "ko": "범위 피해·밀치기·특수 행동 저지",
-        "en": "AoE damage, knockback & counter",
-        "zh_CN": "范围伤害·击退·打断施法"
+        "ko": "범위 피해(성 단계·적 체력 비례)·밀치기·특수 행동 저지",
+        "en": "Scaling AoE damage, knockback & counter",
+        "zh_CN": "成长范围伤害·击退·打断施法"
       }
     },
     "demon_rally": {
@@ -54,13 +62,13 @@
     "binding_veil": {
       "id": "binding_veil",
       "unlock_stage": 2,
-      "mana": 45,
+      "mana": 40,
       "cooldown": 18.0,
       "mode": "point",
       "radius": 185.0,
-      "duration": 6.0,
+      "duration": 6.5,
       "slow_ratio": 0.40,
-      "damage_taken_bonus": 0.22,
+      "damage_taken_bonus": 0.25,
       "icon": "res://assets/maps/v130r_step4/power_binding_veil.png",
       "name": {
         "ko": "속박 장막",
@@ -68,21 +76,21 @@
         "zh_CN": "束缚帷幕"
       },
       "desc": {
-        "ko": "지정 범위 적 둔화 40%·받는 피해 +22%",
-        "en": "Zone slows 40% & +22% damage taken",
-        "zh_CN": "指定区域减速40%·易伤+22%"
+        "ko": "지정 범위 적 둔화 40%·받는 피해 +25%",
+        "en": "Zone slows 40% & +25% damage taken",
+        "zh_CN": "指定区域减速40%·易伤+25%"
       }
     },
     "throne_aegis": {
       "id": "throne_aegis",
       "unlock_stage": 3,
-      "mana": 55,
-      "cooldown": 22.0,
+      "mana": 50,
+      "cooldown": 20.0,
       "mode": "instant",
       "duration": 8.0,
       "throne_damage_reduction": 0.50,
-      "ally_shield_ratio": 0.20,
-      "ally_radius": 260.0,
+      "ally_shield_ratio": 0.24,
+      "ally_radius": 290.0,
       "icon": "res://assets/maps/v130r_step4/power_throne_aegis.png",
       "name": {
         "ko": "왕좌 수호",
@@ -90,9 +98,9 @@
         "zh_CN": "王座守护"
       },
       "desc": {
-        "ko": "왕좌 피해 -50%·인근 아군 20% 보호막",
-        "en": "Throne dmg -50% & nearby 20% shield",
-        "zh_CN": "王座伤害-50%·附近友军20%护盾"
+        "ko": "왕좌 피해 -50%·인근 아군 24% 보호막",
+        "en": "Throne dmg -50% & nearby 24% shield",
+        "zh_CN": "王座伤害-50%·附近友军24%护盾"
       }
     }
   }

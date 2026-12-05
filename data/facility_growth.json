@@ -19,28 +19,28 @@
       "gold": 55,
       "knockback_cells": 2,
       "cooldown": 3.5,
-      "interrupt_seconds": 0.6
+      "interrupt_seconds": 0.75
     },
     "blast_mine": {
       "gold": 75,
-      "damage": 34,
+      "damage": 42,
       "stage_scale": [
         1.0,
-        1.25,
-        1.5,
-        1.75
+        1.4,
+        1.85,
+        2.35
       ],
       "radius_cells": 1.6,
-      "cooldown": 6.0,
-      "stun_seconds": 0.5,
+      "cooldown": 5.0,
+      "stun_seconds": 0.7,
       "max_charges": 3
     },
     "fear_statue": {
-      "gold": 80,
+      "gold": 70,
       "fear_seconds": 2.0,
       "boss_fear_scale": 0.35,
       "radius_cells": 1.8,
-      "cooldown": 5.5
+      "cooldown": 5.0
     }
   },
   "facilities": {

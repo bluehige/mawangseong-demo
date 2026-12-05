@@ -290,6 +290,7 @@ func check_actual_axes() -> void:
 	engineer.goal_room="barracks"; engineer.set_meta("goal_type","facility")
 	engineer.position=battle.goal_point(engineer); engineer.attack_cooldown=0
 	battle.update_room_effects(.1)
+	battle.telegraphs.tick(2.6)
 	expect(is_equal_approx(float(battle.map.rooms.barracks.get("disabled_until",0))-game.combat_time,12.5),"actual hard engineer disable12.5 seconds")
 	clear_kernel(); GameState.difficulty="normal"
 	var elite_packet: Dictionary={"hp_scale":1.25,"atk_scale":1.15,"difficulty_elite":true}
