@@ -407,6 +407,11 @@ func ending_rule(ending_id: String) -> Dictionary:
 	return ending_rules.get(ending_id, {}).duplicate(true)
 
 func memory_entry(memory_id: String) -> Dictionary:
+	var bond_entry := preload("res://scripts/systems/monsters/MonsterBond.gd").memory_entry(memory_id)
+	if not bond_entry.is_empty(): return bond_entry
+	for event in update4_bond_events.values():
+		if str(event.get("memory_id",""))==memory_id:
+			return {"monster_id":event.species_id,"title":event.title,"summary":event.text,"quote":""}
 	if memory_entries.has(memory_id):
 		return memory_entries.get(memory_id, {}).duplicate(true)
 	for entry_value in memory_entries.values():

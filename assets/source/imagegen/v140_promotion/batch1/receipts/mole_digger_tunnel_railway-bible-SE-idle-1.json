@@ -1,0 +1,18 @@
+{
+  "job": {
+    "asset": "mole_digger_tunnel_railway",
+    "kind": "bible",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "destination": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch1\\mole_digger_tunnel_railway\\bible\\attempt1.png",
+    "prompt": "Use case: stylized-concept. ONE transparent RGBA CHARACTER BIBLE. Reference is approved concept, preserve its drastic promoted shape and all large equipment, never revert to base. APPROVED BOLD TIER2 DESIGN: ONE brown MOLE RAILWAY CONDUCTOR in a broad compact iron MINECART, large conductor-miner helmet lamp, structured metal work uniform, original round dark goggles, chunky pickaxe, bundled short folded rails on the back, glowing TEAL gem ore cargo and two readable wheels. Wide low vehicle silhouette, confident kind SE driver pose. No ground rail extending outside the cart envelope, one mole only. COLOR DIRECTION: Dark iron cart, navy work uniform, teal gem cargo glow. Fixed production simplification: one mole,one cart,wheels2,folded rails2,pickaxe1,gem cluster1. 0147 remake clean soft-painted modeled2D chibi, warm cute noble tone, restrained saturation, upper-left key light, cool ambient. NO white sticker outline or glowing perimeter around the entire unit. Natural material highlights are allowed, magic light only at existing local points. EXACTLY THREE separated full-body equal-scale views in equal thirds: FRONT, SE FRONT3/4 toward bottomRIGHT, NE BACK3/4 toward upperRIGHT. REAR view must show back of helmet/hood/cape/vehicle, not second front face. Each party/vehicle is ONE complete unit per third. Below views:7 color swatches ['8F7156', '4D8B88', '5F708B', 'A4AFAD', 'C3CFC0', '756A55', '37494D'] and concise English feature list, SIZE SMALL. Transparent margins, no background panel/paper/ground/shadow/checkerboard. All major shapes and local glow visible. Keep each entire view within central70% of its third.",
+    "referenced_image_paths": [
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\concept3\\mole_digger_tunnel_railway\\attempt1.png"
+    ],
+    "job_path": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch1\\jobs\\mole_digger_tunnel_railway-bible-SE-idle-1.json"
+  },
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-3e9e5370-022c-4c5a-8ade-0d9c350af4c6.png",
+  "status": "RECORDED",
+  "source_sha256": "cdc8303019c1b0899c520043561474de2cff2de72af132b404f87094ef5db5f6"
+}

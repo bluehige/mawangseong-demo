@@ -1,0 +1,2744 @@
+[
+  {
+    "species": "kobold_scout",
+    "stage": "bible",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Bold captain tricorn/flag/coat and violet illusionist cloak/lantern-pole retained. Rear views show backs. Large shapes remain distinct; minor embroidery simplified.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/bible/attempt1.png",
+        "sha256": "e2d6824d0454f1429f6fe317793c175c76c402abcc798589138fc2e99784b8e3",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/bible/attempt1.png",
+        "sha256": "6191c00c10013c572641d403d6d0c87aab25d1281b31b27e593aa39dc90e6ec8",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/kobold_scout-bible-review-1.png",
+        "sha256": "019033fd2433a76f1da02933904064bb2d5e0cb9856ced5de4147a90cb449ac4",
+        "size": [
+          960,
+          840
+        ]
+      }
+    ],
+    "utc": "2026-11-10T22:10:52.000918+00:00"
+  },
+  {
+    "species": "kobold_scout",
+    "stage": "idle",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "All four selected direction strips inspected. Large gear maintained, NE rear-facing, body colors stable, both branch silhouettes distinct at small size.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/SE/idle/attempt1.png",
+        "sha256": "e0e45328cd48ab9dd51d924f2e1474915f2d1bce3a421184221f23e7ed4b0194",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/NE/idle/attempt2.png",
+        "sha256": "6259080bf9eff52e34753b7bbaabf0548b074695f483c98edde45e0643adf80b",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/SE/idle/attempt1.png",
+        "sha256": "378408fd55a2552f123ce40d24a358a3c96cc2c9462128f137dfbb49ff512da5",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/NE/idle/attempt1.png",
+        "sha256": "e823a848843c819e3d551fe27c8f0363030cdcbebb04ff51e6b971e876805887",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/kobold_scout-idle-review-1.png",
+        "sha256": "3503b1fbf372e0ebfe0d455b1a28860f24901e1398f3f0a0fe4fe71027ea978f",
+        "size": [
+          960,
+          720
+        ]
+      }
+    ],
+    "utc": "2026-11-10T22:10:52.551270+00:00"
+  },
+  {
+    "species": "kobold_scout",
+    "stage": "combat",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Attacks have visible F3 contact and preserve gear, illusionist skill has stronger localized teal glow. Captain rear skill rejected separately for weak visible glow; this record does not approve the missing row.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/SE/attack/attempt1.png",
+        "sha256": "205d9b56f338382ddc41990b34eccf284f2f1bb2435e115fecd633a6835841e5",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/NE/attack/attempt1.png",
+        "sha256": "bde51f5af39432e5f4911c69d8496cd4117fa202e60edc742b31b2b1e5bd466f",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/SE/skill/attempt2.png",
+        "sha256": "7169df753cafbbece5335a079f534ed7ab1679c6917a832ae2f41ff341058423",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/SE/attack/attempt1.png",
+        "sha256": "905f8f04edc185dc33a3864c584af3037681b99086552ce325f7fb6b47e99a53",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/NE/attack/attempt1.png",
+        "sha256": "22db3d5f543b6b8a8e1b2c66b0da34516f124737f72bf9e66acc59e467afabb2",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/SE/skill/attempt1.png",
+        "sha256": "5ca99955fcb30cb359bd32fff2752e27747803219c1953826297f63d020e43da",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/NE/skill/attempt1.png",
+        "sha256": "0d2c15044f0ba513610e2c37d0621bd6c30fe9a5c1bf9cbdd3969c0fbdd8eb93",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/kobold_scout-combat-review-1.png",
+        "sha256": "aef2f1e4037584245b439ca2574783c62d44bd30c604e33d4cf58311cd0869f8",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/kobold_scout-combat-review-2.png",
+        "sha256": "d67ad77e4949c691c51d215cc9bb9df49ea026ab53a0e9f4a6db13342099ebf0",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-10T22:12:27.717951+00:00"
+  },
+  {
+    "species": "kobold_scout",
+    "stage": "combat",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Previously reviewed seven rows plus captain NE skill attempt3 inspected directly. F3/F4 rear flag finial and lens now brighter, same material colors; all eight selected combat rows approved for targeted review.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/SE/attack/attempt1.png",
+        "sha256": "205d9b56f338382ddc41990b34eccf284f2f1bb2435e115fecd633a6835841e5",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/NE/attack/attempt1.png",
+        "sha256": "bde51f5af39432e5f4911c69d8496cd4117fa202e60edc742b31b2b1e5bd466f",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/SE/skill/attempt2.png",
+        "sha256": "7169df753cafbbece5335a079f534ed7ab1679c6917a832ae2f41ff341058423",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/NE/skill/attempt3.png",
+        "sha256": "be01e41616ce0862de4d3131c502551b7f39add02fd928f4464f2e09c7419c30",
+        "attempt": 3
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/SE/attack/attempt1.png",
+        "sha256": "905f8f04edc185dc33a3864c584af3037681b99086552ce325f7fb6b47e99a53",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/NE/attack/attempt1.png",
+        "sha256": "22db3d5f543b6b8a8e1b2c66b0da34516f124737f72bf9e66acc59e467afabb2",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/SE/skill/attempt1.png",
+        "sha256": "5ca99955fcb30cb359bd32fff2752e27747803219c1953826297f63d020e43da",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/NE/skill/attempt1.png",
+        "sha256": "0d2c15044f0ba513610e2c37d0621bd6c30fe9a5c1bf9cbdd3969c0fbdd8eb93",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/kobold_scout-combat-review-1.png",
+        "sha256": "e91961dc49540c7b3f4d33b0b895a339a94682e0a196144e94c3a59a7328fa2a",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/kobold_scout-combat-review-2.png",
+        "sha256": "d67ad77e4949c691c51d215cc9bb9df49ea026ab53a0e9f4a6db13342099ebf0",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-10T22:13:11.620644+00:00"
+  },
+  {
+    "species": "kobold_scout",
+    "stage": "rest",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "All remaining twelve animation rows and six portraits inspected in four contact sheets. Walking and recoil distinct, progressive collapse retains flag/hat/lantern pole and cloak. Neutral/victory/wounded expressions differ, portraits retain promoted gear, no gore.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/SE/move/attempt1.png",
+        "sha256": "4e66bcd7ea4329160f3500554be5cc069865f7a1b959398b6d3df9253eebd237",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/NE/move/attempt1.png",
+        "sha256": "0ec2fceb9bb77e8076044c540dda96470ecd8441d018cbed64d7c99e7ae98a4a",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/SE/hit/attempt1.png",
+        "sha256": "f1d086b695561166f030af55daaad0694e222a620d917888f8b73bbd34aedd6d",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/NE/hit/attempt1.png",
+        "sha256": "a3a6af4b5de8852e3e013934758712864a8b00a00babb8e0272a4eb8577783d6",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/SE/death/attempt1.png",
+        "sha256": "82feaa1469f9cb433b322527e0105350f3792556c049930ea2cd9c3485ed9e11",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/NE/death/attempt1.png",
+        "sha256": "2011725b9232c0c70cfe5ff63307278917e8a3df83069869bd23b22a177f4732",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/portrait_base/attempt1.png",
+        "sha256": "e5e2ee590fe9bed0f0f62426905eaec9452226636975819459d18a81eaafdc7e",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/portrait_victory/attempt1.png",
+        "sha256": "09b9e90d441fd5c61e5b84fed24f0cfd953ee283a43a4f6d03c222e298897821",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/portrait_wounded/attempt1.png",
+        "sha256": "238f6df7e25e21b6c7c3031ec7166d7054a3df6ee45a497059a36e7d180e4b97",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/SE/move/attempt1.png",
+        "sha256": "14ca1541600ac1f5d9f33cb289cdad8a9a38a7c918199077d1f59ca899321790",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/NE/move/attempt1.png",
+        "sha256": "a38dbb2dd3d281d7975aa84c31cb9d6483218c6ed4e3fc5adc9032465935c600",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/SE/hit/attempt1.png",
+        "sha256": "ae3375193299e196a21c9e6663a574a26de89be809ce331196dcab530b44af2d",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/NE/hit/attempt1.png",
+        "sha256": "d4cf1d0ad6d5ce6c54c774203d391cb44d6e84cb2357135dcf8633321f19480e",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/SE/death/attempt1.png",
+        "sha256": "c0af1fcfe42c0278fe355cd9253e1d83a5a22652b9c146e4b4f3aa83ce1e4ded",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/NE/death/attempt1.png",
+        "sha256": "e010d5d6b29be27529c658e3fdb4ef57c961eb183252835704a3f57e52ad4c74",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/portrait_base/attempt1.png",
+        "sha256": "8833212c03d4939426606f621564fec30e690c7038196c1f83641123663720f5",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/portrait_victory/attempt1.png",
+        "sha256": "2c7dace6d4438d6839cf87337ac3436721be96a516e955bee624395019a351eb",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/portrait_wounded/attempt1.png",
+        "sha256": "3808c28250f75d9a77b2cc5a7dfec1755d09026d86609badadd2f808ed978c71",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/kobold_scout-rest-review-1.png",
+        "sha256": "49d33ca154c10116fc0718c4dae51aeed32b9f564fddc0f7e56b772d5c8313cf",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/kobold_scout-rest-review-2.png",
+        "sha256": "02d0adca4db36033ecdb6155e5507ad5473f6658dbea47b233963dc495d39d0d",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/kobold_scout-rest-review-3.png",
+        "sha256": "f1221a440581090bbaadf24b42e1fce77176d00e13560ce165e4d15389bf0f5a",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/kobold_scout-rest-review-4.png",
+        "sha256": "ccd176087c2ce52d61fd8d0f08e0c8ac39097838adc35f59d3cca4e4a5f942cd",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-10T22:23:58.136222+00:00"
+  },
+  {
+    "species": "rat_union",
+    "stage": "bible",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Front/SE show compact three-knight squad versus crowned captain plus three companions in cheese cart. Silver/blue-gray versus teal/brass accents differ. NE shows backs with natural companion occlusion; group and vehicle masses remain, no retreat to base form.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/bible/attempt1.png",
+        "sha256": "05a6935fceaa8d564f28f3e362056090dc6c0e69658491b6089e420251835612",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/bible/attempt1.png",
+        "sha256": "6043a8a7cd2932bbb02890cbfd651d3ad5caf55d74b74913c608442d4484dbce",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/rat_union-bible-review-1.png",
+        "sha256": "95cc5f6ac1364cafc87491512347951fa95e61b65e02fbf8e4bca521d1e54558",
+        "size": [
+          960,
+          840
+        ]
+      }
+    ],
+    "utc": "2026-11-10T22:27:25.763709+00:00"
+  },
+  {
+    "species": "rat_union",
+    "stage": "idle",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "All four direction strips inspected. Three rat helmets/ears remain readable in NE, cart has two stable wheels and rear cape. Knight SE attempt2 removes broad white sticker aura; gold glow is compact at pennant. Both branch masses and material colors stable.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/SE/idle/attempt2.png",
+        "sha256": "c55ebd8125f7bf4d15f60da9f65562d31c85df7c87d9349ac8ccfdb9648699b1",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/NE/idle/attempt1.png",
+        "sha256": "ecf95779400d6b7b1053f4f3061ea72057f3eab78a8700fa4e1c44b5a1ec9ec6",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/SE/idle/attempt1.png",
+        "sha256": "c34a7a3ea243a6d1ddfcaed0a8bb9703c23ac260b9999b8a68b173096e18e1e3",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/NE/idle/attempt1.png",
+        "sha256": "8cb3b627e6b9596e282f5060db5bbb09fdef5eeac059131095be9953dd2720c6",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/rat_union-idle-review-1.png",
+        "sha256": "af9ded8dfef0712cf69704e88829743646ff555deaaad65a44b6a6afa4aeaf74",
+        "size": [
+          960,
+          720
+        ]
+      }
+    ],
+    "utc": "2026-11-10T22:31:12.091033+00:00"
+  },
+  {
+    "species": "rat_union",
+    "stage": "combat",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Eight selected attack/skill rows inspected. F3 fork poke/cart bump distinct, squad and cart remain complete in both views. Knight shield/flag gold light and cart wheel teal cores visibly intensify at F3/F4. Rear views stay rear-facing; no broad connecting halos in accepted rows.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/SE/attack/attempt1.png",
+        "sha256": "ca6179dcee8938ef16b4fb8c629c4c031f508153ef3efb6912365fb054bf9c13",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/NE/attack/attempt1.png",
+        "sha256": "97add3f207fbabadfb431d626d064c06f3b4f2c3e291aad387eafe69e6694d2a",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/SE/skill/attempt1.png",
+        "sha256": "4e3938f9c0ed0b1caaabbc9bc08e2c965c44797bdcfd1d307298e283cddeb7b6",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/NE/skill/attempt2.png",
+        "sha256": "00d72e9f58687b319aabab126aac2be4c636fb682bd8ffcefb1f90833ee21fe0",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/SE/attack/attempt1.png",
+        "sha256": "e69b48fd56b045936f87cda5f832a03ff5cdcacc103414afcc5980a52b0042e0",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/NE/attack/attempt1.png",
+        "sha256": "b991a4bb8f3365ce56f063da8d3bf7309fbc9aeec873339e590559ca55df1c6f",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/SE/skill/attempt2.png",
+        "sha256": "4eaaf195d1569b337c3e926f1a87282829e8b3c70b2f2c3be407899211ea325d",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/NE/skill/attempt1.png",
+        "sha256": "df2a456123dcf707d6c891b488b5ba08f7ef0e7af6effd04f86b94403e5d122f",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/rat_union-combat-review-1.png",
+        "sha256": "13b4192388ae9081d4e5c4b02bdae964fe49983e3fc455a4d3d0e1ec8f8c10f8",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/rat_union-combat-review-2.png",
+        "sha256": "52d60f14b6b900be42c295f97336f8261d727b1f70d734feb30c20c749ce55f1",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-10T22:37:04.126219+00:00"
+  },
+  {
+    "species": "rat_union",
+    "stage": "rest",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Initial four contact sheets plus corrected SE move attempt2, SE hit attempt3 and cart portrait attempt2 trio inspected. All gear/group retained during walk/recoil/collapse; accepted squad edges have no broad white sticker halo. Portraits now show large captain/companion faces and upper cart rim, no wheels, expressions neutral/joy/tired differ.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/SE/move/attempt2.png",
+        "sha256": "b589024b82b037f8fe8fff053a014e80c6faa10f0d155f6f706af59ae251d02f",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/NE/move/attempt1.png",
+        "sha256": "444f6da12454ba3f8acdb637268587a7099128825c8f003e1d1ba3f6ea96e9b4",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/SE/hit/attempt3.png",
+        "sha256": "c531226eb1dd32403dcd7e8d11266fc43e573fbf8811e4f7670011236d82ae3c",
+        "attempt": 3
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/NE/hit/attempt1.png",
+        "sha256": "8efb439c04ab749917d187886e56f8a2d1f78abed049712db9c755c96bfa92fb",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/SE/death/attempt1.png",
+        "sha256": "e4e3d52d0e790af22687c0778e72975f0621bcea56c75d42d061739a6a371209",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/NE/death/attempt1.png",
+        "sha256": "6a27a8635cc6e32b683b9a519ee2b6777e61f984cf531ff5c9f1b9a69b8d7ed0",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/portrait_base/attempt1.png",
+        "sha256": "a79b13f2806fe453ad2a825af3a5d7c14f88f42cdd1e13304fa8072e5cf56f39",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/portrait_victory/attempt1.png",
+        "sha256": "74b5128e4bd0114cf7935491cf405820210d3bc7dee8eec6c7ce00a415bfb20d",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/portrait_wounded/attempt1.png",
+        "sha256": "0192cd9adfa28601e06b805b32bfd59f5e0882a7f7cbc4a97043fb1200515eb4",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/SE/move/attempt1.png",
+        "sha256": "8cd41f6447740705b0a416f0cec2d865f32bccbb63cf9ea813ed7e5656f2a0fc",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/NE/move/attempt1.png",
+        "sha256": "eba259175ffb0cb3e90e9bf5862f57c2180e3ee4edc0a7afa97e4bc60ee19a78",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/SE/hit/attempt1.png",
+        "sha256": "b39f0eabad0ccadddbb011e0ee8245f058e7e0472d8fc463dc5869fa5b7dfa94",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/NE/hit/attempt1.png",
+        "sha256": "9c7af9d7f8c1077a738b8188c0e8252d9ad72a5f277b41db743713546d02be24",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/SE/death/attempt1.png",
+        "sha256": "8aeecab59898c9620798f3601ebba1e94c398f2cce24d24f3ab85da352910331",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/NE/death/attempt1.png",
+        "sha256": "ad6d9074e21cd0b6f8fcd94ee349ba1a249a71c54e352f17a3916e5c4ce27490",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/portrait_base/attempt2.png",
+        "sha256": "a2e1155cf0cc8e31300833aa062f869cbd96fb5c9589c059be916814e70fb6f6",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/portrait_victory/attempt2.png",
+        "sha256": "ad6cb75fc14847952bd4a2c44f5d6f7039b4a890509bbd6300969636e71ed0f7",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/portrait_wounded/attempt2.png",
+        "sha256": "fb9655965db958503c9c58c0429b9be8c689ad9d2b58e057e30e07610038335d",
+        "attempt": 2
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/rat_union-rest-review-1.png",
+        "sha256": "3c2d50b88e6af7932d237ec24ad83e9618f024d477ed6a7e3dbbfe10c69d6e04",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/rat_union-rest-review-2.png",
+        "sha256": "a7c52f69c7fe904b1615fed00dce15d769da1f5d47e27a9b86941f2d7fb22d3b",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/rat_union-rest-review-3.png",
+        "sha256": "c5ab599eec43605dcc0edfa43d25195d825da3027ff2093426236e34441aa8f9",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/rat_union-rest-review-4.png",
+        "sha256": "a300eb666048a60be15b9cc5fe67479691d97cda783d67361a988f60976ab59d",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-10T22:51:53.141263+00:00"
+  },
+  {
+    "species": "crumpled_map",
+    "stage": "bible",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Bold A scroll wings/compass crown/teal routes versus B folded paper-crane crest/indigo-lavender wing lining and two escorts preserved. Parchment face remains on body, no human head. Three views include true rear cape/fold surfaces; branch colors clearly differ.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/bible/attempt1.png",
+        "sha256": "e5f4a25b8e54c389bce1840543307af03e9e84c654000bc500faf978e663b5bf",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/bible/attempt1.png",
+        "sha256": "33691c3834ee1ccf68fb44cb817e2997a1583e80f4271217c52a4e41267d2652",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/crumpled_map-bible-review-1.png",
+        "sha256": "382de5827b19a71cd94332ede917bbe3fdf892d576d34064d5b07e19953a6164",
+        "size": [
+          960,
+          840
+        ]
+      }
+    ],
+    "utc": "2026-11-10T22:54:42.989251+00:00"
+  },
+  {
+    "species": "crumpled_map",
+    "stage": "idle",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Four selected strips inspected. A retains rolled parchment wings, compass and teal cape; B retains broad indigo folded wings, crest and two close escorts. Corrected B idle locks wing/crest extremes; true rear views and large silhouettes remain readable.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/SE/idle/attempt1.png",
+        "sha256": "f184dc2cee2045a49afd62c0bbcf9592dc27bf8de794181e483e68343f1be8df",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/NE/idle/attempt1.png",
+        "sha256": "ba49f01e56ee26d6b23aad50ef5c019796b39e120db5eb8d0c7700e28b37b8d9",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/SE/idle/attempt2.png",
+        "sha256": "72b3aaa04ed42a52547509c736106ba66fcd535126069a8234bfd4d92ba77d5e",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/NE/idle/attempt2.png",
+        "sha256": "f126b33ec63f4ce640abf400042342192b42b5df129c6a8ee1cb8c95f0bfa897",
+        "attempt": 2
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/crumpled_map-idle-review-1.png",
+        "sha256": "1c5f870cd2d24ceb868ae49cdbd28a8b0885b1eec677fa96130a40a6f5e43fb4",
+        "size": [
+          960,
+          720
+        ]
+      }
+    ],
+    "utc": "2026-11-10T22:58:52.973538+00:00"
+  },
+  {
+    "species": "crumpled_map",
+    "stage": "combat",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Eight selected combat strips inspected. A compass tool extends at F3 and teal path/core light strengthens at F3/F4. B attack is a restrained folded-crest/beak dip with wings retained; corrected SE height passes. B escorts and wing seals intensify lavender-white in skill, both NE views remain back-facing.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/SE/attack/attempt1.png",
+        "sha256": "4cd2f92c0e05382cb403c5d8047ed54ec37e1449a473cd6b46fd100f916a2f2a",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/NE/attack/attempt1.png",
+        "sha256": "e2e1395a287ae8afd4aadca3fe6ca2b613311b4dd9d285a9c5e82ca85f43b6c3",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/SE/skill/attempt1.png",
+        "sha256": "4857922a8a92d0d752fa6a265a53f9558b973f70fbb096209fb9970b58546abb",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/NE/skill/attempt1.png",
+        "sha256": "491acef741f9a2c73aacfd83867395a9d295da33dd36172d0005a9f6b2e5a899",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/SE/attack/attempt2.png",
+        "sha256": "b85b406f5bd44a899b9f6257f778f2284912e64e16adee05f4333095ff719b1a",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/NE/attack/attempt1.png",
+        "sha256": "3e28a3475e3593b27ce61ddeea616e36b15a22e3c95d271b3839729cb88143c3",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/SE/skill/attempt1.png",
+        "sha256": "fd741554084b1bc8e3181e60378938af4481ed529f64dd0cfa5017e256d793f6",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/NE/skill/attempt1.png",
+        "sha256": "918dcff4d8f0639adce74060b1f210dcab16cfad9550acf379d6cc4a3cb9ca86",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/crumpled_map-combat-review-1.png",
+        "sha256": "87ad1d972176fbea1616d7a30a1c5ad1f0aca935462189c4092453c195c17595",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/crumpled_map-combat-review-2.png",
+        "sha256": "607a0ea7b0a795fa7580441a3740c7529a67db50364307200b1feb5c81cc9cca",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-10T23:04:35.542243+00:00"
+  },
+  {
+    "species": "crumpled_map",
+    "stage": "rest",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Four final contact sheets inspected. Scroll/crown/pointer and broad folded wings remain in walk/recoil/collapse. Paper collapses into folded mass without new human legs/head. Corrected B NE move is isolated. Portrait faces stay drawn on parchment torso; neutral/smile/tired differ. Small escort/print detail may occlude or vary, major paper forms and local light remain.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/SE/move/attempt1.png",
+        "sha256": "4de85e091abcaa16cc051621eb2c5f2919cba6f446be52d910da63d3aea20671",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/NE/move/attempt1.png",
+        "sha256": "a80bbf5afdd45c8d572f25dbbdb2e10b655353ad643e6774a8b80d6117562d4b",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/SE/hit/attempt1.png",
+        "sha256": "9fe6f680c44734624a2fae85013945e16e9e15f4fb5a81f44ad02e173004a8d8",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/NE/hit/attempt1.png",
+        "sha256": "4f50aee7ac2fc950d4703ae4f0ef90007acb22021a0656716324aeb7dad50214",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/SE/death/attempt1.png",
+        "sha256": "361ccc498aa569cbd157d9528ab021c43e0f6f62e5bc8037414865de6a3daf1b",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/NE/death/attempt1.png",
+        "sha256": "1402817c258033854d131aec7ad39e2f9b98a41ae6bf43a779558810c4534112",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/portrait_base/attempt1.png",
+        "sha256": "eada9dadc29c0136a94db2f034c741ead5ef8222b048705737ae5fe172ecfaeb",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/portrait_victory/attempt1.png",
+        "sha256": "0cb952992c934c6811520eca4053cbaaf812a1a5004c049b9c56f0b3b8061a88",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/portrait_wounded/attempt1.png",
+        "sha256": "6d97d25677cb852c17e503e8bd84e49cdf7ea928542f6580aa07c696c3042bfa",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/SE/move/attempt1.png",
+        "sha256": "70f01e6e25cc86166a5c4fe17f8f1243829ece91f7911fff97f1d3d29e0fa78b",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/NE/move/attempt2.png",
+        "sha256": "cfd0c1ae355eaf5ff591bb7237d6041972fe3580b7271d180294977d3464d7f1",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/SE/hit/attempt1.png",
+        "sha256": "3789aef6de1d6d6357c17be65614b0399a38af182716c64e585a09105f6cbcbd",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/NE/hit/attempt1.png",
+        "sha256": "6dca26c651b762899e52399e0613562b27d3ddfb161735e1a1f0c09626743390",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/SE/death/attempt1.png",
+        "sha256": "a203b2650e25ab164bd57dfec5f155d08d9f7a7f74d782fa94d75052e7c5ee44",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/NE/death/attempt1.png",
+        "sha256": "34b00c775476f7dd3d9ef14a98b72469fcea0cddbcda3c49d51fe4711db4c369",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/portrait_base/attempt1.png",
+        "sha256": "24ab9d1fb9ad47134f1e135333187fd97d298e4f3c67c74fe68e5a5edbd3f75e",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/portrait_victory/attempt1.png",
+        "sha256": "c08e9c743588fabc80ba7080e0708e8456f0f5be8b0f2e36b34a9bd56183d8f9",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/portrait_wounded/attempt1.png",
+        "sha256": "33ac9938484298150daf0118fb8ffe1ea92fd3453aeee780e0a3b53de3effbbd",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/crumpled_map-rest-review-1.png",
+        "sha256": "316904ada6f706000c6b839c5001c30282a5d9ba2508e77ab4d25163592ca0b3",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/crumpled_map-rest-review-2.png",
+        "sha256": "dda14b70519c4b54d3e5a40da22a1e8bffa16c0d2d14ccb23725730aabe7d765",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/crumpled_map-rest-review-3.png",
+        "sha256": "8af987360df56472daae1f8d146cfc02ab6f3d4e29217bc1dd425c2935bf3a69",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/crumpled_map-rest-review-4.png",
+        "sha256": "57911c5b4d9f05e0f03754f8be4af7564521532d179bc3b72eef19bcfa4415b6",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-10T23:15:55.211900+00:00"
+  },
+  {
+    "species": "river_frog",
+    "stage": "bible",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Selected A1/B2 bibles inspected. A leaf royal cape/lotus crown/scepter and B broad umbrella/blue robe/cloud/microphone/two tadpoles retain tier2 grandeur. B2 removes whole-body white sticker glow; local cloud/drop/music light remains. Three views include true rear gear/cape.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/bible/attempt1.png",
+        "sha256": "8086afe9af80f7c52ce1f80f86d8ef21b86424fed01d891042c336731a08498f",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/bible/attempt2.png",
+        "sha256": "c884367b13a58dafa71c50d7c8c8a9f41e640167eddcbb094502b9d15ddec401",
+        "attempt": 2
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/river_frog-bible-review-1.png",
+        "sha256": "9290866f89b53e244fcb539f7803e0465372220bae441792efd2c11185f4170b",
+        "size": [
+          960,
+          840
+        ]
+      }
+    ],
+    "utc": "2026-11-10T23:19:39.545939+00:00"
+  },
+  {
+    "species": "river_frog",
+    "stage": "idle",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Four selected idle strips inspected. Crowned layered green leaf royal silhouette differs from broad umbrella/blue robe/cloud singer. Frog face and squat feet retained, NE shows backs, two small choir companions stay close with normal occlusion. Corrected singer SE isolated; no broad sticker aura.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/SE/idle/attempt1.png",
+        "sha256": "cdbbe8fcdcc2ed563eb13098d4b6ffea2eb38a842f4a90bf1272f53a936c8fa9",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/NE/idle/attempt1.png",
+        "sha256": "6ccd81b269f17124f480358415ce1fc2cc69f16266c12b5acd6702acb219c547",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/SE/idle/attempt2.png",
+        "sha256": "797954749631333920c657f203e86f52fe02b330f3133f6a0187f7cf4a734811",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/NE/idle/attempt1.png",
+        "sha256": "e3201408fdbe0cdfe11004d278099507fbc40f230f04f118841fb0e2d7d8e66c",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/river_frog-idle-review-1.png",
+        "sha256": "074056b42ee3e021160b7c72d1e1a077a4a0fa7e653575f2e212b93256f1f4e0",
+        "size": [
+          960,
+          720
+        ]
+      }
+    ],
+    "utc": "2026-11-10T23:23:57.622179+00:00"
+  },
+  {
+    "species": "river_frog",
+    "stage": "combat",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Seven original selected combat rows plus corrected king NE attack2 inspected. King staff remains screen-left as NE idle; F3 short bump visible. Pink lotus/crown cores and singer blue drop/microphone cores strengthen at F3/F4 while costumes/large leaf forms remain. Singer NE skill opaque candidate rejected; native-alpha retry accepted.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/SE/attack/attempt1.png",
+        "sha256": "e6dbd53a8b9da0602e1fc0734d756064ff68ba23c768e0b854fa318c3c702e2b",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/NE/attack/attempt2.png",
+        "sha256": "928ae4b0c4839ae99a0ee39e3aa5513383cd06aab70a32465228bafdb755ec54",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/SE/skill/attempt1.png",
+        "sha256": "5880737341444cd7b532ce42fc09f51bae3e755e5973f825171662572f4301cc",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/NE/skill/attempt1.png",
+        "sha256": "fbdb9c3b8b7d5b8578bdaade1af1b088e519c2e42ec6968c4e59b5a6cab5d44e",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/SE/attack/attempt1.png",
+        "sha256": "574c44f4a831fdb4d583ecac4f48495a9f24ee2fdf1f8a45c3561060b3834191",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/NE/attack/attempt1.png",
+        "sha256": "724e7698f8cbd8f842f961ae4be2b04537df5417862ac566288c8e28fe8c9ffa",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/SE/skill/attempt1.png",
+        "sha256": "971977de04294da4597096a1e36e5af1a84ef618b09b477fe8be6b238c45b069",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/NE/skill/attempt2.png",
+        "sha256": "aebd7b76137eb4056631afa4297c7eab86ff1b811ea3338c395253046eb81f1f",
+        "attempt": 2
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/river_frog-combat-review-1.png",
+        "sha256": "5c81e7ee46e7152d18c80ce68e61e901db6c979f7e21f50fdc1f8f2956dc4540",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/river_frog-combat-review-2.png",
+        "sha256": "b25111e4707479c74e3e4f6fe3953e7213e011327b3bb1a71f1cc77a5b15f90b",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-10T23:31:17.946217+00:00"
+  },
+  {
+    "species": "river_frog",
+    "stage": "rest",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Four original final sheets plus corrected king NE hit2 and singer SE hit2 inspected. King held staff now matches idle screen-left in rear actions. Singer hit has clean natural edges, no whole-unit white aura. Walk/recoil/collapse retain crown/leaf/umbrella/cloud/tadpole masses with normal occlusion. Portraits keep frog face and major gear, neutral/joy/tired states differ.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/SE/move/attempt2.png",
+        "sha256": "bb20e8e3d7a5e036a09fbc4f5335fae92f427ca8cf994cf87cdc55cb72b034c8",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/NE/move/attempt1.png",
+        "sha256": "884ac15f89f3c0848e01494d3a0676ca19f65e2f7692fee0f4b48b13fc11227e",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/SE/hit/attempt1.png",
+        "sha256": "e99d82f453cebce39a0ea727c368130e71036f5d56e2bda9dd59fa503a8e84eb",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/NE/hit/attempt2.png",
+        "sha256": "450c150438e38f6d04ccc1e4c457afc00657a91f1de3d6fb577674b049e39697",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/SE/death/attempt1.png",
+        "sha256": "31ca12290508b3c16b2cee546c1468c886babb4952f929082f1314f7bb13ab0b",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/NE/death/attempt1.png",
+        "sha256": "587bd5b98c0ad19b338261fd94e3055d9541a92f1fd7d078c96028b8548eae9b",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/portrait_base/attempt1.png",
+        "sha256": "823c535f788aaceb40abf5638b0f3eb7a6e20bf5ef8c3b3e61dae6485aa5081d",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/portrait_victory/attempt1.png",
+        "sha256": "28f186a11075aa845fe4151199d211c69a6f0e3dc517bf89e35d2be6fae9ea78",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/portrait_wounded/attempt1.png",
+        "sha256": "6366149f8833882e38c93c8628ca1cd4fae51e6abefa235a8a8f0a713a41e1a2",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/SE/move/attempt1.png",
+        "sha256": "b9767fbccaf59e9a7e403833dc75f50bb8643daa978434795ecf268db789d98d",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/NE/move/attempt1.png",
+        "sha256": "2e67f13beb6680ee8b580ad05a275f8806f0431ffc8177f700d7f5a02ae6764b",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/SE/hit/attempt2.png",
+        "sha256": "d08ead84732d03887d2e3ac5bcce25ef8e28857fbb8ca24e0b06d114eb3f3b54",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/NE/hit/attempt1.png",
+        "sha256": "7583ebeea87718a64c09cdf8309a71d00e827fd7c78bce2de421e202eab7c3fb",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/SE/death/attempt1.png",
+        "sha256": "3900a62f6eb1537fd51fbf2a86637c70166c35173153114ffe4d423e925323b6",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/NE/death/attempt2.png",
+        "sha256": "be3c6f6ed9a8279919bbec161f93c1fd83bafbc8da3cc3e5ef2235a2c49388ce",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/portrait_base/attempt1.png",
+        "sha256": "a7941248a9c482c6c920d3c816124c18e0e1a95e73454f40e6559fd400124749",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/portrait_victory/attempt1.png",
+        "sha256": "ed808fe53fda586e8c4676b3c010d9719b8f02c8ea7a86bf1918efb62194b2e9",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/portrait_wounded/attempt1.png",
+        "sha256": "2ef38bf62c8dd086d40616f1d3ca64f46302d2527577bc4ec7a257956b018603",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/river_frog-rest-review-1.png",
+        "sha256": "c6082b1bacc81f1b9d1ca19399343f13a6b5bb1dbb0f487024335c97f9f8019e",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/river_frog-rest-review-2.png",
+        "sha256": "90fff86474266af950476bd2dc63cb6aeb21e0debe1737f5a6d7c9349547bc8a",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/river_frog-rest-review-3.png",
+        "sha256": "9817a2737dacaecb444d84cfe7a2604c3cfcad30e2c3294931fbbeda2a0ad57d",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/river_frog-rest-review-4.png",
+        "sha256": "a4da06c5bac174d8ed45a105ebabacfa1361893d2b5a30528300dd6e2e11aa70",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-10T23:48:21.904150+00:00"
+  },
+  {
+    "species": "glue_snail",
+    "stage": "bible",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Two bibles inspected, native alpha sampled. A tall gray-stone fortress/bronze spiral/teal crystals differs from B wide opal jewel spiral/antenna lamps/short rainbow ribbon. Lavender body, drooping eyestalks and gentle face retained; true rear shell/cape views. Large promoted masses match concept; small flowers/brick details simplified.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/bible/attempt1.png",
+        "sha256": "989a4e3bc7342a6127d8cc36cc07e287d9e1115dad9901318d28e5574a70cc74",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/bible/attempt1.png",
+        "sha256": "1eec93a48836e8d097bda1fdc8bfadab74aeb5e33fa4f21c95d4cd2744a751b4",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/glue_snail-bible-review-1.png",
+        "sha256": "beb64af211fd1c4fa90c46e96b189ebdf494e0d4dbfedb1f3417e6b6fd88420b",
+        "size": [
+          960,
+          840
+        ]
+      }
+    ],
+    "utc": "2026-11-10T23:52:24.175318+00:00"
+  },
+  {
+    "species": "glue_snail",
+    "stage": "idle",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Four selected idle strips inspected. A2 SE and B2 NE remove white perimeter aura. Tall fortress/bronze shell and wide opal spiral/close rainbow ribbon remain distinct, with sleepy lavender face and true rear shell views. Crown/towers/crest/lamps stay stable; native isolated frames, localized crystal light only.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/SE/idle/attempt2.png",
+        "sha256": "599b452fa85bd2d579cd26b0224801f6fb820667aafd33e306da705462d3a8d8",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/NE/idle/attempt1.png",
+        "sha256": "10c6f84978c236968b1bbf4e84a3abf673c33a15675b2b745f2a074ab1f6d6dd",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/SE/idle/attempt1.png",
+        "sha256": "1d011df0344cbdb32999c0c859bbe60466bdb4deb10b7260910a0a4366aeab45",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/NE/idle/attempt2.png",
+        "sha256": "a46614f94abaf15a0cb04a8d20b3ac9eefc6fd4523fdd0954d8c7142e59121fc",
+        "attempt": 2
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/glue_snail-idle-review-1.png",
+        "sha256": "84d038846d030a6ab36278b428c945e8793e30d2585be8fa3c4311f9c9f950f8",
+        "size": [
+          960,
+          720
+        ]
+      }
+    ],
+    "utc": "2026-11-10T23:58:16.138859+00:00"
+  },
+  {
+    "species": "glue_snail",
+    "stage": "combat",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Eight selected strips inspected. Short head/body push reads at F3 without collapsing castle/jewel shell. A teal crystal and B opal/lamp cores intensify at F3/F4, costumes remain colored. Held staff positions match each idle view; rear views remain backs. Large towers/spiral/crest/ribbon are retained, no broad white perimeter aura.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/SE/attack/attempt1.png",
+        "sha256": "068998c47f7bd66330f1e70df8e578cc76e167bb09e63d3d097f4888fd7c001d",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/NE/attack/attempt1.png",
+        "sha256": "afe0546f2a4ec9cff63ad6a4fc93023c10b7c3c0a1734a3e8d3fd57dfcc3d75a",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/SE/skill/attempt1.png",
+        "sha256": "a1479e8edbed95994e0976aecd84abb857244dda44ea99aedaa0584f2776c2a0",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/NE/skill/attempt1.png",
+        "sha256": "1e524984df528da303860f5d7fddd97f3fd494e3fbb79f2c1df899ce521be79e",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/SE/attack/attempt1.png",
+        "sha256": "235a26fd46f488aa413155356199d4a134189e7dcd572d37348ca8aef186c6c8",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/NE/attack/attempt1.png",
+        "sha256": "fcb8ce2400293243a7ca256160673b5337badf1d8386f10d40a3ecb0f72ba732",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/SE/skill/attempt1.png",
+        "sha256": "d6d22ddcb388204efa5ed7bf812581fc93f6cccd086fbb19ef7d2b7ed22ee578",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/NE/skill/attempt1.png",
+        "sha256": "5074be6d33ca61ca0300e3ea2f5178b913cf4a2ec7957f460ace1e1281b485a9",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/glue_snail-combat-review-1.png",
+        "sha256": "70ebec1131ac51be8842b121a6a8b8b17dfe5d6cb58b82bfb143be219952c537",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/glue_snail-combat-review-2.png",
+        "sha256": "2b833e60d467cea14d1b327376cc578870c8d9cabbd0ba2d496506c3576a0d5d",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T00:03:47.773032+00:00"
+  },
+  {
+    "species": "glue_snail",
+    "stage": "rest",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Four original contact sheets plus corrected castle NE death2, jewel SE hit2 and NE death2 inspected. Full fortress/spiral/crest/lamps remain during gliding/recoil/slump. Castle staff starts on same screen-left as NE idle, no row mirror. Corrected jewel rows remove whole-unit haze. Portraits retain sleepy lavender face/shell and neutral/joy/tired variation; blob body framing follows evolution atlas.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/SE/move/attempt1.png",
+        "sha256": "46d05bff0a39066dc16ed6689ddbef9b16375b527c9688523260dd8bdfdb7b16",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/NE/move/attempt1.png",
+        "sha256": "021c1d189cf05b41a32b69b74bc2759335eb3f5eeb4fcce899b54b3a92a8bf27",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/SE/hit/attempt1.png",
+        "sha256": "ece46629fae662072f4c51e1ac30765544b9d8dddefe395f8dd0a25ba1ecd5e5",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/NE/hit/attempt1.png",
+        "sha256": "bb2578af1b5e319def77066af92f1f9eeb52a04b19fafc3d7013c013fc76e741",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/SE/death/attempt1.png",
+        "sha256": "9cb2e87c26712801af06ae1ed96bb4f47b9fa6325204d3b19272e8afc80c62a8",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/NE/death/attempt2.png",
+        "sha256": "3986d56f0aa65eb2a9af9a4891504633884985adbce822227952294b6f0b4370",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/portrait_base/attempt1.png",
+        "sha256": "2e2c4562466b5bbce85bb76c3a99762695df4ac8868cec8228d66b3196fdfe26",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/portrait_victory/attempt1.png",
+        "sha256": "8523c078d90965bf462a274da73ff640d809d5f77b1bfb5ea88293d9733c9358",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/portrait_wounded/attempt1.png",
+        "sha256": "1382fba38b09e8601cffd69875eafaf655797f7aa7a5b399fb42a922aae7e0f4",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/SE/move/attempt1.png",
+        "sha256": "6f4c8a702c064341958f62bc5eb2eaf0aefcde3edf551bac1660c296877cfd72",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/NE/move/attempt1.png",
+        "sha256": "bb00cea8827daaca6fddd466c21acc7464ceeb868679f7a00dfb63023f21eede",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/SE/hit/attempt2.png",
+        "sha256": "988ed48b2ccccf78cacf6749dd3e921ce04efd9c4c2ad9fe009b0ed34e9c70ec",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/NE/hit/attempt1.png",
+        "sha256": "f3c7c2c54f50dce7c7334d430660455581be9a07d7ccaa624052c37290a9e606",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/SE/death/attempt1.png",
+        "sha256": "0b2be52d240164d95728fabccf0c728da4d7af279442cf9b6d30e9656c38ca80",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/NE/death/attempt2.png",
+        "sha256": "feabbd5fed85d41ca422ee6cdac41cdac4e74ce232986d615ce312bddd7ddc7c",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/portrait_base/attempt1.png",
+        "sha256": "a38a99146b585977839da9f75e582aee7ffdbb9ec64d84613a0ce71f63e7936b",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/portrait_victory/attempt1.png",
+        "sha256": "7a1683d0a143221e70b5452853b535876641c6fbf2efca522a6e5262179f40bb",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/portrait_wounded/attempt1.png",
+        "sha256": "c9b630b2554fbdc77af028647cb803984723ec1d028ba351e88ec8a7314a0879",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/glue_snail-rest-review-1.png",
+        "sha256": "289bc1eb069debe5c8b4d2efab673fea4b24601429f14ef24295c7130a6d0c71",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/glue_snail-rest-review-2.png",
+        "sha256": "51d909e4fc253d2801632633d594fb1ee498b71db9e2fdd4d60c81f5dd1ef7de",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/glue_snail-rest-review-3.png",
+        "sha256": "3dfe8c5a880dd27a3be6ca4f14ac4572726f49ddbc0968be8237e4fd8c318b30",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/glue_snail-rest-review-4.png",
+        "sha256": "c09a8514317e882fc49253f284f49beb711fcf333ec4c9aaeaf77e5b5a90fa18",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T00:19:58.208292+00:00"
+  },
+  {
+    "species": "under_bed_shadow",
+    "stage": "bible",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "A broad four-wing-arm star blanket/pillow scepter versus B sleek silver-trim armor/navy scarf/two moon daggers preserved. Purple shadow face/eye motif remains cute, no horror. Three views include rear hood/cape and dagger backs; crescent is a compact local aura, no whole-body sticker edge.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/bible/attempt1.png",
+        "sha256": "a69bf086c98651d5327e1a14bd8a4a5b982cad6a308013811beef121aec50f60",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/bible/attempt1.png",
+        "sha256": "4085b49132efd6d82d10939757e506ddccf5eac9375c8aa5d9be8037d847abe7",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/under_bed_shadow-bible-review-1.png",
+        "sha256": "e918a616fd7765d60aacc397020c36a07243ce0ab816f16b348b9b5642b92409",
+        "size": [
+          960,
+          840
+        ]
+      }
+    ],
+    "utc": "2026-11-11T00:23:16.461029+00:00"
+  },
+  {
+    "species": "under_bed_shadow",
+    "stage": "idle",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Four selected strips inspected. A four broad shadow-wing arms and pillow remain, B2 NE/B3 SE retain silver armor/scarf/two dagger tips with clean natural edges. Compact crescent glow only above back, no full-body white aura; rear views show rear hood/cape, no second front face. Large silhouettes stable and distinct.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/SE/idle/attempt1.png",
+        "sha256": "f60579439d813f7ec56fa7988ff0e3b4b51a90838a983af86c8a605821566653",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/NE/idle/attempt1.png",
+        "sha256": "b17c18c81b4c93457a6d320604408cb04d01ad94c114eed4479b453332996b5a",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/SE/idle/attempt3.png",
+        "sha256": "c141bc3c84fbbe03b07b5416c083a89759cc5082c1e4feb5f11e6bca5b4879ac",
+        "attempt": 3
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/NE/idle/attempt2.png",
+        "sha256": "b04e0c8dbe39b8e7f451a08672b5ae76c2c7a1667db0d956a99f9b498e574821",
+        "attempt": 2
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/under_bed_shadow-idle-review-1.png",
+        "sha256": "ee0c07317c12b1ba02b802f00767cb71e8d9f022e6a3c24a3284999ab3135904",
+        "size": [
+          960,
+          720
+        ]
+      }
+    ],
+    "utc": "2026-11-11T00:31:30.918451+00:00"
+  },
+  {
+    "species": "under_bed_shadow",
+    "stage": "combat",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Reviewed both SE/NE combat contact pages: four rounded wing arms and pillow staff remain on captain; assassin keeps both crescent daggers, hood and scarf. F3 attack has visible contact pose, F3/F4 skill brightens existing nearby emitters without global body color wash. NE remains rear facing and endpoint tool sides agree with idle.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/SE/attack/attempt1.png",
+        "sha256": "9d8c308c90d38eabe8230b92c595528e77eda1af10dce0f8ce7cd27aa81736c4",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/NE/attack/attempt1.png",
+        "sha256": "5ab878091d6e6739ac91a8e0e91ad92228e4146c9a3866aee821b3d331309a19",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/SE/skill/attempt1.png",
+        "sha256": "1b8eed9bcc66d7e110160b5fcbe5910b247d669da7e7eb8d1aaf9da24253919d",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/NE/skill/attempt1.png",
+        "sha256": "bd60049b72e91a23feff3c8386a88b596eeb68ba2948ede79cca48a664825c12",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/SE/attack/attempt1.png",
+        "sha256": "8202fe662c506f569d7085d8737b00c8897467e3665a86df77ff95ad17ab720b",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/NE/attack/attempt1.png",
+        "sha256": "3c7ff052b189fe094efb5c93b6ba0550a4a9f8f7c2ef2b57faeee0a31b4bdddd",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/SE/skill/attempt1.png",
+        "sha256": "2665635499520fc1a954aad73bc6a17303f5ff39b7d4e0a45c4dfc76ceb2edbc",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/NE/skill/attempt1.png",
+        "sha256": "bf06fb95a58bdffc6a66bb55a7e91fc3e2f3fe3c3887c5007c8376848c9d5211",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/under_bed_shadow-combat-review-1.png",
+        "sha256": "15688315b1c967822e2099f0b6cebda8fa81a0a840fa8e87b9fede40eb2c61b0",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/under_bed_shadow-combat-review-2.png",
+        "sha256": "02bdf274ec57e6db673d1a3c9d6148d652e0ae7e45c2c34562e41ca729f1ced8",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T00:40:03.377585+00:00"
+  },
+  {
+    "species": "under_bed_shadow",
+    "stage": "rest",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Reviewed all four contact pages and updated NE assassin page after targeted halo retries. Both forms keep large hood/cloak silhouettes, captain four rounded wing arms and staff, assassin paired daggers and crescent; nonemissive body edges now clear. NE rear orientation preserved, short steps and gentle recoil/collapse readable, portraits distinguish neutral, happy crescent eyes and tired brows without horror.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/SE/move/attempt1.png",
+        "sha256": "c596bf2eea36b188709c52da09f88dfc59b6a909e3b9e16696703801e9ab1150",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/NE/move/attempt1.png",
+        "sha256": "a93a137a73b61dd7dee27abd47f3d03ccf7439151836e9b7c7a496030c0a90fd",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/SE/hit/attempt1.png",
+        "sha256": "56176aaf7315cee72d2c5c207e25ff038f0b3ccd986a13e4f06db969226ed979",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/NE/hit/attempt1.png",
+        "sha256": "5a191f0f622c3b6b0aaef163c477af03cf8483b5577d6bfdd2f7332deafe8384",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/SE/death/attempt1.png",
+        "sha256": "21998ead06dc385cae23d1e3de2c844e0a317b04ea8e2d5423c4f4602d9adbca",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/NE/death/attempt1.png",
+        "sha256": "cca2e029906807ca176f74c99b6c045da9d4428b120edc95ce94f28416b663ec",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/portrait_base/attempt1.png",
+        "sha256": "32dafaf1fe6a49e7876ec8747a3bbd3d85e9a7fff50ae4133e7089035e0211ab",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/portrait_victory/attempt1.png",
+        "sha256": "2c4def993d7dd71cd39616523b9e20656aa284d8c0cb03bd64daaa574fbd4af9",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/portrait_wounded/attempt1.png",
+        "sha256": "b54035cb781e10c3ad6382a8799848c2b193935e6084c3a5537f20f24e8d6fd0",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/SE/move/attempt1.png",
+        "sha256": "857d5d63a9844c8b49dff8e91f12e063b29de0a7a08e01aaad997bcb003055a9",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/NE/move/attempt2.png",
+        "sha256": "6bbf3c06f7308afe10691857018d6dbec672cdf540ed82910dce832e23959485",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/SE/hit/attempt1.png",
+        "sha256": "7547597b137da50eec245dbb570c6c3390cb061760f365f717db5f3de853ee3d",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/NE/hit/attempt2.png",
+        "sha256": "994412b16dc8d5ae272b86e847fa333ade2bae16d012a9c92d4fbe03dbdea9ce",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/SE/death/attempt1.png",
+        "sha256": "30ffbeccffe9ce6d2231966ac4626dcf380d25a46c5d31684a34482794e196c0",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/NE/death/attempt2.png",
+        "sha256": "fad6f623577a860cd68bd93711d232a2b0de6a3c106c7e9561e24f63fb702c0f",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/portrait_base/attempt1.png",
+        "sha256": "8c47c18c76859bab3fbe5c043c4785b842732fa77ec9f17c8fe17204401e523c",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/portrait_victory/attempt1.png",
+        "sha256": "262ec97bd14103a3c266089bce80e894a4cffe0a3a795e2be646b3536e35e258",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/portrait_wounded/attempt1.png",
+        "sha256": "51bb3102505fe5327563ee91c557dd5f23b16d7f08a816c3766755218261404b",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/under_bed_shadow-rest-review-1.png",
+        "sha256": "59dd6ab30d8063e6b4374573714d7b32cbd1de52e173b2b6fe91e1bb3108c9aa",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/under_bed_shadow-rest-review-2.png",
+        "sha256": "b5dd75a3c8d9de435c6cf6272aea0de45a641497b7b47d9d8121c795d2f8a4f0",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/under_bed_shadow-rest-review-3.png",
+        "sha256": "6cd3a0cf6c6b3e49d361181c60d0ea6b02191713abc880242a7b17df25a3bcb8",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/under_bed_shadow-rest-review-4.png",
+        "sha256": "6334bb91ac760efef2d478bcdd682047a66e6065220c7219ac698e4905b58e85",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T00:52:46.969585+00:00"
+  },
+  {
+    "species": "candle_wisp",
+    "stage": "bible",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed bible front/SE/NE and approved concept cells. A retains broad four-arm chandelier crown, central flame, wax curls and short arch chain. B retains lantern helmet, large lantern spear, thick wax cloak and localized blue-violet flame lobes. Warm apricot brass versus cool iron is clear; NE is true rear and wax face remains friendly, bold tier-two masses retained.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/bible/attempt1.png",
+        "sha256": "1d24458e757da5ccd15fd363e1643ee5be3aab30c91ca02fa6c1e143eb8feb7d",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/bible/attempt1.png",
+        "sha256": "10ad9cada760a077a5e938b81a8f41ac9056bfaea1b896f049c0068105a11830",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/candle_wisp-bible-review-1.png",
+        "sha256": "0e5a0462951aead5d89ac37a8709f65c89ba1274cc021ff392c7baaca38ecb8d",
+        "size": [
+          960,
+          840
+        ]
+      }
+    ],
+    "utc": "2026-11-11T00:54:56.728872+00:00"
+  },
+  {
+    "species": "candle_wisp",
+    "stage": "idle",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Reviewed final four idle rows against bible and concept. Both large chandelier and lantern/wax-cape masses retained. NE staffs correctly SCREEN-LEFT matching bible; SE staffs SCREEN-RIGHT. Final NE soulflame has clean nonemissive wax edges after halo retry. Flame motion localized, blinking readable, no equipment loss or frame-scale jumps.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/SE/idle/attempt1.png",
+        "sha256": "320742cd6ffe58030da70215364b0975301d8a2b57d36ac0a511029f40a0f85c",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/NE/idle/attempt3.png",
+        "sha256": "44f7a147cc2f5aea7d18ec3fd8b80c649617879d39d41bc99e46ae005e0c245d",
+        "attempt": 3
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/SE/idle/attempt1.png",
+        "sha256": "cd2e088835eefc94954f7a4ff10147a4a3ceef6450be14972e5b66f63c5ffec7",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/NE/idle/attempt3.png",
+        "sha256": "e38045875bffbeb669086e1c0d03f91d0172e75e92a557c3dbb3499f62691661",
+        "attempt": 3
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/candle_wisp-idle-review-1.png",
+        "sha256": "c8dbcfa95d3175dc4d0de3b5fd72d34a5362115256effa5020bccb29102be3d5",
+        "size": [
+          960,
+          720
+        ]
+      }
+    ],
+    "utc": "2026-11-11T01:00:17.300509+00:00"
+  },
+  {
+    "species": "candle_wisp",
+    "stage": "combat",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed both final combat pages. A retains four-arm crown and chain arch with local F3/F4 candle flare; B keeps lantern helmet, spear and thick wax cloak. NE spear endpoints now SCREEN-LEFT matching idle/bible; brief thrust crosses chest without swapping hands and recovers correctly. True rear view, brighter existing flames only, no global body-color wash or connected frames.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/SE/attack/attempt1.png",
+        "sha256": "a6f6582093bd7a38d72c5c2c22ebb6c5b7f14a5ce90b18b2fe8e2819c48e8fe5",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/NE/attack/attempt2.png",
+        "sha256": "09ac86ea858bfd6de10e91640dae72f50746ab6bfa85640335345e3e32e1fc99",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/SE/skill/attempt2.png",
+        "sha256": "d5c18356f03ff06d9a3177dfce8c266427409b7d90d24bf1dea43aca5534a374",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/NE/skill/attempt1.png",
+        "sha256": "fe6d112c35cb655583c475e15f396d540ef736a653a9ede058978ee770a21605",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/SE/attack/attempt1.png",
+        "sha256": "7c0024e94de4db9353c3d0f804f84b7f7a7925505fc205b62189add98c4bc10b",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/NE/attack/attempt2.png",
+        "sha256": "567e2bb506dbc4dc021add6a28de966ccff871e81e326eb0567567a585f4621c",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/SE/skill/attempt1.png",
+        "sha256": "903dac29e94496019bc4483a69bb7f1b1f77c6c0f71fb88a4cc3343e41920e20",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/NE/skill/attempt2.png",
+        "sha256": "b337dd52aa061fbacc59ff4e3e10c0cf2bacb5821e18ef04b5ac774574f8ba6b",
+        "attempt": 2
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/candle_wisp-combat-review-1.png",
+        "sha256": "1919e7b27f940649bd1ba95e410fb11983e3b46bd64dc35ee8bdb1308e3a5063",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/candle_wisp-combat-review-2.png",
+        "sha256": "4b008e756b509f40a6e3cec1c4547c93b7e670bfed4ab16d9b4f53ca662d8c7b",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T01:07:54.763554+00:00"
+  },
+  {
+    "species": "candle_wisp",
+    "stage": "rest",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Reviewed all final rest contact pages. A broad chandelier arms and chain, B lantern helmet/lance and thick wax cape remain through motion and gentle collapse. All NE staffs SCREEN-LEFT matching bible/idle. Replaced NE-hit white full-body halos with clean nonemissive edges. Wounded portraits now visibly drooping half-closed eyes and closed sad mouth versus neutral/victory, signature localized flames retained; no horror.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/SE/move/attempt1.png",
+        "sha256": "c7b313f65df8dbaf4973da8b28a8d9c58f13082c8120039adba8533a165836b3",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/NE/move/attempt1.png",
+        "sha256": "dbc90c8f3d244bfad49b260d73e3db6c55e061da4ba04a8521eb567688802d06",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/SE/hit/attempt1.png",
+        "sha256": "4d073ab5c93ad51382d5f9e6d8672d9332bc3b9a70e7fb8fc738ae45de6efd90",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/NE/hit/attempt2.png",
+        "sha256": "89f4fe8a724395cb5807c14101a26977451614d37b7c9573bb937ce89daaac31",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/SE/death/attempt1.png",
+        "sha256": "54d3ac99c49a2fe81ca72d688138df9e5a8f701410e70ec9776d12d1591ac78d",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/NE/death/attempt1.png",
+        "sha256": "20d698ba89757b23da29eb67c1b3efe4b9a7cbc431d405cdd6d554cbe5b281e2",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/portrait_base/attempt1.png",
+        "sha256": "0afbd23e572ee8d6c2767ff457e1a41384732d38e53fbcd03a4dc3fac6574be7",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/portrait_victory/attempt1.png",
+        "sha256": "22f2ace4845d909b9747d6063c8fac1c32eb91046fc017c0de6334988283a36d",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/portrait_wounded/attempt2.png",
+        "sha256": "0b0f370685014dcb8565a58685da91816a82193229a07a079083bba7f0885969",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/SE/move/attempt1.png",
+        "sha256": "c02617e62eb21ee1cf8c0f662208247b9066d3661d576fc3453998d75000981b",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/NE/move/attempt1.png",
+        "sha256": "37ea3517d5462adc7923426c85ae9fad03cab0adb8b21ab017cc2dd38bdc8995",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/SE/hit/attempt1.png",
+        "sha256": "0d628f979c1a2ce8fcf65530a78bbc44e3e6b042612381b2daac84297cc3ef15",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/NE/hit/attempt2.png",
+        "sha256": "8a43742de3dc4b39f27c0afcdf570ceb314807cbc7cd7b06e3ae24b1b072a6ab",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/SE/death/attempt1.png",
+        "sha256": "62cda84f1369bbeab3b1f485abe4625eb52afeb22cef3fea47c45820a2593050",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/NE/death/attempt1.png",
+        "sha256": "9b5f7fe5648c85e355d9309214dd6d823a5fc8b7d876d40279a6dfe0a8eea2de",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/portrait_base/attempt1.png",
+        "sha256": "c4734afd04d75538f088e525be22903214db26c0b20c77876926f0f6378f0739",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/portrait_victory/attempt1.png",
+        "sha256": "f5783a27acbdbd0192ae68efc1cba67161400d775d9ac0b6af792c67daf6d13e",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/portrait_wounded/attempt2.png",
+        "sha256": "eac480e783e7011d1fc2d762c17b84349544614d87adcfff65ada6b883d27b6e",
+        "attempt": 2
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/candle_wisp-rest-review-1.png",
+        "sha256": "879a539ebd35df6898f39ae9698dde562674cfd87d81560551a5b0f889303072",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/candle_wisp-rest-review-2.png",
+        "sha256": "96eb464bba19c583a8fafb43a9d03a64020d9eb2a72abcc92e30616205762629",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/candle_wisp-rest-review-3.png",
+        "sha256": "b0b6d84234932c6bad2a0c04239b6a3442846ebcd63000b629949f4324afd207",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/candle_wisp-rest-review-4.png",
+        "sha256": "8cd408199271567cadf43ecec0378179b9fe6aa5b7bedd7e9b8c337441827138",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T01:22:00.027991+00:00"
+  },
+  {
+    "species": "curse_doll",
+    "stage": "bible",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed both approved concepts and final FRONT/SE/NE bible board. Seamstress preserves broad plum bonnet/dress, large needle, scissors and spool pack; guardian remains a much larger patchwork bear with front chest-pouch Nubi doll, heart tool/patch and teal shoulders. Guardian retry removes white body halo while retaining pink heart light. Both NE held tools SCREEN-LEFT, normal front-pouch occlusion at rear allowed.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_curse_seamstress/bible/attempt1.png",
+        "sha256": "1d01269de07ccfa51773454baef70214a709ced3ed857937b8255e3aad254683",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_plush_guardian/bible/attempt2.png",
+        "sha256": "faeef15298c3403a255a44f2731ddeff62a30dbca8a68f79d9e3133a1b2fbf25",
+        "attempt": 2
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/curse_doll-bible-review-1.png",
+        "sha256": "0b61c86848270e9a630f6f42d9806fc15e49d04bf413ef6caa6a15f9d74d64d5",
+        "size": [
+          960,
+          840
+        ]
+      }
+    ],
+    "utc": "2026-11-11T01:25:38.334110+00:00"
+  },
+  {
+    "species": "curse_doll",
+    "stage": "idle",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed four final idle rows against bible. Seamstress needle/scissors, broad bonnet/dress and spool remain; guardian visibly larger bear with front chest doll and glowing hearts. NE tools SCREEN-LEFT, back spools/cape and normal front-pouch occlusion maintained. Clean edges, no full-body white halo, no scale jumps or lost major equipment.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_curse_seamstress/SE/idle/attempt1.png",
+        "sha256": "25e83031db9d10af330eb990e3bfcbe1c161d5e2aba08e41e66d35e6c5bd7f16",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_curse_seamstress/NE/idle/attempt1.png",
+        "sha256": "3b86c61a98e373e2f3bc063fd944436ff83393004adb4e6642c91d7f9c97643f",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_plush_guardian/SE/idle/attempt1.png",
+        "sha256": "740e1b9f9a8236d9e4a2ec46f8b5e24b21fdd322ebb344dd26205a1f14341651",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_plush_guardian/NE/idle/attempt1.png",
+        "sha256": "1faff6381283c56638d79f753781072b5e3918ef4efcfd6453e7c12aca18ba00",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/curse_doll-idle-review-1.png",
+        "sha256": "2756e1c590d710a07a82769c4d1957a32d88816f09dc259dced9aa0fef6f168d",
+        "size": [
+          960,
+          720
+        ]
+      }
+    ],
+    "utc": "2026-11-11T01:28:01.995308+00:00"
+  },
+  {
+    "species": "curse_doll",
+    "stage": "combat",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Reviewed both combat pages. Seamstress short needle strike and guardian short mitten punch have clear F3 contact and recovery. All major needle/scissors/bonnet/spool and bear/chest-doll/heart-tool masses remain; front doll normally hidden in NE only. NE held gear SCREEN-LEFT endpoints, true rear. Thread/button or heart/seam emitters intensify locally F3/F4 without full-body haze or fabric recoloring.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_curse_seamstress/SE/attack/attempt1.png",
+        "sha256": "7f605cec364367cc40cb75f1ebac3a27a587062cd7864941ea2abb9e7a74e1a0",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_curse_seamstress/NE/attack/attempt1.png",
+        "sha256": "67ad62410c0bfa3493bcf03cfb3d84c7d8b792eeae9cbcdd8defccab903e2613",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_curse_seamstress/SE/skill/attempt1.png",
+        "sha256": "81e4c27700d3278166d4ce70ed760a544051d7df24f75a1eaa92349ff830a348",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_curse_seamstress/NE/skill/attempt1.png",
+        "sha256": "d0cabc1307eaaa44551ba646733e85c973334c927c22f4118be95f64cd80342b",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_plush_guardian/SE/attack/attempt1.png",
+        "sha256": "7b85eb3beccf3f46f279e7ca682770960c3bc803a3db42390e231d9b5860bf34",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_plush_guardian/NE/attack/attempt1.png",
+        "sha256": "2ca84673a2ae0419ff869a9c24e9a2163b09063584a506c833c084caee9d99f7",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_plush_guardian/SE/skill/attempt1.png",
+        "sha256": "97b0eb77f0ca407d9f6cfdc8922d976e336538f6f9bf5ad1ed809361300ad260",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_plush_guardian/NE/skill/attempt1.png",
+        "sha256": "35d62cc2dd7c5c8f9ca692ec731f795b6fd7f1f77f3a58b78f8903c2519278eb",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/curse_doll-combat-review-1.png",
+        "sha256": "8a4c193321382012c2a771b89ee048bc58605f51c9dfffc289581c80ab9c82aa",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/curse_doll-combat-review-2.png",
+        "sha256": "09090d6850ae491c68c1334434bd5c4fc790e96a27825d9af8c2034b9594dbc9",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T01:32:30.630121+00:00"
+  },
+  {
+    "species": "curse_doll",
+    "stage": "rest",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "0183h resume: verified final four contact pages after replacing only failed SE seamstress move. Bonnet/needle/scissors/spool and large bear/heart-tool/chest Nubi remain through walking, recoil and gentle collapse. Rear gear stays SCREEN-LEFT; chest doll normally occluded in NE only. No full-body white halo; localized heart light retained. Portraits have distinct neutral, joyful open mouth and tired half-closed lids/downturned mouth.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_curse_seamstress/SE/move/attempt2.png",
+        "sha256": "ea67e71270775350c2e63f3707e093309d28e3d42517895401314154fccc0f61",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_curse_seamstress/NE/move/attempt1.png",
+        "sha256": "ea53963c02c1ccafd982dd8da537054ce553de9a6598d54e50b3cb4ae5f6058a",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_curse_seamstress/SE/hit/attempt1.png",
+        "sha256": "6519a2840e70f1dbe9e76bf239e7eba053a9460dc515cde0b56e935f7881480c",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_curse_seamstress/NE/hit/attempt1.png",
+        "sha256": "bb635e40514d90dccdae6835be8e8996798a01cce3d2eb5f7fdeb18abad19a67",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_curse_seamstress/SE/death/attempt1.png",
+        "sha256": "7b7e112cda017f0d5320041260ec967b6e7429b1e680313fe66126a22eb6080c",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_curse_seamstress/NE/death/attempt1.png",
+        "sha256": "207ba7ed22c77fd693837281497ba83701af0fe3b0ceb52a6d6b832dd6f2fe7f",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_curse_seamstress/portrait_base/attempt1.png",
+        "sha256": "94bc5580bcec2dea6e0b7200e8a2bd1fa6ea947dd9fd16d8558989f8f3dff8dc",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_curse_seamstress/portrait_victory/attempt1.png",
+        "sha256": "c88e3b96120031c2be7f82b3a0b84d4d89f3b85f8ce6dfc3ecfed7aec2421a52",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_curse_seamstress/portrait_wounded/attempt1.png",
+        "sha256": "02468d3d18bf79cc9c1a7080ecc12439d5af57a7cb0b1dfcd2efba29f31d9771",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_plush_guardian/SE/move/attempt1.png",
+        "sha256": "c5f73011c5a1aab8e3701360cac2f671244570cce4ac8be731e6377bf886d372",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_plush_guardian/NE/move/attempt1.png",
+        "sha256": "5241be3a36f33954f6e7d87058614d089ae3348b98b24644b247d1da65e47b47",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_plush_guardian/SE/hit/attempt1.png",
+        "sha256": "eb00fe97fddd51b34eac5753bf970def99687059b573a98775584863e2ca5e4d",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_plush_guardian/NE/hit/attempt1.png",
+        "sha256": "2c2392d08ffc0d5048c7851befc01c8fe4e5300e6a281a1323ed89a23333c918",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_plush_guardian/SE/death/attempt1.png",
+        "sha256": "dc60d826448b589b0231384a9ab587925737d03c3758aca592f2b30a729ac1b0",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_plush_guardian/NE/death/attempt1.png",
+        "sha256": "ec5ab333b08c5d5fde7907327d5190ea7fe03f694706dc7290b58e44cd762249",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_plush_guardian/portrait_base/attempt1.png",
+        "sha256": "26683f1e023ea2dab232817a23ff259f6eca530110fc1fcf71a8dbee7564a7bc",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_plush_guardian/portrait_victory/attempt1.png",
+        "sha256": "bbd9083cbfb474c40b385b7da4703052da88e201573bad59a7bb5bfd6500ebc8",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_plush_guardian/portrait_wounded/attempt1.png",
+        "sha256": "bbe3a2513c4933c538b7b03d3cf69d1450c21ff59dc04b0fcc79a728e51df4b5",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/curse_doll-rest-review-1.png",
+        "sha256": "3201693c546adb386893bb0672bb29bb61208cb1c75a6f25c7a3516fa27426f0",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/curse_doll-rest-review-2.png",
+        "sha256": "4331d13f5103bbcc8c8ab6a4c335cec2f70500d9e27ec51684f61984936d27bd",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/curse_doll-rest-review-3.png",
+        "sha256": "d4c36c9a95075ecdf286bc13e7fb1a8781d554121bd2c60cc2c937d607d513a7",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/curse_doll-rest-review-4.png",
+        "sha256": "f004b62d51b50132315d31dd20f341b3aaa3ae9e1bb54ccf61ef9224d001d891",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T02:54:46.814714+00:00"
+  },
+  {
+    "species": "mole_digger",
+    "stage": "bible",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed approved concept cells and final three-view bible board. Foreman preserves massive drill arm, claw gauntlet, miner helmet/goggles and ore pack with steel/navy palette and yellow-green lamp. Railway keeps full-size iron cart, two wheels, pickaxe, folded rails and teal cargo with navy cape; retry removes global white halo. NE foreman drill SCREEN-RIGHT, railway pickaxe SCREEN-LEFT, true rear. Warm brown mole face retained.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/bible/attempt2.png",
+        "sha256": "f3d0cd6304ad544b6b42ad4a2fd35c7b9cdc1f04a3d0f8501a55e8fa0202da50",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/bible/attempt3.png",
+        "sha256": "0e5fc4ce947878cdbe000eb68c97b7649321930e81bff6bae02fcfb07e1b87e9",
+        "attempt": 3
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/mole_digger-bible-review-1.png",
+        "sha256": "7589d3d0d39b7df9f7ee43e0b227631b57a46dcd7649e4dd603bcd739fa8d652",
+        "size": [
+          960,
+          840
+        ]
+      }
+    ],
+    "utc": "2026-11-11T03:00:18.047465+00:00"
+  },
+  {
+    "species": "mole_digger",
+    "stage": "idle",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed all four idle rows. Foreman large steel drill, gauntlet, helmet lamp and navy cape/ore pack maintained. Railway broad iron two-wheel cart, pickaxe, rails and teal cargo remain; navy cloth retained with limited brass trim. NE foreman drill SCREEN-RIGHT and railway pickaxe SCREEN-LEFT agree with bible. True rear, clean edges, bold promoted silhouettes and stable top lines.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/SE/idle/attempt1.png",
+        "sha256": "8a1b4abeb92e18b493b557d2f1f9424df25d81aab7dc3218636655a091960f57",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/NE/idle/attempt1.png",
+        "sha256": "14c31bfed58adea6c49bc7ea2f04c877507051c1a29f941e2177291a131364a2",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/SE/idle/attempt1.png",
+        "sha256": "05b4008a333135dea976127ee2a78153b245e2fbc3ac42c8201018477da9108b",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/NE/idle/attempt1.png",
+        "sha256": "2d7302a1b1b1e7d13868828d9f41e452106e5b411d3e1fc82d4128bc6e1a7c0d",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/mole_digger-idle-review-1.png",
+        "sha256": "4f859e0d750a0ca2ee13d3d4ee6e41832a3fb6db1aaaf746fa18fd4008a90e67",
+        "size": [
+          960,
+          720
+        ]
+      }
+    ],
+    "utc": "2026-11-11T03:02:55.295193+00:00"
+  },
+  {
+    "species": "mole_digger",
+    "stage": "combat",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Reviewed both combat pages and updated foreman NE-skill retry. Major drill/gauntlet/pack and cart/two wheels/pickaxe/rail/ore shapes remain all frames. F3 short drill thrust or cart nudge, F1/F6 match idle. NE drill SCREEN-RIGHT, railway pickaxe SCREEN-LEFT. Skill locally brightens yellow-green lamp/drill collar or teal ore/lamp F3/F4; NE rear-visible emitter reinforcement clear, materials unchanged and frames isolated.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/SE/attack/attempt1.png",
+        "sha256": "6b812edcdfaa93c7c7678353cef1d529d23f1facf747e158e762231e3ad44555",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/NE/attack/attempt1.png",
+        "sha256": "4a31a1aa964a2af6a5ef24644d59906e60092d7878ab9d58a64a957de219961f",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/SE/skill/attempt1.png",
+        "sha256": "db977b524c261ab2ac560e121d10b49095b9971fe50624e3eeed3e060db11380",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/NE/skill/attempt2.png",
+        "sha256": "3026d1c155efa5f5cc6d0de7dac8e687844e0fba828241d82418188f05f0d9ad",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/SE/attack/attempt1.png",
+        "sha256": "2ae4c95f6e321804e5d22d227b541be59d75daec8e91bec578702766e9a3c322",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/NE/attack/attempt1.png",
+        "sha256": "8aa6ec73163f9dcdce788d6853a6b3c396a4baca845752fa84cc005821308ec5",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/SE/skill/attempt1.png",
+        "sha256": "d2bbebd03f73e9fb30f89346403dd87877b2361f6f72f6d8c53d0a3d69feee44",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/NE/skill/attempt1.png",
+        "sha256": "1acf0ffaa44d6f19ca9695a7dc30f12487ad82baa8c537812fcfa52e34b235b1",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/mole_digger-combat-review-1.png",
+        "sha256": "c431de9cc5d6c0f35311a4c7f87b98af0bba4d80ee80a3ddb1fe59305bac8478",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/mole_digger-combat-review-2.png",
+        "sha256": "8cc649cd3d81445ea5a02edd6fe6835aa8b0e3fe6b506aa20ccd89ce997de4dc",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T03:08:51.816827+00:00"
+  },
+  {
+    "species": "mole_digger",
+    "stage": "rest",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Reviewed all four final rest pages. Drill/gauntlet sides and large packs stay through short walk, recoil and gentle collapse; NE drill right. Cart/two wheels/pickaxe/ore/rails persist and NE pickaxe left, rider slumps inside cart on death without disappearing. No full-body white halo, navy cloth and local lights retained. Portraits show helmet/goggles/brown face, distinct confident/joyful/frowning weary mouth and posture; railway crop includes upper cart only, no wheels.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/SE/move/attempt1.png",
+        "sha256": "6aa7f6334e78bd7bb00d7b2a27465fdd1071da1191e493a83003e68dd76c081d",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/NE/move/attempt1.png",
+        "sha256": "1b439dabf60a6057bdc4338bcc8a6a31ce686a392aa739b59cbcd21db71662cb",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/SE/hit/attempt1.png",
+        "sha256": "73d823e70b7ff295e10a1dd7e1fa39838f5084d0e14d1d04178c6dfbbc4fd6a6",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/NE/hit/attempt1.png",
+        "sha256": "ed6c6474f8c4e89e5368079860b604fc598adfca58d9b414b2a61d5223097aff",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/SE/death/attempt1.png",
+        "sha256": "ec27822398536d9fa56ee3aaa2d6c4ce7c871eda9973b4a0a74bd3a9007fb298",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/NE/death/attempt1.png",
+        "sha256": "1499b2952095a80c772d8933830ba4cb1a57d6de19faee0c840a23355ff05349",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/portrait_base/attempt1.png",
+        "sha256": "3ebd03667173fa59dafb19c0d19c9fe907d0ecd48414d1e38be8612b78ad4247",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/portrait_victory/attempt1.png",
+        "sha256": "7c2b877cdd43b5dc70444341a72b659809aab3e8f5971304c93e09a93bdbf05d",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/portrait_wounded/attempt1.png",
+        "sha256": "40be701eafa2fe10b147ecb9c4267b1ef37a7f61a2e8f108a6e9ac3e1c818b73",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/SE/move/attempt1.png",
+        "sha256": "aec17a8ec8452f031b2ca60822c596dba177867daf3e9077b2c61f43435c2fdc",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/NE/move/attempt1.png",
+        "sha256": "cc3de391b326b0eca5dd08c133bd24f51eb18f485f9c23d3114dadf34e6eb83e",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/SE/hit/attempt1.png",
+        "sha256": "e5c6693415a5c32ce91a36684369a894d37e041cdea93bfecc691df5f4528ff4",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/NE/hit/attempt1.png",
+        "sha256": "2f5df6056950dc211408ed753b247c8a9870ca40a1181b933981265a1a989fef",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/SE/death/attempt1.png",
+        "sha256": "dbddf082105e7cf568bd5a8b03ee7e2c0f3fecd932a42f440520fee193f038be",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/NE/death/attempt1.png",
+        "sha256": "08e3a747cdb54ffcd767e8db526bcfbd6990e0618cf598beb9b7ea0474a25d49",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/portrait_base/attempt1.png",
+        "sha256": "e6d48f6013224777f6b1a68faf73dbe5695dac951b8d9eeeaeae27ce63730229",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/portrait_victory/attempt1.png",
+        "sha256": "5c7b0c6b2ae90d36ebb62bb63849e221cbfafd5354d22e50ec494508dbe49bcb",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/portrait_wounded/attempt1.png",
+        "sha256": "c2e1452785785d19a33100467d2cb355d697506114baaed5501729c8b7f8def1",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/mole_digger-rest-review-1.png",
+        "sha256": "e1a4fdafa1b056b98210e7f6d7c8d4edf9c7efc3be6f6c6bcef38865fcd52664",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/mole_digger-rest-review-2.png",
+        "sha256": "79efd02c0743e4659bbcc8772acedb8423d88af53d18b0e277cfbf385e39a011",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/mole_digger-rest-review-3.png",
+        "sha256": "27d7dbb43aa7cdae7230572cf53476679ca65e078553015cf73a064fc501ac73",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/mole_digger-rest-review-4.png",
+        "sha256": "74c3e60d1d3b2f34731be39359474e8d7e0666b3094295d3fa885a8313608ca1",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T03:21:05.188212+00:00"
+  },
+  {
+    "species": "hollow_armor",
+    "stage": "bible",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed approved concept cells and final front/SE/NE bible. Paladin tall tower shield, crowned plume helmet, broad navy cape and blue lantern mace/core retained. Swordmaster broad plum torn banner, massive curved sword, refined helmet and localized red soulglow retained. Silver empty armor, no flesh/human face; true rear. Paladin NE shield left/mace right, swordmaster blade projects right. Distinct tall defensive versus wide duelist silhouette and cool/warm light.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/bible/attempt1.png",
+        "sha256": "fb5aa4dd67ddad5f9cbe4b0329c93c1ed6a18a6625c556905a438a0218b88d11",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/bible/attempt1.png",
+        "sha256": "86cba4c9695e23dfc49bdf026c731ed3cee1d3fc04c5e888cfdd3417a6dcc032",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/hollow_armor-bible-review-1.png",
+        "sha256": "a760c462c1295855c28d81e8bde5a9adbab9aa356869c056aac74acb90d4057f",
+        "size": [
+          960,
+          840
+        ]
+      }
+    ],
+    "utc": "2026-11-11T03:24:01.410569+00:00"
+  },
+  {
+    "species": "hollow_armor",
+    "stage": "idle",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed four final idle rows against bible. Paladin tower shield/crowned plume/blue mace/navy cape remain tall; swordmaster large curved blade/plume/plum banner remain broad. True NE backs, paladin shield SCREEN-LEFT and mace RIGHT, swordmaster blade projects RIGHT. No human face/flesh, no white body halo or silhouette shrink; local blue/red points remain in each frame.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/SE/idle/attempt1.png",
+        "sha256": "e51190c9c94015968dcf8e86ea661d28debb20ee262518943c7a769bacebce86",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/NE/idle/attempt1.png",
+        "sha256": "444f6dd967995b3d34a0bee2a8f5dc0a8c529e3ebc32b558beade5dbd9888e7f",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/SE/idle/attempt1.png",
+        "sha256": "38d23c10140631cf76501513d2a0685caa28d4f5f3878b67b19d54fd84be753e",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/NE/idle/attempt1.png",
+        "sha256": "4a48ff7d73cd52390be6944e8e4570156e8b6d50cb6c118ab1d4f42a41c85ba5",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/hollow_armor-idle-review-1.png",
+        "sha256": "65c817ebbacac39cfc63f4992c007a8a9397c00d1f61e2b8bd52dd502f4de27a",
+        "size": [
+          960,
+          720
+        ]
+      }
+    ],
+    "utc": "2026-11-11T03:26:38.942975+00:00"
+  },
+  {
+    "species": "hollow_armor",
+    "stage": "combat",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Viewed both combat contact pages and final swordmaster skill retries. Paladin short shield shove, swordmaster short chest-height cut have F3 contact and F1/F6 recovery. All crest/helm/cape/shield/mace/sword masses retained, rear handedness matches idle, no flesh/face. Blue core/shield or red core/blade channels brighten locally F3/F4; retries remove global red material wash and boundary contact. No full-body white halo.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/SE/attack/attempt1.png",
+        "sha256": "0330a27d4390b5725d8efd77d41825b061cd31a277094cc7732a5633223558d2",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/NE/attack/attempt1.png",
+        "sha256": "8b0b6b0f2a15f98bb4999b44d993dc3d02761ce001098c8939136c945845348a",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/SE/skill/attempt1.png",
+        "sha256": "0db1ce54334c90ca7bf536ae2930584364acb8eaf001420255e8fb78164b6a21",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/NE/skill/attempt1.png",
+        "sha256": "406bfac54021537150abf8f3be303f7bbcbbb3d746ac21d2701689a47d462e84",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/SE/attack/attempt1.png",
+        "sha256": "70d9821b72df013086c140f60ac66b41da9b286a5e840b4897acfd6aa140c0ae",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/NE/attack/attempt1.png",
+        "sha256": "20a35a8bc065636ddcdf729b039881d560d7ca90e20bfca0c650060d0f0219d2",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/SE/skill/attempt2.png",
+        "sha256": "69d2153a0fe15a839c0fb1d1507c6d4a3c3435456e3f5fb4c4ab47c46cbde9a5",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/NE/skill/attempt2.png",
+        "sha256": "65dc960609a93220bc5fe55b841ad620998d42a650c3702271d6c34c3b1e99d9",
+        "attempt": 2
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/hollow_armor-combat-review-1.png",
+        "sha256": "e58527df3db5b60a7d6591e8f4168047128751548096e8b3911a58d39032c47b",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/hollow_armor-combat-review-2.png",
+        "sha256": "1b63d4d6bd05c1ccf0a1e17420b7f6289eeab8ba7ab03e91e5b9060a76c22b32",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T03:32:52.331685+00:00"
+  },
+  {
+    "species": "hollow_armor",
+    "stage": "rest",
+    "status": "TARGETED_VISUAL_PASS_USER_CONFIRMATION_PENDING",
+    "notes": "Reviewed all four rest contact pages and final alpha-correct paladin NE hit. Both large empty suits retain crest, plume, full cape and signature shield/mace or greatsword through step/recoil/collapse. Rear handedness stays correct, no human face or white body halo. Portraits keep helmet/shoulder bust; neutral upright, victory proud raised helm/core, wounded lowered helmet/slumped shoulders with outer-metal bandage and weaker visible light. No flesh, eyelids or mouth added.",
+    "sources": [
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/SE/move/attempt1.png",
+        "sha256": "222c74bf51bd3d4879e605c34f947467b5602693087e410f14d2f58f10523b9f",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/NE/move/attempt1.png",
+        "sha256": "48d447a0a69b40fa5b170fabace6b9bd5150cfa283551cd65425ef5b75b2533d",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/SE/hit/attempt1.png",
+        "sha256": "1d56f538176a061186a68dd7862a037056197466b05ae78c0e25876dc9115e06",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/NE/hit/attempt2.png",
+        "sha256": "1c13adabf93d28da23e3f14812134075ef343844952294728a811f93b5a5debb",
+        "attempt": 2
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/SE/death/attempt1.png",
+        "sha256": "2d8dcaf49c1a22890d3525f82d917cb3a4c6fc4c9009a92730c2d97b2fdf3d56",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/NE/death/attempt1.png",
+        "sha256": "e08a2da7b3ccbc7fd96e08d7e2a6e8c966fce4cb0f91398b316638642275d1ac",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/portrait_base/attempt1.png",
+        "sha256": "06befb624e1bd4b8547c0d913b2c4d8fab8a095c9da9d0dcff6538ec935beb25",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/portrait_victory/attempt1.png",
+        "sha256": "44bf592af7401cd616e411e951c99e4b6b5d4f2ab658d2fca2455727608846e3",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/portrait_wounded/attempt1.png",
+        "sha256": "fafb97deebd8e5c6cb17be1e24847422ea289142567f7fe8bd7759f71b88c0fa",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/SE/move/attempt1.png",
+        "sha256": "32b0cc8dfe4c023c65f92d127ba3eb783ee7d98a57bcb88b4d93d4ba11d3acc0",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/NE/move/attempt1.png",
+        "sha256": "c3f96931b854c4cfb4c7719875ec3b39bf1080aa2e246a3ad95a5d8afeae4dbf",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/SE/hit/attempt1.png",
+        "sha256": "edfd31953ce690f56cd25ceecb835b74108e78b07a732364e371a5517eb29201",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/NE/hit/attempt1.png",
+        "sha256": "e4b53e98bffaaa79ff3badc0dbb96cd859ade4a3f5651efe0c6ba7a1a63ef784",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/SE/death/attempt1.png",
+        "sha256": "fee8d76893d63db75874ede354b101f135d235b9202584b31099ebab099b7a61",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/NE/death/attempt1.png",
+        "sha256": "a5611a04cdbbacf17516460cafdb31951ed078f6d4b890b5fa83657982f5ff92",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/portrait_base/attempt1.png",
+        "sha256": "f4e177c6867bd81e141513c580ad98a572dbf6f2f508aaf36af8b38dfdc55a2b",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/portrait_victory/attempt1.png",
+        "sha256": "56dad1029c9b9e1aac1fee2670cbad1e69db3d6ca683804de68cce18f4df888a",
+        "attempt": 1
+      },
+      {
+        "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/portrait_wounded/attempt1.png",
+        "sha256": "1c45084683f13b9708ab8b35809c4657f0c6854821ee45ac1e8a42c0911cc558",
+        "attempt": 1
+      }
+    ],
+    "previews": [
+      {
+        "path": "tmp/v140_promotion/batch1/hollow_armor-rest-review-1.png",
+        "sha256": "dd8dfe3ce97814f0075d079304d9be4c09da10e4bcd2b68ad9f10dd67c3cb899",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/hollow_armor-rest-review-2.png",
+        "sha256": "ff316319f470581b67b4f9fb152926390cda934682eab8d94226585a166a1d7f",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/hollow_armor-rest-review-3.png",
+        "sha256": "68ef2c87d017b68d34c278fd225770208f97376b61ef40d7d66ce3077eead5fa",
+        "size": [
+          960,
+          900
+        ]
+      },
+      {
+        "path": "tmp/v140_promotion/batch1/hollow_armor-rest-review-4.png",
+        "sha256": "f4768046f81d4bf5c8a4896c5c51bef9bbdaf96c98a1b16209272a431cfdc828",
+        "size": [
+          960,
+          540
+        ]
+      }
+    ],
+    "utc": "2026-11-11T03:45:24.773818+00:00"
+  }
+]

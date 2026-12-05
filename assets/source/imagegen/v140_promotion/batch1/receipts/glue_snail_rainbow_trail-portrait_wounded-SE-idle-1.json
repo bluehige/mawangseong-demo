@@ -1,0 +1,20 @@
+{
+  "job": {
+    "asset": "glue_snail_rainbow_trail",
+    "kind": "portrait_wounded",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "destination": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch1\\glue_snail_rainbow_trail\\portrait_wounded\\attempt1.png",
+    "prompt": "Use case: stylized-concept. ONE square native transparent UI PORTRAIT. Reference1 production bible identity,reference2 existing promotion atlas framing only,reference3 approved bold concept. APPROVED BOLD TIER2 DESIGN: A lavender JEWEL SPIRAL SNAIL, large broad bronze-and-gem spiral shell with faceted opal insets, crystal crest, softly glowing antenna lanterns, translucent-looking jewel side armor (solid opaque body), a short contained rainbow slime ribbon curling beside and BEHIND the body ABOVE the bottom of the foot. Low wide shell silhouette, restrained pink teal gold glow, sleepy confident charm. No castle. COLOR DIRECTION: Opal cyan and rose gems, subdued rainbow, no broad gold glow. Fixed production simplification: one spiral jewel shell,antenna lamps2,short contained slime ribbon3 colors. 0147 remake clean soft-painted modeled2D chibi, warm cute noble tone, restrained saturation, upper-left key light, cool ambient. NO white sticker outline or glowing perimeter around the entire unit. Natural material highlights are allowed, magic light only at existing local points. Centered FRONT3/4 BUST, same head scale and crop as existing promotion portraits; tired but brave, small cloth bandage, no blood. Show face(s) and signature major promoted equipment/glow. For party show the compact squad faces; for vehicle/bear show rider and signature front. Bottom torso naturally cropped, transparent margin at top/sides. No full-body feet, frame, text, background, scenery, shadows or checkerboard. Final512x512. TIGHT UI CROP OVERRIDE: group heads and signature headgear occupy most of the square, shoulders fill the lower area. NOT a miniature full-body sprite or character sheet. Lower torso, vehicle wheels, legs and bear feet MUST be outside the crop. For a vehicle party, show captain/companion HEADS and upper cart rim only. Face readability takes priority over fitting an entire flag, tool or vehicle. ",
+    "referenced_image_paths": [
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch1\\glue_snail_rainbow_trail\\bible\\attempt1.png",
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch1\\portrait-reference.png",
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\concept3\\glue_snail_rainbow_trail\\attempt1.png"
+    ],
+    "job_path": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch1\\jobs\\glue_snail_rainbow_trail-portrait_wounded-SE-idle-1.json"
+  },
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-986a8e46-a240-488c-9231-910bd4887689.png",
+  "status": "RECORDED",
+  "source_sha256": "c9b630b2554fbdc77af028647cb803984723ec1d028ba351e88ec8a7314a0879"
+}

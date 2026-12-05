@@ -6,20 +6,39 @@ var copy := preload("res://scripts/ui/CompactTooltipText.gd").new()
 var _overlay: CanvasLayer
 
 func _init() -> void:
-	var frame := StyleBoxTexture.new()
-	frame.texture = preload("res://assets/ui/uiux/obsidian_panel.png")
-	for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]:
-		frame.set_texture_margin(side,40)
-		frame.set_content_margin(side,14)
-	add_theme_stylebox_override("panel",frame)
+	var frame := StyleBoxFlat.new()
+	frame.bg_color = Color("#100c19f6")
+	frame.border_color = Kit.Tokens.EMPHASIS_RIM
+	frame.set_border_width_all(1)
+	frame.set_corner_radius_all(12)
+	frame.content_margin_left = 18
+	frame.content_margin_right = 18
+	frame.content_margin_top = 12
+	frame.content_margin_bottom = 12
+	frame.shadow_color = Kit.Tokens.SHADOW
+	frame.shadow_size = 6
+	frame.shadow_offset = Vector2(0, 3)
+	add_theme_stylebox_override("panel", frame)
 	mouse_filter = Control.MOUSE_FILTER_PASS
 	add_child(copy)
+
+func _ready() -> void:
+	if get_parent() is PopupPanel:
+		set_native_popup_mode()
+
+func set_native_popup_mode() -> KitTooltip:
+	var empty := StyleBoxEmpty.new()
+	for side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+		empty.set_content_margin(side, 0)
+	add_theme_stylebox_override("panel", empty)
+	return self
 
 func configure(title: String, explanation: String, amounts: Dictionary = {}, max_width: float = Kit.Tokens.TOOLTIP_WIDTH) -> KitTooltip:
 	var lines: Array[String] = [title]
 	if not explanation.is_empty(): lines.append(explanation)
 	for id in amounts: lines.append(LanguageSettings.ui_text(str(id))+"  "+str(int(amounts[id])))
-	copy.configure("\n".join(lines),Kit.Fonts.font_for_role("body"),UISettings.scaled_font_size(26),maxf(160,minf(max_width,Kit.Tokens.TOOLTIP_WIDTH)-28))
+	copy.configure("\n".join(lines),Kit.Fonts.font_for_role("body"),UISettings.scaled_font_size(26),maxf(160.0,minf(max_width,Kit.Tokens.TOOLTIP_WIDTH)-28.0))
+	reset_size()
 	return self
 
 func present_at(parent: Node, anchor: Vector2, _text_scale: float = 1.0, _touch: bool = false) -> void:

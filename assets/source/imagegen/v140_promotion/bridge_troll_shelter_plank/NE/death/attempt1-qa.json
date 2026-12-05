@@ -1,0 +1,186 @@
+{
+  "source": "assets\\source\\imagegen\\v140_promotion\\bridge_troll_shelter_plank\\NE\\death\\attempt1.png",
+  "sha256": "83e77c62854d0b758a8aabc7bb3496df4c2aea1f1185e8f63a4a743a0dc4b1c9",
+  "size": [
+    2170,
+    725
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.44341585889083107,
+  "native_alpha": true,
+  "frames": [
+    {
+      "slot": "death",
+      "frame": 0,
+      "cell": 0,
+      "height": 175,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 35.42466183173292,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 43.42857142857143,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "death",
+      "frame": 1,
+      "cell": 1,
+      "height": 145,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 37.16964274148061,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 43.42857142857143,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "death",
+      "frame": 2,
+      "cell": 2,
+      "height": 122,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 37.29160866953245,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 43.42857142857143,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "death",
+      "frame": 3,
+      "cell": 3,
+      "height": 99,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 36.79534425504021,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 43.42857142857143,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": false,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "source_sha256": "83e77c62854d0b758a8aabc7bb3496df4c2aea1f1185e8f63a4a743a0dc4b1c9",
+  "source_size": [
+    2170,
+    725
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 491459,
+    "after_resize": 2612
+  },
+  "component_gutters": [
+    183.3930205869351,
+    147.12239802287073,
+    132.6386067478093,
+    132.6386067478093
+  ],
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "source_solid_micro_islands": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "transforms": [
+    {
+      "source_bbox": [
+        98,
+        217,
+        451,
+        643
+      ],
+      "destination": [
+        52,
+        55
+      ],
+      "scale": 0.431924882629108,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        626,
+        284,
+        967,
+        634
+      ],
+      "destination": [
+        54,
+        85
+      ],
+      "scale": 0.431924882629108,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        1109,
+        342,
+        1512,
+        644
+      ],
+      "destination": [
+        41,
+        108
+      ],
+      "scale": 0.431924882629108,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        1629,
+        396,
+        2103,
+        644
+      ],
+      "destination": [
+        25,
+        131
+      ],
+      "scale": 0.431924882629108,
+      "solid_foot": 232
+    }
+  ],
+  "palette_limit": 75,
+  "failures": [
+    "Visual QA: front-facing frame(s) in required NE rear-view row"
+  ],
+  "pass_all": false,
+  "assembled": "assets/source/imagegen/v140_promotion/bridge_troll_shelter_plank/assembled/rows/NE/death/attempt1.png",
+  "mechanical_pass_all": true
+}

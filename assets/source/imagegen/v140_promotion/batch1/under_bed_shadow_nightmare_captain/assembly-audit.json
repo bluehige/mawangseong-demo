@@ -1,0 +1,886 @@
+{
+  "selected_rows": [
+    {
+      "direction": "SE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/SE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            93,
+            203,
+            485,
+            530
+          ],
+          "scale": 0.558282208588957,
+          "destination": [
+            18,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            637,
+            203,
+            1026,
+            529
+          ],
+          "scale": 0.558282208588957,
+          "destination": [
+            19,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1180,
+            203,
+            1568,
+            530
+          ],
+          "scale": 0.558282208588957,
+          "destination": [
+            19,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1724,
+            203,
+            2114,
+            532
+          ],
+          "scale": 0.558282208588957,
+          "destination": [
+            19,
+            48
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/SE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            56,
+            253,
+            323,
+            482
+          ],
+          "scale": 0.7878787878787878,
+          "destination": [
+            23,
+            53
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            418,
+            253,
+            686,
+            484
+          ],
+          "scale": 0.7878787878787878,
+          "destination": [
+            22,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            776,
+            253,
+            1043,
+            487
+          ],
+          "scale": 0.7878787878787878,
+          "destination": [
+            23,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1130,
+            252,
+            1397,
+            486
+          ],
+          "scale": 0.7878787878787878,
+          "destination": [
+            23,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1483,
+            253,
+            1751,
+            486
+          ],
+          "scale": 0.7878787878787878,
+          "destination": [
+            22,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1843,
+            253,
+            2109,
+            485
+          ],
+          "scale": 0.7878787878787878,
+          "destination": [
+            23,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/SE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            67,
+            245,
+            338,
+            495
+          ],
+          "scale": 0.7338709677419355,
+          "destination": [
+            28,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            417,
+            254,
+            693,
+            498
+          ],
+          "scale": 0.7338709677419355,
+          "destination": [
+            26,
+            55
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            761,
+            258,
+            1070,
+            511
+          ],
+          "scale": 0.7338709677419355,
+          "destination": [
+            14,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1129,
+            253,
+            1402,
+            495
+          ],
+          "scale": 0.7338709677419355,
+          "destination": [
+            28,
+            56
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1477,
+            243,
+            1750,
+            494
+          ],
+          "scale": 0.7338709677419355,
+          "destination": [
+            28,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1836,
+            243,
+            2107,
+            496
+          ],
+          "scale": 0.7338709677419355,
+          "destination": [
+            28,
+            48
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/SE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            78,
+            367,
+            322,
+            587
+          ],
+          "scale": 0.8235294117647058,
+          "destination": [
+            27,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            435,
+            366,
+            676,
+            587
+          ],
+          "scale": 0.8235294117647058,
+          "destination": [
+            29,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            789,
+            361,
+            1034,
+            587
+          ],
+          "scale": 0.8235294117647058,
+          "destination": [
+            27,
+            47
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1141,
+            360,
+            1392,
+            587
+          ],
+          "scale": 0.8235294117647058,
+          "destination": [
+            24,
+            46
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1493,
+            366,
+            1739,
+            587
+          ],
+          "scale": 0.8235294117647058,
+          "destination": [
+            26,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1850,
+            366,
+            2096,
+            587
+          ],
+          "scale": 0.8235294117647058,
+          "destination": [
+            26,
+            51
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/SE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            384,
+            198,
+            846,
+            591
+          ],
+          "scale": 0.47150259067357514,
+          "destination": [
+            19,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1303,
+            239,
+            1731,
+            593
+          ],
+          "scale": 0.47150259067357514,
+          "destination": [
+            27,
+            66
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/SE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            84,
+            206,
+            465,
+            545
+          ],
+          "scale": 0.5190156599552572,
+          "destination": [
+            29,
+            56
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            632,
+            240,
+            1020,
+            544
+          ],
+          "scale": 0.5190156599552572,
+          "destination": [
+            27,
+            74
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1157,
+            274,
+            1572,
+            546
+          ],
+          "scale": 0.5190156599552572,
+          "destination": [
+            20,
+            91
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1673,
+            322,
+            2120,
+            546
+          ],
+          "scale": 0.5190156599552572,
+          "destination": [
+            12,
+            117
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/NE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            88,
+            232,
+            454,
+            573
+          ],
+          "scale": 0.527536231884058,
+          "destination": [
+            31,
+            53
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            631,
+            226,
+            997,
+            573
+          ],
+          "scale": 0.527536231884058,
+          "destination": [
+            31,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1176,
+            233,
+            1542,
+            573
+          ],
+          "scale": 0.527536231884058,
+          "destination": [
+            31,
+            54
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1718,
+            229,
+            2086,
+            573
+          ],
+          "scale": 0.527536231884058,
+          "destination": [
+            31,
+            52
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/NE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            71,
+            244,
+            345,
+            516
+          ],
+          "scale": 0.6691176470588235,
+          "destination": [
+            36,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            420,
+            243,
+            694,
+            516
+          ],
+          "scale": 0.6691176470588235,
+          "destination": [
+            36,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            770,
+            243,
+            1048,
+            516
+          ],
+          "scale": 0.6691176470588235,
+          "destination": [
+            35,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1123,
+            243,
+            1404,
+            516
+          ],
+          "scale": 0.6691176470588235,
+          "destination": [
+            34,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1474,
+            243,
+            1751,
+            516
+          ],
+          "scale": 0.6691176470588235,
+          "destination": [
+            35,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1825,
+            243,
+            2105,
+            516
+          ],
+          "scale": 0.6691176470588235,
+          "destination": [
+            34,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/NE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            81,
+            274,
+            340,
+            520
+          ],
+          "scale": 0.7193675889328063,
+          "destination": [
+            35,
+            56
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            432,
+            272,
+            703,
+            520
+          ],
+          "scale": 0.7193675889328063,
+          "destination": [
+            30,
+            55
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            777,
+            261,
+            1071,
+            520
+          ],
+          "scale": 0.7193675889328063,
+          "destination": [
+            22,
+            47
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1127,
+            277,
+            1400,
+            520
+          ],
+          "scale": 0.7193675889328063,
+          "destination": [
+            30,
+            58
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1481,
+            275,
+            1738,
+            520
+          ],
+          "scale": 0.7193675889328063,
+          "destination": [
+            35,
+            57
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1829,
+            274,
+            2088,
+            520
+          ],
+          "scale": 0.7193675889328063,
+          "destination": [
+            35,
+            56
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/NE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            57,
+            256,
+            353,
+            528
+          ],
+          "scale": 0.6715867158671587,
+          "destination": [
+            28,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            408,
+            255,
+            704,
+            528
+          ],
+          "scale": 0.6715867158671587,
+          "destination": [
+            28,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            759,
+            256,
+            1056,
+            528
+          ],
+          "scale": 0.6715867158671587,
+          "destination": [
+            28,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1111,
+            256,
+            1407,
+            528
+          ],
+          "scale": 0.6715867158671587,
+          "destination": [
+            28,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1461,
+            255,
+            1754,
+            528
+          ],
+          "scale": 0.6715867158671587,
+          "destination": [
+            29,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1810,
+            256,
+            2107,
+            528
+          ],
+          "scale": 0.6715867158671587,
+          "destination": [
+            28,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/NE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            388,
+            292,
+            758,
+            606
+          ],
+          "scale": 0.5498489425981873,
+          "destination": [
+            26,
+            60
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1387,
+            270,
+            1793,
+            607
+          ],
+          "scale": 0.5498489425981873,
+          "destination": [
+            16,
+            48
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_nightmare_captain/NE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            127,
+            287,
+            448,
+            582
+          ],
+          "scale": 0.5873417721518988,
+          "destination": [
+            33,
+            60
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            643,
+            306,
+            994,
+            582
+          ],
+          "scale": 0.5873417721518988,
+          "destination": [
+            25,
+            70
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1132,
+            346,
+            1519,
+            582
+          ],
+          "scale": 0.5873417721518988,
+          "destination": [
+            14,
+            94
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1669,
+            406,
+            2064,
+            585
+          ],
+          "scale": 0.5873417721518988,
+          "destination": [
+            12,
+            128
+          ],
+          "body_foot232": true
+        }
+      ]
+    }
+  ],
+  "simplifications": "four rounded wing-arms,stars3,one pillow scepter,eyes2; cute no horror",
+  "algorithm": "0183d whole-island-owner-v2; bay-group seeds for party/vehicle, same thresholds and common-row scale"
+}

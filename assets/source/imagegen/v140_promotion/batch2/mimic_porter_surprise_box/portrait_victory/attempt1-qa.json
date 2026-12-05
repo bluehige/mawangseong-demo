@@ -1,0 +1,27 @@
+{
+  "asset": "mimic_porter_surprise_box",
+  "kind": "portrait_victory",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/portrait_victory/attempt1.png",
+  "sha256": "acd26b22c8e5dd82c57e7fa7c68fe6d91df31ac722c0b1aae9f9df1728b9727e",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-54dbcfce-ea4b-42bf-95eb-306e4186fd44.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.23366630291838048,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/assembled/portrait_victory-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 33436,
+    "after_resize": 3061
+  },
+  "pass_all": true
+}

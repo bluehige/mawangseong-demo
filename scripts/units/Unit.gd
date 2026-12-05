@@ -117,6 +117,12 @@ var shield_timer: float = 0.0
 var damage_reduction: float = 0.0
 var royal_jelly_timer: float = 0.0
 var night_relay_buffs: Dictionary = {}
+const GrowthTraits = preload("res://scripts/systems/monsters/MonsterTraits.gd")
+var trait_effects: Dictionary = {}
+var support_effect_multiplier := 1.0
+var growth_aura: Node2D
+var growth_name_frame: Panel
+var growth_band := 0
 var outgoing_healing_multiplier := 1.0
 var mori_barrier:=0
 var mori_barrier_timer:=0.0
@@ -175,6 +181,8 @@ var duo_redirect_target: UnitActor = null
 var damage_redirect_in_progress := false
 var rescue_phase_timer: float = 0.0
 var action_interrupt_timer: float = 0.0
+var fear_timer: float = 0.0
+var fear_immunity_timer: float = 0.0
 var seal_move_lock_timer: float = 0.0
 var seal_skill_lock_timer: float = 0.0
 var seal_target_immunity_timer: float = 0.0
@@ -225,6 +233,7 @@ var sprite_path: String = ""
 var visual_body: Node2D
 var sprite: AnimatedSprite2D
 var name_label: Label
+var bond_combat: RefCounted
 var combat_visual_profile: Dictionary = {}
 static var _animation_frames_cache: Dictionary = {}
 static var _sheet_chroma_shader: Shader = null
@@ -249,6 +258,8 @@ func setup(source_id: String, stats: Dictionary, unit_faction: String, room_id: 
 	intrinsic_move_multiplier = clampf(float(stats.get("move_speed_multiplier", 1.0)), 0.0, 2.0)
 	attack_range = float(stats.get("attack_range", 48))
 	attack_interval = float(stats.get("attack_interval", 1.0))
+	trait_effects = stats.get("trait_effects", {}).duplicate(true)
+	support_effect_multiplier = float(stats.get("support_effect_multiplier",1.0))
 	outgoing_healing_multiplier = float(stats.get("outgoing_healing_multiplier",1.0))
 	crown_base_body=Dictionary(stats.get("crown_base_body",{})).duplicate(true)
 	crown_body_descriptor=Dictionary(stats.get("crown_body_descriptor",{})).duplicate(true)
@@ -259,7 +270,12 @@ func setup(source_id: String, stats: Dictionary, unit_faction: String, room_id: 
 	_configure_combat_sprite(source_sprite_path)
 	_apply_visual_pose()
 	name_label.text = display_name
+	name_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED if bool(stats.get("nickname_literal",false)) else Node.AUTO_TRANSLATE_MODE_INHERIT
 	_update_label_color()
+	_configure_growth_marker(int(stats.get("growth_level",1)))
+	if bond_combat!=null and is_instance_valid(bond_combat.badge): bond_combat.badge.queue_free()
+	bond_combat = preload("res://scripts/systems/monsters/BondCombat.gd").new()
+	bond_combat.setup(self,int(stats.get("bond_effect_rank",0)) if faction=="monster" else 0)
 	_sync_combat_label_visibility()
 	set_tactical_state(Constants.UNIT_STATE_IDLE, "대기")
 	_play_animation("idle_down")
@@ -340,6 +356,8 @@ func _physics_process(delta: float) -> void:
 	_refresh_night_relay_multipliers()
 	royal_jelly_redirect_timer = maxf(0.0, royal_jelly_redirect_timer - delta)
 	action_interrupt_timer = maxf(0.0, action_interrupt_timer - delta)
+	fear_timer = maxf(0.0, fear_timer - delta)
+	fear_immunity_timer = maxf(0.0, fear_immunity_timer - delta)
 	seal_move_lock_timer = maxf(0.0, seal_move_lock_timer - delta)
 	seal_skill_lock_timer = maxf(0.0, seal_skill_lock_timer - delta)
 	seal_target_immunity_timer = maxf(0.0, seal_target_immunity_timer - delta)
@@ -406,7 +424,7 @@ func _physics_process(delta: float) -> void:
 		target = null
 		target_focus_timer = 0.0
 	for key in skill_cooldowns.keys():
-		skill_cooldowns[key] = max(0.0, float(skill_cooldowns[key]) - delta * soft_counter_skill_recovery_multiplier * heart_skill_recovery_multiplier)
+		skill_cooldowns[key] = max(0.0, float(skill_cooldowns[key]) - delta * soft_counter_skill_recovery_multiplier * heart_skill_recovery_multiplier * float(trait_effects.get("cooldown_recovery_multiplier", 1)))
 	_update_soft_counter_effects(delta)
 	if slow_timer > 0.0:
 		slow_timer -= delta
@@ -525,6 +543,22 @@ func _update_navigation_stall(destination: Vector2, distance_before: float, move
 	velocity = Vector2.ZERO
 	navigation_stall_time = 0.0
 
+func _record_blocked_damage(amount: int) -> void:
+	var game = _game_root()
+	if faction=="monster" and game!=null and amount>0:
+		game._record_monster_contribution(unit_id,"blocked_damage",amount)
+
+func apply_interrupt(seconds: float) -> void:
+	action_interrupt_timer = maxf(action_interrupt_timer, seconds)
+
+func apply_fear(seconds: float, immunity_after: float = 4.0) -> bool:
+	if fear_immunity_timer > 0.0 or seconds <= 0.0:
+		return false
+	fear_timer = maxf(fear_timer, seconds)
+	fear_immunity_timer = maxf(fear_immunity_timer, seconds + immunity_after)
+	stop_navigation()
+	return true
+
 func is_alive() -> bool:
 	_sync_crown_body()
 	return not down and hp > 0
@@ -541,6 +575,12 @@ func _native_incoming_factor()->float:
 	var game_root=_game_root()
 	return game_root.combat_scene.native_objectives.incoming_factor(self) if game_root!=null else 1.0
 
+func _trait_incoming_factor() -> float:
+	var value := GrowthTraits.aura(self, "ally_damage_multiplier", 1.0)
+	if float(hp) / maxf(1, max_hp) <= float(trait_effects.get("low_hp_threshold", -1)):
+		value *= float(trait_effects.get("low_hp_damage_multiplier", 1))
+	return value
+
 func receive_damage(amount: int) -> int:
 	_sync_crown_body()
 	# A cancelled or rounded-to-zero hit must not consume HP or barriers.
@@ -549,6 +589,8 @@ func receive_damage(amount: int) -> int:
 	set_meta("redirect_actual_hp_loss",0)
 	var redirect_target: UnitActor = duo_redirect_target if duo_redirect_timer > 0.0 and is_instance_valid(duo_redirect_target) and duo_redirect_target.is_alive() else null
 	var redirect_fraction := duo_redirect_fraction if redirect_target != null else 0.0
+	if redirect_target!=null and redirect_target.has_meta("promotion_plush_active") and (not bool(redirect_target.get_meta("promotion_plush_active")) or redirect_target.hp<=redirect_target.max_hp*.15):
+		redirect_target=null; redirect_fraction=0
 	if royal_jelly_redirect_timer > 0.0 and is_instance_valid(royal_jelly_redirect_target) and royal_jelly_redirect_target.is_alive() and royal_jelly_redirect_fraction > redirect_fraction:
 		redirect_target = royal_jelly_redirect_target
 		redirect_fraction = royal_jelly_redirect_fraction
@@ -558,7 +600,14 @@ func receive_damage(amount: int) -> int:
 		if redirected > 0:
 			damage_redirect_in_progress = true
 			var redirect_hp_before:int=redirect_target.hp
+			var receiving: bool=bool(redirect_target.get_meta("promotion_plush_active",false))
+			var previous_redirect: bool=redirect_target.damage_redirect_in_progress
+			if receiving: redirect_target.damage_redirect_in_progress=true
 			var redirected_dealt := redirect_target.receive_damage(redirected)
+			if receiving:
+				redirect_target.damage_redirect_in_progress=previous_redirect
+				redirect_target.set_meta("promotion_redirect_loss",int(redirect_target.get_meta("promotion_redirect_loss",0))+maxi(0,redirect_hp_before-int(redirect_target.hp)))
+				if redirect_target.hp<=redirect_target.max_hp*.15 and redirect_target.has_method("promotion_end_proxy"): redirect_target.promotion_end_proxy()
 			set_meta("redirect_actual_hp_loss",maxi(0,redirect_hp_before-int(redirect_target.hp)))
 			damage_redirect_in_progress = false
 			if redirected_dealt > 0:
@@ -568,7 +617,7 @@ func receive_damage(amount: int) -> int:
 		status_reduction = maxf(status_reduction, home_guard_damage_reduction)
 	if royal_jelly_timer > 0.0:
 		status_reduction = maxf(status_reduction, royal_jelly_damage_reduction)
-	var final_amount = max(1, int(round(float(amount) * (1.0 - damage_reduction) * (1.0 - clampf(status_reduction, 0.0, 0.8)) * soft_counter_damage_taken_multiplier * boss_damage_taken_multiplier * duo_damage_taken_multiplier * _native_incoming_factor())))
+	var final_amount = max(1, int(round(float(amount) * (1.0 - damage_reduction) * (1.0 - clampf(status_reduction, 0.0, 0.8)) * soft_counter_damage_taken_multiplier * boss_damage_taken_multiplier * duo_damage_taken_multiplier * _native_incoming_factor() * _trait_incoming_factor())))
 	if patch_plate_barrier > 0 and patch_plate_barrier_timer > 0.0:
 		var patch_blocked := mini(patch_plate_barrier, final_amount)
 		patch_plate_barrier -= patch_blocked
@@ -576,6 +625,7 @@ func receive_damage(amount: int) -> int:
 		if patch_plate_barrier <= 0:
 			patch_plate_barrier_timer = 0.0
 		if final_amount <= 0:
+			_record_blocked_damage(amount)
 			hp_changed.emit(self)
 			queue_redraw()
 			return 0
@@ -589,15 +639,18 @@ func receive_damage(amount: int) -> int:
 		if game_root!=null:game_root.combat_scene.royal_support.record_absorbed(mori_barrier_source_id,blocked)
 		if mori_barrier<=0:clear_mori_barrier()
 		if final_amount<=0:
+			_record_blocked_damage(amount)
 			hp_changed.emit(self);queue_redraw();return 0
 	if duo_barrier > 0:
 		var blocked := mini(duo_barrier, final_amount)
 		duo_barrier -= blocked
 		final_amount -= blocked
 		if final_amount <= 0:
+			_record_blocked_damage(amount)
 			hp_changed.emit(self)
 			queue_redraw()
 			return 0
+	if bond_combat!=null: final_amount = bond_combat.incoming(self,final_amount)
 	if hp-final_amount<=0:
 		var game_root=_game_root()
 		if game_root!=null and game_root.combat_scene.royal_support.prevent_fatal(self,final_amount):final_amount=maxi(0,hp-1)
@@ -606,6 +659,7 @@ func receive_damage(amount: int) -> int:
 		set_meta("ach_blocked",blocked)
 		AchievementService.record("monster_moment",{"pudding_blocked":blocked})
 	var native_hp_before:int=hp
+	_record_blocked_damage(maxi(0,amount-final_amount))
 	hp = max(0, hp - final_amount)
 	if hp > 0 and is_instance_valid(redirect_target) and redirect_target.unit_id == "curse_doll" and int(get_meta("redirect_actual_hp_loss",0)) > 0 and native_hp_before <= final_amount+int(get_meta("redirect_actual_hp_loss",0)):
 		var ach_game = _game_root()
@@ -648,7 +702,7 @@ func receive_magic_damage(amount: int) -> int:
 
 func outgoing_heal_amount(amount: int, crown_enabled:bool=true) -> int:
 	_sync_crown_body()
-	var multiplier:float=outgoing_healing_multiplier if crown_enabled else 1.0
+	var multiplier:float=(outgoing_healing_multiplier if crown_enabled else 1.0) * support_effect_multiplier * float(trait_effects.get("healing_multiplier", 1.0))
 	if mori_healing_penalty_timer>0.0:multiplier*=mori_healing_penalty_multiplier
 	return maxi(0,roundi(float(amount)*multiplier))
 
@@ -1083,7 +1137,7 @@ func _hostile_status_duration(seconds: float) -> float:
 	if not crown_courier_sources.is_empty():
 		var game_root=_game_root()
 		if game_root!=null:courier=game_root.combat_scene.crown_mobility.resistance_factor(self)
-	return maxf(0.0, seconds) * relic_aura_status_multiplier * consecrated_status_multiplier / resistance * courier
+	return maxf(0.0, seconds) * relic_aura_status_multiplier * consecrated_status_multiplier / resistance * courier * float(trait_effects.get("hostile_duration_multiplier", 1.0))
 
 func _current_crown_body_active()->bool:
 	if crown_body_descriptor.is_empty() or faction!=Constants.FACTION_MONSTER:return false
@@ -1137,7 +1191,7 @@ func effective_def() -> int:
 	if crown_forge_bonus>0:
 		var game_root=_game_root()
 		if game_root!=null:forge=game_root.combat_scene.crown_facilities.forge_bonus(self)
-	var value:int=maxi(0, def + guard_bonus + heart_def_bonus + forge + _crown_anchor_bonus() - armor_break_amount - acid_def_penalty - _crown_ember_def_penalty())
+	var value:int=maxi(0, def + roundi(GrowthTraits.aura(self, "ally_def_bonus", 0)) + guard_bonus + heart_def_bonus + forge + _crown_anchor_bonus() - armor_break_amount - acid_def_penalty - _crown_ember_def_penalty())
 	var game_root=_game_root()
 	return roundi(value*game_root.combat_scene.crown_command.defense_factor(self)*game_root.combat_scene.native_objectives.defense_factor(self)) if game_root!=null else value
 
@@ -1351,7 +1405,8 @@ func effective_attack_interval() -> float:
 func effective_move_speed(extra_multiplier: float = 1.0) -> float:
 	_validate_courier_buffs()
 	var anchor_factor:=0.0 if _crown_anchor_bonus()>0 else 1.0
-	return move_speed * intrinsic_move_multiplier * minf(slow_factor,_crown_ember_slow_factor()) * royal_rally_move_multiplier * soft_counter_move_multiplier * heart_move_multiplier * duo_march_move_multiplier * duo_penalty_move_multiplier * boss_move_multiplier * v122_command_move_multiplier * extra_multiplier * night_relay_move_multiplier * crown_plating_move_multiplier * anchor_factor
+	var strongest_slow:=minf(minf(slow_factor,_crown_ember_slow_factor()),float(get_meta("facility_move_factor",1.0)))
+	return move_speed * intrinsic_move_multiplier * strongest_slow * royal_rally_move_multiplier * soft_counter_move_multiplier * heart_move_multiplier * duo_march_move_multiplier * duo_penalty_move_multiplier * boss_move_multiplier * v122_command_move_multiplier * extra_multiplier * night_relay_move_multiplier * crown_plating_move_multiplier * anchor_factor
 
 func apply_night_relay_buff(source: String, seconds: float, movement: float, interval: float) -> void:
 	night_relay_buffs[source] = {"remaining":maxf(0.0,seconds),"movement":movement,"interval":interval}
@@ -1662,6 +1717,25 @@ func _ensure_visuals() -> void:
 		name_label.add_theme_constant_override("outline_size", 3)
 		add_child(name_label)
 
+func _configure_growth_marker(level: int) -> void:
+	if faction != Constants.FACTION_MONSTER: return
+	var view = preload("res://scripts/systems/monsters/GrowthPresentation.gd")
+	growth_band=view.band(level)
+	if not is_instance_valid(growth_aura):
+		growth_aura=preload("res://scripts/units/GrowthBandAura.gd").new()
+		growth_aura.name="GrowthBandAura"; growth_aura.z_index=-1
+		add_child(growth_aura)
+	growth_aura.configure(level)
+	if not is_instance_valid(growth_name_frame):
+		growth_name_frame=Panel.new(); growth_name_frame.name="GrowthBandNameFrame"
+		growth_name_frame.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		name_label.add_child(growth_name_frame)
+		growth_name_frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var style := StyleBoxFlat.new()
+	style.bg_color=Color(0,0,0,0); style.border_color=view.band_color(growth_band)
+	style.set_border_width_all(growth_band+1); style.set_corner_radius_all(3)
+	growth_name_frame.add_theme_stylebox_override("panel",style)
+
 func _update_label_color() -> void:
 	if name_label == null:
 		return
@@ -1671,6 +1745,7 @@ func _update_label_color() -> void:
 		name_label.add_theme_color_override("font_color", Color("#edc1bd"))
 
 func _sync_combat_label_visibility() -> void:
+	if is_instance_valid(growth_aura): growth_aura.visible=is_alive()
 	if name_label == null:
 		return
 	name_label.visible = _should_show_unit_name()

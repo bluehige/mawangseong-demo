@@ -362,6 +362,7 @@ var campaign_chapter_one_clear := false
 var campaign_stage_two_prepared := false
 var campaign_chapter_two_started := false
 var campaign_stage_two_upgrade_funded := false
+var campaign_stage_two_upgrade_paid := false
 var campaign_stage_two_unlock_ready := false
 var campaign_chapter_three_clear := false
 var campaign_chapter_four_clear := false
@@ -379,6 +380,17 @@ var facility_upgrade_unlocked := false
 var global_directive: String = Constants.DIRECTIVE_DEFENSE
 var room_directives: Dictionary = {}
 var monster_roster: Dictionary = {}
+const MonsterGrowth = preload("res://scripts/systems/monsters/MonsterGrowth.gd")
+var growth_report_state: Dictionary = {}
+var bond_care_state: Dictionary = {}
+var result_trait_return := false
+var battle_shared_exp_budget: int = 0
+var battle_earned_shared_exp: float = -1.0
+var battle_schedule_exp_weight: float = 1.0
+var battle_shared_exp_applied: bool = false
+var battle_mvp_id: String = ""
+var battle_deployed_ids: Array[String] = []
+var battle_deployment_captured: bool = false
 var logs: Array[String] = []
 
 var unit_root: Node2D
@@ -431,6 +443,7 @@ var engineer_disabled_facility_rooms: Dictionary = {}
 var last_security_grade := ""
 var battle_growth_start: Dictionary = {}
 var battle_resource_start: Dictionary = {}
+var battle_stage_two_upgrade_paid_start := false
 var last_growth_summary: Array = []
 var result_growth_reviewed := false
 var result_growth_choice_monster_id := ""
@@ -721,7 +734,10 @@ func _write_campaign_v6_snapshot() -> bool:
 		envelope = migration.envelope
 	envelope["version"] = 6
 	envelope["summary"] = _campaign_save_summary(current_screen)
+	var prior_memories: Array = envelope.profile.get("unlocked_memory_ids",[]).duplicate()
 	envelope.profile.merge(update4_profile,true)
+	for memory_id in prior_memories:
+		if not envelope.profile.unlocked_memory_ids.has(memory_id): envelope.profile.unlocked_memory_ids.append(memory_id)
 	envelope.active_run.merge(update4_active_run,true)
 	envelope.active_run["legacy_payload"] = _campaign_save_payload(current_screen)
 	envelope.active_run["plot_state"] = _plot_save_state()
@@ -935,6 +951,7 @@ func _campaign_checkpoint_label(checkpoint: String) -> String:
 			return "후일담 관리" if campaign_postgame_active else "성 관리"
 
 func _campaign_save_payload(checkpoint: String) -> Dictionary:
+	_normalize_monster_roster_legacy_fields()
 	AchievementService.observe_game(self)
 	return {
 		"checkpoint": checkpoint,
@@ -971,6 +988,7 @@ func _campaign_save_payload(checkpoint: String) -> Dictionary:
 			"stage_two_prepared": campaign_stage_two_prepared,
 			"chapter_two_started": campaign_chapter_two_started,
 			"stage_two_upgrade_funded": campaign_stage_two_upgrade_funded,
+			"stage_two_upgrade_paid": campaign_stage_two_upgrade_paid,
 			"stage_two_unlock_ready": campaign_stage_two_unlock_ready,
 			"chapter_three_clear": campaign_chapter_three_clear,
 			"chapter_four_clear": campaign_chapter_four_clear,
@@ -990,6 +1008,10 @@ func _campaign_save_payload(checkpoint: String) -> Dictionary:
 			"summary": result_summary.duplicate(true),
 			"rewards_pending": rewards_pending.duplicate(true),
 			"last_growth_summary": last_growth_summary.duplicate(true),
+			"trait_return_to_result": result_trait_return,
+			"growth_report_state": growth_report_state.duplicate(true),
+			"bond_care_state": bond_care_state.duplicate(true),
+			"battle_experience": {"normal_budget": battle_shared_exp_budget, "earned_budget": battle_earned_shared_exp, "shared_awarded": battle_shared_exp_applied, "mvp_id": battle_mvp_id, "deployed_ids": battle_deployed_ids.duplicate(), "deployment_captured": battle_deployment_captured},
 			"growth_reviewed": result_growth_reviewed,
 			"growth_choice_monster_id": result_growth_choice_monster_id,
 			"growth_choice_applied": result_growth_choice_applied,
@@ -1357,6 +1379,8 @@ func _restore_campaign_payload(payload: Dictionary) -> bool:
 	campaign_chapter_two_started = bool(campaign.get("chapter_two_started", false))
 	campaign_stage_two_upgrade_funded = bool(campaign.get("stage_two_upgrade_funded", false))
 	campaign_stage_two_unlock_ready = bool(campaign.get("stage_two_unlock_ready", false))
+	var stage_idx_loaded := _castle_stage_index(castle_art_stage)
+	campaign_stage_two_upgrade_paid = bool(campaign.get("stage_two_upgrade_paid", false)) if campaign.has("stage_two_upgrade_paid") else (stage_idx_loaded >= 2 or campaign_stage_two_unlock_ready)
 	campaign_chapter_three_clear = bool(campaign.get("chapter_three_clear", false))
 	campaign_chapter_four_clear = bool(campaign.get("chapter_four_clear", false))
 	campaign_final_chapter_unlocked = bool(campaign.get("final_chapter_unlocked", false))
@@ -1373,6 +1397,18 @@ func _restore_campaign_payload(payload: Dictionary) -> bool:
 	last_security_grade = str(campaign.get("last_security_grade", ""))
 
 	var result: Dictionary = payload.get("result", {})
+	result_trait_return = bool(result.get("trait_return_to_result", false))
+	var saved_growth_report = result.get("growth_report_state", {})
+	growth_report_state = saved_growth_report.duplicate(true) if saved_growth_report is Dictionary else {}
+	var saved_care = result.get("bond_care_state",{})
+	bond_care_state = saved_care.duplicate(true) if saved_care is Dictionary else {}
+	var experience: Dictionary = result.get("battle_experience", {})
+	battle_deployed_ids.assign(experience.get("deployed_ids", []))
+	battle_deployment_captured = bool(experience.get("deployment_captured", false))
+	battle_earned_shared_exp = float(experience.get("earned_budget", -1.0))
+	battle_shared_exp_budget = int(experience.get("normal_budget", 0))
+	battle_shared_exp_applied = bool(experience.get("shared_awarded", false))
+	battle_mvp_id = _legacy_species_reference(str(experience.get("mvp_id", "")))
 	result_summary = result.get("summary", {}).duplicate(true)
 	rewards_pending = result.get("rewards_pending", {}).duplicate(true)
 	last_growth_summary = result.get("last_growth_summary", []).duplicate(true)
@@ -1786,6 +1822,7 @@ func _normalize_monster_roster_legacy_fields() -> void:
 		if not (monster_roster.get(monster_id) is Dictionary):
 			continue
 		var roster: Dictionary = monster_roster.get(monster_id)
+		MonsterGrowth.optional_defaults(roster)
 		if not roster.has("bond"):
 			roster["bond"] = clampi((int(roster.get("level", 1)) - 1) * 12, 0, 70)
 		roster["bond"] = clampi(int(roster.get("bond", 0)), 0, 100)
@@ -1893,36 +1930,55 @@ func _monster_bond_rank(bond: int) -> int:
 	return clampi(int(bond / 25), 0, 4)
 
 
+func _toggle_result_bond_cards() -> void:
+	set_meta("result_bond_cards_expanded",not bool(get_meta("result_bond_cards_expanded",false)))
+	_set_screen(Constants.SCREEN_RESULT,false)
+
+
+func _open_result_memory(monster_id: String, memory_id: String) -> bool:
+	if current_screen!=Constants.SCREEN_RESULT or not monster_roster.get(monster_id,{}).get("unlocked_memory_ids",[]).has(memory_id): return false
+	if not v130r_story.memory(self,monster_id,memory_id): return false
+	onboarding_dialogue_return_screen = Constants.SCREEN_RESULT
+	return true
+
+
 func _monster_bond_rank_name(bond: int) -> String:
 	return ["낯섦", "신뢰", "동료", "식구", "운명 공동체"][_monster_bond_rank(bond)]
 
 
-func _grant_monster_bond(monster_id: String, amount: int) -> Dictionary:
+func _grant_monster_bond(monster_id: String, amount: int, apply_difficulty: bool = true) -> Dictionary:
 	if not monster_roster.has(monster_id) or not (monster_roster.get(monster_id) is Dictionary):
 		return {}
 	var before := clampi(int(monster_roster[monster_id].get("bond", 0)), 0, 100)
-	var after := clampi(before + maxi(0, amount), 0, 100)
-	var rank_before := _monster_bond_rank(before)
+	var scaled_amount := roundi(maxi(0, amount) * (GameState.Difficulty.growth(GameState.difficulty, "bond") if apply_difficulty else 1.0))
+	var after := clampi(before + scaled_amount, 0, 100)
 	var rank_after := _monster_bond_rank(after)
 	monster_roster[monster_id]["bond"] = after
 	monster_roster[monster_id]["bond_rank"] = rank_after
 	support_mastery.record_bond(monster_id,before,after)
-	var unlocked_memory_id := ""
-	if rank_after > rank_before:
-		var custom_memory_ids: Dictionary = DataRegistry.monster(monster_id).get("bond_memory_ids", {})
-		unlocked_memory_id = str(custom_memory_ids.get(str(rank_after), "")) if not custom_memory_ids.is_empty() else "bond_%s_rank_%d" % [monster_id, rank_after]
-		if unlocked_memory_id != "" and DataRegistry.memory_entry(unlocked_memory_id).is_empty(): unlocked_memory_id = ""
-		if unlocked_memory_id != "":
-			var memory_ids: Array = monster_roster[monster_id].get("unlocked_memory_ids", [])
-			if not memory_ids.has(unlocked_memory_id):
-				memory_ids.append(unlocked_memory_id)
-			monster_roster[monster_id]["unlocked_memory_ids"] = memory_ids
+	var unlocked: Array = []
+	var memory_ids: Array = monster_roster[monster_id].get("unlocked_memory_ids",[])
+	var event_service = preload("res://scripts/systems/monsters/MonsterBondEventService.gd")
+	var instance := {"species_id":monster_id,"bond":after}
+	for event_id in event_service.eligible_event_ids(instance,update4_profile,DataRegistry.update4_bond_events):
+		var event_result := event_service.complete(update4_profile,instance,event_id,DataRegistry.update4_bond_events)
+		if event_result.get("ok",false):
+			update4_profile = event_result.profile
+			var memory_id := str(event_result.get("memory_id",""))
+			if memory_id!="" and not memory_ids.has(memory_id): memory_ids.append(memory_id); unlocked.append(memory_id)
+	var custom: Dictionary = DataRegistry.monster(monster_id).get("bond_memory_ids",{})
+	for rank in range(1,rank_after+1):
+		var memory_id := str(custom.get(str(rank),"bond_%s_rank_%d" % [monster_id,rank]))
+		if not DataRegistry.memory_entry(memory_id).is_empty() and not memory_ids.has(memory_id):
+			memory_ids.append(memory_id); unlocked.append(memory_id)
+	monster_roster[monster_id]["unlocked_memory_ids"] = memory_ids
 	return {
 		"before": before,
 		"after": after,
 		"gain": after - before,
 		"rank": rank_after,
-		"unlocked_memory_id": unlocked_memory_id
+		"unlocked_memory_id": str(unlocked.back()) if not unlocked.is_empty() else "",
+		"unlocked_memory_ids": unlocked
 	}
 
 func _init_room_directives() -> void:
@@ -4433,6 +4489,7 @@ func _set_screen(screen_name: String, allow_autosave: bool = true) -> void:
 	# refresh must never let hud.clear() destroy that owner.
 	if screen_name == Constants.SCREEN_COMBAT and current_screen == Constants.SCREEN_COMBAT and start_flow.has_live_battle_view():
 		return
+	if screen_name not in [Constants.SCREEN_MONSTER,Constants.SCREEN_RESULT]: result_trait_return=false
 	start_flow.before_screen_change(screen_name)
 	if screen_name not in [Constants.SCREEN_MONSTER,Constants.SCREEN_CHRONICLE,Constants.SCREEN_ENDING_ARCHIVE,Constants.SCREEN_SETTINGS]:
 		records_companion_return = false
@@ -4607,10 +4664,10 @@ func _on_ui_button_audio(button: BaseButton) -> void:
 	if bool(button.get_meta("ui_audio_silent", false)):
 		return
 	var lowered_text: String
-	if UISettings.is_mobile_input() and not button is Button:
-		lowered_text = button.tooltip_text.to_lower()
+	if button is Button:
+		lowered_text = button.text.to_lower()
 	else:
-		lowered_text = str(button.text).to_lower()
+		lowered_text = button.tooltip_text.to_lower()
 	var action_id := "click"
 	var semantic_state := str(button.get_meta("ui_semantic_state", "default"))
 	var grade := str(button.get_meta("ui_button_grade", "legacy"))
@@ -4778,22 +4835,11 @@ func _update_world_render_visibility() -> void:
 func _update_stage_ambience() -> void:
 	if stage_ambience_player == null:
 		return
-	var ambience_event_id := _stage_ambience_event_for_stage(castle_art_stage)
-	var should_play := ambience_event_id != "" and current_screen in WORLD_RENDER_SCREENS
-	if not should_play:
-		if stage_ambience_player.playing:
-			stage_ambience_player.stop()
-		return
-	if stage_ambience_event_id != ambience_event_id or stage_ambience_player.stream == null:
-		if stage_ambience_player.playing:
-			stage_ambience_player.stop()
-		stage_ambience_player.stream = _stage_ambience_stream(ambience_event_id)
-		stage_ambience_event_id = ambience_event_id
-	if stage_ambience_player.stream == null:
-		return
-	stage_ambience_player.bus = AudioSettings.AMBIENCE_BUS
-	if not stage_ambience_player.playing:
-		stage_ambience_player.play()
+	# Legacy stage ambience tracks contain rhythmic clapping artifacts that clash with management/combat BGM.
+	if stage_ambience_player.playing:
+		stage_ambience_player.stop()
+	stage_ambience_player.stream = null
+	stage_ambience_event_id = ""
 
 
 func _stage_ambience_event_for_stage(stage_id: String) -> String:
@@ -4836,7 +4882,12 @@ func _update_combat_music(_previous_screen: String, next_screen: String) -> void
 		return
 	if state == music_rotation_state and scene == music_rotation_scene and combat_music_active: return
 	music_rotation_state = state; music_rotation_scene = scene
-	_play_rotation_event(music_rotation.next_event(scene,MusicStateResolverScript.event_for_state(state)),"state")
+	var preferred := MusicStateResolverScript.event_for_state(state) if state in [
+		MusicStateResolverScript.STATE_COMBAT_LATE_RISK,
+		MusicStateResolverScript.STATE_COMBAT_BOSS,
+		MusicStateResolverScript.STATE_FINAL_ENDING
+	] else ""
+	_play_rotation_event(music_rotation.next_event(scene,preferred),"state")
 
 func _music_rotation_scene_for(screen_name: String, state: String) -> String:
 	if state == MusicStateResolverScript.STATE_FINAL_ENDING: return "final_ending"
@@ -5299,6 +5350,10 @@ func _open_record_companion(id: String, codex: bool) -> void:
 	_set_screen(Constants.SCREEN_MONSTER)
 
 func _return_from_monster_records() -> void:
+	if result_trait_return:
+		result_trait_return=false
+		_set_screen(Constants.SCREEN_RESULT)
+		return
 	if records_companion_return:
 		records_companion_return = false
 		_open_chronicle()
@@ -5430,7 +5485,10 @@ func _build_settings_display_category(parent: Control) -> void:
 	hud.label(parent,continuity.localized("그래픽: 색 조화","Graphics: Color harmony","图形：色彩协调"),Vector2(40,556),Vector2(450,36),22,Color("#f3eadc"))
 	hud.option_button(parent,Rect2(520,550,362,54),[{"label":continuity.localized("켜기","On","开启"),"value":"on"},{"label":continuity.localized("끄기","Off","关闭"),"value":"off"}],"on" if UISettings.color_harmony_enabled else "off",func(value): UISettings.set_color_harmony_enabled(value=="on",false),20,"ColorHarmonyOption")
 	hud.label(parent,continuity.localized("캐릭터 색과 그림자를 배경에 맞춥니다.","Blends character colors and shadows with the environment.","让角色色彩与阴影融入环境。"),Vector2(40,610),Vector2(842,54),20,Color("#bdb3c6"),HORIZONTAL_ALIGNMENT_LEFT,"",UIFontScript.ROLE_BODY,VERTICAL_ALIGNMENT_TOP,TextServer.AUTOWRAP_WORD_SMART,2)
-	for entry in [[148,"info"],[284,"settings"],[420,"encyclopedia"],[556,"settings"]]: settings_workspace.field_card(parent,entry[0],124,entry[1])
+	hud.label(parent,continuity.localized("성 안 자율 수다 표시","Castle idle chatter","显示城内魔物闲聊"),Vector2(40,692),Vector2(450,36),22,Color("#f3eadc"))
+	hud.option_button(parent,Rect2(520,686,362,54),[{"label":continuity.localized("표시","Show","显示"),"value":"on"},{"label":continuity.localized("끄기","Hide","隐藏"),"value":"off"}],"on" if UISettings.castle_chatter_enabled else "off",Callable(self,"_on_castle_chatter_preview_changed"),20,"CastleChatterOption")
+	hud.label(parent,continuity.localized("관리 화면에서 몬스터가 자리 주변을 거닐며 짧은 대화를 나눕니다.","Defenders stroll gently near their posts and share brief bubbles.","在管理画面中魔物会在岗哨旁轻缓踱步并气泡闲聊。"),Vector2(40,746),Vector2(842,54),20,Color("#bdb3c6"),HORIZONTAL_ALIGNMENT_LEFT,"",UIFontScript.ROLE_BODY,VERTICAL_ALIGNMENT_TOP,TextServer.AUTOWRAP_WORD_SMART,2)
+	for entry in [[148,"info"],[284,"settings"],[420,"encyclopedia"],[556,"settings"],[692,"info"]]: settings_workspace.field_card(parent,entry[0],124,entry[1])
 
 func _build_settings_combat_category(parent: Control) -> void:
 	hud.label(parent, continuity.localized("전투 연출", "Combat effects", "战斗演出"), Vector2(40, 28), Vector2(850, 44), 26, Color("#f3eadc"), HORIZONTAL_ALIGNMENT_LEFT, "", UIFontScript.ROLE_EMPHASIS)
@@ -5513,6 +5571,10 @@ func _reset_skill_cutscene_history_preview() -> void:
 
 func _on_combat_effects_preview_changed(value: String) -> void:
 	UISettings.set_reduce_combat_effects(value == "reduced", false)
+	_rebuild_settings_screen()
+
+func _on_castle_chatter_preview_changed(value: String) -> void:
+	UISettings.set_castle_chatter_enabled(value == "on", false)
 	_rebuild_settings_screen()
 
 func _build_combat_speed_setting_row(parent: Control, y: float) -> void:
@@ -5771,6 +5833,7 @@ func _reset_settings_category() -> void:
 			settings_accessibility_draft.objective_alert_volume = CouncilChronicleScript.default_accessibility().objective_alert_volume
 		"display":
 			UISettings.set_color_harmony_enabled(true,false)
+			UISettings.set_castle_chatter_enabled(UISettings.DEFAULT_CASTLE_CHATTER_ENABLED, false)
 			UISettings.set_text_scale(UISettings.DEFAULT_TEXT_SCALE, false)
 			UISettings.set_layout_mode(UISettings.DEFAULT_LAYOUT_MODE, false)
 			UISettings.set_window_mode(UISettings.DEFAULT_WINDOW_MODE, false)
@@ -6168,7 +6231,8 @@ func _ensure_update4_council_roster() -> void:
 			"unlocked_memory_ids": instance.get("unlocked_memory_ids", []).duplicate(),
 			"specialization_id": str(instance.get("specialization_id", "")),
 			"evolution_id": str(instance.get("evolution_id", "")),
-			"room": room_id
+			"room": room_id,
+			"personal_record": {"joined_day":GameState.day}
 		}
 	deployed_instance_ids.clear()
 	var owned:Array=_contract_owned_instance_ids(true)
@@ -6641,13 +6705,30 @@ func _cancel_update3_duo_link_loadout() -> void:
 
 
 func _update3_duo_loadout_edit_available() -> bool:
-	return campaign_cycle_index >= 2 and bool(update3_active_run.get("update3_enabled", false)) and bool(update3_active_run.get("duo_link_loadout_confirmed", false)) and not campaign_postgame_active
+	if campaign_postgame_active:
+		return false
+	if campaign_cycle_index >= 2:
+		return bool(update3_active_run.get("update3_enabled", false)) and bool(update3_active_run.get("duo_link_loadout_confirmed", false))
+	return GameState.day >= 8 or not update3_profile.get("duo_links", {}).get("unlocked", []).is_empty()
 
 
 func _open_update3_duo_link_loadout() -> void:
 	if not _update3_duo_loadout_edit_available():
 		return
+	if campaign_cycle_index < 2:
+		set_meta("v130r_duo_loadout", true)
 	_set_screen(Constants.SCREEN_DUO_LINK_LOADOUT)
+
+
+func _auto_equip_duo_link_if_room(link_id: String) -> void:
+	if link_id == "":
+		return
+	var equipped: Array = update3_active_run.get("equipped_duo_links", [])
+	if equipped.size() >= DuoLinkServiceScript.MAX_EQUIPPED or equipped.has(link_id):
+		return
+	var result := DuoLinkServiceScript.equip(update3_profile, update3_active_run, link_id, DataRegistry.update3_duo_links)
+	if bool(result.get("ok", false)):
+		update3_active_run = result.get("active_run", update3_active_run).duplicate(true)
 
 
 func _update3_duo_link_hud_state() -> Dictionary:
@@ -6890,6 +6971,7 @@ func _add_contract_monster_to_roster(contract_id: String) -> void:
 		"bond_rank": int(instance.get("bond_rank", 0)),
 		"unlocked_memory_ids": instance.get("unlocked_memory_ids", []).duplicate(),
 		"room": recommended_room,
+		"personal_record": {"joined_day":GameState.day},
 		"contract_cycle": campaign_cycle_index,
 		"defense_enabled": _contract_combat_asset_ready(contract_id)
 	}
@@ -6946,7 +7028,8 @@ func _add_update3_monster_to_roster(species_id: String, instance_id: String) -> 
 		"bond_rank": int(instance.get("bond_rank", 0)),
 		"unlocked_memory_ids": instance.get("unlocked_memory_ids", []).duplicate(),
 		"room": recommended_room,
-		"contract_cycle": campaign_cycle_index
+		"contract_cycle": campaign_cycle_index,
+		"personal_record": {"joined_day":GameState.day}
 	}
 	return true
 
@@ -7171,7 +7254,7 @@ func _connect_dialogue_click(panel: Control, text: Control, advance: Callable) -
 		control.gui_input.connect(_on_dialogue_panel_input.bind(control, advance))
 
 func _on_dialogue_panel_input(event: InputEvent, control: Control, advance: Callable) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed and not event.double_click:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		control.accept_event()
 		advance.call()
 
@@ -7180,16 +7263,22 @@ func _onboarding_portrait_texture(path: String) -> Texture2D:
 		return onboarding_portrait_texture_cache[path]
 	var texture := _load_png(path)
 	if texture != null and path.contains("/portraits/uiux3d/"):
-		var image := texture.get_image()
-		if image != null:
-			if image.is_compressed():
-				image.decompress()
-			var bounds := image.get_used_rect()
-			if bounds.has_area():
-				var cropped := AtlasTexture.new()
-				cropped.atlas = texture
-				cropped.region = Rect2(bounds)
-				texture = cropped
+		var bounds := Rect2i()
+		var pre: Dictionary = StoryDialoguePresenterScript.precomputed_entry(path)
+		var u = pre.get("used", [])
+		if u is Array and u.size() == 4:
+			bounds = Rect2i(int(u[0]), int(u[1]), int(u[2]), int(u[3]))
+		else:
+			var image := texture.get_image()
+			if image != null:
+				if image.is_compressed():
+					image.decompress()
+				bounds = image.get_used_rect()
+		if bounds.has_area():
+			var cropped := AtlasTexture.new()
+			cropped.atlas = texture
+			cropped.region = Rect2(bounds)
+			texture = cropped
 	onboarding_portrait_texture_cache[path] = texture
 	return texture
 
@@ -7211,7 +7300,7 @@ func _onboarding_add_portrait(parent: Control, rect: Rect2, speaker_id: String, 
 	var texture := _onboarding_portrait_texture(portrait_path)
 	var display_rect: Rect2 = image_rect
 	var character_scale := 1.0 if speaker_id == "CHR_DARKLORD_PLAYER" else 0.8
-	var fit_character := portrait_path.contains("/portraits/uiux3d/") or portrait_path.contains("/portraits/uiux_evolution/") or portrait_path.contains("/portraits/uiux_crowns/") or portrait_path.contains("/portraits/update4/crowns/")
+	var fit_character := portrait_path.contains("/portraits/uiux3d/") or portrait_path.contains("/portraits/uiux_evolution/") or portrait_path.contains("/portraits/uiux_crowns/") or portrait_path.contains("/portraits/update4/crowns/") or portrait_path.contains("/portraits/v140_promotion/")
 	if texture != null and fit_character:
 		var texture_size := texture.get_size()
 		var fit_scale := minf(image_rect.size.x / texture_size.x, image_rect.size.y / texture_size.y)
@@ -7281,6 +7370,8 @@ func _onboarding_start_quick_game() -> void:
 	_onboarding_enter_management_day(1, false)
 
 func _onboarding_reset_game(preserve_story_read_state: bool = false) -> void:
+	growth_report_state.clear()
+	bond_care_state.clear()
 	AchievementService.fresh_campaign()
 	var preserved_difficulty: String = GameState.difficulty
 	var preserved_story_cues: Array[String] = story_director.seen_cue_ids.duplicate()
@@ -7348,6 +7439,7 @@ func _onboarding_reset_game(preserve_story_read_state: bool = false) -> void:
 	_init_roster()
 	_init_room_directives()
 	global_directive = Constants.DIRECTIVE_DEFENSE
+	for roster in monster_roster.values(): preload("res://scripts/systems/monsters/MonsterBond.gd").joined(roster)
 	selected_room = "entrance"
 	selected_monster_id = "slime"
 	onboarding_stage_id = "LV00_TITLE_BOOT"
@@ -7392,6 +7484,7 @@ func _reset_raid_state() -> void:
 	campaign_stage_two_prepared = false
 	campaign_chapter_two_started = false
 	campaign_stage_two_upgrade_funded = false
+	campaign_stage_two_upgrade_paid = false
 	campaign_stage_two_unlock_ready = false
 	campaign_chapter_three_clear = false
 	campaign_chapter_four_clear = false
@@ -7546,6 +7639,7 @@ func _story_context(extra: Dictionary = {}) -> Dictionary:
 		"treasure_gold_stolen_this_battle": treasure_gold_stolen_this_battle,
 		"facility_damaged": facility_disables_this_battle > 0,
 		"stage_two_upgrade_funded": campaign_stage_two_upgrade_funded,
+		"stage_two_upgrade_paid": campaign_stage_two_upgrade_paid,
 		"first_promotion_monster_id": _story_promoted_monster_id(0),
 		"second_promotion_monster_id": _story_promoted_monster_id(1),
 		"day29_declaration": _campaign_final_declaration_id(),
@@ -7589,6 +7683,7 @@ func _clear_story_raid_scope() -> void:
 
 
 func _story_begin_trigger(trigger: String, facts: Dictionary = {}, return_screen: String = "", action: String = "", force_replay: bool = false, day: int = 0) -> bool:
+	if _retry_skip_presentation() and trigger in ["management_entered","placement_confirmed","precombat_confirmed","combat_started"] and not force_replay: return false
 	if _update4_council_mode_active(): return false
 	if not story_feature_enabled or story_director.is_active():
 		return false
@@ -7981,7 +8076,13 @@ func _current_stage_deployment_limit() -> int:
 	return ContractRosterServiceScript.stage_deployment_limit(castle_art_stage) + int(round(_update2_cycle_effect_value("deployment_limit_bonus", 0.0)))
 
 func _current_skill_mana_cost(skill: Dictionary,caster:Node=null) -> int:
-	var cost:int=maxi(0,ceili(float(skill.get("cost_mana",0))*_update2_cycle_effect_value("skill_mana_cost_multiplier",1.0)))
+	var mana: float=float(skill.get("cost_mana",0))
+	if is_instance_valid(caster):
+		var promotion: Dictionary=_monster_promotion_rule(str(caster.unit_id))
+		var id: String=str(promotion.get("skill_upgrade",{}).get("skill_id",""))
+		if promotion.get("behavior_status","")=="implemented_0189b" and (skill==DataRegistry.skill(id) or skill.get("promotion_source_skill","")==id):
+			mana=float(promotion.get("behavior_parameters",{}).get("cost_mana_override",mana))
+	var cost:int=maxi(0,ceili(mana*_update2_cycle_effect_value("skill_mana_cost_multiplier",1.0)))
 	if cost>0 and is_instance_valid(caster) and not caster.is_queued_for_deletion() and caster.is_alive() and combat_scene._active_crown_id(caster)=="crown_pynn_castle_flame_sage":
 		var efficiency:float=maxf(1.0,float(DataRegistry.update4_crown_evolutions.crown_pynn_castle_flame_sage.stat_multipliers.get("mana_efficiency",1.0)))
 		cost=maxi(1,roundi(float(cost)/efficiency))
@@ -8056,8 +8157,8 @@ func _onboarding_complete_dialogue_action(action: String, return_screen: String)
 			start_flow.enter_day1()
 		"v130r_story":
 			v130r_story.finish(self)
-			_set_screen(Constants.SCREEN_MANAGEMENT)
-			if start_flow.fresh and not start_flow.intro_complete: start_flow.after_intro.call_deferred()
+			_set_screen(return_screen)
+			if return_screen==Constants.SCREEN_MANAGEMENT and start_flow.fresh and not start_flow.intro_complete: start_flow.after_intro.call_deferred()
 		"v130r_first_battle":
 			v130r_story.finish(self)
 			_set_screen(Constants.SCREEN_MANAGEMENT)
@@ -9151,6 +9252,7 @@ func _choose_update3_event(event_id: String, choice_id: String) -> void:
 			_log(str(memory_result.get("error", "합동 기억을 해금하지 못했습니다.")))
 			return
 		update3_profile = memory_result.get("profile", update3_profile).duplicate(true)
+		_auto_equip_duo_link_if_room(str(memory_result.get("link_id", "")))
 		_record_update3_metric_count("new_duo_memories_this_run", 1)
 		_log("합동 기억 해금 · %s" % str(DataRegistry.update3_duo_links.get(str(memory_result.get("link_id", "")), {}).get("display_name", "")))
 	_apply_update3_event_resource_effects(result.get("effects", {}))
@@ -9263,11 +9365,12 @@ func _apply_campaign_result_flags(win: bool) -> void:
 		campaign_stage_two_prepared = true
 	if bool(info.get("chapter_two_started", false)):
 		campaign_chapter_two_started = true
-	if bool(info.get("stage_two_upgrade_review", false)) and GameState.can_pay(_stage_two_upgrade_cost()):
+	if bool(info.get("stage_two_upgrade_review", false)) and (campaign_stage_two_upgrade_paid or GameState.can_pay(_stage_two_upgrade_cost())):
 		campaign_stage_two_upgrade_funded = true
-	if bool(info.get("stage_two_unlock_review", false)) and _stage_two_upgrade_budget_ready():
-		campaign_stage_two_upgrade_funded = true
-		campaign_stage_two_unlock_ready = true
+	if (bool(info.get("stage_two_unlock_review", false)) or (GameState.day >= 15 and not campaign_stage_two_unlock_ready)) and _stage_two_upgrade_budget_ready():
+		if _pay_stage_two_upgrade_if_needed():
+			campaign_stage_two_upgrade_funded = true
+			campaign_stage_two_unlock_ready = true
 	if bool(info.get("chapter_three_clear", false)):
 		campaign_chapter_three_clear = true
 	if bool(info.get("chapter_four_clear", false)):
@@ -9280,6 +9383,7 @@ func _apply_campaign_result_flags(win: bool) -> void:
 		campaign_final_preparation_confirmed = true
 	if _is_regular_campaign_final_battle():
 		campaign_completed = true
+		_record_difficulty_clear_seal()
 		campaign_final_battle_outcome = "victory"
 		update3_profile = CastleHeartServiceScript.record_campaign_clear(update3_profile, update3_active_run)
 		update3_profile = FrontCampaignServiceScript.record_front_clear(update3_profile, update3_active_run, DataRegistry.update3_fronts)
@@ -9299,8 +9403,10 @@ func _apply_council_plot_progression(win: bool) -> void:
 	var info: Dictionary = DataRegistry.campaign_day(GameState.day)
 	if bool(info.get("chapter_two_started",false)): campaign_chapter_two_started = true
 	if bool(info.get("stage_two_prepared",false)): campaign_stage_two_prepared = true
-	if GameState.day >= 14 and GameState.can_pay(_stage_two_upgrade_cost()): campaign_stage_two_upgrade_funded = true
-	if GameState.day >= 15 and campaign_stage_two_upgrade_funded and GameState.can_pay(_stage_two_upgrade_cost()): campaign_stage_two_unlock_ready = true
+	if GameState.day >= 14 and (campaign_stage_two_upgrade_paid or GameState.can_pay(_stage_two_upgrade_cost())):
+		campaign_stage_two_upgrade_funded = true
+	if GameState.day >= 15 and campaign_stage_two_upgrade_funded and _pay_stage_two_upgrade_if_needed():
+		campaign_stage_two_unlock_ready = true
 	if bool(info.get("chapter_three_clear",false)): campaign_chapter_three_clear = true
 	if bool(info.get("final_upgrade_ready",false)): campaign_final_upgrade_ready = true
 	for id in DataRegistry.castle_evolution_stage_ids():
@@ -9331,6 +9437,7 @@ func _apply_update4_campaign_result_flags(win: bool) -> void:
 	if not _is_regular_campaign_final_battle():
 		return
 	campaign_completed = true
+	_record_difficulty_clear_seal()
 	campaign_final_battle_outcome = "victory"
 	_finalize_update4_council_ending()
 
@@ -9462,7 +9569,20 @@ func _stage_two_upgrade_cost() -> Dictionary:
 func _stage_two_upgrade_cost_label() -> String:
 	return _cost_label(_stage_two_upgrade_cost())
 
+func _pay_stage_two_upgrade_if_needed() -> bool:
+	if campaign_stage_two_upgrade_paid:
+		return true
+	var cost := _stage_two_upgrade_cost()
+	if not GameState.can_pay(cost):
+		return false
+	if not GameState.pay(cost):
+		return false
+	campaign_stage_two_upgrade_paid = true
+	return true
+
 func _stage_two_upgrade_budget_ready() -> bool:
+	if campaign_stage_two_upgrade_paid:
+		return true
 	# DAY14's result is historical. DAY15 income/Undo may finish funding later.
 	# Recheck the balance without mutating save flags from a UI/preflight query.
 	var review_available := campaign_stage_two_upgrade_funded or (
@@ -9520,6 +9640,8 @@ func _settle_update4_region_chapter(slot: int) -> void:
 	_log("지역 헌장 정산 · %s · %s" % [str(DataRegistry.update4_regions.get(region_id, {}).get("display_name", region_id)), "의회 인장 획득" if bool(result.get("charter_completed", false)) else "헌장 미달 · 대체 인장 획득"])
 
 func _enter_campaign_management_day(show_intro: bool = true) -> void:
+	if _retry_skip_presentation():
+		story_director.cancel_active_scene(); onboarding_dialogue_queue.clear()
 	_sync_update4_council_day_state()
 	if _update4_council_mode_active():
 		update4_active_run = OutpostEncounterServiceScript.apply_day_start_recovery(update4_active_run, GameState.day)
@@ -9540,6 +9662,7 @@ func _enter_campaign_management_day(show_intro: bool = true) -> void:
 		_apply_campaign_day_entry(GameState.day)
 	preload("res://scripts/map_builder/ApprovedGradeProgression.gd").sync_campaign_day(self)
 	_set_screen(Constants.SCREEN_MANAGEMENT)
+	if _retry_skip_presentation(): return
 	var dialogue_started := false
 	if _campaign_final_declaration_required():
 		if _campaign_final_declaration_pending():
@@ -9659,6 +9782,7 @@ func _confirm_management_only_day() -> void:
 			return
 		_set_update4_council_day_state(completed.get("state", {}))
 	last_growth_summary.clear()
+	last_growth_summary=_settle_management_facilities()
 	result_growth_reviewed = true
 	result_growth_choice_monster_id = ""
 	result_growth_choice_applied = false
@@ -9670,7 +9794,7 @@ func _confirm_management_only_day() -> void:
 		"management_only": true,
 		"rewards": {},
 		"lines": lines,
-		"growth": [],
+		"growth": last_growth_summary.duplicate(true),
 		"metrics": {
 			"management_only": true,
 			"day": GameState.day,
@@ -9679,6 +9803,22 @@ func _confirm_management_only_day() -> void:
 	}
 	_log("DAY %d 최종 준비를 확정했습니다. 전투 없이 결산으로 이동합니다." % GameState.day)
 	_set_screen(Constants.SCREEN_RESULT)
+
+func _settle_management_facilities() -> Array:
+	var grade=preload("res://scripts/map_builder/ApprovedGradeProgression.gd")
+	if not grade.enabled(): return []
+	var session: Dictionary=grade.load_session(self)
+	var reward:=preload("res://scripts/systems/FacilityGrowth.gd").claim_daily(session.layout,session.defenders,preload("res://scripts/map_builder/ApprovedMonsterPlacement.gd").roster(self))
+	if reward.is_empty(): return []
+	var rows: Array=[]
+	for id in reward.nest_ids:
+		var gain:=preload("res://scripts/systems/FacilityGrowth.gd").grant_nest_bond(self,str(id),int(preload("res://scripts/systems/FacilityGrowth.gd").catalog.daily.nest_bond))
+		if gain.is_empty(): continue
+		rows.append({"monster_id":id,"bond_before":gain.before,"bond_after":gain.after,"bond_gain":gain.gain,"unlocked_memory_id":gain.unlocked_memory_id,"new_memory_ids":gain.unlocked_memory_ids})
+	GameState.add_rewards({"gold":int(reward.gold)})
+	session.layout.resources.gold=GameState.gold
+	grade.stash(self,session.layout,session.defenders)
+	return rows
 
 
 func _campaign_final_declaration_required() -> bool:
@@ -10056,9 +10196,11 @@ func _show_campaign_ending() -> void:
 	_set_screen(Constants.SCREEN_ENDING)
 
 func _build_campaign_ending_ui() -> void:
+	call_deferred("_show_difficulty_seal")
 	var info := _campaign_day_info(REGULAR_CAMPAIGN_FINAL_DAY)
 	var ending := _campaign_ending_data()
 	var screen := _onboarding_screen_panel(Color("#050407ff"))
+	screen.name="CampaignEndingWorkspace"
 	_onboarding_add_scene_illustration(screen, Rect2(0, 0, 1920, 1080), str(ending.get("illustration", "")))
 	_onboarding_child_panel(screen, Rect2(1030, 70, 820, 880), Color("#0b0711dc"), Color("#9b6a27"))
 	var ending_emblem_path := str(ending.get("emblem", ""))
@@ -10287,7 +10429,12 @@ func _write_campaign_legacy_snapshots() -> bool:
 	var v5_profile: Dictionary = v5_envelope.get("profile", {}).duplicate(true)
 	for key in CampaignModeServiceScript.default_profile().keys():
 		if update4_profile.has(key):
-			v5_profile[key] = update4_profile.get(key).duplicate(true) if update4_profile.get(key) is Dictionary or update4_profile.get(key) is Array else update4_profile.get(key)
+			if key=="unlocked_memory_ids":
+				var memory_ids: Array = v5_profile.get(key,[]).duplicate()
+				for memory_id in update4_profile[key]:
+					if not memory_ids.has(memory_id): memory_ids.append(memory_id)
+				v5_profile[key] = memory_ids
+			else: v5_profile[key] = update4_profile.get(key).duplicate(true) if update4_profile.get(key) is Dictionary or update4_profile.get(key) is Array else update4_profile.get(key)
 	v5_envelope["profile"] = v5_profile
 	var v5_active_run: Dictionary = v5_envelope.get("active_run", {}).duplicate(true)
 	for key in CampaignModeServiceScript.default_active_run().keys():
@@ -10312,6 +10459,7 @@ func _update3_save_catalogs() -> Dictionary:
 	}
 
 func _prepare_finale_retry() -> void:
+	GameState.begin_retry()
 	_clear_story_battle_scope()
 	GameState.victory = false
 	GameState.defeat = false
@@ -10398,7 +10546,7 @@ func _consume_defense_modifiers() -> void:
 
 func _unlock_kobold_scout_commander() -> void:
 	if monster_roster.has(KOBOLD_SCOUT_ID):
-		monster_roster[KOBOLD_SCOUT_ID]["defense_enabled"] = false
+		monster_roster[KOBOLD_SCOUT_ID]["defense_enabled"] = str(monster_roster[KOBOLD_SCOUT_ID].get("promotion_id",""))=="kobold_scout_thousand_tracks"
 		monster_roster[KOBOLD_SCOUT_ID]["raid_support"] = true
 		if not monster_roster[KOBOLD_SCOUT_ID].has("bond"):
 			monster_roster[KOBOLD_SCOUT_ID]["bond"] = 0
@@ -10414,7 +10562,8 @@ func _unlock_kobold_scout_commander() -> void:
 		"unlocked_memory_ids": [],
 		"room": "barracks",
 		"defense_enabled": false,
-		"raid_support": true
+		"raid_support": true,
+		"personal_record": {"joined_day":GameState.day}
 	}
 	_log("코볼트 척후대장 로로가 합류했습니다. 원정 보상 악명을 조금 더 올립니다.")
 
@@ -10708,6 +10857,9 @@ func _commit_selected_raid() -> void:
 	var fixed_captain_id := _raid_fixed_captain_id(mission)
 	if fixed_captain_id != "":
 		expedition_members.push_front(fixed_captain_id)
+	if KOBOLD_SCOUT_ID in expedition_members:
+		_grant_rolo_activity_exp("expedition", raid_selected_mission_id)
+	var promotion_growth := _promotion_expedition_growth(expedition_members,raid_selected_mission_id)
 	for monster_id_value in expedition_members:
 		var monster_id := str(monster_id_value)
 		var bond_result := _grant_monster_bond(monster_id, 8 if monster_id == KOBOLD_SCOUT_ID else 4)
@@ -10723,6 +10875,7 @@ func _commit_selected_raid() -> void:
 		completed_raids[flag] = true
 	var success_lines: Array = mission.get("success_lines", [])
 	last_raid_result = {
+		"promotion_growth":promotion_growth,
 		"mission_id": raid_selected_mission_id,
 		"risk_level": _raid_risk_level(mission),
 		"cost": cost.duplicate(true),
@@ -10750,12 +10903,37 @@ func _story_after_raid_completed() -> void:
 
 func _raid_reward_with_bonus(mission: Dictionary) -> Dictionary:
 	var reward: Dictionary = mission.get("reward", {}).duplicate(true)
+	if _promotion_captain_in_raid(mission):
+		var multiplier: float=float(_monster_promotion_rule(KOBOLD_SCOUT_ID).get("behavior_parameters",{}).get("expedition_gold_multiplier",1.12))
+		reward["gold"]=int(reward.get("gold",0))+roundi(float(reward.get("gold",0))*(multiplier-1))
 	var base_infamy = int(reward.get("infamy", 0))
 	if _raid_fixed_captain_id(mission) == KOBOLD_SCOUT_ID and base_infamy > 0:
 		var extra := float(preload("res://scripts/systems/SpecializationEffects.gd").flag(_monster_specialization(KOBOLD_SCOUT_ID),"raid_infamy_bonus",0.0))
 		var bonus = int(ceil(float(base_infamy) * (0.10+extra)))
 		reward["infamy"] = base_infamy + bonus
 	return reward
+
+func _promotion_captain_in_raid(mission: Dictionary) -> bool:
+	return str(monster_roster.get(KOBOLD_SCOUT_ID,{}).get("promotion_id",""))=="kobold_scout_expedition_captain" and (KOBOLD_SCOUT_ID in raid_selected_monster_ids or _raid_fixed_captain_id(mission)==KOBOLD_SCOUT_ID)
+
+func _promotion_expedition_growth(members: Array, mission_id: String) -> Dictionary:
+	var result: Dictionary={}
+	if KOBOLD_SCOUT_ID not in members or str(monster_roster.get(KOBOLD_SCOUT_ID,{}).get("promotion_id",""))!="kobold_scout_expedition_captain": return result
+	var parameters: Dictionary=_monster_promotion_rule(KOBOLD_SCOUT_ID).get("behavior_parameters",{})
+	var base: float=float(preload("res://scripts/systems/monsters/PromotionRules.gd").catalog.expedition_companion_base_exp)
+	var bonus:=roundi(base*(float(parameters.get("companion_xp_multiplier",1.15))-1)*GameState.Difficulty.growth(GameState.difficulty,"experience"))
+	for id in members:
+		if id==KOBOLD_SCOUT_ID or not monster_roster.has(id): continue
+		var roster: Dictionary=monster_roster[id]
+		# Current expeditions resolve with all listed members alive; no history inferred.
+		var activities: Array=roster.get("growth_activity_ids",[]).duplicate()
+		var token: String="promotion_raid:"+mission_id
+		if token in activities: continue
+		roster["exp"]=int(roster.get("exp",0))+bonus
+		_apply_monster_levelups(id)
+		activities.append(token); roster["growth_activity_ids"]=activities
+		result[id]=bonus
+	return result
 
 func _raid_selected_names() -> String:
 	var names: Array[String] = []
@@ -11620,6 +11798,7 @@ func _tutorial_enemy_rect() -> Rect2:
 	return Rect2(20, 710, 360, 288).grow(8)
 
 func _tutorial_allows(action_id: String, payload: Dictionary = {}) -> bool:
+	if _retry_skip_presentation(): return true
 	if not onboarding_enabled or not tutorial_gate_enabled:
 		return true
 	if not tutorial_manager.is_active_for_stage(onboarding_stage_id):
@@ -12230,7 +12409,7 @@ func _management_start_state(approved_map: bool = false) -> Dictionary:
 		result.merge({"blocked_reason": "첫 승급을 먼저 완료하세요.", "reason_code": "first_promotion", "required_action_id": "monsters"}, true)
 		return result
 	if (not onboarding_enabled or GameState.onboarding_complete) and _stage_two_upgrade_required_for_current_day() and not _stage_two_upgrade_budget_ready():
-		result.merge({"blocked_reason": "Stage 02 심사에 필요한 금화 720·악명 720을 보유하세요. 심사 시 차감되지 않습니다.", "reason_code": "stage_two_budget"}, true)
+		result.merge({"blocked_reason": "Stage 02 승격에 필요한 금화 720·악명 720을 보유하세요. 승격 확정 시 소모됩니다.", "reason_code": "stage_two_budget"}, true)
 		return result
 	if (not onboarding_enabled or GameState.onboarding_complete) and not _has_defense_wave_for_day(GameState.day):
 		result.merge({"blocked_reason": "오늘 진행할 방어 일정이 없습니다.", "reason_code": "no_wave"}, true)
@@ -12392,7 +12571,7 @@ func _start_combat() -> void:
 		_open_monster_screen()
 		return
 	if (not onboarding_enabled or GameState.onboarding_complete) and _stage_two_upgrade_required_for_current_day() and not _stage_two_upgrade_budget_ready():
-		_log("DAY %d 전투는 Stage 02 심사에 필요한 금화 720·악명 720을 보유한 뒤 시작할 수 있습니다. 심사 시 차감되지 않습니다." % GameState.day)
+		_log("DAY %d 전투는 Stage 02 승격에 필요한 금화 720·악명 720을 보유한 뒤 시작할 수 있습니다. 승격 확정 시 소모됩니다." % GameState.day)
 		return
 	if not _ensure_required_main_route_for_current_layout("전투 시작"):
 		return
@@ -12434,6 +12613,7 @@ func _create_unit(source_id: String, stats: Dictionary, faction: String, room_id
 	if faction == Constants.FACTION_MONSTER and monster_roster.has(source_id):
 		unit.display_name = _monster_companion_name(source_id)
 		unit.name_label.text = unit.display_name
+		_apply_companion_label(unit.name_label,source_id)
 	_connect_combat_unit(unit)
 	return unit
 
@@ -12919,9 +13099,7 @@ func _scaled_monster_stats(monster_id: String, preview_level: int = -1) -> Dicti
 	var stats = DataRegistry.monster(monster_id).duplicate(true)
 	var roster: Dictionary = monster_roster[monster_id]
 	var level = preview_level if preview_level > 0 else int(roster["level"])
-	stats["max_hp"] = int(stats.get("max_hp", 100)) + (level - 1) * 20
-	stats["atk"] = int(stats.get("atk", 10)) + (level - 1) * 3
-	stats["def"] = int(stats.get("def", 0)) + (level - 1)
+	stats = MonsterGrowth.stats_at_level(monster_id, stats, level, roster.get("selected_traits", []))
 	_apply_specialization_stats(monster_id, stats)
 	_apply_promotion_stats(monster_id, stats)
 	_apply_growth_preparation_stats(monster_id, stats)
@@ -12936,10 +13114,17 @@ func _scaled_monster_stats(monster_id: String, preview_level: int = -1) -> Dicti
 func _monster_combat_stats(monster_id: String) -> Dictionary:
 	# Both spatial adapters use the same ordered growth/cycle/crown layers.
 	var stats := _scaled_monster_stats(monster_id)
+	stats["bond_effect_rank"] = _monster_bond_rank(int(monster_roster.get(monster_id,{}).get("bond",0)))
+	stats["display_name"] = _monster_companion_name(monster_id)
+	stats["nickname_literal"] = str(monster_roster.get(monster_id,{}).get("nickname",""))!=""
 	if monster_id=="curse_doll" and _monster_available_for_defense("spider_tailor") and _monster_deployed_for_defense("spider_tailor"):
 		stats.max_hp = roundi(float(stats.max_hp)*1.1)
 	if GameState.is_hungry(monster_id):
 		stats.atk = maxi(1, roundi(float(stats.atk) * .8))
+	var care_buff = monster_roster.get(monster_id, {}).get("care_battle_buff", {})
+	if care_buff is Dictionary and not care_buff.is_empty():
+		stats.max_hp = maxi(1, roundi(float(stats.max_hp) * float(care_buff.get("max_hp_mult", 1.0))))
+		stats.atk = maxi(1, roundi(float(stats.atk) * float(care_buff.get("atk_mult", 1.0))))
 	return stats
 
 
@@ -13149,9 +13334,69 @@ func _monster_promotion_rule(monster_id: String) -> Dictionary:
 	return DataRegistry.evolution_rule(promotion_id)
 
 func _monster_companion_name(monster_id: String) -> String:
-	var instance_id := ContractRosterServiceScript.instance_id_for_species(monster_id, DataRegistry.monster_instances)
-	var instance := DataRegistry.monster_instance(instance_id)
-	return str(instance.get("display_name", DataRegistry.monster(monster_id).get("display_name", monster_id)))
+	var nickname := preload("res://scripts/systems/monsters/MonsterBond.gd").nickname(str(monster_roster.get(monster_id,{}).get("nickname","")))
+	if nickname!="": return nickname
+	return str(DataRegistry.monster(monster_id).get("display_name",monster_id))
+
+
+func _set_monster_nickname(monster_id: String, value: String) -> bool:
+	if current_screen!=Constants.SCREEN_MONSTER or not monster_roster.has(monster_id): return false
+	monster_roster[monster_id]["nickname"] = preload("res://scripts/systems/monsters/MonsterBond.gd").nickname(value)
+	_schedule_campaign_autosave(current_screen)
+	_set_screen(Constants.SCREEN_MONSTER,false)
+	return true
+
+
+func _companion_speaker_name(character_id: String, fallback: String) -> String:
+	for instance in DataRegistry.monster_instances.values():
+		if str(instance.get("character_id",""))!=character_id: continue
+		var species := str(instance.get("species_id",""))
+		if str(monster_roster.get(species,{}).get("nickname",""))!="": return _monster_companion_name(species)
+	return fallback
+
+
+func _apply_companion_label(label: Label, monster_id: String, formatted: String = "") -> Label:
+	if str(monster_roster.get(monster_id,{}).get("nickname",""))!="":
+		label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		label.text = formatted if formatted!="" else _monster_companion_name(monster_id)
+		label.tooltip_text = label.text
+	return label
+
+
+func _apply_companion_speaker_label(label: Label, character_id: String) -> void:
+	for instance in DataRegistry.monster_instances.values():
+		if str(instance.get("character_id",""))==character_id:
+			_apply_companion_label(label,str(instance.get("species_id","")))
+
+
+func _care_for_monster(monster_id: String, action: String) -> Dictionary:
+	var service = preload("res://scripts/systems/monsters/MonsterBond.gd")
+	if current_screen not in [Constants.SCREEN_MANAGEMENT,Constants.SCREEN_MONSTER] or result_trait_return or map_editor_active or not onboarding_dialogue_queue.is_empty(): return {"ok":false}
+	if records_companion_return and records_return_screen!=Constants.SCREEN_MANAGEMENT: return {"ok":false}
+	if not monster_roster.has(monster_id) or not service.catalog.care.actions.has(action): return {"ok":false}
+	var used := int(bond_care_state.get("used",0)) if int(bond_care_state.get("day",0))==GameState.day else 0
+	if used>=int(service.catalog.care.daily_limit): return {"ok":false}
+	var rule: Dictionary = service.catalog.care.actions[action]
+	if not GameState.pay({"food":int(rule.food)}): return {"ok":false}
+	var roster: Dictionary = monster_roster[monster_id]
+	MonsterGrowth.optional_defaults(roster)
+	var leftover := float(roster.personal_record.get("care_bond_fraction",0.0))
+	var bond_amount := float(rule.bond)*GameState.Difficulty.growth(GameState.difficulty,"bond")
+	var gain := maxi(1,roundi(bond_amount+leftover))
+	roster.personal_record["care_bond_fraction"] = 0.0
+	var buff_applied := false
+	if rule.has("battle_buff") and rule.battle_buff is Dictionary:
+		roster["care_battle_buff"] = {
+			"day": GameState.day,
+			"max_hp_mult": float(rule.battle_buff.get("max_hp_mult", 1.0)),
+			"atk_mult": float(rule.battle_buff.get("atk_mult", 1.0))
+		}
+		buff_applied = true
+	var bond := _grant_monster_bond(monster_id,gain,false)
+	var response := service.care_response(self,monster_id,action)
+	bond_care_state = {"day":GameState.day,"used":used+1,"monster_id":monster_id,"action":action,"response":response,"gain":int(bond.get("gain",0)),"bond_amount":bond_amount,"buff_applied":buff_applied}
+	_schedule_campaign_autosave(current_screen)
+	return {"ok":true,"gain":int(bond.get("gain",0)),"response":response,"source_id":service.care_cue(self,monster_id,action).get("id",""),"buff_applied":buff_applied}
 
 func _monster_roster_status(monster_id: String) -> Dictionary:
 	var roster: Dictionary = monster_roster.get(monster_id, {})
@@ -13187,6 +13432,7 @@ func _evolution_rules_for_monster(monster_id: String) -> Array:
 		if str(rule.get("monster_id", "")) == monster_id:
 			var copied_rule = rule.duplicate(true)
 			copied_rule["id"] = str(rule_id)
+			copied_rule["unlock_day"] = _promotion_unlock_day(monster_id,rule)
 			result.append(copied_rule)
 	result.sort_custom(func(a, b): return str(a.get("id", "")) < str(b.get("id", "")))
 	return result
@@ -13231,14 +13477,7 @@ func _first_promotion_limit_active() -> bool:
 	return bool(info.get("first_promotion_limit", false))
 
 func _promotion_limit_for_current_day() -> int:
-	var info = _campaign_day_info()
-	if info.has("promotion_limit"):
-		return max(0, int(info.get("promotion_limit", 0)))
-	if bool(info.get("first_promotion_limit", false)):
-		return 1
-	if _promotion_unlocked() and GameState.day < SECOND_PROMOTION_UNLOCK_DAY:
-		return 1
-	return 0
+	return preload("res://scripts/systems/monsters/PromotionRules.gd").team_limit(GameState.day)
 
 func _promotion_count() -> int:
 	var count = 0
@@ -13269,14 +13508,20 @@ func _promotion_flags_met(rule: Dictionary) -> bool:
 				return false
 	return true
 
+func _promotion_unlock_day(monster_id: String, rule: Dictionary) -> int:
+	if not bool(rule.get("unlock_from_join_day",false)): return int(rule.get("unlock_day",1))
+	var joined := int(monster_roster.get(monster_id,{}).get("personal_record",{}).get("joined_day",rule.get("nominal_join_day_draft",1)))
+	return maxi(12,joined+4)
+
 func _promotion_block_reason(monster_id: String, rule_id: String = "") -> String:
-	if not _monster_available_for_defense(monster_id):
+	if not monster_roster.has(monster_id): return "지원 전용"
+	if not _monster_available_for_defense(monster_id) and monster_id!=KOBOLD_SCOUT_ID:
 		return "지원 전용"
 	var rule = _evolution_rule_choice(monster_id, rule_id)
 	if rule.is_empty():
 		return "승급 없음"
-	if not _promotion_unlocked() or GameState.day < int(rule.get("unlock_day", 1)):
-		return "DAY %d 해금" % int(rule.get("unlock_day", 12))
+	if not _promotion_unlocked() or GameState.day < _promotion_unlock_day(monster_id,rule):
+		return "DAY %d 해금" % _promotion_unlock_day(monster_id,rule)
 	if not _promotion_flags_met(rule):
 		return "2장 시작 필요"
 	if str(monster_roster[monster_id].get("promotion_id", "")) != "":
@@ -13325,7 +13570,7 @@ func _promotion_role_display_name(role_tag: String) -> String:
 		"vault_guard": "금고 수호",
 		"caster": "원거리 화력",
 		"zone_support": "구역 지원"
-	}.get(role_tag, role_tag))
+	}.get(role_tag, hud.role_display_name(role_tag)))
 
 func _selected_promotion_button_text() -> String:
 	var rule = _selected_promotion_rule()
@@ -13377,6 +13622,63 @@ func _combat_skill_float(monster_id: String, skill_id: String, key: String, fall
 	if not promotion_upgrade.is_empty():
 		value += float(promotion_upgrade.get(key, 0.0))
 	return value
+
+func _pending_trait_choices() -> Array:
+	var result: Array = []
+	for id in monster_roster:
+		for tier in MonsterGrowth.Traits.pending(str(id), monster_roster[id]):
+			result.append({"monster_id":str(id), "level":tier})
+	return result
+
+func _choose_monster_trait(monster_id: String, trait_id: String) -> bool:
+	if current_screen not in [Constants.SCREEN_MANAGEMENT, Constants.SCREEN_MONSTER] or map_editor_active: return false
+	if not monster_roster.has(monster_id): return false
+	var roster: Dictionary = monster_roster[monster_id]
+	var chosen: Dictionary = {}
+	for entry in MonsterGrowth.Traits.catalog.traits:
+		if entry.id == trait_id: chosen = entry; break
+	if chosen.is_empty() or int(roster.get("level", 1)) < int(chosen.level): return false
+	if not chosen in MonsterGrowth.Traits.choices(monster_id, int(chosen.level)): return false
+	var selected := MonsterGrowth.Traits.selected(monster_id, int(roster.get("level", 1)), roster.get("selected_traits", []))
+	var ids: Array = []
+	var replacement := false
+	for entry in selected:
+		if entry.id == trait_id: return false
+		if int(entry.level) == int(chosen.level): replacement = true
+		else: ids.append(str(entry.id))
+	if replacement and not GameState.pay({"gold":int(MonsterGrowth.Traits.catalog.respec_gold)}): return false
+	ids.append(trait_id)
+	roster["selected_traits"] = ids
+	_schedule_campaign_autosave(current_screen)
+	return true
+
+func _open_result_trait_choices(monster_id: String) -> void:
+	result_trait_return=true
+	_open_trait_choices(monster_id)
+
+func _toggle_result_level_cards() -> void:
+	set_meta("result_level_cards_expanded",not bool(get_meta("result_level_cards_expanded",false)))
+	_set_screen(Constants.SCREEN_RESULT,false)
+
+func _open_trait_choices(monster_id: String = "") -> void:
+	var pending := _pending_trait_choices()
+	var id: String = monster_id if monster_roster.has(monster_id) else (str(pending[0].monster_id) if not pending.is_empty() else selected_monster_id)
+	var workspace = management_scene.monster_ui
+	workspace.inspected_id = id
+	workspace.list_mode = "owned"
+	workspace.active_tab = "traits"
+	if _monster_available_for_defense(id): selected_monster_id = id
+	_open_monster_screen()
+
+func _monster_trait_effects(monster_id: String) -> Dictionary:
+	var roster: Dictionary = monster_roster.get(monster_id, {})
+	return MonsterGrowth.Traits.effects(monster_id, int(roster.get("level", 1)), roster.get("selected_traits", []))
+
+func _support_duration_multiplier(monster_id: String) -> float:
+	return _support_skill_multiplier(monster_id) * float(_monster_trait_effects(monster_id).get("skill_duration_multiplier", 1.0))
+
+func _support_skill_multiplier(monster_id: String) -> float:
+	return MonsterGrowth.skill_multiplier(monster_id, int(monster_roster.get(monster_id, {}).get("level", 1)))
 
 func _monster_exp_to_next(level: int) -> int:
 	return 50 + max(0, level - 1) * 30
@@ -13442,10 +13744,87 @@ func _recent_monster_contribution_scores(window_seconds: float = 20.0) -> Dictio
 func _legacy_monster_species_id() -> String:
 	return str(inherited_legacy_monster.get("species_id", inherited_legacy_monster.get("monster_id", "")))
 
+func _normal_wave_experience(waves: Dictionary, modifiers: Dictionary = {}) -> int:
+	var normal_waves = preload("res://scripts/combat/WaveManager.gd").new()
+	normal_waves.setup(GameState.day, waves, modifiers)
+	var total := 0
+	for entry in normal_waves.schedule:
+		var stats: Dictionary = combat_scene._scaled_enemy_stats(str(entry.get("enemy_id", "")), entry)
+		total += maxi(5, int(int(stats.get("exp", 0)) / 3))
+	return total
+
+func _prepare_battle_experience(waves: Dictionary, modifiers: Dictionary = {}) -> void:
+	# Divide the neutral budget over the real schedule. Escapes earn nothing;
+	# unscheduled reinforcements keep their old reward. No per-kill roster grants.
+	battle_shared_exp_budget = _normal_wave_experience(waves, modifiers)
+	var actual_total := 0
+	for entry in wave_manager.schedule:
+		var stats: Dictionary = combat_scene._scaled_enemy_stats(str(entry.get("enemy_id", "")), entry)
+		actual_total += maxi(5, int(int(stats.get("exp", 0)) / 3))
+	battle_schedule_exp_weight = float(battle_shared_exp_budget) / actual_total if actual_total > 0 else 1.0
+	battle_earned_shared_exp = 0.0
+	battle_shared_exp_applied = false
+
+func _record_battle_enemy_experience(unit: Node) -> void:
+	if bool(unit.get_meta("growth_reward_recorded", false)):
+		return
+	unit.set_meta("growth_reward_recorded", true)
+	battle_earned_shared_exp = maxf(0.0, battle_earned_shared_exp) + maxi(5, int(unit.exp_reward / 3)) * float(unit.get_meta("growth_exp_weight", 1.0))
+
+func _capture_battle_deployment() -> void:
+	battle_deployed_ids.clear()
+	for unit in monster_units:
+		if is_instance_valid(unit):
+			battle_deployed_ids.append(str(unit.unit_id))
+	battle_deployment_captured = true
+
+func _battle_monster_was_deployed(monster_id: String) -> bool:
+	return battle_deployed_ids.has(monster_id) if battle_deployment_captured else _monster_deployed_for_defense(monster_id)
+
+func _battle_mvp() -> String:
+	var ids: Array = battle_contribution_stats.keys()
+	ids.sort() # Stable species-ID tie break, independent of insertion order.
+	var winner := ""
+	var best := 0.0
+	var weights: Dictionary = MonsterGrowth.catalog.reward.mvp_weights
+	for id in ids:
+		if not _monster_available_for_defense(str(id)) or not _battle_monster_was_deployed(str(id)):
+			continue
+		var score := 0.0
+		for key in weights:
+			score += maxf(0.0, float(battle_contribution_stats[id].get(key, 0))) * float(weights[key])
+		if score > best:
+			best = score
+			winner = str(id)
+	return winner
+
+func _apply_battle_shared_exp() -> void:
+	if battle_shared_exp_applied:
+		return
+	battle_shared_exp_applied = true
+	battle_mvp_id = _battle_mvp()
+	var earned := battle_earned_shared_exp if battle_earned_shared_exp >= 0.0 else float(battle_shared_exp_budget)
+	var budget := earned * GameState.Difficulty.growth(GameState.difficulty, "experience")
+	var reward: Dictionary = MonsterGrowth.catalog.reward
+	for id in monster_roster:
+		if not _monster_available_for_defense(str(id)):
+			continue
+		var rate := float(reward.deployed if _battle_monster_was_deployed(str(id)) else reward.reserve)
+		if _battle_monster_was_deployed(str(id)) and combat_scene.has_method("facility_experience_multiplier"):
+			rate*=float(combat_scene.facility_experience_multiplier(str(id)))
+		var amount := roundi(snappedf(budget * rate, 0.000001))
+		var bonus := roundi(snappedf(budget * float(reward.mvp_bonus), 0.000001)) if str(id) == battle_mvp_id else 0
+		monster_roster[id]["exp"] = int(monster_roster[id].get("exp", 0)) + amount + bonus
+		_record_monster_contribution(str(id), "shared_exp", amount)
+		_record_monster_contribution(str(id), "mvp_exp", bonus)
+
 func _activity_exp_breakdown(stats: Dictionary) -> Dictionary:
+	var scales := GameState.difficulty_scales()
+	var hp_scale := maxf(0.01, float(scales.get("hp", 1.0)))
+	var attack_scale := maxf(0.01, float(scales.get("attack", 1.0)))
 	return {
-		"attack": mini(ACTIVITY_EXP_DAMAGE_MAX, int(floor(float(stats.get("damage_dealt", 0)) / ACTIVITY_EXP_DAMAGE_STEP))),
-		"defense": mini(ACTIVITY_EXP_ABSORB_MAX, int(floor(float(stats.get("damage_absorbed", 0)) / ACTIVITY_EXP_ABSORB_STEP))),
+		"attack": mini(ACTIVITY_EXP_DAMAGE_MAX, int(floor(float(stats.get("damage_dealt", 0)) / hp_scale / ACTIVITY_EXP_DAMAGE_STEP))),
+		"defense": mini(ACTIVITY_EXP_ABSORB_MAX, int(floor(float(stats.get("damage_absorbed", 0)) / attack_scale / ACTIVITY_EXP_ABSORB_STEP))),
 		"finisher": mini(ACTIVITY_EXP_FINISH_MAX, int(stats.get("finishing_blows", 0)) * ACTIVITY_EXP_FINISH_PER_BLOW),
 		"facility": mini(ACTIVITY_EXP_FACILITY_MAX, int(floor(float(stats.get("facility_value", 0)) / ACTIVITY_EXP_FACILITY_STEP)))
 	}
@@ -13466,12 +13845,16 @@ func _apply_battle_activity_exp() -> void:
 			+ int(breakdown.get("finisher", 0))
 			+ int(breakdown.get("facility", 0))
 		))
+		activity_exp = roundi(activity_exp * GameState.Difficulty.growth(GameState.difficulty, "experience"))
 		stats["activity_breakdown"] = breakdown
 		stats["activity_exp"] = activity_exp
 		battle_contribution_stats[monster_id] = stats
 		monster_roster[monster_id]["exp"] = int(monster_roster[monster_id].get("exp", 0)) + activity_exp
 
 func _capture_battle_growth_start() -> void:
+	set_meta("bond_record_battle","%s:%d" % [str(Time.get_unix_time_from_system()),Time.get_ticks_usec()])
+	set_meta("result_level_cards_expanded",false)
+	set_meta("result_bond_cards_expanded",false)
 	support_mastery.begin_battle()
 	battle_growth_start.clear()
 	battle_resource_start = {
@@ -13480,12 +13863,20 @@ func _capture_battle_growth_start() -> void:
 		"food": GameState.food,
 		"infamy": GameState.infamy
 	}
+	battle_stage_two_upgrade_paid_start = campaign_stage_two_upgrade_paid
 	last_growth_summary.clear()
 	result_growth_reviewed = false
 	result_growth_choice_monster_id = ""
 	result_growth_choice_applied = false
 	last_growth_choice_summary.clear()
 	_reset_battle_contribution_stats()
+	battle_shared_exp_budget = 0
+	battle_earned_shared_exp = -1.0
+	battle_schedule_exp_weight = 1.0
+	battle_shared_exp_applied = false
+	battle_mvp_id = ""
+	battle_deployed_ids.clear()
+	battle_deployment_captured = false
 	for monster_id in monster_roster.keys():
 		if not _monster_available_for_defense(str(monster_id)):
 			continue
@@ -13501,7 +13892,18 @@ func _capture_battle_growth_start() -> void:
 
 func _commit_or_rollback_battle_progress(win: bool) -> Array:
 	if win:
+		_apply_battle_shared_exp()
+		if combat_scene.has_method("settle_facility_day"): combat_scene.settle_facility_day()
 		var summary := _finalize_battle_growth(true)
+		var rolo_before: Dictionary=monster_roster.get(KOBOLD_SCOUT_ID,{}).duplicate(true)
+		var rolo_growth := _grant_rolo_activity_exp("support", str(GameState.day))
+		if not rolo_growth.is_empty() and int(rolo_growth.level_after)>int(rolo_growth.level_before):
+			var rolo: Dictionary=monster_roster[KOBOLD_SCOUT_ID]
+			summary.append({"monster_id":KOBOLD_SCOUT_ID,"display_name":_monster_companion_name(KOBOLD_SCOUT_ID),
+				"level_before":int(rolo_growth.level_before),"level_after":int(rolo_growth.level_after),
+				"levels_gained":int(rolo_growth.level_after)-int(rolo_growth.level_before),
+				"exp_before":int(rolo_before.get("exp",0)),"exp_after":int(rolo.exp),"next_exp":_monster_exp_to_next(int(rolo.level)),
+				"exp_gain":int(rolo_growth.ordinary_exp)+int(rolo_growth.catch_up_exp),"activity_exp":int(rolo_growth.ordinary_exp)+int(rolo_growth.catch_up_exp)})
 		support_mastery.settle(true)
 		for row in summary:row["support_mastery"]=support_mastery.summary(str(row.get("monster_id","")))
 		GameState.add_rewards(rewards_pending)
@@ -13510,6 +13912,7 @@ func _commit_or_rollback_battle_progress(win: bool) -> Array:
 	for resource_key in ["gold", "mana", "food", "infamy"]:
 		if battle_resource_start.has(resource_key):
 			GameState.set(resource_key, int(battle_resource_start.get(resource_key, GameState.get(resource_key))))
+	campaign_stage_two_upgrade_paid = battle_stage_two_upgrade_paid_start
 	for monster_id_value in battle_growth_start.keys():
 		var monster_id := str(monster_id_value)
 		if not monster_roster.has(monster_id):
@@ -13529,6 +13932,39 @@ func _commit_or_rollback_battle_progress(win: bool) -> Array:
 	battle_activity_exp_applied = false
 	SignalBus.resources_changed.emit()
 	return []
+
+func _grant_rolo_activity_exp(kind: String, activity_id: String) -> Dictionary:
+	if not monster_roster.has(KOBOLD_SCOUT_ID) or kind not in ["support", "expedition"]: return {}
+	var roster: Dictionary = monster_roster[KOBOLD_SCOUT_ID]
+	if not bool(roster.get("raid_support", false)): return {}
+	var token := kind + ":" + activity_id
+	var activities: Array = roster.get("growth_activity_ids", []).duplicate()
+	if token in activities: return {}
+	var rule: Dictionary = MonsterGrowth.catalog.rolo_activity
+	var budget := maxf(0, battle_earned_shared_exp if battle_earned_shared_exp >= 0 else battle_shared_exp_budget)
+	var base := float(rule.expedition_exp) if kind == "expedition" else budget * float(rule.support_budget_ratio)
+	var ordinary := roundi(snappedf(base * GameState.Difficulty.growth(GameState.difficulty, "experience"), 0.000001))
+	var before: int = int(roster.get("level", 1))
+	roster["exp"] = int(roster.get("exp", 0)) + ordinary
+	_apply_monster_levelups(KOBOLD_SCOUT_ID)
+	var levels: Array = []
+	for id in monster_roster:
+		if id != KOBOLD_SCOUT_ID and _monster_available_for_defense(str(id)) and _battle_monster_was_deployed(str(id)):
+			levels.append(int(monster_roster[id].get("level", 1)))
+	var target := 1
+	var mean := 0.0
+	if not levels.is_empty():
+		for level in levels: mean += float(level)
+		mean /= levels.size()
+		target = maxi(1, floori(mean) - int(rule.catch_up_level_gap))
+	var catch_up := 0
+	for level in range(int(roster.level), target): catch_up += _monster_exp_to_next(level)
+	catch_up = maxi(0, catch_up - int(roster.exp)) if catch_up > 0 else 0
+	roster["exp"] = int(roster.exp) + catch_up
+	_apply_monster_levelups(KOBOLD_SCOUT_ID)
+	activities.append(token)
+	roster["growth_activity_ids"] = activities
+	return {"ordinary_exp":ordinary, "catch_up_exp":catch_up, "level_before":before, "level_after":int(roster.level), "deployed_mean":mean}
 
 func _apply_monster_levelups(monster_id: String) -> int:
 	if not monster_roster.has(monster_id):
@@ -13568,6 +14004,12 @@ func _finalize_battle_growth(win: bool = false) -> Array:
 		if int(contribution.get("finishing_blows", 0)) > 0:
 			bond_gain += 1
 		var bond_result := _grant_monster_bond(str(monster_id), bond_gain)
+		if win and combat_scene.has_method("facility_bond_bonus") and int(combat_scene.facility_bond_bonus(str(monster_id)))>0:
+			var facility_bond:=preload("res://scripts/systems/FacilityGrowth.gd").grant_nest_bond(self,str(monster_id),int(combat_scene.facility_bond_bonus(str(monster_id))))
+			for memory in facility_bond.get("unlocked_memory_ids",[]):
+				if memory not in bond_result.unlocked_memory_ids: bond_result.unlocked_memory_ids.append(memory)
+			if str(facility_bond.get("unlocked_memory_id",""))!="": bond_result.unlocked_memory_id=facility_bond.unlocked_memory_id
+			bond_result.after=facility_bond.get("after",bond_result.after); bond_result.rank=facility_bond.get("rank",bond_result.rank)
 		var bond_after := int(bond_result.get("after", bond_before))
 		var rank_after := int(bond_result.get("rank", _monster_bond_rank(bond_after)))
 		var unlocked_memory_id := str(bond_result.get("unlocked_memory_id", ""))
@@ -13582,6 +14024,8 @@ func _finalize_battle_growth(win: bool = false) -> Array:
 			"exp_gain": exp_gain,
 			"next_exp": _monster_exp_to_next(level_after),
 			"shared_exp": int(contribution.get("shared_exp", 0)),
+			"mvp_exp": int(contribution.get("mvp_exp", 0)),
+			"is_mvp": str(monster_id) == battle_mvp_id,
 			"activity_exp": int(contribution.get("activity_exp", 0)),
 			"activity_breakdown": contribution.get("activity_breakdown", {}).duplicate(true),
 			"damage_dealt": int(contribution.get("damage_dealt", 0)),
@@ -13593,6 +14037,8 @@ func _finalize_battle_growth(win: bool = false) -> Array:
 			"bond_gain": bond_after - bond_before,
 			"bond_rank": rank_after,
 			"unlocked_memory_id": unlocked_memory_id,
+			"new_memory_ids": bond_result.get("unlocked_memory_ids",[]).duplicate(),
+			"bond_effects": {"bond_barrier_absorbed":int(contribution.get("bond_barrier_absorbed",0)),"bond_first_guard":int(contribution.get("bond_first_guard",0)),"bond_endure":int(contribution.get("bond_endure",0)),"bond_rally_healing":int(contribution.get("bond_rally_healing",0))},
 			"support_contribution": growth_feedback.snapshot(str(monster_id))
 		})
 	last_growth_summary = summary
@@ -13624,10 +14070,10 @@ func _result_growth_lines() -> Array:
 	return lines
 
 func _result_growth_choice_bonus() -> int:
-	return RESULT_GROWTH_CHOICE_EXP_BONUS
+	return roundi(RESULT_GROWTH_CHOICE_EXP_BONUS * GameState.Difficulty.growth(GameState.difficulty, "experience"))
 
 func _result_growth_choice_required() -> bool:
-	if _is_regular_campaign_final_battle():
+	if bool(result_summary.get("management_only",false)) or _is_regular_campaign_final_battle():
 		return false
 	return bool(result_summary.get("win", false)) and not last_growth_summary.is_empty()
 
@@ -13863,6 +14309,7 @@ func _retry_same_placement_from_result() -> void:
 
 
 func _prepare_regular_defense_retry() -> void:
+	GameState.begin_retry()
 	_clear_story_battle_scope()
 	GameState.victory = false
 	GameState.defeat = false
@@ -13961,7 +14408,7 @@ func _train_selected_monster() -> void:
 	if int(roster.get("training_day", 0)) != GameState.day:
 		roster["training_day"] = GameState.day
 		roster["training_count_today"] = 0
-	roster["exp"] = int(roster["exp"]) + MONSTER_TRAINING_EXP
+	roster["exp"] = int(roster["exp"]) + roundi(MONSTER_TRAINING_EXP * GameState.Difficulty.growth(GameState.difficulty, "experience"))
 	roster["training_count_today"] = int(roster.get("training_count_today", 0)) + 1
 	var gained_levels = _apply_monster_levelups(selected_monster_id)
 	if gained_levels > 0:
@@ -13971,11 +14418,8 @@ func _train_selected_monster() -> void:
 	_set_screen(Constants.SCREEN_MONSTER)
 
 func _training_level_cap() -> int:
-	if GameState.day <= 10:
-		return 3
-	if GameState.day <= 20:
-		return 5
-	return 8
+	var base := 3 if GameState.day <= 10 else (5 if GameState.day <= 20 else 8)
+	return base + int(GameState.Difficulty.growth(GameState.difficulty, "training_cap_bonus"))
 
 func _training_block_reason(monster_id: String) -> String:
 	if not monster_roster.has(monster_id):
@@ -14007,15 +14451,22 @@ func _promote_monster(monster_id: String, rule_id: String = "") -> bool:
 		_log("승급 비용이 부족합니다.")
 		_set_screen(Constants.SCREEN_MONSTER)
 		return false
+	var before_portrait: String=management_scene.monster_portrait_path(monster_id)
 	var selected_rule_id := str(rule.get("id", ""))
 	monster_roster[monster_id]["promotion_id"] = selected_rule_id
 	monster_roster[monster_id]["promotion_stage"] = int(rule.get("stage", 1))
+	if selected_rule_id=="kobold_scout_thousand_tracks": monster_roster[monster_id]["defense_enabled"]=true
+	if not (monster_roster[monster_id].get("personal_record") is Dictionary): monster_roster[monster_id]["personal_record"] = {}
+	monster_roster[monster_id].personal_record["promotion_day"] = GameState.day
 	monster_roster[monster_id]["role_tag"] = str(rule.get("role_tag", ""))
 	if not story_promotion_order.has(monster_id):
 		story_promotion_order.append(monster_id)
 	first_promotion_completed = true
 	_log("%s 진화 완료: %s." % [DataRegistry.monster(monster_id).get("display_name", monster_id), str(rule.get("display_name", selected_rule_id))])
 	_set_screen(Constants.SCREEN_MONSTER)
+	var presentation = preload("res://scripts/ui/PromotionPresentation.gd").new()
+	ui_layer.add_child(presentation)
+	presentation.setup(self,presentation.from_rule(self,monster_id,rule,before_portrait))
 	return true
 
 func _place_selected_monster() -> void:
@@ -16700,3 +17151,41 @@ func _raid_risk_level(mission: Dictionary) -> int:
 
 func _raid_risk_label(mission: Dictionary) -> String:
 	return "%s · 위험 단계 %d" % [str(mission.get("risk","")),_raid_risk_level(mission)]
+
+func _record_difficulty_breach(kind: String, id: String, amount: int = 0) -> void:
+	var report_script=preload("res://scripts/systems/DifficultyBattleReport.gd")
+	var report: Dictionary=get_meta("difficulty_battle_report",report_script.fresh())
+	report_script.record(report,kind,id,amount,combat_time)
+	set_meta("difficulty_battle_report",report)
+
+func _retry_skip_presentation() -> bool:
+	return GameState.Difficulty.feature("retry_assistance") and GameState.retry_count()>0
+
+func _lower_campaign_difficulty(id: String) -> bool:
+	var checkpoint: String=settings_return_screen if current_screen==Constants.SCREEN_SETTINGS else current_screen
+	if checkpoint not in [Constants.SCREEN_MANAGEMENT,Constants.SCREEN_MONSTER,Constants.SCREEN_RESULT]: return false
+	if checkpoint==Constants.SCREEN_RESULT and result_summary.get("win",true): return false
+	var previous: String=GameState.difficulty
+	var history: Array=GameState.difficulty_lowered_history.duplicate(true)
+	if not GameState.lower_difficulty(id): return false
+	var screen: String=current_screen
+	if campaign_save_enabled:
+		current_screen=checkpoint
+		_schedule_campaign_autosave(checkpoint)
+		var ok:=_flush_campaign_autosave()
+		current_screen=screen
+		if not ok:
+			GameState.difficulty=previous; GameState.difficulty_lowered_history=history
+			return false
+	_set_screen(screen,false)
+	return true
+
+func _record_difficulty_clear_seal() -> void:
+	if not campaign_completed or not GameState.Difficulty.feature("clear_seal") or not GameState.hard_clear_eligible(): return
+	var seals: Array=campaign_profile.get("difficulty_seals",[])
+	if not seals.any(func(row): return int(row.get("cycle",0))==campaign_cycle_index):
+		seals.append({"difficulty":"hard","cycle":campaign_cycle_index})
+	campaign_profile["difficulty_seals"]=seals
+
+func _show_difficulty_seal() -> void:
+	preload("res://scripts/ui/DifficultyFeaturesUI.gd").seal(self)

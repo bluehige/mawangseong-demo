@@ -1,0 +1,886 @@
+{
+  "selected_rows": [
+    {
+      "direction": "SE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/SE/idle/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            129,
+            255,
+            441,
+            549
+          ],
+          "scale": 0.6476868327402135,
+          "destination": [
+            27,
+            45
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            669,
+            256,
+            983,
+            548
+          ],
+          "scale": 0.6476868327402135,
+          "destination": [
+            26,
+            46
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1214,
+            255,
+            1532,
+            547
+          ],
+          "scale": 0.6476868327402135,
+          "destination": [
+            25,
+            45
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1755,
+            254,
+            2072,
+            546
+          ],
+          "scale": 0.6476868327402135,
+          "destination": [
+            25,
+            45
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/SE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            78,
+            242,
+            369,
+            514
+          ],
+          "scale": 0.6946564885496184,
+          "destination": [
+            27,
+            45
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            419,
+            241,
+            725,
+            515
+          ],
+          "scale": 0.6946564885496184,
+          "destination": [
+            21,
+            45
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            778,
+            243,
+            1077,
+            515
+          ],
+          "scale": 0.6946564885496184,
+          "destination": [
+            24,
+            45
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1129,
+            240,
+            1432,
+            515
+          ],
+          "scale": 0.6946564885496184,
+          "destination": [
+            23,
+            44
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1485,
+            240,
+            1789,
+            515
+          ],
+          "scale": 0.6946564885496184,
+          "destination": [
+            22,
+            44
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1847,
+            243,
+            2138,
+            514
+          ],
+          "scale": 0.6946564885496184,
+          "destination": [
+            27,
+            46
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/SE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            71,
+            257,
+            357,
+            539
+          ],
+          "scale": 0.6666666666666666,
+          "destination": [
+            32,
+            45
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            420,
+            257,
+            722,
+            539
+          ],
+          "scale": 0.6666666666666666,
+          "destination": [
+            27,
+            45
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            770,
+            262,
+            1083,
+            539
+          ],
+          "scale": 0.6666666666666666,
+          "destination": [
+            23,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1129,
+            258,
+            1432,
+            539
+          ],
+          "scale": 0.6666666666666666,
+          "destination": [
+            27,
+            46
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1489,
+            257,
+            1774,
+            538
+          ],
+          "scale": 0.6666666666666666,
+          "destination": [
+            33,
+            45
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1844,
+            257,
+            2125,
+            539
+          ],
+          "scale": 0.6666666666666666,
+          "destination": [
+            34,
+            45
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/SE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            66,
+            260,
+            361,
+            538
+          ],
+          "scale": 0.6642335766423357,
+          "destination": [
+            30,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            422,
+            260,
+            722,
+            538
+          ],
+          "scale": 0.6642335766423357,
+          "destination": [
+            28,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            776,
+            260,
+            1096,
+            538
+          ],
+          "scale": 0.6642335766423357,
+          "destination": [
+            21,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1131,
+            259,
+            1452,
+            538
+          ],
+          "scale": 0.6642335766423357,
+          "destination": [
+            21,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1491,
+            260,
+            1788,
+            538
+          ],
+          "scale": 0.6642335766423357,
+          "destination": [
+            29,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1850,
+            261,
+            2143,
+            538
+          ],
+          "scale": 0.6642335766423357,
+          "destination": [
+            30,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/SE/hit/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            337,
+            195,
+            742,
+            596
+          ],
+          "scale": 0.4642857142857143,
+          "destination": [
+            34,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1411,
+            221,
+            1817,
+            595
+          ],
+          "scale": 0.4642857142857143,
+          "destination": [
+            34,
+            61
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/SE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            132,
+            254,
+            442,
+            547
+          ],
+          "scale": 0.6254295532646048,
+          "destination": [
+            31,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            671,
+            259,
+            968,
+            547
+          ],
+          "scale": 0.6254295532646048,
+          "destination": [
+            35,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1206,
+            276,
+            1509,
+            548
+          ],
+          "scale": 0.6254295532646048,
+          "destination": [
+            33,
+            62
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1733,
+            293,
+            2041,
+            548
+          ],
+          "scale": 0.6254295532646048,
+          "destination": [
+            31,
+            74
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/NE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            118,
+            216,
+            493,
+            562
+          ],
+          "scale": 0.5321637426900585,
+          "destination": [
+            28,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            643,
+            215,
+            1009,
+            560
+          ],
+          "scale": 0.5321637426900585,
+          "destination": [
+            30,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1162,
+            217,
+            1535,
+            561
+          ],
+          "scale": 0.5321637426900585,
+          "destination": [
+            29,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1684,
+            218,
+            2056,
+            560
+          ],
+          "scale": 0.5321637426900585,
+          "destination": [
+            29,
+            51
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/NE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            87,
+            254,
+            366,
+            527
+          ],
+          "scale": 0.6715867158671587,
+          "destination": [
+            34,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            442,
+            254,
+            718,
+            526
+          ],
+          "scale": 0.6715867158671587,
+          "destination": [
+            35,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            781,
+            254,
+            1058,
+            527
+          ],
+          "scale": 0.6715867158671587,
+          "destination": [
+            35,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1121,
+            254,
+            1400,
+            526
+          ],
+          "scale": 0.6715867158671587,
+          "destination": [
+            34,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1467,
+            254,
+            1747,
+            527
+          ],
+          "scale": 0.6715867158671587,
+          "destination": [
+            34,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1817,
+            254,
+            2093,
+            527
+          ],
+          "scale": 0.6715867158671587,
+          "destination": [
+            35,
+            51
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/NE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            68,
+            252,
+            312,
+            502
+          ],
+          "scale": 0.7368421052631579,
+          "destination": [
+            38,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            421,
+            252,
+            681,
+            501
+          ],
+          "scale": 0.7368421052631579,
+          "destination": [
+            32,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            783,
+            253,
+            1060,
+            501
+          ],
+          "scale": 0.7368421052631579,
+          "destination": [
+            26,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1145,
+            254,
+            1390,
+            501
+          ],
+          "scale": 0.7368421052631579,
+          "destination": [
+            37,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1506,
+            254,
+            1750,
+            502
+          ],
+          "scale": 0.7368421052631579,
+          "destination": [
+            38,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1868,
+            253,
+            2108,
+            501
+          ],
+          "scale": 0.7368421052631579,
+          "destination": [
+            39,
+            51
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/NE/skill/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            72,
+            254,
+            331,
+            525
+          ],
+          "scale": 0.6765799256505576,
+          "destination": [
+            40,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            434,
+            254,
+            692,
+            524
+          ],
+          "scale": 0.6765799256505576,
+          "destination": [
+            40,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            797,
+            254,
+            1069,
+            525
+          ],
+          "scale": 0.6765799256505576,
+          "destination": [
+            36,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1159,
+            254,
+            1430,
+            525
+          ],
+          "scale": 0.6765799256505576,
+          "destination": [
+            36,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1520,
+            254,
+            1780,
+            525
+          ],
+          "scale": 0.6765799256505576,
+          "destination": [
+            40,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1882,
+            254,
+            2138,
+            524
+          ],
+          "scale": 0.6765799256505576,
+          "destination": [
+            41,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/NE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            376,
+            228,
+            758,
+            565
+          ],
+          "scale": 0.527536231884058,
+          "destination": [
+            27,
+            55
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1402,
+            217,
+            1771,
+            565
+          ],
+          "scale": 0.527536231884058,
+          "destination": [
+            30,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/NE/death/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            137,
+            232,
+            447,
+            537
+          ],
+          "scale": 0.6006600660066007,
+          "destination": [
+            35,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            651,
+            244,
+            968,
+            538
+          ],
+          "scale": 0.6006600660066007,
+          "destination": [
+            33,
+            55
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1155,
+            273,
+            1488,
+            538
+          ],
+          "scale": 0.6006600660066007,
+          "destination": [
+            28,
+            73
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1665,
+            299,
+            2015,
+            540
+          ],
+          "scale": 0.6006600660066007,
+          "destination": [
+            23,
+            87
+          ],
+          "body_foot232": true
+        }
+      ]
+    }
+  ],
+  "simplifications": "one umbrella cap,one close cloud,2 tiny choir tadpoles,3 drops",
+  "algorithm": "0183d whole-island-owner-v2; bay-group seeds for party/vehicle, same thresholds and common-row scale"
+}

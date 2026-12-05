@@ -17,7 +17,7 @@
           "id": "STORY_D25_MANAGEMENT_001",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "마왕, 다시 붙어 봅시다. 이번엔 서로 가진 전부로.",
+          "text_ko": "마왕, 다시 정면으로 겨뤄 봅시다. 이번엔 서로 쌓아 온 모든 것을 걸고요.",
           "emotion_direction": "진지",
           "portrait_emotion": "determined",
           "source_line": 1945
@@ -26,7 +26,7 @@
           "id": "STORY_D25_MANAGEMENT_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "장비는 첫날이랑 비슷하군. 또 길을 잃었다고 하진 않겠지?",
+          "text_ko": "차림새는 첫날이랑 별반 안 달라 보이는데. 설마 또 길 잃었다고 둘러대진 않겠지?",
           "emotion_direction": "도발",
           "portrait_emotion": "serious",
           "source_line": 1946
@@ -35,7 +35,7 @@
           "id": "STORY_D25_MANAGEMENT_003",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "길은 외웠습니다. 지난번처럼 기술 이름만 크게 외치지도 않을 겁니다.",
+          "text_ko": "복도 구조는 다 외웠습니다. 예전처럼 기술 이름만 요란하게 외치지도 않을 겁니다.",
           "emotion_direction": "민망",
           "portrait_emotion": "determined",
           "source_line": 1947
@@ -44,7 +44,7 @@
           "id": "STORY_D25_MANAGEMENT_004",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "그건 좀 아쉬운데. 꽤 재밌었거든.",
+          "text_ko": "에이, 그건 좀 아까운데! 구경하는 재미가 쏠쏠했단 말이야.",
           "emotion_direction": "장난",
           "portrait_emotion": "eager",
           "source_line": 1948
@@ -53,7 +53,7 @@
           "id": "STORY_D25_MANAGEMENT_005",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "오늘은 외치고 진짜로 돌진합니다.",
+          "text_ko": "오늘은 외치자마자 진짜로 전열을 뚫고 들어갑니다.",
           "emotion_direction": "당당",
           "portrait_emotion": "determined",
           "source_line": 1949
@@ -62,7 +62,7 @@
           "id": "STORY_D25_MANAGEMENT_006",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "안 아쉬워졌어.",
+          "text_ko": "어… 갑자기 하나도 안 아쉬워졌어!",
           "emotion_direction": "걱정",
           "portrait_emotion": "happy",
           "source_line": 1950
@@ -71,7 +71,7 @@
           "id": "STORY_D25_MANAGEMENT_007",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "레온은 선발대 뒤로 들어옵니다. 돌진으로 전열을 뚫고 ‘용기의 외침’으로 후속대를 강화합니다.",
+          "text_ko": "본인 앞이지만 브리핑하겠습니다. 선발대 뒤로 돌진해 ‘용기의 외침’으로 후속대를 강화할 겁니다.",
           "emotion_direction": "설명",
           "portrait_emotion": "tutorial",
           "source_line": 1951
@@ -80,7 +80,7 @@
           "id": "STORY_D25_MANAGEMENT_008",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "혼자 앞으로 튀어나오는 순간이 있겠네.",
+          "text_ko": "돌진 직후엔 혼자 앞으로 툭 튀어나오는 틈이 생기겠네?",
           "emotion_direction": "집중",
           "portrait_emotion": "cast",
           "source_line": 1952
@@ -89,7 +89,7 @@
           "id": "STORY_D25_MANAGEMENT_009",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "그때가 집중 공격하기 딱 좋습니다.",
+          "text_ko": "네. 바로 그 순간이 화력을 집중할 적기입니다.",
           "emotion_direction": "고개끄덕",
           "portrait_emotion": "stern",
           "source_line": 1953
@@ -98,7 +98,7 @@
           "id": "STORY_D25_MANAGEMENT_010",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "돌진으로 문을 부수면 레온에게 수리비를 청구해도 됩니까?",
+          "text_ko": "저기, 레온 씨. 돌진하다 문짝 부수면 본인 앞으로 수리비 달아 놔도 됩니까?",
           "emotion_direction": "계산",
           "portrait_emotion": "accounting",
           "source_line": 1954
@@ -107,7 +107,7 @@
           "id": "STORY_D25_MANAGEMENT_011",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "결투 전에 그런 걸 묻습니까?",
+          "text_ko": "진지한 결투 직전에 기물 파손비부터 묻습니까?!",
           "emotion_direction": "당황",
           "portrait_emotion": "flustered",
           "source_line": 1955
@@ -116,7 +116,7 @@
           "id": "STORY_D25_MANAGEMENT_012",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "결투 뒤에는 도망갈 수 있으니까요.",
+          "text_ko": "결투가 끝난 뒤엔 후퇴해 버리실 수도 있으니까요.",
           "emotion_direction": "단호",
           "portrait_emotion": "accounting",
           "source_line": 1956
@@ -125,7 +125,7 @@
           "id": "STORY_D25_MANAGEMENT_013",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "걱정 마. 오늘은 내가 붙잡아 둘 테니 천천히 청구해.",
+          "text_ko": "걱정 마라, 골딘. 오늘은 내가 못 도망가게 붙잡아 둘 테니 청구서나 넉넉히 적어 놔!",
           "emotion_direction": "미소",
           "portrait_emotion": "soft",
           "source_line": 1957
@@ -134,7 +134,7 @@
           "id": "STORY_D25_MANAGEMENT_014",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "좋습니다. 저도 오늘은 왕좌 앞까지 한 발도 안 물러섭니다.",
+          "text_ko": "좋습니다. 저 역시 오늘은 왕좌에 닿을 때까지 한 걸음도 물러서지 않겠습니다!",
           "emotion_direction": "웃음",
           "portrait_emotion": "determined",
           "source_line": 1958
@@ -156,7 +156,7 @@
           "id": "STORY_D25_PRECOMBAT_001",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "레온이 거의 왔습니다. 돌진 길목의 전열을 보강하십시오.",
+          "text_ko": "레온의 부대가 성문 코앞입니다. 돌진 경로의 전열을 단단히 굳히십시오.",
           "emotion_direction": "경고",
           "portrait_emotion": "stern",
           "source_line": 1962
@@ -165,7 +165,7 @@
           "id": "STORY_D25_PRECOMBAT_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "푸딩이 첫 돌진을 받고, 곱은 옆길에서 붙어. 핀은 외침 쓰기 전에 집중해.",
+          "text_ko": "푸딩이 첫 돌진을 받아 내고 곱이 옆에서 물고 늘어져라! 핀은 외치기 전에 퍼부어!",
           "emotion_direction": "명령",
           "portrait_emotion": "command",
           "source_line": 1963
@@ -174,7 +174,7 @@
           "id": "STORY_D25_PRECOMBAT_003",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "받아 볼게. 첫날보다 얼마나 단단해졌는지 보여 줄게.",
+          "text_ko": "맡겨 줘, 마왕님! 첫날보다 푸딩이 얼마나 탱탱해졌는지 똑똑히 보여 줄게!",
           "emotion_direction": "결심",
           "portrait_emotion": "brave",
           "source_line": 1964
@@ -183,7 +183,7 @@
           "id": "STORY_D25_PRECOMBAT_004",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "레온이 앞으로 나오면 뒤는 비는 거지?",
+          "text_ko": "레온이 혼자 앞으로 튀어나오면 등 뒤는 텅 비는 거 맞지?",
           "emotion_direction": "흥분",
           "portrait_emotion": "eager",
           "source_line": 1965
@@ -192,7 +192,7 @@
           "id": "STORY_D25_PRECOMBAT_005",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "네가 너무 먼저 나가지만 않으면.",
+          "text_ko": "네가 성질 못 이겨서 먼저 튀어나가지만 않으면 말이지.",
           "emotion_direction": "차분",
           "portrait_emotion": "proud",
           "source_line": 1966
@@ -201,7 +201,7 @@
           "id": "STORY_D25_PRECOMBAT_006",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "오늘 다들 그 말만 해.",
+          "text_ko": "아 진짜, 오늘은 왜 다들 나보고 참으라고만 해!",
           "emotion_direction": "억울",
           "portrait_emotion": "eager",
           "source_line": 1967
@@ -210,7 +210,7 @@
           "id": "STORY_D25_PRECOMBAT_007",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "용사 돌진!",
+          "text_ko": "간다— 용사 돌진!",
           "emotion_direction": "기합",
           "portrait_emotion": "determined",
           "source_line": 1968
@@ -219,7 +219,7 @@
           "id": "STORY_D25_PRECOMBAT_008",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "이름은 여전히 그대로군!",
+          "text_ko": "기술 이름은 첫날이랑 똑같잖아!",
           "emotion_direction": "도발",
           "portrait_emotion": "serious",
           "source_line": 1969
@@ -228,7 +228,7 @@
           "id": "STORY_D25_PRECOMBAT_009",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "이름보다 경로를 보십시오!",
+          "text_ko": "기술 이름 말고 발끝이 향한 길을 보십시오!",
           "emotion_direction": "집중",
           "portrait_emotion": "determined",
           "source_line": 1970
@@ -237,7 +237,7 @@
           "id": "STORY_D25_PRECOMBAT_010",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "으으, 이번엔 진짜 밀린다!",
+          "text_ko": "으으으, 마왕님! 이번 돌진은 진짜로 묵직해!",
           "emotion_direction": "충격",
           "portrait_emotion": "happy",
           "source_line": 1971
@@ -246,7 +246,7 @@
           "id": "STORY_D25_PRECOMBAT_011",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "버텨, 푸딩! 곱, 지금 붙어!",
+          "text_ko": "버텨라, 푸딩! 곱, 지금이다—옆구리에 붙어!",
           "emotion_direction": "명령",
           "portrait_emotion": "command",
           "source_line": 1972
@@ -255,7 +255,7 @@
           "id": "STORY_D25_PRECOMBAT_012",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "첫날 빚 받으러 왔다!",
+          "text_ko": "크하하, 첫날 진 빚 이자까지 받으러 왔다!",
           "emotion_direction": "기합",
           "portrait_emotion": "eager",
           "source_line": 1973
@@ -264,7 +264,7 @@
           "id": "STORY_D25_PRECOMBAT_013",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "옆길 대응까지 빨라졌군요.",
+          "text_ko": "큭… 옆길에서 파고드는 호흡까지 빨라졌군요!",
           "emotion_direction": "놀람",
           "portrait_emotion": "determined",
           "source_line": 1974
@@ -273,7 +273,7 @@
           "id": "STORY_D25_PRECOMBAT_014",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "감탄은 나중에. 조준 끝.",
+          "text_ko": "칭찬은 고맙지만 한눈팔 틈 없을걸. 조준 완료.",
           "emotion_direction": "집중",
           "portrait_emotion": "cast",
           "source_line": 1975
@@ -282,7 +282,7 @@
           "id": "STORY_D25_PRECOMBAT_015",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "방패대, 앞으로! 용기의 외침 준비!",
+          "text_ko": "방패대, 전열 유지! 용기의 외침 간다!",
           "emotion_direction": "긴장",
           "portrait_emotion": "determined",
           "source_line": 1976
@@ -307,7 +307,7 @@
           "id": "STORY_D25_COMBAT_01_001",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "두려워하지 마라! 우리가 길을 연다!",
+          "text_ko": "겁내지 마라! 내가 앞길을 연다!",
           "emotion_direction": "기합",
           "portrait_emotion": "determined",
           "source_line": 1980
@@ -316,7 +316,7 @@
           "id": "STORY_D25_COMBAT_01_002",
           "speaker_id": "NARRATOR",
           "speaker_label": "탐험가",
-          "text_ko": "전진!",
+          "text_ko": "전군 전진!",
           "emotion_direction": "고무",
           "portrait_emotion": "none",
           "source_line": 1981
@@ -325,7 +325,7 @@
           "id": "STORY_D25_COMBAT_01_003",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "진짜로 다 빨라졌어.",
+          "text_ko": "앗, 적들 발걸음이 확 빨라졌어!",
           "emotion_direction": "감탄",
           "portrait_emotion": "happy",
           "source_line": 1982
@@ -334,7 +334,7 @@
           "id": "STORY_D25_COMBAT_01_004",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "우리도 외치자! 다들… 더 세게 쳐!",
+          "text_ko": "우리도 기합 넣자! 다들… 더 세게 패!",
           "emotion_direction": "아이디어",
           "portrait_emotion": "eager",
           "source_line": 1983
@@ -359,7 +359,7 @@
           "id": "STORY_D25_COMBAT_02_001",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "효과 없음.",
+          "text_ko": "…방금 건 버프 효과 0이네.",
           "emotion_direction": "건조",
           "portrait_emotion": "proud",
           "source_line": 1984
@@ -368,7 +368,7 @@
           "id": "STORY_D25_COMBAT_02_002",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "이름이 너무 짧았나?",
+          "text_ko": "에이, 기술 이름이 너무 짧았나?!",
           "emotion_direction": "실망",
           "portrait_emotion": "eager",
           "source_line": 1985
@@ -377,7 +377,7 @@
           "id": "STORY_D25_COMBAT_02_003",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "외침에 휘둘리지 마. 레온을 전열에서 떼어 내.",
+          "text_ko": "기세에 밀리지 마라! 레온부터 떼어 놓아!",
           "emotion_direction": "명령",
           "portrait_emotion": "command",
           "source_line": 1986
@@ -386,7 +386,7 @@
           "id": "STORY_D25_COMBAT_02_004",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "공병도 곧 시설로 빠집니다. 레온과 공병이 갈라집니다.",
+          "text_ko": "공병이 시설 쪽으로 따로 빠집니다!",
           "emotion_direction": "경고",
           "portrait_emotion": "stern",
           "source_line": 1987
@@ -411,7 +411,7 @@
           "id": "STORY_D25_COMBAT_03_001",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "공병은 시설로! 나는 왕좌로 간다!",
+          "text_ko": "공병은 시설로! 난 왕좌로 간다!",
           "emotion_direction": "지휘",
           "portrait_emotion": "determined",
           "source_line": 1988
@@ -420,7 +420,7 @@
           "id": "STORY_D25_COMBAT_03_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "어제 지도에서 제일 크게 표시한 의자가 그거냐?",
+          "text_ko": "지도에 제일 크게 동그라미 친 의자냐?",
           "emotion_direction": "도발",
           "portrait_emotion": "serious",
           "source_line": 1989
@@ -429,7 +429,7 @@
           "id": "STORY_D25_COMBAT_03_003",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "의자가 아니라 당신이 지키려는 곳입니다.",
+          "text_ko": "의자가 아니라 당신이 지키는 자리입니다!",
           "emotion_direction": "단호",
           "portrait_emotion": "determined",
           "source_line": 1990
@@ -438,7 +438,7 @@
           "id": "STORY_D25_COMBAT_03_004",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "이제 제대로 봤군.",
+          "text_ko": "흥, 이제야 제대로 보는군!",
           "emotion_direction": "진지",
           "portrait_emotion": "serious",
           "source_line": 1991
@@ -463,7 +463,7 @@
           "id": "STORY_D25_COMBAT_04_001",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "공병 내가 갈까, 레온 붙을까?",
+          "text_ko": "공병 쫓아가? 아님 레온 계속 묶어?!",
           "emotion_direction": "다급",
           "portrait_emotion": "eager",
           "source_line": 1992
@@ -472,7 +472,7 @@
           "id": "STORY_D25_COMBAT_04_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "시설은 곱. 레온은 푸딩과 핀이 맡아. 네가 돌아올 때까지 버틴다.",
+          "text_ko": "시설은 곱이 가라! 레온은 둘이 버텨!",
           "emotion_direction": "판단",
           "portrait_emotion": "serious",
           "source_line": 1993
@@ -481,7 +481,7 @@
           "id": "STORY_D25_COMBAT_04_003",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "알았어. 이번엔 묻지도 않고 믿을게.",
+          "text_ko": "오케이! 이번엔 두 번 안 묻고 간다!",
           "emotion_direction": "신뢰",
           "portrait_emotion": "eager",
           "source_line": 1994
@@ -490,7 +490,7 @@
           "id": "STORY_D25_COMBAT_04_004",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "우리도 널 믿고 버틸게.",
+          "text_ko": "다녀와, 곱! 여긴 우리가 꼭 버틸게!",
           "emotion_direction": "결의",
           "portrait_emotion": "happy",
           "source_line": 1995
@@ -515,7 +515,7 @@
           "id": "STORY_D25_COMBAT_05_001",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "레온, 두 번째 돌진 자세.",
+          "text_ko": "레온이 두 번째 돌진 각을 재고 있어!",
           "emotion_direction": "집중",
           "portrait_emotion": "cast",
           "source_line": 1996
@@ -524,7 +524,7 @@
           "id": "STORY_D25_COMBAT_05_002",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "공병 뒤에 조사관도 붙었습니다. 레온만 보다 기록까지 털리지 마십시오.",
+          "text_ko": "공병 뒤로 조사관까지 따라붙었습니다!",
           "emotion_direction": "경고",
           "portrait_emotion": "stern",
           "source_line": 1997
@@ -533,7 +533,7 @@
           "id": "STORY_D25_COMBAT_05_003",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "핀은 레온을 묶으면서 조사관 길도 닫아. 끝까지 셋 다 따로 본다!",
+          "text_ko": "핀, 레온 묶으면서 조사관 길도 끊어라!",
           "emotion_direction": "명령",
           "portrait_emotion": "command",
           "source_line": 1998
@@ -542,7 +542,7 @@
           "id": "STORY_D25_COMBAT_05_004",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "전열을 벌리지 마십시오.",
+          "text_ko": "전열 간격 벌어지지 않게 유지하십시오!",
           "emotion_direction": "경고",
           "portrait_emotion": "stern",
           "source_line": 1999
@@ -567,7 +567,7 @@
           "id": "STORY_D25_COMBAT_06_001",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "이번에는 끝까지 간다!",
+          "text_ko": "이번에야말로 끝까지 뚫는다!",
           "emotion_direction": "기합",
           "portrait_emotion": "determined",
           "source_line": 2000
@@ -576,7 +576,7 @@
           "id": "STORY_D25_COMBAT_06_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "우리도 끝까지 막는다!",
+          "text_ko": "어림없다, 여기서 끝까지 막아 주마!",
           "emotion_direction": "명령",
           "portrait_emotion": "command",
           "source_line": 2001
@@ -598,7 +598,7 @@
           "id": "STORY_D25_RESULT_WIN_001",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "아직… 끝까지 못 갔는데.",
+          "text_ko": "하아… 또 왕좌 문턱까지도 못 닿았군요.",
           "emotion_direction": "숨참",
           "portrait_emotion": "determined",
           "source_line": 2005
@@ -607,7 +607,7 @@
           "id": "STORY_D25_RESULT_WIN_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "첫날엔 입구에서 헤맸지. 많이 컸네.",
+          "text_ko": "첫날엔 현관문 앞에서도 길 잃고 헤맸잖아. 그거에 비하면 많이 컸지.",
           "emotion_direction": "숨고름",
           "portrait_emotion": "serious",
           "source_line": 2006
@@ -616,7 +616,7 @@
           "id": "STORY_D25_RESULT_WIN_003",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "칭찬인지 놀림인지 모르겠습니다.",
+          "text_ko": "그거… 칭찬입니까, 놀리는 겁니까?",
           "emotion_direction": "쓴웃음",
           "portrait_emotion": "determined",
           "source_line": 2007
@@ -625,7 +625,7 @@
           "id": "STORY_D25_RESULT_WIN_004",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "둘 다다. 하지만 오늘은 놀림보다 칭찬이 조금 더 커.",
+          "text_ko": "반반이다. 뭐, 오늘은 칭찬 쪽을 한 숟가락 더 얹어 주지.",
           "emotion_direction": "솔직",
           "portrait_emotion": "serious",
           "source_line": 2008
@@ -634,7 +634,7 @@
           "id": "STORY_D25_RESULT_WIN_005",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "레온과 지원대 전원 전투 불능. 두 번째 도전을 막았습니다.",
+          "text_ko": "레온 및 후속 지원대 전원 제압 완료. 두 번째 정면 도전을 막아 냈습니다.",
           "emotion_direction": "확인",
           "portrait_emotion": "stern",
           "source_line": 2009
@@ -643,7 +643,7 @@
           "id": "STORY_D25_RESULT_WIN_006",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "해냈다!",
+          "text_ko": "와아, 해냈다! 우리 진짜로 막아 냈어!",
           "emotion_direction": "기쁨",
           "portrait_emotion": "happy",
           "source_line": 2010
@@ -652,7 +652,7 @@
           "id": "STORY_D25_RESULT_WIN_007",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "공병도 잡고 돌아왔어. 진짜로.",
+          "text_ko": "나도 공병 녀석 딱 잡고 바로 복귀했다고! 딴길 안 샜어!",
           "emotion_direction": "뿌듯",
           "portrait_emotion": "eager",
           "source_line": 2011
@@ -661,7 +661,7 @@
           "id": "STORY_D25_RESULT_WIN_008",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "세어 보니 오늘은 한 번에 왔네.",
+          "text_ko": "오호, 초시계 재 봤는데 오늘은 진짜 한 번에 돌아왔네.",
           "emotion_direction": "미소",
           "portrait_emotion": "proud",
           "source_line": 2012
@@ -670,7 +670,7 @@
           "id": "STORY_D25_RESULT_WIN_009",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "시설 피해는 바로 계산하겠습니다. 레온, 문짝 수리비는 따로 청구합니다.",
+          "text_ko": "시설 파손 내역 바로 정산합니다. 레온 씨, 찌그러진 문짝 수리비는 별도 청구입니다.",
           "emotion_direction": "장부확인",
           "portrait_emotion": "accounting",
           "source_line": 2013
@@ -679,7 +679,7 @@
           "id": "STORY_D25_RESULT_WIN_010",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "졌는데 할인에 감사해야 합니까?",
+          "text_ko": "패배한 마당에 할부라도 해 주셔서 감사해야 합니까…?",
           "emotion_direction": "어이없음",
           "portrait_emotion": "determined",
           "source_line": 2014
@@ -688,7 +688,7 @@
           "id": "STORY_D25_RESULT_WIN_011",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "감사는 무료입니다.",
+          "text_ko": "감사 인사는 수수료 없이 무료로 받습니다.",
           "emotion_direction": "진지",
           "portrait_emotion": "accounting",
           "source_line": 2015
@@ -697,7 +697,7 @@
           "id": "STORY_D25_RESULT_WIN_012",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "다음에는 견습이라는 말 없이 돌아오겠습니다.",
+          "text_ko": "…다음에 다시 설 때는 ‘견습’ 꼬리표를 떼고 오겠습니다.",
           "emotion_direction": "마왕을봄",
           "portrait_emotion": "determined",
           "source_line": 2016
@@ -706,7 +706,7 @@
           "id": "STORY_D25_RESULT_WIN_013",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "그럼 나도 임시 소굴 주인 같은 얼굴로 기다리진 않지.",
+          "text_ko": "좋다. 그럼 나도 임시 동굴 주인 같은 얼굴로 맞이하진 않으마.",
           "emotion_direction": "진지",
           "portrait_emotion": "serious",
           "source_line": 2017
@@ -715,7 +715,7 @@
           "id": "STORY_D25_RESULT_WIN_014",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "그때까지 누구에게도 지지 마십시오. 제가 정식 용사가 되어 이 성의 끝까지 가겠습니다.",
+          "text_ko": "그날까지 다른 놈한테 절대 지지 마십시오. 정식 용사가 되어 끝까지 가겠습니다.",
           "emotion_direction": "결의",
           "portrait_emotion": "determined",
           "source_line": 2018
@@ -724,7 +724,7 @@
           "id": "STORY_D25_RESULT_WIN_015",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "너도 중간에 쓰러지지 마. 내 라이벌 자리가 비면 곤란하니까.",
+          "text_ko": "너야말로 길바닥에서 쓰러지지 마라. 모처럼 정해 둔 라이벌 자리가 비면 곤란하니까.",
           "emotion_direction": "인정",
           "portrait_emotion": "soft",
           "source_line": 2019
@@ -733,7 +733,7 @@
           "id": "STORY_D25_RESULT_WIN_016",
           "speaker_id": "CHR_SELEN",
           "speaker_label": "셀렌",
-          "text_ko": "레온의 전투 보고를 왕국 회의에 제출합니다. 마왕성 위협 등급의 공식 재심사가 시작될 겁니다.",
+          "text_ko": "레온의 교전 기록을 왕국 본회의에 올리겠습니다. 마왕성 위협 등급 재심사가 곧 열릴 겁니다.",
           "emotion_direction": "전언",
           "portrait_emotion": "formal",
           "source_line": 2020
@@ -742,7 +742,7 @@
           "id": "STORY_D25_RESULT_WIN_017",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "왕국이 더는 이곳을 장난 소굴로 보지 않습니다.",
+          "text_ko": "이제 왕국도 이곳을 변방의 장난감 소굴로 보지 않는다는 뜻입니다.",
           "emotion_direction": "예고",
           "portrait_emotion": "stern",
           "source_line": 2021
@@ -751,7 +751,7 @@
           "id": "STORY_D25_RESULT_WIN_018",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "좋아. 내일부터는 이름에 맞는 손님을 받도록 하지.",
+          "text_ko": "크하하, 좋지! 내일부터는 우리 마왕성 이름값에 걸맞은 손님들을 받아 주자고!",
           "emotion_direction": "결의",
           "portrait_emotion": "command",
           "source_line": 2022

@@ -1,0 +1,886 @@
+{
+  "selected_rows": [
+    {
+      "direction": "SE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/SE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            62,
+            213,
+            481,
+            548
+          ],
+          "scale": 0.5484633569739953,
+          "destination": [
+            13,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            605,
+            213,
+            1028,
+            547
+          ],
+          "scale": 0.5484633569739953,
+          "destination": [
+            12,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1150,
+            212,
+            1572,
+            548
+          ],
+          "scale": 0.5484633569739953,
+          "destination": [
+            12,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1692,
+            214,
+            2110,
+            548
+          ],
+          "scale": 0.5484633569739953,
+          "destination": [
+            13,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/SE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            28,
+            240,
+            323,
+            483
+          ],
+          "scale": 0.755700325732899,
+          "destination": [
+            16,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            391,
+            240,
+            694,
+            486
+          ],
+          "scale": 0.755700325732899,
+          "destination": [
+            13,
+            47
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            759,
+            240,
+            1063,
+            485
+          ],
+          "scale": 0.755700325732899,
+          "destination": [
+            13,
+            47
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1125,
+            241,
+            1432,
+            483
+          ],
+          "scale": 0.755700325732899,
+          "destination": [
+            12,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1490,
+            240,
+            1795,
+            484
+          ],
+          "scale": 0.755700325732899,
+          "destination": [
+            13,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1853,
+            240,
+            2150,
+            483
+          ],
+          "scale": 0.755700325732899,
+          "destination": [
+            16,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/SE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            52,
+            261,
+            332,
+            485
+          ],
+          "scale": 0.7733333333333333,
+          "destination": [
+            19,
+            60
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            402,
+            265,
+            695,
+            482
+          ],
+          "scale": 0.7733333333333333,
+          "destination": [
+            14,
+            65
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            759,
+            274,
+            1059,
+            495
+          ],
+          "scale": 0.7733333333333333,
+          "destination": [
+            12,
+            62
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1130,
+            261,
+            1415,
+            483
+          ],
+          "scale": 0.7733333333333333,
+          "destination": [
+            18,
+            61
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1491,
+            260,
+            1777,
+            484
+          ],
+          "scale": 0.7733333333333333,
+          "destination": [
+            17,
+            60
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1859,
+            260,
+            2137,
+            486
+          ],
+          "scale": 0.7733333333333333,
+          "destination": [
+            20,
+            58
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/SE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            59,
+            266,
+            370,
+            520
+          ],
+          "scale": 0.6966966966966966,
+          "destination": [
+            19,
+            56
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            416,
+            266,
+            730,
+            520
+          ],
+          "scale": 0.6966966966966966,
+          "destination": [
+            18,
+            56
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            757,
+            258,
+            1088,
+            520
+          ],
+          "scale": 0.6966966966966966,
+          "destination": [
+            12,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1105,
+            257,
+            1438,
+            524
+          ],
+          "scale": 0.6966966966966966,
+          "destination": [
+            12,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1468,
+            266,
+            1783,
+            520
+          ],
+          "scale": 0.6966966966966966,
+          "destination": [
+            18,
+            56
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1818,
+            266,
+            2133,
+            520
+          ],
+          "scale": 0.6966966966966966,
+          "destination": [
+            18,
+            56
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/SE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            326,
+            225,
+            752,
+            554
+          ],
+          "scale": 0.535796766743649,
+          "destination": [
+            14,
+            56
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1379,
+            212,
+            1812,
+            555
+          ],
+          "scale": 0.535796766743649,
+          "destination": [
+            12,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/SE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            74,
+            234,
+            456,
+            554
+          ],
+          "scale": 0.5087719298245614,
+          "destination": [
+            31,
+            69
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            597,
+            261,
+            1004,
+            558
+          ],
+          "scale": 0.5087719298245614,
+          "destination": [
+            24,
+            82
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1123,
+            292,
+            1551,
+            558
+          ],
+          "scale": 0.5087719298245614,
+          "destination": [
+            19,
+            97
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1654,
+            308,
+            2110,
+            558
+          ],
+          "scale": 0.5087719298245614,
+          "destination": [
+            12,
+            105
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/NE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            97,
+            249,
+            482,
+            551
+          ],
+          "scale": 0.6025974025974026,
+          "destination": [
+            12,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            640,
+            240,
+            1021,
+            552
+          ],
+          "scale": 0.6025974025974026,
+          "destination": [
+            13,
+            45
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1183,
+            241,
+            1565,
+            551
+          ],
+          "scale": 0.6025974025974026,
+          "destination": [
+            13,
+            45
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1726,
+            248,
+            2109,
+            551
+          ],
+          "scale": 0.6025974025974026,
+          "destination": [
+            12,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/NE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            62,
+            276,
+            354,
+            520
+          ],
+          "scale": 0.7759197324414716,
+          "destination": [
+            14,
+            44
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            413,
+            275,
+            712,
+            523
+          ],
+          "scale": 0.7759197324414716,
+          "destination": [
+            12,
+            41
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            767,
+            276,
+            1059,
+            520
+          ],
+          "scale": 0.7759197324414716,
+          "destination": [
+            14,
+            43
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1122,
+            274,
+            1415,
+            523
+          ],
+          "scale": 0.7759197324414716,
+          "destination": [
+            14,
+            40
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1479,
+            275,
+            1770,
+            521
+          ],
+          "scale": 0.7759197324414716,
+          "destination": [
+            15,
+            42
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1836,
+            275,
+            2130,
+            520
+          ],
+          "scale": 0.7759197324414716,
+          "destination": [
+            14,
+            43
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/NE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            68,
+            273,
+            321,
+            478
+          ],
+          "scale": 0.7918088737201365,
+          "destination": [
+            28,
+            70
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            420,
+            276,
+            690,
+            478
+          ],
+          "scale": 0.7918088737201365,
+          "destination": [
+            21,
+            72
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            760,
+            287,
+            1053,
+            479
+          ],
+          "scale": 0.7918088737201365,
+          "destination": [
+            12,
+            81
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1132,
+            275,
+            1403,
+            478
+          ],
+          "scale": 0.7918088737201365,
+          "destination": [
+            20,
+            71
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1486,
+            273,
+            1757,
+            478
+          ],
+          "scale": 0.7918088737201365,
+          "destination": [
+            20,
+            70
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1848,
+            273,
+            2114,
+            478
+          ],
+          "scale": 0.7918088737201365,
+          "destination": [
+            22,
+            70
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/NE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            54,
+            250,
+            341,
+            482
+          ],
+          "scale": 0.8083623693379791,
+          "destination": [
+            12,
+            45
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            417,
+            252,
+            698,
+            483
+          ],
+          "scale": 0.8083623693379791,
+          "destination": [
+            14,
+            46
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            766,
+            240,
+            1051,
+            483
+          ],
+          "scale": 0.8083623693379791,
+          "destination": [
+            13,
+            37
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1120,
+            240,
+            1403,
+            483
+          ],
+          "scale": 0.8083623693379791,
+          "destination": [
+            13,
+            37
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1478,
+            249,
+            1761,
+            484
+          ],
+          "scale": 0.8083623693379791,
+          "destination": [
+            13,
+            43
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1835,
+            251,
+            2119,
+            484
+          ],
+          "scale": 0.8083623693379791,
+          "destination": [
+            13,
+            45
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/NE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            396,
+            269,
+            824,
+            566
+          ],
+          "scale": 0.5420560747663551,
+          "destination": [
+            12,
+            72
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1349,
+            248,
+            1765,
+            565
+          ],
+          "scale": 0.5420560747663551,
+          "destination": [
+            15,
+            61
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/NE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            134,
+            280,
+            456,
+            548
+          ],
+          "scale": 0.6057441253263708,
+          "destination": [
+            30,
+            70
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            670,
+            318,
+            988,
+            554
+          ],
+          "scale": 0.6057441253263708,
+          "destination": [
+            31,
+            90
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1154,
+            340,
+            1521,
+            553
+          ],
+          "scale": 0.6057441253263708,
+          "destination": [
+            17,
+            104
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1679,
+            374,
+            2062,
+            557
+          ],
+          "scale": 0.6057441253263708,
+          "destination": [
+            12,
+            121
+          ],
+          "body_foot232": true
+        }
+      ]
+    }
+  ],
+  "simplifications": "one nearly spherical rock shell,2 massive gauntlets,one large round stone mace,2 tiny horns,3 thick crack channels",
+  "algorithm": "0183d whole-island-owner-v2; bay-group seeds for party/vehicle, same thresholds and common-row scale"
+}

@@ -1,0 +1,18 @@
+{
+  "job": {
+    "asset": "crumpled_map_paper_crane_flight",
+    "kind": "bible",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "destination": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch1\\crumpled_map_paper_crane_flight\\bible\\attempt1.png",
+    "prompt": "Use case: stylized-concept. ONE transparent RGBA CHARACTER BIBLE. Reference is approved concept, preserve its drastic promoted shape and all large equipment, never revert to base. APPROVED BOLD TIER2 DESIGN: A large friendly ORIGAMI CRANE made from warm golden map parchment, tiny original map face on the folded crane chest, dramatic folded crest, wide gold-foil patterned wings, curled scroll tail, TWO small glowing paper-crane escorts near the shoulders. Wide winged horizontal silhouette, ivory and gold accents, folded paper feet visible, no humanoid rider. COLOR DIRECTION: Ivory parchment, indigo-violet folded wing lining and lavender glow; GOLD only tiny map print. Fixed production simplification: one large crane,2 small escorts held close above feet,one simple tail fold. 0147 remake clean soft-painted modeled2D chibi, warm cute noble tone, restrained saturation, upper-left key light, cool ambient. EXACTLY THREE separated full-body equal-scale views in equal thirds: FRONT, SE FRONT3/4 toward bottomRIGHT, NE BACK3/4 toward upperRIGHT. REAR view must show back of helmet/hood/cape/vehicle, not second front face. Each party/vehicle is ONE complete unit per third. Below views:7 color swatches ['D8CFAE', '716293', 'B19FC5', '9C9275', 'EDE5C8', '617380', '41444E'] and concise English feature list, SIZE SMALL. Transparent margins, no background panel/paper/ground/shadow/checkerboard. All major shapes and local glow visible. Keep each entire view within central70% of its third.",
+    "referenced_image_paths": [
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\concept3\\crumpled_map_paper_crane_flight\\attempt3.png"
+    ],
+    "job_path": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch1\\jobs\\crumpled_map_paper_crane_flight-bible-SE-idle-1.json"
+  },
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-c928396c-91ab-4965-8be9-0d3fb052c428.png",
+  "status": "RECORDED",
+  "source_sha256": "33691c3834ee1ccf68fb44cb817e2997a1583e80f4271217c52a4e41267d2652"
+}

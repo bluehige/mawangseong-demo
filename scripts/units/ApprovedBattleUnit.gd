@@ -54,6 +54,7 @@ func attach_map_visuals(parent: Node2D) -> void:
 	# existing live sprite/labels are parented to the map's presentation transform.
 	map_visual = Node2D.new(); parent.add_child(map_visual)
 	for child in [visual_body,selection_art]: child.reparent(map_visual,false)
+	if is_instance_valid(growth_aura): growth_aura.reparent(map_visual,false)
 	vitals = Node2D.new(); parent.add_child(vitals); vitals.z_index = 3800
 	health.reparent(vitals,false)
 	vitals.scale = Vector2.ONE*Presentation.ui_scale(unit_id)
@@ -65,6 +66,11 @@ func attach_map_visuals(parent: Node2D) -> void:
 	material.shader = preload("res://scripts/units/approved_battle_silhouette.gdshader")
 	silhouette.material = material
 	battle_runtime.occlusion.bind(self)
+	# Wall contours also sample an atlas cell. Keep their texture/coverage in
+	# step with desktop animation transitions, even when harmony is switched off.
+	if not UISettings.is_mobile_input():
+		sprite.frame_changed.connect(update_silhouette)
+		sprite.animation_changed.connect(update_silhouette)
 	map_visual.position = position
 	refresh_depth_slot()
 
@@ -136,11 +142,7 @@ func _apply_visual_pose() -> void:
 	super._apply_visual_pose()
 	attack_anim_timer = saved_attack; hit_anim_timer = saved_hit
 	if quarter_art:
-		if not unit_visual_profile.is_empty() and not unit_visual_profile.has("legacy_pose"):
-			var direction: Dictionary = unit_visual_profile.directions.get("NE" if facing.y<0 else "SE",{})
-			sprite.flip_h = facing.x<0 if direction.get("native_facing_right",true) else facing.x>0
-		else:
-			sprite.flip_h = facing.x>0 if facing.y>=0 else facing.x<0
+		_sync_facing_flip()
 	if sprite==null or idle_frame==null: return
 	# Preserve motion/squash/recoil from Unit, but normalize the visible idle body.
 	var ratio := body_factor/legacy_factor
@@ -185,6 +187,7 @@ func _refresh_combat_ui_anchors() -> void:
 
 func _sync_combat_label_visibility() -> void:
 	if name_label!=null: name_label.visible = is_alive()
+	if is_instance_valid(growth_aura): growth_aura.visible=is_alive()
 
 func vitals_rect() -> Rect2:
 	return vitals_rect_at(vitals.position)
@@ -277,7 +280,7 @@ func visible_body_rect() -> Rect2:
 	return rect
 
 func declared_display_height() -> float:
-	return float(unit_visual_profile.display_height) if not unit_visual_profile.is_empty() else Presentation.battle_height(unit_id)
+	return Presentation.scaled_display_height(unit_visual_profile,unit_id)
 
 func current_frame_geometry() -> Dictionary:
 	return frame_geometry(sprite.animation,sprite.frame)
@@ -336,6 +339,7 @@ func refresh_depth_slot() -> void:
 	update_silhouette()
 
 func _physics_process(delta: float) -> void:
+	if has_meta("promotion_swallowed_by"): velocity=Vector2.ZERO; return
 	if combat_feel != null and combat_feel.tick(delta):
 		velocity = Vector2.ZERO
 		refresh_depth_slot()
@@ -345,6 +349,8 @@ func _physics_process(delta: float) -> void:
 	var previous := position
 	if faction==Constants.FACTION_ENEMY and battle_runtime!=null: battle_runtime.hold_enemy_contact(self)
 	super._physics_process(delta)
+	if battle_runtime!=null and battle_runtime.promotions.contracts.immobilized(self):
+		position=previous; stop_navigation()
 	if faction==Constants.FACTION_ENEMY and battle_runtime!=null and is_alive():
 		battle_runtime.block_enemy_step(self,previous)
 		refresh_depth_slot()
@@ -357,7 +363,10 @@ func set_simulation_speed(value: float) -> void:
 	if combat_feel != null and combat_feel.stop_left > 0.0: sprite.pause()
 
 func get_cell_tags(target_unit: Node = null) -> Dictionary:
-	return battle_map.tags_for(self,target_unit) if battle_map!=null else {}
+	var tags: Dictionary=battle_map.tags_for(self,target_unit) if battle_map!=null else {}
+	var point: Vector2=target_unit.position if is_instance_valid(target_unit) else position
+	if battle_runtime!=null and battle_runtime.promotions.water_references(point)>0: tags["water_adjacent"]=true
+	return tags
 
 func create_temporary_trap(c: Vector2i, kind: String, seconds: float, source_id: String = "") -> Dictionary:
 	return battle_runtime.create_temporary_trap(c,kind,seconds,source_id)
@@ -367,7 +376,16 @@ func trap_duration_multiplier(c: Vector2i) -> float:
 
 func face_direction(direction: Vector2) -> void:
 	if direction.length()>0.01: facing = direction
-	sprite.flip_h = facing.x>0 if facing.y>=0 else facing.x<0
+	_sync_facing_flip()
+
+func _sync_facing_flip() -> void:
+	if quarter_art and not unit_visual_profile.is_empty() and not unit_visual_profile.has("legacy_pose"):
+		var direction: Dictionary = unit_visual_profile.directions.get("NE" if facing.y<0 else "SE",{})
+		sprite.flip_h = facing.x<0 if direction.get("native_facing_right",true) else facing.x>0
+	else:
+		sprite.flip_h = facing.x>0 if facing.y>=0 else facing.x<0
+	if not UISettings.is_mobile_input() and is_instance_valid(silhouette) and silhouette.flip_h!=sprite.flip_h:
+		update_silhouette()
 
 func _update_animation() -> void:
 	if not quarter_art: super._update_animation(); return
@@ -386,9 +404,11 @@ func stealthed() -> bool:
 	return unit_id=="under_bed_shadow" and (hidden_until>new_skill_clock or quiet_seconds>=5.0)
 
 func break_stealth() -> void:
+	if battle_runtime!=null: battle_runtime.promotions.stealth_released(self)
 	hidden_until = 0; quiet_seconds = 0; stealth_broken_at = new_skill_clock
 
 func is_targetable_by(observer: Node = null) -> bool:
+	if has_meta("promotion_swallowed_by"): return false
 	if not is_alive(): return false
 	if float(get_meta("revealed_until",0))>new_skill_clock: return true
 	if stealthed():
@@ -405,7 +425,8 @@ func effective_atk() -> int:
 	return roundi(super.effective_atk()*factor)
 
 func effective_attack_interval() -> float:
-	return super.effective_attack_interval()/(1.2 if unit_id=="rat_union" and hp<=max_hp*.5 else 1.0)*(float(get_meta("spec_interval_multiplier",1)) if new_skill_clock<float(get_meta("spec_interval_until",0)) else 1.0)
+	var tempo: float=float(get_meta("promotion_tempo",1)) if new_skill_clock<float(get_meta("promotion_tempo_until",0)) else 1.0
+	return super.effective_attack_interval()/tempo/(1.2 if unit_id=="rat_union" and hp<=max_hp*.5 else 1.0)*(float(get_meta("spec_interval_multiplier",1)) if new_skill_clock<float(get_meta("spec_interval_until",0)) else 1.0)
 
 func damage_taken_multiplier_from(attacker: UnitActor) -> float:
 	var factor := super.damage_taken_multiplier_from(attacker)
@@ -413,6 +434,8 @@ func damage_taken_multiplier_from(attacker: UnitActor) -> float:
 	return factor
 
 func receive_damage(amount: int) -> int:
+	if has_meta("promotion_swallowed_by"): return 0
+	if battle_runtime!=null and battle_runtime.has_method("facility_incoming_damage"): amount=battle_runtime.facility_incoming_damage(self,amount)
 	var adjusted := float(amount)
 	if float(get_meta("curse_until",0))>new_skill_clock: adjusted *= float(get_meta("curse_damage_multiplier",1.2))
 	if unit_id=="crumpled_map" and amount>0:
@@ -420,9 +443,13 @@ func receive_damage(amount: int) -> int:
 		if first_paper_hit: adjusted *= .5; first_paper_hit = false
 	if unit_id=="mole_digger" and incoming_area: adjusted *= .75
 	incoming_fire = false; incoming_area = false
+	if battle_runtime!=null: adjusted=battle_runtime.promotions.incoming(self,roundi(adjusted))
 	var lost := super.receive_damage(roundi(adjusted))
 	if lost>0: break_stealth()
 	return lost
+
+func promotion_end_proxy() -> void:
+	if battle_runtime!=null: battle_runtime.promotions.stop_proxy(self)
 
 func apply_root(seconds: float) -> void:
 	if new_skill_clock<float(get_meta("spec_immunity_until",0)): return
@@ -460,6 +487,7 @@ func _hostile_status_duration(seconds: float) -> float:
 	return super._hostile_status_duration(seconds)
 
 func heal(amount: int, heart_event_token: String = "", ignore_healing_fatigue: bool = false) -> int:
+	if has_meta("promotion_swallowed_by"): return 0
 	var healed := super.heal(amount,heart_event_token,ignore_healing_fatigue)
 	if healed>0 and battle_runtime!=null and battle_runtime.combat_feel_enabled:
 		battle_runtime.spawn_damage_number(position,-healed,faction,self)

@@ -84,6 +84,8 @@ func prevent_fatal(target:Node,incoming:int)->bool:
 func heal_from(caster:Node,target:Node,base_amount:int,token:String="",ignore_fatigue:bool=false)->int:
 	if not is_instance_valid(caster) or caster.is_queued_for_deletion() or not caster.is_alive() or not is_instance_valid(target) or target.is_queued_for_deletion() or not target.is_alive():return 0
 	var requested:int=combat._outgoing_heal_amount(caster,base_amount)
+	if float(target.hp)/maxf(1, target.max_hp) <= float(caster.trait_effects.get("emergency_threshold", -1)):
+		requested = roundi(requested * float(caster.trait_effects.get("emergency_healing_multiplier", 1)))
 	var adjusted:int=target.resolved_heal_amount(requested,ignore_fatigue)
 	var missing:int=maxi(0,int(target.max_hp)-int(target.hp))
 	var effective:int=target.heal(requested,token,ignore_fatigue)

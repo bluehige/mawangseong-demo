@@ -1,0 +1,20 @@
+{
+  "job": {
+    "asset": "rat_union_cheese_knights",
+    "kind": "portrait_victory",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "destination": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch1\\rat_union_cheese_knights\\portrait_victory\\attempt1.png",
+    "prompt": "Use case: stylized-concept. ONE square native transparent UI PORTRAIT. Reference1 production bible identity,reference2 existing promotion atlas framing only,reference3 approved bold concept. APPROVED BOLD TIER2 DESIGN: ONE compact unit of EXACTLY THREE cute gray RAT KNIGHTS with pink ears: three simple silver helmets and plate tabards, triangular yellow cheese shields, fork lances and one short shared glowing golden cheese pennant. Tight triangular formation, tall upright knight silhouette. Each rat face readable at tiny scale, no crowd, no separate ground tiles. COLOR DIRECTION: Silver armor and muted cheese yellow, blue-gray tabards. Fixed production simplification: exactly3 rats,3 cheese shields,3 short fork spears,one pennant; huddle touching. 0147 remake clean soft-painted modeled2D chibi, warm cute noble tone, restrained saturation, upper-left key light, cool ambient. Centered FRONT3/4 BUST, same head scale and crop as existing promotion portraits; proud joyful warm smile. Show face(s) and signature major promoted equipment/glow. For party show the compact squad faces; for vehicle/bear show rider and signature front. Bottom torso naturally cropped, transparent margin at top/sides. No full-body feet, frame, text, background, scenery, shadows or checkerboard. Final512x512.",
+    "referenced_image_paths": [
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch1\\rat_union_cheese_knights\\bible\\attempt1.png",
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch1\\portrait-reference.png",
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\concept3\\rat_union_cheese_knights\\attempt1.png"
+    ],
+    "job_path": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch1\\jobs\\rat_union_cheese_knights-portrait_victory-SE-idle-1.json"
+  },
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-2fb0fda0-df87-4383-9d12-f5fd6e1b40f2.png",
+  "status": "RECORDED",
+  "source_sha256": "74b5128e4bd0114cf7935491cf405820210d3bc7dee8eec6c7ce00a415bfb20d"
+}

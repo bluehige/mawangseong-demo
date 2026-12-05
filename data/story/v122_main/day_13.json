@@ -17,7 +17,7 @@
           "id": "STORY_D13_MANAGEMENT_001",
           "speaker_id": "CHR_ROLO",
           "speaker_label": "로로",
-          "text_ko": "새로 오는 병사, 진짜 방패가 몸보다 커. 걸어오는 문짝 같아.",
+          "text_ko": "새로 오는 병사는 방패가 몸보다 큽니다! 걸어 다니는 문짝 같습니다!",
           "emotion_direction": "보고",
           "portrait_emotion": "briefing",
           "source_line": 922
@@ -35,7 +35,7 @@
           "id": "STORY_D13_MANAGEMENT_003",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "문틀에 끼면 밖에서 기다리라 하지 뭐.",
+          "text_ko": "문틀에 끼면 밖에서 기다리라고 하지 뭐.",
           "emotion_direction": "신남",
           "portrait_emotion": "eager",
           "source_line": 924
@@ -44,7 +44,7 @@
           "id": "STORY_D13_MANAGEMENT_004",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "방패병은 느리지만 오래 버팁니다. 전열을 붙잡고 뒤 병력이 움직일 시간을 벌 겁니다.",
+          "text_ko": "방패병은 느리지만 끈질깁니다. 전열을 묶고 후속 병력에게 시간을 벌어줄 겁니다.",
           "emotion_direction": "설명",
           "portrait_emotion": "tutorial",
           "source_line": 925
@@ -53,7 +53,7 @@
           "id": "STORY_D13_MANAGEMENT_005",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "느린 적은 오래 때립니다. 오래 때리면 오래 부서지고, 오래 부서지면 수리비가 길어집니다.",
+          "text_ko": "느린 적은 오래 때립니다. 오래 부서질수록 수리비 청구서도 길어집니다.",
           "emotion_direction": "우울함",
           "portrait_emotion": "accounting",
           "source_line": 926
@@ -62,7 +62,7 @@
           "id": "STORY_D13_MANAGEMENT_006",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "말도 길어지네.",
+          "text_ko": "말도 같이 길어지네.",
           "emotion_direction": "시큰둥",
           "portrait_emotion": "proud",
           "source_line": 927
@@ -80,7 +80,7 @@
           "id": "STORY_D13_MANAGEMENT_008",
           "speaker_id": "NARRATOR",
           "speaker_label": "첫 승급자",
-          "text_ko": "왕국이 내 승급 기록을 보고 저걸 준비한 거라면… 내가 먼저 강해져서 일이 커진 걸까?",
+          "text_ko": "왕국이 내 승급 기록을 보고 대비한 거라면… 내가 강해져서 일이 커진 걸까?",
           "emotion_direction": "죄책감",
           "portrait_emotion": "none",
           "source_line": 929,
@@ -90,7 +90,7 @@
           "id": "STORY_D13_MANAGEMENT_009",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "우리가 계속 살아남으니 적도 준비하는 겁니다. 그 책임까지 혼자 가져갈 필요는 없습니다.",
+          "text_ko": "우리가 살아남으니 적도 대비하는 겁니다. 마왕님이 혼자 짊어지실 책임이 아닙니다.",
           "emotion_direction": "차분함",
           "portrait_emotion": "stern",
           "source_line": 930
@@ -99,7 +99,7 @@
           "id": "STORY_D13_MANAGEMENT_010",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "맞아. 적이 준비하면 우리가 또 이기면 돼.",
+          "text_ko": "맞아! 놈들이 준비해 오면 우리가 또 이기면 돼!",
           "emotion_direction": "단순명료",
           "portrait_emotion": "eager",
           "source_line": 931
@@ -108,7 +108,7 @@
           "id": "STORY_D13_MANAGEMENT_011",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "게다가 저 큰 문짝, 불은 아주 잘 붙겠는데?",
+          "text_ko": "게다가 저 커다란 문짝, 불 하나는 기가 막히게 잘 붙겠어.",
           "emotion_direction": "부드러움",
           "portrait_emotion": "proud",
           "source_line": 932
@@ -117,7 +117,7 @@
           "id": "STORY_D13_MANAGEMENT_012",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "네가 강해진 건 문제가 아니야. 이제 그 힘을 어떻게 같이 쓰느냐가 문제지.",
+          "text_ko": "그래, 내가 강해진 게 문제는 아니지. 이 힘을 다 같이 어떻게 쓰느냐가 중요한 거다!",
           "emotion_direction": "격려",
           "portrait_emotion": "serious",
           "source_line": 933
@@ -139,7 +139,7 @@
           "id": "STORY_D13_PRECOMBAT_001",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "방패병 하나가 앞을 오래 묶고 조사관이 뒤를 읽습니다. 후반 도둑까지 눈을 남겨 두십시오.",
+          "text_ko": "방패병이 앞을 묶고 조사관이 뒤를 살핍니다. 후반에 올 도둑도 경계하십시오.",
           "emotion_direction": "전술적",
           "portrait_emotion": "stern",
           "source_line": 937
@@ -148,7 +148,7 @@
           "id": "STORY_D13_PRECOMBAT_002",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "방패를 못 뚫으면 옆으로 가면 되지?",
+          "text_ko": "방패를 못 뚫으면 옆으로 돌아가면 되지!",
           "emotion_direction": "고민",
           "portrait_emotion": "eager",
           "source_line": 938
@@ -175,7 +175,7 @@
           "id": "STORY_D13_PRECOMBAT_005",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "기록에는 ‘옆으로 도망감’이라고 적히겠네.",
+          "text_ko": "보고서에는 ‘옆으로 도망침’이라고 적히겠네.",
           "emotion_direction": "장난기",
           "portrait_emotion": "proud",
           "source_line": 941
@@ -184,7 +184,7 @@
           "id": "STORY_D13_PRECOMBAT_006",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "뒤로 안 갔으면 도망이 아니야!",
+          "text_ko": "뒤로 안 물러났으면 도망이 아니거든!",
           "emotion_direction": "더 발끈",
           "portrait_emotion": "eager",
           "source_line": 942
@@ -193,7 +193,7 @@
           "id": "STORY_D13_PRECOMBAT_007",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "저 방패랑 부딪치면 소리가 엄청 크겠죠?",
+          "text_ko": "저 큰 방패에 부딪히면 엄청 쾅 소리 나겠지?",
           "emotion_direction": "긴장",
           "portrait_emotion": "happy",
           "source_line": 943
@@ -202,7 +202,7 @@
           "id": "STORY_D13_PRECOMBAT_008",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "걱정 마. 네가 더 무겁… 아니, 더 단단해.",
+          "text_ko": "걱정 마라. 네가 훨씬 무겁… 아니, 단단하니까!",
           "emotion_direction": "허세",
           "portrait_emotion": "proud",
           "source_line": 944
@@ -211,7 +211,7 @@
           "id": "STORY_D13_PRECOMBAT_009",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "방금 무겁다고 하려 했죠?",
+          "text_ko": "방금 푸딩 보고 무겁다고 하려 했지?",
           "emotion_direction": "싸늘함",
           "portrait_emotion": "happy",
           "source_line": 945
@@ -220,7 +220,7 @@
           "id": "STORY_D13_PRECOMBAT_010",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "왕국군 온다! 전투에 집중하자!",
+          "text_ko": "왕국군 온다! 다들 전투에 집중해!",
           "emotion_direction": "다급함",
           "portrait_emotion": "serious",
           "source_line": 946
@@ -238,7 +238,7 @@
           "id": "STORY_D13_PRECOMBAT_012",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "목소리도 방패만 하네. 조용히 만드는 데 시간이 좀 걸리겠다.",
+          "text_ko": "목소리도 방패만 하네. 조용히 시키려면 손 좀 가겠어.",
           "emotion_direction": "흥미",
           "portrait_emotion": "proud",
           "source_line": 948
@@ -263,7 +263,7 @@
           "id": "STORY_D13_COMBAT_01_001",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "진짜 단단해요! 밀어도 계속 와요!",
+          "text_ko": "진짜 단단해! 밀어도 계속 와!",
           "emotion_direction": "버팀",
           "portrait_emotion": "happy",
           "source_line": 952
@@ -272,7 +272,7 @@
           "id": "STORY_D13_COMBAT_01_002",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "붙잡기만 하면 됩니다. 혼자 쓰러뜨릴 필요는 없습니다.",
+          "text_ko": "붙잡기만 하십시오. 혼자 쓰러뜨릴 필요 없습니다.",
           "emotion_direction": "침착함",
           "portrait_emotion": "stern",
           "source_line": 953
@@ -281,7 +281,7 @@
           "id": "STORY_D13_COMBAT_01_003",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "푸딩이 묶었어. 옆구리 구울게.",
+          "text_ko": "푸딩이 묶었으니 옆구리 좀 구워볼까!",
           "emotion_direction": "집중",
           "portrait_emotion": "cast",
           "source_line": 954
@@ -315,7 +315,7 @@
           "id": "STORY_D13_COMBAT_02_001",
           "speaker_id": "CHR_INVESTIGATOR_IRIS",
           "speaker_label": "아이리스",
-          "text_ko": "방패 우회 확인. 고블린 이동 경로 수정 필요.",
+          "text_ko": "방패 우회 확인. 고블린 경로 수정 요망.",
           "emotion_direction": "당황 억제",
           "portrait_emotion": "inquisitive",
           "source_line": 956
@@ -324,7 +324,7 @@
           "id": "STORY_D13_COMBAT_02_002",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "기록하는 동안 한 바퀴 더 돌아줄까?",
+          "text_ko": "기록 적는 동안 한 바퀴 더 돌아줄까?",
           "emotion_direction": "비웃음",
           "portrait_emotion": "eager",
           "source_line": 957
@@ -333,7 +333,7 @@
           "id": "STORY_D13_COMBAT_02_003",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "한 바퀴 말고 보물 방으로 가십시오! 도둑이 들어왔습니다!",
+          "text_ko": "돌지 말고 보물방 가세요! 도둑 침입입니다!",
           "emotion_direction": "경고",
           "portrait_emotion": "accounting",
           "source_line": 958
@@ -342,7 +342,7 @@
           "id": "STORY_D13_COMBAT_02_004",
           "speaker_id": "NARRATOR",
           "speaker_label": "도둑",
-          "text_ko": "큰 방패가 다들 시선을 잘 끌어주네.",
+          "text_ko": "저 큰 방패가 시선을 다 끌어주네.",
           "emotion_direction": "능청",
           "portrait_emotion": "none",
           "source_line": 959
@@ -367,7 +367,7 @@
           "id": "STORY_D13_COMBAT_03_001",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "너희끼리 작전 회의라도 했냐?",
+          "text_ko": "너희끼리 작전 회의라도 한 거냐?",
           "emotion_direction": "짜증",
           "portrait_emotion": "serious",
           "source_line": 960
@@ -376,7 +376,7 @@
           "id": "STORY_D13_COMBAT_03_002",
           "speaker_id": "NARRATOR",
           "speaker_label": "도둑",
-          "text_ko": "왕국은 부서가 달라서 회의를 잘 안 해.",
+          "text_ko": "왕국은 부서가 달라서 회의 안 합니다.",
           "emotion_direction": "태연함",
           "portrait_emotion": "none",
           "source_line": 961
@@ -385,7 +385,7 @@
           "id": "STORY_D13_COMBAT_03_003",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "그건 조금 현실적이라 웃기지도 않네.",
+          "text_ko": "그건 너무 현실적이라 웃기지도 않네.",
           "emotion_direction": "한숨",
           "portrait_emotion": "proud",
           "source_line": 962
@@ -394,7 +394,7 @@
           "id": "STORY_D13_COMBAT_03_004",
           "speaker_id": "NARRATOR",
           "speaker_label": "첫 승급자",
-          "text_ko": "나 때문에 온 상대가 아니라, 우리가 넘어서야 할 다음 상대야. 여기서 밀리지 않을게.",
+          "text_ko": "우리가 넘어야 할 상대다. 절대 안 밀려!",
           "emotion_direction": "결심",
           "portrait_emotion": "none",
           "source_line": 963,
@@ -417,7 +417,7 @@
           "id": "STORY_D13_RESULT_WIN_001",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "방패병 대응 완료. 속도보다 버티는 게 우선인 병과입니다.",
+          "text_ko": "방패병 처리 완료. 전진보다 시간 벌기가 목적인 병과입니다.",
           "emotion_direction": "평가",
           "portrait_emotion": "stern",
           "source_line": 967
@@ -426,7 +426,7 @@
           "id": "STORY_D13_RESULT_WIN_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "느리게 오는데 왜 더 바빴지?",
+          "text_ko": "느리게 걸어왔는데 왜 우리가 더 바빴던 거지?",
           "emotion_direction": "피곤함",
           "portrait_emotion": "serious",
           "source_line": 968
@@ -435,7 +435,7 @@
           "id": "STORY_D13_RESULT_WIN_003",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "천천히 부수는 적이 제일 비싸거든요.",
+          "text_ko": "원래 천천히 부수는 적이 제일 비쌉니다.",
           "emotion_direction": "씁쓸함",
           "portrait_emotion": "accounting",
           "source_line": 969
@@ -444,7 +444,7 @@
           "id": "STORY_D13_RESULT_WIN_004",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "그래도 뒤로 돌면 별거 아니었어.",
+          "text_ko": "그래도 뒤로 돌아가니까 별거 아니었어!",
           "emotion_direction": "자랑",
           "portrait_emotion": "eager",
           "source_line": 970
@@ -453,7 +453,7 @@
           "id": "STORY_D13_RESULT_WIN_005",
           "speaker_id": "CHR_INVESTIGATOR_IRIS",
           "speaker_label": "아이리스",
-          "text_ko": "고블린은 방패를 보면 옆으로 돎.",
+          "text_ko": "고블린은 방패를 목격하면 측면으로 회피함.",
           "emotion_direction": "멀리서 기록",
           "portrait_emotion": "inquisitive",
           "source_line": 971
@@ -462,7 +462,7 @@
           "id": "STORY_D13_RESULT_WIN_006",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "기동이라고!",
+          "text_ko": "기동이라고 몇 번을 말해!",
           "emotion_direction": "분노",
           "portrait_emotion": "eager",
           "source_line": 972
@@ -471,7 +471,7 @@
           "id": "STORY_D13_RESULT_WIN_007",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "다음엔 보고서에 직접 쓰게 해달라고 해요.",
+          "text_ko": "다음엔 보고서에 직접 쓰게 해달라고 해봐!",
           "emotion_direction": "웃음",
           "portrait_emotion": "happy",
           "source_line": 973
@@ -480,7 +480,7 @@
           "id": "STORY_D13_RESULT_WIN_008",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "글자를 배운 다음에.",
+          "text_ko": "글자부터 배우고 나서 말이지.",
           "emotion_direction": "장난기",
           "portrait_emotion": "proud",
           "source_line": 974
@@ -489,7 +489,7 @@
           "id": "STORY_D13_RESULT_WIN_009",
           "speaker_id": "NARRATOR",
           "speaker_label": "첫 승급자",
-          "text_ko": "다 같이 싸우니까 내가 혼자 시험받는 기분은 아니었어.",
+          "text_ko": "다 같이 싸우니까 혼자 시험받는 기분은 안 들었어.",
           "emotion_direction": "안도",
           "portrait_emotion": "none",
           "source_line": 975,
@@ -499,7 +499,7 @@
           "id": "STORY_D13_RESULT_WIN_010",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "앞으로 누가 강해져도 시험은 전부 같이 받는 거야.",
+          "text_ko": "앞으로 누가 강해지든, 시험은 전부 같이 치르는 거다!",
           "emotion_direction": "따뜻함",
           "portrait_emotion": "soft",
           "source_line": 976
@@ -508,7 +508,7 @@
           "id": "STORY_D13_RESULT_WIN_011",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "두 번째 승급은 잠시 미루죠. 다음엔 성 자체를 넓힐 준비부터 해야 합니다.",
+          "text_ko": "추가 승급은 잠시 미루시죠. 다음엔 성 자체를 증축할 준비를 해야 합니다.",
           "emotion_direction": "보고",
           "portrait_emotion": "stern",
           "source_line": 977
@@ -517,7 +517,7 @@
           "id": "STORY_D13_RESULT_WIN_012",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "내일은 정말 무서운 이야기를 하겠습니다. 성 업그레이드 비용입니다.",
+          "text_ko": "내일은 아주 무서운 이야기를 해 드리죠. 바로 성 증축 비용입니다.",
           "emotion_direction": "장부를 펼치며",
           "portrait_emotion": "accounting",
           "source_line": 978

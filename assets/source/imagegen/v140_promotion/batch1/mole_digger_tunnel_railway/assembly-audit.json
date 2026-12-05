@@ -1,0 +1,886 @@
+{
+  "selected_rows": [
+    {
+      "direction": "SE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/SE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            78,
+            216,
+            473,
+            595
+          ],
+          "scale": 0.4827586206896552,
+          "destination": [
+            32,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            622,
+            217,
+            1016,
+            595
+          ],
+          "scale": 0.4827586206896552,
+          "destination": [
+            33,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1166,
+            222,
+            1559,
+            595
+          ],
+          "scale": 0.4827586206896552,
+          "destination": [
+            33,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1709,
+            216,
+            2103,
+            595
+          ],
+          "scale": 0.4827586206896552,
+          "destination": [
+            33,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/SE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            47,
+            267,
+            338,
+            556
+          ],
+          "scale": 0.6319444444444444,
+          "destination": [
+            36,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            404,
+            266,
+            699,
+            557
+          ],
+          "scale": 0.6319444444444444,
+          "destination": [
+            35,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            761,
+            266,
+            1055,
+            557
+          ],
+          "scale": 0.6319444444444444,
+          "destination": [
+            35,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1115,
+            263,
+            1412,
+            554
+          ],
+          "scale": 0.6319444444444444,
+          "destination": [
+            34,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1470,
+            266,
+            1765,
+            554
+          ],
+          "scale": 0.6319444444444444,
+          "destination": [
+            35,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1827,
+            267,
+            2117,
+            557
+          ],
+          "scale": 0.6319444444444444,
+          "destination": [
+            36,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/SE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            69,
+            275,
+            340,
+            533
+          ],
+          "scale": 0.7137254901960784,
+          "destination": [
+            31,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            422,
+            284,
+            694,
+            533
+          ],
+          "scale": 0.7137254901960784,
+          "destination": [
+            31,
+            55
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            772,
+            300,
+            1049,
+            532
+          ],
+          "scale": 0.7137254901960784,
+          "destination": [
+            29,
+            66
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1124,
+            285,
+            1384,
+            533
+          ],
+          "scale": 0.7137254901960784,
+          "destination": [
+            35,
+            56
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1478,
+            275,
+            1750,
+            532
+          ],
+          "scale": 0.7137254901960784,
+          "destination": [
+            31,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1834,
+            276,
+            2101,
+            532
+          ],
+          "scale": 0.7137254901960784,
+          "destination": [
+            32,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/SE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            58,
+            264,
+            342,
+            545
+          ],
+          "scale": 0.6363636363636364,
+          "destination": [
+            37,
+            54
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            415,
+            263,
+            702,
+            545
+          ],
+          "scale": 0.6363636363636364,
+          "destination": [
+            36,
+            54
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            756,
+            228,
+            1056,
+            545
+          ],
+          "scale": 0.6363636363636364,
+          "destination": [
+            32,
+            31
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1105,
+            229,
+            1406,
+            545
+          ],
+          "scale": 0.6363636363636364,
+          "destination": [
+            32,
+            32
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1466,
+            256,
+            1753,
+            545
+          ],
+          "scale": 0.6363636363636364,
+          "destination": [
+            36,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1824,
+            264,
+            2106,
+            545
+          ],
+          "scale": 0.6363636363636364,
+          "destination": [
+            38,
+            54
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/SE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            356,
+            205,
+            761,
+            603
+          ],
+          "scale": 0.48148148148148145,
+          "destination": [
+            30,
+            40
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1437,
+            260,
+            1833,
+            603
+          ],
+          "scale": 0.48148148148148145,
+          "destination": [
+            32,
+            67
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/SE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            108,
+            252,
+            473,
+            584
+          ],
+          "scale": 0.5515151515151515,
+          "destination": [
+            27,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            646,
+            252,
+            1011,
+            584
+          ],
+          "scale": 0.5515151515151515,
+          "destination": [
+            27,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1186,
+            273,
+            1558,
+            584
+          ],
+          "scale": 0.5515151515151515,
+          "destination": [
+            25,
+            61
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1726,
+            276,
+            2091,
+            584
+          ],
+          "scale": 0.5515151515151515,
+          "destination": [
+            27,
+            62
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/NE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            101,
+            174,
+            498,
+            547
+          ],
+          "scale": 0.48663101604278075,
+          "destination": [
+            31,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            626,
+            171,
+            1016,
+            548
+          ],
+          "scale": 0.48663101604278075,
+          "destination": [
+            33,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1147,
+            173,
+            1545,
+            547
+          ],
+          "scale": 0.48663101604278075,
+          "destination": [
+            31,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1673,
+            174,
+            2065,
+            547
+          ],
+          "scale": 0.48663101604278075,
+          "destination": [
+            32,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/NE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            72,
+            234,
+            329,
+            483
+          ],
+          "scale": 0.7309236947791165,
+          "destination": [
+            34,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            429,
+            233,
+            685,
+            483
+          ],
+          "scale": 0.7309236947791165,
+          "destination": [
+            34,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            786,
+            235,
+            1045,
+            484
+          ],
+          "scale": 0.7309236947791165,
+          "destination": [
+            33,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1137,
+            233,
+            1396,
+            483
+          ],
+          "scale": 0.7309236947791165,
+          "destination": [
+            33,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1494,
+            235,
+            1753,
+            483
+          ],
+          "scale": 0.7309236947791165,
+          "destination": [
+            33,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1853,
+            235,
+            2111,
+            483
+          ],
+          "scale": 0.7309236947791165,
+          "destination": [
+            33,
+            51
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/NE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            73,
+            250,
+            354,
+            511
+          ],
+          "scale": 0.7027027027027027,
+          "destination": [
+            29,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            428,
+            252,
+            712,
+            510
+          ],
+          "scale": 0.7027027027027027,
+          "destination": [
+            28,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            769,
+            253,
+            1066,
+            512
+          ],
+          "scale": 0.7027027027027027,
+          "destination": [
+            23,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1117,
+            250,
+            1413,
+            510
+          ],
+          "scale": 0.7027027027027027,
+          "destination": [
+            24,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1482,
+            251,
+            1768,
+            510
+          ],
+          "scale": 0.7027027027027027,
+          "destination": [
+            27,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1840,
+            250,
+            2122,
+            510
+          ],
+          "scale": 0.7027027027027027,
+          "destination": [
+            29,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/NE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            56,
+            236,
+            329,
+            504
+          ],
+          "scale": 0.6816479400749064,
+          "destination": [
+            35,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            419,
+            237,
+            691,
+            504
+          ],
+          "scale": 0.6816479400749064,
+          "destination": [
+            35,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            781,
+            226,
+            1051,
+            504
+          ],
+          "scale": 0.6816479400749064,
+          "destination": [
+            36,
+            43
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1143,
+            226,
+            1414,
+            504
+          ],
+          "scale": 0.6816479400749064,
+          "destination": [
+            35,
+            43
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1504,
+            237,
+            1776,
+            504
+          ],
+          "scale": 0.6816479400749064,
+          "destination": [
+            35,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1867,
+            236,
+            2139,
+            504
+          ],
+          "scale": 0.6816479400749064,
+          "destination": [
+            35,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/NE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            275,
+            212,
+            692,
+            607
+          ],
+          "scale": 0.4631043256997455,
+          "destination": [
+            31,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1439,
+            220,
+            1850,
+            608
+          ],
+          "scale": 0.4631043256997455,
+          "destination": [
+            33,
+            53
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/NE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            111,
+            187,
+            468,
+            532
+          ],
+          "scale": 0.5306122448979592,
+          "destination": [
+            33,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            634,
+            227,
+            997,
+            532
+          ],
+          "scale": 0.5306122448979592,
+          "destination": [
+            31,
+            70
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1161,
+            255,
+            1530,
+            532
+          ],
+          "scale": 0.5306122448979592,
+          "destination": [
+            30,
+            85
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1673,
+            300,
+            2054,
+            531
+          ],
+          "scale": 0.5306122448979592,
+          "destination": [
+            27,
+            109
+          ],
+          "body_foot232": true
+        }
+      ]
+    }
+  ],
+  "simplifications": "one mole,one cart,wheels2,folded rails2,pickaxe1,gem cluster1",
+  "algorithm": "0183d whole-island-owner-v2; bay-group seeds for party/vehicle, same thresholds and common-row scale"
+}

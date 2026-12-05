@@ -1,0 +1,186 @@
+{
+  "source": "assets\\source\\imagegen\\v140_promotion\\spore_healer_rescue_lantern\\NE\\death\\attempt1.png",
+  "sha256": "f9c24a85989e958cfbebf03b1407845bc8981afba2c7d4efdccc14eddc443730",
+  "size": [
+    2170,
+    725
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.8297212776100429,
+  "native_alpha": true,
+  "frames": [
+    {
+      "slot": "death",
+      "frame": 0,
+      "cell": 0,
+      "height": 150,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 28.438447435445383,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 42.666666666666664,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "death",
+      "frame": 1,
+      "cell": 1,
+      "height": 142,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 29.114021132519927,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 42.666666666666664,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "death",
+      "frame": 2,
+      "cell": 2,
+      "height": 114,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 29.859303729292655,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 42.666666666666664,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "death",
+      "frame": 3,
+      "cell": 3,
+      "height": 86,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 29.744475178287182,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 42.666666666666664,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": false,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "source_sha256": "f9c24a85989e958cfbebf03b1407845bc8981afba2c7d4efdccc14eddc443730",
+  "source_size": [
+    2170,
+    725
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 61489,
+    "after_resize": 2192
+  },
+  "component_gutters": [
+    241.74780247191492,
+    217.18655575334307,
+    195.92345444075858,
+    195.92345444075858
+  ],
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "source_solid_micro_islands": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "transforms": [
+    {
+      "source_bbox": [
+        138,
+        275,
+        436,
+        590
+      ],
+      "destination": [
+        56,
+        81
+      ],
+      "scale": 0.48253968253968255,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        666,
+        293,
+        983,
+        590
+      ],
+      "destination": [
+        51,
+        90
+      ],
+      "scale": 0.48253968253968255,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        1174,
+        353,
+        1509,
+        590
+      ],
+      "destination": [
+        47,
+        118
+      ],
+      "scale": 0.48253968253968255,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        1701,
+        411,
+        2078,
+        591
+      ],
+      "destination": [
+        37,
+        145
+      ],
+      "scale": 0.48253968253968255,
+      "solid_foot": 232
+    }
+  ],
+  "palette_limit": 75,
+  "failures": [
+    "Visual QA: front-facing frame(s) in required NE rear-view row"
+  ],
+  "pass_all": false,
+  "assembled": "assets/source/imagegen/v140_promotion/spore_healer_rescue_lantern/assembled/rows/NE/death/attempt1.png",
+  "mechanical_pass_all": true
+}

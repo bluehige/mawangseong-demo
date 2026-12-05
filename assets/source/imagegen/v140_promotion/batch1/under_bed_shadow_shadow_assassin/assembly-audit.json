@@ -1,0 +1,886 @@
+{
+  "selected_rows": [
+    {
+      "direction": "SE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/SE/idle/attempt3.png",
+      "attempt": 3,
+      "transforms": [
+        {
+          "source_bbox": [
+            81,
+            176,
+            483,
+            559
+          ],
+          "scale": 0.4776902887139108,
+          "destination": [
+            32,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            611,
+            177,
+            1013,
+            558
+          ],
+          "scale": 0.4776902887139108,
+          "destination": [
+            32,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1142,
+            176,
+            1549,
+            558
+          ],
+          "scale": 0.4776902887139108,
+          "destination": [
+            31,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1677,
+            174,
+            2089,
+            558
+          ],
+          "scale": 0.4776902887139108,
+          "destination": [
+            29,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/SE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            61,
+            246,
+            330,
+            518
+          ],
+          "scale": 0.6946564885496184,
+          "destination": [
+            34,
+            43
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            427,
+            247,
+            691,
+            519
+          ],
+          "scale": 0.6946564885496184,
+          "destination": [
+            36,
+            44
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            777,
+            249,
+            1048,
+            518
+          ],
+          "scale": 0.6946564885496184,
+          "destination": [
+            34,
+            46
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1133,
+            247,
+            1402,
+            517
+          ],
+          "scale": 0.6946564885496184,
+          "destination": [
+            34,
+            44
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1494,
+            248,
+            1761,
+            517
+          ],
+          "scale": 0.6946564885496184,
+          "destination": [
+            35,
+            46
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1846,
+            248,
+            2117,
+            518
+          ],
+          "scale": 0.6946564885496184,
+          "destination": [
+            34,
+            44
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/SE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            40,
+            240,
+            316,
+            504
+          ],
+          "scale": 0.7459016393442623,
+          "destination": [
+            25,
+            37
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            400,
+            238,
+            670,
+            505
+          ],
+          "scale": 0.7459016393442623,
+          "destination": [
+            27,
+            35
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            737,
+            238,
+            1044,
+            504
+          ],
+          "scale": 0.7459016393442623,
+          "destination": [
+            13,
+            36
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1095,
+            240,
+            1399,
+            505
+          ],
+          "scale": 0.7459016393442623,
+          "destination": [
+            14,
+            36
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1455,
+            236,
+            1726,
+            504
+          ],
+          "scale": 0.7459016393442623,
+          "destination": [
+            27,
+            34
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1839,
+            236,
+            2103,
+            504
+          ],
+          "scale": 0.7459016393442623,
+          "destination": [
+            29,
+            33
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/SE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            71,
+            216,
+            344,
+            483
+          ],
+          "scale": 0.6842105263157895,
+          "destination": [
+            34,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            426,
+            208,
+            701,
+            483
+          ],
+          "scale": 0.6842105263157895,
+          "destination": [
+            34,
+            44
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            775,
+            200,
+            1066,
+            483
+          ],
+          "scale": 0.6842105263157895,
+          "destination": [
+            28,
+            38
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1126,
+            199,
+            1419,
+            483
+          ],
+          "scale": 0.6842105263157895,
+          "destination": [
+            28,
+            38
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1482,
+            211,
+            1763,
+            483
+          ],
+          "scale": 0.6842105263157895,
+          "destination": [
+            32,
+            46
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1838,
+            216,
+            2107,
+            483
+          ],
+          "scale": 0.6842105263157895,
+          "destination": [
+            36,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/SE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            323,
+            189,
+            797,
+            627
+          ],
+          "scale": 0.4690721649484536,
+          "destination": [
+            17,
+            36
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1381,
+            205,
+            1791,
+            622
+          ],
+          "scale": 0.4690721649484536,
+          "destination": [
+            32,
+            45
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/SE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            119,
+            259,
+            428,
+            566
+          ],
+          "scale": 0.6006600660066007,
+          "destination": [
+            35,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            642,
+            281,
+            969,
+            566
+          ],
+          "scale": 0.6006600660066007,
+          "destination": [
+            30,
+            61
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1174,
+            319,
+            1499,
+            568
+          ],
+          "scale": 0.6006600660066007,
+          "destination": [
+            30,
+            82
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1685,
+            381,
+            2052,
+            565
+          ],
+          "scale": 0.6006600660066007,
+          "destination": [
+            18,
+            121
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/NE/idle/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            112,
+            218,
+            455,
+            561
+          ],
+          "scale": 0.5548780487804879,
+          "destination": [
+            33,
+            42
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            655,
+            214,
+            1000,
+            561
+          ],
+          "scale": 0.5548780487804879,
+          "destination": [
+            32,
+            39
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1200,
+            212,
+            1543,
+            561
+          ],
+          "scale": 0.5548780487804879,
+          "destination": [
+            33,
+            38
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1743,
+            222,
+            2088,
+            561
+          ],
+          "scale": 0.5548780487804879,
+          "destination": [
+            32,
+            44
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/NE/move/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            35,
+            215,
+            356,
+            531
+          ],
+          "scale": 0.5967213114754099,
+          "destination": [
+            32,
+            43
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            403,
+            214,
+            708,
+            531
+          ],
+          "scale": 0.5967213114754099,
+          "destination": [
+            37,
+            43
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            755,
+            216,
+            1071,
+            531
+          ],
+          "scale": 0.5967213114754099,
+          "destination": [
+            33,
+            44
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1121,
+            216,
+            1433,
+            531
+          ],
+          "scale": 0.5967213114754099,
+          "destination": [
+            35,
+            44
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1469,
+            216,
+            1792,
+            531
+          ],
+          "scale": 0.5967213114754099,
+          "destination": [
+            31,
+            44
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1831,
+            214,
+            2156,
+            531
+          ],
+          "scale": 0.5967213114754099,
+          "destination": [
+            31,
+            43
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/NE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            71,
+            220,
+            371,
+            537
+          ],
+          "scale": 0.6408450704225352,
+          "destination": [
+            32,
+            33
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            428,
+            215,
+            708,
+            531
+          ],
+          "scale": 0.6408450704225352,
+          "destination": [
+            38,
+            29
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            766,
+            225,
+            1126,
+            531
+          ],
+          "scale": 0.6408450704225352,
+          "destination": [
+            12,
+            36
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1125,
+            218,
+            1430,
+            529
+          ],
+          "scale": 0.6408450704225352,
+          "destination": [
+            30,
+            34
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1476,
+            216,
+            1782,
+            531
+          ],
+          "scale": 0.6408450704225352,
+          "destination": [
+            30,
+            30
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1838,
+            221,
+            2139,
+            536
+          ],
+          "scale": 0.6408450704225352,
+          "destination": [
+            31,
+            33
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/NE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            69,
+            240,
+            355,
+            515
+          ],
+          "scale": 0.6842105263157895,
+          "destination": [
+            30,
+            45
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            411,
+            238,
+            709,
+            516
+          ],
+          "scale": 0.6842105263157895,
+          "destination": [
+            26,
+            44
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            749,
+            232,
+            1074,
+            516
+          ],
+          "scale": 0.6842105263157895,
+          "destination": [
+            17,
+            40
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1106,
+            234,
+            1438,
+            516
+          ],
+          "scale": 0.6842105263157895,
+          "destination": [
+            14,
+            40
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1487,
+            237,
+            1770,
+            516
+          ],
+          "scale": 0.6842105263157895,
+          "destination": [
+            31,
+            43
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1851,
+            241,
+            2126,
+            516
+          ],
+          "scale": 0.6842105263157895,
+          "destination": [
+            34,
+            46
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/NE/hit/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            406,
+            297,
+            726,
+            573
+          ],
+          "scale": 0.6006600660066007,
+          "destination": [
+            32,
+            67
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1420,
+            268,
+            1764,
+            573
+          ],
+          "scale": 0.6006600660066007,
+          "destination": [
+            24,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/NE/death/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            120,
+            231,
+            454,
+            552
+          ],
+          "scale": 0.5967213114754099,
+          "destination": [
+            28,
+            41
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            649,
+            253,
+            981,
+            552
+          ],
+          "scale": 0.5967213114754099,
+          "destination": [
+            29,
+            55
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1174,
+            287,
+            1519,
+            556
+          ],
+          "scale": 0.5967213114754099,
+          "destination": [
+            25,
+            74
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1682,
+            334,
+            2057,
+            557
+          ],
+          "scale": 0.5967213114754099,
+          "destination": [
+            16,
+            103
+          ],
+          "body_foot232": true
+        }
+      ]
+    }
+  ],
+  "simplifications": "two rounded daggers,one crescent crest,one broad scarf tail",
+  "algorithm": "0183d whole-island-owner-v2; bay-group seeds for party/vehicle, same thresholds and common-row scale"
+}

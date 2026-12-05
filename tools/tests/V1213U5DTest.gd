@@ -92,13 +92,13 @@ func behavior() -> void:
 	GameState.day = 12; game.campaign_chapter_two_started = true
 	game.monster_roster.slime.level = 5; game.monster_roster.slime.bond = 80
 	game._set_screen("monster",false); await settle()
-	expect(ui.promotion_capacity().contains("총 1명"),"cumulative total limit displayed")
+	expect(ui.promotion_capacity().contains("총 2명"),"cumulative total limit displayed")
 	var rule: Dictionary = game._first_evolution_rule_for_monster("slime")
 	expect(game._promote_monster("slime",str(rule.id)),"promotion actual execution")
-	expect(game._promotion_count() == 1 and ui.promotion_capacity().contains("DAY23"),"next expansion from current-mode dates")
+	expect(game._promotion_count() == 1 and ui.promotion_capacity().contains("DAY16"),"next expansion from current-mode dates")
 	expect(not ui.promotion_capacity().contains("오늘은"),"ambiguous today wording removed")
 	GameState.day = 23
-	expect(game._promotion_limit_for_current_day() == 2,"second promotion actual total allowance")
+	expect(game._promotion_limit_for_current_day() == 6,"expanded promotion actual total allowance")
 	# Existing support-only entry stays read-only; no defense-selection bypass.
 	game.monster_roster["kobold_scout"] = game.monster_roster.slime.duplicate(true)
 	game.monster_roster.kobold_scout.merge({"level":1,"exp":0,"bond":0,"raid_support":true,"defense_enabled":false,"promotion_id":"","room":"entrance","unlocked_memory_ids":[]},true)

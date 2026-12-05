@@ -32,15 +32,27 @@ var command_hint: Label
 var speed_heading: Label
 var previous_back_quit := true
 var fitted_locale := ""
+var power_bar: Control
+var power_mana_label: Label
+var power_buttons := {}
+var pending_power := ""
+var heart_panel: Control
+var heart_button: Button
+var heart_icon: TextureRect
+var heart_name_label: Label
+var heart_meta_label: Label
+var heart_charge_fill: ColorRect
+var heart_charge_width := 0.0
+var heart_icon_id := ""
 
 func _notification(what: int) -> void:
 	if what==NOTIFICATION_WM_GO_BACK_REQUEST: handle_back_request()
 
 func handle_back_request() -> void:
-	if pending_command!="": cancel_command()
+	if pending_command!="" or pending_power!="": cancel_command()
 
 func _exit_tree() -> void:
-	if pending_command!="": get_tree().quit_on_go_back = previous_back_quit
+	if pending_command!="" or pending_power!="": get_tree().quit_on_go_back = previous_back_quit
 
 func words(ko: String, en: String, zh: String) -> String:
 	return view.root.continuity.localized(ko,en,zh)
@@ -72,38 +84,85 @@ func setup(owner_view: Control, controller) -> void:
 	var factor := UISettings.text_scale * (1.15 if UISettings.is_mobile_input() else 1.0)
 	gold_material = ShaderMaterial.new(); gold_material.shader = preload("res://scripts/ui/CommandGold.gdshader")
 	var width := 1260*factor
-	bar = view.panel_image(view.chrome,Rect2((view.size.x/view.ui_unit-width)/2,view.size.y/view.ui_unit-310*factor-12,width,310*factor)); bar.name = "BattleCommandBar"
-	command_hint = view.tray_label(bar,words("대상 = 누른 뒤 지도에서 고르기 · 즉시 = 바로 발동 · 6초","Target = press, then choose on map · Instant = acts now · 6s","目标＝按下后在地图选择 · 即时＝立即生效 · 6秒"),Rect2(16*factor,2*factor,width-32*factor,36*factor),21)
+	bar = view.panel_image(view.chrome,Rect2((view.size.x/view.ui_unit-width)/2,view.size.y/view.ui_unit-150*factor-12,width,150*factor)); bar.name = "BattleCommandBar"
+	power_bar = view.panel_image(view.chrome,Rect2(bar.position.x,bar.position.y-72*factor,width,66*factor)); power_bar.name = "DemonPowerBar"
+	heart_panel = view.panel_image(view.chrome,Rect2(power_bar.position.x,power_bar.position.y-68*factor,340*factor,62*factor)); heart_panel.name = "CastleHeartPanel"
+	heart_button = text_button(heart_panel,Rect2(Vector2(6,5)*factor,Vector2(328,52)*factor),"",Callable(self,"activate_heart"))
+	heart_button.name = "CombatHeartActivate"
+	heart_icon = TextureRect.new()
+	heart_icon.position = Vector2(8,6)*factor
+	heart_icon.size = Vector2(40,40)*factor
+	heart_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	heart_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	heart_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	heart_icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	heart_button.add_child(heart_icon)
+	heart_name_label = view.tray_label(heart_button,"",Rect2(Vector2(54,2)*factor,Vector2(168,34)*factor),18,true)
+	heart_name_label.name = "HeartName"
+	heart_meta_label = view.tray_label(heart_button,"",Rect2(Vector2(224,2)*factor,Vector2(96,34)*factor),17,false)
+	heart_meta_label.name = "HeartMeta"
+	heart_meta_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	heart_charge_width = 266.0*factor
+	var heart_track := ColorRect.new()
+	heart_track.name = "HeartChargeTrack"
+	heart_track.position = Vector2(54,38)*factor
+	heart_track.size = Vector2(heart_charge_width,6*factor)
+	heart_track.color = Color("#0d0a14")
+	heart_track.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	heart_button.add_child(heart_track)
+	heart_charge_fill = ColorRect.new()
+	heart_charge_fill.name = "HeartChargeFill"
+	heart_charge_fill.size = Vector2(0,6*factor)
+	heart_charge_fill.color = Color("#e8bd76")
+	heart_charge_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	heart_track.add_child(heart_charge_fill)
+	heart_panel.hide()
+	power_mana_label = view.tray_label(power_bar,words("마력 %d","MP %d","魔力 %d") % GameState.mana,Rect2(Vector2(14,8)*factor,Vector2(174,50)*factor),21,true)
+	power_mana_label.name = "DemonPowerManaLabel"
+	if battle != null and battle.demon_powers != null:
+		var order: Array = battle.demon_powers.order()
+		for i in range(order.size()):
+			var pid := str(order[i])
+			var def: Dictionary = battle.demon_powers.definition(pid)
+			var pbtn := text_button(power_bar,Rect2(Vector2(198+i*264,6)*factor,Vector2(254,54)*factor),"",func(): choose_power(pid))
+			pbtn.name = "Power_" + pid
+			power_buttons[pid] = pbtn
+			var picon: TextureRect = view.art_at(pbtn,str(def.get("icon",ART+"tactic_guard.png")),Rect2(Vector2(8,5)*factor,Vector2(44,44)*factor)); picon.material = gold_material
+			view.tray_label(pbtn,battle.demon_powers.localized_text(def.get("name",{})),Rect2(Vector2(56,5)*factor,Vector2(124,44)*factor),18,true).name = "PowerName"
+			var meta_lbl: Label = view.tray_label(pbtn,"%d MP" % int(def.get("mana",0)),Rect2(Vector2(182,5)*factor,Vector2(66,44)*factor),17,false)
+			meta_lbl.name = "PowerMeta"; meta_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	command_hint = view.tray_label(bar,words("전술 명령 · 6초","Tactics · 6s","战术指令 · 6秒"),Rect2(14*factor,4*factor,868*factor,28*factor),18)
+	command_hint.name = "CommandHint"
 	for i in range(TACTICS.size()):
 		var id: String = TACTICS[i]
-		var control := text_button(bar,Rect2(Vector2(16+i*210,42)*factor,Vector2(200,260)*factor),"",func(): choose_command(id))
+		var control := text_button(bar,Rect2(Vector2(14+i*218,34)*factor,Vector2(210,108)*factor),"",func(): choose_command(id))
 		control.name = "Command_"+id; control.tooltip_text = LanguageSettings.text(TITLES[i])
 		command_buttons[id] = control
-		var icon: TextureRect = view.art_at(control,ART+"tactic_"+id+".png",Rect2(Vector2(12,16)*factor,Vector2(68,68)*factor)); icon.material = gold_material
-		var tag: Label = view.tray_label(control,words("대상","Target","目标") if i<2 else words("즉시","Instant","即时"),Rect2(Vector2(82,8)*factor,Vector2(108,38)*factor),21,true)
+		var icon: TextureRect = view.art_at(control,ART+"tactic_"+id+".png",Rect2(Vector2(8,6)*factor,Vector2(42,42)*factor)); icon.material = gold_material
+		var tag: Label = view.tray_label(control,words("대상","Target","目标") if i<2 else words("즉시","Instant","即时"),Rect2(Vector2(54,30)*factor,Vector2(88,24)*factor),18,true)
 		tag.name = "CommandMode"; tag.add_theme_color_override("font_color",Color("d6bf92"))
-		view.tray_label(control,command_name(id),Rect2(Vector2(8,100)*factor,Vector2(184,54)*factor),32,true).name = "CommandName"
-		view.tray_label(control,descriptions()[i],Rect2(Vector2(8,160)*factor,Vector2(184,94)*factor),20).name = "CommandDescription"
-		var timer: Label = view.tray_label(control,"",Rect2(Vector2(82,52)*factor,Vector2(108,42)*factor),20,true)
+		view.tray_label(control,command_name(id),Rect2(Vector2(54,4)*factor,Vector2(148,26)*factor),20,true).name = "CommandName"
+		view.tray_label(control,descriptions()[i],Rect2(Vector2(6,52)*factor,Vector2(198,50)*factor),15).name = "CommandDescription"
+		var timer: Label = view.tray_label(control,"",Rect2(Vector2(144,30)*factor,Vector2(58,24)*factor),18,true)
 		timer.name = "CommandRemaining"
 		command_timers[id] = timer
-		var ring := preload("res://scripts/ui/CommandTimer.gd").new(); ring.position = Vector2(8,12)*factor; ring.size = Vector2(76,76)*factor
+		var ring := preload("res://scripts/ui/CommandTimer.gd").new(); ring.position = Vector2(4,3)*factor; ring.size = Vector2(50,50)*factor
 		ring.mouse_filter = Control.MOUSE_FILTER_IGNORE; control.add_child(ring); command_rings[id] = ring
-	var divider := ColorRect.new(); divider.color = Color("88734e"); divider.position = Vector2(862,52)*factor; divider.size = Vector2(2,140)*factor; divider.mouse_filter = Control.MOUSE_FILTER_IGNORE; bar.add_child(divider)
-	speed_heading = view.tray_label(bar,words("속도","Speed","速度"),Rect2(Vector2(880,42)*factor,Vector2(360,34)*factor),22,true)
+	var divider := ColorRect.new(); divider.color = Color("88734e"); divider.position = Vector2(890,34)*factor; divider.size = Vector2(2,108)*factor; divider.mouse_filter = Control.MOUSE_FILTER_IGNORE; bar.add_child(divider)
+	speed_heading = view.tray_label(bar,words("속도","Speed","速度"),Rect2(Vector2(902,4)*factor,Vector2(344,28)*factor),20,true)
 	for i in range(4):
 		var id: String = ["pause","1","2","3"][i]
-		var speed := text_button(bar,Rect2(Vector2(882+i*90,80)*factor,Vector2(82,112)*factor),"",func(): choose_speed(id))
+		var speed := text_button(bar,Rect2(Vector2(904+i*86,34)*factor,Vector2(80,108)*factor),"",func(): choose_speed(id))
 		speed_buttons[id] = speed
-		var icon: TextureRect = view.art_at(speed,ART+"speed_"+id+".png",Rect2(Vector2(13,6)*factor,Vector2(56,56)*factor)); icon.material = gold_material
-		view.tray_label(speed,words("정지","Pause","暂停") if i==0 else words(id+"배",id+"×",id+"倍"),Rect2(Vector2(2,70)*factor,Vector2(78,34)*factor),21,true).name = "SpeedName"
+		var icon: TextureRect = view.art_at(speed,ART+"speed_"+id+".png",Rect2(Vector2(12,6)*factor,Vector2(56,56)*factor)); icon.material = gold_material
+		view.tray_label(speed,words("정지","Pause","暂停") if i==0 else words(id+"배",id+"×",id+"倍"),Rect2(Vector2(2,68)*factor,Vector2(76,34)*factor),21,true).name = "SpeedName"
 	feedback = preload("res://scripts/ui/CommandMapFeedback.gd").new(); feedback.name = "CommandMapFeedback"; feedback.ui = self
 	feedback.mouse_filter = Control.MOUSE_FILTER_IGNORE; view.chrome.add_child(feedback); view.chrome.move_child(feedback,0)
 	target_banner = view.panel_image(view.chrome,Rect2(view.size.x/view.ui_unit-544,320,520,230)); target_banner.name = "CommandTargetBanner"
 	target_label = view.tray_label(target_banner,"",Rect2(20,12,480,130),28,true)
 	text_button(target_banner,Rect2(20,150,480,64),words("× 취소","× Cancel","× 取消"),cancel_command).name = "CancelTarget"
 	target_banner.hide()
-	command_notice = view.tray_label(view.chrome,"",Rect2(view.size.x/view.ui_unit-544,320,520,120),28,true); command_notice.hide()
+	command_notice = view.tray_label(view.chrome,"",Rect2(view.size.x/view.ui_unit-620,320,596,120),24,true); command_notice.hide()
 	command_notice.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	LanguageSettings.locale_changed.connect(update_command_notice)
 	battle_status = view.label_at(view.chrome,"",Vector2(24,218 if view.food_enabled() else 154),20,true)
@@ -113,8 +172,10 @@ func setup(owner_view: Control, controller) -> void:
 	view.update_phase_controls()
 	view.ui_rects.erase("tabs")
 	view.ui_rects.build = Rect2(bar.position*view.ui_unit,bar.size*view.ui_unit)
+	view.ui_rects["demon_powers"] = Rect2(power_bar.position*view.ui_unit,power_bar.size*view.ui_unit)
 	view.ui_rects["battle_status"] = Rect2(Vector2(20,125 if view.food_enabled() else 100)*view.ui_unit,Vector2(490,85)*view.ui_unit)
 	battle.root._build_update3_duo_link_combat_hud()
+	refresh()
 
 func button(parent: Control, path: String, point: Vector2, width: float, action: Callable, hint: String) -> TextureButton:
 	var control := preload("res://scripts/ui/ReadableTooltipTextureButton.gd").new(); control.texture_normal = view.texture(path)
@@ -130,6 +191,7 @@ func choose_speed(id: String) -> void:
 
 func choose_command(id: String) -> void:
 	if id not in TACTICS: return
+	pending_power = ""
 	if id in ["emergency_retreat","hold_ground"]:
 		if battle.issue_command(id): show_command_notice(id)
 		pending_command = ""
@@ -137,17 +199,124 @@ func choose_command(id: String) -> void:
 	update_back_behavior()
 	refresh()
 
+func choose_power(id: String) -> void:
+	if battle == null or battle.demon_powers == null or not battle.demon_powers.can_cast(id): return
+	var def: Dictionary = battle.demon_powers.definition(id)
+	pending_command = ""
+	if str(def.get("mode","instant")) == "instant":
+		if battle.demon_powers.cast(id):
+			show_power_notice(battle.demon_powers.localized_text(def.get("name",{})))
+		pending_power = ""
+	else:
+		pending_power = "" if pending_power == id else id
+	update_back_behavior()
+	refresh()
+
+func _apply_heart_icon(heart_id: String) -> void:
+	heart_icon_id = heart_id
+	var heart_def: Dictionary = DataRegistry.update3_castle_hearts.get(heart_id, {})
+	var art: Dictionary = heart_def.get("art", {})
+	var sheet_path: String = str(art.get("icon_sheet", ""))
+	if sheet_path != "" and ResourceLoader.exists(sheet_path):
+		var sheet: Texture2D = load(sheet_path) as Texture2D
+		if sheet != null:
+			var grid: Array = art.get("grid", [3, 2])
+			var cell: Array = art.get("icon_cell", [0, 0])
+			var cols: int = maxi(1, int(grid[0]) if grid.size() > 0 else 3)
+			var rows: int = maxi(1, int(grid[1]) if grid.size() > 1 else 2)
+			var col: int = clampi(int(cell[0]) if cell.size() > 0 else 0, 0, cols - 1)
+			var row: int = clampi(int(cell[1]) if cell.size() > 1 else 0, 0, rows - 1)
+			var cell_size: Vector2 = sheet.get_size() / Vector2(float(cols), float(rows))
+			var atlas := AtlasTexture.new()
+			atlas.atlas = sheet
+			atlas.region = Rect2(Vector2(float(col) * cell_size.x, float(row) * cell_size.y), cell_size)
+			heart_icon.texture = atlas
+			var unit_script = preload("res://scripts/units/Unit.gd")
+			heart_icon.material = unit_script._make_sheet_chroma_material() if unit_script._sheet_requires_chroma_key(sheet_path) else null
+			return
+	heart_icon.material = null
+	heart_icon.texture = preload("res://assets/ui/kit/icons/icon_throne_64.png")
+
+func activate_heart() -> void:
+	if battle == null or not battle.running or battle.root.combat_paused: return
+	pending_command = ""; pending_power = ""; update_back_behavior()
+	var result: Dictionary = battle.root._activate_update3_heart()
+	var heart_id: String = str(battle.root.update3_active_run.get("heart", {}).get("heart_id", ""))
+	var hname: String = LanguageSettings.ui_text(str(DataRegistry.update3_castle_hearts.get(heart_id, {}).get("display_name", words("성의 심장", "Castle Heart", "城之心"))))
+	if bool(result.get("ok", false)):
+		show_power_notice("%s · %s" % [hname, words("발동!", "Activated!", "已发动！")])
+	else:
+		show_power_notice(LanguageSettings.ui_text(str(result.get("error", words("심장을 발동할 수 없습니다.", "Heart is not ready.", "暂时无法发动城之心。")))))
+	refresh()
+
 func cancel_command() -> void:
-	pending_command = ""; update_back_behavior(); refresh()
+	pending_command = ""; pending_power = ""; update_back_behavior(); refresh()
 
 func update_back_behavior() -> void:
 	# Intercept Android Back only while choosing a target; restore its prior policy.
-	if pending_command!="" and get_tree().quit_on_go_back:
+	if (pending_command!="" or pending_power!="") and get_tree().quit_on_go_back:
 		previous_back_quit = true; get_tree().quit_on_go_back = false
-	elif pending_command=="": restore_back_behavior.call_deferred()
+	elif pending_command=="" and pending_power=="": restore_back_behavior.call_deferred()
 
 func restore_back_behavior() -> void:
-	if pending_command=="": get_tree().quit_on_go_back = previous_back_quit
+	if pending_command=="" and pending_power=="": get_tree().quit_on_go_back = previous_back_quit
+
+func show_power_notice(text_value: String, seconds: float = 1.8) -> void:
+	notice_command = ""
+	command_notice.text = text_value
+	notice_until = Time.get_ticks_msec()/1000.0 + seconds
+	command_notice.show()
+
+func notify_telegraph_started(_kind: String) -> void:
+	if battle == null or not battle.running or not is_instance_valid(view) or not view.has_method("show_feature_guide"):
+		return
+	view.show_feature_guide(
+		TutorialGuidanceHistory.GUIDE_COUNTER_TELEGRAPH,
+		words("특수 행동 저지 (COUNTER!)", "Interrupt Warning (COUNTER!)", "打断特殊行动（拦截成功！）"),
+		words(
+			"적 머리 위 경고 시 집중 공격 · 넉백/스턴 · 어둠 충격파 · 폭발 지뢰로 저지하면 기절과 추가 마력을 얻습니다.",
+			"When a warning bar appears, interrupt with Focus Attack, knockback/stun, Dark Shockwave, or Blast Mine for stun + bonus Mana.",
+			"敌方头顶出现蓄力警告时，用集火、击退/眩晕、暗影冲击波或爆炸地雷打断，可造成眩晕并获得额外魔力。"
+		),
+		false,
+		6.0
+	)
+
+func _maybe_show_combat_feature_guides() -> void:
+	if battle == null or not battle.running or not is_instance_valid(view) or not view.has_method("show_feature_guide"):
+		return
+	var flow = battle.root.get("start_flow")
+	if flow != null and (is_instance_valid(flow.guide) or not flow.command_seen):
+		return
+	var day_val: int = int(GameState.day)
+	var cycle_val: int = int(battle.root.campaign_cycle_index)
+	if battle.demon_powers != null and battle.demon_powers.unlocked("dark_shockwave") and battle.demon_powers.available_mana() >= battle.demon_powers.cost("dark_shockwave"):
+		if TutorialGuidanceHistory.should_show_feature_guide(TutorialGuidanceHistory.GUIDE_DEMON_POWERS, day_val, cycle_val, false):
+			var body_power: String = words(
+				"남은 마력으로 권능 4종을 발동할 수 있습니다. 아이콘 터치 후 목표 위치 탭 · 취소 버튼으로 해제.",
+				"Spend Mana to cast Demon Powers. Tap an icon, then tap a target · use Cancel to clear.",
+				"消耗魔力可施放魔王权能。点击图标后再点目标位置 · 点击取消按钮退出。"
+			) if UISettings.is_mobile_input() else words(
+				"남은 마력으로 권능 4종을 발동할 수 있습니다. [1]~[4] 단축키 · ESC 취소.",
+				"Spend Mana to cast Demon Powers. Keys [1]–[4] to cast · ESC to cancel.",
+				"消耗魔力可施放4种魔王权能。快捷键 [1]～[4] · ESC 取消。"
+			)
+			if view.show_feature_guide(TutorialGuidanceHistory.GUIDE_DEMON_POWERS, words("마왕 권능 사용법", "Using Demon Powers", "魔王权能用法"), body_power, false):
+				battle.root.set_meta("v150_power_hint_shown", true)
+				return
+	if is_instance_valid(heart_panel) and heart_panel.visible and is_instance_valid(heart_button):
+		if TutorialGuidanceHistory.should_show_feature_guide(TutorialGuidanceHistory.GUIDE_CASTLE_HEART, day_val, cycle_val, true):
+			var body_heart: String = words(
+				"게이지가 100% 차면 좌하단 성의 심장 버튼을 터치해 전투 중 1회 발동할 수 있습니다.",
+				"At 100% charge, tap the Castle Heart button on the lower left to activate once per battle.",
+				"充能满100%后，点击左下角城之心按钮即可每场战斗发动1次。"
+			) if UISettings.is_mobile_input() else words(
+				"게이지가 100% 차면 좌하단 심장 버튼 클릭 또는 [H] 키로 전투 중 1회 발동할 수 있습니다.",
+				"At 100% charge, click the Heart button or press [H] to activate once per battle.",
+				"充能满100%后，点击左下角城之心按钮或按 [H] 键即可每场战斗发动1次。"
+			)
+			if view.show_feature_guide(TutorialGuidanceHistory.GUIDE_CASTLE_HEART, words("성의 심장 전투 발동", "Castle Heart Activation", "城之心战斗发动"), body_heart, true):
+				preload("res://scripts/ui/TutorialButtonGlow.gd").attach(heart_button, TutorialGuidanceHistory.GUIDE_CASTLE_HEART)
 
 func show_command_notice(id: String) -> void:
 	notice_command = id
@@ -215,17 +384,23 @@ func position_skills() -> void:
 
 func map_input(event: InputEvent) -> bool:
 	if not event is InputEventMouseButton or not event.pressed: return false
-	if event.button_index==MOUSE_BUTTON_RIGHT and pending_command!="":
+	if event.button_index==MOUSE_BUTTON_RIGHT and (pending_command!="" or pending_power!=""):
 		cancel_command(); return true
 	var point: Vector2 = view.world.to_local(event.position)
 	if UISettings.is_mobile_input(): point = (event.position-view.world.position)/view.camera_scale
-	if UISettings.is_mobile_input() and is_instance_valid(battle.direct_unit) and pending_command=="":
+	if event.button_index==MOUSE_BUTTON_LEFT and pending_command=="" and pending_power=="" and battle.promotions.click_portal(point,selected): return true
+	if UISettings.is_mobile_input() and is_instance_valid(battle.direct_unit) and pending_command=="" and pending_power=="":
 		if battle.map.is_walkable(point): battle.move_unit_to_point(battle.direct_unit,point,true)
 		return true
 	if event.button_index==MOUSE_BUTTON_RIGHT and is_instance_valid(battle.direct_unit):
 		if battle.map.is_walkable(point): battle.move_unit_to_point(battle.direct_unit,point,true)
 		return true
 	if event.button_index!=MOUSE_BUTTON_LEFT: return false
+	if pending_power!="":
+		var pdef: Dictionary = battle.demon_powers.definition(pending_power)
+		if battle.demon_powers.cast(pending_power, point):
+			show_power_notice(battle.demon_powers.localized_text(pdef.get("name",{})))
+		cancel_command(); return true
 	if pending_command!="":
 		var target: Node
 		if pending_command=="focus_attack":
@@ -256,7 +431,7 @@ func pick_display_unit(candidates: Array, point: Vector2, feet_fallback: bool = 
 
 func refresh() -> void:
 	if not battle.running: return
-	command_hint.text = words("대상 = 누른 뒤 지도에서 고르기 · 즉시 = 바로 발동 · 6초","Target = press, then choose on map · Instant = acts now · 6s","目标＝按下后在地图选择 · 即时＝立即生效 · 6秒")
+	command_hint.text = words("전술 명령 · 6초","Tactics · 6s","战术指令 · 6秒")
 	speed_heading.text = words("속도","Speed","速度")
 	target_banner.get_node("CancelTarget").text = words("× 취소","× Cancel","× 取消")
 	var alive := 0
@@ -266,9 +441,12 @@ func refresh() -> void:
 	health_status.text = LanguageSettings.text("map.throne_d_d_gold_stolen_d_s") % [GameState.demon_lord_hp,GameState.demon_lord_max_hp,battle.root.treasure_gold_stolen_this_battle,
 		LanguageSettings.text("map.paused") if battle.root.combat_paused else LanguageSettings.text("map.d_1fs") % [battle.root.combat_speed,battle.root.combat_time]]
 	var remaining: float = battle.command_remaining()
-	target_banner.visible = pending_command!=""
+	target_banner.visible = pending_command!="" or pending_power!=""
 	if target_banner.visible:
-		target_label.text = words("모일 길을 누르세요","Choose a road to rally","点击要集结的道路") if pending_command=="rally" else words("공격할 적을 누르세요","Choose an enemy to attack","点击要攻击的敌人")
+		if pending_power!="":
+			target_label.text = words("권능을 시전할 위치를 누르세요","Choose a target area for the power","点击要施放权能的位置")
+		else:
+			target_label.text = words("모일 길을 누르세요","Choose a road to rally","点击要集结的道路") if pending_command=="rally" else words("공격할 적을 누르세요","Choose an enemy to attack","点击要攻击的敌人")
 		view.ui_rects["command_target"] = Rect2(target_banner.position*view.ui_unit,target_banner.size*view.ui_unit)
 	else: view.ui_rects.erase("command_target")
 	for id in command_buttons:
@@ -285,13 +463,85 @@ func refresh() -> void:
 		speed_buttons[id].get_node("SpeedName").text = words("정지","Pause","暂停") if id=="pause" else words(id+"배",id+"×",id+"倍")
 		var active: bool = battle.root.combat_paused if id=="pause" else not battle.root.combat_paused and int(id)==int(battle.root.combat_speed)
 		speed_buttons[id].add_theme_stylebox_override("normal",command_style(active))
+	if battle != null and battle.demon_powers != null and is_instance_valid(power_mana_label):
+		power_mana_label.text = words("마력 %d","MP %d","魔力 %d") % battle.demon_powers.available_mana()
+		var power_order: Array = battle.demon_powers.order()
+		for pid in power_buttons:
+			var pbtn: Button = power_buttons[pid]
+			var pdef: Dictionary = battle.demon_powers.definition(pid)
+			var pname: String = battle.demon_powers.localized_text(pdef.get("name",{}))
+			pbtn.get_node("PowerName").text = pname
+			var unlocked_flag: bool = battle.demon_powers.unlocked(pid)
+			var cd_left: float = battle.demon_powers.cooldown_left(pid)
+			if not unlocked_flag:
+				pbtn.disabled = true
+				pbtn.get_node("PowerMeta").text = words("성%d","S%d","城%d") % int(pdef.get("unlock_stage",1))
+			elif cd_left > 0.0:
+				pbtn.disabled = true
+				pbtn.get_node("PowerMeta").text = "%.0fs" % ceilf(cd_left)
+			else:
+				pbtn.disabled = not battle.demon_powers.can_cast(pid)
+				pbtn.get_node("PowerMeta").text = "%d MP" % battle.demon_powers.cost(pid)
+			var key_hint: String = "[%d] " % (power_order.find(pid) + 1) if not UISettings.is_mobile_input() else ""
+			pbtn.tooltip_text = "%s%s (%d MP)\n%s" % [key_hint, pname, battle.demon_powers.cost(pid), battle.demon_powers.localized_text(pdef.get("desc",{}))]
+			var active_power: bool = pid == pending_power or (pid == "demon_rally" and battle.demon_powers.rally_left > 0.0) or (pid == "throne_aegis" and battle.demon_powers.aegis_left > 0.0)
+			pbtn.add_theme_stylebox_override("normal", command_style(active_power))
+	if is_instance_valid(heart_panel):
+		var heart: Dictionary = battle.root.update3_active_run.get("heart", {})
+		var heart_id: String = str(heart.get("heart_id", ""))
+		var show_heart: bool = heart_id != "" and bool(heart.get("awakened", false))
+		heart_panel.visible = show_heart
+		if show_heart:
+			view.ui_rects["castle_heart"] = Rect2(heart_panel.position * view.ui_unit, heart_panel.size * view.ui_unit)
+			if heart_icon_id != heart_id:
+				_apply_heart_icon(heart_id)
+			var heart_def: Dictionary = DataRegistry.update3_castle_hearts.get(heart_id, {})
+			var hname: String = LanguageSettings.ui_text(str(heart_def.get("display_name", words("성의 심장", "Castle Heart", "城之心"))))
+			heart_name_label.text = hname
+			var charge: int = clampi(int(heart.get("charge", 0)), 0, 100)
+			var used: bool = bool(heart.get("active_used_this_battle", false))
+			var disabled_heart: bool = bool(heart.get("disabled_this_battle", false))
+			var active_rem: float = float(heart.get("active_remaining", 0.0))
+			var lock_rem: float = float(heart.get("active_locked_remaining", 0.0))
+			var debt_rem: float = float(heart.get("debt_disabled_remaining", 0.0))
+			var hungry_hp_ok: bool = heart_id != "heart_hungry_maw" or GameState.demon_lord_hp >= 36
+			var can_activate: bool = not battle.root.combat_paused and not used and not disabled_heart and lock_rem <= 0.0 and debt_rem <= 0.0 and charge >= 100 and hungry_hp_ok
+			if active_rem > 0.05:
+				heart_meta_label.text = "%.1fs" % active_rem
+			elif disabled_heart:
+				heart_meta_label.text = words("파괴", "Down", "损坏")
+			elif lock_rem > 0.05:
+				heart_meta_label.text = "%.0fs" % ceilf(lock_rem)
+			elif used:
+				heart_meta_label.text = words("완료", "Used", "已用")
+			elif charge >= 100 and not hungry_hp_ok:
+				heart_meta_label.text = words("HP부족", "Low HP", "HP不足")
+			elif charge >= 100:
+				heart_meta_label.text = words("발동!", "Ready!", "发动！")
+			else:
+				heart_meta_label.text = "%d%%" % charge
+			heart_button.disabled = not can_activate
+			heart_button.add_theme_stylebox_override("normal", command_style(can_activate or active_rem > 0.05))
+			heart_charge_fill.size = Vector2(heart_charge_width * float(charge) / 100.0, heart_charge_fill.size.y)
+			heart_charge_fill.color = Color("#ffe08a") if (can_activate or active_rem > 0.05) else Color("#b89558")
+			var skill_id: String = str(heart_def.get("active_skill_id", ""))
+			var skill_desc: String = LanguageSettings.ui_text(str(DataRegistry.skill(skill_id).get("description", ""))) if skill_id != "" else ""
+			var input_hint: String = words("터치하여 발동", "Tap to activate", "点击发动") if UISettings.is_mobile_input() else words("클릭 또는 H 키로 발동", "Click or press H to activate", "点击或按 H 键发动")
+			heart_button.tooltip_text = "%s (%d/100)\n%s%s" % [hname, charge, (skill_desc + "\n") if skill_desc != "" else "", input_hint]
+		else:
+			view.ui_rects.erase("castle_heart")
 	if fitted_locale!=LanguageSettings.locale:
 		preload("res://scripts/ui/FontReadability.gd").apply(bar)
+		if is_instance_valid(power_bar):
+			preload("res://scripts/ui/FontReadability.gd").apply(power_bar)
+		if is_instance_valid(heart_panel) and heart_panel.visible:
+			preload("res://scripts/ui/FontReadability.gd").apply(heart_panel)
 		fitted_locale = LanguageSettings.locale
 	feedback.queue_redraw()
-	command_notice.visible = pending_command=="" and Time.get_ticks_msec()/1000.0<notice_until
+	command_notice.visible = pending_command=="" and pending_power=="" and Time.get_ticks_msec()/1000.0<notice_until
 	view.placement.resources.mana = GameState.mana; view.placement.resources.gold = GameState.gold
 	view.update_wallet()
+	_maybe_show_combat_feature_guides()
 
 func _process(delta: float) -> void:
 	# Approved combat disables GameRoot's physics loop. Keep nonblocking story
@@ -325,9 +575,16 @@ func layout_vitals() -> void:
 	var occupied: Array[Rect2] = []
 	if is_instance_valid(view.mini_clip): occupied.append(view.world.global_transform.affine_inverse()*view.mini_clip.get_global_rect())
 	var screen_bounds := Rect2(Vector2.ZERO,view.size)
-	var safe: Rect2 = view.world.global_transform.affine_inverse()*Rect2(Vector2(12,354)*view.ui_unit,Vector2(view.size.x-24*view.ui_unit,maxf(80,(bar.position.y-378)*view.ui_unit)))
-	for control in [battle_status,health_status,target_banner,command_notice]:
-		if control.is_visible_in_tree(): occupied.append(view.world.global_transform.affine_inverse()*control.get_global_rect())
+	var top_bar_y: float = power_bar.position.y if is_instance_valid(power_bar) else bar.position.y
+	var safe: Rect2 = view.world.global_transform.affine_inverse()*Rect2(Vector2(12,354)*view.ui_unit,Vector2(view.size.x-24*view.ui_unit,maxf(80,(top_bar_y-368)*view.ui_unit)))
+	var avoid: Array = [battle_status,health_status,target_banner,command_notice]
+	if is_instance_valid(power_bar): avoid.append(power_bar)
+	if is_instance_valid(heart_panel) and heart_panel.visible: avoid.append(heart_panel)
+	if is_instance_valid(view.get("feature_guide_toast")): avoid.append(view.feature_guide_toast)
+	if battle.root.get("combat_story_feed")!=null: avoid.append(battle.root.combat_story_feed.panel)
+	if battle.root.get("v130r_story")!=null: avoid.append(battle.root.v130r_story.bark_panel)
+	for control in avoid:
+		if is_instance_valid(control) and control.is_visible_in_tree(): occupied.append(view.world.global_transform.affine_inverse()*control.get_global_rect())
 	var bodies: Array[Rect2] = []
 	for actor in units:
 		if actor.is_alive(): bodies.append(actor.visible_body_rect())

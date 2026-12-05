@@ -1,0 +1,600 @@
+{
+  "task": "0183g",
+  "start_sha": "045f3926d5db1d7bec94edc804b418fc5152d6d2",
+  "started_utc": "2026-11-10T21:53:55.496875+00:00",
+  "target_version": "1.4.0",
+  "units": {
+    "kobold_scout_expedition_captain": {
+      "species": "kobold_scout",
+      "title": "원정 선장 로로",
+      "size": "SMALL",
+      "height": 182,
+      "scale": 1.23,
+      "palette": [
+        "556C43",
+        "263F66",
+        "E5D8B5",
+        "BD9B51",
+        "70513D",
+        "9CA9AF",
+        "353B39"
+      ],
+      "identity": "A brave kobold EXPEDITION CAPTAIN in a HUGE tricorn hat, long structured navy-and-ivory captain coat with glowing gold buttons, large brass telescope, tall gold-tipped expedition flag and treasure-map tube on the back. High heroic vertical silhouette, proud experienced SE stride. Green-brown reptile face remains visible. Gold and ivory accents. COLOR DIRECTION: Navy coat, ivory trim; gold limited to buttons/telescope.",
+      "inventory": [
+        "flag1, map tube1, large buttons3, no fine embroidery"
+      ],
+      "simplify": "flag1, map tube1, large buttons3, no fine embroidery",
+      "attack": "short forward telescope baton thrust",
+      "skill": "raise expedition flag; three existing buttons and telescope lens flare locally",
+      "primary": "초록갈색",
+      "accent": "남색·아이보리",
+      "feature": "coat",
+      "feature_index": 1,
+      "group_bays": true
+    },
+    "kobold_scout_thousand_tracks": {
+      "species": "kobold_scout",
+      "title": "천 발자국 로로",
+      "size": "SMALL",
+      "height": 182,
+      "scale": 1.23,
+      "palette": [
+        "566E46",
+        "685080",
+        "55AAA8",
+        "C6BFA5",
+        "75604A",
+        "A8D4C8",
+        "353C46"
+      ],
+      "identity": "A kobold master PATH ILLUSIONIST, enormous pointed hood and broad violet cloak with teal jewel clasps; long horizontal lantern pole carrying several luminous teal lanterns; three compact curling trails of glowing footprints fan out behind the shoulders ABOVE the feet. Wide spreading silhouette, sly confident kind smile. Not a ship captain. COLOR DIRECTION: Violet cloak and teal lanterns; no dominant gold.",
+      "inventory": [
+        "lanterns2, close footprint marks3, one clasp"
+      ],
+      "simplify": "lanterns2, close footprint marks3, one clasp",
+      "attack": "short close-body lantern pole jab",
+      "skill": "lanterns and three close footprint marks become intensely teal",
+      "primary": "초록갈색",
+      "accent": "보라·청록",
+      "feature": "cloak",
+      "feature_index": 1,
+      "group_bays": true
+    },
+    "rat_union_cheese_knights": {
+      "species": "rat_union",
+      "title": "치즈 기사단",
+      "size": "SMALL",
+      "height": 182,
+      "scale": 1.23,
+      "palette": [
+        "858B91",
+        "C4CCD0",
+        "D4B85F",
+        "B78892",
+        "697E96",
+        "6B5949",
+        "343C46"
+      ],
+      "identity": "ONE compact unit of EXACTLY THREE cute gray RAT KNIGHTS with pink ears: three simple silver helmets and plate tabards, triangular yellow cheese shields, fork lances and one short shared glowing golden cheese pennant. Tight triangular formation, tall upright knight silhouette. Each rat face readable at tiny scale, no crowd, no separate ground tiles. COLOR DIRECTION: Silver armor and muted cheese yellow, blue-gray tabards.",
+      "inventory": [
+        "exactly3 rats,3 cheese shields,3 short fork spears,one pennant; huddle touching"
+      ],
+      "simplify": "exactly3 rats,3 cheese shields,3 short fork spears,one pennant; huddle touching",
+      "attack": "all three make one synchronized short fork-lance poke",
+      "skill": "three shields and the single pennant glow together",
+      "primary": "회색·분홍 귀",
+      "accent": "은색·치즈 노랑",
+      "feature": "armor",
+      "feature_index": 1,
+      "group_bays": true
+    },
+    "rat_union_grand_union": {
+      "species": "rat_union",
+      "title": "대왕 쥐 연합",
+      "size": "SMALL",
+      "height": 182,
+      "scale": 1.23,
+      "palette": [
+        "898B8C",
+        "C9AA58",
+        "427D79",
+        "B790A0",
+        "8E754E",
+        "D1D9BC",
+        "3B4847"
+      ],
+      "identity": "ONE compact CHEESE CHARIOT RAT UNION: a crowned gray rat captain and three small gray rat companions with pink ears ride one broad golden-yellow cheese cart, TWO large readable wheels, red-and-gold tabards, short cheese pennant, glowing gold wheel runes. Wide low wagon silhouette, four rats maximum, one connected simple vehicle fitting one cell, not a sprawling army. COLOR DIRECTION: Cheese cart, teal tabards and weathered brass; replace red trim with teal.",
+      "inventory": [
+        "captain plus3 small rats on ONE cart,2 wheels,one crown and pennant"
+      ],
+      "simplify": "captain plus3 small rats on ONE cart,2 wheels,one crown and pennant",
+      "attack": "cart nudges forward a short distance; riders brace",
+      "skill": "two wheel runes blaze teal without extending outside cart",
+      "primary": "회색·치즈색",
+      "accent": "청록·황동",
+      "feature": "cart",
+      "feature_index": 1,
+      "group_bays": true
+    },
+    "crumpled_map_labyrinth_blueprint": {
+      "species": "crumpled_map",
+      "title": "미궁 설계도 꼬깃",
+      "size": "SMALL",
+      "height": 182,
+      "scale": 1.23,
+      "palette": [
+        "CDBB90",
+        "378D89",
+        "8E784D",
+        "E6DCC0",
+        "5B6C6F",
+        "98B7AC",
+        "494638"
+      ],
+      "identity": "A living golden PARCHMENT LABYRINTH BLUEPRINT, tiny original friendly map face centered on a tall unfurled scroll torso, huge curled scroll wings and cloak, brass compass crown, ornate metal map-frame armor edges, large compass pointer tool, compact luminous teal dotted route lines curling near shoulders. Tall angular map silhouette, NO human head or legs, warm gold and teal. COLOR DIRECTION: Warm parchment main; strong teal route and cloak lining, bronze compass.",
+      "inventory": [
+        "one compass crown,2 scroll wings,3 close dotted route marks,one pointer"
+      ],
+      "simplify": "one compass crown,2 scroll wings,3 close dotted route marks,one pointer",
+      "attack": "short compass-pointer thrust, scroll wings stay open",
+      "skill": "three teal route marks and compass core become much brighter",
+      "primary": "따뜻한 지도 종이",
+      "accent": "청록·청동",
+      "feature": "teal_routes",
+      "feature_index": 1,
+      "group_bays": true
+    },
+    "crumpled_map_paper_crane_flight": {
+      "species": "crumpled_map",
+      "title": "종이학 편대 꼬깃",
+      "size": "SMALL",
+      "height": 182,
+      "scale": 1.23,
+      "palette": [
+        "D8CFAE",
+        "716293",
+        "B19FC5",
+        "9C9275",
+        "EDE5C8",
+        "617380",
+        "41444E"
+      ],
+      "identity": "A large friendly ORIGAMI CRANE made from warm golden map parchment, tiny original map face on the folded crane chest, dramatic folded crest, wide gold-foil patterned wings, curled scroll tail, TWO small glowing paper-crane escorts near the shoulders. Wide winged horizontal silhouette, ivory and gold accents, folded paper feet visible, no humanoid rider. COLOR DIRECTION: Ivory parchment, indigo-violet folded wing lining and lavender glow; GOLD only tiny map print.",
+      "inventory": [
+        "one large crane,2 small escorts held close above feet,one simple tail fold"
+      ],
+      "simplify": "one large crane,2 small escorts held close above feet,one simple tail fold",
+      "attack": "short folded beak dip, wings remain broad",
+      "skill": "two escorts and wing-fold seals shine lavender-white",
+      "primary": "상아색 지도 종이",
+      "accent": "남보라·연보라",
+      "feature": "wing_lining",
+      "feature_index": 1,
+      "group_bays": true
+    },
+    "river_frog_pond_king": {
+      "species": "river_frog",
+      "title": "연못 대왕 퐁당",
+      "size": "SMALL",
+      "height": 182,
+      "scale": 1.23,
+      "palette": [
+        "57978A",
+        "829754",
+        "CC9CA7",
+        "D4BD72",
+        "E0D4AE",
+        "4F685F",
+        "3A4C4D"
+      ],
+      "identity": "A majestic plump teal BULLFROG POND KING with sleepy kind eyes and cream belly, large gold-and-lotus jewel crown, long layered lotus-leaf royal cape, gold-edged breastplate and oversized softly glowing pink lotus scepter. Tall proud crowned silhouette with stout frog feet. Warm cute royal dignity, no human proportions. COLOR DIRECTION: Teal skin, green leaf cape, pink lotus; gold only crown edge.",
+      "inventory": [
+        "crown3 points,one lotus scepter,3 large leaf panels"
+      ],
+      "simplify": "crown3 points,one lotus scepter,3 large leaf panels",
+      "attack": "short lotus-scepter bump while staying planted",
+      "skill": "lotus scepter and crown lotus glow pink-white",
+      "primary": "청록 피부",
+      "accent": "연분홍·연잎 초록",
+      "feature": "cape",
+      "feature_index": 1,
+      "group_bays": true
+    },
+    "river_frog_monsoon_singer": {
+      "species": "river_frog",
+      "title": "장맛비 가수 퐁당",
+      "size": "SMALL",
+      "height": 182,
+      "scale": 1.23,
+      "palette": [
+        "57998D",
+        "6C9FBF",
+        "8DA780",
+        "A79BC8",
+        "D9D9BD",
+        "526E85",
+        "374A51"
+      ],
+      "identity": "A plump teal frog MONSOON SINGER with sleepy smiling eyes and cream belly, HUGE broad lotus-leaf umbrella hat, sky-blue raincoat performance robe, large lotus-flower microphone staff, one compact friendly rain cloud over the back, a few luminous raindrops and TWO simple tiny tadpole choir sprites close above the feet. Wide umbrella silhouette, joyful expert singer SE pose. COLOR DIRECTION: Sky-blue rain robe with periwinkle raindrop glow.",
+      "inventory": [
+        "one umbrella cap,one close cloud,2 tiny choir tadpoles,3 drops"
+      ],
+      "simplify": "one umbrella cap,one close cloud,2 tiny choir tadpoles,3 drops",
+      "attack": "short microphone-staff jab below umbrella",
+      "skill": "sing visibly with open mouth; three close raindrops and microphone glow blue-white",
+      "primary": "청록 피부",
+      "accent": "하늘색·청보라",
+      "feature": "raincoat",
+      "feature_index": 1,
+      "group_bays": true
+    },
+    "glue_snail_castle_snail": {
+      "species": "glue_snail",
+      "title": "성채 달팽이 느릿",
+      "size": "SMALL",
+      "height": 182,
+      "scale": 1.23,
+      "palette": [
+        "A391B5",
+        "89968F",
+        "9E8157",
+        "55A99F",
+        "C9C8AF",
+        "62736A",
+        "41464B"
+      ],
+      "identity": "A lavender CASTLE SNAIL with drooping friendly eyestalks, enormous warm bronze spiral shell transformed into a compact STONE FORTRESS with battlement towers, tall pennant, bronze armored apron and glowing TEAL crystal insets. Tall fortified shell silhouette, broad original snail foot clearly visible, gentle dependable SE stance. One simple castle shell, not a landscape. COLOR DIRECTION: Cool gray stone castle, bronze spiral base, teal crystal.",
+      "inventory": [
+        "castle towers2,pennant1,crystals2,one apron, no tiny brick detail"
+      ],
+      "simplify": "castle towers2,pennant1,crystals2,one apron, no tiny brick detail",
+      "attack": "short armored head push, castle remains upright",
+      "skill": "two fortress crystals blaze teal-white",
+      "primary": "연보라 몸·청동 껍질",
+      "accent": "석회색·청록",
+      "feature": "castle",
+      "feature_index": 1,
+      "group_bays": true
+    },
+    "glue_snail_rainbow_trail": {
+      "species": "glue_snail",
+      "title": "무지개 점액 느릿",
+      "size": "SMALL",
+      "height": 182,
+      "scale": 1.23,
+      "palette": [
+        "AD9ABA",
+        "80B6BA",
+        "C498AF",
+        "B59D70",
+        "D2D6C3",
+        "6D7D9A",
+        "49495C"
+      ],
+      "identity": "A lavender JEWEL SPIRAL SNAIL, large broad bronze-and-gem spiral shell with faceted opal insets, crystal crest, softly glowing antenna lanterns, translucent-looking jewel side armor (solid opaque body), a short contained rainbow slime ribbon curling beside and BEHIND the body ABOVE the bottom of the foot. Low wide shell silhouette, restrained pink teal gold glow, sleepy confident charm. No castle. COLOR DIRECTION: Opal cyan and rose gems, subdued rainbow, no broad gold glow.",
+      "inventory": [
+        "one spiral jewel shell,antenna lamps2,short contained slime ribbon3 colors"
+      ],
+      "simplify": "one spiral jewel shell,antenna lamps2,short contained slime ribbon3 colors",
+      "attack": "short head push with shell stable",
+      "skill": "two antenna lamps and opal spiral brighten; ribbon stays close above body foot",
+      "primary": "연보라 몸·청동 껍질",
+      "accent": "오팔·푸른 분홍",
+      "feature": "opal",
+      "feature_index": 1,
+      "group_bays": true
+    },
+    "under_bed_shadow_nightmare_captain": {
+      "species": "under_bed_shadow",
+      "title": "악몽 대장 쉿",
+      "size": "SMALL",
+      "height": 182,
+      "scale": 1.23,
+      "palette": [
+        "514164",
+        "8A648D",
+        "B7A0CF",
+        "6D7891",
+        "D2C7BB",
+        "82724F",
+        "292E42"
+      ],
+      "identity": "A cute purple SHADOW NIGHTMARE CAPTAIN beneath an oversized star-pattern blanket crown-hood, broad flowing blanket cloak forming FOUR rounded shadow wing-arms, soft gold-trim pajama armor, oversized star-pillow scepter, a few tiny friendly glowing violet eye motifs. Wide winged silhouette, mischievous confident SE peekaboo pose, adorable not spooky, no teeth horror. COLOR DIRECTION: Plum blanket cloak, lavender star glow, minimal brass piping.",
+      "inventory": [
+        "four rounded wing-arms,stars3,one pillow scepter,eyes2; cute no horror"
+      ],
+      "simplify": "four rounded wing-arms,stars3,one pillow scepter,eyes2; cute no horror",
+      "attack": "short pillow-scepter tap with four rounded arms spread",
+      "skill": "three blanket stars and eye motifs flash lavender-white during peekaboo",
+      "primary": "짙은 보라",
+      "accent": "자주·라일락",
+      "feature": "blanket",
+      "feature_index": 1,
+      "group_bays": true
+    },
+    "under_bed_shadow_shadow_assassin": {
+      "species": "under_bed_shadow",
+      "title": "그림자 자객 쉿",
+      "size": "SMALL",
+      "height": 182,
+      "scale": 1.23,
+      "palette": [
+        "4B405D",
+        "9DAFBF",
+        "617594",
+        "A6BBD3",
+        "6C577E",
+        "C8CDD5",
+        "292D40"
+      ],
+      "identity": "A sleek cute PURPLE SHADOW ASSASSIN with bright crescent-shaped violet eyes, tall crescent hood, fitted silver-trim shadow armor, long flowing navy scarf, TWO rounded moonlight daggers and compact pale crescent aura above the back. Tall slim vertical silhouette, confident expert SE crouch-ready stance, friendly stylized stealth hero, no victim no violence. COLOR DIRECTION: Silver armor and moon-blue blades, navy scarf.",
+      "inventory": [
+        "two rounded daggers,one crescent crest,one broad scarf tail"
+      ],
+      "simplify": "two rounded daggers,one crescent crest,one broad scarf tail",
+      "attack": "short paired dagger thrust across chest, no overhead swing",
+      "skill": "dagger edges and back crescent blaze pale moon-blue",
+      "primary": "짙은 보라",
+      "accent": "은색·달빛 청색",
+      "feature": "silver_armor",
+      "feature_index": 1,
+      "group_bays": true
+    },
+    "candle_wisp_chandelier": {
+      "species": "candle_wisp",
+      "title": "샹들리에 녹녹",
+      "size": "SMALL",
+      "height": 182,
+      "scale": 1.23,
+      "palette": [
+        "D9C9A0",
+        "B29A60",
+        "D19A6C",
+        "E5D8B7",
+        "7E8D7D",
+        "7F694C",
+        "444B48"
+      ],
+      "identity": "A floating GOLDEN CHANDELIER WAX SPIRIT with original friendly drooping cream wax face, broad ornate gold chandelier crown frame and FOUR large candle arms, one prominent warm orange central flame, jewel-studded brass torso housing, short decorative chain arch over the back and a few compact glowing wax sparks. Wide chandelier silhouette, no ceiling attachment, no ground shadow, friendly noble SE pose. COLOR DIRECTION: Muted brass, warm apricot flames; no red cloth.",
+      "inventory": [
+        "four broad candle arms,one central flame,one short arch chain,3 gems"
+      ],
+      "simplify": "four broad candle arms,one central flame,one short arch chain,3 gems",
+      "attack": "short whole-body forward chandelier bump",
+      "skill": "all four candles and central flame flare ivory-apricot while frame stays fixed",
+      "primary": "크림 촛농",
+      "accent": "황동·살구 불꽃",
+      "feature": "brass_frame",
+      "feature_index": 1,
+      "group_bays": true
+    },
+    "candle_wisp_blue_soulflame": {
+      "species": "candle_wisp",
+      "title": "푸른 혼불 녹녹",
+      "size": "SMALL",
+      "height": 182,
+      "scale": 1.23,
+      "palette": [
+        "D7CEB4",
+        "7B8E9C",
+        "749DC6",
+        "9C8CC7",
+        "B9C4CD",
+        "53677C",
+        "353E50"
+      ],
+      "identity": "A friendly CREAM WAX SOULFLAME KNIGHT, tall lantern helmet framing the original soft drooping wax face, silver-and-iron lantern armor, long sculpted dripping-wax cape, large blue flame lantern spear, controlled BLUE AND VIOLET soulflame halo behind shoulders. Tall vertical flame silhouette. Original wax body readable, noble warm cute demeanor, not a sinister ghost. COLOR DIRECTION: Cool iron/silver, blue-violet soulflame, no gold trim.",
+      "inventory": [
+        "one lantern helmet,one lance,two thick wax cape folds,3 close flame lobes"
+      ],
+      "simplify": "one lantern helmet,one lance,two thick wax cape folds,3 close flame lobes",
+      "attack": "short lantern-lance thrust, keep helmet level",
+      "skill": "existing lantern spear and flame lobes intensify blue-white",
+      "primary": "크림 촛농",
+      "accent": "철색·청보라 불꽃",
+      "feature": "iron_armor",
+      "feature_index": 1,
+      "group_bays": true
+    },
+    "curse_doll_curse_seamstress": {
+      "species": "curse_doll",
+      "title": "저주 재봉사 누비",
+      "size": "SMALL",
+      "height": 182,
+      "scale": 1.23,
+      "palette": [
+        "C9B696",
+        "825E7F",
+        "A65F73",
+        "B9A3B6",
+        "D8CDB7",
+        "7A7C86",
+        "463C50"
+      ],
+      "identity": "A cute beige RAGDOLL CURSE SEAMSTRESS with mismatched luminous button eyes and plum patchwork face, oversized button fascinator hat, elaborate frilled plum seamstress dress, HUGE sewing needle lance and rounded toy scissors, large thread-spool backpack and contained glowing RED thread loops above the feet. Tall expert craftswoman silhouette, cheerful confidence, no horror pins in flesh. COLOR DIRECTION: Plum dress, cranberry red thread, silver needle/scissors.",
+      "inventory": [
+        "one needle,one rounded toy scissors,one spool,thread loops2,buttons2"
+      ],
+      "simplify": "one needle,one rounded toy scissors,one spool,thread loops2,buttons2",
+      "attack": "short sewing needle thrust with scissors held at waist",
+      "skill": "two contained red thread loops and button eyes glow pink-red-white",
+      "primary": "베이지 인형",
+      "accent": "자주·붉은 실",
+      "feature": "dress",
+      "feature_index": 1,
+      "group_bays": true
+    },
+    "curse_doll_plush_guardian": {
+      "species": "curse_doll",
+      "title": "봉제 수호 거인 누비",
+      "size": "LARGE",
+      "height": 212,
+      "scale": 1.23,
+      "palette": [
+        "D1C4AC",
+        "8E7D9E",
+        "6F9D98",
+        "C49BAE",
+        "A9B6AF",
+        "77675C",
+        "4A4652"
+      ],
+      "identity": "ONE compact PLUSH BEAR GUARDIAN unit, a BIG broad soft cream-and-plum PATCHWORK TEDDY BEAR with oversized stitched mittens, padded shoulder armor, simple back thread spools and a glowing pink HEART PATCH. The small original beige button-eyed NUBI doll is clearly seated in an open chest pouch controlling it; exactly one doll and one bear, large simple shapes readable at128px, wide protective SE stance, no additional riders. COLOR DIRECTION: Cream/plum bear, teal shoulder patches, soft pink heart glow.",
+      "inventory": [
+        "one bear,one doll in chest pouch,heart1,large mittens2,spools2"
+      ],
+      "simplify": "one bear,one doll in chest pouch,heart1,large mittens2,spools2",
+      "attack": "short padded mitten punch, doll remains in chest pouch",
+      "skill": "heart patch and two shoulder seams radiate soft pink-white",
+      "primary": "크림·자주 패치",
+      "accent": "청록·분홍 하트",
+      "feature": "plum_patch",
+      "feature_index": 1,
+      "group_bays": true
+    },
+    "mole_digger_drill_foreman": {
+      "species": "mole_digger",
+      "title": "굴착 대장 파파",
+      "size": "SMALL",
+      "height": 182,
+      "scale": 1.23,
+      "palette": [
+        "8D7054",
+        "89989B",
+        "B2B177",
+        "C8BA9A",
+        "5B6C70",
+        "C9D4B5",
+        "3E484A"
+      ],
+      "identity": "A squat brown MOLE DRILL FOREMAN with original dark goggles and bright mining lamp, oversized steel mining helmet, heavy steel work armor, one HUGE conical DRILL ARM and one chunky digging gauntlet, ore-tool backpack and a few contained warm orange sparks. Tall equipment-forward silhouette, expert confident SE emergence-ready stance. No tunnel scenery or ground rubble. COLOR DIRECTION: Steel work armor and pale yellow-green mining lamp; sparks few amber.",
+      "inventory": [
+        "one large drill,one gauntlet,one helmet lamp,one ore pack,sparks2"
+      ],
+      "simplify": "one large drill,one gauntlet,one helmet lamp,one ore pack,sparks2",
+      "attack": "short forward drill thrust at waist height",
+      "skill": "helmet lamp and drill collar blaze yellow-green-white, only2 close sparks",
+      "primary": "갈색 털",
+      "accent": "철색·황록 작업등",
+      "feature": "steel_armor",
+      "feature_index": 1,
+      "group_bays": true
+    },
+    "mole_digger_tunnel_railway": {
+      "species": "mole_digger",
+      "title": "땅굴 철도 파파",
+      "size": "SMALL",
+      "height": 182,
+      "scale": 1.23,
+      "palette": [
+        "8F7156",
+        "4D8B88",
+        "5F708B",
+        "A4AFAD",
+        "C3CFC0",
+        "756A55",
+        "37494D"
+      ],
+      "identity": "ONE brown MOLE RAILWAY CONDUCTOR in a broad compact iron MINECART, large conductor-miner helmet lamp, structured metal work uniform, original round dark goggles, chunky pickaxe, bundled short folded rails on the back, glowing TEAL gem ore cargo and two readable wheels. Wide low vehicle silhouette, confident kind SE driver pose. No ground rail extending outside the cart envelope, one mole only. COLOR DIRECTION: Dark iron cart, navy work uniform, teal gem cargo glow.",
+      "inventory": [
+        "one mole,one cart,wheels2,folded rails2,pickaxe1,gem cluster1"
+      ],
+      "simplify": "one mole,one cart,wheels2,folded rails2,pickaxe1,gem cluster1",
+      "attack": "short cart bump with pickaxe held close",
+      "skill": "cargo gems and helmet lamp flare teal-white",
+      "primary": "갈색 털",
+      "accent": "청록·남색",
+      "feature": "teal_ore",
+      "feature_index": 1,
+      "group_bays": true
+    },
+    "hollow_armor_throne_paladin": {
+      "species": "hollow_armor",
+      "title": "옥좌의 성기사 텅텅",
+      "size": "LARGE",
+      "height": 212,
+      "scale": 1.18,
+      "palette": [
+        "AEB8BE",
+        "596D92",
+        "79B9D0",
+        "B19D6B",
+        "D1D4C8",
+        "6F7C84",
+        "343F50"
+      ],
+      "identity": "A grand EMPTY SILVER ARMOR THRONE PALADIN, tall crowned slit helmet with red plume, massive gold-trim plate pauldrons and breastplate, enormous upright tower shield, long royal red cape, blue soulflame shining through empty armor gaps and a blue chest jewel. Tall proud knight silhouette, NO human face or flesh inside, warm cute chibi proportions. COLOR DIRECTION: Silver armor, navy royal cape instead of broad red, gold limited edging, blue soulfire.",
+      "inventory": [
+        "one tall helmet crest,one tower shield,two broad pauldrons,cape1,blue core1"
+      ],
+      "simplify": "one tall helmet crest,one tower shield,two broad pauldrons,cape1,blue core1",
+      "attack": "short upright tower-shield shove below helmet",
+      "skill": "chest core and shield seal blaze blue-white, cape stays broad",
+      "primary": "은색 빈 갑옷",
+      "accent": "청남색·푸른 혼불",
+      "feature": "navy_cape",
+      "feature_index": 1,
+      "group_bays": true
+    },
+    "hollow_armor_ghost_swordmaster": {
+      "species": "hollow_armor",
+      "title": "유령 검호 텅텅",
+      "size": "LARGE",
+      "height": 212,
+      "scale": 1.18,
+      "palette": [
+        "87929D",
+        "825B77",
+        "B26C7D",
+        "B7B9C0",
+        "596A79",
+        "D1C3C1",
+        "303A4B"
+      ],
+      "identity": "A sleek EMPTY SILVER ARMOR GHOST SWORDMASTER, refined slit helmet with swept crest, articulated dark silver lamellar coat, one HUGE curved GREATSWORD held diagonally across a broad silhouette, long flowing torn red banner-cape, controlled RED soulflame glowing through empty gaps and behind the blade. Calm expert SE duel-ready stance, no human face inside, cute noble proportions, no violence. COLOR DIRECTION: Dark silver, muted plum banner cape, localized red soulfire only.",
+      "inventory": [
+        "one greatsword,one crest,one broad torn banner tail,red core1, no loose scraps"
+      ],
+      "simplify": "one greatsword,one crest,one broad torn banner tail,red core1, no loose scraps",
+      "attack": "short diagonal greatsword cut at chest height; sword never overhead",
+      "skill": "red chest soulcore and blade channel flare pink-red-white locally",
+      "primary": "짙은 은색 빈 갑옷",
+      "accent": "탁한 자주·붉은 혼불",
+      "feature": "plum_cape",
+      "feature_index": 1,
+      "group_bays": true
+    }
+  },
+  "generation_limit": 550,
+  "row_retries": 3,
+  "completed_species": [
+    "kobold_scout",
+    "rat_union",
+    "crumpled_map",
+    "river_frog",
+    "glue_snail",
+    "under_bed_shadow",
+    "candle_wisp",
+    "curse_doll",
+    "mole_digger",
+    "hollow_armor"
+  ],
+  "runtime_connection": false,
+  "resume_utc": "2026-11-10T22:01:31+00:00",
+  "main_local": "9201b52640f7f920853b40c6e62f734fb2c3012a",
+  "origin_main_local": "d0e9436ff030ac2b3df330d0f4b9e6cdd0532b67",
+  "interrupted_before_output": 2,
+  "resume_sessions": [
+    {
+      "task": "0183h",
+      "started_utc": "2026-11-11T02:53:27.359348+00:00",
+      "generation_start_count": 305,
+      "generation_limit": 150,
+      "finish_current_species_after_minutes": 330,
+      "reason": "Resume after process exit -4; preserve successful source assets",
+      "finished_utc": "2026-11-11T03:46:13.711792+00:00",
+      "generation_count": 72,
+      "status": "success"
+    }
+  ]
+}

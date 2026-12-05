@@ -1,0 +1,27 @@
+{
+  "asset": "spore_healer_rescue_lantern",
+  "kind": "portrait_base",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_rescue_lantern/portrait_base/attempt1.png",
+  "sha256": "c295ed9498e6950a911aedadccc6e2cac8fae3599b05cee313506ab5311f43a0",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-5c25b7ff-867b-4975-9b50-099adc850064.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.2575350584668137,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_rescue_lantern/assembled/portrait_base-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 49054,
+    "after_resize": 3586
+  },
+  "pass_all": true
+}

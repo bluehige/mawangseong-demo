@@ -1,0 +1,610 @@
+{
+  "kobold_scout": {
+    "size_class": "SMALL",
+    "body_height": 152,
+    "files": [
+      {
+        "path": "assets/source/imagegen/v131_redraw_batch1/kobold_scout/bible-original.png",
+        "size": [
+          1774,
+          887
+        ],
+        "sha256": "ba5f8d010c8e7030c3e935bc6b151df9390aef16af33fff6e19cdfb89af6236b"
+      },
+      {
+        "path": "assets/sprites/portraits/uiux3d/rolo_base.png",
+        "size": [
+          1024,
+          1536
+        ],
+        "sha256": "a48db6d341ea373b2195c1e909790dc1ed133c0b6edace8a9f5a5c976e748957"
+      },
+      {
+        "path": "assets/sprites/v131_redraw_batch1/kobold_scout_sheet.png",
+        "size": [
+          1536,
+          1536
+        ],
+        "sha256": "d04c55208b7572e99362074f6e1da1fca1aaee88acbc3748bb7e48b6dc59f84c"
+      },
+      {
+        "path": "assets/sprites/v131_redraw_batch1/kobold_scout_sheet_ne.png",
+        "size": [
+          1536,
+          1536
+        ],
+        "sha256": "6d7a899ea4c92417e5464fe9cc5c2c608f5470e1b6600283ea0c83c00b668ac9"
+      }
+    ]
+  },
+  "spore_healer": {
+    "size_class": "SMALL",
+    "body_height": 152,
+    "files": [
+      {
+        "path": "assets/source/imagegen/v131_redraw_batch1/spore_healer/bible-original.png",
+        "size": [
+          1774,
+          887
+        ],
+        "sha256": "8c3380f2282820723c2c6b953102317aebb9c2d19b1af3da08400a8c5bb499a5"
+      },
+      {
+        "path": "assets/sprites/portraits/uiux3d/mori_base.png",
+        "size": [
+          1254,
+          1254
+        ],
+        "sha256": "dd9c5eaf5ff9c77d9759e95c5b731ffe683c37f302ad866367642278f61c96aa"
+      },
+      {
+        "path": "assets/sprites/v131_redraw_batch1/spore_healer_sheet.png",
+        "size": [
+          1536,
+          1536
+        ],
+        "sha256": "c2f4782fc7df027d2f1b564fceff6d347487b3a5339cf15c4056597f0215b21d"
+      },
+      {
+        "path": "assets/sprites/v131_redraw_batch1/spore_healer_sheet_ne.png",
+        "size": [
+          1536,
+          1536
+        ],
+        "sha256": "7ded40165ab2635fd289be3d873de438c522bc48507aa92719bb653257261956"
+      }
+    ]
+  },
+  "stone_sentinel": {
+    "size_class": "LARGE",
+    "body_height": 184,
+    "files": [
+      {
+        "path": "assets/source/imagegen/v131_redraw_batch1/stone_sentinel/bible-original.png",
+        "size": [
+          1774,
+          887
+        ],
+        "sha256": "c693a164286340a9912c6693846d1eed237fcaf218ba5d25c62436064610d227"
+      },
+      {
+        "path": "assets/sprites/portraits/uiux3d/dolkong_base.png",
+        "size": [
+          1223,
+          1286
+        ],
+        "sha256": "883cda84aad0b19050e015a5283b0167b298ac29be8a383060c7fb06bbb2061e"
+      },
+      {
+        "path": "assets/sprites/v131_redraw_batch1/stone_sentinel_sheet.png",
+        "size": [
+          1536,
+          1536
+        ],
+        "sha256": "ecbc19f3cba6621b74fe7804aa094ee87bab478dc99540cad708c9cbb3fd10bf"
+      },
+      {
+        "path": "assets/sprites/v131_redraw_batch1/stone_sentinel_sheet_ne.png",
+        "size": [
+          1536,
+          1536
+        ],
+        "sha256": "77f60d8b95d0c81317c954aa68166deeda04c0196060bc46ee8d571a9d9e3520"
+      }
+    ]
+  },
+  "war_drummer": {
+    "size_class": "SMALL",
+    "body_height": 152,
+    "files": [
+      {
+        "path": "assets/source/imagegen/v131_redraw_batch1/war_drummer/bible-original.png",
+        "size": [
+          1774,
+          887
+        ],
+        "sha256": "060b04e2593bba3264c8db0ebad2f73a4847b751a746bf3165e8f99254bf2df6"
+      },
+      {
+        "path": "assets/sprites/portraits/uiux3d/dudum_base.png",
+        "size": [
+          1254,
+          1254
+        ],
+        "sha256": "5eee2411e73f5046d2f302db311e33aea5258952149b1374d9ea14333add4695"
+      },
+      {
+        "path": "assets/sprites/v131_redraw_batch1/war_drummer_sheet.png",
+        "size": [
+          1536,
+          1536
+        ],
+        "sha256": "194ee0d31d9ee907bbcc74dce47fb6aed50f152f8a0465755dba62bc1da71458"
+      },
+      {
+        "path": "assets/sprites/v131_redraw_batch1/war_drummer_sheet_ne.png",
+        "size": [
+          1536,
+          1536
+        ],
+        "sha256": "17b5d113cc8a6f0c58fe6f22cc2c8b5afa052da5364ca2ee17a29eb821b6cc3a"
+      }
+    ]
+  },
+  "moon_tracker": {
+    "size_class": "SMALL",
+    "body_height": 152,
+    "files": [
+      {
+        "path": "assets/source/imagegen/v131_redraw_batch1/moon_tracker/bible-original.png",
+        "size": [
+          1774,
+          887
+        ],
+        "sha256": "766d0752a6401d06bc782fe6187087ed0f24c555643ba1aced2e1d315313698f"
+      },
+      {
+        "path": "assets/sprites/portraits/uiux3d/moon_base.png",
+        "size": [
+          1254,
+          1254
+        ],
+        "sha256": "e6cd06114b4d502eba7342dce607c2fcfddbbdf26f845462c4cb47232f10c977"
+      },
+      {
+        "path": "assets/sprites/v131_redraw_batch1/moon_tracker_sheet.png",
+        "size": [
+          1536,
+          1536
+        ],
+        "sha256": "7f608de3495bbe08a007877497d69b0d263723194d158fdb5d760e96d09cafd1"
+      },
+      {
+        "path": "assets/sprites/v131_redraw_batch1/moon_tracker_sheet_ne.png",
+        "size": [
+          1536,
+          1536
+        ],
+        "sha256": "1a08a8ff5bba6f5827c3e8bb11b7b71855539865b8df59133e4a28f25f36ae4b"
+      }
+    ]
+  },
+  "mimic_porter": {
+    "size_class": "SMALL",
+    "body_height": 152,
+    "files": [
+      {
+        "path": "assets/source/imagegen/v131_redraw_batch3/mimic_porter/bible-original.png",
+        "size": [
+          1774,
+          887
+        ],
+        "sha256": "7694e14304da4059e87e8544a218cdeba15f02808e81802e104c05d5097d0716"
+      },
+      {
+        "path": "assets/sprites/portraits/uiux3d/mimi_base.png",
+        "size": [
+          1402,
+          1122
+        ],
+        "sha256": "bf4748f9c84a3f333ff006e0ee99953df239436c132ee19275ebc32079c4d450"
+      },
+      {
+        "path": "assets/sprites/v131_redraw_batch3/mimic_porter_sheet.png",
+        "size": [
+          1536,
+          1536
+        ],
+        "sha256": "cc6e08dced88079390a36719ad8eb7c3cabc2978a09f2a4c36fd773d40574b7d"
+      },
+      {
+        "path": "assets/sprites/v131_redraw_batch3/mimic_porter_sheet_ne.png",
+        "size": [
+          1536,
+          1536
+        ],
+        "sha256": "21743b30b615332a2e09cf6bf662814d39ccf52056fa12572b5efce0ad00edb9"
+      }
+    ]
+  },
+  "rat_union": {
+    "size_class": "SMALL",
+    "body_height": 152,
+    "files": [
+      {
+        "path": "assets/source/imagegen/v131_redraw_batch3/rat_union/bible-original.png",
+        "size": [
+          1774,
+          887
+        ],
+        "sha256": "ad994c428739b079b9a774b9f385706a8d2a8d11d165ad93a89a14f15b59fe47"
+      },
+      {
+        "path": "assets/sprites/v130r/rat_union/portrait_rat_union_base.png",
+        "size": [
+          512,
+          512
+        ],
+        "sha256": "3d3836b2b761533b2315615cd432b314040f5a9049dddc7cfb37682400e9eb7e"
+      },
+      {
+        "path": "assets/sprites/v131_redraw_batch3/rat_union_sheet.png",
+        "size": [
+          1536,
+          1536
+        ],
+        "sha256": "56534b400a79d9210d732b2692654ed223c0c7171ce9e89a5567e9344b2ea8fe"
+      },
+      {
+        "path": "assets/sprites/v131_redraw_batch3/rat_union_sheet_ne.png",
+        "size": [
+          1536,
+          1536
+        ],
+        "sha256": "01a18a2006ffe12be2f2505895e2130240f646b8399a98195a63c8283c85a8c3"
+      }
+    ]
+  },
+  "crumpled_map": {
+    "size_class": "SMALL",
+    "body_height": 152,
+    "files": [
+      {
+        "path": "assets/source/imagegen/v131_redraw_batch1/crumpled_map/bible-original.png",
+        "size": [
+          1774,
+          887
+        ],
+        "sha256": "9c659e202d18fbc3f13863c9e981769239775408a886e0b59627415fa0983cca"
+      },
+      {
+        "path": "assets/sprites/v130r/crumpled_map/portrait_crumpled_map_base.png",
+        "size": [
+          512,
+          512
+        ],
+        "sha256": "b3fd363b8e14ac3a78409d9547551e53452bfe5d4852a1513ddcddaef8ebba02"
+      },
+      {
+        "path": "assets/sprites/v131_redraw_batch1/crumpled_map_sheet.png",
+        "size": [
+          1536,
+          1536
+        ],
+        "sha256": "0739893aebafcb16667981739194576bb36c4b2f40124af19d95fa06b8e983f8"
+      },
+      {
+        "path": "assets/sprites/v131_redraw_batch1/crumpled_map_sheet_ne.png",
+        "size": [
+          1536,
+          1536
+        ],
+        "sha256": "27b1ba095120794cc21090c044a37bd981efa53eea0afa9e30dbe809b108d5d3"
+      }
+    ]
+  },
+  "river_frog": {
+    "size_class": "SMALL",
+    "body_height": 152,
+    "files": [
+      {
+        "path": "assets/source/imagegen/v131_redraw_batch1/river_frog/bible-original.png",
+        "size": [
+          1774,
+          887
+        ],
+        "sha256": "2ef01a8c0c793e51cf510346da3b672ddee55db9011774c8a3a564f65938e91b"
+      },
+      {
+        "path": "assets/sprites/v130r/river_frog/portrait_river_frog_base.png",
+        "size": [
+          512,
+          512
+        ],
+        "sha256": "93f7004d32da64b88aeb57507fd12f9d5ae0d445863e47edd0969394efb0c4c2"
+      },
+      {
+        "path": "assets/sprites/v131_redraw_batch1/river_frog_sheet.png",
+        "size": [
+          1536,
+          1536
+        ],
+        "sha256": "333d0abc12a40cba7d1202a66ef6a23016245db94e086dcf717d0c9346d0c79c"
+      },
+      {
+        "path": "assets/sprites/v131_redraw_batch1/river_frog_sheet_ne.png",
+        "size": [
+          1536,
+          1536
+        ],
+        "sha256": "cd0a823d37b36d81763b35ece04b78e16310758e5ec54c4cdcd718a17e87e65b"
+      }
+    ]
+  },
+  "glue_snail": {
+    "size_class": "SMALL",
+    "body_height": 152,
+    "files": [
+      {
+        "path": "assets/source/imagegen/v131_redraw_batch1/glue_snail/bible-original.png",
+        "size": [
+          1774,
+          887
+        ],
+        "sha256": "19f52a5248e49990a3630ec8f244a1a09d2d2f61faac5b506e4d36fe62e818c2"
+      },
+      {
+        "path": "assets/sprites/v130r/glue_snail/portrait_glue_snail_base.png",
+        "size": [
+          512,
+          512
+        ],
+        "sha256": "db6d036e25a3224dd39c2ce4315de2de1d403ec8be1f04010eb7b464d512b2a8"
+      },
+      {
+        "path": "assets/sprites/v131_redraw_batch1/glue_snail_sheet.png",
+        "size": [
+          1536,
+          1536
+        ],
+        "sha256": "d652dd51ed10cb58d89ad55e686b15e0aef3c542b7ed04ac73c2bfeb605e85ac"
+      },
+      {
+        "path": "assets/sprites/v131_redraw_batch1/glue_snail_sheet_ne.png",
+        "size": [
+          1536,
+          1536
+        ],
+        "sha256": "e6127e6423e8c7998969d9891f72a104f5517eaef1e752bf575aec1d82f7a439"
+      }
+    ]
+  },
+  "under_bed_shadow": {
+    "size_class": "SMALL",
+    "body_height": 152,
+    "files": [
+      {
+        "path": "assets/source/imagegen/v131_redraw_batch1/under_bed_shadow/bible-original.png",
+        "size": [
+          1774,
+          887
+        ],
+        "sha256": "d6c86232466783d5a548cb4f01883e8ea44779a231c287da7e81f153dcf819e2"
+      },
+      {
+        "path": "assets/sprites/v130r/under_bed_shadow/portrait_under_bed_shadow_base.png",
+        "size": [
+          512,
+          512
+        ],
+        "sha256": "d7c951ca93b17cb914a5980921e8e025404ca8a7305ec4c3c5bdb239f55bc7a3"
+      },
+      {
+        "path": "assets/sprites/v131_redraw_batch1/under_bed_shadow_sheet.png",
+        "size": [
+          1536,
+          1536
+        ],
+        "sha256": "21b8da68d6b5df49df3e60d0d770905794c9f843857f59328caf797801405f46"
+      },
+      {
+        "path": "assets/sprites/v131_redraw_batch1/under_bed_shadow_sheet_ne.png",
+        "size": [
+          1536,
+          1536
+        ],
+        "sha256": "22547eaadcb595c0c31f0cf8d456cdd6daa363e36af7f175f2ee5f0982101eae"
+      }
+    ]
+  },
+  "bridge_troll": {
+    "size_class": "LARGE",
+    "body_height": 184,
+    "files": [
+      {
+        "path": "assets/source/imagegen/v131_redraw/bridge_troll/bible-original.png",
+        "size": [
+          1672,
+          941
+        ],
+        "sha256": "97a06fc78565abd2262669e12525b8ca4a390c8160c5a6336635b183483cd5cc"
+      },
+      {
+        "path": "assets/sprites/v130r/bridge_troll/portrait_bridge_troll_base.png",
+        "size": [
+          512,
+          512
+        ],
+        "sha256": "61fd6657417718f4aa0cd34605efb05e154f5b1082884bcb22b38dd7cf17c462"
+      },
+      {
+        "path": "assets/sprites/v131_redraw_pilot2/bridge_troll_sheet.png",
+        "size": [
+          1536,
+          1536
+        ],
+        "sha256": "2b66420e80001bc69123d3c253e4760b73a6d05969429aaaa5fba355f29beb97"
+      },
+      {
+        "path": "assets/sprites/v131_redraw_pilot2/bridge_troll_sheet_ne.png",
+        "size": [
+          1536,
+          1536
+        ],
+        "sha256": "e2a9bd8d02c148d850d921c5195c3bf738e9f0a8cde3e40e9c4a2dfa749fbc0b"
+      }
+    ]
+  },
+  "candle_wisp": {
+    "size_class": "SMALL",
+    "body_height": 152,
+    "files": [
+      {
+        "path": "assets/source/imagegen/v131_redraw_batch1/candle_wisp/bible-original.png",
+        "size": [
+          1774,
+          887
+        ],
+        "sha256": "c03af379f383020fc5d61433d1c61bbc87cfcf21cf733cffa2c5326da47b3d21"
+      },
+      {
+        "path": "assets/sprites/v130r/candle_wisp/portrait_candle_wisp_base.png",
+        "size": [
+          512,
+          512
+        ],
+        "sha256": "957ccda64cb241332f97871e6ae593221b16a454bf57e971282a4e6caa61c273"
+      },
+      {
+        "path": "assets/sprites/v131_redraw_batch1/candle_wisp_sheet.png",
+        "size": [
+          1536,
+          1536
+        ],
+        "sha256": "f143057adf3b82f69bb4711ffbc905eac0006e99629d864c1e0993682d8750fe"
+      },
+      {
+        "path": "assets/sprites/v131_redraw_batch1/candle_wisp_sheet_ne.png",
+        "size": [
+          1536,
+          1536
+        ],
+        "sha256": "484a13039e21f49c8c6c44261f851d4880d66f26037b668421e59f3ca9e0f9df"
+      }
+    ]
+  },
+  "curse_doll": {
+    "size_class": "SMALL",
+    "body_height": 152,
+    "files": [
+      {
+        "path": "assets/source/imagegen/v131_redraw_batch1/curse_doll/bible-original.png",
+        "size": [
+          1774,
+          887
+        ],
+        "sha256": "d75fb4d96ef559f27495fc1eae0b870a68fdb3fc2037adefe9f35f9f8c298ebb"
+      },
+      {
+        "path": "assets/sprites/v130r/curse_doll/portrait_curse_doll_base.png",
+        "size": [
+          512,
+          512
+        ],
+        "sha256": "91a379b70df58cb693343e3cd1a126afa99a330da8b5fd467531146a77454937"
+      },
+      {
+        "path": "assets/sprites/v131_redraw_batch1/curse_doll_sheet.png",
+        "size": [
+          1536,
+          1536
+        ],
+        "sha256": "c6a9def3f5d7816c659b2e72faf6bab7c09a3bce358cee58318f693be46c83cd"
+      },
+      {
+        "path": "assets/sprites/v131_redraw_batch1/curse_doll_sheet_ne.png",
+        "size": [
+          1536,
+          1536
+        ],
+        "sha256": "dadf72b914d646bb80c440a38f63b208cc51552249e3c03616ff286321e356d7"
+      }
+    ]
+  },
+  "mole_digger": {
+    "size_class": "SMALL",
+    "body_height": 152,
+    "files": [
+      {
+        "path": "assets/source/imagegen/v131_redraw_batch1/mole_digger/bible-original.png",
+        "size": [
+          1774,
+          887
+        ],
+        "sha256": "fe69637739346f0bb4ed1ee7b1f731d86600266be2638d9302257f06fb0e5b8c"
+      },
+      {
+        "path": "assets/sprites/v130r/mole_digger/portrait_mole_digger_base.png",
+        "size": [
+          512,
+          512
+        ],
+        "sha256": "3cd5ab8d0c90068a36fbb40809737181a816dbb51ee521309bfe07f47d58f5a6"
+      },
+      {
+        "path": "assets/sprites/v131_redraw_batch1/mole_digger_sheet.png",
+        "size": [
+          1536,
+          1536
+        ],
+        "sha256": "be4dfd8d47e95f22b5b250dbd05572e934b9ad17a08435ea29b6c94b63f1fd21"
+      },
+      {
+        "path": "assets/sprites/v131_redraw_batch1/mole_digger_sheet_ne.png",
+        "size": [
+          1536,
+          1536
+        ],
+        "sha256": "a1abbef08423f77441053ecd857aba289b159840ea182d5494634b1cb833b461"
+      }
+    ]
+  },
+  "hollow_armor": {
+    "size_class": "LARGE",
+    "body_height": 184,
+    "files": [
+      {
+        "path": "assets/source/imagegen/v131_redraw_batch1/hollow_armor/bible-original.png",
+        "size": [
+          1774,
+          887
+        ],
+        "sha256": "1a8d2e53826b30c82340d597357cff3d30af131579e615833e2e3d298cd50349"
+      },
+      {
+        "path": "assets/sprites/v130r/hollow_armor/portrait_hollow_armor_base.png",
+        "size": [
+          512,
+          512
+        ],
+        "sha256": "6bf8f86eedd406f9f8a52eeeaa74b34c98f8fe36ddec3141eab75ec5b269eed3"
+      },
+      {
+        "path": "assets/sprites/v131_redraw_batch1/hollow_armor_sheet.png",
+        "size": [
+          1536,
+          1536
+        ],
+        "sha256": "1983e980c8172350b1b6cc6ab886e8e204e7ff952fda72b586cd602658204c08"
+      },
+      {
+        "path": "assets/sprites/v131_redraw_batch1/hollow_armor_sheet_ne.png",
+        "size": [
+          1536,
+          1536
+        ],
+        "sha256": "ef216dde0194c0ec8ba746b62ae43a6d99e6201c9afb97d1ad4352a0df3c8f3d"
+      }
+    ]
+  }
+}

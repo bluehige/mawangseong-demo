@@ -1,0 +1,286 @@
+{
+  "asset": "under_bed_shadow_shadow_assassin",
+  "kind": "row",
+  "direction": "NE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/NE/idle/attempt1.png",
+  "sha256": "3f9f48d98156b566f8e0e1d1f91f26d3a46cf8b2caf5bb649902f82ed5e1a1ec",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-eaccea05-66c7-4677-bf13-c28c9f63d0c8.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.6340096964887112,
+  "native_alpha": true,
+  "failures": [
+    "Human style rejection: entire rear body has white sticker aura including boots and cloak. Keep exact true NE rear camera, full hood/navy scarf/silver armor/two attached daggers. Crescent and blade tips may glow closely, but remove all luminous white perimeter outlines and gray fog around the body/feet. Do not shrink or simplify major promotion gear."
+  ],
+  "frames": [
+    {
+      "slot": "idle",
+      "frame": 0,
+      "cell": 0,
+      "height": 182,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 34.459417788043346,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.0,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "idle",
+      "frame": 1,
+      "cell": 1,
+      "height": 182,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 33.31167699160584,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.0,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "idle",
+      "frame": 2,
+      "cell": 2,
+      "height": 182,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 34.20779597429271,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.0,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "idle",
+      "frame": 3,
+      "cell": 3,
+      "height": 182,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 33.843004126556956,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.0,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": false,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "consistency": {
+    "silhouette_area": [
+      21987,
+      21796,
+      21701,
+      21727
+    ],
+    "area_spread_fraction": 0.013117611310499822,
+    "area_cv": 0.005132293501406182,
+    "mean_rgb": [
+      [
+        140.89437440583114,
+        121.64426330278245,
+        143.50958445168368
+      ],
+      [
+        138.28446398999793,
+        119.10018649349945,
+        142.01401150030594
+      ],
+      [
+        139.9121988201361,
+        120.54226729244088,
+        142.67263785975078
+      ],
+      [
+        138.12004584646294,
+        118.74020590528775,
+        141.16046683246623
+      ]
+    ],
+    "max_pairwise_mean_rgb_distance": 4.652827303069347,
+    "body_centroids": [
+      [
+        120.95447309773958,
+        144.7682721608223
+      ],
+      [
+        118.99197100385392,
+        144.0452835382639
+      ],
+      [
+        120.53430717478457,
+        145.6367909312935
+      ],
+      [
+        121.83817370092511,
+        145.58839232291618
+      ]
+    ],
+    "equipment_proxies": {
+      "silver_armor": {
+        "frames": [
+          {
+            "pixels": 8544,
+            "centroid": [
+              129.4312968164794,
+              135.98361423220973
+            ]
+          },
+          {
+            "pixels": 8524,
+            "centroid": [
+              127.15274519005162,
+              138.18160488033786
+            ]
+          },
+          {
+            "pixels": 8503,
+            "centroid": [
+              130.01340703281195,
+              137.38080677407973
+            ]
+          },
+          {
+            "pixels": 8433,
+            "centroid": [
+              129.96679710660501,
+              136.44503735325506
+            ]
+          }
+        ],
+        "presence_proxy": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "presence_fraction": 1.0,
+        "min_to_median_area_ratio": 0.9905444294356023,
+        "max_centroid_shift_px": 3.3067438614407836
+      }
+    },
+    "glow_bright_color_pixels": [
+      1626,
+      1649,
+      1642,
+      1661
+    ],
+    "limits": {
+      "area_spread": 0.18,
+      "mean_rgb_delta": 22,
+      "equipment_centroid_px": 10
+    },
+    "limitations": "Equipment is COLOR+REGION proxy, not semantic detection. Presence/occlusion and skill brighter-glow require human contact-sheet confirmation. Death silhouette/position changes are intentional and reported, not forced equal.",
+    "failures": [],
+    "pass_all": true
+  },
+  "transforms": [
+    {
+      "source_bbox": [
+        109,
+        299,
+        450,
+        625
+      ],
+      "scale": 0.6319444444444444,
+      "destination": [
+        20,
+        33
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        659,
+        302,
+        995,
+        626
+      ],
+      "scale": 0.6319444444444444,
+      "destination": [
+        22,
+        35
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1195,
+        299,
+        1543,
+        628
+      ],
+      "scale": 0.6319444444444444,
+      "destination": [
+        18,
+        33
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1737,
+        304,
+        2079,
+        628
+      ],
+      "scale": 0.6319444444444444,
+      "destination": [
+        20,
+        36
+      ],
+      "body_foot232": true
+    }
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 237391,
+    "after_resize": 3013
+  },
+  "visible_islands": 14,
+  "island_owner_conflicts": 0,
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "particle_ownership": "whole connected visible islands: contained body seed owns entire fringe; seedless particles require unique nearest-body owner; touching bodies rejected; max distance30% source bay; bbox within own bay plus15% angled-equipment allowance",
+  "pass_all": false,
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/assembled/rows/NE/idle/attempt1.png",
+  "human_review_rejection": "Human style rejection: entire rear body has white sticker aura including boots and cloak. Keep exact true NE rear camera, full hood/navy scarf/silver armor/two attached daggers. Crescent and blade tips may glow closely, but remove all luminous white perimeter outlines and gray fog around the body/feet. Do not shrink or simplify major promotion gear."
+}

@@ -1,0 +1,245 @@
+{
+  "task": "0183f",
+  "start_sha": "893d847c76ac45c96e5486912a1427146961fb70",
+  "started_utc": "2026-11-11T03:51:46+00:00",
+  "target_version": "1.4.0",
+  "units": {
+    "stone_sentinel_wall_colossus": {
+      "species": "stone_sentinel",
+      "title": "성벽 거인 돌콩",
+      "size": "LARGE",
+      "height": 212,
+      "scale": 1.18,
+      "palette": [
+        "747D79",
+        "5D7F61",
+        "CFA65C",
+        "B9C0B5",
+        "4C5C58",
+        "8D8070",
+        "303D3F"
+      ],
+      "identity": "A towering charcoal BASALT CASTLE-TOWER GOLEM with crenellated crown, huge battlement shoulder armor, squared castle-tower torso, bright AMBER crystal chest core and trailing deep green vines. Small original gargoyle horns and warm amber eyes remain. Tall architectural vertical silhouette, heroic rooted stance, silver-gray stone and amber glow. COLOR DIRECTION: Charcoal/silver stone, deep moss green vines, one local amber core; no gold armor.",
+      "inventory": [
+        "one crenellated crown,2 battlement shoulders,one square tower torso,one amber core,one large battlement lantern staff,2 broad vine strands"
+      ],
+      "simplify": "one crenellated crown,2 battlement shoulders,one square tower torso,one amber core,one large battlement lantern staff,2 broad vine strands",
+      "attack": "short battlement-staff shove below crown, same hand and full tower shoulders",
+      "skill": "existing chest core and one rear keystone glow amber-white",
+      "primary": "먹빛 돌",
+      "accent": "이끼 초록·호박 핵",
+      "feature": "castle_stone",
+      "feature_index": 0,
+      "group_bays": true
+    },
+    "stone_sentinel_rolling_boulder": {
+      "species": "stone_sentinel",
+      "title": "구름바위 돌콩",
+      "size": "LARGE",
+      "height": 212,
+      "scale": 1.18,
+      "palette": [
+        "777F91",
+        "D58258",
+        "474F60",
+        "B1B4C0",
+        "8C8278",
+        "C8BBA8",
+        "303B4D"
+      ],
+      "identity": "A broad ROUND BOULDER-armored charcoal gargoyle, huge curved rock plates form a nearly spherical body, enormous stone gauntlets, low rounded rock helmet with tiny horns, circular back rock plates. Controlled orange molten cracks glow between plates, not actual destructive fire. Low wide forward rolling-ready SE pose, friendly amber eyes. No castle towers. COLOR DIRECTION: Cool blue-gray round stone plates, local copper-orange crack light; no gold, no moss castle.",
+      "inventory": [
+        "one nearly spherical rock shell,2 massive gauntlets,one large round stone mace,2 tiny horns,3 thick crack channels"
+      ],
+      "simplify": "one nearly spherical rock shell,2 massive gauntlets,one large round stone mace,2 tiny horns,3 thick crack channels",
+      "attack": "short low round-stone-mace strike, spherical armor stays broad",
+      "skill": "three existing crack channels and rear round-shell seams blaze orange-white",
+      "primary": "푸른 먹빛 돌",
+      "accent": "구리 주황 균열·냉회색",
+      "feature": "round_stone",
+      "feature_index": 0,
+      "group_bays": true
+    },
+    "war_drummer_marching_maestro": {
+      "species": "war_drummer",
+      "title": "행진 악단장 두둠",
+      "size": "SMALL",
+      "height": 182,
+      "scale": 1.23,
+      "palette": [
+        "D8CDB7",
+        "4D637C",
+        "A65C5B",
+        "B39B68",
+        "84949B",
+        "706454",
+        "343E49"
+      ],
+      "identity": "A cheerful skeleton-goblin MARCHING BANDMASTER wearing a towering feathered red shako over red headwrap, crisp red-and-ivory uniform with gold tassels, several sizable brass drums in a ONE-MAN-BAND rack on the back, large baton drumsticks, compact glowing golden music notes. Proud marching SE stance, tall vertical silhouette, friendly original skull face. COLOR DIRECTION: NAVY/IVORY uniform and shako, original red headwrap only small; brass restricted to drums/trim. No broad red cape or coat.",
+      "inventory": [
+        "one tall shako plume,2 back drums and1 front snare,2 short baton sticks,2 close music notes"
+      ],
+      "simplify": "one tall shako plume,2 back drums and1 front snare,2 short baton sticks,2 close music notes",
+      "attack": "two short baton taps onto front snare, strongest strike at frame3",
+      "skill": "drum rims and two close music notes glow ivory-gold",
+      "primary": "상아 해골·붉은 두건",
+      "accent": "남색 제복·상아·황동",
+      "feature": "navy_uniform",
+      "feature_index": 1,
+      "group_bays": true
+    },
+    "war_drummer_thunder_drum": {
+      "species": "war_drummer",
+      "title": "천둥 북 두둠",
+      "size": "SMALL",
+      "height": 182,
+      "scale": 1.23,
+      "palette": [
+        "D5C8AD",
+        "7C8F9F",
+        "B39B6B",
+        "76A9C3",
+        "627183",
+        "8D6660",
+        "344451"
+      ],
+      "identity": "A warm cute skull-faced goblin THUNDER DRUMMER wearing a rounded horned iron helmet and red scarf, reinforced iron ceremonial vest, a HUGE thunder-rune barrel war drum carried ACROSS the body, oversized lightning-shaped mallets, a controlled blue lightning arc behind the drum. Broad low horizontal silhouette, stable powerful SE drumming pose. Gold drum body remains, blue and iron accents. COLOR DIRECTION: Cool iron vest/helmet, muted bronze drum and localized sky-blue lightning; red scarf small only.",
+      "inventory": [
+        "one broad barrel drum,one horned iron helmet,2 short mallets,3 rune marks,one close arc"
+      ],
+      "simplify": "one broad barrel drum,one horned iron helmet,2 short mallets,3 rune marks,one close arc",
+      "attack": "two short heavy mallet strikes onto the huge drum at frame3",
+      "skill": "three drum runes and existing close arc intensify blue-white",
+      "primary": "상아 해골·탁한 청동 북",
+      "accent": "철색·하늘색 번개",
+      "feature": "iron_vest",
+      "feature_index": 1,
+      "group_bays": true
+    },
+    "moon_tracker_full_moon_sniper": {
+      "species": "moon_tracker",
+      "title": "보름달 저격수 루미",
+      "size": "SMALL",
+      "height": 182,
+      "scale": 1.23,
+      "palette": [
+        "635477",
+        "ACB9C4",
+        "526A86",
+        "C7D7DD",
+        "9987AC",
+        "7B7D91",
+        "333D50"
+      ],
+      "identity": "A dark violet wolf-cat FULL MOON SNIPER with huge expressive ears, silver crescent circlet, layered SILVER PLATE armor and long navy cloak, enormous upright CRESCENT GREATBOW, a pale full-moon halo behind shoulders and crystalline arrow quiver. Tall archer silhouette, poised expert SE aiming-ready stance. Silver and cool white glow, cute serene face. COLOR DIRECTION: Silver plate and navy cloak, cool white moon halo, no dominant gold or red cloth.",
+      "inventory": [
+        "one large upright crescent bow,one moon disc,one circlet,3 broad armor plates,quiver3 arrows"
+      ],
+      "simplify": "one large upright crescent bow,one moon disc,one circlet,3 broad armor plates,quiver3 arrows",
+      "attack": "short restrained bow draw at frames1/2, release at frame3 then recover; bow never disappears",
+      "skill": "bow crescent inset, arrow tip and compact moon disc brighten pale moon-white",
+      "primary": "짙은 보라 털",
+      "accent": "은색·남색·달빛 흰색",
+      "feature": "silver_plate",
+      "feature_index": 1,
+      "group_bays": true
+    },
+    "moon_tracker_constellation_guide": {
+      "species": "moon_tracker",
+      "title": "별무리 인도자 루미",
+      "size": "SMALL",
+      "height": 182,
+      "scale": 1.23,
+      "palette": [
+        "6B557D",
+        "4B8F90",
+        "A99CC1",
+        "C4B67F",
+        "D2C7BC",
+        "5D6E86",
+        "333C50"
+      ],
+      "identity": "A violet wolf-cat CONSTELLATION GUIDE in a star-jewel crown, flowing deep violet priest robe, a broad spread cloak with luminous constellation embroidery, large star LANTERN STAFF, three simple small golden-teal star spirits close above the shoulders. Wide graceful cloak silhouette, kind knowledgeable SE guide stance. Gold and teal star glow; NO bow. COLOR DIRECTION: TEAL priest robe/cloak lining, lavender/teal stars, gold only tiny crown/staff edging; no red cloth or gold cloak.",
+      "inventory": [
+        "one star crown,one broad constellation cloak,one star lantern staff,3 close star spirits,one simple robe"
+      ],
+      "simplify": "one star crown,one broad constellation cloak,one star lantern staff,3 close star spirits,one simple robe",
+      "attack": "short close-body star-lantern staff thrust below crown",
+      "skill": "staff star and three close spirits flare teal-lavender-white",
+      "primary": "보라 털",
+      "accent": "청록 로브·라일락 별빛",
+      "feature": "teal_robe",
+      "feature_index": 1,
+      "group_bays": true
+    },
+    "mimic_porter_golden_vault": {
+      "species": "mimic_porter",
+      "title": "황금 금고 미미",
+      "size": "SMALL",
+      "height": 182,
+      "scale": 1.23,
+      "palette": [
+        "AF945D",
+        "4F9691",
+        "77664D",
+        "C8B87B",
+        "D1C8AD",
+        "737E80",
+        "343F45"
+      ],
+      "identity": "A huge GOLD-AND-JEWEL TREASURE VAULT MIMIC, squat wide reinforced golden chest body, heavy safe-door panels and dial-shaped eye ornaments, ornate crown-like gold hinges, stout metal claw feet, a compact pile of softly glowing gold coins and teal jewels rising from the open toothy lid. Friendly cheeky face, original red tongue. Broad stable cube silhouette, no human body. COLOR DIRECTION: One intentionally GOLDEN vault; muted brass-gold plates, strong teal jewels and dark iron base; red tongue only, no red cape.",
+      "inventory": [
+        "one broad safe chest,one coin pile,2 dial eyes,one large key-lantern staff,3 teal gems,2 stout claw feet"
+      ],
+      "simplify": "one broad safe chest,one coin pile,2 dial eyes,one large key-lantern staff,3 teal gems,2 stout claw feet",
+      "attack": "short friendly lid bite at frame3, keep crown hinges and coin pile attached",
+      "skill": "three teal gems and existing coin seal brighten teal-gold-white",
+      "primary": "황금갈색 금고",
+      "accent": "청록 보석·짙은 철색",
+      "feature": "teal_gems",
+      "feature_index": 1,
+      "group_bays": true
+    },
+    "mimic_porter_surprise_box": {
+      "species": "mimic_porter",
+      "title": "깜짝 상자 미미",
+      "size": "SMALL",
+      "height": 182,
+      "scale": 1.23,
+      "palette": [
+        "AC956F",
+        "79608F",
+        "B19CC0",
+        "C49CAF",
+        "D2C6AC",
+        "737D8C",
+        "3C4050"
+      ],
+      "identity": "A dramatic cheerful JACK-IN-THE-BOX MIMIC, golden-brown box base with big friendly teeth and red tongue, a LARGE spring neck rising into a hinged star-shaped chest lid, huge purple ribbon bow and striped purple panels, chunky curved metal feet, compact glowing pink-gold star confetti ABOVE the feet. Tall bouncing vertical silhouette, playful NOT scary, no victim, no gore. COLOR DIRECTION: PURPLE ribbon and violet box panels dominate secondary material, muted brass only edge; pink-lavender star light, red tongue small.",
+      "inventory": [
+        "one star-shaped lid,one thick spring neck,one huge ribbon,one large star wand,2 curved feet,2 close confetti stars"
+      ],
+      "simplify": "one star-shaped lid,one thick spring neck,one huge ribbon,one large star wand,2 curved feet,2 close confetti stars",
+      "attack": "short playful toothy lid snap at frame3; star lid and spring remain intact",
+      "skill": "existing star lid seal and two close stars brighten pink-lavender-white",
+      "primary": "황금갈색 상자",
+      "accent": "보라·라일락·분홍 별빛",
+      "feature": "violet_panel",
+      "feature_index": 1,
+      "group_bays": true
+    }
+  },
+  "generation_limit": 230,
+  "row_retries": 3,
+  "completed_species": [
+    "stone_sentinel",
+    "war_drummer",
+    "moon_tracker",
+    "mimic_porter"
+  ],
+  "runtime_connection": false,
+  "instruction_start_utc": "2026-11-11T03:51:46+00:00",
+  "status": "success",
+  "finished_utc": "2026-11-11T05:54:09.621304+00:00",
+  "generation_count": 149
+}

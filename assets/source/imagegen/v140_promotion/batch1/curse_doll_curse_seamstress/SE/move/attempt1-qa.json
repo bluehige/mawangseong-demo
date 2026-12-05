@@ -1,0 +1,23 @@
+{
+  "asset": "curse_doll_curse_seamstress",
+  "kind": "row",
+  "direction": "SE",
+  "slot": "move",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_curse_seamstress/SE/move/attempt1.png",
+  "sha256": "160f58df2f7b74dee83cadce1dd76dbb7ec0216ba76b0a5daddfe7c57b79805a",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-0df10479-254c-482f-b064-2818fbb6eabe.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 253,
+  "transparent_fraction": 0.003659712259495538,
+  "native_alpha": true,
+  "failures": [
+    "Missing full-body group in source bay"
+  ],
+  "pass_all": false
+}

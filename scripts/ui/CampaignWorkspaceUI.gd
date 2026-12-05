@@ -26,7 +26,8 @@ func frame(title: String, subtitle: String) -> void:
 	detail = panel(Rect2(620,184,1260,748),"CampaignChoiceDetail")
 	notice = copy(screen,"",Rect2(414,966,1040,86),22,MUTED,"CampaignActionNotice")
 	action = button(screen,"확정",Rect2(1480,976,400,64),confirm,"CampaignConfirmButton","primary")
-	button(screen,"선택 지우기 · ESC",Rect2(40,976,344,64),cancel,"CampaignCancelButton")
+	var cancel_text: String = root.continuity.localized("선택 지우기","Clear selection","清除选择") if UISettings.is_mobile_input() else root.continuity.localized("선택 지우기 · ESC","Clear selection · ESC","清除选择 · ESC")
+	button(screen,cancel_text,Rect2(40,976,344,64),cancel,"CampaignCancelButton")
 
 func contract_frame(title: String, subtitle: String) -> void:
 	expected_screen = root.current_screen
@@ -181,7 +182,14 @@ func cycle_detail() -> void:
 func build_archive() -> void:
 	kind = "archive"
 	entries = root._ending_archive_snapshot()
-	ids = root._ending_catalog_ids().filter(func(id): return entries.has(id))
+	ids = root._ending_catalog_ids()
+	var discovered_count := 0
+	var first_discovered := ""
+	for ending_id_val in ids:
+		var eid: String = str(ending_id_val)
+		if entries.has(eid):
+			discovered_count += 1
+			if first_discovered == "": first_discovered = eid
 	expected_screen = root.current_screen
 	root.management_scene.monster_ui._background()
 	root.ui_layer.get_node("MonsterCastleBackground").name = "RecordsCastleBackground"
@@ -200,34 +208,53 @@ func build_archive() -> void:
 	list = scrolling(nav,Rect2(16,16,524,672),"CampaignChoiceScroll")
 	detail = kit_panel(Rect2(620,220,1260,704),"CampaignChoiceDetail")
 	root.management_scene.monster_ui._glass(detail,0.78)
-	notice = kit_copy(screen,root.continuity.localized("발견한 결말만 표시합니다.","Only discovered endings are shown.","仅显示已发现的结局。"),Rect2(40,950,1200,72),24,MUTED,"CampaignActionNotice")
+	notice = kit_copy(screen,root.continuity.localized("발견한 엔딩 %d / %d · 미발견 결말을 고르면 해금 경로 힌트를 볼 수 있습니다.","Discovered %d / %d endings · Select a locked ending to view its route hint.","已发现结局 %d / %d · 选择未发现结局可查看解锁路线提示。") % [discovered_count,ids.size()],Rect2(40,950,1200,72),24,MUTED,"CampaignActionNotice")
 	action = kit_button(screen,root.continuity.localized("돌아가기","Back","返回"),Rect2(1480,976,400,64),Callable(root,"_return_from_records"),"CampaignConfirmButton","primary")
 	for value in ids:
 		var id := str(value)
 		var data := DataRegistry.ending_rule(id)
-		entry(id,str(data.get("display_name",id)),str(data.get("catalog_code","?"))+root.continuity.localized(" · 발견"," · Discovered"," · 已发现"))
+		var code: String = str(data.get("catalog_code","?"))
+		if entries.has(id):
+			entry(id,LanguageSettings.ui_text(str(data.get("display_name",id))),code+root.continuity.localized(" · 발견"," · Discovered"," · 已发现"))
+		else:
+			entry(id,"???",code+root.continuity.localized(" · 미발견"," · Locked"," · 未发现"))
 	if ids.is_empty():
 		paragraph(detail_content(),root.continuity.localized("아직 발견한 엔딩이 없습니다.","No endings discovered yet.","尚未发现结局。"),1160,28,MUTED)
-	else: restore_selection()
+	else:
+		if not ids.has(selected_id): selected_id = first_discovered if first_discovered != "" else str(ids[0])
+		restore_selection()
+
+func _ending_route_hint(code: String) -> String:
+	var num: int = int(code.substr(1)) if code.begins_with("E") and code.substr(1).is_valid_int() else -1
+	if num >= 0 and num <= 4:
+		return root.continuity.localized("해금 경로: 1회차 기본 캠페인 DAY 30 승리 (성향·유대·악명·레온 호감도 및 DAY 29 최후 선언에 따라 결정)","Unlock Route: Clear Cycle 1 Main Campaign DAY 30 (determined by style tendencies, bonds, infamy, Leon relation & DAY 29 choice).","解锁路线：第1周目主线战役第30天胜利（取决于倾向、羁绊、恶名、里昂好感与第29天宣言）。")
+	if num >= 5 and num <= 11:
+		return root.continuity.localized("해금 경로: 2회차 이상 전선 연대기 (계약 동료·교리·칙령·도전 인장·에블린/레온 대응 또는 도감 11종 수집 후 승리)","Unlock Route: Cycle 2+ Front Chronicle (clear via Contract Allies, Doctrine/Decree, Challenge Seal, Evelyn/Leon counters, or 11 endings collected).","解锁路线：第2周目起前线编年史（通过契约魔物、教义/敕令、挑战印章、伊芙琳/里昂应对或收集11个结局通关）。")
+	if num >= 12 and num <= 16:
+		return root.continuity.localized("해금 경로: 2회차 이상 전선 연대기 (성광 정화·길드 회수 전선 완주, 성의 심장 발동, 합동기 활용, 3전선 모두 클리어)","Unlock Route: Cycle 2+ Front Chronicle (Holy Purification / Guild Repossession fronts, Castle Heart activations, Duo Links, or all 3 fronts cleared).","解锁路线：第2周目起前线编年史（通关圣光净化/公会回收前线、发动城之心、使用联合技或通关全部3条前线）。")
+	if num >= 17 and num <= 22:
+		return root.continuity.localized("해금 경로: 3회차 이상 마왕 의회 시즌 (전선 연대기 1회 승리 시 해금 · 의회 표·확장 구역·왕관 진화·전초기지·경쟁 마왕 루트)","Unlock Route: Cycle 3+ Demon Council Season (unlocks after clearing any Front Chronicle; Council votes, Expansion Wing, Crown Evolution, Outpost, or Rival Lords).","解锁路线：第3周目起魔王议会赛季（任意前线通关后解锁；通过议会票数、扩建区域、王冠进化、前哨或竞争魔王路线解锁）。")
+	return root.continuity.localized("새 결말을 발견하면 이곳에서 그림과 기록을 다시 볼 수 있습니다.","Discover this ending during a campaign to unlock its illustration and log.","在战役中发现此结局后即可在此查看插画与记录。")
 
 func archive_detail() -> void:
 	var content := detail_content()
 	var data := DataRegistry.ending_rule(selected_id)
+	var code: String = str(data.get("catalog_code","?"))
 	if not entries.has(selected_id):
-		paragraph(content,str(data.get("catalog_code","?")),1160,64,GOLD)
-		paragraph(content,"아직 발견하지 못한 결말",1160,32)
-		paragraph(content,"새 결말을 발견하면 이곳에서 그림과 기록을 다시 볼 수 있습니다.",1160,24,MUTED)
+		paragraph(content,code,1160,64,GOLD)
+		paragraph(content,root.continuity.localized("아직 발견하지 못한 결말","Undiscovered ending","尚未发现的结局"),1160,32)
+		paragraph(content,_ending_route_hint(code),1160,24,MUTED)
 		return
-	paragraph(content,"%s · %s" % [data.get("catalog_code",""),data.get("display_name",selected_id)],1160,34,GOLD,"EndingDetailTitle")
+	paragraph(content,"%s · %s" % [code,LanguageSettings.ui_text(str(data.get("display_name",selected_id)))],1160,34,GOLD,"EndingDetailTitle")
 	var art: TextureRect = hud.texture(content,str(data.get("illustration",data.get("thumbnail",""))),Rect2(0,0,1160,432))
 	art.name = "EndingDetailArt"
 	art.custom_minimum_size = Vector2(1160,432)
 	var record: Dictionary = entries[selected_id]
-	paragraph(content,"발견 %d회 · 최초 %d회차 · 최근 %d회차" % [record.get("seen_count",1),record.get("first_seen_cycle",1),record.get("last_seen_cycle",1)],1160,22,MUTED)
+	paragraph(content,root.continuity.localized("발견 %d회 · 최초 %d회차 · 최근 %d회차","Seen %d× · First Cycle %d · Latest Cycle %d","已发现 %d次 · 首次第%d周目 · 最近第%d周目") % [record.get("seen_count",1),record.get("first_seen_cycle",1),record.get("last_seen_cycle",1)],1160,22,MUTED)
 	if str(data.get("sign_text","")) != "":
-		paragraph(content,str(data.sign_text),1160,28)
+		paragraph(content,LanguageSettings.ui_text(str(data.sign_text)),1160,28)
 	for value in data.get("lines",[]):
-		paragraph(content,str(value),1160,24)
+		paragraph(content,LanguageSettings.ui_text(str(value)),1160,24)
 
 func build_contract(selection_open: bool) -> void:
 	kind = "contract"

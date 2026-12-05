@@ -5,19 +5,21 @@ func build_settings() -> void:
 	root.ui_layer.get_node("MonsterCastleBackground").name = "SettingsCastleBackground"
 	var shell := kit_panel(Rect2(144,44,1632,1000),"SettingsWorkspace")
 	_glass(shell,0.82)
-	var heading := kit_copy(shell,LanguageSettings.text("settings.title"),Rect2(460,14,900,100),42,GOLD,"SettingsHeading")
+	var heading := kit_copy(shell,LanguageSettings.text("settings.title"),Rect2(700,14,660,100),42,GOLD,"SettingsHeading")
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	kit_copy(shell,"v"+str(ProjectSettings.get_setting("application/config/version","")),Rect2(1400,18,200,44),24,MUTED,"SettingsInstalledVersionLabel")
 	var difficulty_id: String = GameState.difficulty
 	if root.settings_return_screen == "title":
 		difficulty_id = str(root.settings_profile_envelope.get("active_run", {}).get("legacy_payload", root.settings_profile_envelope.get("payload", {})).get("game_state", {}).get("difficulty", "normal"))
-	var difficulty_label := kit_copy(shell,GameState.Difficulty.current(difficulty_id,LanguageSettings.locale),Rect2(44,28,400,48),24,MUTED,"SettingsDifficultyLabel")
+	var difficulty_label := kit_copy(shell,GameState.Difficulty.current(difficulty_id,LanguageSettings.locale),Rect2(44,14,400,64),24,MUTED,"SettingsDifficultyLabel")
 	difficulty_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	if root.settings_return_screen in ["management","result","monster"]:
+		preload("res://scripts/ui/DifficultyFeaturesUI.gd").lower_buttons(root,shell,Vector2(44,84))
 	var navigation := Control.new()
-	navigation.position = Vector2(28,138); navigation.size = Vector2(1576,120)
+	navigation.position = Vector2(28,158); navigation.size = Vector2(1576,160)
 	shell.add_child(navigation)
 	root._build_settings_navigation(navigation)
-	var pane := kit_panel(Rect2(172,320,930,570),"SettingsFieldsPanel")
+	var pane := kit_panel(Rect2(172,376,930,514),"SettingsFieldsPanel")
 	_glass(pane,0.74)
 	var scroll := ScrollContainer.new()
 	scroll.name = "SettingsFieldsScroll"
@@ -27,7 +29,7 @@ func build_settings() -> void:
 	pane.add_child(scroll)
 	var content := Control.new()
 	content.name = "SettingsFields"
-	content.custom_minimum_size = Vector2(930,1142 if root.settings_category=="combat" else (820 if root.settings_category in ["general","accessibility"] else 710))
+	content.custom_minimum_size = Vector2(930,1142 if root.settings_category=="combat" else (840 if root.settings_category in ["general","accessibility","display"] else 710))
 	scroll.add_child(content)
 	match root.settings_category:
 		"audio": root._build_settings_audio_category(content)
@@ -38,7 +40,7 @@ func build_settings() -> void:
 	_style_fields(content)
 	_fit_field_cards(content)
 	_fit_field_cards.call_deferred(content)
-	var preview := kit_panel(Rect2(1126,320,622,570),"SettingsPreviewPanel")
+	var preview := kit_panel(Rect2(1126,376,622,514),"SettingsPreviewPanel")
 	_glass(preview,0.72)
 	root._build_settings_preview(preview)
 	kit_button(shell,LanguageSettings.text("settings.action.reset_category"),Rect2(28,860,310,64),Callable(root,"_reset_settings_category"),"ResetSettingsCategoryButton","utility","reset")

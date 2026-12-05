@@ -1,0 +1,443 @@
+{
+  "bundle_size": 3,
+  "text": {
+    "change": {
+      "ko": "%s · 유대 +%d (%d → %d)",
+      "en": "%s · Bond +%d (%d → %d)",
+      "ja": "%s · 絆 +%d (%d → %d)",
+      "zh_CN": "%s · 羁绊 +%d (%d → %d)"
+    },
+    "rank": {
+      "ko": "호칭 상승 · %s → %s",
+      "en": "Bond title · %s → %s",
+      "ja": "絆の呼び名 · %s → %s",
+      "zh_CN": "称号提升 · %s → %s"
+    },
+    "memory": {
+      "ko": "새 추억 열림 → 바로 보기",
+      "en": "New memory → Read now",
+      "ja": "新しい思い出 → 今すぐ読む",
+      "zh_CN": "解锁新回忆 → 立即查看"
+    },
+    "more": {
+      "ko": "외 %d마리 유대 보기",
+      "en": "Show %d more companions",
+      "ja": "ほか%d体の絆を見る",
+      "zh_CN": "查看其余%d名同伴羁绊"
+    },
+    "less": {
+      "ko": "유대 카드 접기",
+      "en": "Collapse bond cards",
+      "ja": "絆カードを閉じる",
+      "zh_CN": "收起羁绊卡片"
+    },
+    "ranks": {
+      "ko": [
+        "낯섦",
+        "신뢰",
+        "동료",
+        "식구",
+        "운명 공동체"
+      ],
+      "en": [
+        "Strangers",
+        "Trust",
+        "Companions",
+        "Family",
+        "Shared destiny"
+      ],
+      "ja": [
+        "見知らぬ仲",
+        "信頼",
+        "仲間",
+        "家族",
+        "運命共同体"
+      ],
+      "zh_CN": [
+        "陌生",
+        "信赖",
+        "同伴",
+        "家人",
+        "命运共同体"
+      ]
+    },
+    "nickname": {
+      "ko": "별명 (6자 이내, 비우면 기본 이름)",
+      "en": "Nickname (max 6 chars; blank resets)",
+      "ja": "愛称（6文字・空欄で元の名前）",
+      "zh_CN": "昵称（最多6字，留空恢复默认）"
+    },
+    "save_name": {
+      "ko": "이름 저장",
+      "en": "Save name",
+      "ja": "名前を保存",
+      "zh_CN": "保存名字"
+    },
+    "records": {
+      "ko": "개인 전적",
+      "en": "Personal records",
+      "ja": "個人記録",
+      "zh_CN": "个人战绩"
+    },
+    "no_records": {
+      "ko": "아직 기록이 없어요. 지금부터 함께 쌓아 봐요.",
+      "en": "No records yet. Our story starts now.",
+      "ja": "記録なし。ここから一緒に。",
+      "zh_CN": "暂无记录，从现在开始一起累积吧。"
+    },
+    "days_together": {
+      "ko": "함께한 날 (전투 결산 기준)",
+      "en": "Days together (battle results)",
+      "ja": "共に過ごした日（戦闘決算）",
+      "zh_CN": "相伴天数（按战斗结算）"
+    },
+    "kills": {
+      "ko": "누적 처치",
+      "en": "Total defeats",
+      "ja": "累計撃破",
+      "zh_CN": "累计击退"
+    },
+    "blocked_damage": {
+      "ko": "막아낸 피해",
+      "en": "Damage blocked",
+      "ja": "防いだダメージ",
+      "zh_CN": "抵挡伤害"
+    },
+    "healing": {
+      "ko": "누적 회복",
+      "en": "Total healing",
+      "ja": "累計回復",
+      "zh_CN": "累计治疗"
+    },
+    "mvp_count": {
+      "ko": "MVP 횟수",
+      "en": "MVP count",
+      "ja": "MVP回数",
+      "zh_CN": "MVP次数"
+    },
+    "joined_day": {
+      "ko": "합류 DAY",
+      "en": "Joined DAY",
+      "ja": "加入DAY",
+      "zh_CN": "加入 DAY"
+    },
+    "promotion_day": {
+      "ko": "승급 DAY",
+      "en": "Promoted DAY",
+      "ja": "昇格DAY",
+      "zh_CN": "晋升 DAY"
+    },
+    "best_damage": {
+      "ko": "최고 피해 %d · DAY %d",
+      "en": "Best damage %d · DAY %d",
+      "ja": "最高ダメージ %d · DAY %d",
+      "zh_CN": "最高伤害 %d · DAY %d"
+    },
+    "best_kills": {
+      "ko": "최다 처치 %d · DAY %d",
+      "en": "Most defeats %d · DAY %d",
+      "ja": "最多撃破 %d · DAY %d",
+      "zh_CN": "最多击退 %d · DAY %d"
+    },
+    "best_healing": {
+      "ko": "최고 회복 %d · DAY %d",
+      "en": "Best healing %d · DAY %d",
+      "ja": "最高回復 %d · DAY %d",
+      "zh_CN": "最高治疗 %d · DAY %d"
+    },
+    "best_blocked": {
+      "ko": "최고 보호 %d · DAY %d",
+      "en": "Most damage blocked %d · DAY %d",
+      "ja": "最高防御 %d · DAY %d",
+      "zh_CN": "最高抵挡 %d · DAY %d"
+    },
+    "personality": {
+      "ko": "성격 · %s",
+      "en": "Personality · %s",
+      "ja": "性格 · %s",
+      "zh_CN": "性格 · %s"
+    },
+    "care": {
+      "ko": "돌보기",
+      "en": "Care",
+      "ja": "お世話",
+      "zh_CN": "照料"
+    },
+    "care_limit": {
+      "ko": "오늘 돌보기 %d/%d · 전체 동료 합계",
+      "en": "Care today %d/%d · All companions",
+      "ja": "今日のお世話 %d/%d · 全員共通",
+      "zh_CN": "今日照料 %d/%d · 全体同伴合计"
+    },
+    "care_hint": {
+      "ko": "작은 시간이 쌓여 유대가 됩니다. 쓰다듬기·대화 +2, 간식(식량 1) +4 및 다음 전투 체력·공격 +8%.",
+      "en": "Small moments build bond. Pet/Talk +2, Snack (1 food) +4 & +8% HP/ATK next battle.",
+      "ja": "小さな時間が絆に。なでる・話す +2、おやつ(食料1) +4＆次の戦闘HP・攻撃+8%。",
+      "zh_CN": "点滴相处化作羁绊。抚摸/交谈 +2，点心(口粮1) +4并获下场战斗生命与攻击+8%。"
+    },
+    "care_snack_buff": {
+      "ko": "특식 효과 · 다음 방어전 최대 체력·공격 +8%",
+      "en": "Snack boost · Next battle Max HP & ATK +8%",
+      "ja": "特製おやつ · 次の防衛戦で最大HP・攻撃+8%",
+      "zh_CN": "特制点心 · 下场防御战最大生命与攻击+8%"
+    },
+    "pet": {
+      "ko": "쓰다듬기",
+      "en": "Pet",
+      "ja": "なでる",
+      "zh_CN": "抚摸"
+    },
+    "snack": {
+      "ko": "간식 · 식량 1",
+      "en": "Snack · 1 food",
+      "ja": "おやつ · 食料1",
+      "zh_CN": "点心 · 口粮1"
+    },
+    "talk": {
+      "ko": "대화",
+      "en": "Talk",
+      "ja": "話す",
+      "zh_CN": "交谈"
+    },
+    "bond_barrier_absorbed": {
+      "ko": "유대 방패",
+      "en": "Bond shield",
+      "ja": "絆の盾",
+      "zh_CN": "羁绊护盾"
+    },
+    "bond_first_guard": {
+      "ko": "첫 일격 경감",
+      "en": "First-hit guard",
+      "ja": "初撃軽減",
+      "zh_CN": "首击减伤"
+    },
+    "bond_endure": {
+      "ko": "식구의 버팀",
+      "en": "Family grit",
+      "ja": "家族の踏ん張り",
+      "zh_CN": "家人的坚守"
+    },
+    "bond_rally_healing": {
+      "ko": "함께 회복",
+      "en": "Rally heal",
+      "ja": "共に回復",
+      "zh_CN": "同心恢复"
+    },
+    "endure_line": {
+      "ko": "식구를 두고 쓰러질 순 없지.",
+      "en": "Can't fall with family behind me.",
+      "ja": "家族を残して倒れられない。",
+      "zh_CN": "怎能丢下家人倒在这里。"
+    },
+    "effects_hint": {
+      "ko": "유대 효과 · 신뢰: 보호막 8% / 동료: 첫 피격 -25% / 식구: HP 35% 이하 치명타 1회 버팀 / 운명 공동체: 위기 회복 12%",
+      "en": "Bond · Trust: 8% shield / Companions: 1st hit -25% / Family: survive 1 fatal hit <=35% HP / Destiny: 12% heal",
+      "ja": "絆効果 · 信頼: 開始時8%の盾 / 仲間: 初撃25%軽減 / 家族: HP35%以下で致命傷を1回耐える / 運命共同体: 危機に12%回復を1回",
+      "zh_CN": "羁绊效果 · 信赖:8%护盾 / 同伴:首击-25% / 家人:HP35%以下免死1次 / 命运共同体:危急恢复12%"
+    },
+    "care_progress": {
+      "ko": "돌보기 유대 누적 %.2f / 1",
+      "en": "Care bond progress %.2f / 1",
+      "ja": "お世話の絆の蓄積 %.2f / 1",
+      "zh_CN": "照料羁绊累计 %.2f / 1"
+    },
+    "care_gain": {
+      "ko": "이번 돌보기 유대 +%d",
+      "en": "Bond gained +%d",
+      "ja": "今回のお世話の絆 +%d",
+      "zh_CN": "本次照料羁绊 +%d"
+    }
+  },
+  "personalities": {
+    "slime": {
+      "ko": "다정하고 든든함",
+      "en": "Warm and dependable",
+      "ja": "優しく頼もしい",
+      "zh_CN": "温柔又可靠"
+    },
+    "goblin": {
+      "ko": "실속 챙기는 장난꾸러기",
+      "en": "Street-smart prankster",
+      "ja": "ちゃっかりした悪戯好き",
+      "zh_CN": "精明又爱捣蛋"
+    },
+    "imp": {
+      "ko": "자존심 센 노력가",
+      "en": "Proud hard worker",
+      "ja": "誇り高い努力家",
+      "zh_CN": "嘴硬心诚的努力派"
+    },
+    "kobold_scout": {
+      "ko": "신중한 길잡이",
+      "en": "Careful pathfinder",
+      "ja": "慎重な案内役",
+      "zh_CN": "谨慎的引路人"
+    },
+    "spore_healer": {
+      "ko": "조용히 챙기는 살림꾼",
+      "en": "Quiet caretaker",
+      "ja": "静かな世話好き",
+      "zh_CN": "默默照顾大家"
+    },
+    "stone_sentinel": {
+      "ko": "과묵한 문지기",
+      "en": "Stoic gatekeeper",
+      "ja": "寡黙な門番",
+      "zh_CN": "沉默寡言的门卫"
+    },
+    "war_drummer": {
+      "ko": "박자로 기운을 북돋움",
+      "en": "Rallies with rhythm",
+      "ja": "リズムで励ます",
+      "zh_CN": "用鼓点鼓舞士气"
+    },
+    "moon_tracker": {
+      "ko": "침착한 관찰자",
+      "en": "Calm observer",
+      "ja": "冷静な観察者",
+      "zh_CN": "沉着的观察者"
+    },
+    "mimic_porter": {
+      "ko": "욕심 뒤에 숨은 다정함",
+      "en": "Greedy yet big-hearted",
+      "ja": "欲張りで心優しい",
+      "zh_CN": "贪财却心软"
+    },
+    "ghost_housemaid": {
+      "ko": "빈틈없는 살림꾼",
+      "en": "Meticulous homemaker",
+      "ja": "几帳面な世話役",
+      "zh_CN": "细致周到的管家"
+    },
+    "graveyard_hound": {
+      "ko": "충직한 추적자",
+      "en": "Loyal tracker",
+      "ja": "忠実な追跡者",
+      "zh_CN": "忠诚的追踪犬"
+    },
+    "armored_beetle": {
+      "ko": "묵묵한 수리꾼",
+      "en": "Steadfast fixer",
+      "ja": "黙々と働く",
+      "zh_CN": "埋头苦干的修补匠"
+    },
+    "spider_tailor": {
+      "ko": "손끝이 야무진 재단사",
+      "en": "Practical and caring",
+      "ja": "実直な優しさ",
+      "zh_CN": "务实又贴心的裁缝"
+    },
+    "bat_courier": {
+      "ko": "수다스러운 전령",
+      "en": "Chatty courier",
+      "ja": "おしゃべりな配達屋",
+      "zh_CN": "话多的信使"
+    },
+    "river_frog": {
+      "ko": "느긋하고 고집 셈",
+      "en": "Easygoing yet stubborn",
+      "ja": "のんびり頑固",
+      "zh_CN": "悠闲又固执"
+    },
+    "glue_snail": {
+      "ko": "느려도 끝까지 감",
+      "en": "Slow but steady",
+      "ja": "遅くても諦めない",
+      "zh_CN": "虽慢却从不放弃"
+    },
+    "bridge_troll": {
+      "ko": "덩치 크고 마음 여림",
+      "en": "Big body, soft heart",
+      "ja": "大きな体に繊細な心",
+      "zh_CN": "块头大心肠软"
+    },
+    "under_bed_shadow": {
+      "ko": "수줍은 속삭임",
+      "en": "Shy whisperer",
+      "ja": "恥ずかしがりの囁き",
+      "zh_CN": "害羞的低语者"
+    },
+    "hollow_armor": {
+      "ko": "용사 흉내 내는 기사",
+      "en": "Hero-playing knight",
+      "ja": "勇者を真似る騎士",
+      "zh_CN": "爱模仿勇者的骑士"
+    },
+    "candle_wisp": {
+      "ko": "겁 많고 말이 빠름",
+      "en": "Timid fast-talker",
+      "ja": "怖がりで早口",
+      "zh_CN": "胆小又嘴快"
+    },
+    "mole_digger": {
+      "ko": "안전 제일 현장 반장",
+      "en": "Safety-first foreman",
+      "ja": "安全第一の現場監督",
+      "zh_CN": "安全第一的工头"
+    },
+    "crumpled_map": {
+      "ko": "자신만만한 길치",
+      "en": "Confidently lost",
+      "ja": "自信満々の方向音痴",
+      "zh_CN": "自信满满的路痴"
+    },
+    "rat_union": {
+      "ko": "셋이 한목소리인 노조",
+      "en": "Three voices as one",
+      "ja": "三匹で声を合わせる",
+      "zh_CN": "三鼠同心的工会"
+    },
+    "curse_doll": {
+      "ko": "오싹하지만 다정함",
+      "en": "Spooky yet sweet",
+      "ja": "不気味で優しい",
+      "zh_CN": "阴森却温柔"
+    }
+  },
+  "care": {
+    "daily_limit": 2,
+    "actions": {
+      "pet": {
+        "bond": 2,
+        "food": 0,
+        "trigger": "care_pet"
+      },
+      "snack": {
+        "bond": 4,
+        "food": 1,
+        "trigger": "care_snack",
+        "battle_buff": {
+          "max_hp_mult": 1.08,
+          "atk_mult": 1.08
+        }
+      },
+      "talk": {
+        "bond": 2,
+        "food": 0,
+        "trigger": "care_talk"
+      }
+    }
+  },
+  "effects": {
+    "1": {
+      "barrier_ratio": 0.08
+    },
+    "2": {
+      "barrier_ratio": 0.08,
+      "first_hit_reduction": 0.25
+    },
+    "3": {
+      "barrier_ratio": 0.08,
+      "first_hit_reduction": 0.25,
+      "low_hp_threshold": 0.35,
+      "endure": true
+    },
+    "4": {
+      "barrier_ratio": 0.08,
+      "first_hit_reduction": 0.25,
+      "low_hp_threshold": 0.35,
+      "endure": true,
+      "rally_heal_ratio": 0.12
+    }
+  }
+}

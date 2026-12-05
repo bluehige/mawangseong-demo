@@ -78,7 +78,7 @@ static func apply_tree(node: Node) -> void:
 		node.add_theme_stylebox_override("disabled", surface(INK.darkened(0.3), LINE.darkened(0.4), 1))
 		node.add_theme_color_override("font_disabled_color", MUTED.darkened(0.22))
 		if node.text != "":
-			var font_size := UISettings.scaled_font_size(26)
+			var font_size := UISettings.scaled_font_size(18)
 			var font := UIFontScript.font_for_role(UIFontScript.ROLE_BUTTON)
 			node.add_theme_font_override("font", font)
 			node.add_theme_font_size_override("font_size", font_size)

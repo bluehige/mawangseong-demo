@@ -1,0 +1,886 @@
+{
+  "selected_rows": [
+    {
+      "direction": "SE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/SE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            100,
+            207,
+            454,
+            546
+          ],
+          "scale": 0.6404833836858006,
+          "destination": [
+            14,
+            16
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            641,
+            208,
+            998,
+            545
+          ],
+          "scale": 0.6404833836858006,
+          "destination": [
+            13,
+            17
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1187,
+            209,
+            1543,
+            546
+          ],
+          "scale": 0.6404833836858006,
+          "destination": [
+            14,
+            17
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1730,
+            208,
+            2086,
+            546
+          ],
+          "scale": 0.6404833836858006,
+          "destination": [
+            14,
+            17
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/SE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            69,
+            236,
+            337,
+            496
+          ],
+          "scale": 0.8217054263565892,
+          "destination": [
+            18,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            430,
+            236,
+            693,
+            495
+          ],
+          "scale": 0.8217054263565892,
+          "destination": [
+            20,
+            21
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            769,
+            235,
+            1050,
+            499
+          ],
+          "scale": 0.8217054263565892,
+          "destination": [
+            12,
+            17
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1127,
+            237,
+            1396,
+            496
+          ],
+          "scale": 0.8217054263565892,
+          "destination": [
+            17,
+            21
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1481,
+            235,
+            1752,
+            496
+          ],
+          "scale": 0.8217054263565892,
+          "destination": [
+            16,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1837,
+            237,
+            2107,
+            496
+          ],
+          "scale": 0.8217054263565892,
+          "destination": [
+            17,
+            21
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/SE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            54,
+            247,
+            305,
+            509
+          ],
+          "scale": 0.6535211267605634,
+          "destination": [
+            46,
+            61
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            387,
+            264,
+            671,
+            510
+          ],
+          "scale": 0.6535211267605634,
+          "destination": [
+            35,
+            71
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            725,
+            276,
+            1080,
+            516
+          ],
+          "scale": 0.6535211267605634,
+          "destination": [
+            12,
+            76
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1122,
+            269,
+            1437,
+            512
+          ],
+          "scale": 0.6535211267605634,
+          "destination": [
+            25,
+            74
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1500,
+            248,
+            1762,
+            510
+          ],
+          "scale": 0.6535211267605634,
+          "destination": [
+            42,
+            62
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1854,
+            247,
+            2108,
+            510
+          ],
+          "scale": 0.6535211267605634,
+          "destination": [
+            45,
+            61
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/SE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            82,
+            279,
+            325,
+            531
+          ],
+          "scale": 0.8379446640316206,
+          "destination": [
+            26,
+            21
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            432,
+            278,
+            691,
+            531
+          ],
+          "scale": 0.8379446640316206,
+          "destination": [
+            19,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            784,
+            277,
+            1047,
+            532
+          ],
+          "scale": 0.8379446640316206,
+          "destination": [
+            18,
+            19
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1143,
+            277,
+            1408,
+            531
+          ],
+          "scale": 0.8379446640316206,
+          "destination": [
+            17,
+            19
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1499,
+            279,
+            1755,
+            531
+          ],
+          "scale": 0.8379446640316206,
+          "destination": [
+            20,
+            22
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1854,
+            279,
+            2103,
+            531
+          ],
+          "scale": 0.8379446640316206,
+          "destination": [
+            23,
+            22
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/SE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            383,
+            254,
+            750,
+            582
+          ],
+          "scale": 0.6127167630057804,
+          "destination": [
+            15,
+            32
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1405,
+            236,
+            1772,
+            584
+          ],
+          "scale": 0.6127167630057804,
+          "destination": [
+            15,
+            19
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/SE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            92,
+            237,
+            435,
+            555
+          ],
+          "scale": 0.6025974025974026,
+          "destination": [
+            24,
+            41
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            618,
+            263,
+            977,
+            554
+          ],
+          "scale": 0.6025974025974026,
+          "destination": [
+            20,
+            58
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1160,
+            286,
+            1520,
+            556
+          ],
+          "scale": 0.6025974025974026,
+          "destination": [
+            19,
+            70
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1687,
+            309,
+            2072,
+            556
+          ],
+          "scale": 0.6025974025974026,
+          "destination": [
+            12,
+            84
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/NE/idle/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            121,
+            213,
+            441,
+            525
+          ],
+          "scale": 0.686084142394822,
+          "destination": [
+            18,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            663,
+            213,
+            981,
+            524
+          ],
+          "scale": 0.686084142394822,
+          "destination": [
+            19,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1207,
+            213,
+            1527,
+            524
+          ],
+          "scale": 0.686084142394822,
+          "destination": [
+            18,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1750,
+            213,
+            2080,
+            524
+          ],
+          "scale": 0.686084142394822,
+          "destination": [
+            15,
+            20
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/NE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            74,
+            211,
+            350,
+            493
+          ],
+          "scale": 0.743859649122807,
+          "destination": [
+            25,
+            22
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            439,
+            208,
+            709,
+            494
+          ],
+          "scale": 0.743859649122807,
+          "destination": [
+            27,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            778,
+            210,
+            1054,
+            494
+          ],
+          "scale": 0.743859649122807,
+          "destination": [
+            25,
+            22
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1129,
+            208,
+            1404,
+            495
+          ],
+          "scale": 0.743859649122807,
+          "destination": [
+            25,
+            21
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1481,
+            211,
+            1760,
+            495
+          ],
+          "scale": 0.743859649122807,
+          "destination": [
+            24,
+            23
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1844,
+            208,
+            2105,
+            493
+          ],
+          "scale": 0.743859649122807,
+          "destination": [
+            31,
+            20
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/NE/attack/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            43,
+            222,
+            320,
+            495
+          ],
+          "scale": 0.6987951807228916,
+          "destination": [
+            31,
+            43
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            419,
+            222,
+            687,
+            494
+          ],
+          "scale": 0.6987951807228916,
+          "destination": [
+            34,
+            43
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            760,
+            236,
+            1092,
+            495
+          ],
+          "scale": 0.6987951807228916,
+          "destination": [
+            12,
+            53
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1135,
+            225,
+            1412,
+            495
+          ],
+          "scale": 0.6987951807228916,
+          "destination": [
+            31,
+            45
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1498,
+            223,
+            1771,
+            495
+          ],
+          "scale": 0.6987951807228916,
+          "destination": [
+            32,
+            43
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1854,
+            223,
+            2131,
+            494
+          ],
+          "scale": 0.6987951807228916,
+          "destination": [
+            31,
+            44
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/NE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            51,
+            226,
+            327,
+            497
+          ],
+          "scale": 0.6946107784431138,
+          "destination": [
+            32,
+            44
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            412,
+            226,
+            689,
+            498
+          ],
+          "scale": 0.6946107784431138,
+          "destination": [
+            32,
+            44
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            771,
+            226,
+            1100,
+            497
+          ],
+          "scale": 0.6946107784431138,
+          "destination": [
+            13,
+            45
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1081,
+            194,
+            1415,
+            498
+          ],
+          "scale": 0.6946107784431138,
+          "destination": [
+            12,
+            22
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1498,
+            226,
+            1775,
+            497
+          ],
+          "scale": 0.6946107784431138,
+          "destination": [
+            32,
+            45
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1861,
+            226,
+            2138,
+            497
+          ],
+          "scale": 0.6946107784431138,
+          "destination": [
+            32,
+            45
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/NE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            337,
+            189,
+            798,
+            572
+          ],
+          "scale": 0.5032537960954447,
+          "destination": [
+            12,
+            40
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1421,
+            190,
+            1866,
+            572
+          ],
+          "scale": 0.5032537960954447,
+          "destination": [
+            16,
+            41
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/NE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            108,
+            229,
+            420,
+            536
+          ],
+          "scale": 0.6203208556149733,
+          "destination": [
+            31,
+            42
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            656,
+            236,
+            978,
+            536
+          ],
+          "scale": 0.6203208556149733,
+          "destination": [
+            28,
+            46
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1189,
+            265,
+            1516,
+            536
+          ],
+          "scale": 0.6203208556149733,
+          "destination": [
+            26,
+            64
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1691,
+            350,
+            2065,
+            536
+          ],
+          "scale": 0.6203208556149733,
+          "destination": [
+            12,
+            117
+          ],
+          "body_foot232": true
+        }
+      ]
+    }
+  ],
+  "simplifications": "one crenellated crown,2 battlement shoulders,one square tower torso,one amber core,one large battlement lantern staff,2 broad vine strands",
+  "algorithm": "0183d whole-island-owner-v2; bay-group seeds for party/vehicle, same thresholds and common-row scale"
+}

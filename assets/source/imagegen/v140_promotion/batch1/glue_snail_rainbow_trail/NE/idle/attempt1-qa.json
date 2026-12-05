@@ -1,0 +1,286 @@
+{
+  "asset": "glue_snail_rainbow_trail",
+  "kind": "row",
+  "direction": "NE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/NE/idle/attempt1.png",
+  "sha256": "a5b5619f8d2cb2bc33fad41ecf0fd03998b69d66590fbf697ff0c6238b02721c",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-10fe14fd-675c-4e73-81b1-f86312a903e8.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.316298978460161,
+  "native_alpha": true,
+  "failures": [
+    "Human style rejection: broad WHITE STICKER AURA surrounds the entire shell/cape/foot in NE. Keep true rear view, full jewel spiral and crystal crest/lamps/rainbow ribbon. Clean natural material edges with native alpha0 outside, glow only at the existing two small lamps and opal cores, no white perimeter glow or pale body film."
+  ],
+  "frames": [
+    {
+      "slot": "idle",
+      "frame": 0,
+      "cell": 0,
+      "height": 164,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 52.33244004704208,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.6097560975609756,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "idle",
+      "frame": 1,
+      "cell": 1,
+      "height": 163,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 52.140985543803644,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.6097560975609756,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "idle",
+      "frame": 2,
+      "cell": 2,
+      "height": 163,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 52.186593086860775,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.6097560975609756,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "idle",
+      "frame": 3,
+      "cell": 3,
+      "height": 164,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 52.009677432418854,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.6097560975609756,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": false,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "consistency": {
+    "silhouette_area": [
+      26196,
+      26096,
+      26122,
+      26136
+    ],
+    "area_spread_fraction": 0.003825920612147298,
+    "area_cv": 0.0014040398887990443,
+    "mean_rgb": [
+      [
+        182.2269562665067,
+        140.9307356390797,
+        131.74400708124625
+      ],
+      [
+        182.07721082305414,
+        140.02804429878944,
+        130.4284921017128
+      ],
+      [
+        182.08596143786204,
+        139.06063624554378,
+        129.63980406977797
+      ],
+      [
+        182.23014579330064,
+        140.14893826613323,
+        131.1492076869218
+      ]
+    ],
+    "max_pairwise_mean_rgb_distance": 2.818655991227055,
+    "body_centroids": [
+      [
+        124.2666055886395,
+        155.06069628950985
+      ],
+      [
+        127.41082924586144,
+        155.15040619251994
+      ],
+      [
+        127.03916239185361,
+        155.10753387948856
+      ],
+      [
+        126.47245179063361,
+        155.2669880624426
+      ]
+    ],
+    "equipment_proxies": {
+      "opal": {
+        "frames": [
+          {
+            "pixels": 3959,
+            "centroid": [
+              108.20535488759788,
+              167.199040161657
+            ]
+          },
+          {
+            "pixels": 3988,
+            "centroid": [
+              111.79964894684052,
+              167.37763289869608
+            ]
+          },
+          {
+            "pixels": 3884,
+            "centroid": [
+              111.88208032955716,
+              169.14727085478887
+            ]
+          },
+          {
+            "pixels": 3950,
+            "centroid": [
+              108.51341772151899,
+              166.653417721519
+            ]
+          }
+        ],
+        "presence_proxy": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "presence_fraction": 1.0,
+        "min_to_median_area_ratio": 0.9821722088759641,
+        "max_centroid_shift_px": 4.191323325289339
+      }
+    },
+    "glow_bright_color_pixels": [
+      7538,
+      7607,
+      7591,
+      7416
+    ],
+    "limits": {
+      "area_spread": 0.18,
+      "mean_rgb_delta": 22,
+      "equipment_centroid_px": 10
+    },
+    "limitations": "Equipment is COLOR+REGION proxy, not semantic detection. Presence/occlusion and skill brighter-glow require human contact-sheet confirmation. Death silhouette/position changes are intentional and reported, not forced equal.",
+    "failures": [],
+    "pass_all": true
+  },
+  "transforms": [
+    {
+      "source_bbox": [
+        84,
+        198,
+        484,
+        513
+      ],
+      "scale": 0.58,
+      "destination": [
+        12,
+        57
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        622,
+        204,
+        1020,
+        510
+      ],
+      "scale": 0.58,
+      "destination": [
+        12,
+        61
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1166,
+        206,
+        1566,
+        511
+      ],
+      "scale": 0.58,
+      "destination": [
+        12,
+        62
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1709,
+        198,
+        2108,
+        513
+      ],
+      "scale": 0.58,
+      "destination": [
+        12,
+        57
+      ],
+      "body_foot232": true
+    }
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 673895,
+    "after_resize": 2906
+  },
+  "visible_islands": 18,
+  "island_owner_conflicts": 0,
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "particle_ownership": "whole connected visible islands: contained body seed owns entire fringe; seedless particles require unique nearest-body owner; touching bodies rejected; max distance30% source bay; bbox within own bay plus15% angled-equipment allowance",
+  "pass_all": false,
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/assembled/rows/NE/idle/attempt1.png",
+  "human_review_rejection": "Human style rejection: broad WHITE STICKER AURA surrounds the entire shell/cape/foot in NE. Keep true rear view, full jewel spiral and crystal crest/lamps/rainbow ribbon. Clean natural material edges with native alpha0 outside, glow only at the existing two small lamps and opal cores, no white perimeter glow or pale body film."
+}

@@ -1,0 +1,111 @@
+{
+  "bundle_size": 3,
+  "promotion": {
+    "seconds": 1.5,
+    "sound_event": "combat.outcome.reward"
+  },
+  "text": {
+    "level_up": {
+      "ko": "LEVEL UP · %s · Lv.%d → %d",
+      "en": "LEVEL UP · %s · Lv.%d → %d",
+      "ja": "LEVEL UP · %s · Lv.%d → %d",
+      "zh_CN": "LEVEL UP · %s · Lv.%d → %d"
+    },
+    "stats": {
+      "ko": "체력 %d → %d · 공격 %d → %d · 방어 %d → %d",
+      "en": "HP %d → %d · ATK %d → %d · DEF %d → %d",
+      "ja": "HP %d → %d · 攻撃 %d → %d · 防御 %d → %d",
+      "zh_CN": "生命 %d → %d · 攻击 %d → %d · 防御 %d → %d"
+    },
+    "support": {
+      "ko": "지원 스킬 효과 %d%% → %d%%",
+      "en": "Support skill effect %d%% → %d%%",
+      "ja": "支援スキル効果 %d%% → %d%%",
+      "zh_CN": "支援技能效果 %d%% → %d%%"
+    },
+    "more": {
+      "ko": "외 %d마리 · 모두 보기",
+      "en": "%d more · Show all",
+      "ja": "ほか%d体 · すべて表示",
+      "zh_CN": "其余%d名 · 查看全部"
+    },
+    "less": {
+      "ko": "접기",
+      "en": "Show fewer",
+      "ja": "折りたたむ",
+      "zh_CN": "收起"
+    },
+    "pending": {
+      "ko": "특성 선택 가능 · Lv.%s",
+      "en": "Trait ready · Lv.%s",
+      "ja": "特性を選択可能 · Lv.%s",
+      "zh_CN": "可选特性 · Lv.%s"
+    },
+    "choose": {
+      "ko": "특성 고르기 · 나중에 골라도 돼요",
+      "en": "Choose traits · Pick anytime",
+      "ja": "特性を選ぶ · 後でも選べます",
+      "zh_CN": "选择特性 · 稍后再选也可以"
+    },
+    "back_result": {
+      "ko": "결산으로",
+      "en": "Back to results",
+      "ja": "決算に戻る",
+      "zh_CN": "返回结算"
+    },
+    "promotion": {
+      "ko": "승급 · %s",
+      "en": "PROMOTION · %s",
+      "ja": "昇級 · %s",
+      "zh_CN": "晋升 · %s"
+    },
+    "skip": {
+      "ko": "건너뛰기",
+      "en": "Skip",
+      "ja": "スキップ",
+      "zh_CN": "跳过"
+    },
+    "damage": {
+      "ko": "DAY 1보다 피해량 +%.0f%%",
+      "en": "Damage +%.0f%% vs DAY 1",
+      "ja": "DAY1よりダメージ +%.0f%%",
+      "zh_CN": "伤害较 DAY 1 提升 +%.0f%%"
+    },
+    "faster": {
+      "ko": "지난 승리보다 %.1f초 단축",
+      "en": "Cleared %.1fs faster than last win",
+      "ja": "前回の勝利より%.1f秒速く撃退",
+      "zh_CN": "比上次胜利快了 %.1f秒"
+    },
+    "levels": {
+      "ko": "이번 전투 레벨업 %d회",
+      "en": "%d level-ups this battle",
+      "ja": "この戦闘で%d回レベルアップ",
+      "zh_CN": "本场战斗升级 %d次"
+    },
+    "retrospect": {
+      "ko": "DAY %d · 성장 돌아보기",
+      "en": "DAY %d · Growth recap",
+      "ja": "DAY%d · 成長の振り返り",
+      "zh_CN": "DAY %d · 成长回顾"
+    },
+    "average": {
+      "ko": "첫 기록 → 현재 · 평균 Lv.%.2f → %.2f",
+      "en": "Start → Now · Avg Lv.%.2f → %.2f",
+      "ja": "初記録 → 現在 · 仲間の平均 Lv.%.2f → %.2f",
+      "zh_CN": "初始 → 当前 · 平均 Lv.%.2f → %.2f"
+    },
+    "most": {
+      "ko": "폭풍 성장 동료: %s · +%d레벨",
+      "en": "Biggest growth: %s · +%d Lv",
+      "ja": "最も成長した仲間：%s · +%dレベル",
+      "zh_CN": "成长最快同伴：%s · +%d级"
+    },
+    "traits": {
+      "ko": "선택한 특성 %d개",
+      "en": "%d traits active",
+      "ja": "選択した特性%d個",
+      "zh_CN": "已选特性 %d个"
+    }
+  }
+}

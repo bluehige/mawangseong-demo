@@ -1,0 +1,30 @@
+{
+  "asset": "rat_union_grand_union",
+  "kind": "portrait_base",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/portrait_base/attempt1.png",
+  "sha256": "c1e0abc1f7bde91974a786613b7a85bdea19be44dd00795c151fce1279bd3b1f",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-f167134c-aea9-4cb1-9df1-f1c6ec2ca39b.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.4130934120861091,
+  "native_alpha": true,
+  "failures": [
+    "Human portrait framing rejection: this is a full-body cart sprite with visible wheels, faces too small. EXTREME CLOSE-UP BUST of crowned captain plus three companion HEADS and upper shoulders, faces fill most of square. Crop below upper cart rim; NO WHEELS or lower cart, no full-body squad. Flag tip may crop naturally, face readability has priority."
+  ],
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/assembled/portrait_base-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 21231,
+    "after_resize": 2733
+  },
+  "pass_all": false,
+  "human_review_rejection": "Human portrait framing rejection: this is a full-body cart sprite with visible wheels, faces too small. EXTREME CLOSE-UP BUST of crowned captain plus three companion HEADS and upper shoulders, faces fill most of square. Crop below upper cart rim; NO WHEELS or lower cart, no full-body squad. Flag tip may crop naturally, face readability has priority."
+}

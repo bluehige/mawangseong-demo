@@ -1,0 +1,886 @@
+{
+  "selected_rows": [
+    {
+      "direction": "SE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/SE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            102,
+            194,
+            469,
+            533
+          ],
+          "scale": 0.5400593471810089,
+          "destination": [
+            29,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            639,
+            192,
+            1001,
+            531
+          ],
+          "scale": 0.5400593471810089,
+          "destination": [
+            30,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1175,
+            192,
+            1538,
+            531
+          ],
+          "scale": 0.5400593471810089,
+          "destination": [
+            30,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1712,
+            191,
+            2075,
+            530
+          ],
+          "scale": 0.5400593471810089,
+          "destination": [
+            30,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/SE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            55,
+            243,
+            346,
+            516
+          ],
+          "scale": 0.6666666666666666,
+          "destination": [
+            31,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            412,
+            242,
+            707,
+            517
+          ],
+          "scale": 0.6666666666666666,
+          "destination": [
+            29,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            765,
+            242,
+            1064,
+            517
+          ],
+          "scale": 0.6666666666666666,
+          "destination": [
+            28,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1116,
+            242,
+            1420,
+            514
+          ],
+          "scale": 0.6666666666666666,
+          "destination": [
+            26,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1476,
+            242,
+            1766,
+            514
+          ],
+          "scale": 0.6666666666666666,
+          "destination": [
+            31,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1836,
+            243,
+            2121,
+            515
+          ],
+          "scale": 0.6666666666666666,
+          "destination": [
+            33,
+            52
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/SE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            69,
+            248,
+            320,
+            500
+          ],
+          "scale": 0.7222222222222222,
+          "destination": [
+            37,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            430,
+            245,
+            675,
+            499
+          ],
+          "scale": 0.7222222222222222,
+          "destination": [
+            39,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            783,
+            256,
+            1043,
+            500
+          ],
+          "scale": 0.7222222222222222,
+          "destination": [
+            34,
+            57
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1134,
+            251,
+            1387,
+            499
+          ],
+          "scale": 0.7222222222222222,
+          "destination": [
+            36,
+            53
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1489,
+            248,
+            1744,
+            500
+          ],
+          "scale": 0.7222222222222222,
+          "destination": [
+            36,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1853,
+            250,
+            2107,
+            501
+          ],
+          "scale": 0.7222222222222222,
+          "destination": [
+            36,
+            52
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/SE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            104,
+            270,
+            329,
+            484
+          ],
+          "scale": 0.8544600938967136,
+          "destination": [
+            32,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            453,
+            270,
+            677,
+            485
+          ],
+          "scale": 0.8544600938967136,
+          "destination": [
+            32,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            802,
+            270,
+            1027,
+            485
+          ],
+          "scale": 0.8544600938967136,
+          "destination": [
+            32,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1149,
+            269,
+            1379,
+            484
+          ],
+          "scale": 0.8544600938967136,
+          "destination": [
+            29,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1499,
+            270,
+            1726,
+            484
+          ],
+          "scale": 0.8544600938967136,
+          "destination": [
+            31,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1848,
+            270,
+            2075,
+            484
+          ],
+          "scale": 0.8544600938967136,
+          "destination": [
+            31,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/SE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            315,
+            231,
+            788,
+            626
+          ],
+          "scale": 0.4607594936708861,
+          "destination": [
+            19,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1371,
+            236,
+            1811,
+            632
+          ],
+          "scale": 0.4607594936708861,
+          "destination": [
+            26,
+            51
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/SE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            79,
+            226,
+            435,
+            560
+          ],
+          "scale": 0.5481927710843374,
+          "destination": [
+            30,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            626,
+            227,
+            987,
+            560
+          ],
+          "scale": 0.5481927710843374,
+          "destination": [
+            29,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1155,
+            273,
+            1530,
+            559
+          ],
+          "scale": 0.5481927710843374,
+          "destination": [
+            25,
+            78
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1684,
+            305,
+            2075,
+            559
+          ],
+          "scale": 0.5481927710843374,
+          "destination": [
+            21,
+            96
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/NE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            66,
+            188,
+            471,
+            536
+          ],
+          "scale": 0.5260115606936416,
+          "destination": [
+            21,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            611,
+            188,
+            1015,
+            536
+          ],
+          "scale": 0.5260115606936416,
+          "destination": [
+            21,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1155,
+            188,
+            1559,
+            536
+          ],
+          "scale": 0.5260115606936416,
+          "destination": [
+            21,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1699,
+            188,
+            2102,
+            536
+          ],
+          "scale": 0.5260115606936416,
+          "destination": [
+            22,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/NE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            69,
+            265,
+            353,
+            505
+          ],
+          "scale": 0.7583333333333333,
+          "destination": [
+            20,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            430,
+            265,
+            700,
+            505
+          ],
+          "scale": 0.7583333333333333,
+          "destination": [
+            25,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            777,
+            268,
+            1057,
+            505
+          ],
+          "scale": 0.7583333333333333,
+          "destination": [
+            22,
+            53
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1128,
+            262,
+            1408,
+            505
+          ],
+          "scale": 0.7583333333333333,
+          "destination": [
+            22,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1481,
+            264,
+            1759,
+            505
+          ],
+          "scale": 0.7583333333333333,
+          "destination": [
+            22,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1837,
+            265,
+            2120,
+            505
+          ],
+          "scale": 0.7583333333333333,
+          "destination": [
+            20,
+            51
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/NE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            69,
+            282,
+            333,
+            514
+          ],
+          "scale": 0.7837837837837838,
+          "destination": [
+            24,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            429,
+            279,
+            689,
+            513
+          ],
+          "scale": 0.7837837837837838,
+          "destination": [
+            26,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            774,
+            281,
+            1070,
+            511
+          ],
+          "scale": 0.7837837837837838,
+          "destination": [
+            12,
+            53
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1134,
+            279,
+            1403,
+            513
+          ],
+          "scale": 0.7837837837837838,
+          "destination": [
+            22,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1493,
+            278,
+            1747,
+            513
+          ],
+          "scale": 0.7837837837837838,
+          "destination": [
+            28,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1854,
+            281,
+            2100,
+            513
+          ],
+          "scale": 0.7837837837837838,
+          "destination": [
+            31,
+            51
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/NE/skill/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            70,
+            254,
+            302,
+            464
+          ],
+          "scale": 0.875,
+          "destination": [
+            26,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            432,
+            254,
+            664,
+            464
+          ],
+          "scale": 0.875,
+          "destination": [
+            26,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            793,
+            254,
+            1027,
+            464
+          ],
+          "scale": 0.875,
+          "destination": [
+            25,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1157,
+            254,
+            1387,
+            464
+          ],
+          "scale": 0.875,
+          "destination": [
+            27,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1519,
+            254,
+            1751,
+            464
+          ],
+          "scale": 0.875,
+          "destination": [
+            26,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1881,
+            254,
+            2111,
+            464
+          ],
+          "scale": 0.875,
+          "destination": [
+            27,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/NE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            356,
+            269,
+            793,
+            584
+          ],
+          "scale": 0.5260115606936416,
+          "destination": [
+            13,
+            67
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1384,
+            235,
+            1797,
+            582
+          ],
+          "scale": 0.5260115606936416,
+          "destination": [
+            19,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/NE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            109,
+            241,
+            446,
+            534
+          ],
+          "scale": 0.6041666666666666,
+          "destination": [
+            26,
+            56
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            617,
+            266,
+            985,
+            535
+          ],
+          "scale": 0.6041666666666666,
+          "destination": [
+            17,
+            69
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1147,
+            308,
+            1529,
+            536
+          ],
+          "scale": 0.6041666666666666,
+          "destination": [
+            12,
+            94
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1701,
+            369,
+            2085,
+            538
+          ],
+          "scale": 0.6041666666666666,
+          "destination": [
+            12,
+            131
+          ],
+          "body_foot232": true
+        }
+      ]
+    }
+  ],
+  "simplifications": "one large drill,one gauntlet,one helmet lamp,one ore pack,sparks2",
+  "algorithm": "0183d whole-island-owner-v2; bay-group seeds for party/vehicle, same thresholds and common-row scale"
+}

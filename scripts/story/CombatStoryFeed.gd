@@ -97,15 +97,20 @@ func _show(root: Node, new_cue: bool = true) -> void:
 	var cue: Dictionary = reader.current_cue()
 	var speaker: Dictionary = root._story_resolve_cue_speaker(cue)
 	var name := LanguageSettings.story_speaker(speaker, root._onboarding_player_name())
+	name = root._companion_speaker_name(str(speaker.get("speaker_id","")),name)
 	var text := LanguageSettings.story_text(cue, root._onboarding_player_name())
-	panel = root.hud.panel(Rect2(32,320,1080,160),Color("#0b0e18ec"),Color("#655578"),"StoryCombatFeed","flat")
+	panel = root.hud.panel(Rect2(28,320,430,92),Color("#0b0e18e6"),Color("#655578"),"StoryCombatFeed","flat")
 	panel.name = "StoryCombatFeed"
 	panel.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	panel.z_index = 115
+	panel.z_as_relative = false
+	panel.z_index = 3920
 	var portrait_path: String = root._onboarding_speaker_portrait_path(str(speaker.get("speaker_id","")),str(speaker.get("portrait_emotion","")), true)
-	if portrait_path != "": root.hud.texture(panel,portrait_path,Rect2(16,20,100,112))
-	var heading: Label = root.hud.label(panel,name,Vector2(132,12),Vector2(912,32),22,Color("#e8bd76"),HORIZONTAL_ALIGNMENT_LEFT,"StoryCombatFeedSpeaker")
-	var body: Label = root.hud.label(panel,text,Vector2(132,48),Vector2(912,96),23,Color("#f4eadc"),HORIZONTAL_ALIGNMENT_LEFT,"StoryCombatFeedText")
+	if portrait_path != "": root.hud.texture(panel,portrait_path,Rect2(12,12,68,68))
+	var heading: Label = root.hud.label(panel,name,Vector2(90,10),Vector2(322,24),15,Color("#e8bd76"),HORIZONTAL_ALIGNMENT_LEFT,"StoryCombatFeedSpeaker")
+	heading.add_theme_font_size_override("font_size",UISettings.scaled_font_size(15))
+	root._apply_companion_speaker_label(heading,str(speaker.get("speaker_id","")))
+	var body: Label = root.hud.label(panel,text,Vector2(90,36),Vector2(322,46),15,Color("#f4eadc"),HORIZONTAL_ALIGNMENT_LEFT,"StoryCombatFeedText")
+	body.add_theme_font_size_override("font_size",UISettings.scaled_font_size(15))
 	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	TextLayout.grow_feed(panel,heading,body)
 	_ignore_input(panel)

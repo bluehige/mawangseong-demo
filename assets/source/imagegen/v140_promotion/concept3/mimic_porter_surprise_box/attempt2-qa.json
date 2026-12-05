@@ -1,0 +1,70 @@
+{
+  "asset": "mimic_porter_surprise_box",
+  "attempt": 2,
+  "source": "assets/source/imagegen/v140_promotion/concept3/mimic_porter_surprise_box/attempt2.png",
+  "sha256": "782a996fde809157274f76b184431e77cb140cd4faea84648aba8dbfcc122d7c",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-bb43a7d0-bf22-40b7-8401-ebbcbb4a96aa.png",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.5164869546637363,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/concept3/mimic_porter_surprise_box/assembled/attempt2-cell.png",
+  "assembly": {
+    "source_bbox": [
+      92,
+      133,
+      1188,
+      1149
+    ],
+    "common_scale": 0.18719211822660098,
+    "destination": [
+      25,
+      42
+    ],
+    "body_foot_target": 232,
+    "alpha_cleanup_before": 39058,
+    "alpha_cleanup_after": 1228
+  },
+  "tile_bbox": [
+    25,
+    42,
+    229,
+    232
+  ],
+  "opaque_area_ratio": 1.2778668597734444,
+  "black_iou_with_base": 0.5985915492957746,
+  "inspection": {
+    "frames": [
+      {
+        "slot": "concept",
+        "frame": 0,
+        "cell": 0,
+        "height": 190,
+        "foot_y": 232,
+        "foot_delta": 0.0,
+        "foot_exempt": false,
+        "edge_pixels": 0,
+        "overflow": "NO_EDGE_CONTACT",
+        "border_noise_pixels": 0,
+        "fringe_noise_pixels": 0,
+        "palette_distance": null,
+        "strike_frame": false,
+        "empty": false,
+        "height_spread_percent": 0.0,
+        "height_limit_percent": null,
+        "height_check": "N/A",
+        "foot_check": "PASS"
+      }
+    ],
+    "has_strike_frame": false,
+    "native_alpha": true,
+    "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+    "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+  },
+  "pass_all": true,
+  "generated_date": "2026-11-10"
+}

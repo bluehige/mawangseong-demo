@@ -102,7 +102,7 @@ func direct() -> void:
 	if built.ok: expect(Model.building(built,"watchtower_1").capacity==5,"new build inherits existing stage capacity bonus")
 	var capped := s.duplicate(true)
 	for rule in capped.stage_rules.values():
-		if int(rule.index)==int(capped.stage): rule.area_room_count = capped.buildings.size()
+		if int(rule.index)==int(capped.stage): rule.area_room_count = Model.construction_count(capped)
 	expect(not Model.preview(capped,"watchtower",Vector2i(0,0)).ok,"existing stage total construction limit")
 	var upgraded := Model.upgrade(s,"barracks")
 	inspect(upgraded)
@@ -110,10 +110,12 @@ func direct() -> void:
 	var restored := Model.restore(JSON.parse_string(JSON.stringify(Model.snapshot(moved))),s)
 	json_file(OUT+"roundtrip_expected.json",Model.snapshot(moved)); json_file(OUT+"roundtrip_actual.json",Model.snapshot(restored))
 	inspect(restored)
-	expect(Model.snapshot(moved)==Model.snapshot(restored),"JSON roundtrip source")
+	var normalized:=Model.snapshot(moved)
+	normalized.food_state=preload("res://scripts/systems/MonsterFoodService.gd").migrate(normalized.food_state,int(moved.day))
+	expect(normalized==Model.snapshot(restored),"JSON roundtrip source with default food normalization")
 	expect(restored.road_cells==moved.road_cells and restored.doors==moved.doors and restored.defense_points==moved.defense_points,"derived save roundtrip")
 	expect(Model.save_copy(moved)==OK,"write branch test copy")
-	expect(Model.snapshot(Model.load_copy(s))==Model.snapshot(moved),"read branch test copy")
+	expect(Model.snapshot(Model.load_copy(s))==normalized,"read branch test copy")
 	for legacy in [{"version":5},{"schema_version":6,"plot_layout":{}},null]:
 		expect(Model.restore(legacy,s)==s,"legacy/no extension safely defaults")
 	var broken := Model.snapshot(s); broken.buildings[0].rect = [1,1,3,3]
@@ -215,6 +217,11 @@ func legacy_copies() -> void:
 	for label in ["legacy_v5","plot_v6"]:
 		var folder: String = OUT+"copies/"+label+"/"
 		var source: String = folder+"campaign_save_"+("v5" if label=="legacy_v5" else "v6")+".json"
+		# Reproduce from committed old-format fixtures, never a missing local copy.
+		if not FileAccess.file_exists(source):
+			DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(folder))
+			var fixture: String="res://tools/tests/fixtures/v130r_food/campaign_save_"+("v5" if label=="legacy_v5" else "v6")+".json"
+			expect(DirAccess.copy_absolute(ProjectSettings.globalize_path(fixture),ProjectSettings.globalize_path(source))==OK,"prepare committed fixture "+label)
 		expect(FileAccess.file_exists(source),"existing copied save "+label)
 		if not FileAccess.file_exists(source): continue
 		game._set_campaign_save_path_for_tests(folder+"campaign_save_v1.json",folder+"campaign_save_v2.json",folder+"campaign_save_v3.json",folder+"campaign_save_v4.json",folder+"campaign_save_v5.json",folder+"campaign_save_v6.json")
@@ -229,7 +236,7 @@ func legacy_copies() -> void:
 func run() -> void:
 	if OS.get_cmdline_user_args().has("--capture"): get_window().size = Vector2i(1920,1080)
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT))
-	DirAccess.make_dir_recursive_absolute(CAPTURE)
+	if OS.get_cmdline_user_args().has("--capture"): DirAccess.make_dir_recursive_absolute(CAPTURE)
 	# Deterministic test baseline. Only delete this explicitly named test copy.
 	if FileAccess.file_exists(Model.SAVE_PATH): DirAccess.remove_absolute(ProjectSettings.globalize_path(Model.SAVE_PATH))
 	preview = load("res://scenes/map_builder/ApprovedPlacementPreview.tscn").instantiate()

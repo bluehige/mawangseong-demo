@@ -7,6 +7,7 @@ func build_title() -> void:
 	root._refresh_campaign_save_status()
 	var screen := panel(Rect2(0, 0, 1920, 1080), "TitleWorkspace")
 	screen.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	preload("res://scripts/ui/DifficultyFeaturesUI.gd").seal(root)
 	var backgrounds: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(BACKGROUND_CATALOG))
 	var background_id := choose_background_id(root.campaign_profile, root.update3_profile, backgrounds)
 	screen.set_meta("background_id", background_id)

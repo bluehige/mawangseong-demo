@@ -1,0 +1,27 @@
+{
+  "asset": "hollow_armor_throne_paladin",
+  "kind": "portrait_victory",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/portrait_victory/attempt1.png",
+  "sha256": "44bf592af7401cd616e411e951c99e4b6b5d4f2ab658d2fca2455727608846e3",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-8fb93506-fc62-4e96-8d1d-aa9418937450.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.27401183835331405,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/assembled/portrait_victory-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 22339,
+    "after_resize": 2630
+  },
+  "pass_all": true
+}

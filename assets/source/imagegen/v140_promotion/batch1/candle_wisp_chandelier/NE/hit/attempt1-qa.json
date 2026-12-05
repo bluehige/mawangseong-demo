@@ -1,0 +1,180 @@
+{
+  "asset": "candle_wisp_chandelier",
+  "kind": "row",
+  "direction": "NE",
+  "slot": "hit",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/NE/hit/attempt1.png",
+  "sha256": "455e76bec6419e111378ae90c89f049bc5e7670a343338a385cc44af046e1736",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-a57e0956-3c2a-46da-9f8d-efa30d08a79a.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.4613653938117477,
+  "native_alpha": true,
+  "failures": [
+    "Human rest contact review: NE hit has a pale gray-white halo around the entire wax body and lower silhouette, unlike approved clean NE idle. Regenerate crisp nonemissive edges, no whole-body outline/haze. Keep SCREEN-LEFT staff and true rear camera; glow only tight around existing flames and lantern apertures."
+  ],
+  "frames": [
+    {
+      "slot": "hit",
+      "frame": 0,
+      "cell": 0,
+      "height": 165,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 41.625974757271045,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 9.340659340659341,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "hit",
+      "frame": 1,
+      "cell": 1,
+      "height": 182,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 40.18577080381033,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 9.340659340659341,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": false,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "consistency": {
+    "silhouette_area": [
+      17295,
+      18483
+    ],
+    "area_spread_fraction": 0.0664095254066745,
+    "area_cv": 0.03320476270333725,
+    "mean_rgb": [
+      [
+        194.7316341728479,
+        140.6702395848398,
+        91.9982760681809
+      ],
+      [
+        194.24713579974141,
+        140.8336332395686,
+        95.06487367111768
+      ]
+    ],
+    "max_pairwise_mean_rgb_distance": 3.108931813064749,
+    "body_centroids": [
+      [
+        125.76496097137901,
+        157.16282162474704
+      ],
+      [
+        127.19282583996105,
+        143.51274143807822
+      ]
+    ],
+    "equipment_proxies": {
+      "brass_frame": {
+        "frames": [
+          {
+            "pixels": 9222,
+            "centroid": [
+              127.53328995879419,
+              164.44599869876382
+            ]
+          },
+          {
+            "pixels": 10125,
+            "centroid": [
+              128.91920987654322,
+              153.2642962962963
+            ]
+          }
+        ],
+        "presence_proxy": [
+          1,
+          1
+        ],
+        "presence_fraction": 1.0,
+        "min_to_median_area_ratio": 0.953326097069313,
+        "max_centroid_shift_px": 11.267264203690328
+      }
+    },
+    "glow_bright_color_pixels": [
+      8374,
+      8622
+    ],
+    "limits": {
+      "area_spread": 0.4,
+      "mean_rgb_delta": 35,
+      "equipment_centroid_px": null
+    },
+    "limitations": "Equipment is COLOR+REGION proxy, not semantic detection. Presence/occlusion and skill brighter-glow require human contact-sheet confirmation. Death silhouette/position changes are intentional and reported, not forced equal.",
+    "failures": [],
+    "pass_all": true
+  },
+  "transforms": [
+    {
+      "source_bbox": [
+        318,
+        188,
+        760,
+        632
+      ],
+      "scale": 0.4053452115812918,
+      "destination": [
+        38,
+        54
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1441,
+        160,
+        1883,
+        625
+      ],
+      "scale": 0.4053452115812918,
+      "destination": [
+        38,
+        45
+      ],
+      "body_foot232": true
+    }
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 526696,
+    "after_resize": 1707
+  },
+  "visible_islands": 114,
+  "island_owner_conflicts": 0,
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "particle_ownership": "whole connected visible islands: contained body seed owns entire fringe; seedless particles require unique nearest-body owner; touching bodies rejected; max distance30% source bay; bbox within own bay plus15% angled-equipment allowance",
+  "pass_all": false,
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/assembled/rows/NE/hit/attempt1.png",
+  "human_review_rejection": "Human rest contact review: NE hit has a pale gray-white halo around the entire wax body and lower silhouette, unlike approved clean NE idle. Regenerate crisp nonemissive edges, no whole-body outline/haze. Keep SCREEN-LEFT staff and true rear camera; glow only tight around existing flames and lantern apertures."
+}

@@ -81,29 +81,28 @@ static func label_height(label: Label, width: float) -> float:
 	return height+maxi(0,lines-1)*label.get_theme_constant("line_spacing")+2
 
 static func grow_feed(panel: Control, speaker: Label, body: Label) -> void:
-	# Battle reactions stay nonmodal, with a bounded width and measured height.
-	var right := 50.0
-	speaker.position.x = maxf(speaker.position.x,right)
-	body.position.x = maxf(body.position.x,right)
+	# Battle reactions stay compact nonmodal side toasts at their authored small scale.
+	var right := 18.0
 	if UISettings.is_mobile_input():
-		right = 64.0
-		if not panel.get_meta("mobile_text_inset",false):
-			speaker.position.x = maxf(speaker.position.x+20,right)
-			body.position.x = maxf(body.position.x+20,right)
-			panel.set_meta("mobile_text_inset",true)
+		right = 24.0
 		panel.clip_contents = true
 	var width := minf(panel.size.x,1920.0-48.0)
 	panel.size.x = width
-	var name_height := maxf(36,label_height(speaker,width-speaker.position.x-right)+4)
-	fit_label(speaker,Rect2(speaker.position,Vector2(width-speaker.position.x-right,name_height)))
-	body.position.y = speaker.position.y+name_height+8
-	var needed := label_height(body,width-body.position.x-right)+8
-	panel.size.y = maxf(panel.size.y,body.position.y+needed+24)
-	panel.size.y = minf(panel.size.y,520)
-	fit_label(body,Rect2(body.position,Vector2(width-body.position.x-right,panel.size.y-body.position.y-24)))
+	var speaker_w := maxf(60.0,width-speaker.position.x-right)
+	var body_w := maxf(60.0,width-body.position.x-right)
+	for lbl in [speaker,body]:
+		lbl.set_meta("dialogue_layout_managed",true)
+		lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		lbl.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+		lbl.clip_text = false
+	var name_height := maxf(22.0,label_height(speaker,speaker_w)+2.0)
+	speaker.size = Vector2(speaker_w,name_height)
+	body.position.y = speaker.position.y+name_height+4.0
+	var needed := label_height(body,body_w)+4.0
+	panel.size.y = clampf(maxf(panel.size.y,body.position.y+needed+14.0),80.0,220.0)
+	body.size = Vector2(body_w,maxf(24.0,panel.size.y-body.position.y-12.0))
 	panel.position.x = clampf(panel.position.x,24,1920-panel.size.x-24)
 	panel.position.y = clampf(panel.position.y,24,1080-panel.size.y-24)
-	panel.set_meta("dialogue_inner_margin",24)
 
 static func scrolling_text(label: RichTextLabel) -> void:
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

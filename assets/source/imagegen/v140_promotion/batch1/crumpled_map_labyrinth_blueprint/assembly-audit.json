@@ -1,0 +1,886 @@
+{
+  "selected_rows": [
+    {
+      "direction": "SE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/SE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            123,
+            225,
+            415,
+            512
+          ],
+          "scale": 0.6363636363636364,
+          "destination": [
+            35,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            666,
+            225,
+            957,
+            511
+          ],
+          "scale": 0.6363636363636364,
+          "destination": [
+            35,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1211,
+            223,
+            1502,
+            511
+          ],
+          "scale": 0.6363636363636364,
+          "destination": [
+            35,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1753,
+            226,
+            2043,
+            511
+          ],
+          "scale": 0.6363636363636364,
+          "destination": [
+            35,
+            52
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/SE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            86,
+            242,
+            306,
+            463
+          ],
+          "scale": 0.8198198198198198,
+          "destination": [
+            38,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            453,
+            242,
+            673,
+            465
+          ],
+          "scale": 0.8198198198198198,
+          "destination": [
+            38,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            805,
+            242,
+            1025,
+            464
+          ],
+          "scale": 0.8198198198198198,
+          "destination": [
+            38,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1141,
+            243,
+            1365,
+            465
+          ],
+          "scale": 0.8198198198198198,
+          "destination": [
+            36,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1495,
+            242,
+            1719,
+            466
+          ],
+          "scale": 0.8198198198198198,
+          "destination": [
+            36,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1853,
+            242,
+            2075,
+            462
+          ],
+          "scale": 0.8198198198198198,
+          "destination": [
+            37,
+            53
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/SE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            67,
+            228,
+            304,
+            481
+          ],
+          "scale": 0.7222222222222222,
+          "destination": [
+            42,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            415,
+            229,
+            700,
+            479
+          ],
+          "scale": 0.7222222222222222,
+          "destination": [
+            25,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            769,
+            239,
+            1068,
+            482
+          ],
+          "scale": 0.7222222222222222,
+          "destination": [
+            20,
+            59
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1124,
+            229,
+            1408,
+            480
+          ],
+          "scale": 0.7222222222222222,
+          "destination": [
+            25,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1481,
+            226,
+            1732,
+            480
+          ],
+          "scale": 0.7222222222222222,
+          "destination": [
+            37,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1833,
+            227,
+            2085,
+            480
+          ],
+          "scale": 0.7222222222222222,
+          "destination": [
+            37,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/SE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            82,
+            244,
+            320,
+            487
+          ],
+          "scale": 0.7520661157024794,
+          "destination": [
+            38,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            436,
+            244,
+            674,
+            486
+          ],
+          "scale": 0.7520661157024794,
+          "destination": [
+            38,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            789,
+            244,
+            1026,
+            487
+          ],
+          "scale": 0.7520661157024794,
+          "destination": [
+            39,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1137,
+            244,
+            1373,
+            487
+          ],
+          "scale": 0.7520661157024794,
+          "destination": [
+            39,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1489,
+            244,
+            1723,
+            486
+          ],
+          "scale": 0.7520661157024794,
+          "destination": [
+            40,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1838,
+            244,
+            2075,
+            486
+          ],
+          "scale": 0.7520661157024794,
+          "destination": [
+            39,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/SE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            219,
+            199,
+            560,
+            523
+          ],
+          "scale": 0.5652173913043478,
+          "destination": [
+            31,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1489,
+            221,
+            1840,
+            531
+          ],
+          "scale": 0.5652173913043478,
+          "destination": [
+            29,
+            57
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/SE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            129,
+            234,
+            449,
+            530
+          ],
+          "scale": 0.6186666666666667,
+          "destination": [
+            29,
+            54
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            651,
+            273,
+            992,
+            535
+          ],
+          "scale": 0.6186666666666667,
+          "destination": [
+            22,
+            74
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1175,
+            315,
+            1527,
+            541
+          ],
+          "scale": 0.6186666666666667,
+          "destination": [
+            19,
+            98
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1688,
+            360,
+            2063,
+            541
+          ],
+          "scale": 0.6186666666666667,
+          "destination": [
+            12,
+            126
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/NE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            114,
+            212,
+            419,
+            527
+          ],
+          "scale": 0.5777777777777777,
+          "destination": [
+            40,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            658,
+            212,
+            966,
+            528
+          ],
+          "scale": 0.5777777777777777,
+          "destination": [
+            39,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1201,
+            211,
+            1503,
+            527
+          ],
+          "scale": 0.5777777777777777,
+          "destination": [
+            41,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1744,
+            211,
+            2057,
+            527
+          ],
+          "scale": 0.5777777777777777,
+          "destination": [
+            37,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/NE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            88,
+            232,
+            343,
+            484
+          ],
+          "scale": 0.7250996015936255,
+          "destination": [
+            35,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            442,
+            231,
+            694,
+            482
+          ],
+          "scale": 0.7250996015936255,
+          "destination": [
+            36,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            788,
+            232,
+            1045,
+            481
+          ],
+          "scale": 0.7250996015936255,
+          "destination": [
+            35,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1134,
+            232,
+            1389,
+            482
+          ],
+          "scale": 0.7250996015936255,
+          "destination": [
+            35,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1481,
+            232,
+            1736,
+            482
+          ],
+          "scale": 0.7250996015936255,
+          "destination": [
+            35,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1834,
+            232,
+            2080,
+            482
+          ],
+          "scale": 0.7250996015936255,
+          "destination": [
+            39,
+            51
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/NE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            84,
+            253,
+            307,
+            462
+          ],
+          "scale": 0.7918088737201365,
+          "destination": [
+            39,
+            68
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            434,
+            254,
+            687,
+            462
+          ],
+          "scale": 0.7918088737201365,
+          "destination": [
+            28,
+            68
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            781,
+            254,
+            1074,
+            462
+          ],
+          "scale": 0.7918088737201365,
+          "destination": [
+            12,
+            68
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1145,
+            254,
+            1388,
+            462
+          ],
+          "scale": 0.7918088737201365,
+          "destination": [
+            32,
+            68
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1495,
+            254,
+            1714,
+            462
+          ],
+          "scale": 0.7918088737201365,
+          "destination": [
+            41,
+            68
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1851,
+            253,
+            2072,
+            462
+          ],
+          "scale": 0.7918088737201365,
+          "destination": [
+            40,
+            68
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/NE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            99,
+            311,
+            328,
+            547
+          ],
+          "scale": 0.7711864406779662,
+          "destination": [
+            39,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            452,
+            311,
+            681,
+            547
+          ],
+          "scale": 0.7711864406779662,
+          "destination": [
+            39,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            806,
+            311,
+            1036,
+            547
+          ],
+          "scale": 0.7711864406779662,
+          "destination": [
+            39,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1159,
+            310,
+            1390,
+            547
+          ],
+          "scale": 0.7711864406779662,
+          "destination": [
+            39,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1514,
+            311,
+            1744,
+            547
+          ],
+          "scale": 0.7711864406779662,
+          "destination": [
+            39,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1869,
+            311,
+            2099,
+            547
+          ],
+          "scale": 0.7711864406779662,
+          "destination": [
+            39,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/NE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            413,
+            204,
+            735,
+            530
+          ],
+          "scale": 0.5617283950617284,
+          "destination": [
+            37,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1408,
+            244,
+            1758,
+            539
+          ],
+          "scale": 0.5617283950617284,
+          "destination": [
+            29,
+            66
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/NE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            123,
+            240,
+            408,
+            535
+          ],
+          "scale": 0.6190476190476191,
+          "destination": [
+            40,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            646,
+            250,
+            963,
+            535
+          ],
+          "scale": 0.6190476190476191,
+          "destination": [
+            30,
+            56
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1171,
+            291,
+            1500,
+            535
+          ],
+          "scale": 0.6190476190476191,
+          "destination": [
+            26,
+            81
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1681,
+            350,
+            2054,
+            535
+          ],
+          "scale": 0.6190476190476191,
+          "destination": [
+            12,
+            117
+          ],
+          "body_foot232": true
+        }
+      ]
+    }
+  ],
+  "simplifications": "one compass crown,2 scroll wings,3 close dotted route marks,one pointer",
+  "algorithm": "0183d whole-island-owner-v2; bay-group seeds for party/vehicle, same thresholds and common-row scale"
+}

@@ -1,0 +1,28 @@
+# v1.5.2 Launch Polish Update (Steam Announcement)
+
+## Cleaner UI, Non-Blocking Guides & Sharper Late-Game Feel
+
+Following your feedback on v1.5.0–1.5.1, **v1.5.2** polishes the entire experience across **UI clarity, onboarding guidance, late-game combat feel, and multi-cycle save compatibility**.
+
+[h2]1. Simplified UI & Extension Screen Polish[/h2]
+[list]
+[*][b]5 Extension Screens Unified[/b]: Polished text scaling (`1.0x–1.3x`), scrolling, and trilingual layouts across Campaign Mode, Front Selection, Region Route, Duo Link Loadout, and Chronicle screens (also fixed a missing enemy name translation in Outpost Watch Reports).
+[*][b]Build Filters & Lighter HUD[/b]: Added **All / Facilities / Traps / Decorations** filters to the build tray, streamlined Monster screen tabs onto a single clean row, and decluttered battle HUD hints.
+[/list]
+
+[h2]2. Non-Blocking One-Time Guides for 1.5.x Features[/h2]
+[list]
+[*]Added unobtrusive, non-pausing top-banner tips introducing **Road Placement, Trap Synergies, Telegraph Counters, Demon Powers, and Castle Heart / Decorations** exactly once when first encountered.
+[*]Veteran saves (`DAY 10+` or `Cycle 2+`) are protected against repeated popups.
+[/list]
+
+[h2]3. Demon Power Scaling & Hard Late-Game Tuning[/h2]
+[list]
+[*][b]Satisfying Demon Powers[/b]: `Dark Shockwave` now scales with Castle Stage and deals max-HP percentage damage so it stays impactful against late-game elites, while `Binding Veil` and `Throne Aegis` cost less mana.
+[*][b]Sharper Strategy Rewards[/b]: Tuned `Blast Mine` scaling, `Fear Statue` / high-tier decoration costs, and Hard late-game wave pacing—making traps, road positioning, and Demon Powers noticeably rewarding while keeping Normal mode 100% clearable without extras.
+[/list]
+
+[h2]4. Multi-Cycle & Legacy Save Compatibility[/h2]
+[list]
+[*]Completed full regression verification across Cycle 1→2→3 Front & Demon Council flows and legacy saves (`v1.3.3–v1.5.1`). Your existing campaigns continue seamlessly.
+[/list]

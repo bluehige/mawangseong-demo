@@ -1,0 +1,23 @@
+{
+  "asset": "river_frog_monsoon_singer",
+  "kind": "row",
+  "direction": "NE",
+  "slot": "death",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/NE/death/attempt1.png",
+  "sha256": "19e0ebeb3a615a75c58c1a18aa0528efc28ec8867376251193d717a1fb3be299",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-6872e77f-7d51-4e08-b516-a6af80b48738.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.161366284097962,
+  "native_alpha": true,
+  "failures": [
+    "Source frame boundary contact"
+  ],
+  "pass_all": false
+}

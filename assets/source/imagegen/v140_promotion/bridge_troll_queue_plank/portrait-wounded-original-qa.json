@@ -1,0 +1,20 @@
+{
+  "source": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/portrait-wounded-original.png",
+  "sha256": "bf6a7bdeaf72f4034160cb311035df8ce3c4d1839f38d3fdb41de724fff91d5e",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.3955056737101562,
+  "native_alpha": true,
+  "pass_all": true,
+  "failures": [],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 27080,
+    "after_resize": 2001
+  },
+  "assembled": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/assembled/portrait-wounded.png"
+}

@@ -27,6 +27,10 @@ static func for_unit(id: String, path: String) -> Dictionary:
 	if path==profile.get("source_path",""): return profile
 	for entry in profile.directions.values():
 		if path==entry.sheet: return profile
+	var indexed: Dictionary = path_index.get(path,{})
+	if not indexed.is_empty():
+		var form: Dictionary = units[indexed.id]
+		if str(form.get("monster_id",""))==id: return form
 	return {}
 
 static func direction_for_path(path: String) -> Dictionary:

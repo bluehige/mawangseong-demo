@@ -1,0 +1,27 @@
+{
+  "asset": "under_bed_shadow_shadow_assassin",
+  "kind": "portrait_wounded",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/portrait_wounded/attempt1.png",
+  "sha256": "51bb3102505fe5327563ee91c557dd5f23b16d7f08a816c3766755218261404b",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-6e12ceb2-1c4d-4593-9d03-8dffea8e7b08.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.2880059725942375,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/assembled/portrait_wounded-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 26214,
+    "after_resize": 2277
+  },
+  "pass_all": true
+}

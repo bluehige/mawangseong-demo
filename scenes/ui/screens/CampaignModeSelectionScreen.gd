@@ -9,8 +9,8 @@ const UXTheme = preload("res://scripts/ui/UIUXTheme.gd")
 const UIFontScript = preload("res://scripts/ui/UIFont.gd")
 const DESIGN_SIZE := Vector2(1920, 1080)
 const MODE_RECTS := {
-	"front_chronicle": Rect2(176, 300, 748, 520),
-	"council_season": Rect2(996, 300, 748, 520)
+	"front_chronicle": Rect2(176, 224, 748, 624),
+	"council_season": Rect2(996, 224, 748, 624)
 }
 
 var profile: Dictionary = {}
@@ -71,16 +71,31 @@ func _build() -> void:
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	content_root.add_child(shade)
 
-	_add_label(content_root, "다음 30일을 선택하세요", Rect2(176, 68, 1100, 68), 44, Color("#fff3d2"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_EMPHASIS)
-	_add_label(content_root, "%d회차 · 선택한 회차의 규칙과 기록은 서로 분리됩니다." % cycle_index, Rect2(180, 140, 1120, 38), 20, Color("#c9bfd2"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_BODY)
-	_add_label(content_root, "CAMPAIGN MODE", Rect2(1320, 82, 424, 40), 18, Color("#cfa9ee"), HORIZONTAL_ALIGNMENT_RIGHT, UIFontScript.ROLE_EMPHASIS)
-	_add_label(content_root, "전선은 기존 경로를 이어가고, 의회는 DAY 1에서 새 규칙으로 시작합니다.", Rect2(176, 214, 1568, 36), 18, Color("#d7cedf"), HORIZONTAL_ALIGNMENT_CENTER, UIFontScript.ROLE_BODY)
+	_add_label(content_root, _loc("다음 30일 모드 선택", "Choose Your Next 30 Days", "选择下个30天模式"), Rect2(176, 62, 1568, 66), 44, Color("#fff3d2"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_EMPHASIS)
+	_add_label(content_root, _loc("%d회차 · 전선 연대기 또는 마왕 의회 중 하나를 고르세요.", "Cycle %d · Pick Front Chronicle or Demon Council.", "第%d周目 · 请选择前线编年史或魔王议会。") % cycle_index, Rect2(180, 138, 1560, 44), 20, Color("#c9bfd2"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_BODY)
 
-	_build_mode(CampaignModeServiceScript.FRONT_MODE_ID, "기존 전선과 심장", ["레온·셀렌·로만 전선", "마왕성 심장과 합동 기억", "다음 회차 DAY 4 준비"])
-	_build_mode(CampaignModeServiceScript.COUNCIL_MODE_ID, "지역과 표결의 새 회차", ["5개 지역 중 3개 선택", "전초기지·확장 구역·왕관", "신규 의회 회차 DAY 1"])
+	_build_mode(
+		CampaignModeServiceScript.FRONT_MODE_ID,
+		_loc("기존 전선과 심장", "Existing Fronts & Castle Heart", "现有前线与城之心"),
+		[
+			_loc("레온·셀렌·로만 전선", "Leon · Selen · Roman Fronts", "里昂·塞伦·罗曼前线"),
+			_loc("마왕성 심장과 합동기", "Castle Heart & Duo Links", "魔王城之心与合击技"),
+			_loc("DAY 4부터 진행", "Starts on DAY 4", "从第4天开始")
+		]
+	)
+	_build_mode(
+		CampaignModeServiceScript.COUNCIL_MODE_ID,
+		_loc("지역과 표결의 새 회차", "Regions & Council Votes", "区域与议会表决"),
+		[
+			_loc("5개 지역 중 3개 선택", "Choose 3 of 5 Regions", "5个区域中选3个"),
+			_loc("전초기지·확장 구역·왕관", "Outpost · Expansion · Crown", "前哨·扩建区·王冠"),
+			_loc("DAY 1부터 진행", "Starts on DAY 1", "从第1天开始")
+		]
+	)
 
-	_add_label(content_root, "모드 선택은 새 회차 저장에 기록됩니다. 진행 중 v4 회차에는 적용되지 않습니다.", Rect2(396, 874, 1128, 34), 17, Color("#bcb2c5"), HORIZONTAL_ALIGNMENT_CENTER, UIFontScript.ROLE_BODY)
-	var cancel_button := _add_button(content_root, "뒤로가기", Rect2(760, 942, 400, 64), Callable(self, "_cancel"), false)
+	var cancel_h := 72.0 if UISettings.is_touch_ui() else 64.0
+	var cancel_label := _loc("뒤로가기", "Back", "返回") if UISettings.is_mobile_input() else _loc("뒤로가기 · ESC", "Back · ESC", "返回 · ESC")
+	var cancel_button := _add_button(content_root, cancel_label, Rect2(740, 912, 440, cancel_h), Callable(self, "_cancel"), false)
 	cancel_button.name = "CampaignModeCancelButton"
 	cancel_button.visible = allow_cancel
 
@@ -93,6 +108,10 @@ func _build() -> void:
 	_fit_design_canvas()
 
 
+func _loc(ko: String, en: String, zh: String) -> String:
+	return zh if LanguageSettings.locale == "zh_CN" else en if LanguageSettings.locale == "en" else ko
+
+
 func _build_mode(mode_id: String, kicker: String, features: Array[String]) -> void:
 	var definition: Dictionary = catalog.get(mode_id, {})
 	var reason := CampaignModeServiceScript.lock_reason(profile, mode_id, catalog)
@@ -103,6 +122,7 @@ func _build_mode(mode_id: String, kicker: String, features: Array[String]) -> vo
 	button.name = "CampaignModeButton_%s" % mode_id
 	button.position = rect.position
 	button.size = rect.size
+	button.clip_contents = true
 	button.mouse_filter = Control.MOUSE_FILTER_STOP
 	button.text = ""
 	button.disabled = locked
@@ -112,23 +132,56 @@ func _build_mode(mode_id: String, kicker: String, features: Array[String]) -> vo
 	button.add_theme_stylebox_override("pressed", _style(Color("#0d0913fa"), Color("#fff0b0"), 4, 14))
 	button.add_theme_stylebox_override("disabled", _style(Color("#100d16ec"), Color("#55465e"), 2, 14))
 	button.pressed.connect(_choose_mode.bind(mode_id))
-	button.tooltip_text = reason if locked else str(definition.get("summary", ""))
+	button.tooltip_text = LanguageSettings.ui_text(reason if locked else str(definition.get("summary", "")))
 	content_root.add_child(button)
-	var state_text := "잠김" if locked else "선택 가능"
-	_add_label(button, state_text, Rect2(38, 34, 620, 28), 15, Color("#81768a") if locked else accent.lightened(0.18), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_EMPHASIS)
-	_add_label(button, str(definition.get("display_name", mode_id)), Rect2(38, 84, 664, 58), 34, Color("#938b99") if locked else Color("#fff6df"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_EMPHASIS)
-	_add_label(button, kicker, Rect2(38, 148, 664, 36), 20, Color("#aaa1ae") if locked else accent, HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_EMPHASIS)
-	_add_label(button, str(definition.get("summary", "")), Rect2(38, 202, 664, 76), 18, Color("#918996") if locked else Color("#d8d0df"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_BODY)
+
+	var body := VBoxContainer.new()
+	body.name = "ModeCardBody_%s" % mode_id
+	body.position = Vector2(38, 28)
+	body.size = Vector2(rect.size.x - 76, rect.size.y - 56)
+	body.clip_contents = true
+	body.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	body.add_theme_constant_override("separation", 10)
+	button.add_child(body)
+
+	var state_text := _loc("잠김", "Locked", "未解锁") if locked else _loc("선택 가능", "Available", "可选")
+	_add_flow_label(body, state_text, 18, Color("#81768a") if locked else accent.lightened(0.18), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_EMPHASIS)
+	_add_flow_label(body, LanguageSettings.ui_text(str(definition.get("display_name", mode_id))), 34, Color("#938b99") if locked else Color("#fff6df"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_EMPHASIS)
+	_add_flow_label(body, kicker, 20, Color("#aaa1ae") if locked else accent, HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_EMPHASIS)
+	_add_flow_label(body, LanguageSettings.ui_text(str(definition.get("summary", ""))), 18, Color("#918996") if locked else Color("#d8d0df"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_BODY)
+
 	var divider := ColorRect.new()
-	divider.position = Vector2(38, 304)
-	divider.size = Vector2(672, 1)
+	divider.custom_minimum_size = Vector2(rect.size.x - 76, 1)
 	divider.color = Color("#5d4c67")
 	divider.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	button.add_child(divider)
-	for index in features.size():
-		_add_label(button, "—  %s" % features[index], Rect2(42, 328 + index * 46, 650, 34), 17, Color("#88808d") if locked else Color("#e5dce8"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_BODY)
-	var footer := reason if locked else "이 회차로 시작"
-	_add_label(button, footer, Rect2(38, 470, 672, 30), 15, Color("#786f80") if locked else accent.lightened(0.2), HORIZONTAL_ALIGNMENT_CENTER, UIFontScript.ROLE_EMPHASIS)
+	body.add_child(divider)
+
+	for feature in features:
+		_add_flow_label(body, "• %s" % feature, 18, Color("#88808d") if locked else Color("#e5dce8"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_BODY)
+
+	var spacer := Control.new()
+	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	body.add_child(spacer)
+
+	var footer := LanguageSettings.ui_text(reason) if locked else _loc("이 모드로 시작", "Start this mode", "以此模式开始")
+	_add_flow_label(body, footer, 18, Color("#786f80") if locked else accent.lightened(0.2), HORIZONTAL_ALIGNMENT_CENTER, UIFontScript.ROLE_EMPHASIS)
+
+
+func _add_flow_label(parent: Control, text_value: String, font_size: int, color: Color, alignment: HorizontalAlignment, role: String) -> Label:
+	var label := Label.new()
+	label.text = text_value
+	label.horizontal_alignment = alignment
+	label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.add_theme_font_override("font", UIFontScript.font_for_role(role))
+	label.add_theme_font_size_override("font_size", UISettings.scaled_font_size(maxi(18, font_size)))
+	label.add_theme_color_override("font_color", color)
+	label.tooltip_text = label.text
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(label)
+	return label
 
 
 func _choose_mode(mode_id: String) -> void:

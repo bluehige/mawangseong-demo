@@ -1,0 +1,23 @@
+{
+  "asset": "mole_digger_drill_foreman",
+  "kind": "row",
+  "direction": "NE",
+  "slot": "skill",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/NE/skill/attempt1.png",
+  "sha256": "fbad5c08f9488e7f3cb0fb8add7872e845e56186a8a4a721515e06b8d5375abc",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-5ae3c8d5-1f90-4bff-8ec9-4d2ee8193090.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.6016516081112705,
+  "native_alpha": true,
+  "failures": [
+    "Connected visible bodies touch across frames"
+  ],
+  "pass_all": false
+}

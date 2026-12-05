@@ -1,0 +1,23 @@
+{
+  "asset": "candle_wisp_chandelier",
+  "kind": "row",
+  "direction": "NE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/NE/idle/attempt1.png",
+  "sha256": "72fb15627b23c185b3069a40a723f39f685184a4bf05e9d5585b11474aa1ee5b",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-9717a2e5-c2af-4bb5-8cd7-0ff863e80712.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 165,
+  "alpha_max": 252,
+  "transparent_fraction": 0.0,
+  "native_alpha": false,
+  "failures": [
+    "Missing genuine native alpha"
+  ],
+  "pass_all": false
+}

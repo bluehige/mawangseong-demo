@@ -1,0 +1,20 @@
+{
+  "job": {
+    "asset": "stone_sentinel_rolling_boulder",
+    "kind": "portrait_victory",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "destination": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch2\\stone_sentinel_rolling_boulder\\portrait_victory\\attempt1.png",
+    "prompt": "Use case: stylized-concept. ONE square native transparent UI PORTRAIT. Reference1 production bible identity,reference2 existing promotion atlas framing only,reference3 approved bold concept. APPROVED BOLD TIER2 DESIGN: A broad ROUND BOULDER-armored charcoal gargoyle, huge curved rock plates form a nearly spherical body, enormous stone gauntlets, low rounded rock helmet with tiny horns, circular back rock plates. Controlled orange molten cracks glow between plates, not actual destructive fire. Low wide forward rolling-ready SE pose, friendly amber eyes. No castle towers. COLOR DIRECTION: Cool blue-gray round stone plates, local copper-orange crack light; no gold, no moss castle. Fixed production simplification: one nearly spherical rock shell,2 massive gauntlets,one large round stone mace,2 tiny horns,3 thick crack channels. 0147 remake clean soft-painted modeled2D chibi, warm cute noble tone, restrained saturation, upper-left key light, cool ambient. NO white sticker outline or glowing perimeter around the entire unit. Natural material highlights are allowed, magic light only at existing local points. Centered FRONT3/4 BUST, same head scale and crop as existing promotion portraits; proud joyful warm smile. Show face(s) and signature major promoted equipment/glow. For party show the compact squad faces; for vehicle/bear show rider and signature front. Bottom torso naturally cropped, transparent margin at top/sides. No full-body feet, frame, text, background, scenery, shadows or checkerboard. Final512x512. TIGHT UI CROP OVERRIDE: group heads and signature headgear occupy most of the square, shoulders fill the lower area. NOT a miniature full-body sprite or character sheet. Lower torso, vehicle wheels, legs and bear feet MUST be outside the crop. For a vehicle party, show captain/companion HEADS and upper cart rim only. Face readability takes priority over fitting an entire flag, tool or vehicle.  BATCH2 COLOR LOCK: Cool blue-gray round stone plates, local copper-orange crack light; no gold, no moss castle.. Preserve all bold large equipment from approved concept. No whole-unit white sticker border, ground shadow or outer haze; actual native alpha0 outside opaque materials. Local glow only on existing small emitters.  Keep carved friendly stone face and small horns, never human skin, flesh or hair. Portrait emotion uses carved brows/eyes, head tilt and core intensity. ",
+    "referenced_image_paths": [
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch2\\stone_sentinel_rolling_boulder\\bible\\attempt1.png",
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch2\\portrait-reference.png",
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\concept3\\stone_sentinel_rolling_boulder\\attempt1.png"
+    ],
+    "job_path": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch2\\jobs\\stone_sentinel_rolling_boulder-portrait_victory-SE-idle-1.json"
+  },
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-370712af-b51e-436f-8c23-a02bbe965868.png",
+  "status": "RECORDED",
+  "source_sha256": "92aae5cf57482b103976972b11010f0ac55f529624962591aa06fe39f0fe931a"
+}

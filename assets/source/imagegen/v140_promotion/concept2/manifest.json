@@ -1,0 +1,73 @@
+{
+  "task": "0183b",
+  "target_version": "1.4.0",
+  "runtime_connection": false,
+  "status": "TIER2_SELECTED_0183C",
+  "units": {
+    "spore_healer_rescue_lantern": {
+      "species": "spore_healer",
+      "title": "야간 구조대장 모리",
+      "axis": "높고 전진하는 구조대장",
+      "accent": "흰색·금색",
+      "direction": "빨간 점박이 갓·주조색·얼굴형만 정체성으로 남긴다. 크게 자란 갓 테두리에 여러 포자 등불, 금색 십자 자수의 흰 구급 망토, 큰 약초 배낭과 약병 탄띠, 긴 랜턴 창, 치유 포자 무리로 머리·의상·도구·등·동반 소품을 함께 바꾼다. 자신 있게 달려 나가는 구조대장. 흰색·금색 보조색, 위로 자라는 실루엣.",
+      "tier2": "Enlarged scarlet spotted mushroom cap with a ring of glowing honey-gold spore lanterns hanging from its rim; a white rescue commander cape with gold cross embroidery over a structured white-and-gold healer coat; a LARGE herb backpack rising behind the cap, glass potion bandoliers across the torso; a long heavy GOLD LANTERN LANCE, softly glowing healing spores above and beside the shoulders. Confident forward-running SE pose, experienced cheerful rescue captain. Tall forward silhouette, strong white and gold secondary colors.",
+      "tier3": "A grand scarlet spotted mushroom captain crown-cap with TWO TIERS of hanging golden lantern pods; a bright white-and-gold ceremonial rescue coat with broad armored shoulders and long flying split cape; a towering apothecary rescue backpack with large glass potion cylinders and bundled herbs above shoulders; an OVERSIZED crystal lantern lance twice as substantial as tier2; a luminous golden spore escort halo following the cape. Brave dynamic forward stride. Monumental rescue commander, major evolution, tall silhouette; still warm cute mushroom face, NOT an ordinary mushroom wearing a small bag."
+    },
+    "spore_healer_shelter_cap": {
+      "species": "spore_healer",
+      "title": "버섯 성소 모리",
+      "axis": "옆으로 넓은 성소",
+      "accent": "청록·연두 발광",
+      "direction": "빨간 점박이 갓·주조색·얼굴형만 정체성으로 남긴다. 갓은 두 배로 펼친 성소 지붕, 아래는 빛나는 포자 비 커튼, 위는 작은 버섯 탑·이끼 정원·등불이다. 몸은 긴 청록 사제 로브, 도구는 뿌리 달린 큰 종으로 교체한다. 청록·연두 발광, 옆으로 넓고 듬직한 성소 실루엣.",
+      "tier2": "A HUGE RED SPOTTED UMBRELLA-CAP, about twice the original canopy span, shaped as a broad curved sanctuary roof. Small mushroom tower, moss garden terraces and tiny lanterns grow ON TOP of the cap. A curtain of luminous teal/lime healing spore rain hangs from the canopy, contained above the feet. Long teal priest robes with soft gold trim, calm wise face. Replace the old staff with a LARGE ROOTED BRONZE SANCTUARY BELL held beside the body, roots curling back toward the robe. Wide horizontal sanctuary silhouette. Keep a clear full body, not a building hiding the face.",
+      "tier3": "A living MUSHROOM CATHEDRAL: enormous RED SPOTTED TWO-LAYER curved roof-cap, branching mini mushroom bell towers and a lush moss terrace garden with jewel lanterns on top. A broad luminous teal/lime spore-rain sanctuary curtain forms a vaulted protective canopy around the character. Elaborate flowing teal priest robes and large leaf-shaped crystal clasps. A HUGE root-wrapped crystal-and-bronze bell forms an anchored ceremonial tool. Wider and grander than tier2, a warm tiny forest sanctuary with Mori visible underneath; must remain a cute mushroom character, not an empty landscape."
+    },
+    "bridge_troll_queue_plank": {
+      "species": "bridge_troll",
+      "title": "관문지기 벙벙",
+      "axis": "위로 큰 관문",
+      "accent": "쇠·주황 발광",
+      "direction": "푸른 돌 피부·이끼 머리·순한 얼굴형만 정체성으로 남긴다. 통행 판자는 쇠로 보강한 거대한 성문 문짝, 어깨는 다리 난간 돌기둥 견갑, 머리는 다리 아치 돌 왕관, 허리는 통행 종과 쇠사슬로 바꾼다. 문짝의 주황 룬이 빛나고 당당히 버티는 위로 큰 관문지기.",
+      "tier2": "The gentle BLUE STONE troll becomes a TOWERING GATEKEEPER: old tiny plank replaced by a HUGE iron-reinforced castle GATE LEAF carried vertically as a barricade, orange glowing runes inset in stone/iron. Heavy stone bridge-railing PILLAR PAULDRONS on both shoulders, a bridge-ARCH stone crown rising over moss hair, leather-and-iron guardian apron armor, toll bells and heavy chains at the waist. Firm planted confident SE stance. Tall vertical silhouette, kind dependable eyes, iron and warm orange glow secondary colors.",
+      "tier3": "A living CASTLE GATE COLOSSUS, cute and warm: huge BLUE STONE troll with towering double bridge-arch crown and twin stone tower shoulder bastions. A giant iron-and-stone rune-etched PORTCULLIS GATE SHIELD reaches almost from ground to crown; massive reinforced guardian armor, thick chained toll-bell waist, orange crystal keystone and brilliant orange gate runes. Proud deeply grounded stance. Dramatically taller, more architectural and better armored than tier2, gentle kind face clearly visible between stone towers, never intimidating or violent."
+    },
+    "bridge_troll_shelter_plank": {
+      "species": "bridge_troll",
+      "title": "수호 석상 벙벙",
+      "axis": "옆으로 넓은 수호상",
+      "accent": "붉은 망토·푸른 수정",
+      "direction": "푸른 돌 피부·이끼 머리·순한 얼굴형만 정체성으로 남긴다. 양팔에 다리 아치 모양 탑방패 두 개, 등과 몸에 이끼 꽃·발광 수정, 목수건은 긴 붉은 망토로 바꾼다. 뒤에 동료를 숨길 넓은 등, 푸른 수정 발광, 옆으로 큰 수호 석상.",
+      "tier2": "The gentle BLUE STONE troll becomes a BROAD PROTECTIVE STATUE. BOTH forearms carry substantial stone BRIDGE-ARCH TOWER SHIELDS, opening sideways like protective wings. Blue luminous crystals and tiny moss flowers grow across shoulders, arms and back. The old red neckerchief becomes a LONG RICH RED GUARDIAN CAPE; broad layered stone guardian armor with a visible safe shelter gap behind the back. Calm heroic SE stance with wide planted feet, very kind reassuring eyes. Horizontal wide silhouette, red cape and blue crystal glow secondary colors.",
+      "tier3": "A colossal warm GUARDIAN MONUMENT: BLUE STONE troll with an ENORMOUS pair of sweeping stone BRIDGE-ARCH BASTION SHIELDS on both arms and a broad arched stone back-aegis, making a huge protective wing-like silhouette. A flourishing moss-flower garden and towering BLUE GLOWING CRYSTAL clusters grow from the living stone shoulders/back. A long royal RED CAPE drapes from broad stone pauldrons and parts to suggest shelter for friends behind. Large blue crystal keystone in the chest. Very wide, solid and magnificent compared with tier2; calm gentle face remains obvious, no trapped companions or frightening faces."
+    }
+  },
+  "generation_limit": 30,
+  "planned_calls": 8,
+  "chosen": {
+    "spore_healer_rescue_lantern_tier2": "assets/source/imagegen/v140_promotion/concept2/spore_healer_rescue_lantern_tier2/attempt1.png",
+    "spore_healer_rescue_lantern_tier3": "assets/source/imagegen/v140_promotion/concept2/spore_healer_rescue_lantern_tier3/attempt2.png",
+    "spore_healer_shelter_cap_tier2": "assets/source/imagegen/v140_promotion/concept2/spore_healer_shelter_cap_tier2/attempt1.png",
+    "spore_healer_shelter_cap_tier3": "assets/source/imagegen/v140_promotion/concept2/spore_healer_shelter_cap_tier3/attempt1.png",
+    "bridge_troll_queue_plank_tier2": "assets/source/imagegen/v140_promotion/concept2/bridge_troll_queue_plank_tier2/attempt1.png",
+    "bridge_troll_queue_plank_tier3": "assets/source/imagegen/v140_promotion/concept2/bridge_troll_queue_plank_tier3/attempt1.png",
+    "bridge_troll_shelter_plank_tier2": "assets/source/imagegen/v140_promotion/concept2/bridge_troll_shelter_plank_tier2/attempt1.png",
+    "bridge_troll_shelter_plank_tier3": "assets/source/imagegen/v140_promotion/concept2/bridge_troll_shelter_plank_tier3/attempt1.png"
+  },
+  "missing": [],
+  "actual_generation_count": 9,
+  "selection_date": "2026-11-10",
+  "selected_intensity": 2,
+  "selected_concepts": [
+    "spore_healer_rescue_lantern_tier2",
+    "spore_healer_shelter_cap_tier2",
+    "bridge_troll_queue_plank_tier2",
+    "bridge_troll_shelter_plank_tier2"
+  ],
+  "unselected_reuse_forbidden": [
+    "spore_healer_rescue_lantern_tier3",
+    "spore_healer_shelter_cap_tier3",
+    "bridge_troll_queue_plank_tier3",
+    "bridge_troll_shelter_plank_tier3"
+  ],
+  "chosen_note": "chosen preserves historical technical-QA candidates at BOTH tiers; current user selection is selected_concepts only."
+}

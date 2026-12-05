@@ -1,0 +1,893 @@
+{
+  "selected_rows": [
+    {
+      "direction": "SE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/SE/idle/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            41,
+            108,
+            502,
+            635
+          ],
+          "scale": 0.40227703984819735,
+          "destination": [
+            35,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            587,
+            106,
+            1048,
+            635
+          ],
+          "scale": 0.40227703984819735,
+          "destination": [
+            35,
+            19
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1128,
+            106,
+            1592,
+            635
+          ],
+          "scale": 0.40227703984819735,
+          "destination": [
+            34,
+            19
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1674,
+            107,
+            2136,
+            635
+          ],
+          "scale": 0.40227703984819735,
+          "destination": [
+            35,
+            20
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/SE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            15,
+            158,
+            360,
+            578
+          ],
+          "scale": 0.5023696682464455,
+          "destination": [
+            41,
+            21
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            374,
+            158,
+            723,
+            580
+          ],
+          "scale": 0.5023696682464455,
+          "destination": [
+            40,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            730,
+            159,
+            1083,
+            581
+          ],
+          "scale": 0.5023696682464455,
+          "destination": [
+            39,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1097,
+            158,
+            1447,
+            582
+          ],
+          "scale": 0.5023696682464455,
+          "destination": [
+            40,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1460,
+            158,
+            1807,
+            579
+          ],
+          "scale": 0.5023696682464455,
+          "destination": [
+            41,
+            21
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1824,
+            158,
+            2168,
+            580
+          ],
+          "scale": 0.5023696682464455,
+          "destination": [
+            41,
+            21
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/SE/attack/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            26,
+            184,
+            318,
+            554
+          ],
+          "scale": 0.5745257452574526,
+          "destination": [
+            44,
+            19
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            382,
+            193,
+            681,
+            556
+          ],
+          "scale": 0.5745257452574526,
+          "destination": [
+            42,
+            23
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            735,
+            194,
+            1066,
+            557
+          ],
+          "scale": 0.5745257452574526,
+          "destination": [
+            33,
+            24
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1104,
+            186,
+            1431,
+            560
+          ],
+          "scale": 0.5745257452574526,
+          "destination": [
+            34,
+            19
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1477,
+            185,
+            1785,
+            557
+          ],
+          "scale": 0.5745257452574526,
+          "destination": [
+            39,
+            19
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1839,
+            185,
+            2135,
+            555
+          ],
+          "scale": 0.5745257452574526,
+          "destination": [
+            43,
+            19
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/SE/skill/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            16,
+            163,
+            357,
+            548
+          ],
+          "scale": 0.5520833333333334,
+          "destination": [
+            34,
+            19
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            378,
+            175,
+            716,
+            548
+          ],
+          "scale": 0.5520833333333334,
+          "destination": [
+            34,
+            26
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            742,
+            180,
+            1078,
+            549
+          ],
+          "scale": 0.5520833333333334,
+          "destination": [
+            35,
+            29
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1101,
+            176,
+            1444,
+            548
+          ],
+          "scale": 0.5520833333333334,
+          "destination": [
+            33,
+            27
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1463,
+            162,
+            1806,
+            548
+          ],
+          "scale": 0.5520833333333334,
+          "destination": [
+            33,
+            19
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1824,
+            162,
+            2162,
+            548
+          ],
+          "scale": 0.5520833333333334,
+          "destination": [
+            34,
+            19
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/SE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            139,
+            32,
+            875,
+            712
+          ],
+          "scale": 0.30687830687830686,
+          "destination": [
+            15,
+            23
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1087,
+            99,
+            1843,
+            716
+          ],
+          "scale": 0.30687830687830686,
+          "destination": [
+            12,
+            43
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/SE/death/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            40,
+            138,
+            499,
+            621
+          ],
+          "scale": 0.4142857142857143,
+          "destination": [
+            33,
+            32
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            567,
+            183,
+            1028,
+            621
+          ],
+          "scale": 0.4142857142857143,
+          "destination": [
+            32,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1074,
+            222,
+            1563,
+            621
+          ],
+          "scale": 0.4142857142857143,
+          "destination": [
+            26,
+            67
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1578,
+            277,
+            2138,
+            621
+          ],
+          "scale": 0.4142857142857143,
+          "destination": [
+            12,
+            89
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/NE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            45,
+            69,
+            517,
+            645
+          ],
+          "scale": 0.3680555555555556,
+          "destination": [
+            41,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            588,
+            67,
+            1069,
+            645
+          ],
+          "scale": 0.3680555555555556,
+          "destination": [
+            39,
+            19
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1135,
+            68,
+            1608,
+            645
+          ],
+          "scale": 0.3680555555555556,
+          "destination": [
+            41,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1676,
+            73,
+            2152,
+            645
+          ],
+          "scale": 0.3680555555555556,
+          "destination": [
+            40,
+            21
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/NE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            21,
+            146,
+            352,
+            575
+          ],
+          "scale": 0.4964871194379391,
+          "destination": [
+            46,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            380,
+            145,
+            711,
+            572
+          ],
+          "scale": 0.4964871194379391,
+          "destination": [
+            46,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            738,
+            145,
+            1070,
+            575
+          ],
+          "scale": 0.4964871194379391,
+          "destination": [
+            45,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1090,
+            146,
+            1428,
+            574
+          ],
+          "scale": 0.4964871194379391,
+          "destination": [
+            44,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1451,
+            146,
+            1779,
+            574
+          ],
+          "scale": 0.4964871194379391,
+          "destination": [
+            46,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1813,
+            146,
+            2153,
+            575
+          ],
+          "scale": 0.4964871194379391,
+          "destination": [
+            43,
+            20
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/NE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            28,
+            183,
+            344,
+            574
+          ],
+          "scale": 0.5449871465295629,
+          "destination": [
+            42,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            380,
+            185,
+            706,
+            572
+          ],
+          "scale": 0.5449871465295629,
+          "destination": [
+            39,
+            22
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            729,
+            184,
+            1096,
+            571
+          ],
+          "scale": 0.5449871465295629,
+          "destination": [
+            28,
+            22
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1097,
+            184,
+            1424,
+            570
+          ],
+          "scale": 0.5449871465295629,
+          "destination": [
+            39,
+            23
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1467,
+            182,
+            1790,
+            570
+          ],
+          "scale": 0.5449871465295629,
+          "destination": [
+            40,
+            21
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1822,
+            184,
+            2136,
+            574
+          ],
+          "scale": 0.5449871465295629,
+          "destination": [
+            42,
+            20
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/NE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            24,
+            158,
+            354,
+            588
+          ],
+          "scale": 0.4953271028037383,
+          "destination": [
+            46,
+            19
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            381,
+            161,
+            706,
+            588
+          ],
+          "scale": 0.4953271028037383,
+          "destination": [
+            47,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            738,
+            166,
+            1078,
+            588
+          ],
+          "scale": 0.4953271028037383,
+          "destination": [
+            44,
+            23
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1098,
+            165,
+            1444,
+            588
+          ],
+          "scale": 0.4953271028037383,
+          "destination": [
+            42,
+            22
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1457,
+            161,
+            1783,
+            588
+          ],
+          "scale": 0.4953271028037383,
+          "destination": [
+            47,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1815,
+            160,
+            2136,
+            588
+          ],
+          "scale": 0.4953271028037383,
+          "destination": [
+            48,
+            20
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/NE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            285,
+            19,
+            877,
+            669
+          ],
+          "scale": 0.3271604938271605,
+          "destination": [
+            31,
+            19
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1276,
+            90,
+            1892,
+            671
+          ],
+          "scale": 0.3271604938271605,
+          "destination": [
+            27,
+            42
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/NE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            36,
+            65,
+            502,
+            633
+          ],
+          "scale": 0.37389770723104054,
+          "destination": [
+            41,
+            20
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            558,
+            142,
+            1060,
+            635
+          ],
+          "scale": 0.37389770723104054,
+          "destination": [
+            34,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1087,
+            220,
+            1590,
+            635
+          ],
+          "scale": 0.37389770723104054,
+          "destination": [
+            34,
+            77
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1626,
+            281,
+            2141,
+            634
+          ],
+          "scale": 0.37389770723104054,
+          "destination": [
+            31,
+            100
+          ],
+          "body_foot232": true
+        }
+      ]
+    }
+  ],
+  "bible": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/bible/attempt1.png",
+  "portraits": {
+    "base": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/portrait_base/attempt1.png",
+    "victory": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/portrait_victory/attempt1.png",
+    "wounded": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/portrait_wounded/attempt1.png"
+  },
+  "operations": "Whole connected visible islands; touching bodies/ambiguous particles reject, no clipping into separate frames. One uniform scale per row, translate body foot232; alpha1..8 cleanup only. Raw originals preserved. No recolor/shape correction/background removal.",
+  "simplification_intent": "관문 룬3개·통행종1개·굵은사슬1줄·덩굴1줄로 고정한다. 성문 문짝·양어깨 돌기둥·아치 왕관의 큰 덩어리는 유지한다.",
+  "observed_limit": "Small leaf/embroidery/particle counts and cloth folds may vary; all major forms and local luminous points retained."
+}

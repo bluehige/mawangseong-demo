@@ -34,6 +34,7 @@ static func advance(game: Node, source: Dictionary, defenders: Dictionary, day: 
 	var changes: Array = []
 	if grade!=str(source.get("grade","E")):
 		next = Buildings.initial(game,grade)
+		next["facility_daily"]=source.get("facility_daily",{}).duplicate(true)
 		next["specializations"] = source.get("specializations",{}).duplicate(true)
 		next.resources = source.resources.duplicate(true); next.serial = source.serial
 		# Preserve fixed facility identity, upgrades and capacity at the new sockets.
@@ -129,13 +130,31 @@ static func advance(game: Node, source: Dictionary, defenders: Dictionary, day: 
 	var food_limit: int = Members.income(stage) if grade in ["D","C"] else 2147483647
 	for id in defenders:
 		var target: Dictionary = defenders[id]
+		var cost: int = int(roster.get(id,{}).get("upkeep",0))
+		if Members.is_road_target(target):
+			var origin := Vector2i(int(target.road[0]), int(target.road[1]))
+			var candidates := Members.valid_road_cells(next)
+			candidates.sort_custom(func(a, b):
+				var da := absi(a.x - origin.x) + absi(a.y - origin.y)
+				var db := absi(b.x - origin.x) + absi(b.y - origin.y)
+				if da != db: return da < db
+				if a.y != b.y: return a.y < b.y
+				return a.x < b.x)
+			var chosen := Vector2i(-999, -999)
+			for c in candidates:
+				if Members.occupant(assigned, {"road": [c.x, c.y]}) == "":
+					chosen = c; break
+			if chosen == Vector2i(-999, -999) or upkeep + cost > food_limit:
+				waiting.append(id)
+			else:
+				assigned[id] = {"road": [chosen.x, chosen.y]}; upkeep += cost
+			continue
 		var points: Array = next.defense_points.get(target.building,[])
 		var slot := int(target.slot)
 		if slot<0 or slot>=points.size() or Members.occupant(assigned,{"building":target.building,"slot":slot})!="":
 			slot = -1
 			for i in range(points.size()):
 				if Members.occupant(assigned,{"building":target.building,"slot":i})=="": slot = i; break
-		var cost: int = int(roster.get(id,{}).get("upkeep",0))
 		if slot<0 or upkeep+cost>food_limit: waiting.append(id)
 		else:
 			assigned[id] = {"building":target.building,"slot":slot}; upkeep += cost

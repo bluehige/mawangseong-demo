@@ -13,6 +13,9 @@ const MODE_IDS := [FRONT_MODE_ID, COUNCIL_MODE_ID]
 
 static func default_profile() -> Dictionary:
 	return {
+		"update4_bond_events_seen": [],
+		"monster_codex_unlocked_ids": [],
+		"unlocked_memory_ids": [],
 		"campaign_modes": {"update3_any_front_cleared": false, "council_season_unlocked": false, "council_season_clears": 0, "open_council_rule": false},
 		"regions": {"discovered_ids": [], "mastery_by_region": {}, "charters_completed": [], "completed_ids": []},
 		"rivals": {"rival_brassa": {"day30_representative_defeats": 0}, "rival_vesper": {"day30_representative_defeats": 0}, "rival_mirella": {"day30_representative_defeats": 0}, "letters_seen": [], "champion_wins": 0},

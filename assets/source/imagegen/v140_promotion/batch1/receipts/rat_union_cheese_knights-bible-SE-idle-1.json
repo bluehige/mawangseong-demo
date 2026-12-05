@@ -1,0 +1,18 @@
+{
+  "job": {
+    "asset": "rat_union_cheese_knights",
+    "kind": "bible",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "destination": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch1\\rat_union_cheese_knights\\bible\\attempt1.png",
+    "prompt": "Use case: stylized-concept. ONE transparent RGBA CHARACTER BIBLE. Reference is approved concept, preserve its drastic promoted shape and all large equipment, never revert to base. APPROVED BOLD TIER2 DESIGN: ONE compact unit of EXACTLY THREE cute gray RAT KNIGHTS with pink ears: three simple silver helmets and plate tabards, triangular yellow cheese shields, fork lances and one short shared glowing golden cheese pennant. Tight triangular formation, tall upright knight silhouette. Each rat face readable at tiny scale, no crowd, no separate ground tiles. COLOR DIRECTION: Silver armor and muted cheese yellow, blue-gray tabards. Fixed production simplification: exactly3 rats,3 cheese shields,3 short fork spears,one pennant; huddle touching. 0147 remake clean soft-painted modeled2D chibi, warm cute noble tone, restrained saturation, upper-left key light, cool ambient. EXACTLY THREE separated full-body equal-scale views in equal thirds: FRONT, SE FRONT3/4 toward bottomRIGHT, NE BACK3/4 toward upperRIGHT. REAR view must show back of helmet/hood/cape/vehicle, not second front face. Each party/vehicle is ONE complete unit per third. Below views:7 color swatches ['858B91', 'C4CCD0', 'D4B85F', 'B78892', '697E96', '6B5949', '343C46'] and concise English feature list, SIZE SMALL. Transparent margins, no background panel/paper/ground/shadow/checkerboard. All major shapes and local glow visible. Keep each entire view within central70% of its third.",
+    "referenced_image_paths": [
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\concept3\\rat_union_cheese_knights\\attempt1.png"
+    ],
+    "job_path": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch1\\jobs\\rat_union_cheese_knights-bible-SE-idle-1.json"
+  },
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-f2a2f7b1-2a76-41f9-bd31-cd020c10be73.png",
+  "status": "RECORDED",
+  "source_sha256": "05a6935fceaa8d564f28f3e362056090dc6c0e69658491b6089e420251835612"
+}

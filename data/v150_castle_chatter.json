@@ -1,0 +1,226 @@
+{
+  "solo": {
+    "slime": [
+      {
+        "ko": "말랑하게 바닥 점검 중이에요~",
+        "en": "Squishing around on floor patrol duty~",
+        "zh_CN": "软乎乎地巡逻检查地板中~"
+      },
+      {
+        "ko": "오늘 간식 타임은 언제죠?",
+        "en": "When is snack time today, Boss?",
+        "zh_CN": "今天什么时候发点心呀？"
+      },
+      {
+        "ko": "끈적함도 최상, 기분도 최상!",
+        "en": "Top stickiness and top mood today!",
+        "zh_CN": "黏糊度满分，心情也满分！"
+      }
+    ],
+    "goblin": [
+      {
+        "ko": "창날 광내기는 내가 일등이지.",
+        "en": "Nobody polishes a spearhead better than me.",
+        "zh_CN": "擦亮长矛我可是第一名。"
+      },
+      {
+        "ko": "용사 녀석들, 오늘도 혼내준다.",
+        "en": "Let those heroes come. We're ready.",
+        "zh_CN": "勇者们敢来，今天也好好教训他们。"
+      },
+      {
+        "ko": "수당은 금화로 챙겨 주는 거지?",
+        "en": "Overtime bonus comes in shiny gold, right?",
+        "zh_CN": "加班费会发金币的，对吧？"
+      }
+    ],
+    "imp": [
+      {
+        "ko": "불꽃 온도 적당해~ 앗 뜨거!",
+        "en": "Flame temp looks steady—ouch, hot!",
+        "zh_CN": "火焰温度刚刚好——哎呀好烫！"
+      },
+      {
+        "ko": "마력 좀 아껴 쓰자고, 후후.",
+        "en": "Gotta save some spark for the big fight.",
+        "zh_CN": "得留点魔力给大战才行，嘿嘿。"
+      },
+      {
+        "ko": "날개 먼지 털고 대기 완료!",
+        "en": "Wings dusted and standing by!",
+        "zh_CN": "抖抖翅膀，待命完成！"
+      }
+    ],
+    "kobold_scout": [
+      {
+        "ko": "복도 냄새 이상 무! 안전해요!",
+        "en": "Corridor scent is clear! All safe!",
+        "zh_CN": "走廊气味无异常！非常安全！"
+      },
+      {
+        "ko": "발소리 들리면 제가 먼저 짖어요!",
+        "en": "If footsteps come, I'll bark first!",
+        "zh_CN": "听到脚步声我第一个通知大家！"
+      }
+    ],
+    "spore_healer": [
+      {
+        "ko": "촉촉한 포자가 솔솔 피어오르네요.",
+        "en": "Fresh soothing spores are drifting gently.",
+        "zh_CN": "湿润的治愈孢子正轻轻飘散呢。"
+      },
+      {
+        "ko": "다친 동료가 없으니 평화로워요.",
+        "en": "Peaceful halls with nobody hurt today.",
+        "zh_CN": "大家都没受伤，真是和平的一天。"
+      }
+    ],
+    "stone_sentinel": [
+      {
+        "ko": "돌벽처럼 묵묵히 지킨다.",
+        "en": "Standing steady like ancient stone.",
+        "zh_CN": "如石墙般沉稳守候于此。"
+      },
+      {
+        "ko": "갑옷 틈새 먼지 털어내는 중.",
+        "en": "Brushing pebbles from my shoulder plates.",
+        "zh_CN": "正在清理石甲缝隙里的灰尘。"
+      }
+    ],
+    "war_drummer": [
+      {
+        "ko": "둥둥~ 박자 맞추기 연습 중!",
+        "en": "Boom-ba-doom! Warming up the war beat!",
+        "zh_CN": "咚咚~正在练习战鼓节拍！"
+      },
+      {
+        "ko": "내 북소리면 사기가 백 배 오르지!",
+        "en": "One drumroll boosts everyone's spirit!",
+        "zh_CN": "只要我一敲鼓，士气立刻飙升！"
+      }
+    ],
+    "moon_tracker": [
+      {
+        "ko": "창밖 달빛 각도를 가늠하는 중.",
+        "en": "Checking moonbeam angles from the parapet.",
+        "zh_CN": "正在测算窗外月光的角度。"
+      },
+      {
+        "ko": "화살촉 점검 끝. 표적만 남았다.",
+        "en": "Arrows fletched. Only targets left.",
+        "zh_CN": "箭头检查完毕，只等目标现身。"
+      }
+    ],
+    "mimic_porter": [
+      {
+        "ko": "금화 한 닢도 허투루 안 세지!",
+        "en": "Not a single coin escapes my count!",
+        "zh_CN": "一枚金币也不会算错的！"
+      },
+      {
+        "ko": "뚜껑 닫고 보물 냄새 감시 중.",
+        "en": "Lid latched, guarding that gold aroma.",
+        "zh_CN": "盖好盖子，严密看守宝物香气。"
+      }
+    ],
+    "_default": [
+      {
+        "ko": "오늘도 마왕성 경계 이상 무!",
+        "en": "Castle watch is calm and steady today!",
+        "zh_CN": "今天魔王城警戒也一切正常！"
+      },
+      {
+        "ko": "동료들이랑 호흡 맞춰 보는 중.",
+        "en": "Syncing up patrols with the squad.",
+        "zh_CN": "正在和同伴们调整巡逻节奏。"
+      }
+    ]
+  },
+  "pairs": [
+    {
+      "pair": ["slime", "goblin"],
+      "lines": [
+        {
+          "speaker": 0,
+          "ko": "곱 오빠, 내 탄력 어때요?",
+          "en": "Hey Gob, check out this bounce!",
+          "zh_CN": "哥布哥哥，你看我弹性好吗？"
+        },
+        {
+          "speaker": 1,
+          "ko": "오, 오늘도 방어력 탱탱한데!",
+          "en": "Whoa, looking extra sturdy today!",
+          "zh_CN": "哇，今天的防御也特别弹韧！"
+        }
+      ]
+    },
+    {
+      "pair": ["imp", "goblin"],
+      "lines": [
+        {
+          "speaker": 0,
+          "ko": "창끝에 불 살짝 붙여 줄까?",
+          "en": "Want a little flame on that spear?",
+          "zh_CN": "要不要给你的矛尖加点小火苗？"
+        },
+        {
+          "speaker": 1,
+          "ko": "됐거든! 손잡이 탄단 말이야!",
+          "en": "No thanks! You'll char the shaft!",
+          "zh_CN": "才不要！会把木柄烧焦的！"
+        }
+      ]
+    },
+    {
+      "pair": ["slime", "spore_healer"],
+      "lines": [
+        {
+          "speaker": 0,
+          "ko": "모리 언니 포자 향기 좋아요~",
+          "en": "Mori's spores smell so soothing~",
+          "zh_CN": "莫莉姐姐的孢子香气好好闻~"
+        },
+        {
+          "speaker": 1,
+          "ko": "푸딩도 촉촉하게 잘 자랐네.",
+          "en": "Stay bouncy and hydrated, Pudding.",
+          "zh_CN": "布丁也要保持水润有弹性哦。"
+        }
+      ]
+    },
+    {
+      "pair": ["stone_sentinel", "war_drummer"],
+      "lines": [
+        {
+          "speaker": 1,
+          "ko": "돌콩 씨 방패로 박자 좀 맞출까?",
+          "en": "Dolkong, can I drum on your shield?",
+          "zh_CN": "石豆先生，能在你的盾上敲节拍吗？"
+        },
+        {
+          "speaker": 0,
+          "ko": "전투 시작하면 그때 두드려라.",
+          "en": "Wait until the battle horns blow.",
+          "zh_CN": "等战斗开始时再敲吧。"
+        }
+      ]
+    },
+    {
+      "pair": ["kobold_scout", "moon_tracker"],
+      "lines": [
+        {
+          "speaker": 0,
+          "ko": "저기 발자국 냄새 맡아 봤어?",
+          "en": "Did you catch that trail scent over there?",
+          "zh_CN": "那边脚印的气味你闻到了吗？"
+        },
+        {
+          "speaker": 1,
+          "ko": "응. 사거리 안에만 오면 끝이야.",
+          "en": "Yep. One step into range and they're done.",
+          "zh_CN": "嗯，只要踏入射程就结束了。"
+        }
+      ]
+    }
+  ]
+}

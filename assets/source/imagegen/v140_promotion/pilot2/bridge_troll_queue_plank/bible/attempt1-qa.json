@@ -1,0 +1,21 @@
+{
+  "asset": "bridge_troll_queue_plank",
+  "kind": "bible",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/bible/attempt1.png",
+  "sha256": "c4deda146a80a1ea79383033c3e20123559ddc54c7dca65fb8f6a8f018770e3a",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-1c6b3e36-06dd-4a3d-b1f6-4e086be077e8.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.3614320086327753,
+  "native_alpha": true,
+  "failures": [],
+  "pass_all": true
+}

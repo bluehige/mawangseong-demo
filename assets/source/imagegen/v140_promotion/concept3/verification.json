@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "forms": 32,
+  "generated_concepts": 28,
+  "generation_count": 33,
+  "native_alpha": "28/28",
+  "foot232": "28/28",
+  "edge_zero": "28/28",
+  "provenance_images": 66,
+  "comparison_boards": 17,
+  "implementation_counts": {
+    "가": 0,
+    "나": 14,
+    "다": 18
+  },
+  "duplicate_behavior_max": 1,
+  "shared_behavior_group_max": 2,
+  "old_png_changes": 0,
+  "prohibited_changes": 0,
+  "godot": "NOT_RUN",
+  "full_review": "NOT_REQUESTED",
+  "source_policy": "UNSUPPORTED_SOURCE_ONLY"
+}

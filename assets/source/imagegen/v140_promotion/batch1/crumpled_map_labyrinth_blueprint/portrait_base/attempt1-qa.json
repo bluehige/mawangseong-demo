@@ -1,0 +1,27 @@
+{
+  "asset": "crumpled_map_labyrinth_blueprint",
+  "kind": "portrait_base",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/portrait_base/attempt1.png",
+  "sha256": "eada9dadc29c0136a94db2f034c741ead5ef8222b048705737ae5fe172ecfaeb",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-cd40f1e8-ad58-4f7b-8cd2-c84cf9ac0413.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.25918400830261823,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/assembled/portrait_base-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 26820,
+    "after_resize": 2824
+  },
+  "pass_all": true
+}

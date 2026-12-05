@@ -240,5 +240,1704 @@
     },
     "combat_sprite": "res://assets/sprites/uiux3d/imp_ember_shaman_sheet.png",
     "balance_note": "유대 25가 필요한 지속 지원 분기. 화염 숙련자보다 순간 화력은 낮고 생존과 구역 유지가 높다."
+  },
+  "kobold_scout_expedition_captain": {
+    "id": "kobold_scout_expedition_captain",
+    "monster_id": "kobold_scout",
+    "branch": "expedition_captain",
+    "display_name": "원정 선장 로로",
+    "display_name_en": "Expedition Captain Roro",
+    "display_name_zh_CN": "远征船长洛洛",
+    "role_tag": "expedition_captain",
+    "role_summary": "원정을 이끌어 보상을 늘리고 함께 돌아온 동료를 성장시킨다.",
+    "implementation_grade": "다",
+    "stage": 1,
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 120,
+      "mana": 60,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.08,
+      "move_speed": 1.08
+    },
+    "unlock_day": 12,
+    "nominal_join_day_draft": 1,
+    "unlock_from_join_day": true,
+    "behavior_id": "expedition_captain",
+    "behavior_status": "implemented_0189a",
+    "ai_behavior": "default",
+    "combat_sprite": "res://assets/sprites/monsters/v140_promotion/kobold_scout_expedition_captain_se_sheet.png",
+    "portrait": "res://assets/sprites/portraits/v140_promotion/kobold_scout_expedition_captain_base.png",
+    "portrait_variants": {
+      "victory": "res://assets/sprites/portraits/v140_promotion/kobold_scout_expedition_captain_victory.png",
+      "wounded": "res://assets/sprites/portraits/v140_promotion/kobold_scout_expedition_captain_wounded.png"
+    },
+    "icon": "res://assets/sprites/portraits/v140_promotion/kobold_scout_expedition_captain_base.png",
+    "skill_upgrade": {
+      "skill_id": "rumor_boost",
+      "summary": "초안: 전투 효과는 유지. 성공 원정의 기본 금화 보상 +12%, 생환한 동행 몬스터 경험치 +15%(자신 제외), 결산당 1회.",
+      "summary_en": "Successful expedition: base gold +12%; surviving companions gain +15% expedition EXP.",
+      "summary_zh_CN": "远征成功：基础金币+12%，生还同伴获得15%远征经验。"
+    },
+    "behavior_parameters": {
+      "expedition_gold_multiplier": 1.12,
+      "companion_xp_multiplier": 1.15,
+      "settlement_once": true
+    },
+    "role_summary_en": "Successful expedition: base gold +12%; surviving companions gain +15% expedition EXP.",
+    "role_summary_zh_CN": "远征成功：基础金币+12%，生还同伴获得15%远征经验。",
+    "balance_note": "0189 adopted design values; balance review in stage 5."
+  },
+  "kobold_scout_thousand_tracks": {
+    "id": "kobold_scout_thousand_tracks",
+    "monster_id": "kobold_scout",
+    "branch": "thousand_tracks",
+    "display_name": "천 발자국 로로",
+    "display_name_en": "Thousand Tracks Roro",
+    "display_name_zh_CN": "千踪幻术洛洛",
+    "role_tag": "thousand_tracks",
+    "role_summary": "여러 갈래 가짜 발자국으로 적 무리의 진로를 흩뜨린다.",
+    "implementation_grade": "다",
+    "stage": 1,
+    "required_level": 3,
+    "required_bond": 25,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 140,
+      "mana": 80,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.08,
+      "def": 1.06
+    },
+    "unlock_day": 12,
+    "nominal_join_day_draft": 1,
+    "unlock_from_join_day": true,
+    "behavior_id": "thousand_tracks",
+    "behavior_status": "implemented_0189a",
+    "ai_behavior": "default",
+    "combat_sprite": "res://assets/sprites/monsters/v140_promotion/kobold_scout_thousand_tracks_se_sheet.png",
+    "portrait": "res://assets/sprites/portraits/v140_promotion/kobold_scout_thousand_tracks_base.png",
+    "portrait_variants": {
+      "victory": "res://assets/sprites/portraits/v140_promotion/kobold_scout_thousand_tracks_victory.png",
+      "wounded": "res://assets/sprites/portraits/v140_promotion/kobold_scout_thousand_tracks_wounded.png"
+    },
+    "icon": "res://assets/sprites/portraits/v140_promotion/kobold_scout_thousand_tracks_base.png",
+    "skill_upgrade": {
+      "skill_id": "false_footprints",
+      "summary": "초안: 반경260px의 일반 적 최대5명을 3개 가짜 경로에 나누어 3초 유도. 기존 둔화×0.62·CD9 유지.",
+      "summary_en": "Send up to five ordinary enemies along three false paths for 3 seconds.",
+      "summary_zh_CN": "引导最多5名普通敌人沿3条假路走3秒。"
+    },
+    "behavior_parameters": {
+      "false_paths": 3,
+      "max_redirect_targets": 5,
+      "redirect_seconds": 3.0
+    },
+    "role_summary_en": "Send up to five ordinary enemies along three false paths for 3 seconds.",
+    "role_summary_zh_CN": "引导最多5名普通敌人沿3条假路走3秒。",
+    "balance_note": "0189 adopted design values; balance review in stage 5."
+  },
+  "spore_healer_rescue_lantern": {
+    "id": "spore_healer_rescue_lantern",
+    "monster_id": "spore_healer",
+    "branch": "rescue_lantern",
+    "display_name": "야간 구조대장 모리",
+    "display_name_en": "Night Rescue Captain Mori",
+    "display_name_zh_CN": "夜间救援队长茉莉",
+    "role_tag": "rescue_healer",
+    "role_summary": "배치 범위 안 위급한 아군에게 다가가 회복을 먼저 건넨다.",
+    "implementation_grade": "나",
+    "stage": 1,
+    "required_level": 3,
+    "required_bond": 25,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 100,
+      "mana": 90,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.08,
+      "move_speed": 1.08
+    },
+    "unlock_day": 12,
+    "nominal_join_day_draft": 7,
+    "unlock_from_join_day": true,
+    "behavior_id": "rescue_lantern",
+    "behavior_status": "implemented_0189b",
+    "ai_behavior": "default",
+    "combat_sprite": "res://assets/sprites/monsters/v140_promotion/spore_healer_rescue_lantern_se_sheet.png",
+    "portrait": "res://assets/sprites/portraits/v140_promotion/spore_healer_rescue_lantern_base.png",
+    "portrait_variants": {
+      "victory": "res://assets/sprites/portraits/v140_promotion/spore_healer_rescue_lantern_victory.png",
+      "wounded": "res://assets/sprites/portraits/v140_promotion/spore_healer_rescue_lantern_wounded.png"
+    },
+    "icon": "res://assets/sprites/portraits/v140_promotion/spore_healer_rescue_lantern_base.png",
+    "skill_upgrade": {
+      "skill_id": "spore_mend",
+      "summary": "초안: 포자 재생 CD7→6초, 회복46·기본 대상수 유지.",
+      "cooldown_reduction": 1,
+      "summary_en": "Approach wounded allies and mend every 6 seconds.",
+      "summary_zh_CN": "靠近受伤伙伴，每6秒施放再生。"
+    },
+    "behavior_parameters": {},
+    "role_summary_en": "Approach wounded allies and mend every 6 seconds.",
+    "role_summary_zh_CN": "靠近受伤伙伴，每6秒施放再生。",
+    "balance_note": "0189 adopted design values; balance review in stage 5."
+  },
+  "spore_healer_shelter_cap": {
+    "id": "spore_healer_shelter_cap",
+    "monster_id": "spore_healer",
+    "branch": "shelter_cap",
+    "display_name": "버섯 성소 모리",
+    "display_name_en": "Mushroom Sanctuary Mori",
+    "display_name_zh_CN": "蘑菇圣所茉莉",
+    "role_tag": "stationary_cleanser",
+    "role_summary": "배치 지점에 남아 몰려든 아군이 해로운 효과를 씻도록 돕는다.",
+    "implementation_grade": "나",
+    "stage": 1,
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 120,
+      "mana": 60,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.12,
+      "def": 1.08
+    },
+    "unlock_day": 12,
+    "nominal_join_day_draft": 7,
+    "unlock_from_join_day": true,
+    "behavior_id": "shelter_cap",
+    "behavior_status": "implemented_0189b",
+    "ai_behavior": "default",
+    "combat_sprite": "res://assets/sprites/monsters/v140_promotion/spore_healer_shelter_cap_se_sheet.png",
+    "portrait": "res://assets/sprites/portraits/v140_promotion/spore_healer_shelter_cap_base.png",
+    "portrait_variants": {
+      "victory": "res://assets/sprites/portraits/v140_promotion/spore_healer_shelter_cap_victory.png",
+      "wounded": "res://assets/sprites/portraits/v140_promotion/spore_healer_shelter_cap_wounded.png"
+    },
+    "icon": "res://assets/sprites/portraits/v140_promotion/spore_healer_shelter_cap_base.png",
+    "skill_upgrade": {
+      "skill_id": "cleansing_bloom",
+      "summary": "초안: 정화 개화 CD12→10초, 회복24·정화1개 유지.",
+      "cooldown_reduction": 2,
+      "summary_en": "Stay at the post and cleanse every 10 seconds.",
+      "summary_zh_CN": "留守岗位，每10秒净化。"
+    },
+    "behavior_parameters": {},
+    "role_summary_en": "Stay at the post and cleanse every 10 seconds.",
+    "role_summary_zh_CN": "留守岗位，每10秒净化。",
+    "balance_note": "0189 adopted design values; balance review in stage 5."
+  },
+  "stone_sentinel_wall_colossus": {
+    "id": "stone_sentinel_wall_colossus",
+    "monster_id": "stone_sentinel",
+    "branch": "wall_colossus",
+    "display_name": "성벽 거인 돌콩",
+    "display_name_en": "Wall Colossus Dolkong",
+    "display_name_zh_CN": "城墙巨像石豆",
+    "role_tag": "wall_colossus",
+    "role_summary": "뿌리내린 몸으로 넓은 길목을 막고 더 넓은 석맥 파동을 보낸다.",
+    "implementation_grade": "다",
+    "stage": 1,
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 120,
+      "mana": 60,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.2,
+      "def": 1.1
+    },
+    "unlock_day": 13,
+    "nominal_join_day_draft": 9,
+    "unlock_from_join_day": true,
+    "behavior_id": "wall_colossus",
+    "behavior_status": "implemented_0189b",
+    "ai_behavior": "default",
+    "combat_sprite": "res://assets/sprites/monsters/v140_promotion/stone_sentinel_wall_colossus_se_sheet.png",
+    "portrait": "res://assets/sprites/portraits/v140_promotion/stone_sentinel_wall_colossus_base.png",
+    "portrait_variants": {
+      "victory": "res://assets/sprites/portraits/v140_promotion/stone_sentinel_wall_colossus_victory.png",
+      "wounded": "res://assets/sprites/portraits/v140_promotion/stone_sentinel_wall_colossus_wounded.png"
+    },
+    "icon": "res://assets/sprites/portraits/v140_promotion/stone_sentinel_wall_colossus_base.png",
+    "skill_upgrade": {
+      "skill_id": "rooted_guard",
+      "summary": "초안: 수호 8초 동안 이동 고정·통로 폭 최대1.5칸 차단. 수호 중 기존 석맥 파동 시전의 반경만180→230px, 피해·CD는 유지.",
+      "summary_en": "Root in place, block a safe lane and widen stone pulses while guarding.",
+      "summary_zh_CN": "扎根守路，守护期间扩大石脉波范围。"
+    },
+    "behavior_parameters": {
+      "guard_seconds": 8,
+      "blocking_width_cells": 1.5,
+      "conditional_pulse_radius": 230
+    },
+    "role_summary_en": "Root in place, block a safe lane and widen stone pulses while guarding.",
+    "role_summary_zh_CN": "扎根守路，守护期间扩大石脉波范围。",
+    "balance_note": "0189 adopted design values; balance review in stage 5."
+  },
+  "stone_sentinel_rolling_boulder": {
+    "id": "stone_sentinel_rolling_boulder",
+    "monster_id": "stone_sentinel",
+    "branch": "rolling_boulder",
+    "display_name": "구름바위 돌콩",
+    "display_name_en": "Rolling Boulder Dolkong",
+    "display_name_zh_CN": "滚石石豆",
+    "role_tag": "rolling_boulder",
+    "role_summary": "길을 따라 굴러가며 앞의 적 줄을 밀어낸다.",
+    "implementation_grade": "다",
+    "stage": 1,
+    "required_level": 3,
+    "required_bond": 25,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 140,
+      "mana": 80,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.12,
+      "atk": 1.12
+    },
+    "unlock_day": 13,
+    "nominal_join_day_draft": 9,
+    "unlock_from_join_day": true,
+    "behavior_id": "rolling_boulder",
+    "behavior_status": "implemented_0189b",
+    "ai_behavior": "default",
+    "combat_sprite": "res://assets/sprites/monsters/v140_promotion/stone_sentinel_rolling_boulder_se_sheet.png",
+    "portrait": "res://assets/sprites/portraits/v140_promotion/stone_sentinel_rolling_boulder_base.png",
+    "portrait_variants": {
+      "victory": "res://assets/sprites/portraits/v140_promotion/stone_sentinel_rolling_boulder_victory.png",
+      "wounded": "res://assets/sprites/portraits/v140_promotion/stone_sentinel_rolling_boulder_wounded.png"
+    },
+    "icon": "res://assets/sprites/portraits/v140_promotion/stone_sentinel_rolling_boulder_base.png",
+    "skill_upgrade": {
+      "skill_id": "stone_pulse",
+      "summary": "초안: 제자리 파동 대신 길 방향 최대2칸 굴림, 접촉 적마다 피해32 1회·일반 적0.75칸 밀침. 도착 파동 반경120px, 총 타격은 대상당1회.",
+      "summary_en": "Roll up to two cells; hit and push each ordinary enemy once.",
+      "summary_zh_CN": "滚动最多2格，每名普通敌人仅受击并被推开一次。"
+    },
+    "behavior_parameters": {
+      "roll_distance_cells": 2,
+      "push_cells": 0.75,
+      "end_radius_px": 120,
+      "hits_per_target": 1
+    },
+    "role_summary_en": "Roll up to two cells; hit and push each ordinary enemy once.",
+    "role_summary_zh_CN": "滚动最多2格，每名普通敌人仅受击并被推开一次。",
+    "balance_note": "0189 adopted design values; balance review in stage 5."
+  },
+  "war_drummer_marching_maestro": {
+    "id": "war_drummer_marching_maestro",
+    "monster_id": "war_drummer",
+    "branch": "marching_maestro",
+    "display_name": "행진 악단장 두둠",
+    "display_name_en": "Marching Maestro Dudum",
+    "display_name_zh_CN": "行进乐队长咚咚",
+    "role_tag": "marching_maestro",
+    "role_summary": "장단으로 아군의 공격을 재촉하고 네 번째 박자에 함께 강타한다.",
+    "implementation_grade": "다",
+    "stage": 1,
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 120,
+      "mana": 60,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.08,
+      "atk": 1.08
+    },
+    "unlock_day": 16,
+    "nominal_join_day_draft": 12,
+    "unlock_from_join_day": true,
+    "behavior_id": "marching_maestro",
+    "behavior_status": "implemented_0189b",
+    "ai_behavior": "default",
+    "combat_sprite": "res://assets/sprites/monsters/v140_promotion/war_drummer_marching_maestro_se_sheet.png",
+    "portrait": "res://assets/sprites/portraits/v140_promotion/war_drummer_marching_maestro_base.png",
+    "portrait_variants": {
+      "victory": "res://assets/sprites/portraits/v140_promotion/war_drummer_marching_maestro_victory.png",
+      "wounded": "res://assets/sprites/portraits/v140_promotion/war_drummer_marching_maestro_wounded.png"
+    },
+    "icon": "res://assets/sprites/portraits/v140_promotion/war_drummer_marching_maestro_base.png",
+    "skill_upgrade": {
+      "skill_id": "war_rhythm",
+      "summary": "초안: DEF+2 7초 유지 + 공격속도15% 증가. 1.5초마다 박자, 네 번째(6초)에 범위 내 아군 각자의 다음 기본 공격 피해+25%, 1회.",
+      "summary_en": "Hasten allies; empower their next attack on the fourth beat.",
+      "summary_zh_CN": "加快伙伴攻击，第四拍强化下一次普攻。"
+    },
+    "behavior_parameters": {
+      "attack_speed_bonus": 0.15,
+      "beat_interval": 1.5,
+      "fourth_beat_next_hit_multiplier": 1.25
+    },
+    "role_summary_en": "Hasten allies; empower their next attack on the fourth beat.",
+    "role_summary_zh_CN": "加快伙伴攻击，第四拍强化下一次普攻。",
+    "balance_note": "0189 adopted design values; balance review in stage 5."
+  },
+  "war_drummer_thunder_drum": {
+    "id": "war_drummer_thunder_drum",
+    "monster_id": "war_drummer",
+    "branch": "thunder_drum",
+    "display_name": "천둥 북 두둠",
+    "display_name_en": "Thunder Drum Dudum",
+    "display_name_zh_CN": "雷鸣战鼓咚咚",
+    "role_tag": "thunder_drum",
+    "role_summary": "거대한 북의 충격파로 적 무리를 멈추고 사방으로 밀어낸다.",
+    "implementation_grade": "나",
+    "stage": 1,
+    "required_level": 3,
+    "required_bond": 25,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 140,
+      "mana": 80,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.12,
+      "def": 1.08
+    },
+    "unlock_day": 16,
+    "nominal_join_day_draft": 12,
+    "unlock_from_join_day": true,
+    "behavior_id": "thunder_drum",
+    "behavior_status": "implemented_0189b",
+    "ai_behavior": "default",
+    "combat_sprite": "res://assets/sprites/monsters/v140_promotion/war_drummer_thunder_drum_se_sheet.png",
+    "portrait": "res://assets/sprites/portraits/v140_promotion/war_drummer_thunder_drum_base.png",
+    "portrait_variants": {
+      "victory": "res://assets/sprites/portraits/v140_promotion/war_drummer_thunder_drum_victory.png",
+      "wounded": "res://assets/sprites/portraits/v140_promotion/war_drummer_thunder_drum_wounded.png"
+    },
+    "icon": "res://assets/sprites/portraits/v140_promotion/war_drummer_thunder_drum_base.png",
+    "skill_upgrade": {
+      "skill_id": "war_rhythm",
+      "summary": "초안: 장단의 아군 방어 버프를 반경200px 적 충격파로 교체: 일반 적 행동정지0.8초·바깥쪽0.5칸 밀침. CD11·마나14 유지.",
+      "summary_en": "Push a line of ordinary enemies with a forward thunder beat.",
+      "summary_zh_CN": "向前敲出雷鸣节拍，推开一列普通敌人。"
+    },
+    "behavior_parameters": {
+      "replace_guard_buff": true,
+      "shock_radius_px": 200,
+      "interrupt_seconds": 0.8,
+      "radial_push_cells": 0.5
+    },
+    "role_summary_en": "Push a line of ordinary enemies with a forward thunder beat.",
+    "role_summary_zh_CN": "向前敲出雷鸣节拍，推开一列普通敌人。",
+    "balance_note": "0189 adopted design values; balance review in stage 5."
+  },
+  "moon_tracker_full_moon_sniper": {
+    "id": "moon_tracker_full_moon_sniper",
+    "monster_id": "moon_tracker",
+    "branch": "full_moon_sniper",
+    "display_name": "보름달 저격수 루미",
+    "display_name_en": "Full Moon Sniper Lumi",
+    "display_name_zh_CN": "满月狙手露米",
+    "role_tag": "full_moon_sniper",
+    "role_summary": "표식 하나에 화력을 모아 정예와 보스를 빠르게 쓰러뜨린다.",
+    "implementation_grade": "나",
+    "stage": 1,
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 120,
+      "mana": 60,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "atk": 1.16,
+      "max_hp": 1.04
+    },
+    "unlock_day": 20,
+    "nominal_join_day_draft": 16,
+    "unlock_from_join_day": true,
+    "behavior_id": "full_moon_sniper",
+    "behavior_status": "implemented_0189b",
+    "ai_behavior": "default",
+    "combat_sprite": "res://assets/sprites/monsters/v140_promotion/moon_tracker_full_moon_sniper_se_sheet.png",
+    "portrait": "res://assets/sprites/portraits/v140_promotion/moon_tracker_full_moon_sniper_base.png",
+    "portrait_variants": {
+      "victory": "res://assets/sprites/portraits/v140_promotion/moon_tracker_full_moon_sniper_victory.png",
+      "wounded": "res://assets/sprites/portraits/v140_promotion/moon_tracker_full_moon_sniper_wounded.png"
+    },
+    "icon": "res://assets/sprites/portraits/v140_promotion/moon_tracker_full_moon_sniper_base.png",
+    "skill_upgrade": {
+      "skill_id": "moon_mark",
+      "summary": "초안: 정예/보스 우선, 첫 피해×1.65 유지. 6초 표식 동안 루미의 같은 대상 기본 공격 피해+30%, 표식은 동시1개.",
+      "summary_en": "Focus one marked elite or boss with stronger basic shots.",
+      "summary_zh_CN": "锁定一名精英或首领，以更强普攻集中射击。"
+    },
+    "behavior_parameters": {
+      "marked_basic_damage_multiplier": 1.3,
+      "mark_seconds": 6,
+      "mark_limit": 1,
+      "prefer_elite_boss": true
+    },
+    "role_summary_en": "Focus one marked elite or boss with stronger basic shots.",
+    "role_summary_zh_CN": "锁定一名精英或首领，以更强普攻集中射击。",
+    "balance_note": "0189 adopted design values; balance review in stage 5."
+  },
+  "moon_tracker_constellation_guide": {
+    "id": "moon_tracker_constellation_guide",
+    "monster_id": "moon_tracker",
+    "branch": "constellation_guide",
+    "display_name": "별무리 인도자 루미",
+    "display_name_en": "Constellation Guide Lumi",
+    "display_name_zh_CN": "群星引路露米",
+    "role_tag": "constellation_guide",
+    "role_summary": "여러 적에게 별 표식을 나누어 모든 아군의 사냥을 이끈다.",
+    "implementation_grade": "다",
+    "stage": 1,
+    "required_level": 3,
+    "required_bond": 25,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 140,
+      "mana": 80,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.08,
+      "def": 1.06
+    },
+    "unlock_day": 20,
+    "nominal_join_day_draft": 16,
+    "unlock_from_join_day": true,
+    "behavior_id": "constellation_guide",
+    "behavior_status": "implemented_0189b",
+    "ai_behavior": "default",
+    "combat_sprite": "res://assets/sprites/monsters/v140_promotion/moon_tracker_constellation_guide_se_sheet.png",
+    "portrait": "res://assets/sprites/portraits/v140_promotion/moon_tracker_constellation_guide_base.png",
+    "portrait_variants": {
+      "victory": "res://assets/sprites/portraits/v140_promotion/moon_tracker_constellation_guide_victory.png",
+      "wounded": "res://assets/sprites/portraits/v140_promotion/moon_tracker_constellation_guide_wounded.png"
+    },
+    "icon": "res://assets/sprites/portraits/v140_promotion/moon_tracker_constellation_guide_base.png",
+    "skill_upgrade": {
+      "skill_id": "moon_mark",
+      "summary": "초안: 반경220px 적 최대3명 각각 피해×0.65, 6초 별 표식으로 아군 피해+10%. 자기 도발은 없애고 CD8초·마나18.",
+      "summary_en": "Mark up to three enemies for the whole team.",
+      "summary_zh_CN": "标记最多3名敌人，引导全队攻击。"
+    },
+    "behavior_parameters": {
+      "max_targets": 3,
+      "damage_multiplier": 0.65,
+      "team_damage_taken_multiplier": 1.1,
+      "mark_seconds": 6,
+      "cooldown_override": 8,
+      "cost_mana_override": 18
+    },
+    "role_summary_en": "Mark up to three enemies for the whole team.",
+    "role_summary_zh_CN": "标记最多3名敌人，引导全队攻击。",
+    "balance_note": "0189 adopted design values; balance review in stage 5."
+  },
+  "mimic_porter_golden_vault": {
+    "id": "mimic_porter_golden_vault",
+    "monster_id": "mimic_porter",
+    "branch": "golden_vault",
+    "display_name": "황금 금고 미미",
+    "display_name_en": "Golden Vault Mimi",
+    "display_name_zh_CN": "黄金金库咪咪",
+    "role_tag": "golden_vault",
+    "role_summary": "금고를 활짝 열어 더 먼 적까지 끌어모으고 혼자 버틴다.",
+    "implementation_grade": "나",
+    "stage": 1,
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 120,
+      "mana": 60,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.2,
+      "def": 1.1
+    },
+    "unlock_day": 21,
+    "nominal_join_day_draft": 17,
+    "unlock_from_join_day": true,
+    "behavior_id": "golden_vault",
+    "behavior_status": "implemented_0189b",
+    "ai_behavior": "default",
+    "combat_sprite": "res://assets/sprites/monsters/v140_promotion/mimic_porter_golden_vault_se_sheet.png",
+    "portrait": "res://assets/sprites/portraits/v140_promotion/mimic_porter_golden_vault_base.png",
+    "portrait_variants": {
+      "victory": "res://assets/sprites/portraits/v140_promotion/mimic_porter_golden_vault_victory.png",
+      "wounded": "res://assets/sprites/portraits/v140_promotion/mimic_porter_golden_vault_wounded.png"
+    },
+    "icon": "res://assets/sprites/portraits/v140_promotion/mimic_porter_golden_vault_base.png",
+    "skill_upgrade": {
+      "skill_id": "false_treasure",
+      "summary": "초안: 유인 반경250→320px·도발5→6초, 시전 직후 자신 피해20% 감소4초. 둔화·CD·마나 유지.",
+      "summary_en": "Lure enemies in a wider area and briefly guard yourself.",
+      "summary_zh_CN": "扩大诱敌范围，并短暂保护自己。"
+    },
+    "behavior_parameters": {
+      "radius_override": 320,
+      "taunt_seconds": 6,
+      "self_damage_reduction": 0.2,
+      "self_guard_seconds": 4
+    },
+    "role_summary_en": "Lure enemies in a wider area and briefly guard yourself.",
+    "role_summary_zh_CN": "扩大诱敌范围，并短暂保护自己。",
+    "balance_note": "0189 adopted design values; balance review in stage 5."
+  },
+  "mimic_porter_surprise_box": {
+    "id": "mimic_porter_surprise_box",
+    "monster_id": "mimic_porter",
+    "branch": "surprise_box",
+    "display_name": "깜짝 상자 미미",
+    "display_name_en": "Surprise Box Mimi",
+    "display_name_zh_CN": "惊喜魔盒咪咪",
+    "role_tag": "surprise_box",
+    "role_summary": "유인한 적 하나를 꿀꺽 삼켜 잠시 전장에서 치운다.",
+    "implementation_grade": "다",
+    "stage": 1,
+    "required_level": 3,
+    "required_bond": 25,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 140,
+      "mana": 80,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.12,
+      "atk": 1.08
+    },
+    "unlock_day": 21,
+    "nominal_join_day_draft": 17,
+    "unlock_from_join_day": true,
+    "behavior_id": "surprise_box",
+    "behavior_status": "implemented_0189b",
+    "ai_behavior": "default",
+    "combat_sprite": "res://assets/sprites/monsters/v140_promotion/mimic_porter_surprise_box_se_sheet.png",
+    "portrait": "res://assets/sprites/portraits/v140_promotion/mimic_porter_surprise_box_base.png",
+    "portrait_variants": {
+      "victory": "res://assets/sprites/portraits/v140_promotion/mimic_porter_surprise_box_victory.png",
+      "wounded": "res://assets/sprites/portraits/v140_promotion/mimic_porter_surprise_box_wounded.png"
+    },
+    "icon": "res://assets/sprites/portraits/v140_promotion/mimic_porter_surprise_box_base.png",
+    "skill_upgrade": {
+      "skill_id": "false_treasure",
+      "summary": "초안: 가장 가까운 유인 일반 적1명을 2.5초 격리 후 앞의 빈 길에 배출. 격리 동안 피해·회복·행동 없음, CD14초·마나16.",
+      "summary_en": "Briefly swallow one ordinary enemy; never isolate bosses.",
+      "summary_zh_CN": "短暂吞下一名普通敌人，不隔离首领。"
+    },
+    "behavior_parameters": {
+      "swallow_targets": 1,
+      "swallow_seconds": 2.5,
+      "cooldown_override": 14,
+      "cost_mana_override": 16
+    },
+    "role_summary_en": "Briefly swallow one ordinary enemy; never isolate bosses.",
+    "role_summary_zh_CN": "短暂吞下一名普通敌人，不隔离首领。",
+    "balance_note": "0189 adopted design values; balance review in stage 5."
+  },
+  "rat_union_cheese_knights": {
+    "id": "rat_union_cheese_knights",
+    "monster_id": "rat_union",
+    "branch": "cheese_knights",
+    "display_name": "치즈 기사단",
+    "display_name_en": "Cheese Knights",
+    "display_name_zh_CN": "奶酪骑士团",
+    "role_tag": "cheese_knights",
+    "role_summary": "세 기사쥐가 도둑을 포위해 묶고 도망치기 전에 금화를 되찾는다.",
+    "implementation_grade": "다",
+    "stage": 1,
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 120,
+      "mana": 60,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.12,
+      "atk": 1.08
+    },
+    "unlock_day": 12,
+    "nominal_join_day_draft": 4,
+    "unlock_from_join_day": true,
+    "behavior_id": "cheese_knights",
+    "behavior_status": "implemented_0189a",
+    "ai_behavior": "default",
+    "combat_sprite": "res://assets/sprites/monsters/v140_promotion/rat_union_cheese_knights_se_sheet.png",
+    "portrait": "res://assets/sprites/portraits/v140_promotion/rat_union_cheese_knights_base.png",
+    "portrait_variants": {
+      "victory": "res://assets/sprites/portraits/v140_promotion/rat_union_cheese_knights_victory.png",
+      "wounded": "res://assets/sprites/portraits/v140_promotion/rat_union_cheese_knights_wounded.png"
+    },
+    "icon": "res://assets/sprites/portraits/v140_promotion/rat_union_cheese_knights_base.png",
+    "skill_upgrade": {
+      "skill_id": "swarm",
+      "summary": "초안: 도둑에게 3연타 완료 시1.5초 속박·현재 소지 도난금50% 즉시 압수. 일반 적에게 기존 3연타/둔화, CD9초 유지.",
+      "summary_en": "Complete three hits to bind a surviving thief and seize half its carried gold.",
+      "summary_zh_CN": "完成三连击后束缚生还盗贼，收缴其一半赃款。"
+    },
+    "behavior_parameters": {
+      "thief_root_seconds": 1.5,
+      "carried_stolen_gold_reclaim_ratio": 0.5,
+      "hits_required": 3
+    },
+    "role_summary_en": "Complete three hits to bind a surviving thief and seize half its carried gold.",
+    "role_summary_zh_CN": "完成三连击后束缚生还盗贼，收缴其一半赃款。",
+    "balance_note": "0189 adopted design values; balance review in stage 5."
+  },
+  "rat_union_grand_union": {
+    "id": "rat_union_grand_union",
+    "monster_id": "rat_union",
+    "branch": "grand_union",
+    "display_name": "대왕 쥐 연합",
+    "display_name_en": "Grand Rat Union",
+    "display_name_zh_CN": "大王鼠联盟",
+    "role_tag": "grand_union",
+    "role_summary": "치즈 수레의 무리가 한꺼번에 덮쳐 넓은 적 무리를 늦춘다.",
+    "implementation_grade": "나",
+    "stage": 1,
+    "required_level": 3,
+    "required_bond": 25,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 140,
+      "mana": 80,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.12,
+      "move_speed": 1.06
+    },
+    "unlock_day": 12,
+    "nominal_join_day_draft": 4,
+    "unlock_from_join_day": true,
+    "behavior_id": "grand_union",
+    "behavior_status": "implemented_0189a",
+    "ai_behavior": "default",
+    "combat_sprite": "res://assets/sprites/monsters/v140_promotion/rat_union_grand_union_se_sheet.png",
+    "portrait": "res://assets/sprites/portraits/v140_promotion/rat_union_grand_union_base.png",
+    "portrait_variants": {
+      "victory": "res://assets/sprites/portraits/v140_promotion/rat_union_grand_union_victory.png",
+      "wounded": "res://assets/sprites/portraits/v140_promotion/rat_union_grand_union_wounded.png"
+    },
+    "icon": "res://assets/sprites/portraits/v140_promotion/rat_union_grand_union_base.png",
+    "skill_upgrade": {
+      "skill_id": "swarm",
+      "summary": "초안: 주 대상 주변1.5칸 최대5명에게 3연타 총피해의60%씩·3초 속도×0.75, CD11초.",
+      "summary_en": "Lunge half a cell and strike up to five enemies for 60% of the three-hit total.",
+      "summary_zh_CN": "跃进半格，攻击最多5名敌人，造成三连击总量的60%。"
+    },
+    "behavior_parameters": {
+      "area_cells": 1.5,
+      "max_targets": 5,
+      "total_damage_multiplier": 0.6,
+      "slow_seconds": 3,
+      "slow_factor": 0.75,
+      "cooldown_override": 11
+    },
+    "role_summary_en": "Lunge half a cell and strike up to five enemies for 60% of the three-hit total.",
+    "role_summary_zh_CN": "跃进半格，攻击最多5名敌人，造成三连击总量的60%。",
+    "balance_note": "0189 adopted design values; balance review in stage 5."
+  },
+  "crumpled_map_labyrinth_blueprint": {
+    "id": "crumpled_map_labyrinth_blueprint",
+    "monster_id": "crumpled_map",
+    "branch": "labyrinth_blueprint",
+    "display_name": "미궁 설계도 꼬깃",
+    "display_name_en": "Labyrinth Blueprint Kkogit",
+    "display_name_zh_CN": "迷宫蓝图皱皱",
+    "role_tag": "labyrinth_blueprint",
+    "role_summary": "미궁 설계도로 탐험가와 일반 적을 엉뚱한 건물로 보낸다.",
+    "implementation_grade": "나",
+    "stage": 1,
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 120,
+      "mana": 60,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.08,
+      "def": 1.08
+    },
+    "unlock_day": 12,
+    "nominal_join_day_draft": 5,
+    "unlock_from_join_day": true,
+    "behavior_id": "labyrinth_blueprint",
+    "behavior_status": "implemented_0189a",
+    "ai_behavior": "default",
+    "combat_sprite": "res://assets/sprites/monsters/v140_promotion/crumpled_map_labyrinth_blueprint_se_sheet.png",
+    "portrait": "res://assets/sprites/portraits/v140_promotion/crumpled_map_labyrinth_blueprint_base.png",
+    "portrait_variants": {
+      "victory": "res://assets/sprites/portraits/v140_promotion/crumpled_map_labyrinth_blueprint_victory.png",
+      "wounded": "res://assets/sprites/portraits/v140_promotion/crumpled_map_labyrinth_blueprint_wounded.png"
+    },
+    "icon": "res://assets/sprites/portraits/v140_promotion/crumpled_map_labyrinth_blueprint_base.png",
+    "skill_upgrade": {
+      "skill_id": "wrong_way",
+      "summary": "초안: 탐험가 전원 + 비보스 일반 적 최대2명까지 대상 확장, 유효 건물 목표4초·반경/CD 유지.",
+      "summary_en": "Misdirect explorers and two other ordinary enemies for 4 seconds.",
+      "summary_zh_CN": "误导探险者及另外2名普通敌人4秒。"
+    },
+    "behavior_parameters": {
+      "additional_normal_targets": 2,
+      "false_goal_seconds": 4,
+      "radius_cells": 2.5
+    },
+    "role_summary_en": "Misdirect explorers and two other ordinary enemies for 4 seconds.",
+    "role_summary_zh_CN": "误导探险者及另外2名普通敌人4秒。",
+    "balance_note": "0189 adopted design values; balance review in stage 5."
+  },
+  "crumpled_map_paper_crane_flight": {
+    "id": "crumpled_map_paper_crane_flight",
+    "monster_id": "crumpled_map",
+    "branch": "paper_crane_flight",
+    "display_name": "종이학 편대 꼬깃",
+    "display_name_en": "Paper Crane Flight Kkogit",
+    "display_name_zh_CN": "纸鹤编队皱皱",
+    "role_tag": "paper_crane_flight",
+    "role_summary": "종이학으로 아군을 태워 위험한 방어 지점에 빠르게 내려준다.",
+    "implementation_grade": "다",
+    "stage": 1,
+    "required_level": 3,
+    "required_bond": 25,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 140,
+      "mana": 80,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.08,
+      "move_speed": 1.12
+    },
+    "unlock_day": 12,
+    "nominal_join_day_draft": 5,
+    "unlock_from_join_day": true,
+    "behavior_id": "paper_crane_flight",
+    "behavior_status": "implemented_0189a",
+    "ai_behavior": "default",
+    "combat_sprite": "res://assets/sprites/monsters/v140_promotion/crumpled_map_paper_crane_flight_se_sheet.png",
+    "portrait": "res://assets/sprites/portraits/v140_promotion/crumpled_map_paper_crane_flight_base.png",
+    "portrait_variants": {
+      "victory": "res://assets/sprites/portraits/v140_promotion/crumpled_map_paper_crane_flight_victory.png",
+      "wounded": "res://assets/sprites/portraits/v140_promotion/crumpled_map_paper_crane_flight_wounded.png"
+    },
+    "icon": "res://assets/sprites/portraits/v140_promotion/crumpled_map_paper_crane_flight_base.png",
+    "skill_upgrade": {
+      "skill_id": "map_spread",
+      "summary": "초안: 아군1명을 같은 방 또는 인접 방어선의 빈 지점에 최대2칸 운반, 이동0.8초·착지 후 속도+15% 5초, CD16초.",
+      "summary_en": "Carry one chosen ally up to two cells in 0.8 seconds.",
+      "summary_zh_CN": "用0.8秒运送一名选定伙伴，最远2格。"
+    },
+    "behavior_parameters": {
+      "transport_allies": 1,
+      "max_transport_cells": 2,
+      "flight_seconds": 0.8,
+      "landing_move_bonus": 0.15
+    },
+    "role_summary_en": "Carry one chosen ally up to two cells in 0.8 seconds.",
+    "role_summary_zh_CN": "用0.8秒运送一名选定伙伴，最远2格。",
+    "balance_note": "0189 adopted design values; balance review in stage 5."
+  },
+  "river_frog_pond_king": {
+    "id": "river_frog_pond_king",
+    "monster_id": "river_frog",
+    "branch": "pond_king",
+    "display_name": "연못 대왕 퐁당",
+    "display_name_en": "Pond King Pongdang",
+    "display_name_zh_CN": "池塘大王扑通",
+    "role_tag": "pond_king",
+    "role_summary": "굵어진 혀로 물가의 강한 적도 오래 붙잡는다.",
+    "implementation_grade": "나",
+    "stage": 1,
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 120,
+      "mana": 60,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.16,
+      "atk": 1.08
+    },
+    "unlock_day": 12,
+    "nominal_join_day_draft": 6,
+    "unlock_from_join_day": true,
+    "behavior_id": "pond_king",
+    "behavior_status": "implemented_0189a",
+    "ai_behavior": "default",
+    "combat_sprite": "res://assets/sprites/monsters/v140_promotion/river_frog_pond_king_se_sheet.png",
+    "portrait": "res://assets/sprites/portraits/v140_promotion/river_frog_pond_king_base.png",
+    "portrait_variants": {
+      "victory": "res://assets/sprites/portraits/v140_promotion/river_frog_pond_king_victory.png",
+      "wounded": "res://assets/sprites/portraits/v140_promotion/river_frog_pond_king_wounded.png"
+    },
+    "icon": "res://assets/sprites/portraits/v140_promotion/river_frog_pond_king_base.png",
+    "skill_upgrade": {
+      "skill_id": "tongue_snag",
+      "summary": "초안: 일반/정예 속박1.5→2.5초, 속박 면역 보스는1초 이동속도×0.8 대체. 일반/정예는 기존 젖음3초×0.6 유지, 보스는 그 둔화까지1초×0.8로 대체. CD9 유지.",
+      "summary_en": "Bind waterside enemies for 2.5 seconds; bosses receive only a mild slow.",
+      "summary_zh_CN": "束缚水边敌人2.5秒，首领仅受到轻微减速。"
+    },
+    "behavior_parameters": {
+      "root_seconds": 2.5,
+      "boss_resisted_slow_seconds": 1,
+      "boss_resisted_slow_factor": 0.8
+    },
+    "role_summary_en": "Bind waterside enemies for 2.5 seconds; bosses receive only a mild slow.",
+    "role_summary_zh_CN": "束缚水边敌人2.5秒，首领仅受到轻微减速。",
+    "balance_note": "0189 adopted design values; balance review in stage 5."
+  },
+  "river_frog_monsoon_singer": {
+    "id": "river_frog_monsoon_singer",
+    "monster_id": "river_frog",
+    "branch": "monsoon_singer",
+    "display_name": "장맛비 가수 퐁당",
+    "display_name_en": "Monsoon Singer Pongdang",
+    "display_name_zh_CN": "梅雨歌手扑通",
+    "role_tag": "monsoon_singer",
+    "role_summary": "노래로 비를 불러 마른 길을 물가로 만들고 적 무리를 젖게 한다.",
+    "implementation_grade": "다",
+    "stage": 1,
+    "required_level": 3,
+    "required_bond": 25,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 140,
+      "mana": 80,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.12,
+      "def": 1.08
+    },
+    "unlock_day": 12,
+    "nominal_join_day_draft": 6,
+    "unlock_from_join_day": true,
+    "behavior_id": "monsoon_singer",
+    "behavior_status": "implemented_0189a",
+    "ai_behavior": "default",
+    "combat_sprite": "res://assets/sprites/monsters/v140_promotion/river_frog_monsoon_singer_se_sheet.png",
+    "portrait": "res://assets/sprites/portraits/v140_promotion/river_frog_monsoon_singer_base.png",
+    "portrait_variants": {
+      "victory": "res://assets/sprites/portraits/v140_promotion/river_frog_monsoon_singer_victory.png",
+      "wounded": "res://assets/sprites/portraits/v140_promotion/river_frog_monsoon_singer_wounded.png"
+    },
+    "icon": "res://assets/sprites/portraits/v140_promotion/river_frog_monsoon_singer_base.png",
+    "skill_upgrade": {
+      "skill_id": "puddle_song",
+      "summary": "초안: 기존 방어 버프 유지 + 반경1.5칸에 임시 water_adjacent 판정5초·적 속도×0.8. CD14 유지.",
+      "summary_en": "Guard allies and create temporary waterside terrain for 5 seconds.",
+      "summary_zh_CN": "保护伙伴，并制造持续5秒的临时水边区域。"
+    },
+    "behavior_parameters": {
+      "temporary_water_radius_cells": 1.5,
+      "temporary_water_seconds": 5,
+      "enemy_slow_factor": 0.8
+    },
+    "role_summary_en": "Guard allies and create temporary waterside terrain for 5 seconds.",
+    "role_summary_zh_CN": "保护伙伴，并制造持续5秒的临时水边区域。",
+    "balance_note": "0189 adopted design values; balance review in stage 5."
+  },
+  "glue_snail_castle_snail": {
+    "id": "glue_snail_castle_snail",
+    "monster_id": "glue_snail",
+    "branch": "castle_snail",
+    "display_name": "성채 달팽이 느릿",
+    "display_name_en": "Castle Snail Neurit",
+    "display_name_zh_CN": "城堡蜗牛慢慢",
+    "role_tag": "castle_snail",
+    "role_summary": "성채 껍질을 앞세워 등 뒤 아군이 받는 피해를 줄인다.",
+    "implementation_grade": "나",
+    "stage": 1,
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 120,
+      "mana": 60,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.2,
+      "def": 1.1
+    },
+    "unlock_day": 12,
+    "nominal_join_day_draft": 8,
+    "unlock_from_join_day": true,
+    "behavior_id": "castle_snail",
+    "behavior_status": "implemented_0189a",
+    "ai_behavior": "default",
+    "combat_sprite": "res://assets/sprites/monsters/v140_promotion/glue_snail_castle_snail_se_sheet.png",
+    "portrait": "res://assets/sprites/portraits/v140_promotion/glue_snail_castle_snail_base.png",
+    "portrait_variants": {
+      "victory": "res://assets/sprites/portraits/v140_promotion/glue_snail_castle_snail_victory.png",
+      "wounded": "res://assets/sprites/portraits/v140_promotion/glue_snail_castle_snail_wounded.png"
+    },
+    "icon": "res://assets/sprites/portraits/v140_promotion/glue_snail_castle_snail_base.png",
+    "skill_upgrade": {
+      "skill_id": "shell_retreat",
+      "summary": "초안: 자신 효과 유지 + 뒤쪽120도·1.5칸 아군 최대2명 피해20% 감소4초. HP35% 진입 조건·CD20 유지.",
+      "summary_en": "Retreat into the shell and protect two allies behind you for 4 seconds.",
+      "summary_zh_CN": "缩壳时保护后方两名伙伴4秒。"
+    },
+    "behavior_parameters": {
+      "rear_arc_degrees": 120,
+      "rear_radius_cells": 1.5,
+      "ally_targets": 2,
+      "ally_damage_reduction": 0.2
+    },
+    "role_summary_en": "Retreat into the shell and protect two allies behind you for 4 seconds.",
+    "role_summary_zh_CN": "缩壳时保护后方两名伙伴4秒。",
+    "balance_note": "0189 adopted design values; balance review in stage 5."
+  },
+  "glue_snail_rainbow_trail": {
+    "id": "glue_snail_rainbow_trail",
+    "monster_id": "glue_snail",
+    "branch": "rainbow_trail",
+    "display_name": "무지개 점액 느릿",
+    "display_name_en": "Rainbow Slime Neurit",
+    "display_name_zh_CN": "彩虹黏液慢慢",
+    "role_tag": "rainbow_trail",
+    "role_summary": "기어간 길 전체에 반짝이는 끈끈이를 남긴다.",
+    "implementation_grade": "다",
+    "stage": 1,
+    "required_level": 3,
+    "required_bond": 25,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 140,
+      "mana": 80,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.12,
+      "move_speed": 1.08
+    },
+    "unlock_day": 12,
+    "nominal_join_day_draft": 8,
+    "unlock_from_join_day": true,
+    "behavior_id": "rainbow_trail",
+    "behavior_status": "implemented_0189a",
+    "ai_behavior": "default",
+    "combat_sprite": "res://assets/sprites/monsters/v140_promotion/glue_snail_rainbow_trail_se_sheet.png",
+    "portrait": "res://assets/sprites/portraits/v140_promotion/glue_snail_rainbow_trail_base.png",
+    "portrait_variants": {
+      "victory": "res://assets/sprites/portraits/v140_promotion/glue_snail_rainbow_trail_victory.png",
+      "wounded": "res://assets/sprites/portraits/v140_promotion/glue_snail_rainbow_trail_wounded.png"
+    },
+    "icon": "res://assets/sprites/portraits/v140_promotion/glue_snail_rainbow_trail_base.png",
+    "skill_upgrade": {
+      "skill_id": "slime_trail",
+      "summary": "초안: 시전 후6초 동안 실제 통과한 길 칸마다6초 끈끈이, 동시최대4칸·CD12초. 느릿이 움직이지 않으면 앞1칸만.",
+      "summary_en": "Leave sticky puddles on travelled road cells; at most four remain.",
+      "summary_zh_CN": "在实际走过的道路留下黏液，最多保留4格。"
+    },
+    "behavior_parameters": {
+      "trail_record_seconds": 6,
+      "puddle_seconds": 6,
+      "max_live_trail_cells": 4
+    },
+    "role_summary_en": "Leave sticky puddles on travelled road cells; at most four remain.",
+    "role_summary_zh_CN": "在实际走过的道路留下黏液，最多保留4格。",
+    "balance_note": "0189 adopted design values; balance review in stage 5."
+  },
+  "under_bed_shadow_nightmare_captain": {
+    "id": "under_bed_shadow_nightmare_captain",
+    "monster_id": "under_bed_shadow",
+    "branch": "nightmare_captain",
+    "display_name": "악몽 대장 쉿",
+    "display_name_en": "Nightmare Captain Shh",
+    "display_name_zh_CN": "梦魇队长嘘嘘",
+    "role_tag": "nightmare_captain",
+    "role_summary": "이불에서 불쑥 나와 주변 적 무리를 입구로 달아나게 한다.",
+    "implementation_grade": "다",
+    "stage": 1,
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 120,
+      "mana": 60,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.12,
+      "def": 1.08
+    },
+    "unlock_day": 14,
+    "nominal_join_day_draft": 10,
+    "unlock_from_join_day": true,
+    "behavior_id": "nightmare_captain",
+    "behavior_status": "implemented_0189a",
+    "ai_behavior": "default",
+    "combat_sprite": "res://assets/sprites/monsters/v140_promotion/under_bed_shadow_nightmare_captain_se_sheet.png",
+    "portrait": "res://assets/sprites/portraits/v140_promotion/under_bed_shadow_nightmare_captain_base.png",
+    "portrait_variants": {
+      "victory": "res://assets/sprites/portraits/v140_promotion/under_bed_shadow_nightmare_captain_victory.png",
+      "wounded": "res://assets/sprites/portraits/v140_promotion/under_bed_shadow_nightmare_captain_wounded.png"
+    },
+    "icon": "res://assets/sprites/portraits/v140_promotion/under_bed_shadow_nightmare_captain_base.png",
+    "skill_upgrade": {
+      "skill_id": "peekaboo",
+      "summary": "초안: 연속 은신3초 뒤 은신 해제 순간 자기 주변1.5칸 일반 적 최대4명에게 공포2.5초(적중 불필요), 까꿍 CD11초 소모. 공격으로 해제하면 기존1.8배 피해는 단일 대상에만.",
+      "summary_en": "After 3 seconds hidden, frighten nearby ordinary enemies when revealed.",
+      "summary_zh_CN": "连续隐身3秒后，现身时恐吓附近普通敌人。"
+    },
+    "behavior_parameters": {
+      "armed_stealth_seconds": 3,
+      "self_fear_radius_cells": 1.5,
+      "fear_max_targets": 4,
+      "fear_seconds": 2.5,
+      "requires_hit": false
+    },
+    "role_summary_en": "After 3 seconds hidden, frighten nearby ordinary enemies when revealed.",
+    "role_summary_zh_CN": "连续隐身3秒后，现身时恐吓附近普通敌人。",
+    "balance_note": "0189 adopted design values; balance review in stage 5."
+  },
+  "under_bed_shadow_shadow_assassin": {
+    "id": "under_bed_shadow_shadow_assassin",
+    "monster_id": "under_bed_shadow",
+    "branch": "shadow_assassin",
+    "display_name": "그림자 자객 쉿",
+    "display_name_en": "Shadow Assassin Shh",
+    "display_name_zh_CN": "暗影刺客嘘嘘",
+    "role_tag": "shadow_assassin",
+    "role_summary": "오래 숨어 기다렸다가 적 치유사와 마법사를 단숨에 덮친다.",
+    "implementation_grade": "다",
+    "stage": 1,
+    "required_level": 3,
+    "required_bond": 25,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 140,
+      "mana": 80,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "atk": 1.16,
+      "move_speed": 1.08
+    },
+    "unlock_day": 14,
+    "nominal_join_day_draft": 10,
+    "unlock_from_join_day": true,
+    "behavior_id": "shadow_assassin",
+    "behavior_status": "implemented_0189a",
+    "ai_behavior": "default",
+    "combat_sprite": "res://assets/sprites/monsters/v140_promotion/under_bed_shadow_shadow_assassin_se_sheet.png",
+    "portrait": "res://assets/sprites/portraits/v140_promotion/under_bed_shadow_shadow_assassin_base.png",
+    "portrait_variants": {
+      "victory": "res://assets/sprites/portraits/v140_promotion/under_bed_shadow_shadow_assassin_victory.png",
+      "wounded": "res://assets/sprites/portraits/v140_promotion/under_bed_shadow_shadow_assassin_wounded.png"
+    },
+    "icon": "res://assets/sprites/portraits/v140_promotion/under_bed_shadow_shadow_assassin_base.png",
+    "skill_upgrade": {
+      "skill_id": "peekaboo",
+      "summary": "초안: 연속 은신4초를 채우면 치유사/마법사 우선, 첫 타격×2.4·공포 없음·CD13초.4초 미충족은 기존×1.8·공포2.5초.",
+      "summary_en": "After 4 seconds hidden, ambush a healer or mage with a 2.4x strike.",
+      "summary_zh_CN": "连续隐身4秒后，以2.4倍伤害伏击治疗者或法师。"
+    },
+    "behavior_parameters": {
+      "charged_stealth_seconds": 4,
+      "charged_damage_multiplier": 2.4,
+      "charged_fear_seconds": 0,
+      "cooldown_override": 13
+    },
+    "role_summary_en": "After 4 seconds hidden, ambush a healer or mage with a 2.4x strike.",
+    "role_summary_zh_CN": "连续隐身4秒后，以2.4倍伤害伏击治疗者或法师。",
+    "balance_note": "0189 adopted design values; balance review in stage 5."
+  },
+  "bridge_troll_queue_plank": {
+    "id": "bridge_troll_queue_plank",
+    "monster_id": "bridge_troll",
+    "branch": "queue_plank",
+    "display_name": "관문지기 벙벙",
+    "display_name_en": "Gatekeeper Beongbeong",
+    "display_name_zh_CN": "关门守卫笨笨",
+    "role_tag": "crowd_blocker",
+    "role_summary": "적이 모인 길목에 자리를 잡고 통행금지를 더 자주 외친다.",
+    "implementation_grade": "나",
+    "stage": 1,
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 120,
+      "mana": 60,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.16,
+      "def": 1.08
+    },
+    "unlock_day": 17,
+    "nominal_join_day_draft": 13,
+    "unlock_from_join_day": true,
+    "behavior_id": "queue_plank",
+    "behavior_status": "implemented_0189a",
+    "ai_behavior": "default",
+    "combat_sprite": "res://assets/sprites/monsters/v140_promotion/bridge_troll_queue_plank_se_sheet.png",
+    "portrait": "res://assets/sprites/portraits/v140_promotion/bridge_troll_queue_plank_base.png",
+    "portrait_variants": {
+      "victory": "res://assets/sprites/portraits/v140_promotion/bridge_troll_queue_plank_victory.png",
+      "wounded": "res://assets/sprites/portraits/v140_promotion/bridge_troll_queue_plank_wounded.png"
+    },
+    "icon": "res://assets/sprites/portraits/v140_promotion/bridge_troll_queue_plank_base.png",
+    "skill_upgrade": {
+      "skill_id": "no_passage",
+      "summary": "초안: 통행금지 CD10→8초. 범위1.5칸·도발3초 유지.",
+      "summary_en": "Guard the busiest approach; taunt nearby enemies every 8 seconds.",
+      "summary_zh_CN": "守住敌人最多的路口，每8秒嘲讽附近敌人。"
+    },
+    "behavior_parameters": {
+      "cooldown_override": 8
+    },
+    "role_summary_en": "Guard the busiest approach; taunt nearby enemies every 8 seconds.",
+    "role_summary_zh_CN": "守住敌人最多的路口，每8秒嘲讽附近敌人。",
+    "balance_note": "0189 adopted design values; balance review in stage 5."
+  },
+  "bridge_troll_shelter_plank": {
+    "id": "bridge_troll_shelter_plank",
+    "monster_id": "bridge_troll",
+    "branch": "shelter_plank",
+    "display_name": "수호 석상 벙벙",
+    "display_name_en": "Guardian Statue Beongbeong",
+    "display_name_zh_CN": "守护石像笨笨",
+    "role_tag": "ally_taunt_guard",
+    "role_summary": "배치 범위 안 위급한 아군 앞에 서서 적의 시선을 끈다.",
+    "implementation_grade": "나",
+    "stage": 1,
+    "required_level": 3,
+    "required_bond": 25,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 100,
+      "mana": 90,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.12,
+      "move_speed": 1.04
+    },
+    "unlock_day": 17,
+    "nominal_join_day_draft": 13,
+    "unlock_from_join_day": true,
+    "behavior_id": "shelter_plank",
+    "behavior_status": "implemented_0189a",
+    "ai_behavior": "default",
+    "combat_sprite": "res://assets/sprites/monsters/v140_promotion/bridge_troll_shelter_plank_se_sheet.png",
+    "portrait": "res://assets/sprites/portraits/v140_promotion/bridge_troll_shelter_plank_base.png",
+    "portrait_variants": {
+      "victory": "res://assets/sprites/portraits/v140_promotion/bridge_troll_shelter_plank_victory.png",
+      "wounded": "res://assets/sprites/portraits/v140_promotion/bridge_troll_shelter_plank_wounded.png"
+    },
+    "icon": "res://assets/sprites/portraits/v140_promotion/bridge_troll_shelter_plank_base.png",
+    "skill_upgrade": {
+      "skill_id": "no_passage",
+      "summary": "초안: 통행금지 CD10→9초. 범위1.5칸·도발3초 유지.",
+      "summary_en": "Escort the most wounded nearby ally; taunt every 9 seconds.",
+      "summary_zh_CN": "护送附近伤势最重的伙伴，每9秒嘲讽。"
+    },
+    "behavior_parameters": {
+      "cooldown_override": 9
+    },
+    "role_summary_en": "Escort the most wounded nearby ally; taunt every 9 seconds.",
+    "role_summary_zh_CN": "护送附近伤势最重的伙伴，每9秒嘲讽。",
+    "balance_note": "0189 adopted design values; balance review in stage 5."
+  },
+  "candle_wisp_chandelier": {
+    "id": "candle_wisp_chandelier",
+    "monster_id": "candle_wisp",
+    "branch": "chandelier",
+    "display_name": "샹들리에 녹녹",
+    "display_name_en": "Chandelier Noknok",
+    "display_name_zh_CN": "吊灯烛灵融融",
+    "role_tag": "chandelier",
+    "role_summary": "촛농 비를 넓게 뿌리고 그 자리를 환히 비춘다.",
+    "implementation_grade": "나",
+    "stage": 1,
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 120,
+      "mana": 60,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.08,
+      "atk": 1.1
+    },
+    "unlock_day": 19,
+    "nominal_join_day_draft": 15,
+    "unlock_from_join_day": true,
+    "behavior_id": "chandelier",
+    "behavior_status": "implemented_0189a",
+    "ai_behavior": "default",
+    "combat_sprite": "res://assets/sprites/monsters/v140_promotion/candle_wisp_chandelier_se_sheet.png",
+    "portrait": "res://assets/sprites/portraits/v140_promotion/candle_wisp_chandelier_base.png",
+    "portrait_variants": {
+      "victory": "res://assets/sprites/portraits/v140_promotion/candle_wisp_chandelier_victory.png",
+      "wounded": "res://assets/sprites/portraits/v140_promotion/candle_wisp_chandelier_wounded.png"
+    },
+    "icon": "res://assets/sprites/portraits/v140_promotion/candle_wisp_chandelier_base.png",
+    "skill_upgrade": {
+      "skill_id": "wax_drip",
+      "summary": "초안: 반경1.5칸 최대4명 각각 기존 피해의70%·기존 둔화, 그 영역4초 은신 노출. CD10초.",
+      "summary_en": "Splash wax on four enemies and reveal the area for 4 seconds.",
+      "summary_zh_CN": "向4名敌人泼蜡，并照亮该区域4秒。"
+    },
+    "behavior_parameters": {
+      "area_cells": 1.5,
+      "max_targets": 4,
+      "damage_multiplier": 0.7,
+      "reveal_zone_seconds": 4,
+      "cooldown_override": 10
+    },
+    "role_summary_en": "Splash wax on four enemies and reveal the area for 4 seconds.",
+    "role_summary_zh_CN": "向4名敌人泼蜡，并照亮该区域4秒。",
+    "balance_note": "0189 adopted design values; balance review in stage 5."
+  },
+  "candle_wisp_blue_soulflame": {
+    "id": "candle_wisp_blue_soulflame",
+    "monster_id": "candle_wisp",
+    "branch": "blue_soulflame",
+    "display_name": "푸른 혼불 녹녹",
+    "display_name_en": "Blue Soulflame Noknok",
+    "display_name_zh_CN": "蓝魂烛火融融",
+    "role_tag": "blue_soulflame",
+    "role_summary": "한 적을 깊게 태우고 성스러운 적의 보호막을 녹인다.",
+    "implementation_grade": "다",
+    "stage": 1,
+    "required_level": 3,
+    "required_bond": 25,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 140,
+      "mana": 80,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "atk": 1.16,
+      "max_hp": 1.06
+    },
+    "unlock_day": 19,
+    "nominal_join_day_draft": 15,
+    "unlock_from_join_day": true,
+    "behavior_id": "blue_soulflame",
+    "behavior_status": "implemented_0189a",
+    "ai_behavior": "default",
+    "combat_sprite": "res://assets/sprites/monsters/v140_promotion/candle_wisp_blue_soulflame_se_sheet.png",
+    "portrait": "res://assets/sprites/portraits/v140_promotion/candle_wisp_blue_soulflame_base.png",
+    "portrait_variants": {
+      "victory": "res://assets/sprites/portraits/v140_promotion/candle_wisp_blue_soulflame_victory.png",
+      "wounded": "res://assets/sprites/portraits/v140_promotion/candle_wisp_blue_soulflame_wounded.png"
+    },
+    "icon": "res://assets/sprites/portraits/v140_promotion/candle_wisp_blue_soulflame_base.png",
+    "skill_upgrade": {
+      "skill_id": "wax_drip",
+      "summary": "초안: 기존 타격/둔화 유지 +4초간 매초기본 촛농 피해의15% 연소. 성스러운 적에게 매초 남은 보호막의8% 추가 침식(HP로 전이 없음).",
+      "summary_en": "Burn one foe for 4 ticks; erode holy barriers without spilling into HP.",
+      "summary_zh_CN": "灼烧单个敌人4次，侵蚀神圣护盾但不溢出至生命。"
+    },
+    "behavior_parameters": {
+      "burn_seconds": 4,
+      "burn_tick_base_damage_ratio": 0.15,
+      "holy_shield_current_ratio_per_second": 0.08
+    },
+    "role_summary_en": "Burn one foe for 4 ticks; erode holy barriers without spilling into HP.",
+    "role_summary_zh_CN": "灼烧单个敌人4次，侵蚀神圣护盾但不溢出至生命。",
+    "balance_note": "0189 adopted design values; balance review in stage 5."
+  },
+  "curse_doll_curse_seamstress": {
+    "id": "curse_doll_curse_seamstress",
+    "monster_id": "curse_doll",
+    "branch": "curse_seamstress",
+    "display_name": "저주 재봉사 누비",
+    "display_name_en": "Curse Seamstress Nubi",
+    "display_name_zh_CN": "诅咒裁缝布布",
+    "role_tag": "curse_seamstress",
+    "role_summary": "붉은 실로 적들을 이어 한 몸의 저주를 옆으로 번뜨린다.",
+    "implementation_grade": "다",
+    "stage": 1,
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 120,
+      "mana": 60,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "atk": 1.08,
+      "max_hp": 1.08
+    },
+    "unlock_day": 22,
+    "nominal_join_day_draft": 18,
+    "unlock_from_join_day": true,
+    "behavior_id": "curse_seamstress",
+    "behavior_status": "implemented_0189a",
+    "ai_behavior": "default",
+    "combat_sprite": "res://assets/sprites/monsters/v140_promotion/curse_doll_curse_seamstress_se_sheet.png",
+    "portrait": "res://assets/sprites/portraits/v140_promotion/curse_doll_curse_seamstress_base.png",
+    "portrait_variants": {
+      "victory": "res://assets/sprites/portraits/v140_promotion/curse_doll_curse_seamstress_victory.png",
+      "wounded": "res://assets/sprites/portraits/v140_promotion/curse_doll_curse_seamstress_wounded.png"
+    },
+    "icon": "res://assets/sprites/portraits/v140_promotion/curse_doll_curse_seamstress_base.png",
+    "skill_upgrade": {
+      "skill_id": "stitch_curse",
+      "summary": "초안: 주 대상 효과 유지, 1초 뒤 주 대상 주변1.5칸 일반 적 최대2명에게 같은 약화의 절반(피해+10%·공격-7.5%)4초 전파.",
+      "summary_en": "After 1 second, spread half-strength curses to two ordinary enemies.",
+      "summary_zh_CN": "1秒后向两名普通敌人传播半强度诅咒。"
+    },
+    "behavior_parameters": {
+      "spread_delay": 1,
+      "spread_radius_cells": 1.5,
+      "spread_targets": 2,
+      "spread_seconds": 4,
+      "spread_damage_taken_bonus": 0.1,
+      "spread_attack_penalty": 0.075
+    },
+    "role_summary_en": "After 1 second, spread half-strength curses to two ordinary enemies.",
+    "role_summary_zh_CN": "1秒后向两名普通敌人传播半强度诅咒。",
+    "balance_note": "0189 adopted design values; balance review in stage 5."
+  },
+  "curse_doll_plush_guardian": {
+    "id": "curse_doll_plush_guardian",
+    "monster_id": "curse_doll",
+    "branch": "plush_guardian",
+    "display_name": "봉제 수호 거인 누비",
+    "display_name_en": "Plush Guardian Nubi",
+    "display_name_zh_CN": "缝偶守护巨人布布",
+    "role_tag": "plush_guardian",
+    "role_summary": "큰 곰 인형으로 여러 아군의 아픔을 나눠 받고 스스로 꿰맨다.",
+    "implementation_grade": "다",
+    "stage": 1,
+    "required_level": 3,
+    "required_bond": 25,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 140,
+      "mana": 80,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.2,
+      "def": 1.08
+    },
+    "unlock_day": 22,
+    "nominal_join_day_draft": 18,
+    "unlock_from_join_day": true,
+    "behavior_id": "plush_guardian",
+    "behavior_status": "implemented_0189a",
+    "ai_behavior": "default",
+    "combat_sprite": "res://assets/sprites/monsters/v140_promotion/curse_doll_plush_guardian_se_sheet.png",
+    "portrait": "res://assets/sprites/portraits/v140_promotion/curse_doll_plush_guardian_base.png",
+    "portrait_variants": {
+      "victory": "res://assets/sprites/portraits/v140_promotion/curse_doll_plush_guardian_victory.png",
+      "wounded": "res://assets/sprites/portraits/v140_promotion/curse_doll_plush_guardian_wounded.png"
+    },
+    "icon": "res://assets/sprites/portraits/v140_promotion/curse_doll_plush_guardian_base.png",
+    "skill_upgrade": {
+      "skill_id": "proxy_pain",
+      "summary": "초안: 아군최대3명 각각피해20%를5초 분담, 누적 전가피해의25%를 종료 시 자가회복(최대HP15% 상한), CD18 유지.",
+      "summary_en": "Share 20% damage from three allies, then stitch back 25% of actual loss.",
+      "summary_zh_CN": "分担3名伙伴的20%伤害，结束后缝合实际损失的25%。"
+    },
+    "behavior_parameters": {
+      "max_allies": 3,
+      "redirect_ratio": 0.2,
+      "self_heal_redirect_ratio": 0.25,
+      "self_heal_max_hp_cap": 0.15
+    },
+    "role_summary_en": "Share 20% damage from three allies, then stitch back 25% of actual loss.",
+    "role_summary_zh_CN": "分担3名伙伴的20%伤害，结束后缝合实际损失的25%。",
+    "balance_note": "0189 adopted design values; balance review in stage 5."
+  },
+  "mole_digger_drill_foreman": {
+    "id": "mole_digger_drill_foreman",
+    "monster_id": "mole_digger",
+    "branch": "drill_foreman",
+    "display_name": "굴착 대장 파파",
+    "display_name_en": "Drill Foreman Papa",
+    "display_name_zh_CN": "钻掘队长帕帕",
+    "role_tag": "drill_foreman",
+    "role_summary": "굴에서 솟구쳐 주변을 멈추고 공병의 작업을 무너뜨린다.",
+    "implementation_grade": "나",
+    "stage": 1,
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 120,
+      "mana": 60,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.12,
+      "atk": 1.12
+    },
+    "unlock_day": 24,
+    "nominal_join_day_draft": 20,
+    "unlock_from_join_day": true,
+    "behavior_id": "drill_foreman",
+    "behavior_status": "implemented_0189a",
+    "ai_behavior": "default",
+    "combat_sprite": "res://assets/sprites/monsters/v140_promotion/mole_digger_drill_foreman_se_sheet.png",
+    "portrait": "res://assets/sprites/portraits/v140_promotion/mole_digger_drill_foreman_base.png",
+    "portrait_variants": {
+      "victory": "res://assets/sprites/portraits/v140_promotion/mole_digger_drill_foreman_victory.png",
+      "wounded": "res://assets/sprites/portraits/v140_promotion/mole_digger_drill_foreman_wounded.png"
+    },
+    "icon": "res://assets/sprites/portraits/v140_promotion/mole_digger_drill_foreman_base.png",
+    "skill_upgrade": {
+      "skill_id": "tunnel_hop",
+      "summary": "초안: 착지 반경1칸 일반 적 정지0.8초; 공병/방패병은 기존 공사 방해 효과(2.5초·DEF-3 4초)를 1회 전달. CD14 유지.",
+      "summary_en": "On landing, interrupt nearby foes and undermine engineers and shields.",
+      "summary_zh_CN": "落地时打断附近敌人，并破坏工兵及盾兵。"
+    },
+    "behavior_parameters": {
+      "landing_radius_cells": 1,
+      "normal_interrupt_seconds": 0.8,
+      "engineer_interrupt_seconds": 2.5,
+      "engineer_def_penalty": 3,
+      "engineer_def_seconds": 4
+    },
+    "role_summary_en": "On landing, interrupt nearby foes and undermine engineers and shields.",
+    "role_summary_zh_CN": "落地时打断附近敌人，并破坏工兵及盾兵。",
+    "balance_note": "0189 adopted design values; balance review in stage 5."
+  },
+  "mole_digger_tunnel_railway": {
+    "id": "mole_digger_tunnel_railway",
+    "monster_id": "mole_digger",
+    "branch": "tunnel_railway",
+    "display_name": "땅굴 철도 파파",
+    "display_name_en": "Tunnel Railway Papa",
+    "display_name_zh_CN": "地道铁路帕帕",
+    "role_tag": "tunnel_railway",
+    "role_summary": "두 굴 입구를 이어 아군이 방어선 사이를 오가게 한다.",
+    "implementation_grade": "다",
+    "stage": 1,
+    "required_level": 3,
+    "required_bond": 25,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 140,
+      "mana": 80,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.12,
+      "def": 1.08
+    },
+    "unlock_day": 24,
+    "nominal_join_day_draft": 20,
+    "unlock_from_join_day": true,
+    "behavior_id": "tunnel_railway",
+    "behavior_status": "implemented_0189a",
+    "ai_behavior": "default",
+    "combat_sprite": "res://assets/sprites/monsters/v140_promotion/mole_digger_tunnel_railway_se_sheet.png",
+    "portrait": "res://assets/sprites/portraits/v140_promotion/mole_digger_tunnel_railway_base.png",
+    "portrait_variants": {
+      "victory": "res://assets/sprites/portraits/v140_promotion/mole_digger_tunnel_railway_victory.png",
+      "wounded": "res://assets/sprites/portraits/v140_promotion/mole_digger_tunnel_railway_wounded.png"
+    },
+    "icon": "res://assets/sprites/portraits/v140_promotion/mole_digger_tunnel_railway_base.png",
+    "skill_upgrade": {
+      "skill_id": "tunnel_hop",
+      "summary": "초안: 시작·착지점에12초 양방향 통로1쌍. 아군이 입구를 선택하면1초 뒤 반대 빈 지점으로 이동, 개별 재사용4초, 시전CD18초.",
+      "summary_en": "Open one two-way tunnel for 12 seconds; allies cross one at a time.",
+      "summary_zh_CN": "开启一对持续12秒的双向隧道，伙伴逐一通过。"
+    },
+    "behavior_parameters": {
+      "portal_seconds": 12,
+      "portal_pairs": 1,
+      "transit_seconds": 1,
+      "ally_transit_cooldown": 4,
+      "cooldown_override": 18
+    },
+    "role_summary_en": "Open one two-way tunnel for 12 seconds; allies cross one at a time.",
+    "role_summary_zh_CN": "开启一对持续12秒的双向隧道，伙伴逐一通过。",
+    "balance_note": "0189 adopted design values; balance review in stage 5."
+  },
+  "hollow_armor_throne_paladin": {
+    "id": "hollow_armor_throne_paladin",
+    "monster_id": "hollow_armor",
+    "branch": "throne_paladin",
+    "display_name": "옥좌의 성기사 텅텅",
+    "display_name_en": "Throne Paladin Teongteong",
+    "display_name_zh_CN": "王座圣骑空空",
+    "role_tag": "throne_paladin",
+    "role_summary": "두 번 재조립하며 그 순간 멀리 있는 적의 시선까지 끌어온다.",
+    "implementation_grade": "나",
+    "stage": 1,
+    "required_level": 3,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 120,
+      "mana": 60,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "max_hp": 1.2,
+      "def": 1.08
+    },
+    "unlock_day": 29,
+    "nominal_join_day_draft": 25,
+    "unlock_from_join_day": true,
+    "behavior_id": "throne_paladin",
+    "behavior_status": "implemented_0189a",
+    "ai_behavior": "default",
+    "combat_sprite": "res://assets/sprites/monsters/v140_promotion/hollow_armor_throne_paladin_se_sheet.png",
+    "portrait": "res://assets/sprites/portraits/v140_promotion/hollow_armor_throne_paladin_base.png",
+    "portrait_variants": {
+      "victory": "res://assets/sprites/portraits/v140_promotion/hollow_armor_throne_paladin_victory.png",
+      "wounded": "res://assets/sprites/portraits/v140_promotion/hollow_armor_throne_paladin_wounded.png"
+    },
+    "icon": "res://assets/sprites/portraits/v140_promotion/hollow_armor_throne_paladin_base.png",
+    "skill_upgrade": {
+      "skill_id": "reassemble",
+      "summary": "초안: 재조립1→2회(발동 사이 최소12초), 각 발동 시 반경2칸 일반 적최대4명3초 도발. 재조립 방패·회복은 유지.",
+      "summary_en": "Reassemble twice per battle, at least 12 seconds apart; taunt on activation.",
+      "summary_zh_CN": "每战重组两次，间隔至少12秒，发动时嘲讽。"
+    },
+    "behavior_parameters": {
+      "charges_per_battle": 2,
+      "retrigger_lock_seconds": 12,
+      "activation_taunt_radius_cells": 2,
+      "activation_taunt_targets": 4,
+      "activation_taunt_seconds": 3
+    },
+    "role_summary_en": "Reassemble twice per battle, at least 12 seconds apart; taunt on activation.",
+    "role_summary_zh_CN": "每战重组两次，间隔至少12秒，发动时嘲讽。",
+    "balance_note": "0189 adopted design values; balance review in stage 5."
+  },
+  "hollow_armor_ghost_swordmaster": {
+    "id": "hollow_armor_ghost_swordmaster",
+    "monster_id": "hollow_armor",
+    "branch": "ghost_swordmaster",
+    "display_name": "유령 검호 텅텅",
+    "display_name_en": "Ghost Swordmaster Teongteong",
+    "display_name_zh_CN": "幽灵剑豪空空",
+    "role_tag": "ghost_swordmaster",
+    "role_summary": "가장 강한 적 하나를 붙잡아 자신과의 결투에 묶어 둔다.",
+    "implementation_grade": "다",
+    "stage": 1,
+    "required_level": 3,
+    "required_bond": 25,
+    "required_flags": [
+      "campaign_chapter_two_started"
+    ],
+    "cost": {
+      "gold": 140,
+      "mana": 80,
+      "infamy": 20
+    },
+    "stat_multipliers": {
+      "atk": 1.16,
+      "max_hp": 1.08
+    },
+    "unlock_day": 29,
+    "nominal_join_day_draft": 25,
+    "unlock_from_join_day": true,
+    "behavior_id": "ghost_swordmaster",
+    "behavior_status": "implemented_0189a",
+    "ai_behavior": "default",
+    "combat_sprite": "res://assets/sprites/monsters/v140_promotion/hollow_armor_ghost_swordmaster_se_sheet.png",
+    "portrait": "res://assets/sprites/portraits/v140_promotion/hollow_armor_ghost_swordmaster_base.png",
+    "portrait_variants": {
+      "victory": "res://assets/sprites/portraits/v140_promotion/hollow_armor_ghost_swordmaster_victory.png",
+      "wounded": "res://assets/sprites/portraits/v140_promotion/hollow_armor_ghost_swordmaster_wounded.png"
+    },
+    "icon": "res://assets/sprites/portraits/v140_promotion/hollow_armor_ghost_swordmaster_base.png",
+    "skill_upgrade": {
+      "skill_id": "hero_pose",
+      "summary": "초안: 반경2칸 보스→용사→최대공격력 적1명만5초 결투, 텅텅도 그 적만 공격. 일반 적 목표고정, 보스는 우선위협만. CD12초.",
+      "summary_en": "Duel one strong enemy for 5 seconds; boss actions remain intact.",
+      "summary_zh_CN": "与一名强敌决斗5秒，不中断首领行动。"
+    },
+    "behavior_parameters": {
+      "duel_radius_cells": 2,
+      "duel_targets": 1,
+      "duel_seconds": 5,
+      "cooldown_override": 12
+    },
+    "role_summary_en": "Duel one strong enemy for 5 seconds; boss actions remain intact.",
+    "role_summary_zh_CN": "与一名强敌决斗5秒，不中断首领行动。",
+    "balance_note": "0189 adopted design values; balance review in stage 5."
   }
 }

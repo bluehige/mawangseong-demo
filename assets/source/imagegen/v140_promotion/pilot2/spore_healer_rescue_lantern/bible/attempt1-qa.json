@@ -1,0 +1,21 @@
+{
+  "asset": "spore_healer_rescue_lantern",
+  "kind": "bible",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_rescue_lantern/bible/attempt1.png",
+  "sha256": "83a6fbd617855838a59e2bd3e77db0c4c8e43c4e257f3f3f0c42b864f098ef04",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-9ea6b806-5d09-4fb2-8976-dd3616f0755c.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.38478869692622325,
+  "native_alpha": true,
+  "failures": [],
+  "pass_all": true
+}

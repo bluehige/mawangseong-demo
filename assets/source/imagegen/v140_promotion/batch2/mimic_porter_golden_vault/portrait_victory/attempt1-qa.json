@@ -1,0 +1,27 @@
+{
+  "asset": "mimic_porter_golden_vault",
+  "kind": "portrait_victory",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/portrait_victory/attempt1.png",
+  "sha256": "bba46c6b8449d60ab766767d568367b409cfea6e575f2e9e86f9c1113f3d0a39",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-d1d47bb0-f976-4611-a610-fd5c39ea5482.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.24891193475932835,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/assembled/portrait_victory-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 24412,
+    "after_resize": 2480
+  },
+  "pass_all": true
+}

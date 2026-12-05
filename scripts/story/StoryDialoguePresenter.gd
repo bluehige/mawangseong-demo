@@ -26,12 +26,19 @@ var text_pages: Array[String] = []
 var page_body: RichTextLabel
 var page_counter: Label
 var standing_bounds_cache: Dictionary = {}
+static var _bounds_by_path: Dictionary = {}
+static var _precomputed_bounds: Dictionary = {}
+static var _precomputed_loaded := false
 var frame_parent: Control
 var frame_legacy := false
 var frame_combat := false
 var frame_style: Array = []
 var speaker_label: Label
 var next_button: Button
+var toolbar_auto_button: Button
+var toolbar_skip_button: Button
+var toolbar_auto_marker: Control
+var toolbar_skip_lock: Control
 var source_text := ""
 var source_key := ""
 var pagination_pending := false
@@ -39,6 +46,17 @@ var pagination_cache: Dictionary = {}
 var portrait_paths: Dictionary = {}
 var standing_textures: Dictionary = {}
 var background_textures: Dictionary = {}
+
+static func precomputed_entry(path: String) -> Dictionary:
+	if not _precomputed_loaded:
+		_precomputed_loaded = true
+		var cache_path := "res://data/portrait_bounds_cache.json"
+		if FileAccess.file_exists(cache_path):
+			var parsed = JSON.parse_string(FileAccess.get_file_as_string(cache_path))
+			if parsed is Dictionary:
+				_precomputed_bounds = parsed
+	var entry = _precomputed_bounds.get(path, {})
+	return entry if entry is Dictionary else {}
 
 func _style_key() -> Array:
 	return [LanguageSettings.locale, UISettings.text_scale, UISettings.is_touch_ui()]
@@ -64,12 +82,15 @@ func _standing_texture(id: String, emotion: String) -> Texture2D:
 	return standing_textures[path]
 
 func _prepare_resources(legacy: bool) -> void:
-	# Hold the most recent dialogue's textures. ResourceLoader's weak
-	# cache otherwise drops backgrounds when the old screen is destroyed.
-	portrait_paths.clear(); standing_textures.clear(); background_textures.clear()
-	pagination_cache.clear()
+	# Retain decoded textures and layout caches across dialogues; only bound growth.
+	if portrait_paths.size() > 128: portrait_paths.clear()
+	if standing_textures.size() > 96: standing_textures.clear()
+	if background_textures.size() > 32: background_textures.clear()
+	if pagination_cache.size() > 512: pagination_cache.clear()
 	var cues: Array = root.onboarding_dialogue_queue if legacy else root.story_director.current_scene().get("cues", [])
-	for cue in cues:
+	var start_index: int = clampi(root.onboarding_dialogue_index if legacy else root.story_director.cursor, 0, maxi(0, cues.size() - 1))
+	for i in range(start_index, cues.size()):
+		var cue: Dictionary = cues[i]
 		var resolved: Dictionary = cue if legacy else root._story_resolve_cue_speaker(cue)
 		_standing_texture(str(resolved.get("speaker" if legacy else "speaker_id", "")), str(resolved.get("emotion" if legacy else "portrait_emotion", "")))
 		if legacy: _background_texture(cue)
@@ -117,9 +138,11 @@ func refresh_current() -> bool:
 	return true
 
 func _refresh_frame(id: String, speaker: String, emotion: String, text: String) -> void:
+	speaker = root._companion_speaker_name(id,speaker)
 	_update_participants(id, emotion, frame_legacy)
 	for slot in range(participants.size()): _standing(frame_parent, participants[slot], slot, participants[slot] == id, frame_combat)
 	speaker_label.text = speaker
+	root._apply_companion_speaker_label(speaker_label,id)
 	var key := "%s:%s:%s:%s" % [frame_legacy,root.onboarding_dialogue_index if frame_legacy else root.story_director.current_cue_id,LanguageSettings.locale,text]
 	source_text = text; source_key = key
 	_paginate(page_body, page_counter, text, key)
@@ -127,12 +150,40 @@ func _refresh_frame(id: String, speaker: String, emotion: String, text: String) 
 	next_button.tooltip_text = root.continuity.localized("자동 재생 완료 · 마지막 대사를 읽고 계속합니다.", "Auto finished · read the final line and continue.", "自动播放完成 · 阅读最后一句后继续。") if auto_at_end else root.continuity.localized("다음 대사 · 수동 입력은 자동 재생을 끕니다.", "Next line · manual input turns auto off.", "下一句 · 手动操作会关闭自动播放。")
 
 func standing_visible_bounds(texture: Texture2D) -> Rect2i:
+	if texture == null: return Rect2i()
 	var key := texture.get_instance_id()
 	if standing_bounds_cache.has(key): return standing_bounds_cache[key]
+	var path_key := ""
+	if texture is AtlasTexture and texture.atlas != null and texture.atlas.resource_path != "":
+		path_key = "%s|%s" % [texture.atlas.resource_path, str(texture.region)]
+	elif texture.resource_path != "":
+		path_key = texture.resource_path
+	if path_key != "" and _bounds_by_path.has(path_key):
+		standing_bounds_cache[key] = _bounds_by_path[path_key]
+		return _bounds_by_path[path_key]
+	if texture is AtlasTexture and texture.atlas != null and texture.atlas.resource_path != "":
+		var pre_atlas: Dictionary = precomputed_entry(texture.atlas.resource_path)
+		var pv = pre_atlas.get("visible", [])
+		if pv is Array and pv.size() == 4:
+			var vis := Rect2i(int(pv[0]), int(pv[1]), int(pv[2]), int(pv[3]))
+			var reg := Rect2i(texture.region)
+			var inter := vis.intersection(reg)
+			var rel := Rect2i(inter.position - reg.position, inter.size) if inter.has_area() else Rect2i()
+			standing_bounds_cache[key] = rel
+			if path_key != "": _bounds_by_path[path_key] = rel
+			return rel
+	elif texture.resource_path != "":
+		var pre_tex: Dictionary = precomputed_entry(texture.resource_path)
+		var pvt = pre_tex.get("visible", [])
+		if pvt is Array and pvt.size() == 4:
+			var pbounds := Rect2i(int(pvt[0]), int(pvt[1]), int(pvt[2]), int(pvt[3]))
+			standing_bounds_cache[key] = pbounds
+			if path_key != "": _bounds_by_path[path_key] = pbounds
+			return pbounds
 	var pixels := texture.get_image()
 	if pixels == null: return Rect2i()
 	if pixels.is_compressed(): pixels.decompress()
-	pixels.convert(Image.FORMAT_RGBA8)
+	if pixels.get_format() != Image.FORMAT_RGBA8: pixels.convert(Image.FORMAT_RGBA8)
 	var data := pixels.get_data()
 	var width := pixels.get_width()
 	var bounds := pixels.get_used_rect()
@@ -157,6 +208,7 @@ func standing_visible_bounds(texture: Texture2D) -> Rect2i:
 				if edge == 2: bounds.position.x += 1
 				bounds.size.x -= 1
 	standing_bounds_cache[key] = bounds
+	if path_key != "": _bounds_by_path[path_key] = bounds
 	return bounds
 
 func setup(root_node, hud_controller) -> void:
@@ -190,6 +242,26 @@ func build_legacy() -> void:
 	var text: String = root._onboarding_line_text(line) if not line.is_empty() else root.continuity.localized("표시할 대사가 없습니다.", "No dialogue is available.", "没有可显示的对白。")
 	root.continuity.record("legacy:%s:%d" % [str(root.onboarding_dialogue_queue.hash()), root.onboarding_dialogue_index], speaker_name, text)
 	_build_shared_frame(screen, speaker_id, speaker_name, str(line.get("emotion", "")), text, false, true)
+	var memory: bool=str(line.get("v130r_scene_id","")).begins_with("V130R_BOND_")
+	if not memory:
+		for entry in preload("res://scripts/systems/monsters/MonsterBond.gd").memories.values():
+			if str(line.get("dialogue_header",""))==str(entry.title.get(LanguageSettings.locale,entry.title.en)):memory=true;break
+	if not memory and str(line.get("dialogue_header",""))!="":
+		for companion in root.monster_roster.values():
+			for memory_id in companion.get("unlocked_memory_ids",[]):
+				var entry: Dictionary=DataRegistry.memory_entry(str(memory_id))
+				if str(line.dialogue_header)==LanguageSettings.ui_text(str(entry.get("title",""))):memory=true;break
+	if memory:
+		var strip: Control=screen.find_child("DialogueTextPanel",true,false)
+		strip.anchor_top=.75
+		strip.offset_left=260;strip.offset_right=-260
+		var context:=Kit.label(root.continuity.localized("추억","Memory","回忆"),"support",true)
+		context.name="MemoryDialogueContext";context.set_meta("design_font_role","support")
+		strip.content.add_child(context);strip.content.move_child(context,0)
+		speaker_label.set_meta("design_font_role","key");page_counter.set_meta("design_font_role","support")
+		page_body.set_meta("design_font_role","section");page_body.set_meta("design_ink",Kit.Tokens.DESIGN_PAPER)
+		Kit.design_screen(screen,"LegacyNextButton","stone")
+		_queue_paginate()
 
 func build_combat_overlay() -> void:
 	if root.ui_layer == null or not root.story_director.is_active() or root.current_screen != "combat": return
@@ -203,7 +275,8 @@ func build_combat_overlay() -> void:
 	var overlay = hud.panel(Rect2(0, 0, 1920, 1080), Color("#00000040"), Color.TRANSPARENT, "StoryCombatDialogueOverlay", "flat")
 	overlay.name = "StoryCombatDialogueOverlay"
 	overlay.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	overlay.z_index = 3500
+	overlay.z_as_relative = false
+	overlay.z_index = 4020
 	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
 	_build_frame(overlay, root.story_director.current_cue(), root.story_director.current_scene(), true)
 
@@ -216,10 +289,14 @@ func clear_combat_overlay() -> void:
 		existing.queue_free()
 
 func _background(parent: Control, scene: Dictionary) -> void:
+	var path := background_path(scene)
 	var image: TextureRect = parent.get_node_or_null("DialogueBackground")
+	if image != null and image.texture != null and str(image.get_meta("bg_path", "")) == path:
+		return
 	if image == null:
 		image = hud.texture(parent, "", Rect2(0, 0, 1920, 1080))
 	image.texture = _background_texture(scene)
+	image.set_meta("bg_path", path)
 	image.name = "DialogueBackground"
 	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	image.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -239,6 +316,7 @@ func _build_frame(parent: Control, cue: Dictionary, _scene: Dictionary, combat_o
 	_build_shared_frame(parent, speaker_id, speaker_name, str(resolved.get("portrait_emotion", "")), LanguageSettings.story_text(cue, root._onboarding_player_name()), combat_overlay, false)
 
 func _build_shared_frame(parent: Control, speaker_id: String, speaker_name: String, emotion: String, text: String, combat: bool, legacy: bool) -> void:
+	speaker_name = root._companion_speaker_name(speaker_id,speaker_name)
 	frame_parent = parent; frame_legacy = legacy; frame_combat = combat
 	frame_style = _style_key()
 	_update_participants(speaker_id, emotion, legacy)
@@ -262,6 +340,7 @@ func _build_shared_frame(parent: Control, speaker_id: String, speaker_name: Stri
 	var speaker := Kit.label(speaker_name, "body", true)
 	speaker_label = speaker
 	speaker.name = "DialogueSpeakerLabel" if legacy else "StorySpeakerLabel"
+	root._apply_companion_speaker_label(speaker,speaker_id)
 	speaker.add_theme_color_override("font_color", Kit.Tokens.HIGHLIGHT)
 	speaker.add_theme_font_override("font",UIFontScript.font_for_role(UIFontScript.ROLE_EMPHASIS))
 	speaker.add_theme_font_size_override("font_size", UISettings.scaled_font_size(34 if UISettings.is_mobile_input() else 32))
@@ -419,12 +498,18 @@ func _standing(parent: Control, id: String, slot: int, active: bool, combat: boo
 		# A participant replacing another stays behind the dialogue strip.
 		parent.move_child(image, mini(slot+1,parent.get_child_count()-1))
 	image.visible = path != ""
-	if path == "": return
+	if path == "":
+		image.set_meta("standing_sig", "")
+		return
+	var sig := "%s|%s|%d|%s" % [id, path, slot, str(combat)]
+	image.modulate = Color.WHITE if active else Color(0.5, 0.5, 0.5, 1)
+	if image.texture != null and str(image.get_meta("standing_sig", "")) == sig:
+		return
+	image.set_meta("standing_sig", sig)
 	image.texture = _standing_texture(id, str(participant_emotions.get(id, "")))
 	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	image.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	image.modulate = Color.WHITE if active else Color(0.5, 0.5, 0.5, 1)
 	image.set_meta("speaker_id", id)
 	image.set_meta("portrait_path", path)
 	var layout := _layout_monster_standing.bind(image, slot, combat)
@@ -486,18 +571,22 @@ func _toolbar(parent: Control, legacy: bool) -> void:
 	_icon(row, "log", root.continuity.localized("대화 로그 · 읽기 전용, 자동 재생 일시정지", "Dialogue log · read only, pauses auto", "对白记录 · 只读，暂停自动播放"), Callable(root.continuity, "open_backlog"), "DialogueBacklogButton", root.continuity.localized("로그", "Log", "记录"))
 	var auto = _icon(row, "auto", "Auto", Callable(self, "toggle_legacy_auto") if legacy else Callable(root, "_story_toggle_auto"), "LegacyStoryAutoButton" if legacy else "StoryAutoButton", "")
 	auto.toggle_mode = true
+	toolbar_auto_button = auto
 	var active_marker := Kit.image("check", 32)
 	active_marker.name = "DialogueAutoActiveMarker"
 	active_marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	auto.add_child(active_marker)
 	active_marker.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	active_marker.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	toolbar_auto_marker = active_marker
 	var skip = _icon(row, "skip", root.continuity.localized("넘기기 · 읽은 대화만 허용", "Skip · available for previously read dialogue", "跳过 · 仅限已读对白"), Callable(root, "_onboarding_skip_dialogue") if legacy else Callable(root, "_story_skip_dialogue"), "LegacyStorySkipButton" if legacy else "StorySkipButton", root.continuity.localized("넘기기", "Skip", "跳过"))
+	toolbar_skip_button = skip
 	var lock := Kit.image("lock", 28)
 	lock.name = "DialogueSkipLock"
 	skip.add_child(lock)
 	lock.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	lock.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	toolbar_skip_lock = lock
 	_icon(row, "menu", root.continuity.localized("게임 메뉴 · 대화 자동 재생 일시정지", "Game menu · pauses dialogue auto", "游戏菜单 · 暂停对白自动播放"), Callable(root, "_open_pause_menu"), "DialogueMenuButton", root.continuity.localized("메뉴", "Menu", "菜单"))
 	Kit.apply_scale(margin, UISettings.text_scale, UISettings.is_touch_ui())
 	_refresh_toolbar(parent, legacy)
@@ -505,19 +594,21 @@ func _toolbar(parent: Control, legacy: bool) -> void:
 func _refresh_toolbar(parent: Control, legacy: bool) -> void:
 	var automatic := legacy_auto_enabled if legacy else bool(root.story_director.auto_enabled)
 	var status: String = root.continuity.localized("켜짐", "On", "开启") if automatic else root.continuity.localized("꺼짐", "Off", "关闭")
-	var auto: Button = parent.find_child("LegacyStoryAutoButton" if legacy else "StoryAutoButton", true, false)
+	var auto: Button = toolbar_auto_button if is_instance_valid(toolbar_auto_button) else parent.find_child("LegacyStoryAutoButton" if legacy else "StoryAutoButton", true, false)
 	auto.tooltip_text = root.continuity.localized("자동 재생 · 현재 %s\n클릭하여 켜기/끄기 · 마지막 대사에서 멈춤", "Auto · currently %s\nClick to toggle · stops at the final line", "自动播放 · 当前%s\n点击切换 · 在最后一句停止") % status
 	auto.set_pressed_no_signal(automatic)
 	auto.set_variant(icon_button_script.VariantStyle.PRIMARY if automatic else icon_button_script.VariantStyle.BASIC)
 	auto.get_meta("caption_label").text = root.continuity.localized("자동 켬", "Auto On", "自动开") if automatic else root.continuity.localized("자동 끔", "Auto Off", "自动关")
-	auto.get_node("DialogueAutoActiveMarker").visible = automatic
+	var marker: Control = toolbar_auto_marker if is_instance_valid(toolbar_auto_marker) else auto.get_node("DialogueAutoActiveMarker")
+	marker.visible = automatic
 	auto.disabled = not auto_allowed(legacy)
 	if auto.disabled: auto.tooltip_text = root.continuity.localized("자동 재생 · 현재 꺼짐 · 사용 불가\n오프닝/관리 진입/전투 직전/승리 후 긴 묶음에서 사용", "Auto · currently Off · unavailable\nAvailable for long opening/management/precombat/victory groups", "自动播放 · 当前关闭 · 不可用\n用于开场、管理开始、战斗前及胜利后的长对白")
 	var allowed: bool = root.campaign_cycle_index >= 2 and root.onboarding_dialogue_queue.size() > 1 if legacy else root.story_director.skip_allowed()
-	var skip: Button = parent.find_child("LegacyStorySkipButton" if legacy else "StorySkipButton", true, false)
+	var skip: Button = toolbar_skip_button if is_instance_valid(toolbar_skip_button) else parent.find_child("LegacyStorySkipButton" if legacy else "StorySkipButton", true, false)
 	skip.disabled = not allowed
 	skip.tooltip_text = root.continuity.localized("넘기기 · 읽은 대화만 허용", "Skip · available for previously read dialogue", "跳过 · 仅限已读对白") if allowed else root.continuity.localized("넘기기 · 현재 사용 불가\n읽은 대화부터 넘길 수 있습니다.", "Skip · currently unavailable\nAvailable after reading this dialogue.", "跳过 · 当前不可用\n读过此对白后方可跳过。")
-	skip.get_node("DialogueSkipLock").visible = not allowed
+	var slock: Control = toolbar_skip_lock if is_instance_valid(toolbar_skip_lock) else skip.get_node("DialogueSkipLock")
+	slock.visible = not allowed
 
 func _icon(parent: Control, icon: String, help: String, callback: Callable, id: String, caption: String) -> Button:
 	var group := VBoxContainer.new()

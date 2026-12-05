@@ -414,7 +414,7 @@ func build_precombat_snapshot(allow_seed_initialization: bool = true) -> Diction
 	var defense_modifiers := _precombat_defense_modifiers(allow_seed_initialization)
 	var preview_wave_manager = WaveManagerScript.new()
 	var wave_catalog: Dictionary = root._active_wave_catalog(GameState.day) if root.has_method("_active_wave_catalog") else DataRegistry.waves
-	preview_wave_manager.setup(GameState.day, wave_catalog, defense_modifiers, GameState.Difficulty.scales(GameState.difficulty))
+	preview_wave_manager.setup(GameState.day, wave_catalog, defense_modifiers, GameState.difficulty_scales())
 	var battle_plan: Dictionary = (
 		root._v122_current_battle_plan()
 		if root.has_method("_v122_current_battle_plan")
@@ -534,6 +534,7 @@ func start_combat(precombat_snapshot: Dictionary = {}) -> void:
 	prepare_battle_systems(precombat_snapshot)
 	_prepare_v122_combat_contract(precombat_snapshot)
 	spawn_monsters()
+	root._capture_battle_deployment()
 	if root.has_method("_prepare_update4_council_battle"):
 		root._prepare_update4_council_battle()
 	if root.has_method("_prepare_update3_duo_link_battle"):
@@ -545,6 +546,7 @@ func start_combat(precombat_snapshot: Dictionary = {}) -> void:
 
 
 func prepare_battle_systems(precombat_snapshot: Dictionary = {}) -> void:
+	root.set_meta("difficulty_battle_report",preload("res://scripts/systems/DifficultyBattleReport.gd").fresh())
 	# Ordered campaign preparation shared by the legacy and Approved maps.
 	active_flame_zones.clear()
 	combat_overlay_redraw_accumulator = 0.0
@@ -666,9 +668,11 @@ func prepare_battle_systems(precombat_snapshot: Dictionary = {}) -> void:
 		roman_mercenary_call_max = mini(roman_mercenary_call_max, int(phase20_modifier.get("roman_mercenary_call_max", roman_mercenary_call_max)))
 	if precombat_snapshot.is_empty():
 		var wave_catalog: Dictionary = root._active_wave_catalog(GameState.day) if root.has_method("_active_wave_catalog") else DataRegistry.waves
-		root.wave_manager.setup(GameState.day, wave_catalog, defense_modifiers, GameState.Difficulty.scales(GameState.difficulty))
+		root.wave_manager.setup(GameState.day, wave_catalog, defense_modifiers, GameState.difficulty_scales())
 	else:
 		root.wave_manager.setup_from_schedule(precombat_snapshot.get("schedule", []))
+	var experience_waves: Dictionary = root._active_wave_catalog(GameState.day)
+	root._prepare_battle_experience(experience_waves, defense_modifiers)
 	_warm_scheduled_enemy_animations()
 	if not defense_modifiers.is_empty():
 		for modifier in defense_modifiers.values():
@@ -1771,6 +1775,7 @@ func spawn_enemy(enemy_id: String, wave_entry: Dictionary = {}) -> void:
 	)
 	var spawn_room_id := _v122_valid_spawn_room(str(spawn_contract.get("spawn_room_id", "")))
 	var unit = root._create_unit(enemy_id, stats, Constants.FACTION_ENEMY, spawn_room_id)
+	unit.set_meta("difficulty_elite",bool(wave_entry.get("difficulty_elite",false)))
 	_v122_apply_unit_spawn_contract(unit, spawn_contract)
 	if enemy_id == "official_hero_leon" and leon_stance_id != "":
 		unit.set_meta("leon_stance_id", leon_stance_id)
@@ -1800,6 +1805,7 @@ func spawn_enemy(enemy_id: String, wave_entry: Dictionary = {}) -> void:
 			else _core_room()
 		)
 		unit.set_path(_path_from_world_to_room(unit.global_position, unit.goal_room))
+	unit.set_meta("growth_exp_weight", root.battle_schedule_exp_weight if wave_entry.has("time") else 1.0)
 	root.enemy_units.append(unit)
 	native_objectives.spawn(unit)
 	council_objectives.spawn(unit)
@@ -4915,7 +4921,7 @@ func _update_engineer_path(unit: Node) -> bool:
 		root.engineer_completed_units[instance_id] = true
 		root.engineer_target_rooms.erase(instance_id)
 		root.engineers_reached_facility_this_battle += 1
-		root._disable_facility_room(target_room, ENGINEER_DISABLE_SECONDS)
+		root._disable_facility_room(target_room, ENGINEER_DISABLE_SECONDS*GameState.Difficulty.combat_multiplier(GameState.difficulty,"engineer_disable","duration_multiplier"))
 		_roman_support_facility_completed(unit)
 		unit.role = "throne"
 		unit.goal_room = _core_room()
@@ -5189,6 +5195,7 @@ func update_room_effects(delta: float) -> void:
 				var throne_damage: int = maxi(8, int(enemy.atk))
 				if active_defender_count == 0:
 					throne_damage = int(round(float(throne_damage) * UNOPPOSED_THRONE_DAMAGE_MULTIPLIER))
+				root._record_difficulty_breach("throne",str(enemy.unit_id),mini(GameState.demon_lord_hp,throne_damage))
 				GameState.damage_throne(throne_damage)
 				_v122_record_event("throne_damage", {"amount": throne_damage, "enemy_id": str(enemy.unit_id)})
 				if root.has_method("_record_update3_throne_damage"):
@@ -5211,7 +5218,7 @@ func update_room_effects(delta: float) -> void:
 			var timer = float(root.thief_steal_timers.get(enemy, 0.0)) + gold_delta
 			root.thief_steal_timers[enemy] = timer
 			if timer >= 5.0:
-				var stolen_gold = min(100, GameState.gold)
+				var stolen_gold = mini(roundi(100*GameState.Difficulty.combat_multiplier(GameState.difficulty,"thief_theft","multiplier")), GameState.gold)
 				GameState.gold = max(0, GameState.gold - stolen_gold)
 				SignalBus.resources_changed.emit()
 				root.thief_steal_timers[enemy] = -999.0
@@ -5233,6 +5240,7 @@ func update_room_effects(delta: float) -> void:
 			enemy.hp = 0
 			enemy.down = true
 			enemy.escaped = true
+			root._record_difficulty_breach("escaped",str(enemy.unit_id))
 			enemy.visible = false
 			root.thieves_escaped_this_battle += 1
 			root._log("도둑이 %s로 도주했습니다." % _room_name(_v122_unit_exit_room(enemy)))
@@ -5515,6 +5523,8 @@ func try_attack(attacker: Node, opponents: Array) -> void:
 		return
 	_perform_standard_attack(attacker,target,fighting_retreat)
 
+func _promotion_basic_damage(_attacker: Node,_target: Node,damage: int) -> int: return damage
+
 func _perform_standard_attack(attacker:Node,target:Node,fighting_retreat:bool=false,contact_callback:Callable=Callable())->Dictionary:
 	if not is_instance_valid(attacker) or not is_instance_valid(target) or attacker.is_queued_for_deletion() or target.is_queued_for_deletion() or not attacker.is_alive() or not target.is_alive():return {}
 	if native_objectives.attack_owned(attacker) or not target.is_targetable_by(attacker):return {}
@@ -5550,7 +5560,7 @@ func _perform_standard_attack(attacker:Node,target:Node,fighting_retreat:bool=fa
 	_record_directive_damage_taken_effect(target, damage_before_directive_reduction, damage)
 	var damage_before_facility_reduction = damage
 	damage = _apply_facility_damage_taken_modifier(attacker, target, damage)
-	if damage < damage_before_facility_reduction and root.has_method("_record_facility_effect_stat"):
+	if damage < damage_before_facility_reduction and root.has_method("_record_facility_effect_stat") and not _facility_damage_stats_recorded():
 		var facility_reduction = damage_before_facility_reduction - damage
 		if _v122_uses_zone_facility_effects():
 			var defense_effect := _v122_zone_effect_for_room(str(target.current_room), "defense", "allies")
@@ -5565,6 +5575,7 @@ func _perform_standard_attack(attacker:Node,target:Node,fighting_retreat:bool=fa
 			root._record_facility_effect_stat("barracks_damage_reduction_applications", 1)
 			root._record_monster_contribution(str(target.unit_id), "facility_value", facility_reduction)
 	damage = _apply_command_damage_taken_modifier(target, damage)
+	damage = _promotion_basic_damage(attacker,target,damage)
 	var is_imp_projectile = attacker.faction == Constants.FACTION_MONSTER and attacker.unit_id == "imp"
 	if attacker.faction == Constants.FACTION_MONSTER and attacker.unit_id == "goblin" and root.has_method("_tutorial_emit_action"):
 		root._tutorial_emit_action("goblin_attacks_once", {"unit_id": attacker.unit_id, "target_id": target.unit_id})
@@ -5788,7 +5799,7 @@ func _mark_action_target(attacker: Node, target: Node) -> void:
 	if attacker.has_method("mark_action_target"):
 		attacker.mark_action_target(target)
 
-func _record_damage_contribution(attacker: Node, target: Node, incoming_damage: int, dealt_damage: int, hp_before: int, attacker_unit_id: String = "", heart_attack_token: String = "") -> void:
+func _record_damage_contribution(attacker: Node, target: Node, incoming_damage: int, dealt_damage: int, hp_before: int, attacker_unit_id: String = "", heart_attack_token: String = "", trait_secondary: bool = false) -> void:
 	if target == null or not is_instance_valid(target) or not root.has_method("_record_monster_contribution"):
 		return
 	preload("res://scripts/achievements/AchievementGameplay.gd").damage(self,attacker,target,hp_before,incoming_damage,dealt_damage,attacker_unit_id)
@@ -5828,6 +5839,34 @@ func _record_damage_contribution(attacker: Node, target: Node, incoming_damage: 
 			root._record_update3_duo_link_action(target_instance_id, "damage_absorbed", pressure_handled, "damage:%s:%d" % [str(target.get_instance_id()), Time.get_ticks_usec()])
 			if target_instance_id == "mon_core_pudding":
 				root._record_update3_duo_link_action(target_instance_id, "guard_or_block", 1, "pudding_block:%s:%d" % [str(target.get_instance_id()), Time.get_ticks_usec()])
+
+	if not trait_secondary: _apply_growth_trait_contact(attacker,target,actual_hp_loss)
+
+func _growth_trait_damage(source: Node, target: Node, damage: int) -> int:
+	return roundi(damage * root.MonsterGrowth.Traits.damage_multiplier(source,target))
+
+func _apply_growth_trait_contact(attacker: Node, target: Node, actual_hp_loss: int) -> void:
+	if not is_instance_valid(attacker) or not is_instance_valid(target) or actual_hp_loss <= 0: return
+	if attacker.faction == Constants.FACTION_MONSTER and target.faction == Constants.FACTION_ENEMY:
+		if attacker.trait_effects.has("focus_hits"):
+			var target_id := target.get_instance_id()
+			var hits := int(attacker.get_meta("trait_focus_hits",0))+1 if int(attacker.get_meta("trait_focus_target",0))==target_id else 1
+			attacker.set_meta("trait_focus_target",target_id); attacker.set_meta("trait_focus_hits",hits)
+		var splash := roundi(actual_hp_loss * float(attacker.trait_effects.get("splash_ratio",0)))
+		if splash > 0:
+			for other in root.enemy_units.duplicate():
+				if not is_instance_valid(other) or other==target or not other.is_alive(): continue
+				if str(other.get_meta("runtime_floor_id","1F"))!=str(target.get_meta("runtime_floor_id","1F")): continue
+				if other.global_position.distance_to(target.global_position)>float(attacker.trait_effects.get("splash_radius",0)): continue
+				var before: int=other.hp
+				var dealt: int=other.receive_damage(splash)
+				_record_damage_contribution(attacker,other,splash,dealt,before,"","",true)
+	elif attacker.faction == Constants.FACTION_ENEMY and target.faction == Constants.FACTION_MONSTER and attacker.is_alive():
+		var reflected := roundi(actual_hp_loss * float(target.trait_effects.get("reflect_ratio",0)))
+		if reflected > 0:
+			var before: int=attacker.hp
+			var dealt: int=attacker.receive_damage(reflected)
+			_record_damage_contribution(target,attacker,reflected,dealt,before,"","",true)
 
 func _directive_attack_multiplier(attacker: Node) -> float:
 	if attacker.faction != Constants.FACTION_MONSTER:
@@ -5890,6 +5929,8 @@ func _facility_attack_multiplier(attacker: Node, target: Node) -> float:
 	if target.faction == Constants.FACTION_ENEMY and _watch_post_pressure_rooms().has(target.current_room):
 		multiplier *= _watch_post_damage_multiplier()
 	return multiplier
+
+func _facility_damage_stats_recorded() -> bool: return false
 
 func _apply_facility_damage_taken_modifier(attacker: Node, target: Node, damage: int) -> int:
 	var result := damage
@@ -5993,9 +6034,11 @@ func _watch_post_pressure_rooms() -> Array:
 	return []
 
 func on_unit_downed(unit: Node) -> void:
+	if unit.faction==Constants.FACTION_MONSTER: root._record_difficulty_breach("down",str(unit.unit_id))
 	if unit.faction == "enemy" and (bool(DataRegistry.enemies.get(unit.unit_id,{}).get("boss",false)) or "selen" in str(unit.unit_id) or "roman" in str(unit.unit_id)):
 		AchievementService.record("boss_defeated",{"boss":"roman" if "roman" in str(unit.unit_id) else str(unit.unit_id),"direct_control":false})
 	if unit.faction == Constants.FACTION_ENEMY:
+		root._record_battle_enemy_experience(unit)
 		if str(unit.unit_id) == "ledger_binder":
 			var cleared := _clear_ledger_marks_from_source(unit)
 			for index in range(ledger_mark_casts.size() - 1, -1, -1):
@@ -6003,16 +6046,9 @@ func on_unit_downed(unit: Node) -> void:
 					ledger_mark_casts.remove_at(index)
 			if cleared > 0:
 				root._log("장부 구속술사 격퇴로 부채 표식 %d개가 즉시 해제됐습니다." % cleared)
-		root.rewards_pending["gold"] = int(root.rewards_pending.get("gold", 0)) + 60
+		root.rewards_pending["gold"] = int(root.rewards_pending.get("gold", 0)) + GameState.Difficulty.amount(60, GameState.difficulty, "kill_gold", GameState.day)
 		root.rewards_pending["mana"] = int(root.rewards_pending.get("mana", 0)) + 20
 		root.rewards_pending["infamy"] = int(root.rewards_pending.get("infamy", 0)) + unit.infamy_reward
-		for monster_id in root.monster_roster.keys():
-			if root.has_method("_monster_available_for_defense") and not root._monster_available_for_defense(str(monster_id)):
-				continue
-			var shared_exp = max(5, int(unit.exp_reward / 3))
-			root.monster_roster[monster_id]["exp"] = int(root.monster_roster[monster_id]["exp"]) + shared_exp
-			if root.has_method("_record_monster_contribution"):
-				root._record_monster_contribution(str(monster_id), "shared_exp", shared_exp)
 		root._log("%s 격퇴. 악명 +%d." % [unit.display_name, unit.infamy_reward])
 		if ROYAL_RALLY_DAYS.has(GameState.day) and unit.unit_id == "selen_trainee_paladin":
 			_update_royal_rally(0.0)
@@ -6067,6 +6103,7 @@ func finish_combat(win: bool, reason: String) -> void:
 			root._log("고블린 약탈 본능 보너스 금화 +%d." % bonus_gold)
 	var resources_before_settlement := _resource_balance_snapshot()
 	var growth_summary := []
+	if win: preload("res://scripts/systems/monsters/GrowthPresentation.gd").record_start(root)
 	if root.has_method("_commit_or_rollback_battle_progress"):
 		growth_summary = root._commit_or_rollback_battle_progress(win)
 	elif win and root.has_method("_finalize_battle_growth"):
@@ -6166,6 +6203,7 @@ func finish_combat(win: bool, reason: String) -> void:
 		"food_ledger": food_ledger.duplicate(true),
 		"resource_balance": _result_resource_balance(resources_before_settlement),
 		"v122_ledger": v122_ledger_summary,
+		"difficulty_report": preload("res://scripts/systems/DifficultyBattleReport.gd").summary(root.get_meta("difficulty_battle_report",{})),
 		"metrics": {
 			"combat_time": root.combat_time,
 			"alive_monsters": alive_monsters,
@@ -6211,6 +6249,9 @@ func finish_combat(win: bool, reason: String) -> void:
 			"leon_counter_damage": leon_counter_damage
 		}
 	}
+	preload("res://scripts/systems/monsters/GrowthPresentation.gd").settle(root,win)
+	preload("res://scripts/systems/monsters/MonsterBond.gd").settle_records(root,win)
+	root.result_summary["bond_effects"] = preload("res://scripts/systems/monsters/MonsterBond.gd").combat_effects(root)
 	root.set_meta("v122_result_view_model", V122CombatResultViewModelScript.build_result(
 		root.result_summary,
 		v122_ledger_summary,
@@ -6500,7 +6541,11 @@ func _prepare_selected_skill(slot: int,automatic:bool=false) -> Dictionary:
 		return {}
 	return {"caster": root.selected_unit, "slot": slot, "skill_id": skill_id, "skill": skill, "cost": cost, "target": prepared_target, "target_id": prepared_target.get_instance_id() if prepared_target != null else 0, "zone_targets": prepared_zone_targets, "ram_collision": ram_collision, "ram_collision_id": ram_collision.get_instance_id() if ram_collision != null else 0, "support_anchor": support_anchor,"pynn_cost_active":crown_flame.active(root.selected_unit)}
 
+func _promotion_intent_valid(_intent: Dictionary) -> bool: return true
+func _promotion_skill_effect(_intent: Dictionary) -> bool: return false
+
 func _commit_prepared_skill(intent: Dictionary) -> bool:
+	if not _promotion_intent_valid(intent): return false
 	var caster = intent.get("caster")
 	if not is_instance_valid(caster) or not caster.is_alive() or caster.is_queued_for_deletion(): return false
 	var prepared_target = intent.get("target")
@@ -6538,12 +6583,13 @@ func _commit_prepared_skill(intent: Dictionary) -> bool:
 		prepared_zone_targets = prepared_zone_targets.filter(func(unit): return is_instance_valid(unit) and unit.is_alive() and not unit.is_queued_for_deletion())
 		if prepared_zone_targets.is_empty(): return false
 	var skill_id: String = intent.skill_id
-	var skill: Dictionary = intent.skill
+	var skill: Dictionary = root.MonsterGrowth.skill_data(intent.skill, root._support_skill_multiplier(str(caster.unit_id)), root._monster_trait_effects(str(caster.unit_id)))
 	var cost: int = intent.cost
 	GameState.mana -= cost
 	SignalBus.resources_changed.emit()
 	_play_skill_sfx(skill_id)
-	match skill_id:
+	match "_promotion_handled" if _promotion_skill_effect(intent) else skill_id:
+		"_promotion_handled": pass
 		"echo_alarm":
 			echo_alarm.cast(caster,intent.support_anchor)
 		"royal_no_second_cut":
@@ -6617,7 +6663,7 @@ func _commit_prepared_skill(intent: Dictionary) -> bool:
 			var fire_target = prepared_target
 			var imp_promotion_id := str(root.monster_roster.get(caster.unit_id, {}).get("promotion_id", ""))
 			var fire_damage = 52 + int(_combat_skill_float(caster.unit_id, skill_id, "damage_bonus", 0.0))
-			fire_damage = _apply_v122_focus_damage(caster, fire_target, fire_damage)
+			fire_damage = _apply_v122_focus_damage(caster, fire_target, _growth_trait_damage(caster,fire_target,fire_damage))
 			_mark_action_target(caster, fire_target)
 			caster.play_attack(fire_target.global_position)
 			caster.play_skill_visual(fire_target.global_position)
@@ -6639,7 +6685,7 @@ func _commit_prepared_skill(intent: Dictionary) -> bool:
 			single_floor_support.fire_hit(caster.global_position, caster.global_position, ["spike_corridor", barracks_room], flame_attack_token)
 			for enemy in prepared_zone_targets:
 				if enemy.is_alive():
-					var requested_damage := _apply_v122_focus_damage(caster, enemy, flame_damage)
+					var requested_damage := _apply_v122_focus_damage(caster, enemy, _growth_trait_damage(caster,enemy,flame_damage))
 					var hp_before = int(enemy.hp)
 					var dealt_damage = enemy.receive_magic_damage(requested_damage)
 					_record_damage_contribution(caster, enemy, requested_damage, dealt_damage, hp_before, "", flame_attack_token)
@@ -6669,7 +6715,7 @@ func _commit_prepared_skill(intent: Dictionary) -> bool:
 			var affected = 0
 			for enemy in root.enemy_units:
 				if enemy.is_alive() and caster.global_position.distance_to(enemy.global_position) <= _combat_skill_float(caster.unit_id,skill_id,"radius",260.0):
-					enemy.apply_slow(3.0, _combat_skill_float(caster.unit_id,skill_id,"slow_factor",0.62))
+					enemy.apply_slow(3.0 * root._support_duration_multiplier(caster.unit_id), _combat_skill_float(caster.unit_id,skill_id,"slow_factor",0.62))
 					enemy.mark_threat(caster)
 					spawn_effect_burst("guard", enemy.global_position, Vector2(0, -18), Vector2(0.85, 0.75), 9.0)
 					affected += 1
@@ -6750,7 +6796,7 @@ func _commit_prepared_skill(intent: Dictionary) -> bool:
 				for ally in root.monster_units:
 					var in_range: bool = ally.current_room==caster.current_room or (_combat_skill_float(caster.unit_id,skill_id,"radius",0)>0 and ally.position.distance_to(caster.position)<=radius)
 					if is_instance_valid(ally) and ally.is_alive() and in_range:
-						ally.activate_guard(7.0,2); guarded += 1
+						ally.activate_guard(7.0 * root._support_duration_multiplier(caster.unit_id),2); guarded += 1
 			caster.play_skill()
 			if guarded>0 and root.has_method("_record_update3_duo_link_action"):
 				root._record_update3_duo_link_action("mon_contract_dudum","buffed_ally",guarded,"war_rhythm:%d:%d" % [caster.get_instance_id(),Time.get_ticks_usec()])
@@ -6759,7 +6805,7 @@ func _commit_prepared_skill(intent: Dictionary) -> bool:
 			var recovered := 0
 			for ally in root.monster_units:
 				if is_instance_valid(ally) and ally.is_alive() and ally.current_room == caster.current_room:
-					ally.heal(18)
+					royal_support.heal_from(caster,ally,18)
 					recovered += 1
 			caster.play_skill()
 			spawn_effect_burst("shield", caster.global_position, Vector2(0, -18), Vector2(0.9, 0.9), 10.0)
@@ -6797,7 +6843,7 @@ func _commit_prepared_skill(intent: Dictionary) -> bool:
 			for enemy in root.enemy_units:
 				if is_instance_valid(enemy) and enemy.is_alive() and caster.global_position.distance_to(enemy.global_position) <= 250.0:
 					enemy.apply_slow(3.0, 0.66)
-					enemy.apply_taunt(caster, 5.0+_combat_skill_float(caster.unit_id,skill_id,"duration_bonus",0))
+					enemy.apply_taunt(caster, (5.0+_combat_skill_float(caster.unit_id,skill_id,"duration_bonus",0)) * root._support_duration_multiplier(caster.unit_id))
 					lured += 1
 			caster.play_skill()
 			if lured > 0 and root.has_method("_record_update3_duo_link_action"):
@@ -6806,7 +6852,7 @@ func _commit_prepared_skill(intent: Dictionary) -> bool:
 			root._log("미미의 가짜 보물이 적 %d명을 유인했습니다." % lured)
 		"vault_swap":
 			var rescue_target = prepared_target
-			rescue_target.heal(30)
+			royal_support.heal_from(caster,rescue_target,30)
 			if rescue_target != caster:
 				rescue_target.global_position = caster.global_position + Vector2(24, 0)
 				rescue_target.current_room = caster.current_room
@@ -7011,7 +7057,7 @@ func _update_active_flame_zones(delta: float) -> void:
 				continue
 			var requested_damage := int(zone.get("damage", 0))
 			if is_instance_valid(source):
-				requested_damage = _apply_v122_focus_damage(source, enemy, requested_damage)
+				requested_damage = _apply_v122_focus_damage(source, enemy, _growth_trait_damage(source,enemy,requested_damage))
 			var hp_before := int(enemy.hp)
 			var dealt_damage = enemy.receive_magic_damage(requested_damage)
 			if is_instance_valid(source):
@@ -7078,7 +7124,7 @@ func perform_bebe_rescue(bebe: Node, target: Node = null) -> Dictionary:
 	var ledger_cleansed := cleanse_ledger_room(cleansed_room, "베베")
 	var shield := 20 + int(_combat_skill_float(bebe.unit_id, "spectral_transfer", "shield_bonus", 0.0))
 	var specialization: Dictionary = root._monster_specialization(bebe.unit_id) if root.has_method("_monster_specialization") else {}
-	shield = maxi(0, shield)
+	shield = maxi(0, roundi(shield * root._support_skill_multiplier(bebe.unit_id)))
 	target.grant_duo_barrier(shield)
 	var route := _bebe_safe_route(bebe, target, 110.0)
 	var moved := not route.is_empty()
@@ -7181,7 +7227,7 @@ func _living_enemy_count_in_room(room_id: String) -> int:
 func perform_bebe_broom(bebe: Node) -> Dictionary:
 	var skill: Dictionary = DataRegistry.skill("haunted_broom_whirl")
 	var targets := _bebe_broom_targets(bebe, float(skill.get("radius", 85.0)))
-	var damage_multiplier := float(skill.get("damage_multiplier", 0.9)) + _combat_skill_float(bebe.unit_id, "haunted_broom_whirl", "damage_multiplier_bonus", 0.0)
+	var damage_multiplier: float = (float(skill.get("damage_multiplier", 0.9)) + _combat_skill_float(bebe.unit_id, "haunted_broom_whirl", "damage_multiplier_bonus", 0.0)) * root._support_skill_multiplier(bebe.unit_id)
 	var damage := maxi(1, int(round(float(bebe.atk) * damage_multiplier + float(skill.get("damage_flat", 8.0)))))
 	var knockback := float(skill.get("knockback", 24.0)) + _combat_skill_float(bebe.unit_id, "haunted_broom_whirl", "knockback_bonus", 0.0)
 	var interrupted := 0

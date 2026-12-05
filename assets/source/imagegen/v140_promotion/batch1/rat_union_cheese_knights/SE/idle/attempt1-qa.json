@@ -1,0 +1,287 @@
+{
+  "asset": "rat_union_cheese_knights",
+  "kind": "row",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/SE/idle/attempt1.png",
+  "sha256": "0c44a0852595888ebb570f08b25ec9516f93c5ea8143c142fc6088892bfb3adf",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-6ab1b56a-3c3a-4d75-a0cb-e676d2c81189.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 254,
+  "transparent_fraction": 0.3593309626283284,
+  "native_alpha": true,
+  "failures": [
+    "Human style rejection: white sticker outline and broad white halo surround the entire squad. Keep identical three knights, shields, forks and flag; remove the white perimeter aura, preserve clean silver material edges. Only the cheese pennant tip may emit compact warm gold light, never a white outline around helmets, cloaks or feet."
+  ],
+  "frames": [
+    {
+      "slot": "idle",
+      "frame": 0,
+      "cell": 0,
+      "height": 182,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 46.23941183029881,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.5494505494505495,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "idle",
+      "frame": 1,
+      "cell": 1,
+      "height": 182,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 46.7931363026936,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.5494505494505495,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "idle",
+      "frame": 2,
+      "cell": 2,
+      "height": 181,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 46.42398159146633,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.5494505494505495,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "idle",
+      "frame": 3,
+      "cell": 3,
+      "height": 182,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 46.08639359314914,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.5494505494505495,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": false,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "consistency": {
+    "silhouette_area": [
+      22265,
+      22600,
+      22056,
+      22096
+    ],
+    "area_spread_fraction": 0.024444768976712314,
+    "area_cv": 0.009637659065169814,
+    "mean_rgb": [
+      [
+        187.8960264894373,
+        159.50767062168939,
+        135.6341283597157
+      ],
+      [
+        189.64809398923185,
+        161.40569979643743,
+        138.0222610480551
+      ],
+      [
+        188.74072731438886,
+        159.4258882943487,
+        135.08651915845914
+      ],
+      [
+        188.00047369422154,
+        159.6360271511822,
+        136.08385914713895
+      ]
+    ],
+    "max_pairwise_mean_rgb_distance": 3.6553451695765866,
+    "body_centroids": [
+      [
+        131.0101504603638,
+        151.14929261172244
+      ],
+      [
+        128.9062389380531,
+        150.159203539823
+      ],
+      [
+        128.79579252811027,
+        150.80866884294522
+      ],
+      [
+        127.60418175235337,
+        150.09621650977553
+      ]
+    ],
+    "equipment_proxies": {
+      "armor": {
+        "frames": [
+          {
+            "pixels": 10573,
+            "centroid": [
+              132.67294050884328,
+              138.92168731675022
+            ]
+          },
+          {
+            "pixels": 11063,
+            "centroid": [
+              129.82635813070596,
+              138.08532947663383
+            ]
+          },
+          {
+            "pixels": 10445,
+            "centroid": [
+              129.84040210627094,
+              137.97960746768788
+            ]
+          },
+          {
+            "pixels": 10545,
+            "centroid": [
+              127.52650545282124,
+              136.81868183973447
+            ]
+          }
+        ],
+        "presence_proxy": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "presence_fraction": 1.0,
+        "min_to_median_area_ratio": 0.9892035230608959,
+        "max_centroid_shift_px": 5.559534676770249
+      }
+    },
+    "glow_bright_color_pixels": [
+      5444,
+      5479,
+      5548,
+      5339
+    ],
+    "limits": {
+      "area_spread": 0.18,
+      "mean_rgb_delta": 22,
+      "equipment_centroid_px": 10
+    },
+    "limitations": "Equipment is COLOR+REGION proxy, not semantic detection. Presence/occlusion and skill brighter-glow require human contact-sheet confirmation. Death silhouette/position changes are intentional and reported, not forced equal.",
+    "failures": [],
+    "pass_all": true
+  },
+  "transforms": [
+    {
+      "source_bbox": [
+        82,
+        209,
+        459,
+        639
+      ],
+      "scale": 0.47643979057591623,
+      "destination": [
+        38,
+        40
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        627,
+        208,
+        1004,
+        634
+      ],
+      "scale": 0.47643979057591623,
+      "destination": [
+        38,
+        40
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1170,
+        210,
+        1545,
+        634
+      ],
+      "scale": 0.47643979057591623,
+      "destination": [
+        38,
+        41
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1716,
+        208,
+        2087,
+        630
+      ],
+      "scale": 0.47643979057591623,
+      "destination": [
+        39,
+        40
+      ],
+      "body_foot232": true
+    }
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 479205,
+    "after_resize": 2540
+  },
+  "visible_islands": 9,
+  "island_owner_conflicts": 0,
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "particle_ownership": "whole connected visible islands: contained body seed owns entire fringe; seedless particles require unique nearest-body owner; touching bodies rejected; max distance30% source bay; bbox within own bay plus15% angled-equipment allowance",
+  "pass_all": false,
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/assembled/rows/SE/idle/attempt1.png",
+  "human_review_rejection": "Human style rejection: white sticker outline and broad white halo surround the entire squad. Keep identical three knights, shields, forks and flag; remove the white perimeter aura, preserve clean silver material edges. Only the cheese pennant tip may emit compact warm gold light, never a white outline around helmets, cloaks or feet.",
+  "qa_algorithm": "0183d island-owner-v2"
+}

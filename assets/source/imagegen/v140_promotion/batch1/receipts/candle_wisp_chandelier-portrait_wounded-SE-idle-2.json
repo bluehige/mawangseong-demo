@@ -1,0 +1,20 @@
+{
+  "job": {
+    "asset": "candle_wisp_chandelier",
+    "kind": "portrait_wounded",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 2,
+    "destination": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch1\\candle_wisp_chandelier\\portrait_wounded\\attempt2.png",
+    "prompt": "Use case: stylized-concept. ONE square native transparent UI PORTRAIT. Reference1 production bible identity,reference2 existing promotion atlas framing only,reference3 approved bold concept. APPROVED BOLD TIER2 DESIGN: A floating GOLDEN CHANDELIER WAX SPIRIT with original friendly drooping cream wax face, broad ornate gold chandelier crown frame and FOUR large candle arms, one prominent warm orange central flame, jewel-studded brass torso housing, short decorative chain arch over the back and a few compact glowing wax sparks. Wide chandelier silhouette, no ceiling attachment, no ground shadow, friendly noble SE pose. COLOR DIRECTION: Muted brass, warm apricot flames; no red cloth. Fixed production simplification: four broad candle arms,one central flame,one short arch chain,3 gems. 0147 remake clean soft-painted modeled2D chibi, warm cute noble tone, restrained saturation, upper-left key light, cool ambient. NO white sticker outline or glowing perimeter around the entire unit. Natural material highlights are allowed, magic light only at existing local points. Centered FRONT3/4 BUST, same head scale and crop as existing promotion portraits; clearly exhausted but brave: drooping half-closed eyelids, worried inner brows, small closed downturned mouth, slightly hunched shoulders, small clean cloth bandage; no smile, no happy open mouth, no blood. Show face(s) and signature major promoted equipment/glow. For party show the compact squad faces; for vehicle/bear show rider and signature front. Bottom torso naturally cropped, transparent margin at top/sides. No full-body feet, frame, text, background, scenery, shadows or checkerboard. Final512x512. TIGHT UI CROP OVERRIDE: group heads and signature headgear occupy most of the square, shoulders fill the lower area. NOT a miniature full-body sprite or character sheet. Lower torso, vehicle wheels, legs and bear feet MUST be outside the crop. For a vehicle party, show captain/companion HEADS and upper cart rim only. Face readability takes priority over fitting an entire flag, tool or vehicle.  Previous rejection to correct: ['Human portrait review: bandage is present but face still has a happy open smiling mouth and bright wide eyes. Regenerate unmistakably tired wounded expression: drooping HALF-CLOSED eyelids, raised worried inner eyebrows, small CLOSED downward-curved mouth, hunched shoulders, small clean bandage. No smile, no happy open mouth. Retain friendly cute tone, full signature crown/lantern equipment and local flame glow; no blood.']. Preserve all approved identity features while fixing this composition issue. ",
+    "referenced_image_paths": [
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch1\\candle_wisp_chandelier\\bible\\attempt1.png",
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch1\\portrait-reference.png",
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\concept3\\candle_wisp_chandelier\\attempt1.png"
+    ],
+    "job_path": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch1\\jobs\\candle_wisp_chandelier-portrait_wounded-SE-idle-2.json"
+  },
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-ada5a2e5-4417-4c76-bb02-a5cdf40fbb0c.png",
+  "status": "RECORDED",
+  "source_sha256": "0b0f370685014dcb8565a58685da91816a82193229a07a079083bba7f0885969"
+}

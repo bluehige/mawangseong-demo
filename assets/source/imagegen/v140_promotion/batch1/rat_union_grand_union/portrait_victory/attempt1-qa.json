@@ -1,0 +1,30 @@
+{
+  "asset": "rat_union_grand_union",
+  "kind": "portrait_victory",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/portrait_victory/attempt1.png",
+  "sha256": "9fe24452030c6be3003683e07dbb77956d2d746856ab4f736f4f9eedf2619613",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-85530a24-7c18-418e-aeef-d88b85d42bf7.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.3611626209208682,
+  "native_alpha": true,
+  "failures": [
+    "Human portrait framing rejection: FULL CART shown, faces too small. Tight close-up captain plus3 companion heads/shoulders only, joyful faces occupy most of frame; crop below upper cart rim, NO WHEELS or lower wagon. Equipment may crop at bottom/sides, not face."
+  ],
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/assembled/portrait_victory-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 25973,
+    "after_resize": 2792
+  },
+  "pass_all": false,
+  "human_review_rejection": "Human portrait framing rejection: FULL CART shown, faces too small. Tight close-up captain plus3 companion heads/shoulders only, joyful faces occupy most of frame; crop below upper cart rim, NO WHEELS or lower wagon. Equipment may crop at bottom/sides, not face."
+}

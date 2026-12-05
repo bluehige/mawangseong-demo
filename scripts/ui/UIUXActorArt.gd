@@ -1,12 +1,15 @@
 extends RefCounted
 static var catalog: Dictionary = {}
+static var _path_index: Dictionary = {}
 static func entry(path: String) -> Dictionary:
 	if catalog.is_empty():
 		var parsed = JSON.parse_string(FileAccess.get_file_as_string("res://data/uiux_actor_art.json"))
-		if parsed is Dictionary: catalog = parsed
-	for value in catalog.values():
-		if str(value.get("path","")) == path: return value
-	return {}
+		if parsed is Dictionary:
+			catalog = parsed
+			for value in catalog.values():
+				if value is Dictionary:
+					_path_index[str(value.get("path",""))] = value
+	return _path_index.get(path,{})
 static func frame(sheet: Texture2D, index: int) -> AtlasTexture:
 	var info := entry(sheet.resource_path)
 	var result := AtlasTexture.new()

@@ -1,0 +1,65 @@
+{
+  "source": "assets/source/imagegen/v140_promotion/concept2/spore_healer_rescue_lantern_tier2/attempt1.png",
+  "sha256": "03c57a2ab577a4e1167f24eb4c21b1568eceaae0a500825dab33f48ef4ea70dd",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.376705229072391,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/concept2/spore_healer_rescue_lantern_tier2/assembled/attempt1-cell.png",
+  "assembly": {
+    "source_bbox": [
+      8,
+      49,
+      1245,
+      1213
+    ],
+    "common_scale": 0.15649183147033535,
+    "destination": [
+      31,
+      50
+    ],
+    "body_foot_target": 232,
+    "alpha_cleanup_before": 102886,
+    "alpha_cleanup_after": 1278
+  },
+  "tile_bbox": [
+    31,
+    50,
+    225,
+    232
+  ],
+  "opaque_area_ratio": 1.2596976871243855,
+  "inspection": {
+    "frames": [
+      {
+        "slot": "concept",
+        "frame": 0,
+        "cell": 0,
+        "height": 182,
+        "foot_y": 232,
+        "foot_delta": 0.0,
+        "foot_exempt": false,
+        "edge_pixels": 0,
+        "overflow": "NO_EDGE_CONTACT",
+        "border_noise_pixels": 0,
+        "fringe_noise_pixels": 0,
+        "palette_distance": null,
+        "strike_frame": false,
+        "empty": false,
+        "height_spread_percent": 0.0,
+        "height_limit_percent": null,
+        "height_check": "N/A",
+        "foot_check": "PASS"
+      }
+    ],
+    "has_strike_frame": false,
+    "native_alpha": true,
+    "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+    "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+  },
+  "pass_all": true
+}

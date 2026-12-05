@@ -1,0 +1,393 @@
+{
+  "schema_version": 1,
+  "respec_gold": 60,
+  "tiers": [
+    3,
+    5,
+    8
+  ],
+  "duration_fields": [
+    "duration",
+    "slow_duration",
+    "slow_seconds",
+    "root_seconds",
+    "hold_seconds",
+    "normal_duration",
+    "boss_duration",
+    "normal_taunt_seconds",
+    "boss_priority_seconds",
+    "shield_duration",
+    "regeneration_seconds",
+    "ally_guard_seconds",
+    "immunity_seconds"
+  ],
+  "traits": [
+    {
+      "id": "shield_endure",
+      "role": "shield",
+      "level": 3,
+      "name": {
+        "ko": "단단한 몸집",
+        "en": "Stout Body",
+        "ja": "頑丈な体",
+        "zh_CN": "结实身躯"
+      },
+      "description": {
+        "ko": "최대 체력 +15%",
+        "en": "Max HP +15%",
+        "ja": "最大HP +15%",
+        "zh_CN": "最大生命 +15%"
+      },
+      "effects": {
+        "max_hp_multiplier": 1.15
+      }
+    },
+    {
+      "id": "shield_march",
+      "role": "shield",
+      "level": 3,
+      "name": {
+        "ko": "빠른 합류",
+        "en": "Quick March",
+        "ja": "素早い合流",
+        "zh_CN": "快速驰援"
+      },
+      "description": {
+        "ko": "이동 속도 +15%",
+        "en": "Move speed +15%",
+        "ja": "移動速度 +15%",
+        "zh_CN": "移动速度 +15%"
+      },
+      "effects": {
+        "move_speed_multiplier": 1.15
+      }
+    },
+    {
+      "id": "shield_last_stand",
+      "role": "shield",
+      "level": 5,
+      "name": {
+        "ko": "버티기",
+        "en": "Last Stand",
+        "ja": "踏ん張り",
+        "zh_CN": "咬牙死守"
+      },
+      "description": {
+        "ko": "체력 40% 이하일 때 받는 피해 -15%",
+        "en": "Take 15% less damage at 40% HP or below",
+        "ja": "HP40%以下で被ダメージ -15%",
+        "zh_CN": "生命40%以下时所受伤害 -15%"
+      },
+      "effects": {
+        "low_hp_threshold": 0.4,
+        "low_hp_damage_multiplier": 0.85
+      }
+    },
+    {
+      "id": "shield_counter",
+      "role": "shield",
+      "level": 5,
+      "name": {
+        "ko": "반격 가시",
+        "en": "Counter Thorns",
+        "ja": "反撃の棘",
+        "zh_CN": "反击荆棘"
+      },
+      "description": {
+        "ko": "실제로 잃은 체력의 15%를 공격자에게 반사",
+        "en": "Reflect 15% of lost HP back to attacker",
+        "ja": "失ったHPの15%を攻撃者に反射",
+        "zh_CN": "将实际损失生命的15%反弹给攻击者"
+      },
+      "effects": {
+        "reflect_ratio": 0.15
+      }
+    },
+    {
+      "id": "shield_resist",
+      "role": "shield",
+      "level": 8,
+      "name": {
+        "ko": "굳센 의지",
+        "en": "Iron Will",
+        "ja": "強い意志",
+        "zh_CN": "坚定意志"
+      },
+      "description": {
+        "ko": "해로운 효과 지속 시간 -25%",
+        "en": "Debuff duration -25%",
+        "ja": "不利な状態の持続時間 -25%",
+        "zh_CN": "负面状态持续时间 -25%"
+      },
+      "effects": {
+        "hostile_duration_multiplier": 0.75
+      }
+    },
+    {
+      "id": "shield_shelter",
+      "role": "shield",
+      "level": 8,
+      "name": {
+        "ko": "든든한 방패",
+        "en": "Nearby Shelter",
+        "ja": "傍らの盾",
+        "zh_CN": "身边护盾"
+      },
+      "description": {
+        "ko": "같은 층 거리 140 내 아군 피해 -10% (중첩 불가)",
+        "en": "Same-floor allies within 140 take -10% dmg (no stack)",
+        "ja": "同じ階の距離140以内の他の仲間の被ダメージ -10%（重複なし）",
+        "zh_CN": "同层140距离内友军受伤 -10%（不叠加）"
+      },
+      "effects": {
+        "ally_damage_multiplier": 0.9,
+        "aura_radius": 140
+      }
+    },
+    {
+      "id": "attack_focus",
+      "role": "attack",
+      "level": 3,
+      "name": {
+        "ko": "집중 타격",
+        "en": "Focused Strike",
+        "ja": "集中追撃",
+        "zh_CN": "集中追击"
+      },
+      "description": {
+        "ko": "같은 적을 2회 연속 맞히면 피해 +15%",
+        "en": "+15% damage after 2 straight hits on same foe",
+        "ja": "同じ敵に連続2回命中後、その敵へのダメージ +15%",
+        "zh_CN": "连续命中同一敌人2次后伤害 +15%"
+      },
+      "effects": {
+        "focus_hits": 2,
+        "focus_multiplier": 1.15
+      }
+    },
+    {
+      "id": "attack_sweep",
+      "role": "attack",
+      "level": 3,
+      "name": {
+        "ko": "주변 휩쓸기",
+        "en": "Sweeping Blow",
+        "ja": "周囲への牽制",
+        "zh_CN": "横扫牵制"
+      },
+      "description": {
+        "ko": "적중 시 같은 층 거리 100 내 다른 적에게 피해 20%",
+        "en": "On hit, splash 20% HP dmg within 100 on floor",
+        "ja": "命中時、同じ階の距離100以内の他の敵にHPダメージの20%",
+        "zh_CN": "命中时对同层100内其他敌人造成20%伤害"
+      },
+      "effects": {
+        "splash_ratio": 0.2,
+        "splash_radius": 100
+      }
+    },
+    {
+      "id": "attack_reach",
+      "role": "attack",
+      "level": 5,
+      "name": {
+        "ko": "긴 사거리",
+        "en": "Long Reach",
+        "ja": "長い射程",
+        "zh_CN": "攻击延展"
+      },
+      "description": {
+        "ko": "기본 공격 사거리 +20%",
+        "en": "Basic attack range +20%",
+        "ja": "通常攻撃の射程 +20%",
+        "zh_CN": "普通攻击射程 +20%"
+      },
+      "effects": {
+        "attack_range_multiplier": 1.2
+      }
+    },
+    {
+      "id": "attack_chase",
+      "role": "attack",
+      "level": 5,
+      "name": {
+        "ko": "날쌘 추격",
+        "en": "Swift Chase",
+        "ja": "素早い追跡",
+        "zh_CN": "迅捷追击"
+      },
+      "description": {
+        "ko": "이동 속도 +20%",
+        "en": "Move speed +20%",
+        "ja": "移動速度 +20%",
+        "zh_CN": "移动速度 +20%"
+      },
+      "effects": {
+        "move_speed_multiplier": 1.2
+      }
+    },
+    {
+      "id": "attack_boss",
+      "role": "attack",
+      "level": 8,
+      "name": {
+        "ko": "거물 사냥",
+        "en": "Boss Hunter",
+        "ja": "大物狩り",
+        "zh_CN": "首领克星"
+      },
+      "description": {
+        "ko": "보스에게 주는 피해 +15%",
+        "en": "Damage to bosses +15%",
+        "ja": "ボスへのダメージ +15%",
+        "zh_CN": "对首领造成伤害 +15%"
+      },
+      "effects": {
+        "boss_multiplier": 1.15
+      }
+    },
+    {
+      "id": "attack_finish",
+      "role": "attack",
+      "level": 8,
+      "name": {
+        "ko": "마무리 일격",
+        "en": "Finisher",
+        "ja": "とどめ",
+        "zh_CN": "致命收尾"
+      },
+      "description": {
+        "ko": "체력 35% 이하 적에게 피해 +20%",
+        "en": "+20% damage to foes at 35% HP or below",
+        "ja": "HP35%以下の敵へのダメージ +20%",
+        "zh_CN": "对生命35%以下的敌人伤害 +20%"
+      },
+      "effects": {
+        "execute_threshold": 0.35,
+        "execute_multiplier": 1.2
+      }
+    },
+    {
+      "id": "support_heal",
+      "role": "support",
+      "level": 3,
+      "name": {
+        "ko": "깊은 치유",
+        "en": "Deep Healing",
+        "ja": "深い癒やし",
+        "zh_CN": "深度治愈"
+      },
+      "description": {
+        "ko": "주는 회복량 +15%",
+        "en": "Outgoing healing +15%",
+        "ja": "与える回復量 +15%",
+        "zh_CN": "治疗效果 +15%"
+      },
+      "effects": {
+        "healing_multiplier": 1.15
+      }
+    },
+    {
+      "id": "support_duration",
+      "role": "support",
+      "level": 3,
+      "name": {
+        "ko": "든든한 뒷받침",
+        "en": "Lasting Aid",
+        "ja": "長続きする支援",
+        "zh_CN": "持久支援"
+      },
+      "description": {
+        "ko": "스킬 지속 시간 +20%",
+        "en": "Skill duration +20%",
+        "ja": "スキル持続時間 +20%",
+        "zh_CN": "技能持续时间 +20%"
+      },
+      "effects": {
+        "skill_duration_multiplier": 1.2
+      }
+    },
+    {
+      "id": "support_emergency",
+      "role": "support",
+      "level": 5,
+      "name": {
+        "ko": "응급 처치",
+        "en": "First Aid",
+        "ja": "応急手当",
+        "zh_CN": "紧急救护"
+      },
+      "description": {
+        "ko": "체력 35% 이하 동료 회복량 +25%",
+        "en": "+25% healing to allies at 35% HP or below",
+        "ja": "HP35%以下の仲間への回復量 +25%",
+        "zh_CN": "对生命35%以下的同伴治疗量 +25%"
+      },
+      "effects": {
+        "emergency_threshold": 0.35,
+        "emergency_healing_multiplier": 1.25
+      }
+    },
+    {
+      "id": "support_guard",
+      "role": "support",
+      "level": 5,
+      "name": {
+        "ko": "보호 진형",
+        "en": "Guard Formation",
+        "ja": "守りの陣形",
+        "zh_CN": "守护阵型"
+      },
+      "description": {
+        "ko": "같은 층 거리 140 내 아군 방어 +2 (중첩 불가)",
+        "en": "Same-floor allies within 140 gain +2 DEF (no stack)",
+        "ja": "同じ階の距離140以内の他の仲間の防御 +2（重複なし）",
+        "zh_CN": "同层140距离内友军防御 +2（不叠加）"
+      },
+      "effects": {
+        "ally_def_bonus": 2,
+        "aura_radius": 140
+      }
+    },
+    {
+      "id": "support_recovery",
+      "role": "support",
+      "level": 8,
+      "name": {
+        "ko": "빠른 재정비",
+        "en": "Quick Regroup",
+        "ja": "立て直し",
+        "zh_CN": "快速整备"
+      },
+      "description": {
+        "ko": "스킬 재사용 대기 회복 속도 +15%",
+        "en": "Skill cooldown recovery +15%",
+        "ja": "スキル再使用待ち回復速度 +15%",
+        "zh_CN": "技能冷却恢复速度 +15%"
+      },
+      "effects": {
+        "cooldown_recovery_multiplier": 1.15
+      }
+    },
+    {
+      "id": "support_mobile",
+      "role": "support",
+      "level": 8,
+      "name": {
+        "ko": "기동 지원",
+        "en": "Mobile Support",
+        "ja": "機動支援",
+        "zh_CN": "机动支援"
+      },
+      "description": {
+        "ko": "이동 속도 +20%",
+        "en": "Move speed +20%",
+        "ja": "移動速度 +20%",
+        "zh_CN": "移动速度 +20%"
+      },
+      "effects": {
+        "move_speed_multiplier": 1.2
+      }
+    }
+  ]
+}

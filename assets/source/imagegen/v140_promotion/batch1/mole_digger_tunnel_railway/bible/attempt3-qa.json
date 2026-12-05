@@ -1,0 +1,21 @@
+{
+  "asset": "mole_digger_tunnel_railway",
+  "kind": "bible",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 3,
+  "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/bible/attempt3.png",
+  "sha256": "0e5fc4ce947878cdbe000eb68c97b7649321930e81bff6bae02fcfb07e1b87e9",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-f1dc1e6a-10e9-4580-9371-e0d92c05ae2e.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.4889941546350844,
+  "native_alpha": true,
+  "failures": [],
+  "pass_all": true
+}

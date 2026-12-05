@@ -1,0 +1,177 @@
+{
+  "asset": "stone_sentinel_wall_colossus",
+  "kind": "row",
+  "direction": "SE",
+  "slot": "hit",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/SE/hit/attempt1.png",
+  "sha256": "9d49581024f7fad43bec584c3c5a506d4616abf27553fe01ef6d413ca7192fd1",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-0dc7d015-17e7-4e95-97b0-d1c6211b3042.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.8828281594985908,
+  "native_alpha": true,
+  "failures": [],
+  "frames": [
+    {
+      "slot": "hit",
+      "frame": 0,
+      "cell": 0,
+      "height": 199,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 38.29346715189628,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 6.132075471698113,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "hit",
+      "frame": 1,
+      "cell": 1,
+      "height": 212,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 39.089861164418004,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 6.132075471698113,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": false,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "consistency": {
+    "silhouette_area": [
+      28543,
+      30145
+    ],
+    "area_spread_fraction": 0.0545937840785169,
+    "area_cv": 0.02729689203925845,
+    "mean_rgb": [
+      [
+        107.93723854466508,
+        90.33246124425352,
+        72.83130371280629
+      ],
+      [
+        109.50523471340004,
+        91.78706363857945,
+        73.45554871401366
+      ]
+    ],
+    "max_pairwise_mean_rgb_distance": 2.228039930584425,
+    "body_centroids": [
+      [
+        120.73478611218162,
+        140.7357670882528
+      ],
+      [
+        122.12337037651352,
+        137.90167523635762
+      ]
+    ],
+    "equipment_proxies": {
+      "castle_stone": {
+        "frames": [
+          {
+            "pixels": 14628,
+            "centroid": [
+              123.18471424665026,
+              134.54716981132074
+            ]
+          },
+          {
+            "pixels": 14337,
+            "centroid": [
+              123.85206110064867,
+              132.32517263025738
+            ]
+          }
+        ],
+        "presence_proxy": [
+          1,
+          1
+        ],
+        "presence_fraction": 1.0,
+        "min_to_median_area_ratio": 0.9899533920248575,
+        "max_centroid_shift_px": 2.3200481236808614
+      }
+    },
+    "glow_bright_color_pixels": [
+      1738,
+      2397
+    ],
+    "limits": {
+      "area_spread": 0.4,
+      "mean_rgb_delta": 35,
+      "equipment_centroid_px": null
+    },
+    "limitations": "Equipment is COLOR+REGION proxy, not semantic detection. Presence/occlusion and skill brighter-glow require human contact-sheet confirmation. Death silhouette/position changes are intentional and reported, not forced equal.",
+    "failures": [],
+    "pass_all": true
+  },
+  "transforms": [
+    {
+      "source_bbox": [
+        383,
+        254,
+        750,
+        582
+      ],
+      "scale": 0.6127167630057804,
+      "destination": [
+        15,
+        32
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1405,
+        236,
+        1772,
+        584
+      ],
+      "scale": 0.6127167630057804,
+      "destination": [
+        15,
+        19
+      ],
+      "body_foot232": true
+    }
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 20402,
+    "after_resize": 2338
+  },
+  "visible_islands": 25,
+  "island_owner_conflicts": 0,
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "particle_ownership": "whole connected visible islands: contained body seed owns entire fringe; seedless particles require unique nearest-body owner; touching bodies rejected; max distance30% source bay; bbox within own bay plus15% angled-equipment allowance",
+  "pass_all": true,
+  "assembled": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/assembled/rows/SE/hit/attempt1.png"
+}

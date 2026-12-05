@@ -1,0 +1,23 @@
+{
+  "asset": "crumpled_map_paper_crane_flight",
+  "kind": "row",
+  "direction": "NE",
+  "slot": "move",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/NE/move/attempt1.png",
+  "sha256": "7bb22fcca012a2967b2d4a9c4dcf9946c3437d4d8b1177c912aef863f7897746",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-33d48872-856e-4b31-9eb2-c1c079ad31b3.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.034504314072627,
+  "native_alpha": true,
+  "failures": [
+    "Detached island has ambiguous frame owner"
+  ],
+  "pass_all": false
+}

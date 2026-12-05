@@ -1,0 +1,886 @@
+{
+  "selected_rows": [
+    {
+      "direction": "SE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/SE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            97,
+            216,
+            434,
+            501
+          ],
+          "scale": 0.6341463414634146,
+          "destination": [
+            21,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            642,
+            216,
+            977,
+            502
+          ],
+          "scale": 0.6341463414634146,
+          "destination": [
+            22,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1187,
+            213,
+            1518,
+            502
+          ],
+          "scale": 0.6341463414634146,
+          "destination": [
+            23,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1727,
+            217,
+            2063,
+            501
+          ],
+          "scale": 0.6341463414634146,
+          "destination": [
+            21,
+            52
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/SE/move/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            44,
+            227,
+            315,
+            466
+          ],
+          "scale": 0.7647058823529411,
+          "destination": [
+            24,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            416,
+            227,
+            682,
+            465
+          ],
+          "scale": 0.7647058823529411,
+          "destination": [
+            26,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            771,
+            227,
+            1045,
+            467
+          ],
+          "scale": 0.7647058823529411,
+          "destination": [
+            23,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1110,
+            228,
+            1387,
+            465
+          ],
+          "scale": 0.7647058823529411,
+          "destination": [
+            22,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1477,
+            228,
+            1753,
+            466
+          ],
+          "scale": 0.7647058823529411,
+          "destination": [
+            22,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1849,
+            227,
+            2116,
+            467
+          ],
+          "scale": 0.7647058823529411,
+          "destination": [
+            26,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/SE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            78,
+            245,
+            330,
+            463
+          ],
+          "scale": 0.7204968944099379,
+          "destination": [
+            37,
+            76
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            413,
+            245,
+            707,
+            463
+          ],
+          "scale": 0.7204968944099379,
+          "destination": [
+            22,
+            76
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            758,
+            258,
+            1080,
+            464
+          ],
+          "scale": 0.7204968944099379,
+          "destination": [
+            12,
+            85
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1121,
+            246,
+            1415,
+            462
+          ],
+          "scale": 0.7204968944099379,
+          "destination": [
+            22,
+            76
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1485,
+            244,
+            1749,
+            462
+          ],
+          "scale": 0.7204968944099379,
+          "destination": [
+            33,
+            76
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1842,
+            245,
+            2093,
+            463
+          ],
+          "scale": 0.7204968944099379,
+          "destination": [
+            37,
+            76
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/SE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            81,
+            254,
+            305,
+            452
+          ],
+          "scale": 0.8992248062015504,
+          "destination": [
+            27,
+            55
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            435,
+            253,
+            663,
+            452
+          ],
+          "scale": 0.8992248062015504,
+          "destination": [
+            25,
+            54
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            788,
+            228,
+            1040,
+            452
+          ],
+          "scale": 0.8992248062015504,
+          "destination": [
+            14,
+            32
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1141,
+            226,
+            1399,
+            452
+          ],
+          "scale": 0.8992248062015504,
+          "destination": [
+            12,
+            30
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1494,
+            254,
+            1717,
+            452
+          ],
+          "scale": 0.8992248062015504,
+          "destination": [
+            27,
+            55
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1846,
+            254,
+            2069,
+            452
+          ],
+          "scale": 0.8992248062015504,
+          "destination": [
+            27,
+            55
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/SE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            366,
+            251,
+            773,
+            524
+          ],
+          "scale": 0.5700245700245701,
+          "destination": [
+            12,
+            76
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1384,
+            231,
+            1730,
+            524
+          ],
+          "scale": 0.5700245700245701,
+          "destination": [
+            29,
+            65
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/SE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            102,
+            290,
+            430,
+            572
+          ],
+          "scale": 0.5785536159600998,
+          "destination": [
+            33,
+            69
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            617,
+            310,
+            997,
+            572
+          ],
+          "scale": 0.5785536159600998,
+          "destination": [
+            18,
+            81
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1140,
+            347,
+            1537,
+            570
+          ],
+          "scale": 0.5785536159600998,
+          "destination": [
+            13,
+            103
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1682,
+            401,
+            2083,
+            571
+          ],
+          "scale": 0.5785536159600998,
+          "destination": [
+            12,
+            135
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/NE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            125,
+            346,
+            435,
+            633
+          ],
+          "scale": 0.6363636363636364,
+          "destination": [
+            29,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            670,
+            345,
+            979,
+            633
+          ],
+          "scale": 0.6363636363636364,
+          "destination": [
+            29,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1211,
+            346,
+            1521,
+            633
+          ],
+          "scale": 0.6363636363636364,
+          "destination": [
+            29,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1755,
+            346,
+            2065,
+            633
+          ],
+          "scale": 0.6363636363636364,
+          "destination": [
+            29,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/NE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            107,
+            349,
+            371,
+            605
+          ],
+          "scale": 0.7054263565891473,
+          "destination": [
+            35,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            451,
+            348,
+            710,
+            606
+          ],
+          "scale": 0.7054263565891473,
+          "destination": [
+            36,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            789,
+            349,
+            1050,
+            606
+          ],
+          "scale": 0.7054263565891473,
+          "destination": [
+            36,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1132,
+            348,
+            1390,
+            606
+          ],
+          "scale": 0.7054263565891473,
+          "destination": [
+            37,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1470,
+            348,
+            1726,
+            608
+          ],
+          "scale": 0.7054263565891473,
+          "destination": [
+            37,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1802,
+            349,
+            2063,
+            606
+          ],
+          "scale": 0.7054263565891473,
+          "destination": [
+            36,
+            51
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/NE/attack/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            107,
+            354,
+            355,
+            587
+          ],
+          "scale": 0.7844827586206896,
+          "destination": [
+            30,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            456,
+            355,
+            690,
+            587
+          ],
+          "scale": 0.7844827586206896,
+          "destination": [
+            36,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            772,
+            355,
+            1028,
+            588
+          ],
+          "scale": 0.7844827586206896,
+          "destination": [
+            27,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1124,
+            353,
+            1372,
+            588
+          ],
+          "scale": 0.7844827586206896,
+          "destination": [
+            30,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1473,
+            354,
+            1720,
+            587
+          ],
+          "scale": 0.7844827586206896,
+          "destination": [
+            31,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1818,
+            354,
+            2070,
+            587
+          ],
+          "scale": 0.7844827586206896,
+          "destination": [
+            29,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/NE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            103,
+            348,
+            378,
+            605
+          ],
+          "scale": 0.6867924528301886,
+          "destination": [
+            33,
+            56
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            436,
+            347,
+            721,
+            605
+          ],
+          "scale": 0.6867924528301886,
+          "destination": [
+            30,
+            56
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            749,
+            317,
+            1067,
+            605
+          ],
+          "scale": 0.6867924528301886,
+          "destination": [
+            19,
+            35
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1088,
+            306,
+            1413,
+            605
+          ],
+          "scale": 0.6867924528301886,
+          "destination": [
+            16,
+            28
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1474,
+            347,
+            1760,
+            605
+          ],
+          "scale": 0.6867924528301886,
+          "destination": [
+            30,
+            56
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1827,
+            347,
+            2106,
+            605
+          ],
+          "scale": 0.6867924528301886,
+          "destination": [
+            32,
+            56
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/NE/hit/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            333,
+            248,
+            799,
+            632
+          ],
+          "scale": 0.4978540772532189,
+          "destination": [
+            12,
+            41
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1381,
+            252,
+            1835,
+            631
+          ],
+          "scale": 0.4978540772532189,
+          "destination": [
+            15,
+            44
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_pond_king/NE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            129,
+            344,
+            425,
+            630
+          ],
+          "scale": 0.6408450704225352,
+          "destination": [
+            33,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            667,
+            362,
+            969,
+            630
+          ],
+          "scale": 0.6408450704225352,
+          "destination": [
+            31,
+            61
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1206,
+            390,
+            1525,
+            633
+          ],
+          "scale": 0.6408450704225352,
+          "destination": [
+            26,
+            77
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1725,
+            407,
+            2071,
+            632
+          ],
+          "scale": 0.6408450704225352,
+          "destination": [
+            17,
+            88
+          ],
+          "body_foot232": true
+        }
+      ]
+    }
+  ],
+  "simplifications": "crown3 points,one lotus scepter,3 large leaf panels",
+  "algorithm": "0183d whole-island-owner-v2; bay-group seeds for party/vehicle, same thresholds and common-row scale"
+}

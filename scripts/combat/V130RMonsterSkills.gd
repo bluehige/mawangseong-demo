@@ -4,7 +4,8 @@ const CELL := 71.554175
 const Spec = preload("res://scripts/systems/SpecializationEffects.gd")
 
 func v(unit: Node, id: String, field: String, base: float) -> float:
-	return Spec.value(battle.root._monster_specialization(unit.unit_id),id,field,base)
+	var value := Spec.value(battle.root._monster_specialization(unit.unit_id),id,field,base)
+	return battle.root.MonsterGrowth.effect(value, field, battle.root._support_skill_multiplier(str(unit.unit_id)), battle.root._monster_trait_effects(str(unit.unit_id)))
 
 func flag(unit: Node, key: String, fallback: Variant = null) -> Variant:
 	return Spec.flag(battle.root._monster_specialization(unit.unit_id),key,fallback)
@@ -56,6 +57,7 @@ func target(unit: Node, cells: float = 3.0) -> Node:
 
 func tick(delta: float) -> void:
 	for unit in battle.root.monster_units+battle.root.enemy_units:
+		if unit.has_meta("promotion_swallowed_by"): continue
 		unit.new_skill_clock += delta
 		if not unit.is_alive(): continue
 		if unit.unit_id=="under_bed_shadow": unit.quiet_seconds += delta
@@ -156,6 +158,11 @@ func hop_destination(unit: Node) -> Dictionary:
 func cast(unit: Node, id: String, automatic: bool = false) -> bool:
 	if not definitions.has(id) or bool(definitions[id].passive) or not unit.is_alive() or not unit.skill_ready(id): return false
 	if unit.active_skills_locked() or unit.duo_action_locked() or unit.action_interrupt_timer>0: return false
+	var promotion: Dictionary=battle.promotions.cast(unit,id,automatic)
+	if promotion.has("ok"):
+		if not promotion.ok: return false
+		finish_cast(unit,id,automatic,promotion.get("target"),promotion.get("targets",[]),float(promotion.get("cooldown",definitions[id].cooldown)))
+		return true
 	var enemy := target(unit)
 	var friends := allies(unit,v(unit,id,"radius_cells",2))
 	var affected: Array = []
@@ -240,11 +247,16 @@ func cast(unit: Node, id: String, automatic: bool = false) -> bool:
 			if "engineer" in str(enemy.unit_id) and enemy.action_interrupt_timer > 0: AchievementService.count("STAT_MOLE_SABOTAGE")
 		"wrong_way":
 			affected = enemies(unit,2.5).filter(func(u): return "explorer" in str(u.unit_id) or (bool(flag(unit,"wrong_way_investigator",false)) and "investigator" in str(u.unit_id)))
+			# A grown support duration can exceed half the recovered cooldown.
+			# Give a redirected target time to return before redirecting it again.
+			affected = affected.filter(func(u): return u.new_skill_clock>=float(u.get_meta("v130r_wrong_way_ready",0)))
 			if affected.is_empty(): return false
 			for opponent in affected:
 				var goals: Array = battle.map.layout.doors.keys().filter(func(key): return key!=opponent.goal_room and key!="entrance")
 				if not goals.is_empty():
-					false_goal(opponent,str(goals[0]),v(unit,id,"duration",4))
+					var duration:=v(unit,id,"duration",4)
+					false_goal(opponent,str(goals[0]),duration)
+					opponent.set_meta("v130r_wrong_way_ready",opponent.new_skill_clock+2*duration+float(definitions[id].get("same_target_recovery_seconds",0)))
 					if "explorer" in str(opponent.unit_id): AchievementService.count("STAT_MAP_LOST")
 		"map_spread":
 			if friends.is_empty() or (automatic and enemies(unit,3).is_empty()): return false
@@ -259,9 +271,8 @@ func cast(unit: Node, id: String, automatic: bool = false) -> bool:
 			var candidates := enemies(unit,3)
 			candidates.sort_custom(func(a,b): return is_boss(a) and not is_boss(b))
 			if candidates.is_empty(): return false
-			enemy = candidates[0]; enemy.set_meta("curse_until",enemy.new_skill_clock+v(unit,id,"duration",6)); affected = [enemy]
-			enemy.set_meta("curse_attack_multiplier",v(unit,id,"attack_multiplier",.85))
-			enemy.set_meta("curse_damage_multiplier",v(unit,id,"damage_taken_multiplier",1.2))
+			enemy = candidates[0]; affected = [enemy]
+			battle.promotions.apply_curse(enemy,v(unit,id,"duration",6),v(unit,id,"attack_multiplier",.85),v(unit,id,"damage_taken_multiplier",1.2))
 		"proxy_pain":
 			friends = friends.filter(func(u): return u!=unit and u.hp<u.max_hp)
 			friends.sort_custom(func(a,b): return float(a.hp)/a.max_hp<float(b.hp)/b.max_hp)
@@ -269,7 +280,11 @@ func cast(unit: Node, id: String, automatic: bool = false) -> bool:
 			affected = friends.slice(0,roundi(v(unit,id,"max_targets",1)))
 			for ally in affected: ally.apply_duo_damage_redirect(unit,5,v(unit,id,"redirect_ratio",.3))
 		_: return false
-	unit.set_skill_cooldown(id,maxf(0,v(unit,id,"cooldown",float(definitions[id].cooldown))))
+	finish_cast(unit,id,automatic,enemy,affected,float(definitions[id].cooldown))
+	return true
+
+func finish_cast(unit: Node, id: String, automatic: bool, enemy: Node, affected: Array, cooldown: float) -> void:
+	unit.set_skill_cooldown(id,maxf(0,v(unit,id,"cooldown",cooldown)))
 	if id!="blanket_hide": unit.break_stealth()
 	unit.play_skill(enemy.global_position if enemy!=null else Vector2.ZERO)
 	battle.skill_events.append({"time":battle.root.combat_time,"unit":unit.unit_id,"skill":id,"automatic":automatic})
@@ -277,7 +292,6 @@ func cast(unit: Node, id: String, automatic: bool = false) -> bool:
 	battle.present_skill(unit,id,affected)
 	for recipient in affected:
 		battle.spawn_effect_burst("shield_pulse" if recipient.faction=="monster" else "hit_slash",recipient.position)
-	return true
 
 func is_boss(unit: Node) -> bool:
 	return bool(DataRegistry.enemies.get(unit.unit_id,{}).get("boss",false)) or "hero" in str(unit.unit_id) or "leon" in str(unit.unit_id) or "selen" in str(unit.unit_id)
@@ -291,7 +305,9 @@ func damage_amount(caster: Node, victim: Node, multiplier: float) -> int:
 func _peekaboo_contact(caster: Node, victim: Node, amount: int, affected: Array, seconds: float) -> void:
 	if not battle.running or not is_instance_valid(caster) or not is_instance_valid(victim) or not caster.is_alive() or not victim.is_alive(): return
 	victim.incoming_source = caster
+	var hp_before: int=victim.hp
 	var lost: int = victim.receive_damage(amount)
+	battle._apply_growth_trait_contact(caster,victim,maxi(0,hp_before-int(victim.hp)))
 	battle._apply_combat_hit_feedback(caster,victim,lost,false,"melee")
 	for opponent in affected:
 		if not is_instance_valid(opponent): continue
@@ -302,7 +318,12 @@ func _peekaboo_contact(caster: Node, victim: Node, amount: int, affected: Array,
 
 func deal(caster: Node, victim: Node, multiplier: float, magic: bool = false) -> int:
 	var amount := damage_amount(caster,victim,multiplier)
+	return deal_amount(caster,victim,amount,magic)
+
+func deal_amount(caster: Node, victim: Node, amount: int, magic: bool = false) -> int:
 	victim.incoming_source = caster
+	var hp_before: int=victim.hp
 	var lost: int = victim.receive_magic_damage(amount) if magic else victim.receive_damage(amount)
+	battle._apply_growth_trait_contact(caster,victim,maxi(0,hp_before-int(victim.hp)))
 	battle._apply_combat_hit_feedback(caster,victim,lost,false,"skill_melee")
 	return lost

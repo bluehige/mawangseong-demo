@@ -35,10 +35,13 @@ static func migrate(value, day: int) -> Dictionary:
 	if value.get("last") is Dictionary: state.last = value.last.duplicate(true)
 	return state
 
+static func daily_income(day: int, bonus: int = 0, income_scale: float = 1.0) -> int:
+	return maxi(0, roundi((income(day) + bonus) * income_scale))
+
 static func settle(food: int, day: int, deployed: Array, state_value: Dictionary, bonus: int = 0, income_scale: float = 1.0) -> Dictionary:
 	var state := migrate(state_value,day)
 	if int(state.last_day)>=day: return {"food":food,"state":state,"ledger":state.last,"already_settled":true}
-	var gained := maxi(0,roundi((income(day)+bonus)*income_scale))
+	var gained := daily_income(day, bonus, income_scale)
 	var available := maxi(0,food)+gained
 	var due := 0; var paid := 0; var rows: Array = []; var hungry: Array = []
 	# Stable catalog order is also the published allocation priority.

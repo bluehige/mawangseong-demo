@@ -1,0 +1,23 @@
+{
+  "forms": 32,
+  "cell_display": 128,
+  "paths": [
+    {
+      "path": "tmp/v140_promotion/all32-overview-1.png",
+      "sha256": "612a37a38711411423afd6c55c739cd86ac200c979ecaaa50fe01ddd84fd97b1",
+      "size": [
+        960,
+        920
+      ]
+    },
+    {
+      "path": "tmp/v140_promotion/all32-overview-2.png",
+      "sha256": "4041cb679f6a4447c6b0b7e2788d5d1a1d31a22cc4779fadb6e563d4a24a4da2",
+      "size": [
+        960,
+        920
+      ]
+    }
+  ],
+  "runtime_connection": false
+}

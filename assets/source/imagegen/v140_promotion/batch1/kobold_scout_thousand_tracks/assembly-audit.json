@@ -1,0 +1,886 @@
+{
+  "selected_rows": [
+    {
+      "direction": "SE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/SE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            126,
+            216,
+            418,
+            515
+          ],
+          "scale": 0.6275862068965518,
+          "destination": [
+            36,
+            45
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            662,
+            210,
+            970,
+            516
+          ],
+          "scale": 0.6275862068965518,
+          "destination": [
+            31,
+            42
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1215,
+            220,
+            1504,
+            515
+          ],
+          "scale": 0.6275862068965518,
+          "destination": [
+            37,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1756,
+            215,
+            2058,
+            515
+          ],
+          "scale": 0.6275862068965518,
+          "destination": [
+            33,
+            45
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/SE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            57,
+            247,
+            306,
+            499
+          ],
+          "scale": 0.7368421052631579,
+          "destination": [
+            36,
+            46
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            419,
+            245,
+            672,
+            501
+          ],
+          "scale": 0.7368421052631579,
+          "destination": [
+            35,
+            45
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            781,
+            247,
+            1030,
+            501
+          ],
+          "scale": 0.7368421052631579,
+          "destination": [
+            36,
+            47
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1143,
+            249,
+            1395,
+            500
+          ],
+          "scale": 0.7368421052631579,
+          "destination": [
+            35,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1505,
+            248,
+            1755,
+            501
+          ],
+          "scale": 0.7368421052631579,
+          "destination": [
+            36,
+            47
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1870,
+            246,
+            2118,
+            501
+          ],
+          "scale": 0.7368421052631579,
+          "destination": [
+            36,
+            45
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/SE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            76,
+            235,
+            300,
+            482
+          ],
+          "scale": 0.7679324894514767,
+          "destination": [
+            42,
+            43
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            423,
+            232,
+            662,
+            481
+          ],
+          "scale": 0.7679324894514767,
+          "destination": [
+            36,
+            43
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            765,
+            239,
+            1060,
+            478
+          ],
+          "scale": 0.7679324894514767,
+          "destination": [
+            14,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1136,
+            234,
+            1383,
+            479
+          ],
+          "scale": 0.7679324894514767,
+          "destination": [
+            33,
+            45
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1501,
+            234,
+            1729,
+            481
+          ],
+          "scale": 0.7679324894514767,
+          "destination": [
+            40,
+            43
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1862,
+            235,
+            2090,
+            481
+          ],
+          "scale": 0.7679324894514767,
+          "destination": [
+            40,
+            45
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/SE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            59,
+            242,
+            331,
+            522
+          ],
+          "scale": 0.6946564885496184,
+          "destination": [
+            33,
+            38
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            415,
+            240,
+            691,
+            521
+          ],
+          "scale": 0.6946564885496184,
+          "destination": [
+            32,
+            38
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            773,
+            235,
+            1046,
+            522
+          ],
+          "scale": 0.6946564885496184,
+          "destination": [
+            33,
+            34
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1136,
+            240,
+            1405,
+            522
+          ],
+          "scale": 0.6946564885496184,
+          "destination": [
+            34,
+            38
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1487,
+            237,
+            1769,
+            522
+          ],
+          "scale": 0.6946564885496184,
+          "destination": [
+            30,
+            35
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1851,
+            243,
+            2126,
+            522
+          ],
+          "scale": 0.6946564885496184,
+          "destination": [
+            32,
+            39
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/SE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            292,
+            132,
+            796,
+            612
+          ],
+          "scale": 0.4375,
+          "destination": [
+            18,
+            31
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1362,
+            187,
+            1834,
+            626
+          ],
+          "scale": 0.4375,
+          "destination": [
+            25,
+            56
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/SE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            99,
+            224,
+            428,
+            563
+          ],
+          "scale": 0.5723270440251572,
+          "destination": [
+            34,
+            39
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            621,
+            241,
+            951,
+            563
+          ],
+          "scale": 0.5723270440251572,
+          "destination": [
+            33,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1137,
+            286,
+            1511,
+            568
+          ],
+          "scale": 0.5723270440251572,
+          "destination": [
+            21,
+            77
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1658,
+            341,
+            2044,
+            564
+          ],
+          "scale": 0.5723270440251572,
+          "destination": [
+            17,
+            107
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/NE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            116,
+            199,
+            429,
+            557
+          ],
+          "scale": 0.5185185185185185,
+          "destination": [
+            47,
+            47
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            652,
+            201,
+            973,
+            557
+          ],
+          "scale": 0.5185185185185185,
+          "destination": [
+            45,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1205,
+            198,
+            1516,
+            557
+          ],
+          "scale": 0.5185185185185185,
+          "destination": [
+            47,
+            47
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1736,
+            204,
+            2058,
+            556
+          ],
+          "scale": 0.5185185185185185,
+          "destination": [
+            44,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/NE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            85,
+            206,
+            339,
+            515
+          ],
+          "scale": 0.5947712418300654,
+          "destination": [
+            52,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            439,
+            205,
+            693,
+            515
+          ],
+          "scale": 0.5947712418300654,
+          "destination": [
+            52,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            790,
+            205,
+            1047,
+            514
+          ],
+          "scale": 0.5947712418300654,
+          "destination": [
+            51,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1143,
+            206,
+            1387,
+            514
+          ],
+          "scale": 0.5947712418300654,
+          "destination": [
+            55,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1498,
+            207,
+            1741,
+            514
+          ],
+          "scale": 0.5947712418300654,
+          "destination": [
+            55,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1846,
+            207,
+            2094,
+            514
+          ],
+          "scale": 0.5947712418300654,
+          "destination": [
+            54,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/NE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            77,
+            259,
+            302,
+            519
+          ],
+          "scale": 0.7338709677419355,
+          "destination": [
+            45,
+            41
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            421,
+            261,
+            669,
+            520
+          ],
+          "scale": 0.7338709677419355,
+          "destination": [
+            37,
+            43
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            772,
+            260,
+            1088,
+            519
+          ],
+          "scale": 0.7338709677419355,
+          "destination": [
+            12,
+            42
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1145,
+            260,
+            1388,
+            520
+          ],
+          "scale": 0.7338709677419355,
+          "destination": [
+            39,
+            42
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1518,
+            259,
+            1742,
+            521
+          ],
+          "scale": 0.7338709677419355,
+          "destination": [
+            46,
+            42
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1880,
+            260,
+            2108,
+            521
+          ],
+          "scale": 0.7338709677419355,
+          "destination": [
+            44,
+            42
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/NE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            52,
+            197,
+            331,
+            509
+          ],
+          "scale": 0.5967213114754099,
+          "destination": [
+            45,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            407,
+            188,
+            692,
+            509
+          ],
+          "scale": 0.5967213114754099,
+          "destination": [
+            43,
+            41
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            762,
+            183,
+            1060,
+            509
+          ],
+          "scale": 0.5967213114754099,
+          "destination": [
+            39,
+            38
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1123,
+            178,
+            1424,
+            509
+          ],
+          "scale": 0.5967213114754099,
+          "destination": [
+            38,
+            36
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1481,
+            186,
+            1774,
+            509
+          ],
+          "scale": 0.5967213114754099,
+          "destination": [
+            40,
+            40
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1842,
+            195,
+            2131,
+            509
+          ],
+          "scale": 0.5967213114754099,
+          "destination": [
+            42,
+            46
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/NE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            390,
+            202,
+            739,
+            594
+          ],
+          "scale": 0.48533333333333334,
+          "destination": [
+            43,
+            43
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1431,
+            256,
+            1784,
+            592
+          ],
+          "scale": 0.48533333333333334,
+          "destination": [
+            42,
+            70
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/NE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            126,
+            204,
+            417,
+            547
+          ],
+          "scale": 0.5368731563421829,
+          "destination": [
+            50,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            646,
+            225,
+            953,
+            550
+          ],
+          "scale": 0.5368731563421829,
+          "destination": [
+            45,
+            58
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1163,
+            258,
+            1498,
+            551
+          ],
+          "scale": 0.5368731563421829,
+          "destination": [
+            38,
+            75
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1668,
+            303,
+            2029,
+            550
+          ],
+          "scale": 0.5368731563421829,
+          "destination": [
+            31,
+            100
+          ],
+          "body_foot232": true
+        }
+      ]
+    }
+  ],
+  "simplifications": "lanterns2, close footprint marks3, one clasp",
+  "algorithm": "0183d whole-island-owner-v2; bay-group seeds for party/vehicle, same thresholds and common-row scale"
+}

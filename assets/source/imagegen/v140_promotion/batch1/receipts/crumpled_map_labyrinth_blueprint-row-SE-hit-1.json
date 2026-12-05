@@ -1,0 +1,21 @@
+{
+  "job": {
+    "asset": "crumpled_map_labyrinth_blueprint",
+    "kind": "row",
+    "direction": "SE",
+    "slot": "hit",
+    "attempt": 1,
+    "destination": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch1\\crumpled_map_labyrinth_blueprint\\SE\\hit\\attempt1.png",
+    "prompt": "Use case: stylized-concept. ONE HORIZONTAL STRIP of EXACTLY 2 separated complete unit poses in equal-width bays, native transparent RGBA. APPROVED BOLD TIER2 DESIGN: A living golden PARCHMENT LABYRINTH BLUEPRINT, tiny original friendly map face centered on a tall unfurled scroll torso, huge curled scroll wings and cloak, brass compass crown, ornate metal map-frame armor edges, large compass pointer tool, compact luminous teal dotted route lines curling near shoulders. Tall angular map silhouette, NO human head or legs, warm gold and teal. COLOR DIRECTION: Warm parchment main; strong teal route and cloak lining, bronze compass. Fixed production simplification: one compass crown,2 scroll wings,3 close dotted route marks,one pointer. 0147 remake clean soft-painted modeled2D chibi, warm cute noble tone, restrained saturation, upper-left key light, cool ambient. SE: FRONT3/4 facing bottomRIGHT, face visible. ACTION hit: 2 clearly different short grounded recoil poses, all equipment remains. Each bay contains exactly ONE complete promoted unit, even if unit has multiple rats or rider. Each unit stays compact and all of its companions remain in its own bay. FIRST CALL PRODUCTION RULE: match COMPACT gutter guide, ZOOM FAR OUT. Entire figure INCLUDING all full-size equipment, companions, particles and glow is at most40% of its bay width and about15-18% of TOTAL canvas height. At least60% empty transparent width between complete silhouettes. Shared bottom-contact line88%canvas height. ALL raw figures are uniformly small; final assembly restores cell size. Never shrink only promotion gear. No bobbing or per-frame scaling. Preserve major silhouette, equipment counts and local luminous points in EVERY frame including death. All particles close above body bottom and within10%bay width from owner. No broad haze, floor shadows, connected glows, trails across bays, drawn checkerboard, text, numbering, layout marks, panels, ground scenery or cropping. Native alpha0 empty pixels between and outside every pose. Hands touch held tools. True rear view throughout NE. LAST reference is approved SAME-DIRECTION idle; lock its camera, body/gear proportions and simplified motifs.  Material colors stay identical in ALL frames. Stronger skill light is limited to existing accent cores and compact halos, together UNDER10% of body area; never whitewash the body or costume. A rear-visible existing crest/tool tip may carry the same local magic light when the front lens is occluded. ",
+    "referenced_image_paths": [
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch1\\crumpled_map_labyrinth_blueprint\\bible\\attempt1.png",
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch1\\gutter-2-compact.png",
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\concept3\\crumpled_map_labyrinth_blueprint\\attempt1.png",
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch1\\crumpled_map_labyrinth_blueprint\\SE\\idle\\attempt1.png"
+    ],
+    "job_path": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch1\\jobs\\crumpled_map_labyrinth_blueprint-row-SE-hit-1.json"
+  },
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-a8e5994a-9cfb-441d-83a2-6d99f9940ce9.png",
+  "status": "RECORDED",
+  "source_sha256": "9fe6f680c44734624a2fae85013945e16e9e15f4fb5a81f44ad02e173004a8d8"
+}

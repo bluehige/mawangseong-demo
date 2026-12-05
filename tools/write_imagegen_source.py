@@ -25,8 +25,8 @@ def relative(path, root=ROOT):
     return value
 
 
-def render(sources, prompts, runtimes, output, version, date, processing, root=ROOT):
-    if not re.fullmatch(r'v\d+\.\d+(?:\.\d+)?', version):
+def render(sources, prompts, runtimes, output, version, date, processing, root=ROOT, source_only=False):
+    if not re.fullmatch(r'v?\d+\.\d+(?:\.\d+)?' if source_only else r'v\d+\.\d+(?:\.\d+)?', version):
         raise ValueError('Version must be vMAJOR.MINOR[.PATCH]')
     datetime.date.fromisoformat(date)
     output = Path(output)
@@ -35,7 +35,9 @@ def render(sources, prompts, runtimes, output, version, date, processing, root=R
     if destination.name != 'SOURCE.md' or not directory.startswith('assets/source/imagegen/'):
         raise ValueError('Output must be assets/source/imagegen/<asset>/SOURCE.md')
     sources, prompts, runtimes = [[relative(p, root) for p in group] for group in (sources, prompts, runtimes)]
-    if not sources or not prompts or not runtimes or len(sources) != len(prompts):
+    if source_only and runtimes:
+        raise ValueError('Source-only provenance must not claim runtime images')
+    if not sources or not prompts or (not runtimes and not source_only) or len(sources) != len(prompts):
         raise ValueError('Each source needs one prompt and at least one runtime image')
     paths = sources+runtimes
     if len(set(paths)) != len(paths):
@@ -58,6 +60,9 @@ def render(sources, prompts, runtimes, output, version, date, processing, root=R
              '- Generated date: '+date, '- Target version: '+version]
     lines += ['- Source image path: '+path for path in sources]
     lines += ['- Runtime image path: '+path for path in runtimes]
+    if source_only:
+        lines += ['- Runtime image path: N/A', '- Runtime connection: false',
+                  '- Repository policy compatibility: source-only documents are not supported by the current checker']
     lines += ['', '## Exact prompts', '']
     lines += ['- '+source+' → '+prompt for source, prompt in zip(sources, prompts)]
     lines += ['', '## Processing', '', processing, '']
@@ -104,7 +109,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', action='append', required=True)
     parser.add_argument('--prompt', action='append', required=True)
-    parser.add_argument('--runtime', action='append', required=True)
+    parser.add_argument('--runtime', action='append', default=[])
+    parser.add_argument('--source-only', action='store_true', help='Record unconnected sources honestly; does not claim repository-policy PASS')
     parser.add_argument('--output', required=True)
     parser.add_argument('--version', required=True)
     parser.add_argument('--date', required=True, help='Actual image generation date (YYYY-MM-DD)')
@@ -117,15 +123,16 @@ def main():
         audit = json.loads(args.cleanup_audit.read_text(encoding='utf-8'))['cleanup']
         processing += '\n\nAlpha cleanup (user-authorized assembly):\n'+json.dumps(audit, ensure_ascii=False, indent=2)
     destination, content, paths = render(args.source, args.prompt, args.runtime, args.output,
-                                         args.version, args.date, processing)
+                                         args.version, args.date, processing, source_only=args.source_only)
     if destination.exists():
         raise ValueError('Refusing to overwrite existing SOURCE.md')
-    result = validate_policy(content, destination, paths)
+    if not args.source_only:
+        validate_policy(content, destination, paths)
     if args.write:
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(content, encoding='utf-8')
     print(content)
-    print('SOURCE_POLICY_SELF_CHECK PASS; '+('written' if args.write else 'preview only'))
+    print(('SOURCE_ONLY_PATH_CHECK PASS; REPOSITORY_POLICY_UNSUPPORTED; ' if args.source_only else 'SOURCE_POLICY_SELF_CHECK PASS; ')+('written' if args.write else 'preview only'))
 
 
 if __name__ == '__main__':

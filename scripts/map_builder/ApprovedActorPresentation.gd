@@ -4,6 +4,7 @@ const BODY_HEIGHT := 96.0
 ## Combat-only display tuning. Management thumbnails and simulation stay unchanged.
 const BATTLE_DISPLAY_SCALE := 1.4
 const BATTLE_MAX_HEIGHT := 192.0
+const ACTOR_VISUAL_SCALE := 0.68
 const LARGE_MULTIPLIER := 1.15
 const BOSS_MULTIPLIER := 1.35
 const BOSSES := ["official_hero_leon","selen_trainee_paladin","official_paladin_selen","guild_commissioner_roman"]
@@ -15,7 +16,9 @@ static var alpha_pixels: Dictionary = {}
 static func pixels(texture: Texture2D) -> Dictionary:
 	var key := texture.get_instance_id()
 	if not alpha_pixels.has(key):
-		var image := texture.get_image(); image.convert(Image.FORMAT_RGBA8)
+		var image := texture.get_image()
+		if image.get_format() != Image.FORMAT_RGBA8:
+			image.convert(Image.FORMAT_RGBA8)
 		alpha_pixels[key] = {"data":image.get_data(),"width":image.get_width(),"height":image.get_height()}
 	return alpha_pixels[key]
 
@@ -45,7 +48,12 @@ static func body_scale(bounds: Rect2, id: String = "") -> float:
 	return BODY_HEIGHT/maxf(1,bounds.size.y)*multiplier(id)
 
 static func battle_height(id: String = "") -> float:
-	return minf(BODY_HEIGHT*multiplier(id)*BATTLE_DISPLAY_SCALE,BATTLE_MAX_HEIGHT)
+	return minf(BODY_HEIGHT*multiplier(id)*BATTLE_DISPLAY_SCALE,BATTLE_MAX_HEIGHT)*ACTOR_VISUAL_SCALE
+
+static func scaled_display_height(profile: Dictionary, id: String = "") -> float:
+	if not profile.is_empty() and profile.has("display_height"):
+		return float(profile.display_height)*ACTOR_VISUAL_SCALE
+	return battle_height(id)
 
 static func battle_body_scale(bounds: Rect2, id: String = "") -> float:
 	return battle_height(id)/maxf(1,bounds.size.y)
@@ -71,7 +79,7 @@ static func visible_outline(texture: Texture2D) -> PackedVector2Array:
 	return alpha_outlines[key]
 
 static func ui_scale(id: String) -> float:
-	return BODY_HEIGHT/66.0*multiplier(id)
+	return BODY_HEIGHT/66.0*multiplier(id)*0.72
 
 static func depth(point: Vector2) -> int:
 	return clampi(roundi(point.y),1,3500)

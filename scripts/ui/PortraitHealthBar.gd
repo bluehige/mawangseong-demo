@@ -23,6 +23,10 @@ var sockets: Array[TextureRect] = []
 var status_icons: Array[TextureRect] = []
 var level_text: Label
 var status_key := []
+var facility_icons: Array[TextureRect]=[]
+var telegraph_group: Control
+var telegraph_fill: ColorRect
+var telegraph_label: Label
 
 func art(parent: Node, path: String, rect: Rect2) -> TextureRect:
 	var image := TextureRect.new()
@@ -92,10 +96,11 @@ func setup(actor: Node) -> void:
 	shield_clip = layer("shield",-1,3); shield_clip.hide()
 	ribbon = patch(self,"name_ribbon_compact",Rect2(-4,-22,78,19),Vector2(48,48))
 	actor.name_label.reparent(self,false)
-	var name_pixels := UISettings.scaled_font_size(26)
+	var name_pixels := UISettings.scaled_font_size(16)
 	actor.name_label.add_theme_font_size_override("font_size",name_pixels)
 	var name_font: Font = actor.name_label.get_theme_font("font")
-	var name_width := maxf(64,name_font.get_string_size(LanguageSettings.ui_text(actor.name_label.text),HORIZONTAL_ALIGNMENT_LEFT,-1,name_pixels).x+8)
+	var name_copy: String = actor.name_label.text if actor.name_label.auto_translate_mode==Node.AUTO_TRANSLATE_MODE_DISABLED else LanguageSettings.ui_text(actor.name_label.text)
+	var name_width := maxf(64,name_font.get_string_size(name_copy,HORIZONTAL_ALIGNMENT_LEFT,-1,name_pixels).x+8)
 	var name_height := name_font.get_height(name_pixels)+4
 	actor.name_label.position = Vector2(32-name_width/2,-name_height-6); actor.name_label.size = Vector2(name_width,name_height)
 	actor.name_label.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
@@ -124,7 +129,34 @@ func setup(actor: Node) -> void:
 	for i in range(4):
 		var socket := art(self,ART+"status_socket.png",Rect2(14+i*9,10,8,8)); sockets.append(socket)
 		var icon := art(socket,"res://assets/ui/kit/icons/icon_hp_64.png",Rect2(2,2,4,4)); icon.hide(); status_icons.append(icon)
+	if actor.faction=="monster":
+		for i in range(4):
+			var facility_kind: String=["barracks","recovery_nest","watchtower","ward_core"][i]
+			var icon:=TextureRect.new(); icon.name="FacilityBuff_"+facility_kind
+			icon.texture=preload("res://scripts/ui/kit/UIKitIcons.gd").get_icon(["tactics","hp","watch_post_range","garrison"][i],32)
+			icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE; icon.position=Vector2(-4+i*20,22); icon.size=Vector2(16,16)
+			icon.mouse_filter=Control.MOUSE_FILTER_STOP; icon.hide(); add_child(icon); facility_icons.append(icon)
 	if kind=="boss": art(self,ART+"boss_ornament.png",Rect2(48,-22,12,14))
+	if actor.faction=="enemy":
+		telegraph_group = Control.new(); telegraph_group.name = "TelegraphCastBar"
+		telegraph_group.position = Vector2(0, -38); telegraph_group.size = Vector2(64, 14)
+		telegraph_group.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var bg := ColorRect.new(); bg.position = Vector2(0, 8); bg.size = Vector2(64, 5)
+		bg.color = Color(0.28, 0.05, 0.05, 0.9); bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		telegraph_group.add_child(bg)
+		telegraph_fill = ColorRect.new(); telegraph_fill.position = Vector2(0, 8); telegraph_fill.size = Vector2(0, 5)
+		telegraph_fill.color = Color(1.0, 0.72, 0.18, 1.0); telegraph_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		telegraph_group.add_child(telegraph_fill)
+		telegraph_label = Label.new(); telegraph_label.position = Vector2(-12, -8); telegraph_label.size = Vector2(88, 16)
+		telegraph_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		telegraph_label.add_theme_font_override("font", preload("res://assets/fonts/NEXON_Maplestory_Bold.otf"))
+		telegraph_label.add_theme_font_size_override("font_size", UISettings.scaled_font_size(11))
+		telegraph_label.add_theme_color_override("font_color", Color("#ffd66b"))
+		telegraph_label.add_theme_color_override("font_outline_color", Color.BLACK)
+		telegraph_label.add_theme_constant_override("outline_size", 2)
+		telegraph_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		telegraph_group.add_child(telegraph_label)
+		telegraph_group.hide(); add_child(telegraph_group)
 	previous_ratio = clampf(float(unit.hp)/maxi(1,unit.max_hp),0,1); ghost_ratio = previous_ratio
 	sync(0)
 
@@ -150,6 +182,7 @@ func sync(delta: float) -> void:
 	fill_clip.size.x = 50*ratio; ghost_clip.size.x = 50*ghost_ratio
 	fill_art.modulate = Color.WHITE.lerp(Color(.45,2,1),heal_flash/.35)
 	var barrier: int = unit.duo_barrier+(unit.patch_plate_barrier if unit.patch_plate_barrier_timer>0 else 0)+(unit.mori_barrier if unit.mori_barrier_timer>0 else 0)
+	if unit.bond_combat!=null: barrier += unit.bond_combat.barrier
 	shield_clip.visible = barrier>0 or unit.shield_timer>0
 	shield_clip.size.x = 50*clampf(float(barrier)/maxi(1,unit.max_hp) if barrier>0 else unit.damage_reduction,0,1)
 	var level := 1
@@ -163,13 +196,28 @@ func sync(delta: float) -> void:
 		for i in range(4):
 			status_icons[i].visible = statuses[i]
 			status_icons[i].texture = load("res://assets/ui/kit/icons/icon_"+["garrison","lock","speed","warning"][i]+"_64.png")
+	var facility_buffs: Dictionary=unit.get_meta("facility_buffs",{})
+	for i in range(facility_icons.size()):
+		var kind: String=["barracks","recovery_nest","watchtower","ward_core"][i]
+		facility_icons[i].visible=facility_buffs.has(kind)
+		facility_icons[i].tooltip_text=str(facility_buffs.get(kind,""))
+	if is_instance_valid(telegraph_group):
+		var cast: Dictionary = unit.get_meta("telegraph_active", {})
+		if cast.is_empty():
+			telegraph_group.hide()
+		else:
+			telegraph_group.show()
+			telegraph_fill.size.x = 64.0 * clampf(float(cast.get("ratio", 0.0)), 0.0, 1.0)
+			telegraph_label.text = str(cast.get("label", ""))
 	visible = unit.is_alive()
 
 func set_crowded(crowded: bool) -> void:
 	portrait_group.scale = Vector2.ONE*(.85 if crowded else 1.0)
 
 func readable_bounds() -> Rect2:
-	return BOUNDS.merge(Rect2(position+unit.name_label.position,unit.name_label.size).grow(6))
+	var bounds:=BOUNDS.merge(Rect2(position+unit.name_label.position,unit.name_label.size).grow(6))
+	if facility_icons.any(func(icon): return icon.visible): bounds=bounds.merge(Rect2(position+Vector2(-4,22),Vector2(76,16)))
+	return bounds
 
 func should_show() -> bool:
-	return unit.is_alive() and (not UISettings.hide_noncombat_hp_bars or unit.selected or unit.unit_id in Presentation.BOSSES or recent_combat>0 or heal_flash>0 or shield_clip.visible or status_key.has(true) or unit.attack_anim_timer>0 or unit.skill_anim_timer>0 or (is_instance_valid(unit.target) and unit.target.is_alive()))
+	return unit.is_alive() and (not UISettings.hide_noncombat_hp_bars or unit.selected or unit.unit_id in Presentation.BOSSES or recent_combat>0 or heal_flash>0 or shield_clip.visible or status_key.has(true) or unit.attack_anim_timer>0 or unit.skill_anim_timer>0 or (is_instance_valid(unit.target) and unit.target.is_alive()) or not unit.get_meta("telegraph_active", {}).is_empty())

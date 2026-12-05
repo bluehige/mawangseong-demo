@@ -1,0 +1,21 @@
+{
+  "asset": "mimic_porter_golden_vault",
+  "kind": "bible",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/bible/attempt1.png",
+  "sha256": "59bca9beb60f8b834779df087f4fc6aae26cc568ad33899bfb64c212866f2ae7",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-38229447-cb5c-4dfa-a7f7-ee00430e0cb7.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.43977086576518826,
+  "native_alpha": true,
+  "failures": [],
+  "pass_all": true
+}

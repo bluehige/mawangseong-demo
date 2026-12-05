@@ -1,0 +1,2551 @@
+{
+  "target_version": "1.4.0",
+  "runtime_connection": false,
+  "status": "DRAFT_USER_REVIEW_PENDING",
+  "profiles": {
+    "stone_sentinel_wall_colossus": {
+      "id": "stone_sentinel_wall_colossus",
+      "monster_id": "stone_sentinel",
+      "display_name": "성벽 거인 돌콩",
+      "enabled": false,
+      "runtime_connection": false,
+      "scale_draft": 1.18,
+      "size_class": "LARGE",
+      "directions": {
+        "SE": {
+          "sheet": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/assembled/stone_sentinel_wall_colossus-SE-sheet.png",
+          "grid": {
+            "columns": 6,
+            "rows": 6,
+            "cell_size": [
+              256,
+              256
+            ]
+          },
+          "pivot": [
+            128,
+            232
+          ],
+          "animations": {
+            "idle": {
+              "frames": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "fps": 5,
+              "loop": true
+            },
+            "move": {
+              "frames": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "fps": 10,
+              "loop": true
+            },
+            "attack": {
+              "frames": [
+                12,
+                13,
+                14,
+                15,
+                16,
+                17
+              ],
+              "fps": 12.5,
+              "loop": false,
+              "strike_frame": 2,
+              "frame_seconds": [
+                0.08,
+                0.08,
+                0.06,
+                0.06,
+                0.06,
+                0.08
+              ],
+              "phases": {
+                "anticipation": [
+                  0,
+                  1
+                ],
+                "contact": [
+                  2
+                ],
+                "recovery": [
+                  3,
+                  4,
+                  5
+                ]
+              }
+            },
+            "skill": {
+              "frames": [
+                18,
+                19,
+                20,
+                21,
+                22,
+                23
+              ],
+              "fps": 12,
+              "loop": false
+            },
+            "hit": {
+              "frames": [
+                24,
+                25
+              ],
+              "fps": 11.11111111111111,
+              "loop": false
+            },
+            "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            }
+          },
+          "palette": [
+            [
+              116,
+              125,
+              121
+            ],
+            [
+              93,
+              127,
+              97
+            ],
+            [
+              207,
+              166,
+              92
+            ],
+            [
+              185,
+              192,
+              181
+            ],
+            [
+              76,
+              92,
+              88
+            ],
+            [
+              141,
+              128,
+              112
+            ],
+            [
+              48,
+              61,
+              63
+            ]
+          ],
+          "body_height": 212,
+          "native_facing_right": true
+        },
+        "NE": {
+          "sheet": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/assembled/stone_sentinel_wall_colossus-NE-sheet.png",
+          "grid": {
+            "columns": 6,
+            "rows": 6,
+            "cell_size": [
+              256,
+              256
+            ]
+          },
+          "pivot": [
+            128,
+            232
+          ],
+          "animations": {
+            "idle": {
+              "frames": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "fps": 5,
+              "loop": true
+            },
+            "move": {
+              "frames": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "fps": 10,
+              "loop": true
+            },
+            "attack": {
+              "frames": [
+                12,
+                13,
+                14,
+                15,
+                16,
+                17
+              ],
+              "fps": 12.5,
+              "loop": false,
+              "strike_frame": 2,
+              "frame_seconds": [
+                0.08,
+                0.08,
+                0.06,
+                0.06,
+                0.06,
+                0.08
+              ],
+              "phases": {
+                "anticipation": [
+                  0,
+                  1
+                ],
+                "contact": [
+                  2
+                ],
+                "recovery": [
+                  3,
+                  4,
+                  5
+                ]
+              }
+            },
+            "skill": {
+              "frames": [
+                18,
+                19,
+                20,
+                21,
+                22,
+                23
+              ],
+              "fps": 12,
+              "loop": false
+            },
+            "hit": {
+              "frames": [
+                24,
+                25
+              ],
+              "fps": 11.11111111111111,
+              "loop": false
+            },
+            "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            }
+          },
+          "palette": [
+            [
+              116,
+              125,
+              121
+            ],
+            [
+              93,
+              127,
+              97
+            ],
+            [
+              207,
+              166,
+              92
+            ],
+            [
+              185,
+              192,
+              181
+            ],
+            [
+              76,
+              92,
+              88
+            ],
+            [
+              141,
+              128,
+              112
+            ],
+            [
+              48,
+              61,
+              63
+            ]
+          ],
+          "body_height": 212,
+          "native_facing_right": true
+        }
+      },
+      "portraits": {
+        "base": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/assembled/portrait_base-attempt1.png",
+        "victory": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/assembled/portrait_victory-attempt1.png",
+        "wounded": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/assembled/portrait_wounded-attempt1.png"
+      },
+      "bible": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/bible/attempt1.png",
+      "reference_concept": "assets/source/imagegen/v140_promotion/concept3/stone_sentinel_wall_colossus/attempt1.png",
+      "simplifications": "one crenellated crown,2 battlement shoulders,one square tower torso,one amber core,one large battlement lantern staff,2 broad vine strands",
+      "display_height": 154.55999999999997,
+      "hp_offset": [
+        0,
+        -6
+      ],
+      "name_offset": [
+        3,
+        -22
+      ],
+      "base_name_offset": [
+        -100,
+        -32
+      ]
+    },
+    "stone_sentinel_rolling_boulder": {
+      "id": "stone_sentinel_rolling_boulder",
+      "monster_id": "stone_sentinel",
+      "display_name": "구름바위 돌콩",
+      "enabled": false,
+      "runtime_connection": false,
+      "scale_draft": 1.18,
+      "size_class": "LARGE",
+      "directions": {
+        "SE": {
+          "sheet": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/assembled/stone_sentinel_rolling_boulder-SE-sheet.png",
+          "grid": {
+            "columns": 6,
+            "rows": 6,
+            "cell_size": [
+              256,
+              256
+            ]
+          },
+          "pivot": [
+            128,
+            232
+          ],
+          "animations": {
+            "idle": {
+              "frames": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "fps": 5,
+              "loop": true
+            },
+            "move": {
+              "frames": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "fps": 10,
+              "loop": true
+            },
+            "attack": {
+              "frames": [
+                12,
+                13,
+                14,
+                15,
+                16,
+                17
+              ],
+              "fps": 12.5,
+              "loop": false,
+              "strike_frame": 2,
+              "frame_seconds": [
+                0.08,
+                0.08,
+                0.06,
+                0.06,
+                0.06,
+                0.08
+              ],
+              "phases": {
+                "anticipation": [
+                  0,
+                  1
+                ],
+                "contact": [
+                  2
+                ],
+                "recovery": [
+                  3,
+                  4,
+                  5
+                ]
+              }
+            },
+            "skill": {
+              "frames": [
+                18,
+                19,
+                20,
+                21,
+                22,
+                23
+              ],
+              "fps": 12,
+              "loop": false
+            },
+            "hit": {
+              "frames": [
+                24,
+                25
+              ],
+              "fps": 11.11111111111111,
+              "loop": false
+            },
+            "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            }
+          },
+          "palette": [
+            [
+              119,
+              127,
+              145
+            ],
+            [
+              213,
+              130,
+              88
+            ],
+            [
+              71,
+              79,
+              96
+            ],
+            [
+              177,
+              180,
+              192
+            ],
+            [
+              140,
+              130,
+              120
+            ],
+            [
+              200,
+              187,
+              168
+            ],
+            [
+              48,
+              59,
+              77
+            ]
+          ],
+          "body_height": 212,
+          "native_facing_right": true
+        },
+        "NE": {
+          "sheet": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/assembled/stone_sentinel_rolling_boulder-NE-sheet.png",
+          "grid": {
+            "columns": 6,
+            "rows": 6,
+            "cell_size": [
+              256,
+              256
+            ]
+          },
+          "pivot": [
+            128,
+            232
+          ],
+          "animations": {
+            "idle": {
+              "frames": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "fps": 5,
+              "loop": true
+            },
+            "move": {
+              "frames": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "fps": 10,
+              "loop": true
+            },
+            "attack": {
+              "frames": [
+                12,
+                13,
+                14,
+                15,
+                16,
+                17
+              ],
+              "fps": 12.5,
+              "loop": false,
+              "strike_frame": 2,
+              "frame_seconds": [
+                0.08,
+                0.08,
+                0.06,
+                0.06,
+                0.06,
+                0.08
+              ],
+              "phases": {
+                "anticipation": [
+                  0,
+                  1
+                ],
+                "contact": [
+                  2
+                ],
+                "recovery": [
+                  3,
+                  4,
+                  5
+                ]
+              }
+            },
+            "skill": {
+              "frames": [
+                18,
+                19,
+                20,
+                21,
+                22,
+                23
+              ],
+              "fps": 12,
+              "loop": false
+            },
+            "hit": {
+              "frames": [
+                24,
+                25
+              ],
+              "fps": 11.11111111111111,
+              "loop": false
+            },
+            "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            }
+          },
+          "palette": [
+            [
+              119,
+              127,
+              145
+            ],
+            [
+              213,
+              130,
+              88
+            ],
+            [
+              71,
+              79,
+              96
+            ],
+            [
+              177,
+              180,
+              192
+            ],
+            [
+              140,
+              130,
+              120
+            ],
+            [
+              200,
+              187,
+              168
+            ],
+            [
+              48,
+              59,
+              77
+            ]
+          ],
+          "body_height": 212,
+          "native_facing_right": true
+        }
+      },
+      "portraits": {
+        "base": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/assembled/portrait_base-attempt1.png",
+        "victory": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/assembled/portrait_victory-attempt1.png",
+        "wounded": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/assembled/portrait_wounded-attempt1.png"
+      },
+      "bible": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/bible/attempt1.png",
+      "reference_concept": "assets/source/imagegen/v140_promotion/concept3/stone_sentinel_rolling_boulder/attempt1.png",
+      "simplifications": "one nearly spherical rock shell,2 massive gauntlets,one large round stone mace,2 tiny horns,3 thick crack channels",
+      "display_height": 154.55999999999997,
+      "hp_offset": [
+        0,
+        -6
+      ],
+      "name_offset": [
+        3,
+        -22
+      ],
+      "base_name_offset": [
+        -100,
+        -32
+      ]
+    },
+    "war_drummer_marching_maestro": {
+      "id": "war_drummer_marching_maestro",
+      "monster_id": "war_drummer",
+      "display_name": "행진 악단장 두둠",
+      "enabled": false,
+      "runtime_connection": false,
+      "scale_draft": 1.23,
+      "size_class": "SMALL",
+      "directions": {
+        "SE": {
+          "sheet": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/assembled/war_drummer_marching_maestro-SE-sheet.png",
+          "grid": {
+            "columns": 6,
+            "rows": 6,
+            "cell_size": [
+              256,
+              256
+            ]
+          },
+          "pivot": [
+            128,
+            232
+          ],
+          "animations": {
+            "idle": {
+              "frames": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "fps": 5,
+              "loop": true
+            },
+            "move": {
+              "frames": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "fps": 10,
+              "loop": true
+            },
+            "attack": {
+              "frames": [
+                12,
+                13,
+                14,
+                15,
+                16,
+                17
+              ],
+              "fps": 12.5,
+              "loop": false,
+              "strike_frame": 2,
+              "frame_seconds": [
+                0.08,
+                0.08,
+                0.06,
+                0.06,
+                0.06,
+                0.08
+              ],
+              "phases": {
+                "anticipation": [
+                  0,
+                  1
+                ],
+                "contact": [
+                  2
+                ],
+                "recovery": [
+                  3,
+                  4,
+                  5
+                ]
+              }
+            },
+            "skill": {
+              "frames": [
+                18,
+                19,
+                20,
+                21,
+                22,
+                23
+              ],
+              "fps": 12,
+              "loop": false
+            },
+            "hit": {
+              "frames": [
+                24,
+                25
+              ],
+              "fps": 11.11111111111111,
+              "loop": false
+            },
+            "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            }
+          },
+          "palette": [
+            [
+              216,
+              205,
+              183
+            ],
+            [
+              77,
+              99,
+              124
+            ],
+            [
+              166,
+              92,
+              91
+            ],
+            [
+              179,
+              155,
+              104
+            ],
+            [
+              132,
+              148,
+              155
+            ],
+            [
+              112,
+              100,
+              84
+            ],
+            [
+              52,
+              62,
+              73
+            ]
+          ],
+          "body_height": 182,
+          "native_facing_right": true
+        },
+        "NE": {
+          "sheet": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/assembled/war_drummer_marching_maestro-NE-sheet.png",
+          "grid": {
+            "columns": 6,
+            "rows": 6,
+            "cell_size": [
+              256,
+              256
+            ]
+          },
+          "pivot": [
+            128,
+            232
+          ],
+          "animations": {
+            "idle": {
+              "frames": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "fps": 5,
+              "loop": true
+            },
+            "move": {
+              "frames": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "fps": 10,
+              "loop": true
+            },
+            "attack": {
+              "frames": [
+                12,
+                13,
+                14,
+                15,
+                16,
+                17
+              ],
+              "fps": 12.5,
+              "loop": false,
+              "strike_frame": 2,
+              "frame_seconds": [
+                0.08,
+                0.08,
+                0.06,
+                0.06,
+                0.06,
+                0.08
+              ],
+              "phases": {
+                "anticipation": [
+                  0,
+                  1
+                ],
+                "contact": [
+                  2
+                ],
+                "recovery": [
+                  3,
+                  4,
+                  5
+                ]
+              }
+            },
+            "skill": {
+              "frames": [
+                18,
+                19,
+                20,
+                21,
+                22,
+                23
+              ],
+              "fps": 12,
+              "loop": false
+            },
+            "hit": {
+              "frames": [
+                24,
+                25
+              ],
+              "fps": 11.11111111111111,
+              "loop": false
+            },
+            "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            }
+          },
+          "palette": [
+            [
+              216,
+              205,
+              183
+            ],
+            [
+              77,
+              99,
+              124
+            ],
+            [
+              166,
+              92,
+              91
+            ],
+            [
+              179,
+              155,
+              104
+            ],
+            [
+              132,
+              148,
+              155
+            ],
+            [
+              112,
+              100,
+              84
+            ],
+            [
+              52,
+              62,
+              73
+            ]
+          ],
+          "body_height": 182,
+          "native_facing_right": true
+        }
+      },
+      "portraits": {
+        "base": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/assembled/portrait_base-attempt1.png",
+        "victory": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/assembled/portrait_victory-attempt1.png",
+        "wounded": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/assembled/portrait_wounded-attempt1.png"
+      },
+      "bible": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/bible/attempt1.png",
+      "reference_concept": "assets/source/imagegen/v140_promotion/concept3/war_drummer_marching_maestro/attempt1.png",
+      "simplifications": "one tall shako plume,2 back drums and1 front snare,2 short baton sticks,2 close music notes",
+      "display_height": 134.39999999999998,
+      "hp_offset": [
+        0,
+        -6
+      ],
+      "name_offset": [
+        3,
+        -22
+      ],
+      "base_name_offset": [
+        -100,
+        -32
+      ]
+    },
+    "war_drummer_thunder_drum": {
+      "id": "war_drummer_thunder_drum",
+      "monster_id": "war_drummer",
+      "display_name": "천둥 북 두둠",
+      "enabled": false,
+      "runtime_connection": false,
+      "scale_draft": 1.23,
+      "size_class": "SMALL",
+      "directions": {
+        "SE": {
+          "sheet": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/assembled/war_drummer_thunder_drum-SE-sheet.png",
+          "grid": {
+            "columns": 6,
+            "rows": 6,
+            "cell_size": [
+              256,
+              256
+            ]
+          },
+          "pivot": [
+            128,
+            232
+          ],
+          "animations": {
+            "idle": {
+              "frames": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "fps": 5,
+              "loop": true
+            },
+            "move": {
+              "frames": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "fps": 10,
+              "loop": true
+            },
+            "attack": {
+              "frames": [
+                12,
+                13,
+                14,
+                15,
+                16,
+                17
+              ],
+              "fps": 12.5,
+              "loop": false,
+              "strike_frame": 2,
+              "frame_seconds": [
+                0.08,
+                0.08,
+                0.06,
+                0.06,
+                0.06,
+                0.08
+              ],
+              "phases": {
+                "anticipation": [
+                  0,
+                  1
+                ],
+                "contact": [
+                  2
+                ],
+                "recovery": [
+                  3,
+                  4,
+                  5
+                ]
+              }
+            },
+            "skill": {
+              "frames": [
+                18,
+                19,
+                20,
+                21,
+                22,
+                23
+              ],
+              "fps": 12,
+              "loop": false
+            },
+            "hit": {
+              "frames": [
+                24,
+                25
+              ],
+              "fps": 11.11111111111111,
+              "loop": false
+            },
+            "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            }
+          },
+          "palette": [
+            [
+              213,
+              200,
+              173
+            ],
+            [
+              124,
+              143,
+              159
+            ],
+            [
+              179,
+              155,
+              107
+            ],
+            [
+              118,
+              169,
+              195
+            ],
+            [
+              98,
+              113,
+              131
+            ],
+            [
+              141,
+              102,
+              96
+            ],
+            [
+              52,
+              68,
+              81
+            ]
+          ],
+          "body_height": 182,
+          "native_facing_right": true
+        },
+        "NE": {
+          "sheet": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/assembled/war_drummer_thunder_drum-NE-sheet.png",
+          "grid": {
+            "columns": 6,
+            "rows": 6,
+            "cell_size": [
+              256,
+              256
+            ]
+          },
+          "pivot": [
+            128,
+            232
+          ],
+          "animations": {
+            "idle": {
+              "frames": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "fps": 5,
+              "loop": true
+            },
+            "move": {
+              "frames": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "fps": 10,
+              "loop": true
+            },
+            "attack": {
+              "frames": [
+                12,
+                13,
+                14,
+                15,
+                16,
+                17
+              ],
+              "fps": 12.5,
+              "loop": false,
+              "strike_frame": 2,
+              "frame_seconds": [
+                0.08,
+                0.08,
+                0.06,
+                0.06,
+                0.06,
+                0.08
+              ],
+              "phases": {
+                "anticipation": [
+                  0,
+                  1
+                ],
+                "contact": [
+                  2
+                ],
+                "recovery": [
+                  3,
+                  4,
+                  5
+                ]
+              }
+            },
+            "skill": {
+              "frames": [
+                18,
+                19,
+                20,
+                21,
+                22,
+                23
+              ],
+              "fps": 12,
+              "loop": false
+            },
+            "hit": {
+              "frames": [
+                24,
+                25
+              ],
+              "fps": 11.11111111111111,
+              "loop": false
+            },
+            "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            }
+          },
+          "palette": [
+            [
+              213,
+              200,
+              173
+            ],
+            [
+              124,
+              143,
+              159
+            ],
+            [
+              179,
+              155,
+              107
+            ],
+            [
+              118,
+              169,
+              195
+            ],
+            [
+              98,
+              113,
+              131
+            ],
+            [
+              141,
+              102,
+              96
+            ],
+            [
+              52,
+              68,
+              81
+            ]
+          ],
+          "body_height": 182,
+          "native_facing_right": true
+        }
+      },
+      "portraits": {
+        "base": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/assembled/portrait_base-attempt1.png",
+        "victory": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/assembled/portrait_victory-attempt1.png",
+        "wounded": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/assembled/portrait_wounded-attempt1.png"
+      },
+      "bible": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/bible/attempt1.png",
+      "reference_concept": "assets/source/imagegen/v140_promotion/concept3/war_drummer_thunder_drum/attempt1.png",
+      "simplifications": "one broad barrel drum,one horned iron helmet,2 short mallets,3 rune marks,one close arc",
+      "display_height": 134.39999999999998,
+      "hp_offset": [
+        0,
+        -6
+      ],
+      "name_offset": [
+        3,
+        -22
+      ],
+      "base_name_offset": [
+        -100,
+        -32
+      ]
+    },
+    "moon_tracker_full_moon_sniper": {
+      "id": "moon_tracker_full_moon_sniper",
+      "monster_id": "moon_tracker",
+      "display_name": "보름달 저격수 루미",
+      "enabled": false,
+      "runtime_connection": false,
+      "scale_draft": 1.23,
+      "size_class": "SMALL",
+      "directions": {
+        "SE": {
+          "sheet": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/assembled/moon_tracker_full_moon_sniper-SE-sheet.png",
+          "grid": {
+            "columns": 6,
+            "rows": 6,
+            "cell_size": [
+              256,
+              256
+            ]
+          },
+          "pivot": [
+            128,
+            232
+          ],
+          "animations": {
+            "idle": {
+              "frames": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "fps": 5,
+              "loop": true
+            },
+            "move": {
+              "frames": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "fps": 10,
+              "loop": true
+            },
+            "attack": {
+              "frames": [
+                12,
+                13,
+                14,
+                15,
+                16,
+                17
+              ],
+              "fps": 12.5,
+              "loop": false,
+              "strike_frame": 2,
+              "frame_seconds": [
+                0.08,
+                0.08,
+                0.06,
+                0.06,
+                0.06,
+                0.08
+              ],
+              "phases": {
+                "anticipation": [
+                  0,
+                  1
+                ],
+                "contact": [
+                  2
+                ],
+                "recovery": [
+                  3,
+                  4,
+                  5
+                ]
+              }
+            },
+            "skill": {
+              "frames": [
+                18,
+                19,
+                20,
+                21,
+                22,
+                23
+              ],
+              "fps": 12,
+              "loop": false
+            },
+            "hit": {
+              "frames": [
+                24,
+                25
+              ],
+              "fps": 11.11111111111111,
+              "loop": false
+            },
+            "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            }
+          },
+          "palette": [
+            [
+              99,
+              84,
+              119
+            ],
+            [
+              172,
+              185,
+              196
+            ],
+            [
+              82,
+              106,
+              134
+            ],
+            [
+              199,
+              215,
+              221
+            ],
+            [
+              153,
+              135,
+              172
+            ],
+            [
+              123,
+              125,
+              145
+            ],
+            [
+              51,
+              61,
+              80
+            ]
+          ],
+          "body_height": 182,
+          "native_facing_right": true
+        },
+        "NE": {
+          "sheet": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/assembled/moon_tracker_full_moon_sniper-NE-sheet.png",
+          "grid": {
+            "columns": 6,
+            "rows": 6,
+            "cell_size": [
+              256,
+              256
+            ]
+          },
+          "pivot": [
+            128,
+            232
+          ],
+          "animations": {
+            "idle": {
+              "frames": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "fps": 5,
+              "loop": true
+            },
+            "move": {
+              "frames": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "fps": 10,
+              "loop": true
+            },
+            "attack": {
+              "frames": [
+                12,
+                13,
+                14,
+                15,
+                16,
+                17
+              ],
+              "fps": 12.5,
+              "loop": false,
+              "strike_frame": 2,
+              "frame_seconds": [
+                0.08,
+                0.08,
+                0.06,
+                0.06,
+                0.06,
+                0.08
+              ],
+              "phases": {
+                "anticipation": [
+                  0,
+                  1
+                ],
+                "contact": [
+                  2
+                ],
+                "recovery": [
+                  3,
+                  4,
+                  5
+                ]
+              }
+            },
+            "skill": {
+              "frames": [
+                18,
+                19,
+                20,
+                21,
+                22,
+                23
+              ],
+              "fps": 12,
+              "loop": false
+            },
+            "hit": {
+              "frames": [
+                24,
+                25
+              ],
+              "fps": 11.11111111111111,
+              "loop": false
+            },
+            "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            }
+          },
+          "palette": [
+            [
+              99,
+              84,
+              119
+            ],
+            [
+              172,
+              185,
+              196
+            ],
+            [
+              82,
+              106,
+              134
+            ],
+            [
+              199,
+              215,
+              221
+            ],
+            [
+              153,
+              135,
+              172
+            ],
+            [
+              123,
+              125,
+              145
+            ],
+            [
+              51,
+              61,
+              80
+            ]
+          ],
+          "body_height": 182,
+          "native_facing_right": true
+        }
+      },
+      "portraits": {
+        "base": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/assembled/portrait_base-attempt1.png",
+        "victory": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/assembled/portrait_victory-attempt1.png",
+        "wounded": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/assembled/portrait_wounded-attempt1.png"
+      },
+      "bible": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_full_moon_sniper/bible/attempt2.png",
+      "reference_concept": "assets/source/imagegen/v140_promotion/concept3/moon_tracker_full_moon_sniper/attempt1.png",
+      "simplifications": "one large upright crescent bow,one moon disc,one circlet,3 broad armor plates,quiver3 arrows",
+      "display_height": 134.39999999999998,
+      "hp_offset": [
+        0,
+        -6
+      ],
+      "name_offset": [
+        3,
+        -22
+      ],
+      "base_name_offset": [
+        -100,
+        -32
+      ]
+    },
+    "moon_tracker_constellation_guide": {
+      "id": "moon_tracker_constellation_guide",
+      "monster_id": "moon_tracker",
+      "display_name": "별무리 인도자 루미",
+      "enabled": false,
+      "runtime_connection": false,
+      "scale_draft": 1.23,
+      "size_class": "SMALL",
+      "directions": {
+        "SE": {
+          "sheet": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/assembled/moon_tracker_constellation_guide-SE-sheet.png",
+          "grid": {
+            "columns": 6,
+            "rows": 6,
+            "cell_size": [
+              256,
+              256
+            ]
+          },
+          "pivot": [
+            128,
+            232
+          ],
+          "animations": {
+            "idle": {
+              "frames": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "fps": 5,
+              "loop": true
+            },
+            "move": {
+              "frames": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "fps": 10,
+              "loop": true
+            },
+            "attack": {
+              "frames": [
+                12,
+                13,
+                14,
+                15,
+                16,
+                17
+              ],
+              "fps": 12.5,
+              "loop": false,
+              "strike_frame": 2,
+              "frame_seconds": [
+                0.08,
+                0.08,
+                0.06,
+                0.06,
+                0.06,
+                0.08
+              ],
+              "phases": {
+                "anticipation": [
+                  0,
+                  1
+                ],
+                "contact": [
+                  2
+                ],
+                "recovery": [
+                  3,
+                  4,
+                  5
+                ]
+              }
+            },
+            "skill": {
+              "frames": [
+                18,
+                19,
+                20,
+                21,
+                22,
+                23
+              ],
+              "fps": 12,
+              "loop": false
+            },
+            "hit": {
+              "frames": [
+                24,
+                25
+              ],
+              "fps": 11.11111111111111,
+              "loop": false
+            },
+            "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            }
+          },
+          "palette": [
+            [
+              107,
+              85,
+              125
+            ],
+            [
+              75,
+              143,
+              144
+            ],
+            [
+              169,
+              156,
+              193
+            ],
+            [
+              196,
+              182,
+              127
+            ],
+            [
+              210,
+              199,
+              188
+            ],
+            [
+              93,
+              110,
+              134
+            ],
+            [
+              51,
+              60,
+              80
+            ]
+          ],
+          "body_height": 182,
+          "native_facing_right": true
+        },
+        "NE": {
+          "sheet": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/assembled/moon_tracker_constellation_guide-NE-sheet.png",
+          "grid": {
+            "columns": 6,
+            "rows": 6,
+            "cell_size": [
+              256,
+              256
+            ]
+          },
+          "pivot": [
+            128,
+            232
+          ],
+          "animations": {
+            "idle": {
+              "frames": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "fps": 5,
+              "loop": true
+            },
+            "move": {
+              "frames": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "fps": 10,
+              "loop": true
+            },
+            "attack": {
+              "frames": [
+                12,
+                13,
+                14,
+                15,
+                16,
+                17
+              ],
+              "fps": 12.5,
+              "loop": false,
+              "strike_frame": 2,
+              "frame_seconds": [
+                0.08,
+                0.08,
+                0.06,
+                0.06,
+                0.06,
+                0.08
+              ],
+              "phases": {
+                "anticipation": [
+                  0,
+                  1
+                ],
+                "contact": [
+                  2
+                ],
+                "recovery": [
+                  3,
+                  4,
+                  5
+                ]
+              }
+            },
+            "skill": {
+              "frames": [
+                18,
+                19,
+                20,
+                21,
+                22,
+                23
+              ],
+              "fps": 12,
+              "loop": false
+            },
+            "hit": {
+              "frames": [
+                24,
+                25
+              ],
+              "fps": 11.11111111111111,
+              "loop": false
+            },
+            "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            }
+          },
+          "palette": [
+            [
+              107,
+              85,
+              125
+            ],
+            [
+              75,
+              143,
+              144
+            ],
+            [
+              169,
+              156,
+              193
+            ],
+            [
+              196,
+              182,
+              127
+            ],
+            [
+              210,
+              199,
+              188
+            ],
+            [
+              93,
+              110,
+              134
+            ],
+            [
+              51,
+              60,
+              80
+            ]
+          ],
+          "body_height": 182,
+          "native_facing_right": true
+        }
+      },
+      "portraits": {
+        "base": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/assembled/portrait_base-attempt1.png",
+        "victory": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/assembled/portrait_victory-attempt1.png",
+        "wounded": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/assembled/portrait_wounded-attempt1.png"
+      },
+      "bible": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/bible/attempt1.png",
+      "reference_concept": "assets/source/imagegen/v140_promotion/concept3/moon_tracker_constellation_guide/attempt1.png",
+      "simplifications": "one star crown,one broad constellation cloak,one star lantern staff,3 close star spirits,one simple robe",
+      "display_height": 134.39999999999998,
+      "hp_offset": [
+        0,
+        -6
+      ],
+      "name_offset": [
+        3,
+        -22
+      ],
+      "base_name_offset": [
+        -100,
+        -32
+      ]
+    },
+    "mimic_porter_golden_vault": {
+      "id": "mimic_porter_golden_vault",
+      "monster_id": "mimic_porter",
+      "display_name": "황금 금고 미미",
+      "enabled": false,
+      "runtime_connection": false,
+      "scale_draft": 1.23,
+      "size_class": "SMALL",
+      "directions": {
+        "SE": {
+          "sheet": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/assembled/mimic_porter_golden_vault-SE-sheet.png",
+          "grid": {
+            "columns": 6,
+            "rows": 6,
+            "cell_size": [
+              256,
+              256
+            ]
+          },
+          "pivot": [
+            128,
+            232
+          ],
+          "animations": {
+            "idle": {
+              "frames": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "fps": 5,
+              "loop": true
+            },
+            "move": {
+              "frames": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "fps": 10,
+              "loop": true
+            },
+            "attack": {
+              "frames": [
+                12,
+                13,
+                14,
+                15,
+                16,
+                17
+              ],
+              "fps": 12.5,
+              "loop": false,
+              "strike_frame": 2,
+              "frame_seconds": [
+                0.08,
+                0.08,
+                0.06,
+                0.06,
+                0.06,
+                0.08
+              ],
+              "phases": {
+                "anticipation": [
+                  0,
+                  1
+                ],
+                "contact": [
+                  2
+                ],
+                "recovery": [
+                  3,
+                  4,
+                  5
+                ]
+              }
+            },
+            "skill": {
+              "frames": [
+                18,
+                19,
+                20,
+                21,
+                22,
+                23
+              ],
+              "fps": 12,
+              "loop": false
+            },
+            "hit": {
+              "frames": [
+                24,
+                25
+              ],
+              "fps": 11.11111111111111,
+              "loop": false
+            },
+            "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            }
+          },
+          "palette": [
+            [
+              175,
+              148,
+              93
+            ],
+            [
+              79,
+              150,
+              145
+            ],
+            [
+              119,
+              102,
+              77
+            ],
+            [
+              200,
+              184,
+              123
+            ],
+            [
+              209,
+              200,
+              173
+            ],
+            [
+              115,
+              126,
+              128
+            ],
+            [
+              52,
+              63,
+              69
+            ]
+          ],
+          "body_height": 182,
+          "native_facing_right": true
+        },
+        "NE": {
+          "sheet": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/assembled/mimic_porter_golden_vault-NE-sheet.png",
+          "grid": {
+            "columns": 6,
+            "rows": 6,
+            "cell_size": [
+              256,
+              256
+            ]
+          },
+          "pivot": [
+            128,
+            232
+          ],
+          "animations": {
+            "idle": {
+              "frames": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "fps": 5,
+              "loop": true
+            },
+            "move": {
+              "frames": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "fps": 10,
+              "loop": true
+            },
+            "attack": {
+              "frames": [
+                12,
+                13,
+                14,
+                15,
+                16,
+                17
+              ],
+              "fps": 12.5,
+              "loop": false,
+              "strike_frame": 2,
+              "frame_seconds": [
+                0.08,
+                0.08,
+                0.06,
+                0.06,
+                0.06,
+                0.08
+              ],
+              "phases": {
+                "anticipation": [
+                  0,
+                  1
+                ],
+                "contact": [
+                  2
+                ],
+                "recovery": [
+                  3,
+                  4,
+                  5
+                ]
+              }
+            },
+            "skill": {
+              "frames": [
+                18,
+                19,
+                20,
+                21,
+                22,
+                23
+              ],
+              "fps": 12,
+              "loop": false
+            },
+            "hit": {
+              "frames": [
+                24,
+                25
+              ],
+              "fps": 11.11111111111111,
+              "loop": false
+            },
+            "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            }
+          },
+          "palette": [
+            [
+              175,
+              148,
+              93
+            ],
+            [
+              79,
+              150,
+              145
+            ],
+            [
+              119,
+              102,
+              77
+            ],
+            [
+              200,
+              184,
+              123
+            ],
+            [
+              209,
+              200,
+              173
+            ],
+            [
+              115,
+              126,
+              128
+            ],
+            [
+              52,
+              63,
+              69
+            ]
+          ],
+          "body_height": 182,
+          "native_facing_right": true
+        }
+      },
+      "portraits": {
+        "base": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/assembled/portrait_base-attempt1.png",
+        "victory": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/assembled/portrait_victory-attempt1.png",
+        "wounded": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/assembled/portrait_wounded-attempt1.png"
+      },
+      "bible": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/bible/attempt1.png",
+      "reference_concept": "assets/source/imagegen/v140_promotion/concept3/mimic_porter_golden_vault/attempt1.png",
+      "simplifications": "one broad safe chest,one coin pile,2 dial eyes,one large key-lantern staff,3 teal gems,2 stout claw feet",
+      "display_height": 134.39999999999998,
+      "hp_offset": [
+        0,
+        -6
+      ],
+      "name_offset": [
+        3,
+        -22
+      ],
+      "base_name_offset": [
+        -100,
+        -32
+      ]
+    },
+    "mimic_porter_surprise_box": {
+      "id": "mimic_porter_surprise_box",
+      "monster_id": "mimic_porter",
+      "display_name": "깜짝 상자 미미",
+      "enabled": false,
+      "runtime_connection": false,
+      "scale_draft": 1.23,
+      "size_class": "SMALL",
+      "directions": {
+        "SE": {
+          "sheet": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/assembled/mimic_porter_surprise_box-SE-sheet.png",
+          "grid": {
+            "columns": 6,
+            "rows": 6,
+            "cell_size": [
+              256,
+              256
+            ]
+          },
+          "pivot": [
+            128,
+            232
+          ],
+          "animations": {
+            "idle": {
+              "frames": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "fps": 5,
+              "loop": true
+            },
+            "move": {
+              "frames": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "fps": 10,
+              "loop": true
+            },
+            "attack": {
+              "frames": [
+                12,
+                13,
+                14,
+                15,
+                16,
+                17
+              ],
+              "fps": 12.5,
+              "loop": false,
+              "strike_frame": 2,
+              "frame_seconds": [
+                0.08,
+                0.08,
+                0.06,
+                0.06,
+                0.06,
+                0.08
+              ],
+              "phases": {
+                "anticipation": [
+                  0,
+                  1
+                ],
+                "contact": [
+                  2
+                ],
+                "recovery": [
+                  3,
+                  4,
+                  5
+                ]
+              }
+            },
+            "skill": {
+              "frames": [
+                18,
+                19,
+                20,
+                21,
+                22,
+                23
+              ],
+              "fps": 12,
+              "loop": false
+            },
+            "hit": {
+              "frames": [
+                24,
+                25
+              ],
+              "fps": 11.11111111111111,
+              "loop": false
+            },
+            "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            }
+          },
+          "palette": [
+            [
+              172,
+              149,
+              111
+            ],
+            [
+              121,
+              96,
+              143
+            ],
+            [
+              177,
+              156,
+              192
+            ],
+            [
+              196,
+              156,
+              175
+            ],
+            [
+              210,
+              198,
+              172
+            ],
+            [
+              115,
+              125,
+              140
+            ],
+            [
+              60,
+              64,
+              80
+            ]
+          ],
+          "body_height": 182,
+          "native_facing_right": true
+        },
+        "NE": {
+          "sheet": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/assembled/mimic_porter_surprise_box-NE-sheet.png",
+          "grid": {
+            "columns": 6,
+            "rows": 6,
+            "cell_size": [
+              256,
+              256
+            ]
+          },
+          "pivot": [
+            128,
+            232
+          ],
+          "animations": {
+            "idle": {
+              "frames": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "fps": 5,
+              "loop": true
+            },
+            "move": {
+              "frames": [
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "fps": 10,
+              "loop": true
+            },
+            "attack": {
+              "frames": [
+                12,
+                13,
+                14,
+                15,
+                16,
+                17
+              ],
+              "fps": 12.5,
+              "loop": false,
+              "strike_frame": 2,
+              "frame_seconds": [
+                0.08,
+                0.08,
+                0.06,
+                0.06,
+                0.06,
+                0.08
+              ],
+              "phases": {
+                "anticipation": [
+                  0,
+                  1
+                ],
+                "contact": [
+                  2
+                ],
+                "recovery": [
+                  3,
+                  4,
+                  5
+                ]
+              }
+            },
+            "skill": {
+              "frames": [
+                18,
+                19,
+                20,
+                21,
+                22,
+                23
+              ],
+              "fps": 12,
+              "loop": false
+            },
+            "hit": {
+              "frames": [
+                24,
+                25
+              ],
+              "fps": 11.11111111111111,
+              "loop": false
+            },
+            "death": {
+              "frames": [
+                30,
+                31,
+                32,
+                33
+              ],
+              "fps": 7,
+              "loop": false
+            }
+          },
+          "palette": [
+            [
+              172,
+              149,
+              111
+            ],
+            [
+              121,
+              96,
+              143
+            ],
+            [
+              177,
+              156,
+              192
+            ],
+            [
+              196,
+              156,
+              175
+            ],
+            [
+              210,
+              198,
+              172
+            ],
+            [
+              115,
+              125,
+              140
+            ],
+            [
+              60,
+              64,
+              80
+            ]
+          ],
+          "body_height": 182,
+          "native_facing_right": true
+        }
+      },
+      "portraits": {
+        "base": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/assembled/portrait_base-attempt1.png",
+        "victory": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/assembled/portrait_victory-attempt1.png",
+        "wounded": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/assembled/portrait_wounded-attempt1.png"
+      },
+      "bible": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/bible/attempt1.png",
+      "reference_concept": "assets/source/imagegen/v140_promotion/concept3/mimic_porter_surprise_box/attempt2.png",
+      "simplifications": "one star-shaped lid,one thick spring neck,one huge ribbon,one large star wand,2 curved feet,2 close confetti stars",
+      "display_height": 134.39999999999998,
+      "hp_offset": [
+        0,
+        -6
+      ],
+      "name_offset": [
+        3,
+        -22
+      ],
+      "base_name_offset": [
+        -100,
+        -32
+      ]
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "asset": "kobold_scout_expedition_captain",
+  "kind": "portrait_base",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/portrait_base/attempt1.png",
+  "sha256": "e5e2ee590fe9bed0f0f62426905eaec9452226636975819459d18a81eaafdc7e",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-1732384b-e795-4b28-9c75-5503a8fc5f71.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.31657801891999826,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/assembled/portrait_base-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 46517,
+    "after_resize": 3323
+  },
+  "pass_all": true
+}

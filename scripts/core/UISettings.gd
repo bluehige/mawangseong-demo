@@ -38,6 +38,7 @@ var text_scale := DEFAULT_TEXT_SCALE
 var layout_mode := DEFAULT_LAYOUT_MODE
 var window_mode := DEFAULT_WINDOW_MODE
 const DEFAULT_REMEMBER_COMBAT_SPEED := true
+const DEFAULT_CASTLE_CHATTER_ENABLED := true
 const COMBAT_CUTIN_MODES := ["off", "simple", "full"]
 const DEFAULT_COMBAT_CUTIN_MODE := "simple"
 var combat_cutin_mode := DEFAULT_COMBAT_CUTIN_MODE
@@ -52,6 +53,7 @@ var combat_effect_intensity := DEFAULT_COMBAT_EFFECT_INTENSITY
 var color_harmony_enabled := true
 var spectator_auto_camera := true
 var hide_noncombat_hp_bars := false
+var castle_chatter_enabled := DEFAULT_CASTLE_CHATTER_ENABLED
 var remember_combat_speed := DEFAULT_REMEMBER_COMBAT_SPEED
 var preferred_combat_speed := 1.0
 var _windowed_size := Vector2i(1280, 720)
@@ -61,7 +63,7 @@ var _foreground_max_fps := 0
 
 func _ready() -> void:
 	_load_settings()
-	ThemeDB.fallback_font_size = scaled_font_size(26)
+	ThemeDB.fallback_font_size = scaled_font_size(18)
 	_apply_window_mode()
 	_last_effective_layout_mode = effective_layout_mode()
 	if not get_tree().root.size_changed.is_connected(_on_root_size_changed):
@@ -85,7 +87,7 @@ func set_text_scale(value: float, persist: bool = true) -> void:
 	if is_equal_approx(text_scale, next_value):
 		return
 	text_scale = next_value
-	ThemeDB.fallback_font_size = scaled_font_size(26)
+	ThemeDB.fallback_font_size = scaled_font_size(18)
 	if persist:
 		_save_settings()
 	text_scale_changed.emit(text_scale)
@@ -165,8 +167,9 @@ func reset_defaults(persist: bool = true) -> void:
 	combat_effect_intensity = DEFAULT_COMBAT_EFFECT_INTENSITY
 	spectator_auto_camera = true
 	hide_noncombat_hp_bars = false
+	castle_chatter_enabled = DEFAULT_CASTLE_CHATTER_ENABLED
 	text_scale = DEFAULT_TEXT_SCALE
-	ThemeDB.fallback_font_size = scaled_font_size(26)
+	ThemeDB.fallback_font_size = scaled_font_size(18)
 	layout_mode = DEFAULT_LAYOUT_MODE
 	window_mode = DEFAULT_WINDOW_MODE
 	remember_combat_speed = DEFAULT_REMEMBER_COMBAT_SPEED
@@ -194,6 +197,7 @@ func snapshot() -> Dictionary:
 		"color_harmony_enabled": color_harmony_enabled,
 		"spectator_auto_camera": spectator_auto_camera,
 		"hide_noncombat_hp_bars": hide_noncombat_hp_bars,
+		"castle_chatter_enabled": castle_chatter_enabled,
 		"tutorial_guidance_level": tutorial_guidance_level
 	}
 
@@ -202,7 +206,7 @@ func apply_snapshot(value: Dictionary, persist: bool = false) -> void:
 	var previous_layout_mode := layout_mode
 	var previous_tutorial_guidance_level := tutorial_guidance_level
 	text_scale = normalize_text_scale(float(value.get("text_scale", DEFAULT_TEXT_SCALE)))
-	ThemeDB.fallback_font_size = scaled_font_size(26)
+	ThemeDB.fallback_font_size = scaled_font_size(18)
 	var requested_layout := str(value.get("layout_mode", DEFAULT_LAYOUT_MODE))
 	layout_mode = requested_layout if requested_layout in LAYOUT_MODES else DEFAULT_LAYOUT_MODE
 	set_window_mode(str(value.get("window_mode", DEFAULT_WINDOW_MODE)), false)
@@ -216,6 +220,7 @@ func apply_snapshot(value: Dictionary, persist: bool = false) -> void:
 	set_color_harmony_enabled(bool(value.get("color_harmony_enabled",true)),false)
 	set_spectator_auto_camera(bool(value.get("spectator_auto_camera",true)),false)
 	set_hide_noncombat_hp_bars(bool(value.get("hide_noncombat_hp_bars",false)),false)
+	set_castle_chatter_enabled(bool(value.get("castle_chatter_enabled",DEFAULT_CASTLE_CHATTER_ENABLED)),false)
 	tutorial_guidance_level = normalize_tutorial_guidance_level(str(value.get(
 		"tutorial_guidance_level",
 		DEFAULT_TUTORIAL_GUIDANCE_LEVEL
@@ -235,6 +240,10 @@ func set_combat_cutin_mode(value: String, persist: bool = true) -> void:
 
 func set_hide_noncombat_hp_bars(value: bool, persist: bool = true) -> void:
 	hide_noncombat_hp_bars = value
+	if persist: _save_settings()
+
+func set_castle_chatter_enabled(value: bool, persist: bool = true) -> void:
+	castle_chatter_enabled = value
 	if persist: _save_settings()
 
 func set_spectator_auto_camera(value: bool, persist: bool = true) -> void:
@@ -293,8 +302,9 @@ func is_compact_layout(viewport_width: int = -1) -> bool:
 	return effective_layout_mode(viewport_width) == LAYOUT_COMPACT
 
 func scaled_font_size(value: int) -> int:
-	var platform_scale := MOBILE_TEXT_SCALE if is_touch_ui() else 1.0
-	var minimum := 22 if value <= 18 else 26
+	var touch := is_touch_ui()
+	var platform_scale := MOBILE_TEXT_SCALE if touch else 1.0
+	var minimum := (18 if value <= 18 else 20) if touch else (14 if value <= 16 else 16)
 	return maxi(1, int(ceil(float(maxi(value, minimum)) * text_scale * platform_scale)))
 
 func is_touch_ui() -> bool:
@@ -315,7 +325,7 @@ func _load_settings() -> void:
 	if config.load(SETTINGS_PATH) != OK:
 		return
 	text_scale = normalize_text_scale(float(config.get_value(SETTINGS_SECTION, "text_scale", DEFAULT_TEXT_SCALE)))
-	ThemeDB.fallback_font_size = scaled_font_size(26)
+	ThemeDB.fallback_font_size = scaled_font_size(18)
 	var requested_layout := str(config.get_value(SETTINGS_SECTION, "layout_mode", DEFAULT_LAYOUT_MODE))
 	layout_mode = requested_layout if requested_layout in LAYOUT_MODES else DEFAULT_LAYOUT_MODE
 	var requested_window := str(config.get_value(SETTINGS_SECTION, "window_mode", DEFAULT_WINDOW_MODE))
@@ -332,6 +342,7 @@ func _load_settings() -> void:
 	set_color_harmony_enabled(bool(config.get_value(SETTINGS_SECTION,"color_harmony_enabled",true)),false)
 	set_spectator_auto_camera(bool(config.get_value(SETTINGS_SECTION,"spectator_auto_camera",true)),false)
 	set_hide_noncombat_hp_bars(bool(config.get_value(SETTINGS_SECTION,"hide_noncombat_hp_bars",false)),false)
+	set_castle_chatter_enabled(bool(config.get_value(SETTINGS_SECTION,"castle_chatter_enabled",DEFAULT_CASTLE_CHATTER_ENABLED)),false)
 	tutorial_guidance_level = normalize_tutorial_guidance_level(str(config.get_value(
 		SETTINGS_SECTION,
 		"tutorial_guidance_level",
@@ -354,6 +365,7 @@ func _save_settings() -> bool:
 	config.set_value(SETTINGS_SECTION, "color_harmony_enabled", color_harmony_enabled)
 	config.set_value(SETTINGS_SECTION,"spectator_auto_camera",spectator_auto_camera)
 	config.set_value(SETTINGS_SECTION,"hide_noncombat_hp_bars",hide_noncombat_hp_bars)
+	config.set_value(SETTINGS_SECTION,"castle_chatter_enabled",castle_chatter_enabled)
 	config.set_value(SETTINGS_SECTION, "tutorial_guidance_level", tutorial_guidance_level)
 	var error := config.save(SETTINGS_PATH)
 	if error != OK:

@@ -114,6 +114,18 @@ class SourceTest(unittest.TestCase):
         result = subprocess.run(command+['--write'], cwd=self.root, capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0)
 
+    def test_source_only_never_claims_runtime_or_policy_pass(self):
+        args = list(self.args); args[2] = []; args[4] = '1.4.0'
+        destination, content, paths = source.render(*args, root=self.root, source_only=True)
+        self.assertIn('- Runtime image path: N/A', content)
+        self.assertIn('- Runtime connection: false', content)
+        self.assertNotIn(self.runtime, content)
+        self.assertNotIn(self.runtime, paths)
+        args[2] = [self.runtime]
+        with self.assertRaises(ValueError): source.render(*args, root=self.root, source_only=True)
+        args[2] = []
+        with self.assertRaises(ValueError): source.render(*args, root=self.root)
+
 
 if __name__ == '__main__':
     unittest.main()

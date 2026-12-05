@@ -31,13 +31,35 @@ func setup(day: int, waves: Dictionary, defense_modifiers: Dictionary = {}, diff
 					modified_entry["hp_scale"] = float(modified_entry.get("hp_scale", 1.0)) * multiplier
 					modified_entry["atk_scale"] = float(modified_entry.get("atk_scale", 1.0)) * multiplier
 				modified_entry["spawn_delay"] = float(modified_entry.get("spawn_delay", 0.0)) + maxf(0.0, float(first_modifier.get("first_wave_spawn_delay_bonus", 0.0)))
-		modified_entry = entry_for_difficulty(modified_entry, difficulty_scales)
+		var entry_scales := difficulty_scales.duplicate(true)
+		if difficulty_scales.get("count_mode", "legacy_entry") == "wave_total":
+			entry_scales["count"] = 1.0
+		modified_entry = entry_for_difficulty(modified_entry, entry_scales)
 		for i in range(int(modified_entry.get("count", 1))):
 			var scheduled_entry: Dictionary = entry.duplicate(true)
 			scheduled_entry.merge(modified_entry, true)
 			scheduled_entry["enemy_id"] = modified_entry.get("enemy_id", "explorer")
 			scheduled_entry["time"] = float(modified_entry.get("spawn_delay", 0.0)) + float(i) * float(modified_entry.get("spawn_interval", 1.2))
 			schedule.append(scheduled_entry)
+	if difficulty_scales.get("count_mode", "legacy_entry") == "wave_total":
+		_reduce_total_count(float(difficulty_scales.get("count", 1.0)), difficulty_scales.get("protected_enemy_ids", []))
+	var elite: Dictionary=difficulty_scales.get("extra_elite",{})
+	var first_day:=int(elite.get("from_day",6))
+	if elite.get("enabled",false) and day>=first_day and (day-first_day)%maxi(1,int(elite.get("day_interval",3)))==0:
+		for entry in schedule.duplicate(true):
+			var id:=str(entry.get("enemy_id",""))
+			if id in difficulty_scales.get("protected_enemy_ids",[]) or bool(DataRegistry.enemies.get(id,{}).get("boss",false)) or id in ["thief","engineer"]: continue
+			for i in range(maxi(0,int(elite.get("count",1)))):
+				var extra:=entry_for_difficulty(entry,{"hp":float(elite.get("hp_multiplier",1.25)),"attack":float(elite.get("attack_multiplier",1.15))})
+				extra["difficulty_elite"]=true
+				extra["time"]=float(entry.time)+float(elite.get("spawn_delay",2))+i
+				schedule.append(extra)
+			break
+	# Optional difficulty pacing compresses authored delays as well as intervals.
+	# Keep combat time, stats and the legacy neutral schedule unchanged.
+	var timeline := maxf(.01,float(difficulty_scales.get("timeline",1.0)))
+	if timeline!=1.0:
+		for packet in schedule: packet.time=float(packet.time)*timeline
 	total_to_spawn = schedule.size()
 	schedule.sort_custom(func(a, b): return float(a["time"]) < float(b["time"]))
 
@@ -133,3 +155,21 @@ func tick(delta: float) -> Array:
 func is_done() -> bool:
 	return next_index >= schedule.size()
 
+
+func _reduce_total_count(multiplier: float, protected_ids: Array = []) -> void:
+	if multiplier >= 1.0 or schedule.is_empty():
+		return
+	var protected: Array = []
+	var candidates: Array = []
+	for entry in schedule:
+		var id := str(entry.get("enemy_id", ""))
+		if id in protected_ids or bool(DataRegistry.enemies.get(id, {}).get("boss", false)):
+			protected.append(entry)
+		else:
+			candidates.append(entry)
+	var target := maxi(protected.size(), maxi(1, roundi(schedule.size() * maxf(0.0, multiplier))))
+	var keep := mini(candidates.size(), target - protected.size())
+	# Spread removals over the entire day, including single-enemy wave rows.
+	schedule = protected
+	for i in range(keep):
+		schedule.append(candidates[int(floor(float(i) * candidates.size() / keep))])

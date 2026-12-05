@@ -1,0 +1,107 @@
+{
+  "order": [
+    "dark_shockwave",
+    "demon_rally",
+    "binding_veil",
+    "throne_aegis"
+  ],
+  "powers": {
+    "dark_shockwave": {
+      "id": "dark_shockwave",
+      "unlock_stage": 1,
+      "mana": 35,
+      "cooldown": 14.0,
+      "mode": "point",
+      "radius": 170.0,
+      "damage": 55,
+      "stage_scale": [
+        1.0,
+        1.45,
+        1.9,
+        2.4
+      ],
+      "max_hp_ratio": 0.05,
+      "boss_max_hp_ratio": 0.025,
+      "knockback_cells": 2.0,
+      "stun": 0.7,
+      "counters_telegraph": true,
+      "icon": "res://assets/maps/v130r_step4/power_dark_shockwave.png",
+      "name": {
+        "ko": "어둠 충격파",
+        "en": "Shockwave",
+        "zh_CN": "暗影冲击"
+      },
+      "desc": {
+        "ko": "범위 피해(성 단계·적 체력 비례)·밀치기·특수 행동 저지",
+        "en": "Scaling AoE damage, knockback & counter",
+        "zh_CN": "成长范围伤害·击退·打断施法"
+      }
+    },
+    "demon_rally": {
+      "id": "demon_rally",
+      "unlock_stage": 1,
+      "mana": 30,
+      "cooldown": 16.0,
+      "mode": "instant",
+      "duration": 7.0,
+      "attack_speed_bonus": 0.30,
+      "attack_bonus": 0.15,
+      "heal_ratio": 0.12,
+      "icon": "res://assets/maps/v130r_step4/power_demon_rally.png",
+      "name": {
+        "ko": "마왕 격려",
+        "en": "Rally",
+        "zh_CN": "魔王鼓舞"
+      },
+      "desc": {
+        "ko": "아군 공속 +30%·공격 +15%·체력 12% 회복",
+        "en": "Allies +30% ASPD, +15% ATK & 12% heal",
+        "zh_CN": "友军攻速+30%·攻击+15%·恢复12%生命"
+      }
+    },
+    "binding_veil": {
+      "id": "binding_veil",
+      "unlock_stage": 2,
+      "mana": 40,
+      "cooldown": 18.0,
+      "mode": "point",
+      "radius": 185.0,
+      "duration": 6.5,
+      "slow_ratio": 0.40,
+      "damage_taken_bonus": 0.25,
+      "icon": "res://assets/maps/v130r_step4/power_binding_veil.png",
+      "name": {
+        "ko": "속박 장막",
+        "en": "Bind Veil",
+        "zh_CN": "束缚帷幕"
+      },
+      "desc": {
+        "ko": "지정 범위 적 둔화 40%·받는 피해 +25%",
+        "en": "Zone slows 40% & +25% damage taken",
+        "zh_CN": "指定区域减速40%·易伤+25%"
+      }
+    },
+    "throne_aegis": {
+      "id": "throne_aegis",
+      "unlock_stage": 3,
+      "mana": 50,
+      "cooldown": 20.0,
+      "mode": "instant",
+      "duration": 8.0,
+      "throne_damage_reduction": 0.50,
+      "ally_shield_ratio": 0.24,
+      "ally_radius": 290.0,
+      "icon": "res://assets/maps/v130r_step4/power_throne_aegis.png",
+      "name": {
+        "ko": "왕좌 수호",
+        "en": "Aegis",
+        "zh_CN": "王座守护"
+      },
+      "desc": {
+        "ko": "왕좌 피해 -50%·인근 아군 24% 보호막",
+        "en": "Throne dmg -50% & nearby 24% shield",
+        "zh_CN": "王座伤害-50%·附近友军24%护盾"
+      }
+    }
+  }
+}

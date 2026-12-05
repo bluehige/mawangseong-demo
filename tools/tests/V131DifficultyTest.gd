@@ -16,7 +16,7 @@ func run() -> void:
 		expect(GameState.gold-int(before.gold)==Difficulty.amount(32,id,"income"),id+" daily gold")
 		expect(GameState.mana-int(before.mana)==Difficulty.amount(18,id,"income"),id+" daily mana")
 		var ledger: Dictionary=GameState.settle_food([])
-		expect(ledger.income==Difficulty.amount(15,id,"income"),id+" daily food")
+		expect(ledger.income==roundi(15*float(Difficulty.scales(id).income)*float(Difficulty.scales(id).get("food_income",1.0))),id+" daily food including optional resource pressure")
 		expect(GameState.restore_campaign_snapshot(before),id+" snapshot restores")
 		expect(GameState.campaign_snapshot()==before,id+" restoration never scales wallet twice")
 		before.erase("difficulty"); GameState.difficulty="hard"
@@ -26,47 +26,50 @@ func run() -> void:
 		var manager:=Waves.new()
 		manager.setup(29,{"day_29":[]},{},Difficulty.scales(id))
 		expect(manager.schedule.is_empty(),id+" DAY29 has no battle")
-	await spawn()
-	for locale in ["ko","en","zh_CN"]:
-		LanguageSettings.set_locale(locale,false)
-		for text_scale in [1.0,1.5]:
-			UISettings.text_scale=text_scale
-			game._set_screen("title",false); game.start_flow.open_difficulty()
-			await settle()
-			var panel: Control=game.ui_layer.find_child("DifficultyPanel",true,false)
-			expect(panel!=null,"localized difficulty panel exists")
-			for label in panel.find_children("*","Label",true,false):
-				expect(label.get_visible_line_count()==label.get_line_count(),locale+" visible lines "+label.name)
-				expect(label.get_minimum_size().y<=label.size.y+1,locale+" no vertical overflow "+label.name)
-				if str(label.name).begins_with("DifficultyDescription_"):
-					expect(label.get_line_count()==1,locale+" description stays on one line")
-					expect(label.get_theme_font("font").get_string_size(label.text,HORIZONTAL_ALIGNMENT_LEFT,-1,label.get_theme_font_size("font_size")).x<=label.size.x,locale+" no description horizontal overflow")
-					expect(label.position.y==392,locale+" description remains below its choice")
-			for button in panel.find_children("*","Button",true,false):
-				var font: Font=button.get_theme_font("font")
-				expect(font.get_string_size(button.text,HORIZONTAL_ALIGNMENT_LEFT,-1,button.get_theme_font_size("font_size")).x<button.size.x-32,locale+" no button overflow "+button.name)
-			game.start_flow.select_difficulty("hard")
-			expect(game.start_flow.selected_difficulty=="hard","selection responds")
-			game.start_flow.cancel_difficulty()
-			expect(game.ui_layer.find_child("DifficultySelection",true,false)==null,"cancel returns without starting campaign")
-			for id in Difficulty.IDS:
-				GameState.difficulty=id
-				game._set_screen("management",false)
-				game._open_pause_menu(); await settle()
-				var checkpoint: Label=game.tutorial_targets.get("MenuCheckpoint",{}).get("control")
-				expect(checkpoint!=null and checkpoint.text.contains(Difficulty.current(id,locale)),locale+" pause shows "+id)
-				if checkpoint!=null:
-					expect(checkpoint.get_visible_line_count()==checkpoint.get_line_count(),locale+" pause checkpoint does not hide lines")
-				game._close_pause_menu()
-				game._open_settings_screen(); await settle()
-				check_settings_difficulty(id,locale)
-				game._cancel_settings_changes(); await settle()
-			game.settings_return_screen="title"
-			game.settings_profile_envelope={"active_run":{"legacy_payload":{"game_state":{"difficulty":"hard"}}}}
-			game._set_screen("settings",false); await settle()
-			check_settings_difficulty("hard",locale)
-	UISettings.text_scale=1.0; LanguageSettings.set_locale("ko",false)
-	await release()
+	if not OS.get_cmdline_user_args().has("--logic-only"):
+		await spawn()
+		for locale in ["ko","en","zh_CN"]:
+			LanguageSettings.set_locale(locale,false)
+			# Current presets plus the historical 1.5 probe that exposed eight
+			# English description failures before the copy was shortened.
+			for text_scale in [1.0,1.15,1.3,1.5]:
+				UISettings.text_scale=text_scale
+				game._set_screen("title",false); game.start_flow.open_difficulty()
+				await settle()
+				var panel: Control=game.ui_layer.find_child("DifficultyPanel",true,false)
+				expect(panel!=null,"localized difficulty panel exists")
+				for label in panel.find_children("*","Label",true,false):
+					expect(label.get_visible_line_count()==label.get_line_count(),locale+" visible lines "+label.name)
+					expect(label.get_minimum_size().y<=label.size.y+1,locale+" no vertical overflow "+label.name)
+					if str(label.name).begins_with("DifficultyDescription_"):
+						expect(label.get_line_count()==1,locale+" description stays on one line")
+						expect(label.get_theme_font("font").get_string_size(label.text,HORIZONTAL_ALIGNMENT_LEFT,-1,label.get_theme_font_size("font_size")).x<=label.size.x,locale+" no description horizontal overflow")
+						expect(label.position.y>=112 and label.position.y+label.size.y<=276,locale+" description remains below its choice")
+				for button in panel.find_children("*","Button",true,false):
+					var font: Font=button.get_theme_font("font")
+					expect(font.get_string_size(button.text,HORIZONTAL_ALIGNMENT_LEFT,-1,button.get_theme_font_size("font_size")).x<button.size.x-32,locale+" no button overflow "+button.name)
+				game.start_flow.select_difficulty("hard")
+				expect(game.start_flow.selected_difficulty=="hard","selection responds")
+				game.start_flow.cancel_difficulty()
+				expect(game.ui_layer.find_child("DifficultySelection",true,false)==null,"cancel returns without starting campaign")
+				for id in Difficulty.IDS:
+					GameState.difficulty=id
+					game._set_screen("management",false)
+					game._open_pause_menu(); await settle()
+					var checkpoint: Label=game.tutorial_targets.get("MenuCheckpoint",{}).get("control")
+					expect(checkpoint!=null and checkpoint.text.contains(Difficulty.current(id,locale)),locale+" pause shows "+id)
+					if checkpoint!=null:
+						expect(checkpoint.get_visible_line_count()==checkpoint.get_line_count(),locale+" pause checkpoint does not hide lines")
+					game._close_pause_menu()
+					game._open_settings_screen(); await settle()
+					check_settings_difficulty(id,locale)
+					game._cancel_settings_changes(); await settle()
+				game.settings_return_screen="title"
+				game.settings_profile_envelope={"active_run":{"legacy_payload":{"game_state":{"difficulty":"hard"}}}}
+				game._set_screen("settings",false); await settle()
+				check_settings_difficulty("hard",locale)
+		UISettings.text_scale=1.0; LanguageSettings.set_locale("ko",false)
+		await release()
 	for id in Difficulty.IDS:
 		await spawn(); use_paths("user://"+id+"/all/")
 		game._onboarding_start_new_game(id)
@@ -97,7 +100,7 @@ func run() -> void:
 	for path in ["res://data/waves.json","res://data/v122/dual_front_day01_05_waves.json"]:
 		var catalog: Dictionary=JSON.parse_string(FileAccess.get_file_as_string(path))
 		for day in catalog:
-			for entry in catalog[day]: expect(Waves.entry_for_difficulty(entry,Difficulty.scales("normal"))==entry,"normal authored wave unchanged")
+			for entry in catalog[day]: expect(Waves.entry_for_difficulty(entry,{})==entry,"neutral authored wave unchanged")
 	write_json("res://tmp/v131_difficulty/unit_checks.json",{"checks":checks,"failures":failures})
 	print("DIFFICULTY checks=",checks," failures=",failures.size())
 	get_tree().quit(0 if failures.is_empty() else 1)

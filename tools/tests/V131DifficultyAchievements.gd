@@ -13,6 +13,9 @@ func run() -> void:
 						expect(int(scaled.get("count",1))>=1,id+" retains every authored enemy type for achievement conditions")
 					expect(scaled.get("enemy_id")==entry.get("enemy_id"),id+" preserves achievement enemy identity")
 		print("DIFFICULTY_ACHIEVEMENTS ",id," checks=",checks," failures=",failures.size())
-	var file := FileAccess.open("res://tmp/v131_difficulty/achievement_checks.json",FileAccess.WRITE)
+	var output:=OS.get_environment("MAWANG_QA_OUTPUT")
+	var folder: String="res://"+output+"/v131_difficulty/" if output!="" else "res://tmp/v131_difficulty/"
+	DirAccess.make_dir_recursive_absolute(folder)
+	var file := FileAccess.open(folder+"achievement_checks.json",FileAccess.WRITE)
 	file.store_string(JSON.stringify({"checks":checks,"failures":failures,"coverage":coverage},"\t")); file.close()
 	get_tree().quit(0 if failures.is_empty() else 1)

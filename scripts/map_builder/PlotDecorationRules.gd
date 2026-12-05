@@ -68,3 +68,78 @@ static func evaluation(source: Dictionary, stage_index: int) -> Dictionary:
 	var points := mini(score(source),int(data().score_cap))
 	var index := clampi(int((base+points)/int(data().points_per_grade)),0,grades.size()-1)
 	return {"grade":grades[index],"score":base+points,"base":base,"decoration":points,"intimidation":score(source)}
+
+static func cost(id: String) -> Dictionary:
+	var row := item(id)
+	if row.is_empty():
+		return {}
+	return {"gold": maxi(0, int(row.get("cost_gold", 0)))}
+
+static func refund(id: String, paid: Dictionary = {}) -> Dictionary:
+	var gold_paid := int(paid.get("gold", cost(id).get("gold", 0)))
+	var ratio := float(data().get("refund_ratio", 0.5))
+	return {"gold": maxi(0, int(floor(float(gold_paid) * ratio)))}
+
+static func per_kind_cap(id: String) -> int:
+	return maxi(1, int(item(id).get("max_count", 3)))
+
+static func total_cap() -> int:
+	return maxi(1, int(data().get("total_cap", 18)))
+
+static func can_add_decoration(entries: Array, id: String) -> Dictionary:
+	if item(id).is_empty():
+		return {"ok": false, "reason": "unknown_decoration"}
+	if entries.size() >= total_cap():
+		return {"ok": false, "reason": "total_cap_reached"}
+	var kind_count := 0
+	for row in entries:
+		if row is Dictionary and str(row.get("id", "")) == id:
+			kind_count += 1
+	if kind_count >= per_kind_cap(id):
+		return {"ok": false, "reason": "kind_cap_reached"}
+	return {"ok": true, "reason": ""}
+
+static func combat_bonuses(entries: Variant) -> Dictionary:
+	var caps: Dictionary = data().get("combat_caps", {})
+	var totals := {
+		"crit_bonus": 0.0,
+		"attack_bonus": 0.0,
+		"enemy_slow_bonus": 0.0,
+		"mana_bonus": 0,
+		"throne_reduction": 0.0,
+		"trap_damage_bonus": 0.0
+	}
+	if not entries is Array or entries.is_empty():
+		return totals
+	var per_kind_counts := {}
+	var accepted_total := 0
+	var max_total := total_cap()
+	for row in entries:
+		if accepted_total >= max_total:
+			break
+		if not row is Dictionary:
+			continue
+		var id := str(row.get("id", ""))
+		var spec := item(id)
+		if spec.is_empty():
+			continue
+		var used := int(per_kind_counts.get(id, 0))
+		if used >= per_kind_cap(id):
+			continue
+		per_kind_counts[id] = used + 1
+		accepted_total += 1
+		var eff: Dictionary = spec.get("effect", {})
+		var eff_type := str(eff.get("type", ""))
+		if eff_type == "" or not totals.has(eff_type):
+			continue
+		if eff_type == "mana_bonus":
+			totals[eff_type] = int(totals[eff_type]) + int(eff.get("value", 0))
+		else:
+			totals[eff_type] = float(totals[eff_type]) + float(eff.get("value", 0.0))
+	for k in totals.keys():
+		if caps.has(k):
+			if k == "mana_bonus":
+				totals[k] = mini(int(totals[k]), int(caps[k]))
+			else:
+				totals[k] = minf(float(totals[k]), float(caps[k]))
+	return totals

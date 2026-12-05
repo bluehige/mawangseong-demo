@@ -1,0 +1,27 @@
+{
+  "asset": "hollow_armor_throne_paladin",
+  "kind": "portrait_base",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/portrait_base/attempt1.png",
+  "sha256": "06befb624e1bd4b8547c0d913b2c4d8fab8a095c9da9d0dcff6538ec935beb25",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-cc5a40d4-369f-4241-bd5c-37ee8ab348a9.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.26304342849293744,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/assembled/portrait_base-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 28524,
+    "after_resize": 2532
+  },
+  "pass_all": true
+}

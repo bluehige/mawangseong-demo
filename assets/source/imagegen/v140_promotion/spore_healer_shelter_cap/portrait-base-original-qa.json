@@ -1,0 +1,20 @@
+{
+  "source": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/portrait-base-original.png",
+  "sha256": "330989476f5bf06905af0408193e661a256482c83c28c522f4979b8a100e84d2",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.4872554555883692,
+  "native_alpha": true,
+  "pass_all": true,
+  "failures": [],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 11484,
+    "after_resize": 1711
+  },
+  "assembled": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/assembled/portrait-base.png"
+}

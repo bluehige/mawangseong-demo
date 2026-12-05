@@ -1,0 +1,27 @@
+{
+  "asset": "kobold_scout_thousand_tracks",
+  "kind": "portrait_victory",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/portrait_victory/attempt1.png",
+  "sha256": "2c7dace6d4438d6839cf87337ac3436721be96a516e955bee624395019a351eb",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-73d33582-166c-4a12-ae97-5b2dc138c501.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.3210091344062636,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/assembled/portrait_victory-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 56255,
+    "after_resize": 3965
+  },
+  "pass_all": true
+}
