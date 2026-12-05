@@ -56,11 +56,18 @@ func layout_contract(viewport_size: Vector2) -> Dictionary:
 	return _layout_contract_for_mode(viewport_size,"tabs")
 
 func _layout_contract_for_mode(viewport_size: Vector2,_mode: String) -> Dictionary:
-	var margin:=54.0 if viewport_size.x>=BREAKPOINT_WIDTH else 28.0
-	var gap:=14.0
+	var margin:=54.0 if viewport_size.x>=BREAKPOINT_WIDTH else 24.0
+	var gap:=12.0
+	var banner_h:=82.0 if viewport_size.y<800.0 else 96.0
+	var tab_h:=72.0 if UISettings.is_touch_ui() else 60.0
+	var footer_h:=72.0 if UISettings.is_touch_ui() else 56.0
+	var tab_y:=16.0+banner_h+12.0
+	var content_y:=tab_y+tab_h+12.0
+	var footer_y:=viewport_size.y-footer_h-16.0
+	var content_h:=maxf(240.0,footer_y-content_y-12.0)
 	var width:=(viewport_size.x-margin*2-gap*3)/4
-	var rects: Dictionary={"content":Rect2(margin,220,viewport_size.x-margin*2,viewport_size.y-312)}
-	for index in range(4): rects["tab_%d"%index]=Rect2(margin+(width+gap)*index,132,width,62)
+	var rects: Dictionary={"content":Rect2(margin,content_y,viewport_size.x-margin*2,content_h)}
+	for index in range(4): rects["tab_%d"%index]=Rect2(margin+(width+gap)*index,tab_y,width,tab_h)
 	return rects
 
 func _queue_rebuild() -> void:
@@ -89,37 +96,59 @@ func _build() -> void:
 	backdrop.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	content_root.add_child(backdrop)
-	var banner := _glass_panel(content_root,Rect2(54,16,size.x-108,98),"RecordsTitleBanner")
-	_add_label(banner,_loc("기록실 · 연대기","Records · Chronicle","记录室 · 编年史"),Rect2(20,4,banner.size.x-40,76),48,UXTheme.GOLD,HORIZONTAL_ALIGNMENT_CENTER,UIFontScript.ROLE_EMPHASIS)
+	var margin := 54.0 if size.x >= BREAKPOINT_WIDTH else 24.0
+	var gap := 12.0
+	var banner_h := 82.0 if size.y < 800.0 else 96.0
+	var footer_h := 72.0 if UISettings.is_touch_ui() else 56.0
+	var footer_y := size.y - footer_h - 16.0
+	var banner := _glass_panel(content_root,Rect2(margin,16,size.x-margin*2,banner_h),"RecordsTitleBanner")
+	_add_label(banner,_loc("기록실 · 연대기","Records · Chronicle","记录室 · 编年史"),Rect2(20,4,banner.size.x-40,banner_h-8),34 if size.y<800.0 else 44,UXTheme.GOLD,HORIZONTAL_ALIGNMENT_CENTER,UIFontScript.ROLE_EMPHASIS)
 	var rects := layout_contract(size)
+	var tab_captions := [
+		_loc("전선·심장","Fronts · Hearts","前线·城之心"),
+		_loc("라이벌·합동 기억","Rivals · Duo Links","劲敌·合击记忆"),
+		_loc("회차·후일담","Runs · Epilogues","周目·后日谈"),
+		_loc("엔딩","Endings","结局")
+	]
 	for index in 4:
-		var caption := LanguageSettings.ui_text(TAB_NAMES[index])
-		if index == 3: caption = _loc("엔딩","Endings","结局")
+		var caption: String = tab_captions[index]
 		var button := _add_button(content_root,caption,rects["tab_%d"%index],_open_record_tab.bind(index))
 		button.name = "ChronicleTab%d"%index
 		if index == active_tab:
 			button.theme_type_variation = "KitPrimary"
 			button.set_meta("kit_selected",true); button.surface.sync(button)
 	_build_page_panel(rects.content,mini(active_tab,2))
-	# The old accessibility page is now only a shortcut into the single settings editor.
-	_build_accessibility_controls(content_root,size.x)
+	# Responsive bottom toolbar: guarantee zero horizontal overlap at 1280px+ and touch height >= 72px.
+	var avail_w := size.x - margin * 2.0 - gap * 4.0
+	var w0 := floorf(avail_w * 0.22)
+	var w1 := floorf(avail_w * 0.22)
+	var w2 := floorf(avail_w * 0.18)
+	var w3 := floorf(avail_w * 0.18)
+	var x0 := margin
+	var x1 := x0 + w0 + gap
+	var x2 := x1 + w1 + gap
+	var x3 := x2 + w2 + gap
+	var x4 := x3 + w3 + gap
+	var w4 := maxf(140.0, size.x - margin - x4)
+	_build_accessibility_controls(content_root,Rect2(x0,footer_y,w0,footer_h))
 	var choice := OptionButton.new()
 	choice.name = "RecordCompanionOption"
-	choice.position = Vector2(330,size.y-72); choice.size = Vector2(260,56)
+	choice.position = Vector2(x1,footer_y); choice.size = Vector2(w1,footer_h)
 	choice.tooltip_text = _loc("동료 기록 선택","Choose companion records","选择伙伴记录")
 	content_root.add_child(choice)
-	choice.add_theme_font_size_override("font_size",UISettings.scaled_font_size(24))
+	choice.add_theme_font_size_override("font_size",UISettings.scaled_font_size(20 if size.y<800.0 else 22))
 	for id in companions:
 		choice.add_item(LanguageSettings.ui_text(str(DataRegistry.monster(id).get("display_name",id))))
 		choice.set_item_metadata(choice.item_count-1,id)
 		if id == selected_companion: choice.select(choice.item_count-1)
 	choice.item_selected.connect(func(index: int): selected_companion = str(choice.get_item_metadata(index)))
 	if selected_companion == "" and not companions.is_empty(): selected_companion = str(companions[0])
-	var memory := _add_button(content_root,_loc("동료 기억","Memories","伙伴记忆"),Rect2(614,size.y-72,230,56),func(): companion_requested.emit(selected_companion,false))
+	var memory := _add_button(content_root,_loc("동료 기억","Memories","伙伴记忆"),Rect2(x2,footer_y,w2,footer_h),func(): companion_requested.emit(selected_companion,false))
 	memory.name = "RecordsMemoryButton"; memory.disabled = companions.is_empty()
-	var codex := _add_button(content_root,_loc("동료 도감","Companions","伙伴图鉴"),Rect2(866,size.y-72,250,56),func(): companion_requested.emit(selected_companion,true))
+	var codex := _add_button(content_root,_loc("동료 도감","Companions","伙伴图鉴"),Rect2(x3,footer_y,w3,footer_h),func(): companion_requested.emit(selected_companion,true))
 	codex.name = "RecordsCompanionButton"
-	var close := _add_button(content_root,_loc("돌아가기","Back","返回"),Rect2(size.x-274,size.y-72,220,56),_cancel)
+	var close_label := _loc("돌아가기","Back","返回") if UISettings.is_mobile_input() else _loc("돌아가기 · ESC","Back · ESC","返回 · ESC")
+	var close := _add_button(content_root,close_label,Rect2(x4,footer_y,w4,footer_h),_cancel)
 	close.name = "ChronicleCloseButton"
 	if focus_after_build != "":
 		var focused := content_root.find_child(focus_after_build,true,false) as Control
@@ -155,42 +184,45 @@ func _build_page_panel(rect: Rect2,page_index: int) -> void:
 	var sections:=_sections(page_index)
 	var selected:=clampi(int(section_by_tab.get(page_index,0)),0,maxi(0,sections.size()-1))
 	section_by_tab[page_index]=selected
+	var nav_w:=clampf(rect.size.x*0.24,240.0,340.0)
 	var nav:=ScrollContainer.new()
 	nav.name="ChronicleSectionList"
-	nav.position=Vector2(22,24)
-	nav.size=Vector2(354,rect.size.y-48)
+	nav.position=Vector2(20,20)
+	nav.size=Vector2(nav_w,rect.size.y-40)
 	nav.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
 	nav.follow_focus=true
 	panel.add_child(nav)
 	var list:=VBoxContainer.new()
 	list.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	list.add_theme_constant_override("separation",12)
+	list.add_theme_constant_override("separation",10)
 	nav.add_child(list)
+	var btn_h:=78.0 if UISettings.is_touch_ui() else 72.0
 	for index in sections.size():
-		var b:=_add_button(list,str(sections[index].title),Rect2(0,0,330,94),Callable(self,"_select_section").bind(index))
+		var b:=_add_button(list,str(sections[index].title),Rect2(0,0,nav_w-16,btn_h),Callable(self,"_select_section").bind(index))
 		b.name="ChronicleSection%d"%index
-		b.custom_minimum_size=Vector2(330,94)
+		b.custom_minimum_size=Vector2(nav_w-16,btn_h)
+		b.clip_contents=true
 		b.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 		if index==selected:
 			b.theme_type_variation="KitPrimary"
 			b.set_meta("kit_selected",true); b.surface.sync(b)
-	var detail_x:=410.0
-	_add_label(panel,str(sections[selected].title),Rect2(detail_x,26,rect.size.x-detail_x-34,64),32,UXTheme.GOLD,HORIZONTAL_ALIGNMENT_LEFT,UIFontScript.ROLE_EMPHASIS)
+	var detail_x:=nav_w+42.0
+	_add_label(panel,str(sections[selected].title),Rect2(detail_x,22,rect.size.x-detail_x-28,56),26 if size.y<800.0 else 32,UXTheme.GOLD,HORIZONTAL_ALIGNMENT_LEFT,UIFontScript.ROLE_EMPHASIS)
 	var scroll:=ScrollContainer.new()
 	scroll.name="ChronicleScroll%d"%page_index
-	scroll.position=Vector2(detail_x,118)
-	scroll.size=Vector2(rect.size.x-detail_x-40,rect.size.y-144)
+	scroll.position=Vector2(detail_x,94)
+	scroll.size=Vector2(rect.size.x-detail_x-32,rect.size.y-114)
 	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.focus_mode=Control.FOCUS_ALL
 	panel.add_child(scroll)
 	scroll.set_deferred("scroll_vertical",int(scroll_by_tab.get("%d:%d"%[page_index,selected],0)))
 	var label:=Label.new()
 	label.name="ChroniclePageText%d"%page_index
-	label.custom_minimum_size.x=maxf(320,scroll.size.x-24)
+	label.custom_minimum_size.x=maxf(260,scroll.size.x-28)
 	label.text=LanguageSettings.ui_text(str(sections[selected].body))
 	label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	label.add_theme_font_override("font",UIFontScript.font_for_role(UIFontScript.ROLE_BODY))
-	label.add_theme_font_size_override("font_size",UISettings.scaled_font_size(25))
+	label.add_theme_font_size_override("font_size",UISettings.scaled_font_size(22 if size.y<800.0 else 24))
 	label.add_theme_color_override("font_color",UXTheme.PAPER)
 	label.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	scroll.add_child(label)
@@ -205,7 +237,8 @@ func _sections(page_index: int) -> Array:
 			current={"title":clean.trim_prefix("[").trim_suffix("]"),"body":""}
 		elif not current.is_empty(): current.body+=line+"\n"
 	if not current.is_empty(): result.append(current)
-	if result.is_empty(): result.append({"title":TAB_NAMES[page_index],"body":"아직 기록이 없습니다."})
+	var fallback_titles := [_loc("전선·심장","Fronts · Hearts","前线·城之心"),_loc("라이벌·합동 기억","Rivals · Duo Links","劲敌·合击记忆"),_loc("회차·후일담","Runs · Epilogues","周目·后日谈"),_loc("엔딩","Endings","结局")]
+	if result.is_empty(): result.append({"title":fallback_titles[clampi(page_index,0,3)],"body":_loc("아직 기록이 없습니다.","No records yet.","暂无记录。")})
 	for section in result: section.body=str(section.body).strip_edges()
 	return result
 
@@ -242,78 +275,84 @@ func _page_text(page_index: int) -> String:
 
 
 func _front_heart_text() -> String:
-	var lines: Array[String] = ["[전선 숙련]"]
+	var lines: Array[String] = ["[%s]" % _loc("전선 숙련","Front Mastery","前线熟练")]
 	for entry_value in view_model.get("fronts", []):
 		var entry: Dictionary = entry_value
-		var state := "%d%% · 클리어 %d회" % [int(entry.get("mastery", 0)), int(entry.get("clear_count", 0))] if bool(entry.get("unlocked", false)) else "잠김 · %s" % str(entry.get("lock_hint", ""))
-		lines.append("• %s\n  %s" % [str(entry.get("name", "")), state])
-	lines.append("\n[심장 숙련]")
+		var state := _loc("%d%% · 클리어 %d회","%d%% · Cleared %d","%d%% · 通关%d次") % [int(entry.get("mastery", 0)), int(entry.get("clear_count", 0))] if bool(entry.get("unlocked", false)) else _loc("잠김 · %s","Locked · %s","未解锁 · %s") % LanguageSettings.ui_text(str(entry.get("lock_hint", "")))
+		lines.append("• %s\n  %s" % [LanguageSettings.ui_text(str(entry.get("name", ""))), state])
+	lines.append("\n[%s]" % _loc("심장 숙련","Heart Mastery","城之心熟练"))
 	for entry_value in view_model.get("hearts", []):
 		var entry: Dictionary = entry_value
-		var state := "%d%%" % int(entry.get("mastery", 0)) if bool(entry.get("unlocked", false)) else "잠김 · %s" % str(entry.get("lock_hint", ""))
-		lines.append("• %s\n  %s" % [str(entry.get("name", "")), state])
-	lines.append("\n[의회 지역 숙련 · 0~3등급]")
+		var state := "%d%%" % int(entry.get("mastery", 0)) if bool(entry.get("unlocked", false)) else _loc("잠김 · %s","Locked · %s","未解锁 · %s") % LanguageSettings.ui_text(str(entry.get("lock_hint", "")))
+		lines.append("• %s\n  %s" % [LanguageSettings.ui_text(str(entry.get("name", ""))), state])
+	lines.append("\n[%s]" % _loc("의회 지역 숙련 · 0~3등급","Council Region Mastery · Lv.0–3","议会区域熟练 · 0~3级"))
 	for entry_value in view_model.get("update4", {}).get("regions", []):
 		var entry: Dictionary = entry_value
-		lines.append("• %s  Lv.%d\n  %s" % [str(entry.get("name", "")), int(entry.get("mastery_level", 0)), str(entry.get("benefit_text", ""))])
-	lines.append("\n숙련 보상은 문패·기록 카드 같은 꾸미기와 이야기뿐이며, 공격력·체력 같은 전투 수치는 오르지 않습니다.")
+		lines.append("• %s  Lv.%d\n  %s" % [LanguageSettings.ui_text(str(entry.get("name", ""))), int(entry.get("mastery_level", 0)), LanguageSettings.ui_text(str(entry.get("benefit_text", "")))])
+	lines.append("\n" + _loc("숙련 보상은 문패·기록 카드 같은 꾸미기와 이야기뿐이며, 공격력·체력 같은 전투 수치는 오르지 않습니다.","Mastery rewards unlock cosmetics and stories only; combat stats never increase.","熟练奖励仅限名牌与记录等装饰和故事，不会提升攻击或生命等战斗数值。"))
 	return "\n\n".join(lines)
 
 
 func _rival_link_text() -> String:
-	var lines: Array[String] = ["[라이벌 관계]"]
+	var lines: Array[String] = ["[%s]" % _loc("라이벌 관계","Rival Relations","劲敌关系")]
 	for entry_value in view_model.get("rivals", []):
 		var entry: Dictionary = entry_value
-		lines.append("• %s  %d/100\n  %s" % [str(entry.get("name", "")), int(entry.get("relation", 0)), str(entry.get("lock_hint", ""))])
-	lines.append("\n[합동 기억]")
+		lines.append("• %s  %d/100\n  %s" % [LanguageSettings.ui_text(str(entry.get("name", ""))), int(entry.get("relation", 0)), LanguageSettings.ui_text(str(entry.get("lock_hint", "")))])
+	lines.append("\n[%s]" % _loc("합동 기억","Duo Memories","合击记忆"))
 	for entry_value in view_model.get("links", []):
 		var entry: Dictionary = entry_value
-		lines.append("• %s\n  %s" % [str(entry.get("name", "")), "기억 확인·합동기 해금" if bool(entry.get("unlocked", false)) else "잠김 · %s" % str(entry.get("lock_hint", ""))])
-	lines.append("\n[경쟁 마왕 서신 · 각 5개]")
+		lines.append("• %s\n  %s" % [LanguageSettings.ui_text(str(entry.get("name", ""))), _loc("기억 확인·합동기 해금","Memory viewed · Duo link unlocked","记忆已确认 · 合击技已解锁") if bool(entry.get("unlocked", false)) else _loc("잠김 · %s","Locked · %s","未解锁 · %s") % LanguageSettings.ui_text(str(entry.get("lock_hint", "")))])
+	lines.append("\n[%s]" % _loc("경쟁 마왕 서신 · 각 5개","Rival Demon Letters · 5 each","竞争魔王书信 · 各5封"))
 	for entry_value in view_model.get("update4", {}).get("rival_letters", []):
 		var entry: Dictionary = entry_value
 		if not bool(entry.get("unlocked",false)): continue
-		lines.append("• %s · %s\n  %s" % [str(entry.get("rival_name", "")), str(entry.get("subject", "???")) if bool(entry.get("unlocked", false)) else "???", str(entry.get("body", "")) if bool(entry.get("unlocked", false)) else "잠김 · %s" % str(entry.get("lock_hint", ""))])
+		lines.append("• %s · %s\n  %s" % [LanguageSettings.ui_text(str(entry.get("rival_name", ""))), LanguageSettings.ui_text(str(entry.get("subject", "???"))), LanguageSettings.ui_text(str(entry.get("body", "")))])
 	return "\n\n".join(lines)
 
 
 func _run_epilogue_text() -> String:
-	var lines: Array[String] = ["[최근 5회차]"]
+	var lines: Array[String] = ["[%s]" % _loc("최근 5회차","Recent 5 Cycles","最近5次周目")]
 	var recent: Array = view_model.get("recent_runs", [])
 	if recent.is_empty():
-		lines.append("• 아직 완료한 회차가 없습니다.")
+		lines.append("• " + _loc("아직 완료한 회차가 없습니다.","No completed cycles yet.","尚无已完成周目。"))
 	else:
 		for index in range(recent.size() - 1, -1, -1):
 			var entry: Dictionary = recent[index]
-			lines.append("• %d회차 · %s\n  %s %s" % [int(entry.get("cycle_index", 0)), str(entry.get("front_name", entry.get("front_id", ""))), str(entry.get("ending_code", "")), str(entry.get("ending_title", entry.get("ending_id", "")))])
-	lines.append("\n[최근 5회 의회 회차 비교]")
+			lines.append(_loc("• %d회차 · %s\n  %s %s","• Cycle %d · %s\n  %s %s","• 第%d周目 · %s\n  %s %s") % [int(entry.get("cycle_index", 0)), LanguageSettings.ui_text(str(entry.get("front_name", entry.get("front_id", "")))), str(entry.get("ending_code", "")), LanguageSettings.ui_text(str(entry.get("ending_title", entry.get("ending_id", ""))))])
+	lines.append("\n[%s]" % _loc("최근 5회 의회 회차 비교","Recent 5 Council Runs","最近5次议会周目对比"))
 	var council_recent: Array = view_model.get("update4", {}).get("recent_runs", [])
 	if council_recent.is_empty():
-		lines.append("• 아직 완료한 의회 회차가 없습니다.")
+		lines.append("• " + _loc("아직 완료한 의회 회차가 없습니다.","No completed council runs yet.","尚无已完成议会周目。"))
 	else:
 		for index in range(council_recent.size() - 1, -1, -1):
 			var entry: Dictionary = council_recent[index]
 			var day30: Dictionary = entry.get("day30", {})
-			lines.append("• %d회차 · %s %s\n  지역 %s · 전초 %s/%s · 구역 %s\n  대표 %s · 관계 %s\n  왕관 %s · 인장 %d · 표 %d · 독립 %d\n  DAY30 %.1f초 · 본성 생존 %d/확장 생존 %d · 구역 피해 %s" % [
+			var outpost_state := _loc("생존","Survived","幸存") if bool(entry.get("outpost_survived", false)) else _loc("파괴","Destroyed","被毁")
+			var zone_state := (_loc("임시 배치","Temporary","临时部署") if bool(entry.get("expansion_temporary", true)) else _loc("확장 배치","Expanded","扩建部署")) if int(entry.get("zone_record_version",0)) == 1 else _loc("이전 회차 기록","Prior record","旧周目记录")
+			lines.append(_loc(
+				"• %d회차 · %s %s\n  지역 %s · 전초 %s/%s · 구역 %s\n  대표 %s · 관계 %s\n  왕관 %s · 인장 %d · 표 %d · 독립 %d\n  DAY30 %.1f초 · 본성 생존 %d/확장 생존 %d · 구역 피해 %s",
+				"• Cycle %d · %s %s\n  Regions %s · Outpost %s/%s · Wing %s\n  Rep %s · Relations %s\n  Crown %s · Seals %d · Votes %d · Indep %d\n  DAY30 %.1fs · Keep alive %d/Wing alive %d · Zone dmg %s",
+				"• 第%d周目 · %s %s\n  区域 %s · 前哨 %s/%s · 区域 %s\n  代表 %s · 关系 %s\n  王冠 %s · 印章 %d · 票数 %d · 独立 %d\n  第30天 %.1f秒 · 主城存活 %d/扩建存活 %d · 区域伤害 %s"
+			) % [
 				int(entry.get("cycle_index", 0)), str(entry.get("ending_code", "")), _council_ending_title(entry),
-				_region_names(entry.get("region_order", [])), _catalog_name("outpost_types",str(entry.get("outpost_type_id", ""))), "생존" if bool(entry.get("outpost_survived", false)) else "파괴", ("임시 배치" if bool(entry.get("expansion_temporary", true)) else "확장 배치") if int(entry.get("zone_record_version",0)) == 1 else "이전 회차 기록",
+				_region_names(entry.get("region_order", [])), _catalog_name("outpost_types",str(entry.get("outpost_type_id", ""))), outpost_state, zone_state,
 				_catalog_name("rival_lords",str(entry.get("representative_id", ""))), _relation_text(entry.get("rival_relations", {})), _catalog_name("crown_evolutions",str(entry.get("crown_form_id", ""))), int(entry.get("council_seals", 0)), int(entry.get("council_votes", 0)), int(entry.get("independence", 0)),
 				float(day30.get("time_seconds", 0.0)), int(day30.get("original_survivors", 0)), int(day30.get("expansion_survivors", 0)), _zone_damage_text(day30.get("damage_by_zone", {}))
 			])
-	lines.append("\n[왕관 진화 도감]")
+	lines.append("\n[%s]" % _loc("왕관 진화 도감","Crown Evolution Codex","王冠进化图鉴"))
 	for entry_value in view_model.get("update4", {}).get("crowns", []):
 		var entry: Dictionary = entry_value
-		lines.append("• %s\n  %s" % [str(entry.get("name", "???")) if bool(entry.get("seen", false)) else "???", "%s · 약점: %s" % [str(entry.get("role", "")), str(entry.get("weakness", ""))] if bool(entry.get("seen", false)) else "잠김 · %s" % str(entry.get("lock_hint", ""))])
-	lines.append("\n[후일담 카드]")
+		lines.append("• %s\n  %s" % [LanguageSettings.ui_text(str(entry.get("name", "???"))) if bool(entry.get("seen", false)) else "???", _loc("%s · 약점: %s","%s · Weakness: %s","%s · 弱点：%s") % [LanguageSettings.ui_text(str(entry.get("role", ""))), LanguageSettings.ui_text(str(entry.get("weakness", "")))] if bool(entry.get("seen", false)) else _loc("잠김 · %s","Locked · %s","未解锁 · %s") % LanguageSettings.ui_text(str(entry.get("lock_hint", "")))])
+	lines.append("\n[%s]" % _loc("후일담 카드","Epilogue Cards","后日谈卡片"))
 	for entry_value in view_model.get("epilogues", []):
 		var entry: Dictionary = entry_value
 		if bool(entry.get("unlocked", false)):
-			lines.append("• %s\n  %s" % [str(entry.get("title", "")), str(entry.get("text", ""))])
+			lines.append("• %s\n  %s" % [LanguageSettings.ui_text(str(entry.get("title", ""))), LanguageSettings.ui_text(str(entry.get("text", "")))])
 	return "\n\n".join(lines)
 
 
-func _build_accessibility_controls(panel: Control, _panel_width: float) -> void:
-	var button := _add_button(panel,_loc("조작·접근성 설정","Accessibility","操作·辅助设置"),Rect2(54,size.y-72,250,56),func(): settings_requested.emit())
+func _build_accessibility_controls(panel: Control, rect: Rect2) -> void:
+	var button := _add_button(panel,_loc("접근성 설정","Accessibility","辅助设置"),rect,func(): settings_requested.emit())
 	button.name = "ChronicleSettingsShortcut"
 
 
@@ -357,7 +396,7 @@ func _add_button(parent: Control, text_value: String, rect: Rect2, callback: Cal
 	parent.add_child(button)
 	Kit.inherit_theme(button,content_root.theme)
 	button.custom_minimum_size = rect.size
-	button.add_theme_font_size_override("font_size",UISettings.scaled_font_size(24))
+	button.add_theme_font_size_override("font_size",UISettings.scaled_font_size(20 if size.y<800.0 else 22))
 	button.pressed.connect(callback)
 	return button
 
@@ -365,26 +404,26 @@ func _style(fill: Color, border: Color, width: int, radius: int) -> StyleBox:
 	return UXTheme.panel(fill, border, width, radius)
 
 func _catalog_name(catalog: String,id: String) -> String:
-	if id=="" or id=="없음": return "없음"
-	return str(update4_catalogs.get(catalog,{}).get(id,{}).get("display_name","기록된 항목"))
+	if id=="" or id=="없음": return _loc("없음","None","无")
+	return LanguageSettings.ui_text(str(update4_catalogs.get(catalog,{}).get(id,{}).get("display_name",_loc("기록된 항목","Recorded","已记录"))))
 
 func _region_names(ids: Array) -> String:
 	var names: Array[String]=[]
 	for id in ids: names.append(_catalog_name("regions",str(id)))
-	return " → ".join(names) if not names.is_empty() else "기록 없음"
+	return " → ".join(names) if not names.is_empty() else _loc("기록 없음","No record","无记录")
 
 func _relation_text(relations: Dictionary) -> String:
 	var parts: Array[String]=[]
 	for id in relations: parts.append("%s %d"%[_catalog_name("rival_lords",str(id)),int(relations[id])])
-	return " · ".join(parts) if not parts.is_empty() else "기록 없음"
+	return " · ".join(parts) if not parts.is_empty() else _loc("기록 없음","No record","无记录")
 
 func _zone_damage_text(damage: Dictionary) -> String:
 	var parts: Array[String]=[]
 	for floor_id in ["original","expansion"]:
-		if damage.has(floor_id): parts.append("%s %.0f"%["본성" if floor_id=="original" else "확장",float(damage[floor_id])])
-	return " · ".join(parts) if not parts.is_empty() else "기록 없음"
+		if damage.has(floor_id): parts.append("%s %.0f"%[_loc("본성","Keep","主城") if floor_id=="original" else _loc("확장","Wing","扩建"),float(damage[floor_id])])
+	return " · ".join(parts) if not parts.is_empty() else _loc("기록 없음","No record","无记录")
 
 func _council_ending_title(entry: Dictionary) -> String:
 	var id := str(entry.get("ending_id",""))
 	if str(entry.get("ending_code","")) == "E18": id = "ending_two_floors_one_throne"
-	return str(DataRegistry.update4_council_endings.get(id,{}).get("display_name",entry.get("ending_title",id)))
+	return LanguageSettings.ui_text(str(DataRegistry.update4_council_endings.get(id,{}).get("display_name",entry.get("ending_title",id))))

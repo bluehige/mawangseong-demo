@@ -84,28 +84,28 @@ func setup(owner_view: Control, controller) -> void:
 	var factor := UISettings.text_scale * (1.15 if UISettings.is_mobile_input() else 1.0)
 	gold_material = ShaderMaterial.new(); gold_material.shader = preload("res://scripts/ui/CommandGold.gdshader")
 	var width := 1260*factor
-	bar = view.panel_image(view.chrome,Rect2((view.size.x/view.ui_unit-width)/2,view.size.y/view.ui_unit-164*factor-12,width,164*factor)); bar.name = "BattleCommandBar"
-	power_bar = view.panel_image(view.chrome,Rect2(bar.position.x,bar.position.y-82*factor,width,76*factor)); power_bar.name = "DemonPowerBar"
-	heart_panel = view.panel_image(view.chrome,Rect2(power_bar.position.x,power_bar.position.y-74*factor,340*factor,68*factor)); heart_panel.name = "CastleHeartPanel"
-	heart_button = text_button(heart_panel,Rect2(Vector2(6,6)*factor,Vector2(328,56)*factor),"",Callable(self,"activate_heart"))
+	bar = view.panel_image(view.chrome,Rect2((view.size.x/view.ui_unit-width)/2,view.size.y/view.ui_unit-150*factor-12,width,150*factor)); bar.name = "BattleCommandBar"
+	power_bar = view.panel_image(view.chrome,Rect2(bar.position.x,bar.position.y-72*factor,width,66*factor)); power_bar.name = "DemonPowerBar"
+	heart_panel = view.panel_image(view.chrome,Rect2(power_bar.position.x,power_bar.position.y-68*factor,340*factor,62*factor)); heart_panel.name = "CastleHeartPanel"
+	heart_button = text_button(heart_panel,Rect2(Vector2(6,5)*factor,Vector2(328,52)*factor),"",Callable(self,"activate_heart"))
 	heart_button.name = "CombatHeartActivate"
 	heart_icon = TextureRect.new()
-	heart_icon.position = Vector2(8,8)*factor
+	heart_icon.position = Vector2(8,6)*factor
 	heart_icon.size = Vector2(40,40)*factor
 	heart_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	heart_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	heart_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	heart_icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	heart_button.add_child(heart_icon)
-	heart_name_label = view.tray_label(heart_button,"",Rect2(Vector2(54,4)*factor,Vector2(168,34)*factor),18,true)
+	heart_name_label = view.tray_label(heart_button,"",Rect2(Vector2(54,2)*factor,Vector2(168,34)*factor),18,true)
 	heart_name_label.name = "HeartName"
-	heart_meta_label = view.tray_label(heart_button,"",Rect2(Vector2(224,4)*factor,Vector2(96,34)*factor),17,false)
+	heart_meta_label = view.tray_label(heart_button,"",Rect2(Vector2(224,2)*factor,Vector2(96,34)*factor),17,false)
 	heart_meta_label.name = "HeartMeta"
 	heart_meta_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	heart_charge_width = 266.0*factor
 	var heart_track := ColorRect.new()
 	heart_track.name = "HeartChargeTrack"
-	heart_track.position = Vector2(54,42)*factor
+	heart_track.position = Vector2(54,38)*factor
 	heart_track.size = Vector2(heart_charge_width,6*factor)
 	heart_track.color = Color("#0d0a14")
 	heart_track.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -117,45 +117,45 @@ func setup(owner_view: Control, controller) -> void:
 	heart_charge_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	heart_track.add_child(heart_charge_fill)
 	heart_panel.hide()
-	power_mana_label = view.tray_label(power_bar,words("마력 %d","MP %d","魔力 %d") % GameState.mana,Rect2(Vector2(14,12)*factor,Vector2(174,52)*factor),21,true)
+	power_mana_label = view.tray_label(power_bar,words("마력 %d","MP %d","魔力 %d") % GameState.mana,Rect2(Vector2(14,8)*factor,Vector2(174,50)*factor),21,true)
 	power_mana_label.name = "DemonPowerManaLabel"
 	if battle != null and battle.demon_powers != null:
 		var order: Array = battle.demon_powers.order()
 		for i in range(order.size()):
 			var pid := str(order[i])
 			var def: Dictionary = battle.demon_powers.definition(pid)
-			var pbtn := text_button(power_bar,Rect2(Vector2(198+i*264,8)*factor,Vector2(254,60)*factor),"",func(): choose_power(pid))
+			var pbtn := text_button(power_bar,Rect2(Vector2(198+i*264,6)*factor,Vector2(254,54)*factor),"",func(): choose_power(pid))
 			pbtn.name = "Power_" + pid
 			power_buttons[pid] = pbtn
-			var picon: TextureRect = view.art_at(pbtn,str(def.get("icon",ART+"tactic_guard.png")),Rect2(Vector2(8,8)*factor,Vector2(44,44)*factor)); picon.material = gold_material
-			view.tray_label(pbtn,battle.demon_powers.localized_text(def.get("name",{})),Rect2(Vector2(56,8)*factor,Vector2(124,44)*factor),18,true).name = "PowerName"
-			var meta_lbl: Label = view.tray_label(pbtn,"%d MP" % int(def.get("mana",0)),Rect2(Vector2(182,8)*factor,Vector2(66,44)*factor),17,false)
+			var picon: TextureRect = view.art_at(pbtn,str(def.get("icon",ART+"tactic_guard.png")),Rect2(Vector2(8,5)*factor,Vector2(44,44)*factor)); picon.material = gold_material
+			view.tray_label(pbtn,battle.demon_powers.localized_text(def.get("name",{})),Rect2(Vector2(56,5)*factor,Vector2(124,44)*factor),18,true).name = "PowerName"
+			var meta_lbl: Label = view.tray_label(pbtn,"%d MP" % int(def.get("mana",0)),Rect2(Vector2(182,5)*factor,Vector2(66,44)*factor),17,false)
 			meta_lbl.name = "PowerMeta"; meta_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	command_hint = view.tray_label(bar,words("대상 = 누른 뒤 지도에서 고르기 · 즉시 = 바로 발동 · 6초","Target = press, then choose on map · Instant = acts now · 6s","目标＝按下后在地图选择 · 即时＝立即生效 · 6秒"),Rect2(14*factor,4*factor,868*factor,34*factor),18)
+	command_hint = view.tray_label(bar,words("전술 명령 · 6초","Tactics · 6s","战术指令 · 6秒"),Rect2(14*factor,4*factor,868*factor,28*factor),18)
 	command_hint.name = "CommandHint"
 	for i in range(TACTICS.size()):
 		var id: String = TACTICS[i]
-		var control := text_button(bar,Rect2(Vector2(14+i*218,42)*factor,Vector2(210,112)*factor),"",func(): choose_command(id))
+		var control := text_button(bar,Rect2(Vector2(14+i*218,34)*factor,Vector2(210,108)*factor),"",func(): choose_command(id))
 		control.name = "Command_"+id; control.tooltip_text = LanguageSettings.text(TITLES[i])
 		command_buttons[id] = control
 		var icon: TextureRect = view.art_at(control,ART+"tactic_"+id+".png",Rect2(Vector2(8,6)*factor,Vector2(42,42)*factor)); icon.material = gold_material
 		var tag: Label = view.tray_label(control,words("대상","Target","目标") if i<2 else words("즉시","Instant","即时"),Rect2(Vector2(54,30)*factor,Vector2(88,24)*factor),18,true)
 		tag.name = "CommandMode"; tag.add_theme_color_override("font_color",Color("d6bf92"))
 		view.tray_label(control,command_name(id),Rect2(Vector2(54,4)*factor,Vector2(148,26)*factor),20,true).name = "CommandName"
-		view.tray_label(control,descriptions()[i],Rect2(Vector2(6,54)*factor,Vector2(198,54)*factor),15).name = "CommandDescription"
+		view.tray_label(control,descriptions()[i],Rect2(Vector2(6,52)*factor,Vector2(198,50)*factor),15).name = "CommandDescription"
 		var timer: Label = view.tray_label(control,"",Rect2(Vector2(144,30)*factor,Vector2(58,24)*factor),18,true)
 		timer.name = "CommandRemaining"
 		command_timers[id] = timer
 		var ring := preload("res://scripts/ui/CommandTimer.gd").new(); ring.position = Vector2(4,3)*factor; ring.size = Vector2(50,50)*factor
 		ring.mouse_filter = Control.MOUSE_FILTER_IGNORE; control.add_child(ring); command_rings[id] = ring
-	var divider := ColorRect.new(); divider.color = Color("88734e"); divider.position = Vector2(890,42)*factor; divider.size = Vector2(2,112)*factor; divider.mouse_filter = Control.MOUSE_FILTER_IGNORE; bar.add_child(divider)
-	speed_heading = view.tray_label(bar,words("속도","Speed","速度"),Rect2(Vector2(902,4)*factor,Vector2(344,34)*factor),20,true)
+	var divider := ColorRect.new(); divider.color = Color("88734e"); divider.position = Vector2(890,34)*factor; divider.size = Vector2(2,108)*factor; divider.mouse_filter = Control.MOUSE_FILTER_IGNORE; bar.add_child(divider)
+	speed_heading = view.tray_label(bar,words("속도","Speed","速度"),Rect2(Vector2(902,4)*factor,Vector2(344,28)*factor),20,true)
 	for i in range(4):
 		var id: String = ["pause","1","2","3"][i]
-		var speed := text_button(bar,Rect2(Vector2(904+i*86,42)*factor,Vector2(80,112)*factor),"",func(): choose_speed(id))
+		var speed := text_button(bar,Rect2(Vector2(904+i*86,34)*factor,Vector2(80,108)*factor),"",func(): choose_speed(id))
 		speed_buttons[id] = speed
 		var icon: TextureRect = view.art_at(speed,ART+"speed_"+id+".png",Rect2(Vector2(12,6)*factor,Vector2(56,56)*factor)); icon.material = gold_material
-		view.tray_label(speed,words("정지","Pause","暂停") if i==0 else words(id+"배",id+"×",id+"倍"),Rect2(Vector2(2,70)*factor,Vector2(76,34)*factor),21,true).name = "SpeedName"
+		view.tray_label(speed,words("정지","Pause","暂停") if i==0 else words(id+"배",id+"×",id+"倍"),Rect2(Vector2(2,68)*factor,Vector2(76,34)*factor),21,true).name = "SpeedName"
 	feedback = preload("res://scripts/ui/CommandMapFeedback.gd").new(); feedback.name = "CommandMapFeedback"; feedback.ui = self
 	feedback.mouse_filter = Control.MOUSE_FILTER_IGNORE; view.chrome.add_child(feedback); view.chrome.move_child(feedback,0)
 	target_banner = view.panel_image(view.chrome,Rect2(view.size.x/view.ui_unit-544,320,520,230)); target_banner.name = "CommandTargetBanner"
@@ -383,7 +383,7 @@ func pick_display_unit(candidates: Array, point: Vector2, feet_fallback: bool = 
 
 func refresh() -> void:
 	if not battle.running: return
-	command_hint.text = words("대상 = 누른 뒤 지도에서 고르기 · 즉시 = 바로 발동 · 6초","Target = press, then choose on map · Instant = acts now · 6s","目标＝按下后在地图选择 · 即时＝立即生效 · 6秒")
+	command_hint.text = words("전술 명령 · 6초","Tactics · 6s","战术指令 · 6秒")
 	speed_heading.text = words("속도","Speed","速度")
 	target_banner.get_node("CancelTarget").text = words("× 취소","× Cancel","× 取消")
 	var alive := 0

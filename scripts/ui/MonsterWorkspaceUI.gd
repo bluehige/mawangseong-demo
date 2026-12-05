@@ -166,8 +166,8 @@ func build_monster() -> void:
 	tools.add_theme_constant_override("separation",16)
 	var tabs := Tabs.new()
 	tabs.name = "MonsterTabs"
-	tabs.add_theme_constant_override("v_separation",24)
-	tabs.add_theme_constant_override("h_separation",12)
+	tabs.add_theme_constant_override("v_separation",10)
+	tabs.add_theme_constant_override("h_separation",8)
 	tools.add_child(tabs)
 	var current_tab := normalize_tab(active_tab)
 	var has_pending_traits: bool = not root.MonsterGrowth.Traits.pending(id, roster).is_empty()
@@ -180,16 +180,18 @@ func build_monster() -> void:
 	tabs.set_tabs(entries,current_tab)
 	tabs.tab_selected.connect(_tab)
 	ManagementKit.inherit_theme(tabs,kit_theme())
+	var tab_font: Font = ManagementKit.Fonts.font_for_role(ManagementKit.Fonts.ROLE_BODY)
+	var tab_px: int = ManagementKit.design_pixels("body")
 	for key in tabs._buttons:
 		var tab: Button = tabs._buttons[key]
 		tab.name = "MonsterTab_"+key
-		tab.add_theme_font_size_override("font_size",UISettings.scaled_font_size(24))
-		tab.add_theme_constant_override("icon_max_width",32)
-		# Keep flow tabs wide enough for the original caption. Deferred button
-		# wrapping must not shrink a two-line caption into an icon-only slot.
+		tab.add_theme_font_size_override("font_size",tab_px)
+		tab.add_theme_constant_override("icon_max_width",24)
+		tab.set_meta("readable_compact_padding",true)
+		# Measure with the exact design body size so all 4 tabs stay on one clean row.
 		var caption: String=entries.filter(func(entry):return str(entry.id)==str(key))[0].label
 		tab.set_meta("authored_caption",caption)
-		tab.custom_minimum_size.x=tab.get_theme_font("font").get_string_size(caption,HORIZONTAL_ALIGNMENT_LEFT,-1,tab.get_theme_font_size("font_size")).x+tab.get_theme_stylebox("normal").get_minimum_size().x+32+tab.get_theme_constant("h_separation")+12
+		tab.custom_minimum_size.x=tab_font.get_string_size(caption,HORIZONTAL_ALIGNMENT_LEFT,-1,tab_px).x+tab.get_theme_stylebox("normal").get_minimum_size().x+24+tab.get_theme_constant("h_separation")+10
 	var body_scroll := ScrollContainer.new()
 	body_scroll.name = "MonsterGrowthScroll"
 	body_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -638,7 +640,7 @@ func _promotion(parent: Control, id: String) -> void:
 	var active: Dictionary = root._monster_promotion_rule(id)
 	capacity.mouse_filter = Control.MOUSE_FILTER_PASS
 	capacity.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	kit_button(overview,loc("능력치 접기","Hide stats","收起能力") if promotion_stats_open else loc("능력치 보기","View stats","查看能力"),Rect2(),_toggle_promotion_stats,"PromotionStatsToggle").size_flags_vertical=Control.SIZE_SHRINK_CENTER
+	kit_button(overview,loc("▾ 능력치 접기","▾ Hide stats","▾ 收起能力") if promotion_stats_open else loc("▸ 능력치 보기","▸ View stats","▸ 查看能力"),Rect2(),_toggle_promotion_stats,"PromotionStatsToggle").size_flags_vertical=Control.SIZE_SHRINK_CENTER
 	if not active.is_empty(): capacity.tooltip_text += "\n"+loc("진화 완료","Evolution complete","已进化")+" · "+LanguageSettings.ui_text(str(active.get("display_name","")))
 	var options: Array = root._evolution_rules_for_monster(id)
 	if options.is_empty():

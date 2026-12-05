@@ -31,6 +31,8 @@ var info: Control
 var wallet: Control
 var status_text: Label
 var palette_buttons := {}
+var build_filter := "all"
+var build_filter_buttons := {}
 var pointer_down := false
 var click_armed := false
 var press_position := Vector2.ZERO
@@ -277,7 +279,7 @@ func resize_workspace() -> void:
 	if not is_inside_tree(): return
 	size = get_viewport_rect().size
 	clear_context()
-	chrome.free(); palette_buttons.clear(); costs.clear(); resource_rows.clear()
+	chrome.free(); palette_buttons.clear(); build_filter_buttons.clear(); costs.clear(); resource_rows.clear()
 	_mobile_actions_sig = ""
 	mini_viewport = null; mini_picture = null
 	build_chrome(); show_default()
@@ -344,10 +346,43 @@ func build_chrome() -> void:
 			ui_rects["campaign_"+str(entry[0])] = Rect2(button.position*ui_unit,button.size*ui_unit)
 	var bar := panel_image(chrome,local_ui("build")); bar.name = "BuildBar"
 	var factor := UISettings.text_scale * (1.15 if UISettings.is_mobile_input() else 1.0)
-	tray_instruction = tray_label(bar,root.continuity.localized("끌어다 놓거나, 눌러서 고른 뒤 바닥을 누르세요","Drag a card, or select it and tap the floor.","拖放卡牌，或选中后点击地面。"),Rect2(16,6,bar.size.x-32,24*factor),15,false,"support")
+	var filter_bar := HBoxContainer.new()
+	filter_bar.name = "BuildFilterBar"
+	filter_bar.position = Vector2(14, 4 * factor)
+	filter_bar.add_theme_constant_override("separation", roundi(6 * factor))
+	bar.add_child(filter_bar)
+	var filter_defs := [
+		["all", root.continuity.localized("전체", "All", "全部")],
+		["facility", root.continuity.localized("시설", "Facilities", "设施")],
+		["trap", root.continuity.localized("함정", "Traps", "陷阱")]
+	]
+	var filter_font_px := UISettings.scaled_font_size(14)
+	var filter_h := maxf(26.0 * factor, float(BODY_FONT.get_height(filter_font_px) + 10))
+	var filter_w := 14.0
+	for pair in filter_defs:
+		var fid: String = str(pair[0])
+		var caption: String = str(pair[1])
+		var fbtn := Button.new()
+		fbtn.name = "BuildFilter_" + fid
+		fbtn.text = caption
+		fbtn.focus_mode = Control.FOCUS_ALL
+		fbtn.add_theme_font_override("font", BODY_FONT)
+		fbtn.add_theme_font_size_override("font_size", filter_font_px)
+		var btn_w := ceilf(BODY_FONT.get_string_size(caption, HORIZONTAL_ALIGNMENT_LEFT, -1, filter_font_px).x + 28.0)
+		fbtn.custom_minimum_size = Vector2(btn_w, filter_h)
+		fbtn.size = fbtn.custom_minimum_size
+		fbtn.pressed.connect(set_build_filter.bind(fid))
+		filter_bar.add_child(fbtn)
+		build_filter_buttons[fid] = fbtn
+		filter_w += btn_w + float(roundi(6 * factor))
+	filter_w += 8.0
+	filter_bar.size = Vector2(filter_w - 14.0, filter_h)
+	tray_instruction = tray_label(bar,root.continuity.localized("카드 선택 후 바닥 터치 (또는 드래그)","Tap card → tap floor (or drag)","点击卡牌→点击地面（或拖动）"),Rect2(filter_w,4*factor,maxf(180.0,bar.size.x-filter_w-16.0),filter_h),15,false,"support")
 	tray_instruction.add_theme_color_override("font_color",Color("#cfc3ae"))
-	status_text = tray_label(bar,"",Rect2(16,6,bar.size.x-32,24*factor),15,false,"support")
+	status_text = tray_label(bar,"",Rect2(filter_w,4*factor,maxf(180.0,bar.size.x-filter_w-16.0),filter_h),15,false,"support")
 	build_tray = create_card_tray(bar,ICONS.size())
+	build_tray.position.y = filter_h + 6.0
+	build_tray.size.y = maxf(140.0 * factor, bar.size.y - build_tray.position.y - 4.0)
 	var index := 0
 	for kind in ICONS:
 		var card := create_tray_card(build_tray.get_node("Cards"),index,kind)
@@ -390,6 +425,7 @@ func build_chrome() -> void:
 	info = Control.new(); info.name = "BuildingInfo"; info.mouse_filter = Control.MOUSE_FILTER_IGNORE; chrome.add_child(info)
 	build_minimap()
 	monster_ui.build_controls(hud,tabs,bar)
+	set_build_filter(build_filter)
 	update_wallet()
 	layout_wallet()
 	update_battle_readiness()
@@ -508,6 +544,35 @@ func update_phase_controls() -> void:
 func update_card_selection() -> void:
 	for kind in palette_buttons:
 		palette_buttons[kind].get_node("SelectedFrame").visible = kind==build_kind
+
+func set_build_filter(next_filter: String) -> void:
+	build_filter = next_filter if next_filter in ["all", "facility", "trap"] else "all"
+	for fid in build_filter_buttons:
+		var fbtn: Button = build_filter_buttons[fid]
+		var active: bool = fid == build_filter
+		var style := _glass_style(Color("#3a2d20") if active else Color(0.11, 0.095, 0.155, 0.92), Color("#f2cf7e") if active else Color("#5f4f39"), 6, 2 if active else 1)
+		style.content_margin_left = 10; style.content_margin_right = 10
+		style.content_margin_top = 2; style.content_margin_bottom = 2
+		for st in ["normal", "hover", "pressed", "focus"]:
+			fbtn.add_theme_stylebox_override(st, style)
+		fbtn.add_theme_color_override("font_color", Color("#ffe7a3") if active else Color("#cfc3ae"))
+	if not is_instance_valid(build_tray):
+		return
+	var factor := UISettings.text_scale * (1.15 if UISettings.is_mobile_input() else 1.0)
+	var vis_idx := 0
+	for kind in ICONS:
+		if not palette_buttons.has(kind):
+			continue
+		var card: Control = palette_buttons[kind]
+		var show_card := build_filter == "all" or (build_filter == "trap" and Placement.is_trap(kind)) or (build_filter == "facility" and not Placement.is_trap(kind))
+		card.visible = show_card
+		if show_card:
+			card.position.x = float(vis_idx) * build_tray.pitch
+			vis_idx += 1
+	var cards_node: Control = build_tray.get_node_or_null("Cards")
+	if cards_node != null:
+		cards_node.custom_minimum_size.x = maxf(1.0, float(vis_idx) * build_tray.pitch - 10.0 * factor)
+	build_tray.scroll_horizontal = 0
 
 func build_mobile_actions() -> void:
 	mobile_actions = GridContainer.new(); mobile_actions.columns=3; mobile_actions.name = "MobilePlacementActions"

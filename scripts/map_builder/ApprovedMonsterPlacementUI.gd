@@ -246,7 +246,7 @@ func build_controls(hud: Control, tab_parent: Control, bar: Control) -> void:
 	var factor := UISettings.text_scale * (1.15 if UISettings.is_mobile_input() else 1.0)
 	roster_panel = view.panel_image(view.chrome,view.local_ui("build")); roster_panel.name = "MonsterRoster"
 	count_label = view.label_at(roster_panel,"",Vector2.ZERO,15,true); count_label.hide()
-	var roster_hint: Label = view.tray_label(roster_panel,view.root.continuity.localized("끌어다 놓거나, 눌러서 고른 뒤 바닥을 누르세요","Drag a card, or select it and tap the floor.","拖放卡牌，或选中后点击地面。"),Rect2(16,6,roster_panel.size.x-32,24*factor),15,false,"support")
+	var roster_hint: Label = view.tray_label(roster_panel,view.root.continuity.localized("카드 선택 후 바닥 터치 (또는 드래그)","Tap card → tap floor (or drag)","点击卡牌→点击地面（或拖动）"),Rect2(16,6,roster_panel.size.x-32,24*factor),15,false,"support")
 	roster_hint.add_theme_color_override("font_color",Color("#cfc3ae"))
 	tray = view.create_card_tray(roster_panel,members.size(),98*factor)
 	var index := 0
