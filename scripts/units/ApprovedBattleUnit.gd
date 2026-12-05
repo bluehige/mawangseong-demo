@@ -72,6 +72,8 @@ func attach_map_visuals(parent: Node2D) -> void:
 		sprite.frame_changed.connect(update_silhouette)
 		sprite.animation_changed.connect(update_silhouette)
 	map_visual.position = position
+	if is_instance_valid(health) and health.simple_overhead:
+		set_vitals_position(fixed_overhead_position())
 	refresh_depth_slot()
 
 func _exit_tree() -> void:
@@ -186,7 +188,8 @@ func _refresh_combat_ui_anchors() -> void:
 	pass
 
 func _sync_combat_label_visibility() -> void:
-	if name_label!=null: name_label.visible = is_alive()
+	if name_label!=null:
+		name_label.visible = is_alive() and not (is_instance_valid(health) and health.simple_overhead)
 	if is_instance_valid(growth_aura): growth_aura.visible=is_alive()
 
 func vitals_rect() -> Rect2:
@@ -247,8 +250,14 @@ func raster_head_world_y() -> float:
 	head_raster_y = (map_screen.affine_inverse()*Vector2(rect.get_center().x,top)).y
 	return head_raster_y
 
+func fixed_overhead_position() -> Vector2:
+	return Vector2(position.x + display_offset.x, position.y + display_offset.y - declared_display_height() - 8.0)
+
 func set_vitals_position(point: Vector2) -> void:
 	vitals.position = point
+	if is_instance_valid(health) and health.simple_overhead:
+		vitals_link.hide()
+		return
 	var head := position+combat_anchor_local("head")
 	var edge := Vector2(point.x,point.y+HPBar.BOUNDS.end.y*vitals.scale.y)
 	vitals_link.points = PackedVector2Array([head,edge])

@@ -27,6 +27,17 @@ var facility_icons: Array[TextureRect]=[]
 var telegraph_group: Control
 var telegraph_fill: ColorRect
 var telegraph_label: Label
+var simple_overhead := true
+var simple_box: Panel
+var simple_track: ColorRect
+var simple_ghost: ColorRect
+var simple_fill: ColorRect
+var simple_shield: ColorRect
+var simple_width := 62.0
+var simple_height := 12.0
+var _simple_border_color := Color.TRANSPARENT
+var _legacy_frame: NinePatchRect
+var _boss_ornament: TextureRect
 
 func art(parent: Node, path: String, rect: Rect2) -> TextureRect:
 	var image := TextureRect.new()
@@ -90,7 +101,7 @@ func setup(actor: Node) -> void:
 	nine_patch_stretch = true; mouse_filter = Control.MOUSE_FILTER_IGNORE
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	var kind := "boss" if actor.unit_id in Presentation.BOSSES else "ally" if actor.faction=="monster" else "enemy"
-	patch(self,"frame_"+kind,Rect2(0,0,64,8),Vector2(91,53) if kind=="boss" else Vector2(49,49))
+	_legacy_frame = patch(self,"frame_"+kind,Rect2(0,0,64,8),Vector2(91,53) if kind=="boss" else Vector2(49,49))
 	ghost_clip = layer("damage_orange",2,4)
 	fill_clip = layer("fill_"+kind,2,4); fill_art = fill_clip.get_child(0)
 	shield_clip = layer("shield",-1,3); shield_clip.hide()
@@ -136,7 +147,7 @@ func setup(actor: Node) -> void:
 			icon.texture=preload("res://scripts/ui/kit/UIKitIcons.gd").get_icon(["tactics","hp","watch_post_range","garrison"][i],32)
 			icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE; icon.position=Vector2(-4+i*20,22); icon.size=Vector2(16,16)
 			icon.mouse_filter=Control.MOUSE_FILTER_STOP; icon.hide(); add_child(icon); facility_icons.append(icon)
-	if kind=="boss": art(self,ART+"boss_ornament.png",Rect2(48,-22,12,14))
+	if kind=="boss": _boss_ornament = art(self,ART+"boss_ornament.png",Rect2(48,-22,12,14))
 	if actor.faction=="enemy":
 		telegraph_group = Control.new(); telegraph_group.name = "TelegraphCastBar"
 		telegraph_group.position = Vector2(0, -38); telegraph_group.size = Vector2(64, 14)
@@ -157,8 +168,78 @@ func setup(actor: Node) -> void:
 		telegraph_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		telegraph_group.add_child(telegraph_label)
 		telegraph_group.hide(); add_child(telegraph_group)
+	_build_simple_overhead(kind)
+	_apply_overhead_mode()
 	previous_ratio = clampf(float(unit.hp)/maxi(1,unit.max_hp),0,1); ghost_ratio = previous_ratio
 	sync(0)
+
+func _build_simple_overhead(kind: String) -> void:
+	simple_width = 78.0 if kind == "boss" else 62.0
+	simple_height = 14.0 if kind == "boss" else 12.0
+	simple_box = Panel.new()
+	simple_box.name = "SimpleOverheadHPBar"
+	simple_box.position = Vector2(24.0 - simple_width * 0.5, 6.0 - simple_height)
+	simple_box.size = Vector2(simple_width, simple_height)
+	simple_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(simple_box)
+	_sync_simple_border(kind == "boss", false)
+	var inner_w := simple_width - 4.0
+	var inner_h := simple_height - 4.0
+	simple_track = ColorRect.new()
+	simple_track.position = Vector2(2, 2)
+	simple_track.size = Vector2(inner_w, inner_h)
+	simple_track.color = Color(0.09, 0.07, 0.13, 0.96)
+	simple_track.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	simple_box.add_child(simple_track)
+	simple_ghost = ColorRect.new()
+	simple_ghost.size = Vector2(inner_w, inner_h)
+	simple_ghost.color = Color("#ff9d47")
+	simple_ghost.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	simple_track.add_child(simple_ghost)
+	simple_fill = ColorRect.new()
+	simple_fill.size = Vector2(inner_w, inner_h)
+	simple_fill.color = Color("#38d996") if kind == "ally" else (Color("#f08a24") if kind == "boss" else Color("#eb4b4b"))
+	simple_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	simple_track.add_child(simple_fill)
+	simple_shield = ColorRect.new()
+	simple_shield.size = Vector2(0, 3.0)
+	simple_shield.color = Color("#7ce8ff")
+	simple_shield.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	simple_shield.hide()
+	simple_track.add_child(simple_shield)
+
+func _sync_simple_border(is_boss: bool, is_selected: bool) -> void:
+	if not is_instance_valid(simple_box):
+		return
+	var target_border := Color("#ffe28a") if is_selected else (Color("#f0c46b") if is_boss else Color("#181322"))
+	if target_border == _simple_border_color:
+		return
+	_simple_border_color = target_border
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.04, 0.03, 0.07, 0.94)
+	style.border_color = target_border
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(3)
+	simple_box.add_theme_stylebox_override("panel", style)
+
+func _apply_overhead_mode() -> void:
+	var show_legacy := not simple_overhead
+	if is_instance_valid(_legacy_frame): _legacy_frame.visible = show_legacy
+	if is_instance_valid(ghost_clip): ghost_clip.visible = show_legacy
+	if is_instance_valid(fill_clip): fill_clip.visible = show_legacy
+	if is_instance_valid(ribbon): ribbon.visible = show_legacy
+	if is_instance_valid(portrait_group): portrait_group.visible = show_legacy
+	if is_instance_valid(_boss_ornament): _boss_ornament.visible = show_legacy
+	if is_instance_valid(unit) and is_instance_valid(unit.name_label):
+		unit.name_label.visible = show_legacy and unit.is_alive()
+	for s in sockets:
+		if is_instance_valid(s): s.visible = show_legacy
+	for f in facility_icons:
+		if is_instance_valid(f): f.visible = false
+	if is_instance_valid(simple_box):
+		simple_box.visible = simple_overhead
+	if is_instance_valid(telegraph_group):
+		telegraph_group.position = Vector2(24.0 - 32.0, 6.0 - simple_height - 18.0) if simple_overhead else Vector2(0, -38)
 
 func sync(delta: float) -> void:
 	var label: Label = unit.name_label
@@ -183,8 +264,27 @@ func sync(delta: float) -> void:
 	fill_art.modulate = Color.WHITE.lerp(Color(.45,2,1),heal_flash/.35)
 	var barrier: int = unit.duo_barrier+(unit.patch_plate_barrier if unit.patch_plate_barrier_timer>0 else 0)+(unit.mori_barrier if unit.mori_barrier_timer>0 else 0)
 	if unit.bond_combat!=null: barrier += unit.bond_combat.barrier
-	shield_clip.visible = barrier>0 or unit.shield_timer>0
-	shield_clip.size.x = 50*clampf(float(barrier)/maxi(1,unit.max_hp) if barrier>0 else unit.damage_reduction,0,1)
+	var shield_ratio := clampf(float(barrier)/maxi(1,unit.max_hp) if barrier>0 else unit.damage_reduction,0,1)
+	shield_clip.visible = (not simple_overhead) and (barrier>0 or unit.shield_timer>0)
+	shield_clip.size.x = 50*shield_ratio
+	var is_boss: bool = unit.unit_id in Presentation.BOSSES
+	if simple_overhead and is_instance_valid(simple_box):
+		var inner_w := simple_width - 4.0
+		var inner_h := simple_height - 4.0
+		simple_fill.size = Vector2(inner_w * ratio, inner_h)
+		simple_ghost.size = Vector2(inner_w * ghost_ratio, inner_h)
+		var base_color := Color("#38d996") if unit.faction == "monster" else (Color("#f08a24") if is_boss else Color("#eb4b4b"))
+		simple_fill.color = base_color.lerp(Color(0.65, 1.0, 0.88), heal_flash / .35)
+		simple_shield.visible = barrier > 0 or unit.shield_timer > 0
+		simple_shield.size = Vector2(inner_w * shield_ratio, 3.0)
+		_sync_simple_border(is_boss, bool(unit.selected))
+		if is_instance_valid(unit.name_label):
+			unit.name_label.visible = false
+	var facility_buffs: Dictionary=unit.get_meta("facility_buffs",{})
+	for i in range(facility_icons.size()):
+		var kind: String=["barracks","recovery_nest","watchtower","ward_core"][i]
+		facility_icons[i].visible=(not simple_overhead) and facility_buffs.has(kind)
+		facility_icons[i].tooltip_text=str(facility_buffs.get(kind,""))
 	var level := 1
 	if unit.faction=="monster": level = int(unit.battle_runtime.root.monster_roster.get(unit.unit_id,{}).get("level",1))
 	else: level = int(DataRegistry.enemies.get(unit.unit_id,{}).get("level",1))
@@ -193,14 +293,10 @@ func sync(delta: float) -> void:
 	var statuses := [barrier>0 or unit.shield_timer>0,unit.root_timer>0 or unit.seal_move_lock_timer>0,unit.slow_timer>0,unit.armor_break_timer>0 or unit.acid_zone_timer>0 or unit.bounty_mark_timer>0]
 	if statuses!=status_key:
 		status_key = statuses
-		for i in range(4):
-			status_icons[i].visible = statuses[i]
-			status_icons[i].texture = load("res://assets/ui/kit/icons/icon_"+["garrison","lock","speed","warning"][i]+"_64.png")
-	var facility_buffs: Dictionary=unit.get_meta("facility_buffs",{})
-	for i in range(facility_icons.size()):
-		var kind: String=["barracks","recovery_nest","watchtower","ward_core"][i]
-		facility_icons[i].visible=facility_buffs.has(kind)
-		facility_icons[i].tooltip_text=str(facility_buffs.get(kind,""))
+		if not simple_overhead:
+			for i in range(4):
+				status_icons[i].visible = statuses[i]
+				status_icons[i].texture = load("res://assets/ui/kit/icons/icon_"+["garrison","lock","speed","warning"][i]+"_64.png")
 	if is_instance_valid(telegraph_group):
 		var cast: Dictionary = unit.get_meta("telegraph_active", {})
 		if cast.is_empty():
@@ -215,9 +311,15 @@ func set_crowded(crowded: bool) -> void:
 	portrait_group.scale = Vector2.ONE*(.85 if crowded else 1.0)
 
 func readable_bounds() -> Rect2:
+	if simple_overhead and is_instance_valid(simple_box):
+		var bounds := Rect2(position + simple_box.position, simple_box.size)
+		if is_instance_valid(telegraph_group) and telegraph_group.visible:
+			bounds = bounds.merge(Rect2(position + telegraph_group.position, telegraph_group.size))
+		return bounds.grow(2)
 	var bounds:=BOUNDS.merge(Rect2(position+unit.name_label.position,unit.name_label.size).grow(6))
 	if facility_icons.any(func(icon): return icon.visible): bounds=bounds.merge(Rect2(position+Vector2(-4,22),Vector2(76,16)))
 	return bounds
 
 func should_show() -> bool:
-	return unit.is_alive() and (not UISettings.hide_noncombat_hp_bars or unit.selected or unit.unit_id in Presentation.BOSSES or recent_combat>0 or heal_flash>0 or shield_clip.visible or status_key.has(true) or unit.attack_anim_timer>0 or unit.skill_anim_timer>0 or (is_instance_valid(unit.target) and unit.target.is_alive()) or not unit.get_meta("telegraph_active", {}).is_empty())
+	var has_shield: bool = (simple_shield.visible if (simple_overhead and is_instance_valid(simple_shield)) else shield_clip.visible)
+	return unit.is_alive() and (not UISettings.hide_noncombat_hp_bars or unit.selected or unit.unit_id in Presentation.BOSSES or recent_combat>0 or heal_flash>0 or has_shield or status_key.has(true) or unit.attack_anim_timer>0 or unit.skill_anim_timer>0 or (is_instance_valid(unit.target) and unit.target.is_alive()) or not unit.get_meta("telegraph_active", {}).is_empty())
