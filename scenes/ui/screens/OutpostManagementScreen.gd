@@ -175,8 +175,8 @@ func _build_detail() -> void:
 			var parts: Array[String] = []
 			for row in wave_preview:
 				var enemy := DataRegistry.enemy(str(row.get("enemy_id","")))
-				parts.append("%s ×%d" % [enemy.get("display_name",row.get("enemy_id","?")),row.get("count",1)])
-			_paragraph(content,"감시 예고 · "+", ".join(parts),800,24,UXTheme.PAPER)
+				parts.append("%s ×%d" % [LanguageSettings.ui_text(str(enemy.get("display_name",row.get("enemy_id","?")))),row.get("count",1)])
+			_paragraph(content,_loc("감시 예고 · %s","Watch Report · %s","监视预告 · %s") % ", ".join(parts),800,24,UXTheme.PAPER)
 	elif built_type != "":
 		notice.text = "유형은 회차당 하나입니다. 현재 건설된 전초기지는 바뀌지 않습니다."
 	else:

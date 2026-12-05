@@ -6,7 +6,7 @@
 - 예정 브랜치: `codex/v152` (`48cca693`에서 로컬 분기 후 준비된 기획 문서 3건 먼저 커밋)
 - 예정 버전: **`1.5.2`** (Windows 파일/제품 버전 `1.5.2.0`, Android `version/code=10502` / `version/name="1.5.2"`, 저장 스키마 **`v5` 유지** — `1.3.3~1.5.1` 구 저장 100% 하위 호환)
 - 채택 방향: **방향 2 — 정식 출시 완성도 강화형**
-- 상태: **Stage 0~3 완료 · Stage 4 대기**
+- 상태: **Stage 0~4 완료 (S4-3 실기기 스모크는 Stage 6 AAB 빌드 후 확인) · Stage 5 대기**
 
 ---
 
@@ -152,6 +152,7 @@ flowchart TD
 ### Stage 4. 의회(2·3회차) 다회차 QA · Android 실기기 스모크 · 전수 회귀
 
 > `v1.5.0` 릴리스 당시 미완결로 명시했던 **의회 다회차 실플레이**와 **Android 실기기 검증**을 `1.5.2`에서 완결한다.
+> - 상세 검증 결과: [V152_STAGE4_QA_REPORT.md](../reports/V152_STAGE4_QA_REPORT.md) (`V152Stage4CouncilAndSaveQATest` PC `904`건·모바일 `3,510`건, `V140Stage6SaveTest` `786`건, `V140Stage6UITest` PC `479,686`건·모바일 `485,800`건, `V140Stage6FTest`/`FRenderTest` 모두 실패 `0`건 통과; `OutpostManagementScreen.gd` 감시 예고 한글 누락 1건 수정 완료)
 
 - **S4-1. 의회(2·3회차) 다회차 및 23종 엔딩 자연 검증**
   - 1회차 → 2회차(`전선/심장/전초기지/확장 구역 목표`) → 3회차 전환 흐름에서 `HeartSelectionScreen`, `OutpostManagementScreen`, `ExpansionObjectivesScreen`, `DuoLinkLoadoutScreen`, `ChronicleScreen` 간 상태 누락·언어 혼용·잠금 오류 없는지 확인.
