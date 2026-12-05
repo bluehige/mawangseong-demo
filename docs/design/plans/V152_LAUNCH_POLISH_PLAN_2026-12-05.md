@@ -6,7 +6,7 @@
 - 예정 브랜치: `codex/v152` (`48cca693`에서 로컬 분기 후 준비된 기획 문서 3건 먼저 커밋)
 - 예정 버전: **`1.5.2`** (Windows 파일/제품 버전 `1.5.2.0`, Android `version/code=10502` / `version/name="1.5.2"`, 저장 스키마 **`v5` 유지** — `1.3.3~1.5.1` 구 저장 100% 하위 호환)
 - 채택 방향: **방향 2 — 정식 출시 완성도 강화형**
-- 상태: **Stage 0~5 완료 · Stage 6 대기**
+- 상태: **Stage 0~6 완료 (v1.5.2 배포 패키지·Git 정렬 완료 · Steam/Play 최종 업로드 대기)**
 
 ---
 
@@ -202,21 +202,21 @@ flowchart TD
 ### Stage 6. 버전 범프(`1.5.2`/`10502`) · 패키징 · 문서/저장소 마감 · `2.0.0` 진입 준비
 
 - **S6-1. 버전 메타 동기화** (코드/QA 전수 통과 후 최종 커밋 직전)
-  - `project.godot`: `config/version="1.5.2"`
-  - `export_presets.cfg`: Windows `file_version="1.5.2.0"`, `product_version="1.5.2.0"`, Android `version/code=10502`, `version/name="1.5.2"`
-  - `docs/PRODUCT_VERSIONING.md`: `1.4.0`~`1.5.2` 이력 및 단일 저장소(`mawangseong/`) 규칙 최신화
-  - `docs/release/V152_PATCH_NOTES.md`: 한·영·중 패치 노트 확정
-  - 최상위 [HANDOFF_V140_HEAD.md](../../../../HANDOFF_V140_HEAD.md): `1.5.2` 완료 및 `2.0.0` (`M0: 저장 v6`) 인계 상태로 갱신 (필요 시 루트 repo 커밋)
+  - [x] `project.godot`: `config/version="1.5.2"`
+  - [x] `export_presets.cfg`: Windows `file_version="1.5.2.0"`, `product_version="1.5.2.0"`, Android `version/code=10502`, `version/name="1.5.2"`
+  - [x] `docs/PRODUCT_VERSIONING.md`: `1.4.0`~`1.5.2` 이력 및 단일 저장소(`mawangseong/`) 규칙 최신화
+  - [x] `docs/release/V152_PATCH_NOTES.md`: 한·영·중 패치 노트 확정
+  - [x] 최상위 [HANDOFF_V140_HEAD.md](../../../../HANDOFF_V140_HEAD.md): `1.5.2` 완료 및 `2.0.0` (`M0: 저장 v6`) 인계 상태로 갱신
 - **S6-2. 배포 패키지 로컬 생성 및 검증** (반드시 마왕성 폴더 내부 `release/`에 생성)
-  - `release/Steam-1.5.2-Ready/`: Windows Steam Export + `VerifyContent.py` (`PASS v1.5.2`) + 업로드 ZIP + SteamCMD 업로드 스크립트 + `800×450`/`1920×622` 공지 아트워크.
-  - `release/Android-1.5.2-Ready/`: Gradle 격리 캐시(`tmp/gradle_home`) AAB Export → **사용자 서명 안내**(서명 키 접근 금지) → `versionCode=10502` / `versionName="1.5.2"` 검증.
-- **S6-3. 최종 배포 및 `main` 동기화** *(⚠️ 반드시 사용자의 명시적 승인 후에만 실행)*
-  1. **Steam**: SteamCMD 업로드 → Steamworks `default` 브랜치 전환(Mobile Guard 승인) → `v1.5.2` 공지 작성(영어·한국어·중국어 아트워크 모두 연결해 1회 게시).
-  2. **Google Play**: `1.5.2 (10502)` AAB를 **프로덕션 트랙**(및 필요 시 Alpha)에 제출하고 스토어 등록정보·스크린샷 1.5.2 업데이트 반영.
-  3. **Git 저장소 정렬**:
-     - `codex/v152` → `main` 병합 (`--no-ff` 또는 합의된 방식)
-     - `origin/main` 및 `origin/codex/v152` 푸시 (대용량 히스토리 시 35커밋 배치 분할 푸시 사용)
-     - 불변 annotated 태그 `v1.5.2` 생성 및 푸시 (기존 `v1.5.1` 등 과거 태그는 절대 이동·삭제 금지)
+  - [x] `release/Steam-1.5.2-Ready/`: Windows Steam Export + `VerifyContent.py` (`PASS v1.5.2`) + 업로드 ZIP + SteamCMD 업로드 스크립트 + `800×450`/`1920×622` 공지 아트워크.
+  - [x] `release/Android-1.5.2-Ready/`: Gradle 격리 캐시(`tmp/gradle_home`) 무서명 AAB Export → 사용자 서명 안내(`1_안드로이드_서명하기.bat`) → `versionCode=10502` / `versionName="1.5.2"` 검증.
+- **S6-3. 최종 배포 및 `main` 동기화** *(⚠️ Steam/Play 콘솔 로그인·모바일 가드·서명 키는 사용자가 직접 진행)*
+  1. [ ] **Steam** *(사용자 직접)*: `release/Steam-1.5.2-Ready/1_Upload_Steam_1.5.2.cmd` 실행(Steam Guard 승인) → Steamworks `default` 브랜치 전환 → `v1.5.2` 공지/아트워크 게시.
+  2. [ ] **Google Play** *(사용자 직접)*: `release/Android-1.5.2-Ready/1_안드로이드_서명하기.bat` 실행 → `1.5.2 (10502)` AAB 제출 + 스토어 스크린샷/문구 최신화 + S4-3 실기기 스모크 확인.
+  3. [x] **Git 저장소 정렬**:
+     - `codex/v152` → `main` 병합 (`--no-ff`)
+     - `origin/main` 및 `origin/codex/v152` 푸시
+     - 불변 annotated 태그 `v1.5.2` 생성 및 푸시 (기존 `v1.5.1` 등 과거 태그는 보존)
      - 완료 후 `main`이 `v1.5.2`와 정확히 일치하여 곧바로 **`2.0.0` 대형 DLC #1 (`M0: 저장 v6`)** 분기 가능!
 
 ---

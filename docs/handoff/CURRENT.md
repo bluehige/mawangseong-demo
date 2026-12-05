@@ -1,4 +1,18 @@
-# 현재 인계 — 0190g / 0190f 어려움 평탄화 재시도 (2026-11-19)
+# 현재 인계 — v1.5.2 정식 출시 완성도 강화 완료 (`main` 병합 · `v1.5.2` 태그 · `2.0.0` M0 착수 대기, 2026-12-05)
+
+- **최신 제품 기준선**: `mawangseong/` 단일 저장소 브랜치 `main` / `codex/v152`, 불변 태그 **`v1.5.2` (`versionCode: 10502`)**, 저장 스키마 **`v5` 하위 호환 유지**.
+- **완료 범위 (Stage 0~6)**:
+  - **Stage 1**: 확장 UI 5종(`CampaignModeSelectionScreen`, `FrontSelectionScreen`, `DuoLinkLoadoutScreen`, `ChronicleScreen`, `RegionSelectionScreen`) PC/모바일 통일, 건설 필터, 몬스터 탭 1줄 정리, 전투 HUD 경량화.
+  - **Stage 2**: 신규 유저 4단계 방해 없는 1회성 온보딩 배너 + 설정(`게임플레이`) 다시 보기(`V152Stage2OnboardingTest`: PC 757/0, 모바일 841/0).
+  - **Stage 3**: 마왕 권능 중후반 스케일링·어려움 후반 템포·장식/함정 균형 미세 조정(`V152Stage3BalanceTuningTest`: 44/0).
+  - **Stage 4**: 의회 2·3회차 다회차·구 저장·전수 회귀 QA 완료(`V152Stage4CouncilAndSaveQATest` PC 904/0 · 모바일 3,510/0, `OutpostManagementScreen.gd` 감시 예고 영/중 한글 누락 수정, `V150Stage8ReleaseQATest` 850/0, `V140Stage6SaveTest` 786/0, `V140Stage6UITest` 모바일 485,800/0 · PC 479,686/0, `run_v140_stage6f` 한/영/중 각 589/0 · 렌더 31/0). 상세: `docs/design/reports/V152_STAGE4_QA_REPORT.md`.
+  - **Stage 5**: 한/영/중 36장 `1920×1080` 스크린샷 + Steam `800×450`/`1920×622` 공지 아트워크 6종 + 상점 문구/Play 프로덕션 점검표 완료(`docs/store/v1.5.2/START_HERE_KO.md`, `validation.json` PASS).
+  - **Stage 6**: 버전 `1.5.2` / `10502` 동기화, `release/Steam-1.5.2-Ready/` 및 `release/Android-1.5.2-Ready/` 패키징, `main` 병합 및 `v1.5.2` 태그 정렬 완료. 상세: `docs/release/V152_PATCH_NOTES.md`, 최상위 `HANDOFF_V140_HEAD.md`.
+- **다음 작업**: `v1.5.2` 태그가 고정된 `main`에서 **`2.0.0` 대형 DLC #1 (`M0: 저장 v6`)** 브랜치를 분기해 착수. 아래 1.4.0 인계 기록은 이력으로 보존한다.
+
+---
+
+## 이전 인계 — 0190g / 0190f 어려움 평탄화 재시도 (2026-11-19)
 
 - **STATUS partial / 표적 검증 TARGETED_PASS**. 원본F 후보2의401 DAY30 벽만HP.75/공격1.40으로 완화해 마지막 정식3시드3/3·모든 날 재도전3회 이내·미종료0을 확보했다. 전체 어려움2회 한도 종료·추가 측정 없음.
 - 어려움 첫승68.97%·승리 왕좌84.33%·재도전12/18/10회. 목표50~65%/≤60%/각12~25회는 미달이다. 보호15/19/21/22/26/28은0190e 값 그대로다.
