@@ -83,6 +83,15 @@ func abandon_battle(view: Node) -> void:
 func text(key: String) -> String:
 	return str(catalog[LanguageSettings.locale].get(key,key))
 
+func _commands_guide_text() -> String:
+	if UISettings.is_mobile_input():
+		return root.continuity.localized(
+			"모여!·공격!·지켜!·후퇴! 명령은 6초간 유지됩니다. 취소 버튼으로 해제하며 확인 시 재개됩니다.",
+			"Rally!, Attack!, Hold!, Retreat! last 6s. Use Cancel to clear, then tap Got it to resume.",
+			"集合、攻击、坚守、撤退持续6秒，点取消按钮退出，确认后继续。"
+		)
+	return text("commands")
+
 func locale_changed(_locale: String) -> void:
 	if root.current_screen=="title" or root.current_screen=="prologue" or root.current_screen=="name_entry": root._set_screen(root.current_screen,false)
 	guide_key = ""
@@ -214,7 +223,7 @@ func _process(delta: float) -> void:
 				if not command_pause_owned: command_paused = root.combat_paused; command_pause_owned = true
 				view.battle.set_pause_state(true)
 				var view_w: float = view.size.x / view.ui_unit
-				show_guide(view,"command",text("commands"),Rect2((view_w-760.0)*0.5,410.0,760.0,248.0),ack_commands)
+				show_guide(view,"command",_commands_guide_text(),Rect2((view_w-760.0)*0.5,410.0,760.0,248.0),ack_commands)
 		else: clear_guide()
 		return
 	if guide_step>4 or not (replaying or (fresh and GameState.day==1)): clear_guide(); return

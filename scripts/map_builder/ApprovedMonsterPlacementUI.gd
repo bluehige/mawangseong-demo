@@ -276,12 +276,23 @@ func build_controls(hud: Control, tab_parent: Control, bar: Control) -> void:
 
 func set_mode(next: String) -> void:
 	info_has_custom_pos = false
-	cancel_drag(); close_info(); view.clear_context(); view.cancel_build(); mode = next
+	cancel_drag(); close_info(); view.clear_context(); view.cancel_build(); view.cancel_decor(); mode = next
 	if not is_instance_valid(roster_panel): return
 	roster_panel.visible = mode=="place"; build_bar.visible = mode=="build"
 	view.ui_rects.build = view.ScreenLayout.panels(view.size).build
 	view.update_phase_controls()
 	refresh_cards(); render_sites()
+	if mode == "place" and view.battle == null and view.has_method("show_feature_guide"):
+		view.show_feature_guide(
+			TutorialGuidanceHistory.GUIDE_ROAD_PLACEMENT,
+			view.root.continuity.localized("길목 자유 배치", "Free Road Deployment", "道路自由布置"),
+			view.root.continuity.localized(
+				"몬스터를 길목에도 직접 세울 수 있습니다. 제외 3구역: 입구 앞 안전 2칸 · 함정 칸 · 물가.",
+				"Deploy monsters on roads too. Excluded: 2 entrance tiles, trap tiles, and water.",
+				"怪物也可直接布置在道路上。禁止区域：入口前安全2格、陷阱格、水域。"
+			),
+			false
+		)
 
 func refresh_cards() -> void:
 	var active := unlocked()

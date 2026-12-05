@@ -4,6 +4,14 @@ const Layout = preload("res://scripts/map_builder/ApprovedMapLayout.gd")
 const ART := "res://assets/maps/v130r_step2/"
 const Placement = preload("res://scripts/map_builder/ApprovedPlacement.gd")
 const Presentation = preload("res://scripts/map_builder/ApprovedActorPresentation.gd")
+const DECOR_VISUALS := {
+	"torch": {"path": "res://assets/props/decor/prop_small_brazier_back.png", "tint": Color(1.0, 0.92, 0.72, 1.0), "height": 58.0},
+	"brazier": {"path": "res://assets/props/decor/prop_small_brazier_back.png", "tint": Color(1.0, 0.68, 0.46, 1.0), "height": 64.0},
+	"banner": {"path": "res://assets/ui/kit/icons/icon_tactics_128.png", "tint": Color("#d8abff"), "height": 56.0},
+	"skulls": {"path": "res://assets/ui/kit/icons/icon_infamy_128.png", "tint": Color("#efe5c8"), "height": 50.0},
+	"crystal": {"path": "res://assets/ui/kit/icons/icon_mana_128.png", "tint": Color("#cc9eff"), "height": 54.0},
+	"statue": {"path": "res://assets/maps/v130r_step2/ui/build_fear_statue.png", "tint": Color("#c8d6f0"), "height": 64.0},
+}
 
 static func populate(view: Control, s: Dictionary) -> void:
 	for child in view.world.get_children(): child.free()
@@ -69,6 +77,28 @@ static func populate(view: Control, s: Dictionary) -> void:
 		sprite.set_meta("map_depth",depth_slot)
 		sprite.set_meta("map_asset",r.asset)
 	piece(view,"bridge/entrance_bridge.png",view.project(Vector2(-1.7,9)))
+	for dec in s.get("decorations", []):
+		if not (dec is Dictionary):
+			continue
+		var dec_id := str(dec.get("id", ""))
+		var cell_arr = dec.get("cell", [])
+		if not DECOR_VISUALS.has(dec_id) or not (cell_arr is Array) or cell_arr.size() != 2:
+			continue
+		var spec: Dictionary = DECOR_VISUALS[dec_id]
+		var tex: Texture2D = view.texture(str(spec.path))
+		if tex == null:
+			continue
+		var anchor: Vector2 = view.project(Vector2(float(cell_arr[0]) + 0.5, float(cell_arr[1]) + 0.5))
+		var sprite := Sprite2D.new()
+		sprite.texture = tex
+		var s_val := float(spec.height) / maxf(1.0, tex.get_size().y)
+		sprite.scale = Vector2.ONE * s_val
+		sprite.position = anchor + Vector2(0.0, -float(spec.height) * 0.42)
+		sprite.modulate = spec.tint
+		sprite.z_index = Presentation.depth(Vector2(0, anchor.y))
+		sprite.set_meta("map_decor_id", dec_id)
+		sprite.set_meta("map_decor_cell", Vector2i(int(cell_arr[0]), int(cell_arr[1])))
+		view.world.add_child(sprite)
 
 static func record(asset: String, anchor: Vector2, extra: float = 0) -> Dictionary:
 	return {"asset":asset,"anchor":anchor,"depth":anchor.y+extra}

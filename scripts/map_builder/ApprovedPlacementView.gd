@@ -7,6 +7,8 @@ const ScreenLayout = preload("res://scripts/map_builder/ApprovedPlacementLayout.
 const Monsters = preload("res://scripts/map_builder/ApprovedMonsterPlacement.gd")
 const MonsterUI = preload("res://scripts/map_builder/ApprovedMonsterPlacementUI.gd")
 const Design=preload("res://scripts/ui/kit/UIKit.gd")
+const FeatureGuideToastScript = preload("res://scripts/ui/FeatureGuideToast.gd")
+const DecorRules = preload("res://scripts/map_builder/PlotDecorationRules.gd")
 const KIT := "res://assets/ui/kit/icons/icon_"
 var MINIMAP_BOUNDS := Rect2(-144,135,4000,2319)
 const UI_ART := "res://assets/maps/v130r_step2/ui/"
@@ -15,6 +17,7 @@ const BODY_FONT = preload("res://assets/fonts/NEXON_Maplestory_Light.otf")
 const START_CENTER := Vector2(1930,1390)
 const START_ZOOM := .75
 const ICONS := {"barracks":"build_barracks","recovery_nest":"build_recovery_nest","ward_core":"build_ward_core","watchtower":"build_watchtower","bait_treasure":"build_decoy_treasure","spikes":"build_spike_trap","sticky":"build_sticky_trap","push_pad":"build_push_pad","blast_mine":"build_blast_mine","fear_statue":"build_fear_statue"}
+const DECOR_ORDER := ["torch", "banner", "skulls", "crystal", "statue", "brazier"]
 var placement: Dictionary
 var baseline: Dictionary
 var terrain_data: Dictionary
@@ -33,6 +36,13 @@ var status_text: Label
 var palette_buttons := {}
 var build_filter := "all"
 var build_filter_buttons := {}
+var decor_kind := ""
+var decor_buttons := {}
+var decor_counts := {}
+var decor_preview_cell := Vector2i(-999,-999)
+var decor_preview_ok := false
+var valid_decor_cells: Array[Vector2i] = []
+var feature_guide_toast: Control
 var pointer_down := false
 var click_armed := false
 var press_position := Vector2.ZERO
@@ -279,7 +289,8 @@ func resize_workspace() -> void:
 	if not is_inside_tree(): return
 	size = get_viewport_rect().size
 	clear_context()
-	chrome.free(); palette_buttons.clear(); build_filter_buttons.clear(); costs.clear(); resource_rows.clear()
+	chrome.free(); palette_buttons.clear(); build_filter_buttons.clear(); decor_buttons.clear(); decor_counts.clear(); costs.clear(); resource_rows.clear()
+	feature_guide_toast = null
 	_mobile_actions_sig = ""
 	mini_viewport = null; mini_picture = null
 	build_chrome(); show_default()
@@ -354,7 +365,8 @@ func build_chrome() -> void:
 	var filter_defs := [
 		["all", root.continuity.localized("전체", "All", "全部")],
 		["facility", root.continuity.localized("시설", "Facilities", "设施")],
-		["trap", root.continuity.localized("함정", "Traps", "陷阱")]
+		["trap", root.continuity.localized("함정", "Traps", "陷阱")],
+		["decor", root.continuity.localized("장식", "Decor", "装饰")]
 	]
 	var filter_font_px := UISettings.scaled_font_size(14)
 	var filter_h := maxf(26.0 * factor, float(BODY_FONT.get_height(filter_font_px) + 10))
@@ -408,6 +420,43 @@ func build_chrome() -> void:
 		for number in costs[kind].get_children():
 			if number is Label: number.add_theme_font_size_override("font_size",UISettings.scaled_font_size(16)); number.position.y = 0; number.size = Vector2(46*factor,24*factor)
 		index += 1
+	var decor_idx := 0
+	for dec_id in DECOR_ORDER:
+		var spec: Dictionary = Assembly.DECOR_VISUALS.get(dec_id, {})
+		var dcard := create_tray_card(build_tray.get_node("Cards"), decor_idx, "decor_" + dec_id)
+		var icon_img := art_at(dcard, str(spec.get("path", KIT + "mana_64.png")), Rect2(Vector2(51, 28) * factor, Vector2(60, 60) * factor))
+		icon_img.modulate = spec.get("tint", Color.WHITE)
+		var dec_cost: Dictionary = DecorRules.cost(dec_id)
+		var cost_row := resource_line(dcard, dec_cost, Vector2(10, 8) * factor, 72 * factor)
+		for number in cost_row.get_children():
+			if number is Label:
+				number.add_theme_font_size_override("font_size", UISettings.scaled_font_size(16))
+				number.position.y = 0
+				number.size = Vector2(46 * factor, 24 * factor)
+		var count_lbl := tray_label(dcard, "0/%d" % DecorRules.per_kind_cap(dec_id), Rect2(Vector2(96, 6) * factor, Vector2(58, 24) * factor), 14, false, "support")
+		count_lbl.name = "DecorCount_" + dec_id
+		count_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		count_lbl.add_theme_color_override("font_color", Color("#e6c98a"))
+		decor_counts[dec_id] = count_lbl
+		var dtitle := tray_label(dcard, DecorRules.name_for(dec_id), Rect2(Vector2(6, 92) * factor, Vector2(150, 28) * factor), 16, true)
+		dtitle.add_theme_color_override("font_color", Color("#fff2db"))
+		var deffect := tray_label(dcard, _decor_card_text(dec_id), Rect2(Vector2(6, 122) * factor, Vector2(150, 64) * factor), 15, false, "support")
+		deffect.name = "DecorCardEffect_" + dec_id
+		deffect.add_theme_color_override("font_color", Color("#cbbdd6"))
+		dcard.tooltip_text = "%s (%dG)\n%s\n%s" % [
+			DecorRules.name_for(dec_id),
+			int(dec_cost.get("gold", 0)),
+			_decor_card_text(dec_id),
+			root.continuity.localized("빈 바닥 클릭·터치: 배치 / 놓인 장식 클릭: 제거(50% 환급)", "Click empty floor to place · click placed decor to remove (50% refund)", "点击空地放置 · 点击已放装饰可拆除（返还50%）")
+		]
+		dcard.gui_input.connect(func(event):
+			if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+				begin_decor(dec_id)
+				pointer_down = true; press_position = get_global_transform_with_canvas().affine_inverse() * event.global_position; pointer_position = press_position; click_armed = false
+				dcard.accept_event())
+		dcard.hide()
+		decor_buttons[dec_id] = dcard
+		decor_idx += 1
 	build_drag_ghost = art_at(chrome,UI_ART+"build_barracks.png",Rect2(0,0,128*factor,128*factor))
 	build_drag_ghost.name = "BuildDragGhost"; build_drag_ghost.modulate.a = .96; build_drag_ghost.hide()
 	facility_preview=panel_image(chrome,Rect2(0,bar.position.y-122,680,114))
@@ -544,9 +593,15 @@ func update_phase_controls() -> void:
 func update_card_selection() -> void:
 	for kind in palette_buttons:
 		palette_buttons[kind].get_node("SelectedFrame").visible = kind==build_kind
+	for dec_id in decor_buttons:
+		decor_buttons[dec_id].get_node("SelectedFrame").visible = dec_id==decor_kind
 
 func set_build_filter(next_filter: String) -> void:
-	build_filter = next_filter if next_filter in ["all", "facility", "trap"] else "all"
+	build_filter = next_filter if next_filter in ["all", "facility", "trap", "decor"] else "all"
+	if build_filter == "decor":
+		cancel_build()
+	else:
+		cancel_decor()
 	for fid in build_filter_buttons:
 		var fbtn: Button = build_filter_buttons[fid]
 		var active: bool = fid == build_filter
@@ -560,15 +615,38 @@ func set_build_filter(next_filter: String) -> void:
 		return
 	var factor := UISettings.text_scale * (1.15 if UISettings.is_mobile_input() else 1.0)
 	var vis_idx := 0
-	for kind in ICONS:
-		if not palette_buttons.has(kind):
-			continue
-		var card: Control = palette_buttons[kind]
-		var show_card := build_filter == "all" or (build_filter == "trap" and Placement.is_trap(kind)) or (build_filter == "facility" and not Placement.is_trap(kind))
-		card.visible = show_card
-		if show_card:
-			card.position.x = float(vis_idx) * build_tray.pitch
+	if build_filter == "decor":
+		for kind in palette_buttons:
+			palette_buttons[kind].hide()
+		for dec_id in DECOR_ORDER:
+			if not decor_buttons.has(dec_id):
+				continue
+			var dcard: Control = decor_buttons[dec_id]
+			dcard.show()
+			dcard.position.x = float(vis_idx) * build_tray.pitch
 			vis_idx += 1
+		show_feature_guide(
+			TutorialGuidanceHistory.GUIDE_DECORATIONS,
+			root.continuity.localized("장식 6종 전투 보너스", "6 Decorations · Combat Bonuses", "6种装饰 · 战斗加成"),
+			root.continuity.localized(
+				"장식 6종은 치명타·공격·둔화·마력·옥좌 방어·함정 피해를 소폭 올립니다(종류별 최대 3개 · 철거 시 50% 환급 · 무장식 클리어 가능).",
+				"6 decorations grant small crit, ATK, slow, Mana, Throne guard, or trap buffs (max 3 each · 50% refund · optional to clear).",
+				"6种装饰可小幅提升暴击、攻击、减速、魔力、王座减伤与陷阱伤害（每种上限3个 · 拆除返还50% · 无装饰也可通关）。"
+			),
+			false
+		)
+	else:
+		for dec_id in decor_buttons:
+			decor_buttons[dec_id].hide()
+		for kind in ICONS:
+			if not palette_buttons.has(kind):
+				continue
+			var card: Control = palette_buttons[kind]
+			var show_card := build_filter == "all" or (build_filter == "trap" and Placement.is_trap(kind)) or (build_filter == "facility" and not Placement.is_trap(kind))
+			card.visible = show_card
+			if show_card:
+				card.position.x = float(vis_idx) * build_tray.pitch
+				vis_idx += 1
 	var cards_node: Control = build_tray.get_node_or_null("Cards")
 	if cards_node != null:
 		cards_node.custom_minimum_size.x = maxf(1.0, float(vis_idx) * build_tray.pitch - 10.0 * factor)
@@ -592,15 +670,21 @@ func build_mobile_actions() -> void:
 		button.text = root.continuity.localized("취소","Cancel","取消") if id=="cancel" else (root.continuity.localized("회전","Rotate","旋转") if id=="rotate" else root.continuity.localized("확정","Confirm","确认"))
 		mobile_actions.add_child(button)
 		if id=="cancel": mobile_cancel = button; button.pressed.connect(cancel_mobile_action)
-		elif id=="confirm": mobile_confirm = button; button.pressed.connect(commit_preview)
+		elif id=="confirm": mobile_confirm = button; button.pressed.connect(_on_mobile_confirm)
 		else: mobile_rotate = button; button.pressed.connect(rotate_mobile_preview)
 	mobile_actions.hide()
+
+func _on_mobile_confirm() -> void:
+	if build_kind != "":
+		commit_preview()
+	elif decor_kind != "":
+		commit_decor_preview()
 
 func cancel_mobile_action() -> void:
 	if battle!=null:
 		battle_ui.cancel_command()
 	else:
-		monster_ui.cancel_drag(); monster_ui.close_info(); cancel_build(); clear_context()
+		monster_ui.cancel_drag(); monster_ui.close_info(); cancel_build(); cancel_decor(); clear_context()
 
 func _process(_delta: float) -> void:
 	if is_instance_valid(phase_button) and phase_panel.visible:
@@ -612,12 +696,12 @@ func _process(_delta: float) -> void:
 	var power_top: float = battle_ui.power_bar.position.y if battle!=null and is_instance_valid(battle_ui) and is_instance_valid(battle_ui.power_bar) else local_ui("build").position.y
 	if battle!=null and is_instance_valid(battle_ui) and is_instance_valid(battle_ui.heart_panel) and battle_ui.heart_panel.visible:
 		power_top = minf(power_top, battle_ui.heart_panel.position.y)
-	var m_sig: String = "%s|%s|%s|%s|%s|%s" % [str(battle!=null), build_kind, monster_ui.drag_id, str(command_pending), str(bool(preview.get("ok",false))), str(int(roundf(power_top)))]
+	var m_sig: String = "%s|%s|%s|%s|%s|%s|%s" % [str(battle!=null), build_kind, decor_kind, monster_ui.drag_id, str(command_pending), str(bool(preview.get("ok",false)) or decor_preview_ok), str(int(roundf(power_top)))]
 	if m_sig == _mobile_actions_sig: return
 	_mobile_actions_sig = m_sig
-	mobile_actions.visible = build_kind!="" or monster_ui.drag_id!="" or command_pending
-	mobile_confirm.visible = build_kind!=""
-	mobile_confirm.disabled = not preview.get("ok",false)
+	mobile_actions.visible = build_kind!="" or decor_kind!="" or monster_ui.drag_id!="" or command_pending
+	mobile_confirm.visible = build_kind!="" or decor_kind!=""
+	mobile_confirm.disabled = (not preview.get("ok",false)) if build_kind!="" else (not decor_preview_ok)
 	mobile_rotate.visible = build_kind!="" and not Placement.is_trap(build_kind)
 	if battle==null:
 		# Reuse the right phase panel while placing; leave the map feedback readable.
@@ -740,6 +824,20 @@ func update_wallet() -> void:
 		for key in price: costs[kind].get_node(key+"Number").text=str(price[key])
 		palette_buttons[kind].modulate = Color.WHITE if Placement.can_pay(placement,Placement.construction_cost(placement,kind)) and placement.stage>=rule.stage else Color(.5,.5,.5)
 		preload("res://scripts/ui/FontReadability.gd").readable_card_copy(palette_buttons[kind])
+	var placed_decor_rows: Array = placement.get("decorations", [])
+	var placed_decor_counts := {}
+	for dec_row in placed_decor_rows:
+		if dec_row is Dictionary:
+			var did := str(dec_row.get("id", ""))
+			placed_decor_counts[did] = int(placed_decor_counts.get(did, 0)) + 1
+	for dec_id in decor_buttons:
+		var dec_cnt := int(placed_decor_counts.get(dec_id, 0))
+		var dec_cap := DecorRules.per_kind_cap(dec_id)
+		if decor_counts.has(dec_id) and is_instance_valid(decor_counts[dec_id]):
+			decor_counts[dec_id].text = "%d/%d" % [dec_cnt, dec_cap]
+		var dec_ok: bool = bool(DecorRules.can_add_decoration(placed_decor_rows, dec_id).get("ok", false)) and Placement.can_pay(placement, DecorRules.cost(dec_id))
+		decor_buttons[dec_id].modulate = Color.WHITE if dec_ok else Color(.5, .5, .5)
+		preload("res://scripts/ui/FontReadability.gd").readable_card_copy(decor_buttons[dec_id])
 	if is_instance_valid(monster_ui): monster_ui.update_food()
 	update_phase_controls()
 
@@ -803,7 +901,7 @@ func update_minimap_outline() -> void:
 
 func minimap_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and event.pressed:
-		clear_context(); cancel_build()
+		clear_context(); cancel_build(); cancel_decor()
 		set_camera(MINIMAP_BOUNDS.position+event.position/mini_picture.size*MINIMAP_BOUNDS.size,camera_scale)
 		mini_picture.accept_event()
 
@@ -899,7 +997,7 @@ func cell_at(point: Vector2) -> Vector2i:
 	return Vector2i(Layout.unproject((point-world.position)/camera_scale,Placement.dimensions(placement).x).floor())
 
 func begin_build(kind: String, moving: String = "") -> void:
-	clear_context(); build_kind = kind; moving_id = moving; hover_cell = Vector2i(-999,-999)
+	clear_context(); cancel_decor(); build_kind = kind; moving_id = moving; hover_cell = Vector2i(-999,-999)
 	if UISettings.is_mobile_input(): mobile_facing = str(Placement.building(placement,moving).get("preferred","S"))
 	grab_offset = Vector2i.ZERO
 	sites_generation += 1
@@ -907,6 +1005,17 @@ func begin_build(kind: String, moving: String = "") -> void:
 	status_text.text = LanguageSettings.text(Placement.NAMES[kind])+LanguageSettings.text("map.choose_a_location")
 	valid_build_cells.clear(); update_card_selection()
 	build_drag_ghost.texture = texture(UI_ART+ICONS[kind]+".png")
+	if kind in ["push_pad", "blast_mine", "fear_statue"]:
+		show_feature_guide(
+			TutorialGuidanceHistory.GUIDE_TRAP_SYNERGY,
+			root.continuity.localized("함정 시너지 미리보기", "Trap Synergy Preview", "陷阱联动预览"),
+			root.continuity.localized(
+				"배치 미리보기 중 황금 연결선이 뜨면 인접 함정·시설과 시너지가 발동합니다. (밀치기·폭발 지뢰·공포 석상)",
+				"Gold link lines during placement show active trap & facility synergies (Push Pad, Blast Mine, Fear Statue).",
+				"放置预览出现金色连线时，即触发与邻近陷阱或设施的联动（弹射踏板·爆炸地雷·恐惧石像）。"
+			),
+			false
+		)
 	show_sites(kind,moving,generation)
 
 func show_sites(kind: String, moving: String, generation: int) -> void:
@@ -1027,6 +1136,142 @@ func cancel_build() -> void:
 	for parent in [sites_layer,preview_layer]:
 		if is_instance_valid(parent):
 			for child in parent.get_children(): child.free()
+
+func show_feature_guide(help_id: String, title_text: String, body_text: String, allow_late_cycle: bool = false, duration: float = 5.5) -> bool:
+	if not is_instance_valid(chrome) or root == null or not is_inside_tree():
+		return false
+	if root.get("start_flow") != null and (is_instance_valid(root.start_flow.guide) or ((root.start_flow.fresh or root.start_flow.replaying) and int(root.start_flow.guide_step) <= 4)):
+		return false
+	var day_val: int = int(placement.get("day", GameState.day))
+	var cycle_val: int = int(root.campaign_cycle_index)
+	if not TutorialGuidanceHistory.should_show_feature_guide(help_id, day_val, cycle_val, allow_late_cycle):
+		return false
+	TutorialGuidanceHistory.dismiss_help(help_id, true)
+	if is_instance_valid(feature_guide_toast):
+		feature_guide_toast.queue_free()
+		feature_guide_toast = null
+	var toast := FeatureGuideToastScript.new()
+	chrome.add_child(toast)
+	toast.configure(self, help_id, title_text, body_text, duration)
+	feature_guide_toast = toast
+	return true
+
+func _decor_card_text(dec_id: String) -> String:
+	match dec_id:
+		"torch": return root.continuity.localized("치명타 +3%", "Crit +3%", "暴击 +3%")
+		"banner": return root.continuity.localized("아군 공격 +4%", "Ally ATK +4%", "友军攻击 +4%")
+		"skulls": return root.continuity.localized("적 둔화 +3%", "Enemy Slow +3%", "敌人减速 +3%")
+		"crystal": return root.continuity.localized("시작 마력 +8", "Start MP +8", "初始魔力 +8")
+		"statue": return root.continuity.localized("옥좌 피해 -4%", "Throne DMG -4%", "王座减伤 -4%")
+		"brazier": return root.continuity.localized("함정 피해 +5%", "Trap DMG +5%", "陷阱伤害 +5%")
+	return ""
+
+func begin_decor(dec_id: String) -> void:
+	clear_context(); cancel_build(); cancel_decor()
+	decor_kind = dec_id
+	decor_preview_cell = Vector2i(-999,-999)
+	decor_preview_ok = false
+	valid_decor_cells.clear()
+	update_card_selection()
+	var blocked_cells := {}
+	for b in placement.get("buildings", []):
+		for bx in range(b.rect.position.x, b.rect.end.x):
+			for by in range(b.rect.position.y, b.rect.end.y):
+				blocked_cells[Vector2i(bx, by)] = true
+	for d in placement.get("decorations", []):
+		if d is Dictionary and d.get("cell") is Array and d.cell.size() == 2:
+			blocked_cells[Vector2i(int(d.cell[0]), int(d.cell[1]))] = true
+	var can_add: bool = bool(DecorRules.can_add_decoration(placement.get("decorations", []), dec_id).get("ok", false))
+	var can_afford: bool = Placement.can_pay(placement, DecorRules.cost(dec_id))
+	var dims := Placement.dimensions(placement)
+	for y in range(dims.y):
+		for x in range(dims.x):
+			var c := Vector2i(x, y)
+			if can_add and can_afford and not placement.water.has(c) and not placement.road_cells.has(c) and not blocked_cells.has(c):
+				valid_decor_cells.append(c)
+				if is_instance_valid(sites_layer):
+					cell_highlight(sites_layer, c, Color(.3, 1, .68, .18))
+	if is_instance_valid(status_text):
+		status_text.text = DecorRules.name_for(dec_id) + LanguageSettings.text("map.choose_a_location")
+
+func update_decor_preview(point: Vector2) -> void:
+	pointer_position = point
+	var cell := cell_at(point)
+	var nearest := cell
+	var best_d := 82.0 * ui_unit
+	for cand in valid_decor_cells:
+		var d := screen_cell(Vector2(cand) + Vector2(0.5, 0.5)).distance_to(point)
+		if d < best_d:
+			best_d = d
+			nearest = cand
+	cell = nearest
+	if cell == decor_preview_cell:
+		return
+	decor_preview_cell = cell
+	if is_instance_valid(preview_layer):
+		for child in preview_layer.get_children():
+			child.free()
+	decor_preview_ok = cell in valid_decor_cells
+	var tint := Color(.92, .85, .67, .9) if decor_preview_ok else Color(.3, .27, .23, .85)
+	if is_instance_valid(preview_layer):
+		cell_highlight(preview_layer, cell, tint)
+		var spec: Dictionary = Assembly.DECOR_VISUALS.get(decor_kind, {})
+		var tex: Texture2D = texture(str(spec.get("path", KIT + "mana_64.png")))
+		if tex != null:
+			var sprite := Sprite2D.new()
+			sprite.texture = tex
+			var h := float(spec.get("height", 56.0))
+			sprite.scale = Vector2.ONE * (h / maxf(1.0, tex.get_size().y))
+			sprite.position = project(Vector2(cell) + Vector2(0.5, 0.5)) + Vector2(0.0, -h * 0.42)
+			sprite.modulate = Color(spec.get("tint", Color.WHITE), 0.85 if decor_preview_ok else 0.45)
+			preview_layer.add_child(sprite)
+	if is_instance_valid(status_text):
+		status_text.text = DecorRules.name_for(decor_kind) + (LanguageSettings.text("map.ready_to_place") if decor_preview_ok else (" · " + LanguageSettings.text("map.cannot_place_here")))
+
+func commit_decor_preview() -> void:
+	if decor_kind == "" or not decor_preview_ok:
+		return
+	var res: Dictionary = Placement.place_decoration(placement, decor_kind, decor_preview_cell)
+	if not res.get("ok", false):
+		if is_instance_valid(status_text):
+			status_text.text = " · ".join(res.get("errors", [LanguageSettings.text("map.cannot_place_here")]))
+		cancel_decor()
+		return
+	placement = res
+	cancel_decor()
+	render_map()
+	update_wallet()
+	last_save_error = monster_ui.persist()
+	if is_instance_valid(status_text):
+		status_text.text = LanguageSettings.text("map.saved") if last_save_error == OK else LanguageSettings.text("map.test_save_failed_90") + str(last_save_error)
+
+func cancel_decor() -> void:
+	decor_kind = ""
+	decor_preview_cell = Vector2i(-999,-999)
+	decor_preview_ok = false
+	valid_decor_cells.clear()
+	pointer_down = false
+	click_armed = false
+	update_card_selection()
+	if is_instance_valid(status_text) and build_kind == "":
+		status_text.text = ""
+		status_text.show()
+	for parent in [sites_layer, preview_layer]:
+		if is_instance_valid(parent):
+			for child in parent.get_children():
+				child.free()
+
+func try_remove_decoration_at(cell: Vector2i) -> bool:
+	var res: Dictionary = Placement.remove_decoration(placement, cell)
+	if not res.get("ok", false):
+		return false
+	placement = res
+	render_map()
+	update_wallet()
+	last_save_error = monster_ui.persist()
+	if is_instance_valid(status_text):
+		status_text.text = root.continuity.localized("장식 제거 완료 (50% 환급)", "Decoration removed (50% refund)", "已拆除装饰（返还50%）")
+	return true
 
 func clear_context() -> void:
 	if is_instance_valid(phase_button):Design.design_button(phase_button,true,"stone")
@@ -1327,7 +1572,7 @@ func confirm_upgrade() -> void:
 func apply_action(next: Dictionary) -> bool:
 	if not next.get("ok",false): status_text.text = " · ".join(next.get("errors",[])); return false
 	preload("res://scripts/achievements/AchievementGameplay.gd").construction(placement,next,"","")
-	placement = next; clear_context(); cancel_build(); render_map(); update_wallet()
+	placement = next; clear_context(); cancel_build(); cancel_decor(); render_map(); update_wallet()
 	last_save_error = monster_ui.persist()
 	status_text.text = LanguageSettings.text("map.saved") if last_save_error==OK else LanguageSettings.text("map.test_save_failed_114")
 	return true
@@ -1352,6 +1597,32 @@ func _input(event: InputEvent) -> void:
 			if battle_ui.map_input(event): get_viewport().set_input_as_handled()
 		return
 	if is_instance_valid(monster_ui) and monster_ui.input_event(event): return
+	if decor_kind != "":
+		if event is InputEventMouseMotion:
+			for rect in ui_rects.values():
+				if rect.has_point(event.position): return
+			update_decor_preview(event.position)
+			get_viewport().set_input_as_handled()
+		elif event is InputEventMouseButton:
+			if event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
+				cancel_decor(); get_viewport().set_input_as_handled(); return
+			if event.button_index != MOUSE_BUTTON_LEFT: return
+			var over_decor_ui := false
+			for rect in ui_rects.values():
+				if rect.has_point(event.position): over_decor_ui = true
+			if over_decor_ui:
+				if not event.pressed: pointer_down = false
+				return
+			if event.pressed:
+				pointer_down = true; click_armed = true; press_position = event.position; update_decor_preview(event.position)
+			elif not event.pressed:
+				if click_armed or (pointer_down and event.position.distance_to(press_position) > 12):
+					update_decor_preview(event.position)
+					if decor_preview_ok: commit_decor_preview()
+					elif click_armed: cancel_decor()
+				pointer_down = false; click_armed = false
+			get_viewport().set_input_as_handled()
+		return
 	if build_kind=="": return
 	if event is InputEventMouseMotion:
 		for rect in ui_rects.values():
@@ -1387,10 +1658,12 @@ func _gui_input(event: InputEvent) -> void:
 		if monster_ui.map_input(event): accept_event()
 		else: super._gui_input(event)
 		return
-	if build_kind!="": return
+	if build_kind!="" or decor_kind!="": return
 	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT:
 		if event.pressed:
 			var c := cell_at(event.position)
+			if build_filter == "decor" and try_remove_decoration_at(c):
+				accept_event(); return
 			for b in placement.buildings:
 				if b.rect.has_point(c): select_building(b.id); accept_event(); return
 			clear_context()
@@ -1403,7 +1676,7 @@ func handle_key(event: InputEvent) -> bool:
 	if battle!=null and event is InputEventKey and event.pressed and event.keycode==KEY_ESCAPE and (battle_ui.pending_command!="" or battle_ui.pending_power!=""):
 		battle_ui.cancel_command(); return true
 	if UISettings.is_mobile_input() and event is InputEventKey and event.pressed and event.keycode==KEY_ESCAPE:
-		if build_kind!="" or monster_ui.drag_id!="" or monster_ui.selected!="" or (battle!=null and (battle_ui.pending_command!="" or battle_ui.pending_power!="")):
+		if build_kind!="" or decor_kind!="" or monster_ui.drag_id!="" or monster_ui.selected!="" or (battle!=null and (battle_ui.pending_command!="" or battle_ui.pending_power!="")):
 			cancel_mobile_action(); return true
 	if is_instance_valid(battle_start_notice):
 		if event is InputEventKey and event.pressed and event.keycode==KEY_ESCAPE: close_battle_start_notice()
@@ -1428,10 +1701,12 @@ func handle_key(event: InputEvent) -> bool:
 			var links: Array = root.update3_active_run.get("equipped_duo_links",[])
 			if links.size()>1: root._activate_update3_duo_link(str(links[1]))
 			return true
+		if event.keycode==KEY_H and not event.echo and not root.combat_paused and is_instance_valid(battle_ui) and is_instance_valid(battle_ui.heart_panel) and battle_ui.heart_panel.visible:
+			battle_ui.activate_heart(); return true
 		if event.keycode==KEY_SPACE: battle.set_pause_state(not root.combat_paused); return true
 	if event is InputEventKey and event.pressed:
 		if event.keycode==KEY_ESCAPE and monster_ui.mode=="place": monster_ui.cancel_drag(); monster_ui.close_info(); return true
-		if event.keycode==KEY_ESCAPE: cancel_build(); clear_context(); return true
+		if event.keycode==KEY_ESCAPE: cancel_build(); cancel_decor(); clear_context(); return true
 	return super.handle_key(event)
 
 func preparation_only() -> bool:
@@ -1653,7 +1928,7 @@ func set_preview_day(day: int) -> Dictionary:
 	if battle!=null: return {"ok":false,"errors":["battle active"]}
 	var result := Grade.advance(root,placement,monster_ui.assignments,day)
 	if not result.ok: return result
-	clear_context(); cancel_build()
+	clear_context(); cancel_build(); cancel_decor()
 	placement = result.layout; monster_ui.assignments = result.defenders
 	state = Layout.read(str(placement.grade))
 	monster_ui.food_income = GameState.effective_food_income(day) if food_enabled() else 15 if placement.grade=="F" else 23

@@ -5,6 +5,20 @@ signal history_changed
 const SETTINGS_PATH := "user://settings.cfg"
 const SETTINGS_SECTION := "tutorial_guidance_history"
 const NAME_ENTRY_GUIDE_ID := "HELP_NAME_ENTRY_GUIDE"
+const GUIDE_ROAD_PLACEMENT := "V152_GUIDE_ROAD_PLACEMENT"
+const GUIDE_TRAP_SYNERGY := "V152_GUIDE_TRAP_SYNERGY"
+const GUIDE_COUNTER_TELEGRAPH := "V152_GUIDE_COUNTER_TELEGRAPH"
+const GUIDE_DEMON_POWERS := "V152_GUIDE_DEMON_POWERS"
+const GUIDE_CASTLE_HEART := "V152_GUIDE_CASTLE_HEART"
+const GUIDE_DECORATIONS := "V152_GUIDE_DECORATIONS"
+const V152_GUIDE_IDS := [
+	GUIDE_ROAD_PLACEMENT,
+	GUIDE_TRAP_SYNERGY,
+	GUIDE_COUNTER_TELEGRAPH,
+	GUIDE_DEMON_POWERS,
+	GUIDE_CASTLE_HEART,
+	GUIDE_DECORATIONS
+]
 
 var dismissed_help_ids: Dictionary = {}
 
@@ -15,6 +29,16 @@ func _ready() -> void:
 
 func has_dismissed(help_id: String) -> bool:
 	return help_id != "" and dismissed_help_ids.has(help_id)
+
+
+func should_show_feature_guide(help_id: String, day: int = 1, cycle_index: int = 1, allow_late_cycle: bool = false) -> bool:
+	if help_id == "" or has_dismissed(help_id):
+		return false
+	if UISettings.tutorial_guidance_level == UISettings.TUTORIAL_GUIDANCE_OFF:
+		return false
+	if not allow_late_cycle and (day >= 10 or cycle_index >= 2):
+		return false
+	return true
 
 
 func dismiss_help(help_id: String, persist: bool = true) -> void:

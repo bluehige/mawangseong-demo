@@ -175,9 +175,6 @@ func setup(owner_view: Control, controller) -> void:
 	view.ui_rects["demon_powers"] = Rect2(power_bar.position*view.ui_unit,power_bar.size*view.ui_unit)
 	view.ui_rects["battle_status"] = Rect2(Vector2(20,125 if view.food_enabled() else 100)*view.ui_unit,Vector2(490,85)*view.ui_unit)
 	battle.root._build_update3_duo_link_combat_hud()
-	if not battle.root.get_meta("v150_power_hint_shown",false) and battle.demon_powers != null and battle.demon_powers.unlocked("dark_shockwave"):
-		battle.root.set_meta("v150_power_hint_shown",true)
-		show_power_notice(words("마왕 권능 해금 · 남은 마력으로 위기를 뒤집으세요","Demon Powers unlocked · spend spare Mana to turn the tide","魔王权能已解锁 · 消耗剩余魔力扭转战局"),3.8)
 	refresh()
 
 func button(parent: Control, path: String, point: Vector2, width: float, action: Callable, hint: String) -> TextureButton:
@@ -269,6 +266,57 @@ func show_power_notice(text_value: String, seconds: float = 1.8) -> void:
 	command_notice.text = text_value
 	notice_until = Time.get_ticks_msec()/1000.0 + seconds
 	command_notice.show()
+
+func notify_telegraph_started(_kind: String) -> void:
+	if battle == null or not battle.running or not is_instance_valid(view) or not view.has_method("show_feature_guide"):
+		return
+	view.show_feature_guide(
+		TutorialGuidanceHistory.GUIDE_COUNTER_TELEGRAPH,
+		words("특수 행동 저지 (COUNTER!)", "Interrupt Warning (COUNTER!)", "打断特殊行动（拦截成功！）"),
+		words(
+			"적 머리 위 경고 시 집중 공격 · 넉백/스턴 · 어둠 충격파 · 폭발 지뢰로 저지하면 기절과 추가 마력을 얻습니다.",
+			"When a warning bar appears, interrupt with Focus Attack, knockback/stun, Dark Shockwave, or Blast Mine for stun + bonus Mana.",
+			"敌方头顶出现蓄力警告时，用集火、击退/眩晕、暗影冲击波或爆炸地雷打断，可造成眩晕并获得额外魔力。"
+		),
+		false,
+		6.0
+	)
+
+func _maybe_show_combat_feature_guides() -> void:
+	if battle == null or not battle.running or not is_instance_valid(view) or not view.has_method("show_feature_guide"):
+		return
+	var flow = battle.root.get("start_flow")
+	if flow != null and (is_instance_valid(flow.guide) or not flow.command_seen):
+		return
+	var day_val: int = int(GameState.day)
+	var cycle_val: int = int(battle.root.campaign_cycle_index)
+	if battle.demon_powers != null and battle.demon_powers.unlocked("dark_shockwave") and battle.demon_powers.available_mana() >= battle.demon_powers.cost("dark_shockwave"):
+		if TutorialGuidanceHistory.should_show_feature_guide(TutorialGuidanceHistory.GUIDE_DEMON_POWERS, day_val, cycle_val, false):
+			var body_power: String = words(
+				"남은 마력으로 권능 4종을 발동할 수 있습니다. 아이콘 터치 후 목표 위치 탭 · 취소 버튼으로 해제.",
+				"Spend Mana to cast Demon Powers. Tap an icon, then tap a target · use Cancel to clear.",
+				"消耗魔力可施放魔王权能。点击图标后再点目标位置 · 点击取消按钮退出。"
+			) if UISettings.is_mobile_input() else words(
+				"남은 마력으로 권능 4종을 발동할 수 있습니다. [1]~[4] 단축키 · ESC 취소.",
+				"Spend Mana to cast Demon Powers. Keys [1]–[4] to cast · ESC to cancel.",
+				"消耗魔力可施放4种魔王权能。快捷键 [1]～[4] · ESC 取消。"
+			)
+			if view.show_feature_guide(TutorialGuidanceHistory.GUIDE_DEMON_POWERS, words("마왕 권능 사용법", "Using Demon Powers", "魔王权能用法"), body_power, false):
+				battle.root.set_meta("v150_power_hint_shown", true)
+				return
+	if is_instance_valid(heart_panel) and heart_panel.visible and is_instance_valid(heart_button):
+		if TutorialGuidanceHistory.should_show_feature_guide(TutorialGuidanceHistory.GUIDE_CASTLE_HEART, day_val, cycle_val, true):
+			var body_heart: String = words(
+				"게이지가 100% 차면 좌하단 성의 심장 버튼을 터치해 전투 중 1회 발동할 수 있습니다.",
+				"At 100% charge, tap the Castle Heart button on the lower left to activate once per battle.",
+				"充能满100%后，点击左下角城之心按钮即可每场战斗发动1次。"
+			) if UISettings.is_mobile_input() else words(
+				"게이지가 100% 차면 좌하단 심장 버튼 클릭 또는 [H] 키로 전투 중 1회 발동할 수 있습니다.",
+				"At 100% charge, click the Heart button or press [H] to activate once per battle.",
+				"充能满100%后，点击左下角城之心按钮或按 [H] 键即可每场战斗发动1次。"
+			)
+			if view.show_feature_guide(TutorialGuidanceHistory.GUIDE_CASTLE_HEART, words("성의 심장 전투 발동", "Castle Heart Activation", "城之心战斗发动"), body_heart, true):
+				preload("res://scripts/ui/TutorialButtonGlow.gd").attach(heart_button, TutorialGuidanceHistory.GUIDE_CASTLE_HEART)
 
 func show_command_notice(id: String) -> void:
 	notice_command = id
@@ -493,6 +541,7 @@ func refresh() -> void:
 	command_notice.visible = pending_command=="" and pending_power=="" and Time.get_ticks_msec()/1000.0<notice_until
 	view.placement.resources.mana = GameState.mana; view.placement.resources.gold = GameState.gold
 	view.update_wallet()
+	_maybe_show_combat_feature_guides()
 
 func _process(delta: float) -> void:
 	# Approved combat disables GameRoot's physics loop. Keep nonblocking story
@@ -531,6 +580,7 @@ func layout_vitals() -> void:
 	var avoid: Array = [battle_status,health_status,target_banner,command_notice]
 	if is_instance_valid(power_bar): avoid.append(power_bar)
 	if is_instance_valid(heart_panel) and heart_panel.visible: avoid.append(heart_panel)
+	if is_instance_valid(view.get("feature_guide_toast")): avoid.append(view.feature_guide_toast)
 	if battle.root.get("combat_story_feed")!=null: avoid.append(battle.root.combat_story_feed.panel)
 	if battle.root.get("v130r_story")!=null: avoid.append(battle.root.v130r_story.bark_panel)
 	for control in avoid:

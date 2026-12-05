@@ -54,6 +54,8 @@ func start_cast(enemy: Node, kind: String, on_complete: Callable, on_cancel: Cal
 	}
 	enemy.set_meta("telegraph_active", {"kind": kind, "label": label, "ratio": 0.0})
 	events.append({"event": "start", "kind": kind, "enemy": str(enemy.unit_id), "time": now})
+	if battle != null and battle.view != null and is_instance_valid(battle.view.battle_ui) and battle.view.battle_ui.has_method("notify_telegraph_started"):
+		battle.view.battle_ui.notify_telegraph_started(kind)
 	return true
 
 func tick(delta: float) -> void:
