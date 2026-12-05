@@ -1,0 +1,325 @@
+{
+  "result": "PASS",
+  "version": "1.5.2",
+  "screenshot_count": 36,
+  "steam_artwork_count": 6,
+  "metrics": {
+    "steam": {
+      "ko": {
+        "short_len": 105,
+        "body_len": 1479
+      },
+      "en": {
+        "short_len": 188,
+        "body_len": 2487
+      },
+      "zh_CN": {
+        "short_len": 78,
+        "body_len": 983
+      }
+    },
+    "google_play": {
+      "ko-KR": {
+        "title": 17,
+        "short_description": 44,
+        "full_description": 1026
+      },
+      "en-US": {
+        "title": 28,
+        "short_description": 77,
+        "full_description": 2089
+      },
+      "zh-CN": {
+        "title": 8,
+        "short_description": 42,
+        "full_description": 659
+      }
+    },
+    "release_notes": {
+      "ko-KR": 244,
+      "en-US": 456,
+      "zh-CN": 164
+    },
+    "screenshots": {
+      "pc/ko/01_demon_powers_battle.png": {
+        "size": [
+          1920,
+          1080
+        ],
+        "stddev": 37.53
+      },
+      "pc/ko/02_telegraph_counter.png": {
+        "size": [
+          1920,
+          1080
+        ],
+        "stddev": 37.6
+      },
+      "pc/ko/03_road_traps_synergy.png": {
+        "size": [
+          1920,
+          1080
+        ],
+        "stddev": 31.42
+      },
+      "pc/ko/04_castle_life_decorations.png": {
+        "size": [
+          1920,
+          1080
+        ],
+        "stddev": 32.05
+      },
+      "pc/ko/05_endings_archive_e18.png": {
+        "size": [
+          1920,
+          1080
+        ],
+        "stddev": 36.04
+      },
+      "pc/ko/06_cycle_hearts_extension.png": {
+        "size": [
+          1920,
+          1080
+        ],
+        "stddev": 32.23
+      },
+      "pc/en/01_demon_powers_battle.png": {
+        "size": [
+          1920,
+          1080
+        ],
+        "stddev": 37.94
+      },
+      "pc/en/02_telegraph_counter.png": {
+        "size": [
+          1920,
+          1080
+        ],
+        "stddev": 37.97
+      },
+      "pc/en/03_road_traps_synergy.png": {
+        "size": [
+          1920,
+          1080
+        ],
+        "stddev": 31.79
+      },
+      "pc/en/04_castle_life_decorations.png": {
+        "size": [
+          1920,
+          1080
+        ],
+        "stddev": 32.47
+      },
+      "pc/en/05_endings_archive_e18.png": {
+        "size": [
+          1920,
+          1080
+        ],
+        "stddev": 36.75
+      },
+      "pc/en/06_cycle_hearts_extension.png": {
+        "size": [
+          1920,
+          1080
+        ],
+        "stddev": 36.53
+      },
+      "pc/zh_CN/01_demon_powers_battle.png": {
+        "size": [
+          1920,
+          1080
+        ],
+        "stddev": 37.16
+      },
+      "pc/zh_CN/02_telegraph_counter.png": {
+        "size": [
+          1920,
+          1080
+        ],
+        "stddev": 37.22
+      },
+      "pc/zh_CN/03_road_traps_synergy.png": {
+        "size": [
+          1920,
+          1080
+        ],
+        "stddev": 31.2
+      },
+      "pc/zh_CN/04_castle_life_decorations.png": {
+        "size": [
+          1920,
+          1080
+        ],
+        "stddev": 31.82
+      },
+      "pc/zh_CN/05_endings_archive_e18.png": {
+        "size": [
+          1920,
+          1080
+        ],
+        "stddev": 36.02
+      },
+      "pc/zh_CN/06_cycle_hearts_extension.png": {
+        "size": [
+          1920,
+          1080
+        ],
+        "stddev": 30.17
+      },
+      "mobile/ko/01_demon_powers_battle.png": {
+        "size": [
+          1920,
+          1080
+        ],
+        "stddev": 38.63
+      },
+      "mobile/ko/02_telegraph_counter.png": {
+        "size": [
+          1920,
+          1080
+        ],
+        "stddev": 38.69
+      },
+      "mobile/ko/03_road_traps_synergy.png": {
+        "size": [
+          1920,
+          1080
+        ],
+        "stddev": 31.71
+      },
+      "mobile/ko/04_castle_life_decorations.png": {
+        "size": [
+          1920,
+          1080
+        ],
+        "stddev": 33.09
+      },
+      "mobile/ko/05_endings_archive_e18.png": {
+        "size": [
+          1920,
+          1080
+        ],
+        "stddev": 37.17
+      },
+      "mobile/ko/06_cycle_hearts_extension.png": {
+        "size": [
+          1920,
+          1080
+        ],
+        "stddev": 36.46
+      },
+      "mobile/en/01_demon_powers_battle.png": {
+        "size": [
+          1920,
+          1080
+        ],
+        "stddev": 39.26
+      },
+      "mobile/en/02_telegraph_counter.png": {
+        "size": [
+          1920,
+          1080
+        ],
+        "stddev": 39.21
+      },
+      "mobile/en/03_road_traps_synergy.png": {
+        "size": [
+          1920,
+          1080
+        ],
+        "stddev": 32.55
+      },
+      "mobile/en/04_castle_life_decorations.png": {
+        "size": [
+          1920,
+          1080
+        ],
+        "stddev": 33.99
+      },
+      "mobile/en/05_endings_archive_e18.png": {
+        "size": [
+          1920,
+          1080
+        ],
+        "stddev": 38.04
+      },
+      "mobile/en/06_cycle_hearts_extension.png": {
+        "size": [
+          1920,
+          1080
+        ],
+        "stddev": 41.7
+      },
+      "mobile/zh_CN/01_demon_powers_battle.png": {
+        "size": [
+          1920,
+          1080
+        ],
+        "stddev": 38.15
+      },
+      "mobile/zh_CN/02_telegraph_counter.png": {
+        "size": [
+          1920,
+          1080
+        ],
+        "stddev": 38.18
+      },
+      "mobile/zh_CN/03_road_traps_synergy.png": {
+        "size": [
+          1920,
+          1080
+        ],
+        "stddev": 31.45
+      },
+      "mobile/zh_CN/04_castle_life_decorations.png": {
+        "size": [
+          1920,
+          1080
+        ],
+        "stddev": 32.76
+      },
+      "mobile/zh_CN/05_endings_archive_e18.png": {
+        "size": [
+          1920,
+          1080
+        ],
+        "stddev": 37.02
+      },
+      "mobile/zh_CN/06_cycle_hearts_extension.png": {
+        "size": [
+          1920,
+          1080
+        ],
+        "stddev": 33.88
+      }
+    },
+    "steam_artwork": {
+      "steam_v152_cover_ko_800x450.png": [
+        800,
+        450
+      ],
+      "steam_v152_header_ko_1920x622.png": [
+        1920,
+        622
+      ],
+      "steam_v152_cover_en_800x450.png": [
+        800,
+        450
+      ],
+      "steam_v152_header_en_1920x622.png": [
+        1920,
+        622
+      ],
+      "steam_v152_cover_zh_CN_800x450.png": [
+        800,
+        450
+      ],
+      "steam_v152_header_zh_CN_1920x622.png": [
+        1920,
+        622
+      ]
+    }
+  },
+  "errors": []
+}

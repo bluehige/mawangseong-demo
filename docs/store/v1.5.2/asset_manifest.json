@@ -1,0 +1,340 @@
+{
+  "version": "1.5.2",
+  "files": [
+    {
+      "path": "docs/store/v1.5.2/START_HERE_KO.md",
+      "bytes": 1955,
+      "sha256": "0e7bc1aa31c91c6d777954e2fa2bdfacae60b2f26ef056eaf23ba550cc6ea9d6"
+    },
+    {
+      "path": "docs/store/v1.5.2/steam/STORE_PAGE_COPY_V152.md",
+      "bytes": 1779,
+      "sha256": "f42a186727f439c4d7efb7caa7150706d0e8b625568a591f4c04e202a42e493e"
+    },
+    {
+      "path": "docs/store/v1.5.2/steam/ANNOUNCEMENT_V152_KO.txt",
+      "bytes": 2553,
+      "sha256": "4df6510dbee22a5e9fb0bb2987ed7cf5264a2bb7cb5920c9a38674e051d2aa6e"
+    },
+    {
+      "path": "docs/store/v1.5.2/steam/ANNOUNCEMENT_V152_EN.txt",
+      "bytes": 2014,
+      "sha256": "9bf332eaab07a3494d288663f14a9a78167f40bdd122e5fbd1762a69777d5c6d"
+    },
+    {
+      "path": "docs/store/v1.5.2/steam/ANNOUNCEMENT_V152_ZH_CN.txt",
+      "bytes": 1855,
+      "sha256": "cb76356f2dff189c12da97d26723d0cd5a094771ecded155f35a77359857de08"
+    },
+    {
+      "path": "docs/store/v1.5.2/google_play/GOOGLE_PLAY_PRODUCTION_CHECKLIST_KO.md",
+      "bytes": 3276,
+      "sha256": "924a852a7bd92291140ff6b2cdb8937a8d4fa023a4b26c4a94102d29114b3400"
+    },
+    {
+      "path": "docs/store/v1.5.2/steam/store_copy_trilingual.json",
+      "bytes": 9024,
+      "sha256": "bb03214cf660c0215b895ae06ef4d9c342d471f6b4f9d847bc3da19c42109da9"
+    },
+    {
+      "path": "docs/store/v1.5.2/google_play/listing.json",
+      "bytes": 7116,
+      "sha256": "746b7ad1a630bc9760ba9e64f06e2f8c155ca6e59d7f8afd3e0980f12a24451a"
+    },
+    {
+      "path": "docs/store/v1.5.2/google_play/ko-KR/title.txt",
+      "bytes": 41,
+      "sha256": "b291b02e95f8ad33999d39d9a2258838a83d94a0c8c7f8d8f8e6017018de1c0e"
+    },
+    {
+      "path": "docs/store/v1.5.2/google_play/ko-KR/short_description.txt",
+      "bytes": 106,
+      "sha256": "bb9f3b7b2a44fafe413839e0cf874172a7ba90ac206f64d2bc1bedd171ab1acf"
+    },
+    {
+      "path": "docs/store/v1.5.2/google_play/ko-KR/full_description.txt",
+      "bytes": 2430,
+      "sha256": "f92f1f355b0150b20eda4ee22765ace529ed7359174e134d6947e6cfd258dc59"
+    },
+    {
+      "path": "docs/store/v1.5.2/google_play/en-US/title.txt",
+      "bytes": 28,
+      "sha256": "bb75d0dc3efcf57bec96aae3600328d033138001913df81d3e11018a1fd7ea77"
+    },
+    {
+      "path": "docs/store/v1.5.2/google_play/en-US/short_description.txt",
+      "bytes": 77,
+      "sha256": "37986c599546ad6ca96c8b0bd57848efb97e7fc66d0d441412cdcd40b95710f6"
+    },
+    {
+      "path": "docs/store/v1.5.2/google_play/en-US/full_description.txt",
+      "bytes": 2111,
+      "sha256": "ac2fd893d680c20d309cd22254d17075a39472d2569514d709e6e05ef6470d81"
+    },
+    {
+      "path": "docs/store/v1.5.2/google_play/zh-CN/title.txt",
+      "bytes": 24,
+      "sha256": "6452f81737094e5f67a160fc7968279900a23711c2f836539f79f461276ca5b3"
+    },
+    {
+      "path": "docs/store/v1.5.2/google_play/zh-CN/short_description.txt",
+      "bytes": 118,
+      "sha256": "306dc62a92fada7f37dccf3031af04f2c4d5c659587e555367fe641ba86cd42e"
+    },
+    {
+      "path": "docs/store/v1.5.2/google_play/zh-CN/full_description.txt",
+      "bytes": 1905,
+      "sha256": "185895bbbb316f6d9d8f8490df1f52f71e7fe1b92b260c2b4dd4e1bebb3aff2b"
+    },
+    {
+      "path": "docs/store/v1.5.2/google_play/release_notes_ko-en-zh-CN.txt",
+      "bytes": 1487,
+      "sha256": "29d7a6336344eb3a08bc004157f11e1e7df0a222bbd2dea24ab018b2cd73667d"
+    },
+    {
+      "path": "marketing/v1.5.2/screenshots/pc/ko/01_demon_powers_battle.png",
+      "bytes": 3244985,
+      "sha256": "38f4a12ba6598625d785e01547684ab71b4e4a248ae93199c75fc24e00577d16"
+    },
+    {
+      "path": "marketing/v1.5.2/screenshots/pc/ko/02_telegraph_counter.png",
+      "bytes": 3230574,
+      "sha256": "34b37dd87c46a5baea3954b3303a729bf30a0418b9326f002ccda3be785ca543"
+    },
+    {
+      "path": "marketing/v1.5.2/screenshots/pc/ko/03_road_traps_synergy.png",
+      "bytes": 2880440,
+      "sha256": "2782a93acf269f5c5ebddc03b159a751961ecb42876b95e5d464138d347c3b1c"
+    },
+    {
+      "path": "marketing/v1.5.2/screenshots/pc/ko/04_castle_life_decorations.png",
+      "bytes": 3056217,
+      "sha256": "5c38e1caaed313bd6d30c2815a4b3ebdc9c194b09e9972ed3a01cdcb5946b732"
+    },
+    {
+      "path": "marketing/v1.5.2/screenshots/pc/ko/05_endings_archive_e18.png",
+      "bytes": 1698511,
+      "sha256": "243f304bde1788968df489ace9cb2dff7580186387f62e45c4e2fdeff10b530a"
+    },
+    {
+      "path": "marketing/v1.5.2/screenshots/pc/ko/06_cycle_hearts_extension.png",
+      "bytes": 1107483,
+      "sha256": "bd53c6c4424f43f149345178fbc1e6dbd4c617c7574e5aee6c1e19b361bb560f"
+    },
+    {
+      "path": "marketing/v1.5.2/screenshots/pc/en/01_demon_powers_battle.png",
+      "bytes": 3261073,
+      "sha256": "28971677b0def05e48781e002500c3312dcbf93598882f5689948ee41dcc9aa9"
+    },
+    {
+      "path": "marketing/v1.5.2/screenshots/pc/en/02_telegraph_counter.png",
+      "bytes": 3247659,
+      "sha256": "db856f580532fc6cc35708e37cccd867f40bf0fc63352a9ef9df0be3a32f98f3"
+    },
+    {
+      "path": "marketing/v1.5.2/screenshots/pc/en/03_road_traps_synergy.png",
+      "bytes": 2886390,
+      "sha256": "aa45dedceaab45127ae73e08d289d31c696d54c88c19271308fda146a2cfaf72"
+    },
+    {
+      "path": "marketing/v1.5.2/screenshots/pc/en/04_castle_life_decorations.png",
+      "bytes": 3069189,
+      "sha256": "896562ed0ea01c1a9ebfe2c5e3790c2f45e9ea08f335579bc0b25e490d52d1d5"
+    },
+    {
+      "path": "marketing/v1.5.2/screenshots/pc/en/05_endings_archive_e18.png",
+      "bytes": 1719076,
+      "sha256": "699ba24ba9d7bba9ca0a82ad0b839ef43c359d31ba00e69c4a4e5fbfc35e0c60"
+    },
+    {
+      "path": "marketing/v1.5.2/screenshots/pc/en/06_cycle_hearts_extension.png",
+      "bytes": 1190847,
+      "sha256": "a31900a29ed1952f04245660e9a7951f553fdfdab5fb2a01b94336975f730ca1"
+    },
+    {
+      "path": "marketing/v1.5.2/screenshots/pc/zh_CN/01_demon_powers_battle.png",
+      "bytes": 3259899,
+      "sha256": "dcc27f8440ef85f5105a339ffcc2f396aa646e685161a3bdfd5c4911e1bf2f05"
+    },
+    {
+      "path": "marketing/v1.5.2/screenshots/pc/zh_CN/02_telegraph_counter.png",
+      "bytes": 3246516,
+      "sha256": "d90562d751956d1ce348a02e2e4e82bd2bcedf1959da9f0d992816035aafd9ae"
+    },
+    {
+      "path": "marketing/v1.5.2/screenshots/pc/zh_CN/03_road_traps_synergy.png",
+      "bytes": 2886542,
+      "sha256": "74cf51a527439ae01f14f452ee87e28b5be973f10fcb1d2e03fd5d32325a1560"
+    },
+    {
+      "path": "marketing/v1.5.2/screenshots/pc/zh_CN/04_castle_life_decorations.png",
+      "bytes": 3064081,
+      "sha256": "4591ffbc0d86e36437f86ad9f6181ec2f3231089106adaa7b9e0a95be9cd5a5d"
+    },
+    {
+      "path": "marketing/v1.5.2/screenshots/pc/zh_CN/05_endings_archive_e18.png",
+      "bytes": 1705336,
+      "sha256": "a9cd41181f56a2f94eb66677413ca3d840e5447692aebc5b9f62aed9432b3ba8"
+    },
+    {
+      "path": "marketing/v1.5.2/screenshots/pc/zh_CN/06_cycle_hearts_extension.png",
+      "bytes": 1141889,
+      "sha256": "414c9505824bd01c611fcab7ee181aa701650fc68d622dd10285c46f4592e553"
+    },
+    {
+      "path": "marketing/v1.5.2/screenshots/mobile/ko/01_demon_powers_battle.png",
+      "bytes": 3111917,
+      "sha256": "3a87ab4bfc6c57260a9c543e4607c763644cebee8171fa50a141c37897a2f25a"
+    },
+    {
+      "path": "marketing/v1.5.2/screenshots/mobile/ko/02_telegraph_counter.png",
+      "bytes": 3092030,
+      "sha256": "df5d59272789f28f499512512d8189083b8309f3dad985ab405a7c55e32947e2"
+    },
+    {
+      "path": "marketing/v1.5.2/screenshots/mobile/ko/03_road_traps_synergy.png",
+      "bytes": 2753597,
+      "sha256": "8aa45adab9873a5b6be28f442ad073b64b75c12b075174ed84befb0574697edc"
+    },
+    {
+      "path": "marketing/v1.5.2/screenshots/mobile/ko/04_castle_life_decorations.png",
+      "bytes": 2940790,
+      "sha256": "7fd2b4bb340ca901cdcae694e53ba11c5336f2ad140293d983558e30f69b9ed1"
+    },
+    {
+      "path": "marketing/v1.5.2/screenshots/mobile/ko/05_endings_archive_e18.png",
+      "bytes": 1718996,
+      "sha256": "daf2fc4485a38c6869d6222506ccfb67dc80ebd16a9d03a24d91ecec7113ccd3"
+    },
+    {
+      "path": "marketing/v1.5.2/screenshots/mobile/ko/06_cycle_hearts_extension.png",
+      "bytes": 1134252,
+      "sha256": "9b7cbb0c046fb1eb7bb47f2d4691ab711581f06e54ae92333337fa2892883d8b"
+    },
+    {
+      "path": "marketing/v1.5.2/screenshots/mobile/en/01_demon_powers_battle.png",
+      "bytes": 3123764,
+      "sha256": "dbc5cb05db806fc2f79a365fd032bc9b30f135bc881dc2d228f026fc971d5010"
+    },
+    {
+      "path": "marketing/v1.5.2/screenshots/mobile/en/02_telegraph_counter.png",
+      "bytes": 3103885,
+      "sha256": "56cb6d4b735eac0f6ad845b2142c2889161e79a3a3ac0ffa04b41a0db5da7f1c"
+    },
+    {
+      "path": "marketing/v1.5.2/screenshots/mobile/en/03_road_traps_synergy.png",
+      "bytes": 2755770,
+      "sha256": "48618b1ed8da93cfb51cd68915d333973e2911d7233ad2957fe13c44bd712c45"
+    },
+    {
+      "path": "marketing/v1.5.2/screenshots/mobile/en/04_castle_life_decorations.png",
+      "bytes": 2955691,
+      "sha256": "89eb311101f1191b7fc9291a6342aba8e6cfa1443711e07c5909709c70bf5b2f"
+    },
+    {
+      "path": "marketing/v1.5.2/screenshots/mobile/en/05_endings_archive_e18.png",
+      "bytes": 1738930,
+      "sha256": "90ed7bc72ffd378a6ad181247eb341bd756d0b8732e0d6caa45f60eadaf21ef1"
+    },
+    {
+      "path": "marketing/v1.5.2/screenshots/mobile/en/06_cycle_hearts_extension.png",
+      "bytes": 1222720,
+      "sha256": "d526ebd92990bf603121d29f81c0515fc09436e134b7b25d19d741b3c9d9c733"
+    },
+    {
+      "path": "marketing/v1.5.2/screenshots/mobile/zh_CN/01_demon_powers_battle.png",
+      "bytes": 3130886,
+      "sha256": "a09194eac35f9d29f8b7070b38f5b36d0a73f0cc39296981748422ae0b49f122"
+    },
+    {
+      "path": "marketing/v1.5.2/screenshots/mobile/zh_CN/02_telegraph_counter.png",
+      "bytes": 3113092,
+      "sha256": "90aef808158b85709ce1b10b119d7f6c2b16b322eba3612f6723f5e99c290022"
+    },
+    {
+      "path": "marketing/v1.5.2/screenshots/mobile/zh_CN/03_road_traps_synergy.png",
+      "bytes": 2765192,
+      "sha256": "717688448ba98feabadf9808f5da0879c7f871fdfafee087435fc0f4ff095fa9"
+    },
+    {
+      "path": "marketing/v1.5.2/screenshots/mobile/zh_CN/04_castle_life_decorations.png",
+      "bytes": 2954697,
+      "sha256": "699b580747b54b32542235b4dd5e5671418ebadf34fdcd87e3b8737038182e4c"
+    },
+    {
+      "path": "marketing/v1.5.2/screenshots/mobile/zh_CN/05_endings_archive_e18.png",
+      "bytes": 1720796,
+      "sha256": "8c3a610789750ea74dc62fd6f8c29274f521eff80e12dbb37a0afbad9926397e"
+    },
+    {
+      "path": "marketing/v1.5.2/screenshots/mobile/zh_CN/06_cycle_hearts_extension.png",
+      "bytes": 1179193,
+      "sha256": "6237e439425df2005f1b44029793b67535b890b99c386be82efd1efdd270cc13"
+    },
+    {
+      "path": "marketing/v1.5.2/steam_artwork/steam_v152_cover_ko_800x450.png",
+      "bytes": 745242,
+      "sha256": "cf7ccb8895e7cf552e3f72dfd8c7671aa4c29b7669d1fe5a923c997eb93deeef"
+    },
+    {
+      "path": "marketing/v1.5.2/steam_artwork/steam_v152_header_ko_1920x622.png",
+      "bytes": 2111544,
+      "sha256": "b9847a31b0f9542ebfe41a06be3e083744c5a75c89ecc8e4f31b7703d2575782"
+    },
+    {
+      "path": "marketing/v1.5.2/steam_artwork/steam_v152_cover_en_800x450.png",
+      "bytes": 730799,
+      "sha256": "611911180335e8162c2773f751c3f08410e637d59fc1df8649db2d418caf35f1"
+    },
+    {
+      "path": "marketing/v1.5.2/steam_artwork/steam_v152_header_en_1920x622.png",
+      "bytes": 2075997,
+      "sha256": "5adc04f538a2da4f73a9f767cda49cadce4122e1cedf356ac48869b86cdf4079"
+    },
+    {
+      "path": "marketing/v1.5.2/steam_artwork/steam_v152_cover_zh_CN_800x450.png",
+      "bytes": 751122,
+      "sha256": "93d6ed93cc91e85383c6b9db3b4f2d3d06c3dffb895dde82d0625cca2969f9ce"
+    },
+    {
+      "path": "marketing/v1.5.2/steam_artwork/steam_v152_header_zh_CN_1920x622.png",
+      "bytes": 2103006,
+      "sha256": "ff8ca228a814a81d3ed7f65ee3f38dc4e81446aa136497b8a35e7964d32de44e"
+    },
+    {
+      "path": "marketing/v1.5.2/contact_sheets/PC_KO.png",
+      "bytes": 1612840,
+      "sha256": "8521739ddd000e498dfa5e044a2836210e51e289a49c23d3f910b88f413b4d42"
+    },
+    {
+      "path": "marketing/v1.5.2/contact_sheets/PC_EN.png",
+      "bytes": 1654333,
+      "sha256": "d17eab7c2e5b653463c733806c7245ad94ccbacc9b8ab5c9f0ccfe403404785e"
+    },
+    {
+      "path": "marketing/v1.5.2/contact_sheets/PC_ZH_CN.png",
+      "bytes": 1616416,
+      "sha256": "63a8eb01ca229ad3a156b7f54d710fd1daf713b5b8fe0e989f48ac87c0e9523e"
+    },
+    {
+      "path": "marketing/v1.5.2/contact_sheets/MOBILE_KO.png",
+      "bytes": 1597408,
+      "sha256": "1efe4a88fa106a6bac76f24b49c7196feba5bc970ce47e2e58048bf2fb751472"
+    },
+    {
+      "path": "marketing/v1.5.2/contact_sheets/MOBILE_EN.png",
+      "bytes": 1646751,
+      "sha256": "f32946a3ec1d9503530188fba0166c76234ca0975fa983a41efe6c81419453db"
+    },
+    {
+      "path": "marketing/v1.5.2/contact_sheets/MOBILE_ZH_CN.png",
+      "bytes": 1608653,
+      "sha256": "0b4a5c4d6a2628f24a37e61e2afcf2cfd13ff32a44b884566b60d23a86683ef0"
+    },
+    {
+      "path": "marketing/v1.5.2/contact_sheets/STEAM_ARTWORK_OVERVIEW.png",
+      "bytes": 2877331,
+      "sha256": "65567b0a5ff67090c75541d34e30527656b6ba1c8a730e35f7745068e5bc8d25"
+    }
+  ]
+}

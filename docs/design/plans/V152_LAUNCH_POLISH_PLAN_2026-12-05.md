@@ -6,7 +6,7 @@
 - 예정 브랜치: `codex/v152` (`48cca693`에서 로컬 분기 후 준비된 기획 문서 3건 먼저 커밋)
 - 예정 버전: **`1.5.2`** (Windows 파일/제품 버전 `1.5.2.0`, Android `version/code=10502` / `version/name="1.5.2"`, 저장 스키마 **`v5` 유지** — `1.3.3~1.5.1` 구 저장 100% 하위 호환)
 - 채택 방향: **방향 2 — 정식 출시 완성도 강화형**
-- 상태: **Stage 0~4 완료 (S4-3 실기기 스모크는 Stage 6 AAB 빌드 후 확인) · Stage 5 대기**
+- 상태: **Stage 0~5 완료 · Stage 6 대기**
 
 ---
 
@@ -177,6 +177,7 @@ flowchart TD
 ### Stage 5. Steam & Google Play 정식 출시 스토어 전면 최신화
 
 > 현재 [docs/store/](../../../docs/store) 내 상점 소개·스크린샷 패키지는 `1.3.1~1.3.3` 기준에 머물러 있다. Google Play 프로덕션 정식 출시에 맞춰 `mawangseong/docs/store/v1.5.2/`를 신설하고 Steam + Google Play 상점 자산을 전면 갱신한다.
+> - **Stage 5 완료 결과**: [START_HERE_KO.md](../../../docs/store/v1.5.2/START_HERE_KO.md) · [validation.json](../../../docs/store/v1.5.2/validation.json) (`PASS`, `36`장 `1920×1080` 한·영·중 PC/모바일 스크린샷 + `6`종 Steam 공지 표지/헤더 + Steam/Play 문구·출시 노트 500자 이내·프로덕션 점검표 검증 완료, 실제 이미지는 `marketing/v1.5.2/` 보관)
 
 - **S5-1. 신규 1.5.2 스크린샷 세트 (`docs/store/v1.5.2/screenshots/`)**
   - PC (`1920×1080` 또는 `1280×720`) · 모바일 (`2340×1080`) 각 **6~8장** 구성 (언어 구성은 Stage 0 사용자 질문 #4 결정에 따름):
