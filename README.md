@@ -15,6 +15,7 @@ Godot 4.6.3 기반 2D 쿼터뷰 마왕성 방어·육성 전략 게임입니다.
 - **04장**: [함께 자라는 마왕성과 '136만 건 PASS의 배신' (`v1.4.0`)](docs/devlog/04_V140_GROWTH_DIFFICULTY_AND_136M_TEST_PARADOX.md)
 - **05장**: [내 식구 만들기, 전략 혁명, 그리고 3대 플랫폼 동시 출격 (`v1.4.1` → `v1.5.3`)](docs/devlog/05_V141_TO_V153_STRATEGY_REVOLUTION_AND_3PLATFORM_LAUNCH.md)
 - **06장**: [AI 협업 삽질 실록 · 피드백 원문집 · 유튜브 대본 팩트 키트](docs/devlog/06_AI_WORKFLOW_FAILURES_AND_YOUTUBE_SCRIPT_KIT.md)
+- **쓰레드·인스타·유튜브 가공용 1차 원본 창고 (`docs/devlog/raw/`)**: [원본 인덱스](docs/devlog/raw/INDEX.md) · [73일 1,227+커밋 전체 연표](docs/devlog/raw/TIMELINE_FULL_COMMITS.md) · [28대 버그·삽질 대백과](docs/devlog/raw/BUGS_AND_FAILURES_RAW.md) · [코미디 대사 원문](docs/devlog/raw/DIALOGUE_COMEDY_SAMPLES_RAW.md) · [멀티 AI 운영기](docs/devlog/raw/AI_MULTI_AGENT_OPS_RAW.md) · [32카드 JSON DB](docs/devlog/raw/STORY_CARDS_DATABASE.json)
 
 ## 최신 버전 현황 (`v1.5.3` / Android `10503`)
 

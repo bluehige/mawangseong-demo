@@ -70,6 +70,8 @@ flowchart LR
    1.4.1 애착 패치 & JSON 95.8% 경량화, 1.5.0 길목 자유 배치·함정 3종·카운터·마왕 권능·쉬움 78% 역전 버그·E18 일러스트 교체, 1.5.1~1.5.2 출시 마감, 1.5.3 고정 HP 현황판·안드로이드 드롭다운 핫픽스
 6. **[06장 — AI 협업 삽질 실록 · 피드백 원문집 · 유튜브 대본 팩트 키트](06_AI_WORKFLOW_FAILURES_AND_YOUTUBE_SCRIPT_KIT.md)**
    Claude(헤드) × Codex(일꾼) `_orchestra` 큐 운영에서 겪은 10대 함정, 개발자/사용자 실제 피드백 원문 모음, 유튜브 8~10부작 시리즈 기획표·썸네일 카피·B-roll 체크리스트
+7. **[원본 자료 창고 (`raw/`) — 쓰레드·인스타·유튜브 가공용 1차 원문·수치·JSON DB](raw/INDEX.md)**
+   압축 없는 1차 원본 9종: [73일·1,227+커밋 전체 연표](raw/TIMELINE_FULL_COMMITS.md) · [실제 발언 29선](raw/FEEDBACK_AND_QUOTES_RAW.md) · [코미디 대사 20줄+영/중 원문](raw/DIALOGUE_COMEDY_SAMPLES_RAW.md) · [아트·UI 7세대 변천사](raw/ART_AND_UI_EVOLUTION_RAW.md) · [28대 버그·삽질 대백과](raw/BUGS_AND_FAILURES_RAW.md) · [밸런스·성능 실측표](raw/BALANCE_AND_DATA_EXPERIMENTS_RAW.md) · [4대 플랫폼 출시 연대기](raw/PLATFORM_RELEASE_SAGA_RAW.md) · [멀티 AI 운영기 & 로컬 인계 29커밋](raw/AI_MULTI_AGENT_OPS_RAW.md) · [32개 구조화 스토리 카드 JSON](raw/STORY_CARDS_DATABASE.json) + 신규 원본 스크린샷 17종(`raw/screenshots/`)
 
 ---
 

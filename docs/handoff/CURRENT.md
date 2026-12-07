@@ -1,4 +1,11 @@
-# 현재 인계 — v1.5.3 YouTube 개발기 아카이브 & 원격 `main` 동기화 (`2026-12-07`)
+# 현재 인계 — v1.5.3 멀티채널(쓰레드·인스타·유튜브) 개발기 1차 원본 아카이브 확장 (`2026-12-08`)
+
+- **이번 작업**: 기존 유튜브 개발기 요약 허브(`docs/devlog/01~06`)에 더해, 쓰레드·인스타그램 카드뉴스/릴스·유튜브 롱폼으로 자유롭게 가공할 수 있는 압축 없는 1차 원본 창고 [`docs/devlog/raw/`](../devlog/raw/INDEX.md)(상세 마크다운 9종 + 32카드 구조화 JSON [`STORY_CARDS_DATABASE.json`](../devlog/raw/STORY_CARDS_DATABASE.json) + 중복 없는 신규 역사·상세 스크린샷 17종 `raw/screenshots/` + 로컬 워크스페이스 `HANDOFF_V140_HEAD.md` 29커밋·`.game-wiki/` DEC/INC/RULE 최초 공개)를 추가했다.
+- **제품 기준선 불변**: 게임 코드·데이터·저장 스키마 `v5`·기존 불변 태그(`v1.5.3 @ 1be15bd7`)는 변경하지 않았다. 다음 본편 확장은 `2.0.0` 대형 DLC #1 (`M0: 저장 v6`).
+
+---
+
+## 이전 인계 — v1.5.3 YouTube 개발기 아카이브 & 원격 `main` 동기화 (`2026-12-07`)
 
 - **이번 작업**: GitHub `origin/main`(`v1.3.0 @ d0e9436f`) 대비 368커밋 공백을 해소하고, 유튜브 「마왕성 개발기」 제작용 상세 아카이브([`docs/devlog/README.md`](../devlog/README.md) 및 01~06장 + 선별 스크린샷 34장 + 기존 20+ 증거 링크)와 `README.md` 최신화, `v1.5.0` 이미지 11종 정식 출처 문서(`assets/source/imagegen/v150_*/SOURCE.md`) 및 `repository-policy` 정합성 정비를 완료했다. 상세: [`V153_YOUTUBE_DEVLOG_ARCHIVE_2026-12-07.md`](V153_YOUTUBE_DEVLOG_ARCHIVE_2026-12-07.md).
 - **제품 기준선 불변**: 게임 코드·데이터·저장 스키마 `v5`·기존 불변 태그(`v1.5.3 @ 1be15bd7`)는 변경하지 않았다. 다음 본편 확장은 `2.0.0` 대형 DLC #1 (`M0: 저장 v6`).
