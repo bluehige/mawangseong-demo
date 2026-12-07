@@ -1,0 +1,23 @@
+{
+  "asset": "under_bed_shadow_shadow_assassin",
+  "kind": "row",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 2,
+  "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/SE/idle/attempt2.png",
+  "sha256": "ff9a5bda33432f2d5ec27c42e6bacb83c39ce7d8d505ec64f685f38a43ffd542",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-947c98c0-6b49-4981-804d-1845b68dfcc4.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 2,
+  "alpha_max": 253,
+  "transparent_fraction": 0.0,
+  "native_alpha": false,
+  "failures": [
+    "Missing genuine native alpha"
+  ],
+  "pass_all": false
+}

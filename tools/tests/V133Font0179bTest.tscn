@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tools/tests/V133Font0179bTest.gd" id="1"]
+
+[node name="V133Font0179bTest" type="Node"]
+script = ExtResource("1")

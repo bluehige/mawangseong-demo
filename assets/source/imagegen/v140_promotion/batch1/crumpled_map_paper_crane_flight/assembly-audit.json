@@ -1,0 +1,886 @@
+{
+  "selected_rows": [
+    {
+      "direction": "SE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/SE/idle/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            98,
+            189,
+            466,
+            466
+          ],
+          "scale": 0.6304347826086957,
+          "destination": [
+            12,
+            58
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            639,
+            188,
+            994,
+            465
+          ],
+          "scale": 0.6304347826086957,
+          "destination": [
+            16,
+            57
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1171,
+            191,
+            1528,
+            466
+          ],
+          "scale": 0.6304347826086957,
+          "destination": [
+            15,
+            60
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1700,
+            191,
+            2059,
+            464
+          ],
+          "scale": 0.6304347826086957,
+          "destination": [
+            15,
+            61
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/SE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            66,
+            251,
+            305,
+            441
+          ],
+          "scale": 0.9666666666666667,
+          "destination": [
+            12,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            430,
+            252,
+            668,
+            440
+          ],
+          "scale": 0.9666666666666667,
+          "destination": [
+            13,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            791,
+            251,
+            1029,
+            441
+          ],
+          "scale": 0.9666666666666667,
+          "destination": [
+            13,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1153,
+            252,
+            1391,
+            439
+          ],
+          "scale": 0.9666666666666667,
+          "destination": [
+            13,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1516,
+            251,
+            1754,
+            441
+          ],
+          "scale": 0.9666666666666667,
+          "destination": [
+            13,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1878,
+            252,
+            2118,
+            441
+          ],
+          "scale": 0.9666666666666667,
+          "destination": [
+            12,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/SE/attack/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            92,
+            247,
+            348,
+            448
+          ],
+          "scale": 0.8923076923076924,
+          "destination": [
+            14,
+            53
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            439,
+            248,
+            695,
+            448
+          ],
+          "scale": 0.8923076923076924,
+          "destination": [
+            14,
+            55
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            787,
+            255,
+            1047,
+            448
+          ],
+          "scale": 0.8923076923076924,
+          "destination": [
+            12,
+            60
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1135,
+            251,
+            1393,
+            448
+          ],
+          "scale": 0.8923076923076924,
+          "destination": [
+            13,
+            56
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1483,
+            248,
+            1740,
+            448
+          ],
+          "scale": 0.8923076923076924,
+          "destination": [
+            13,
+            54
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1830,
+            247,
+            2087,
+            448
+          ],
+          "scale": 0.8923076923076924,
+          "destination": [
+            13,
+            53
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/SE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            106,
+            292,
+            348,
+            473
+          ],
+          "scale": 0.9547325102880658,
+          "destination": [
+            12,
+            60
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            451,
+            292,
+            692,
+            473
+          ],
+          "scale": 0.9547325102880658,
+          "destination": [
+            13,
+            60
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            794,
+            289,
+            1036,
+            473
+          ],
+          "scale": 0.9547325102880658,
+          "destination": [
+            12,
+            57
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1138,
+            287,
+            1381,
+            473
+          ],
+          "scale": 0.9547325102880658,
+          "destination": [
+            12,
+            54
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1481,
+            292,
+            1723,
+            473
+          ],
+          "scale": 0.9547325102880658,
+          "destination": [
+            12,
+            60
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1826,
+            292,
+            2068,
+            473
+          ],
+          "scale": 0.9547325102880658,
+          "destination": [
+            12,
+            60
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/SE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            439,
+            281,
+            751,
+            525
+          ],
+          "scale": 0.7160493827160493,
+          "destination": [
+            16,
+            57
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1409,
+            317,
+            1733,
+            526
+          ],
+          "scale": 0.7160493827160493,
+          "destination": [
+            12,
+            83
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/SE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            142,
+            226,
+            436,
+            478
+          ],
+          "scale": 0.651685393258427,
+          "destination": [
+            32,
+            68
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            683,
+            257,
+            975,
+            482
+          ],
+          "scale": 0.651685393258427,
+          "destination": [
+            33,
+            86
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1187,
+            288,
+            1487,
+            482
+          ],
+          "scale": 0.651685393258427,
+          "destination": [
+            30,
+            107
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1698,
+            316,
+            2054,
+            483
+          ],
+          "scale": 0.651685393258427,
+          "destination": [
+            12,
+            124
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/NE/idle/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            87,
+            209,
+            454,
+            489
+          ],
+          "scale": 0.6321525885558583,
+          "destination": [
+            12,
+            55
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            632,
+            209,
+            997,
+            489
+          ],
+          "scale": 0.6321525885558583,
+          "destination": [
+            12,
+            56
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1174,
+            209,
+            1540,
+            489
+          ],
+          "scale": 0.6321525885558583,
+          "destination": [
+            12,
+            55
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1718,
+            209,
+            2083,
+            489
+          ],
+          "scale": 0.6321525885558583,
+          "destination": [
+            12,
+            55
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/NE/move/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            111,
+            258,
+            335,
+            435
+          ],
+          "scale": 1.031111111111111,
+          "destination": [
+            12,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            461,
+            257,
+            685,
+            435
+          ],
+          "scale": 1.031111111111111,
+          "destination": [
+            12,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            801,
+            257,
+            1026,
+            435
+          ],
+          "scale": 1.031111111111111,
+          "destination": [
+            12,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1145,
+            257,
+            1370,
+            435
+          ],
+          "scale": 1.031111111111111,
+          "destination": [
+            12,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1489,
+            257,
+            1714,
+            435
+          ],
+          "scale": 1.031111111111111,
+          "destination": [
+            12,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1833,
+            258,
+            2058,
+            435
+          ],
+          "scale": 1.031111111111111,
+          "destination": [
+            12,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/NE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            53,
+            261,
+            330,
+            467
+          ],
+          "scale": 0.8315412186379928,
+          "destination": [
+            13,
+            61
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            419,
+            267,
+            696,
+            467
+          ],
+          "scale": 0.8315412186379928,
+          "destination": [
+            13,
+            66
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            775,
+            281,
+            1052,
+            468
+          ],
+          "scale": 0.8315412186379928,
+          "destination": [
+            13,
+            78
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1127,
+            268,
+            1404,
+            467
+          ],
+          "scale": 0.8315412186379928,
+          "destination": [
+            13,
+            68
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1481,
+            261,
+            1760,
+            467
+          ],
+          "scale": 0.8315412186379928,
+          "destination": [
+            12,
+            61
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1836,
+            260,
+            2113,
+            467
+          ],
+          "scale": 0.8315412186379928,
+          "destination": [
+            13,
+            60
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/NE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            50,
+            245,
+            320,
+            463
+          ],
+          "scale": 0.8315412186379928,
+          "destination": [
+            15,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            413,
+            245,
+            681,
+            463
+          ],
+          "scale": 0.8315412186379928,
+          "destination": [
+            16,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            773,
+            245,
+            1045,
+            463
+          ],
+          "scale": 0.8315412186379928,
+          "destination": [
+            15,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1130,
+            245,
+            1409,
+            463
+          ],
+          "scale": 0.8315412186379928,
+          "destination": [
+            12,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1499,
+            245,
+            1768,
+            463
+          ],
+          "scale": 0.8315412186379928,
+          "destination": [
+            16,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1862,
+            245,
+            2130,
+            463
+          ],
+          "scale": 0.8315412186379928,
+          "destination": [
+            16,
+            52
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/NE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            321,
+            260,
+            771,
+            577
+          ],
+          "scale": 0.48945147679324896,
+          "destination": [
+            18,
+            77
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1379,
+            217,
+            1853,
+            577
+          ],
+          "scale": 0.48945147679324896,
+          "destination": [
+            12,
+            56
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/NE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            133,
+            260,
+            423,
+            499
+          ],
+          "scale": 0.6666666666666666,
+          "destination": [
+            31,
+            74
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            675,
+            274,
+            973,
+            499
+          ],
+          "scale": 0.6666666666666666,
+          "destination": [
+            28,
+            82
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1186,
+            310,
+            1514,
+            500
+          ],
+          "scale": 0.6666666666666666,
+          "destination": [
+            18,
+            106
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1709,
+            355,
+            2057,
+            504
+          ],
+          "scale": 0.6666666666666666,
+          "destination": [
+            12,
+            134
+          ],
+          "body_foot232": true
+        }
+      ]
+    }
+  ],
+  "simplifications": "one large crane,2 small escorts held close above feet,one simple tail fold",
+  "algorithm": "0183d whole-island-owner-v2; bay-group seeds for party/vehicle, same thresholds and common-row scale"
+}

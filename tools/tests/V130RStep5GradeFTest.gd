@@ -69,7 +69,7 @@ func direct() -> void:
 			expect(map.is_road(path[i]) and (not f.water.has(path[i]) or f.bridges.has(path[i])),"F path road or bridge")
 			if i>0: expect(Buildings.Defense.manhattan(path[i],path[i-1])==1,"F orthogonal steps")
 	for c in [Vector2(0,0),Vector2(21,15),Vector2(3.5,8.5)]: expect(Plan.unproject(Plan.project(c,22),22).distance_to(c)<.001,"F projection roundtrip")
-	expect(is_equal_approx(view.camera_scale,.75*view.ScreenLayout.unit(view.size)),"0087 F start uses same cells per viewport")
+	expect(is_equal_approx(view.camera_scale,float(view.start_solution.zoom)),"F opening uses the current workspace camera solution")
 	var defenders := fixture_defenders()
 	expect(Members.sanitize(f,defenders,view.monster_ui.members).size()==4,"four base species valid F slots")
 	var day14 := Grade.advance(game,f,defenders,14)
@@ -95,13 +95,15 @@ func direct() -> void:
 	evidence["migration"] = transition.moves
 	for stage_day in [[21,3],[28,4]]:
 		var later := Grade.advance(game,e,transition.defenders,stage_day[0])
-		expect(later.ok and later.layout.grade=="E" and later.layout.stage==stage_day[1],"D/C stages keep E map")
-		expect(later.layout.buildings==e.buildings,"later stages do not relocate buildings")
+		expect(later.ok and later.layout.grade==("D" if stage_day[1]==3 else "C") and later.layout.stage==stage_day[1],"later stages use their approved D/C map")
+		for old in e.buildings:
+			var row:=Buildings.building(later.layout,str(old.id))
+			expect(not row.is_empty() and row.level==old.level and row.paid==old.paid,"expansion preserves identity level and spending "+str(old.id))
 	expect(not Grade.advance(game,e,transition.defenders,14).ok,"no downgrade")
 	# Another barracks claims its type's default; the second must find a vacancy.
 	var crowded := f.duplicate(true)
 	var duplicate := Buildings.building(crowded,"barracks").duplicate(true)
-	duplicate.id = "barracks_custom"; duplicate.level = 2; duplicate.paid.gold += 100
+	duplicate.id = "barracks_custom"; duplicate.level = 2; duplicate.paid.gold = int(duplicate.paid.get("gold",0))+100
 	duplicate.rect.position = Vector2i(8,0)
 	crowded.buildings.append(duplicate)
 	crowded = Buildings.rebuild(crowded)

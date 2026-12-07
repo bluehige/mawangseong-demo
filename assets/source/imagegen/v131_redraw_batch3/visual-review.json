@@ -1,0 +1,76 @@
+{
+  "direct_image_views": 15,
+  "maximum_edge": 960,
+  "views": [
+    {
+      "path": "originals-review.png",
+      "phase": "input"
+    },
+    {
+      "path": "approved-style-reference.png",
+      "phase": "input"
+    },
+    {
+      "path": "gutter-guide-preview.png",
+      "phase": "input"
+    },
+    {
+      "path": "bibles-initial-review.png",
+      "phase": "new_bibles"
+    },
+    {
+      "path": "carryover-bibles-review.png",
+      "phase": "carryover_bibles"
+    },
+    {
+      "path": "animation-qa-1.png",
+      "phase": "five_species_checkpoint"
+    },
+    {
+      "path": "animation-qa-2.png",
+      "phase": "five_species_checkpoint"
+    },
+    {
+      "path": "animation-qa-2.png",
+      "phase": "full_batch"
+    },
+    {
+      "path": "animation-qa-3.png",
+      "phase": "full_batch"
+    },
+    {
+      "path": "animation-qa-4.png",
+      "phase": "full_batch"
+    },
+    {
+      "path": "animation-qa-5.png",
+      "phase": "full_batch"
+    },
+    {
+      "path": "animation-qa-6.png",
+      "phase": "full_batch"
+    },
+    {
+      "path": "animation-qa-7.png",
+      "phase": "full_batch"
+    },
+    {
+      "path": "animation-qa-8.png",
+      "phase": "full_batch"
+    },
+    {
+      "path": "spore-skill-detail.png",
+      "phase": "initial_candidate_visual_rejection"
+    }
+  ],
+  "all_species_contact_sheets_reviewed": true,
+  "rejected_candidates": [
+    "spore_doll/SE/skill/attempt1",
+    "spore_doll/NE/skill/attempt1"
+  ],
+  "replacement_directly_viewed": false,
+  "replacement_automated_gate": "Blue mushroom-cap 1-99 percentile width vs accepted idle must stay within 0.85-1.15; actual SE 0.9745-1.0312 and NE 0.9690-1.0239.",
+  "final_user_identity_and_taste_approval": "PENDING_HEAD_REVIEW",
+  "godot_executed": false,
+  "runtime_connection": false
+}

@@ -1,0 +1,602 @@
+{
+  "evidence_checks": "PASS",
+  "art_status": "success",
+  "draft_forms": 32,
+  "generation_count": 84,
+  "required_rows": 48,
+  "passed_rows": 48,
+  "missing": [],
+  "assembled_frames": 224,
+  "images_mapped_once": 167,
+  "raw_alpha": [
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/bible-original.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_shelter_plank/bible-original.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_rescue_lantern/bible-original.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/bible-original.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_rescue_lantern/SE/idle/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/SE/idle/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/SE/idle/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_shelter_plank/SE/idle/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_rescue_lantern/SE/move/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/SE/move/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/SE/move/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_shelter_plank/SE/move/attempt1.png",
+      "minimum": 66,
+      "maximum": 252,
+      "native": false
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_rescue_lantern/SE/attack/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/SE/attack/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/SE/attack/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_shelter_plank/SE/attack/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_rescue_lantern/SE/skill/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/SE/skill/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/SE/skill/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_shelter_plank/SE/skill/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_rescue_lantern/SE/hit/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/SE/hit/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/SE/hit/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_shelter_plank/SE/hit/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_rescue_lantern/SE/death/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/SE/death/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/SE/death/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_shelter_plank/SE/death/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_rescue_lantern/NE/idle/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/NE/idle/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/NE/idle/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_shelter_plank/NE/idle/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_rescue_lantern/NE/move/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/NE/move/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/NE/move/attempt1.png",
+      "minimum": 172,
+      "maximum": 252,
+      "native": false
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_shelter_plank/NE/move/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_rescue_lantern/NE/attack/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/NE/attack/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/NE/attack/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_shelter_plank/NE/attack/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_rescue_lantern/NE/skill/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/NE/skill/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/NE/skill/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_shelter_plank/NE/skill/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_rescue_lantern/NE/hit/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/NE/hit/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/NE/hit/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_shelter_plank/NE/hit/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_rescue_lantern/NE/death/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/NE/death/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/NE/death/attempt1.png",
+      "minimum": 35,
+      "maximum": 252,
+      "native": false
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_shelter_plank/NE/death/attempt1.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_rescue_lantern/portrait-base-original.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/portrait-base-original.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/portrait-base-original.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_shelter_plank/portrait-base-original.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_rescue_lantern/portrait-victory-original.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/portrait-victory-original.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/portrait-victory-original.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_shelter_plank/portrait-victory-original.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_rescue_lantern/portrait-wounded-original.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/portrait-wounded-original.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/portrait-wounded-original.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_shelter_plank/portrait-wounded-original.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_shelter_plank/SE/move/attempt2.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/SE/attack/attempt2.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_shelter_plank/SE/attack/attempt2.png",
+      "minimum": 221,
+      "maximum": 251,
+      "native": false
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/NE/move/attempt2.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/NE/death/attempt2.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_shelter_plank/SE/attack/attempt3.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_rescue_lantern/NE/idle/attempt2.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_rescue_lantern/NE/move/attempt2.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_rescue_lantern/NE/attack/attempt2.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_rescue_lantern/NE/skill/attempt2.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_rescue_lantern/NE/hit/attempt2.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_rescue_lantern/NE/death/attempt2.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/NE/skill/attempt2.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/NE/death/attempt2.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/NE/attack/attempt2.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/NE/death/attempt3.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_shelter_plank/NE/idle/attempt2.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_shelter_plank/NE/attack/attempt2.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_shelter_plank/NE/skill/attempt2.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    },
+    {
+      "path": "assets/source/imagegen/v140_promotion/bridge_troll_shelter_plank/NE/death/attempt2.png",
+      "minimum": 0,
+      "maximum": 255,
+      "native": true
+    }
+  ],
+  "profiles": [
+    {
+      "asset": "spore_healer_rescue_lantern",
+      "direction": "SE",
+      "frames": 28,
+      "complete": true,
+      "max_palette": 30.540535121870583,
+      "max_foot": 0.0,
+      "max_edge": 0
+    },
+    {
+      "asset": "spore_healer_rescue_lantern",
+      "direction": "NE",
+      "frames": 28,
+      "complete": true,
+      "max_palette": 29.1088217298473,
+      "max_foot": 0.0,
+      "max_edge": 0
+    },
+    {
+      "asset": "spore_healer_shelter_cap",
+      "direction": "SE",
+      "frames": 28,
+      "complete": true,
+      "max_palette": 34.17929288671213,
+      "max_foot": 0.0,
+      "max_edge": 0
+    },
+    {
+      "asset": "spore_healer_shelter_cap",
+      "direction": "NE",
+      "frames": 28,
+      "complete": true,
+      "max_palette": 31.593379345821134,
+      "max_foot": 0.0,
+      "max_edge": 0
+    },
+    {
+      "asset": "bridge_troll_queue_plank",
+      "direction": "SE",
+      "frames": 28,
+      "complete": true,
+      "max_palette": 37.993830967181346,
+      "max_foot": 0.0,
+      "max_edge": 0
+    },
+    {
+      "asset": "bridge_troll_queue_plank",
+      "direction": "NE",
+      "frames": 28,
+      "complete": true,
+      "max_palette": 35.74376139681589,
+      "max_foot": 0.0,
+      "max_edge": 0
+    },
+    {
+      "asset": "bridge_troll_shelter_plank",
+      "direction": "SE",
+      "frames": 28,
+      "complete": true,
+      "max_palette": 37.108291711987455,
+      "max_foot": 0.0,
+      "max_edge": 0
+    },
+    {
+      "asset": "bridge_troll_shelter_plank",
+      "direction": "NE",
+      "frames": 28,
+      "complete": true,
+      "max_palette": 35.284799425990194,
+      "max_foot": 0.0,
+      "max_edge": 0
+    }
+  ],
+  "comparisons": [
+    "spore_healer-branches.png",
+    "bridge_troll-branches.png",
+    "spore_healer-SE-animations.png",
+    "bridge_troll-SE-animations.png",
+    "half-size-comparison.png"
+  ],
+  "prohibited_changes": [],
+  "godot_run": "NOT_RUN",
+  "full_review": "NOT_REQUESTED",
+  "repository_policy": "UNSUPPORTED_SOURCE_ONLY"
+}

@@ -233,6 +233,21 @@ func required_specialization() -> Dictionary:
 	expect(false,"required specialization chosen through actual placement UI")
 	return {}
 
+func battle_day() -> Dictionary:
+	var result := await super.battle_day()
+	if result.has("error"): return result
+	# The DAY1 guide can replace the initial management view before combat.
+	var battle_view := view()
+	# The final-hit presentation defers real settlement. Frame-only waits in
+	# the historical audit must not let the B01 replay advance before it ends.
+	var settle_started := Time.get_ticks_msec()
+	while is_instance_valid(battle_view) and battle_view.finish_pending and Time.get_ticks_msec()-settle_started<10000:
+		await get_tree().create_timer(.01).timeout
+	expect(not is_instance_valid(battle_view) or not battle_view.finish_pending,"B01 replay waits for deferred settlement")
+	await frames(5); await drain(); await frames(2)
+	result.merge({"day":GameState.day,"screen":game.current_screen,"hp":GameState.demon_lord_hp,"max_hp":GameState.demon_lord_max_hp,"food":GameState.food,"gold":GameState.gold,"settlement":game.result_summary.duplicate(true)},true)
+	return result
+
 func campaign() -> void:
 	if case_name=="unit": await unit_cases(); return
 	await new_game()

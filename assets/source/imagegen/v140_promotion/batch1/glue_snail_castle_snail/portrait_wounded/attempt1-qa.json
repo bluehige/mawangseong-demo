@@ -1,0 +1,27 @@
+{
+  "asset": "glue_snail_castle_snail",
+  "kind": "portrait_wounded",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/portrait_wounded/attempt1.png",
+  "sha256": "1382fba38b09e8601cffd69875eafaf655797f7aa7a5b399fb42a922aae7e0f4",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-3a236c2c-925d-4317-b024-efc4b16eb4ff.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.37861490757486727,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/glue_snail_castle_snail/assembled/portrait_wounded-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 28176,
+    "after_resize": 2892
+  },
+  "pass_all": true
+}

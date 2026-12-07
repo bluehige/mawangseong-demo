@@ -1,0 +1,12 @@
+{
+  "species": "rat_union",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 901617,
+  "sha256": "ad994c428739b079b9a774b9f385706a8d2a8d11d165ad93a89a14f15b59fe47",
+  "pass_all": true
+}

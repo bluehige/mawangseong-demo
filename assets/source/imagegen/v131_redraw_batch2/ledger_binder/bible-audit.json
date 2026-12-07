@@ -1,0 +1,12 @@
+{
+  "species": "ledger_binder",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 721933,
+  "sha256": "9a2c8d3d425559a4aa17ee1853901f767660350a3924b2874a1f3f5716f8e1d9",
+  "pass_all": true
+}

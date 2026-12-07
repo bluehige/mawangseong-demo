@@ -9,7 +9,9 @@ static func formation_rooms(root: Node) -> Array[String]:
 				var id := str(slot.get("room_id",""))
 				if slot.get("linked_zone_ids",[]).has(zone_id) and root.rooms.has(id) and not result.has(id):
 					result.append(id)
-	return result if result.size()==2 else ["barracks","recovery"]
+	if result.size()!=2:
+		result.assign(["barracks","recovery"])
+	return result
 
 static func register_map_targets(root: Node) -> void:
 	if not Service.is_plot(root.graph): return

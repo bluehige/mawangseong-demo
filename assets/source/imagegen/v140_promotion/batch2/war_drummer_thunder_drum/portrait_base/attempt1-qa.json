@@ -1,0 +1,27 @@
+{
+  "asset": "war_drummer_thunder_drum",
+  "kind": "portrait_base",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/portrait_base/attempt1.png",
+  "sha256": "37ea0e062ac201510ee09c6f836c72ac9c56f284150221216dc5908d3800ef5c",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-0e8b6800-b7cd-404d-84fd-aee77a877af8.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.2438716044860593,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/assembled/portrait_base-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 32303,
+    "after_resize": 3901
+  },
+  "pass_all": true
+}

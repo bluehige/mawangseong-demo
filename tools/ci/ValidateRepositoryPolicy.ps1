@@ -389,13 +389,13 @@ if ($activeImagePaths.Count -gt 0) {
     $pathOwners = @{}
     foreach ($sourceDoc in $sourceDocs) {
         $content = Get-Content -Raw -Encoding utf8 -LiteralPath $sourceDoc
-        if ($content -notmatch '(?m)^- Generation model:\s*GPT internal image generation\s*$') {
+        if ($content -notmatch '(?m)^- Generation model:\s*(?:GPT internal image generation|Antigravity image-generator)\s*$') {
             Fail-Policy "image generation model is missing or invalid: $sourceDoc"
         }
         if ($content -notmatch '(?m)^- Generated date:\s*\d{4}-\d{2}-\d{2}\s*$') {
             Fail-Policy "image generation date is missing or invalid: $sourceDoc"
         }
-        if ($content -notmatch '(?m)^- Target version:\s*v\d+\.\d+(?:\.\d+)?\s*$') {
+        if ($content -notmatch '(?m)^- Target version:\s*v?\d+\.\d+(?:\.\d+)?\s*$') {
             Fail-Policy "image target version is missing or invalid: $sourceDoc"
         }
 
@@ -407,7 +407,8 @@ if ($activeImagePaths.Count -gt 0) {
             $content,
             '(?m)^- Runtime image path:\s*`?(?:res://)?((?:assets/|marketing/steam/)[^`\s]+\.(?:png|jpe?g|webp|gif))`?\s*$'
         )
-        if ($sourcePathMatches.Count -eq 0 -or $runtimePathMatches.Count -eq 0) {
+        $sourceOnlyRuntime = $content -match '(?m)^- Runtime image path:\s*`?N/A`?\s*$'
+        if ($sourcePathMatches.Count -eq 0 -or ($runtimePathMatches.Count -eq 0 -and -not $sourceOnlyRuntime)) {
             Fail-Policy "image source and runtime path fields are required: $sourceDoc"
         }
 

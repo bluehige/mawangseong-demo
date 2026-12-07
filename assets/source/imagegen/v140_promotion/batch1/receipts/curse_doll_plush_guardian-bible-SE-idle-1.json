@@ -1,0 +1,18 @@
+{
+  "job": {
+    "asset": "curse_doll_plush_guardian",
+    "kind": "bible",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "destination": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch1\\curse_doll_plush_guardian\\bible\\attempt1.png",
+    "prompt": "Use case: stylized-concept. ONE transparent RGBA CHARACTER BIBLE. Reference is approved concept, preserve its drastic promoted shape and all large equipment, never revert to base. APPROVED BOLD TIER2 DESIGN: ONE compact PLUSH BEAR GUARDIAN unit, a BIG broad soft cream-and-plum PATCHWORK TEDDY BEAR with oversized stitched mittens, padded shoulder armor, simple back thread spools and a glowing pink HEART PATCH. The small original beige button-eyed NUBI doll is clearly seated in an open chest pouch controlling it; exactly one doll and one bear, large simple shapes readable at128px, wide protective SE stance, no additional riders. COLOR DIRECTION: Cream/plum bear, teal shoulder patches, soft pink heart glow. Fixed production simplification: one bear,one doll in chest pouch,heart1,large mittens2,spools2. 0147 remake clean soft-painted modeled2D chibi, warm cute noble tone, restrained saturation, upper-left key light, cool ambient. NO white sticker outline or glowing perimeter around the entire unit. Natural material highlights are allowed, magic light only at existing local points. EXACTLY THREE separated full-body equal-scale views in equal thirds: FRONT, SE FRONT3/4 toward bottomRIGHT, NE BACK3/4 toward upperRIGHT. REAR view must show back of helmet/hood/cape/vehicle, not second front face. Each party/vehicle is ONE complete unit per third. Below views:7 color swatches ['D1C4AC', '8E7D9E', '6F9D98', 'C49BAE', 'A9B6AF', '77675C', '4A4652'] and concise English feature list, SIZE LARGE. Transparent margins, no background panel/paper/ground/shadow/checkerboard. All major shapes and local glow visible. Keep each entire view within central70% of its third.",
+    "referenced_image_paths": [
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\concept3\\curse_doll_plush_guardian\\attempt1.png"
+    ],
+    "job_path": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch1\\jobs\\curse_doll_plush_guardian-bible-SE-idle-1.json"
+  },
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-845950c8-d91d-4ae5-8410-d637726f8924.png",
+  "status": "RECORDED",
+  "source_sha256": "6305d4fa89dbab8da83109a0f98759a6747d7bdc52902918c679bf3d9dbcb46e"
+}

@@ -1,0 +1,34 @@
+{
+  "stone_sentinel_wall_colossus": {
+    "SE": "Front three-quarter facing bottom-right. Tall battlement lantern staff is SCREEN-RIGHT, same hand every frame; keep square tower shoulders and green cape.",
+    "NE": "True rear three-quarter facing upper-right, back towers and green cape toward camera. Lantern staff is SCREEN-LEFT, not mirrored to right; back tower window carries local amber magic when chest core occluded."
+  },
+  "stone_sentinel_rolling_boulder": {
+    "SE": "Front three-quarter bottom-right. Huge round stone mace is SCREEN-RIGHT, round shell and gauntlets remain full-size and broad.",
+    "NE": "True rear three-quarter upper-right; circular back rock plates dominate. Round mace remains SCREEN-LEFT, same anatomical hand, may be normally partly occluded by the broad shell. Do not swap hands or move mace onto back."
+  },
+  "war_drummer_marching_maestro": {
+    "SE": "Front SE face visible, exactly two baton sticks, one tall white plume/navy shako, two back drums plus front waist snare. Both sticks remain attached to their hands; do not exchange drum rack and front snare.",
+    "NE": "True NE BACK three-quarter facing upper-RIGHT, exact rear bible crop. TWO stacked back drums and rack are on SCREEN-RIGHT of the body, not left. Left hand baton is visible SCREEN-LEFT, other hand normally partly occluded. Back of navy shako/cape toward camera, no front face. Never horizontally mirror the body or rack. White plume top fixed in idle/move."
+  },
+  "war_drummer_thunder_drum": {
+    "SE": "Front SE, one huge barrel drum across chest, TWO short lightning mallets, horned iron helmet, broad blue back-banner arch with two small lanterns. Preserve all large masses.",
+    "NE": "True NE BACK three-quarter upper-RIGHT, exact rear bible crop. Blue lightning ARC is SCREEN-LEFT, red scarf/cape tail fans to SCREEN-RIGHT. Back of iron helmet and banner arch toward camera. Do not mirror those sides. Huge front barrel normally partly occluded, never moved onto back. TWO lightning mallets attached to hands."
+  },
+  "moon_tracker_full_moon_sniper": {
+    "SE": "Front SE facing/aiming RIGHT. Huge crescent bow and arrow tip SCREEN-RIGHT, quiver SCREEN-LEFT, same hands. Preserve compact moon disc and silver/navy armor.",
+    "NE": "TRUE BACK three-quarter facing and aiming upper-RIGHT as final NE bible. Huge bow on SCREEN-RIGHT and arrow points RIGHT; back hood/quiver toward camera, quiver SCREEN-LEFT, tail/cape sweep LEFT. Never aim left, never mirror the body or add a front face. Bow and moon remain full-size."
+  },
+  "moon_tracker_constellation_guide": {
+    "SE": "Front SE face visible, large star lantern staff SCREEN-RIGHT, broad teal-lined violet constellation cloak and three close star spirits. NO bow. In idle/move the THREE star spirits stay at fixed positions relative to hood; highest star stays on EXACTLY the same horizontal line, no orbit/bob, under1% total height variation. Tiny robe/hand motion only.",
+    "NE": "True rear NE, back of hood/robe and constellation cloak face camera; lantern staff SCREEN-LEFT, back scroll/quiver-shaped case and tail SCREEN-RIGHT exactly as bible. Three close star spirits remain above shoulders, no front face, no mirrored staff. In idle/move the THREE star spirits stay at fixed positions relative to hood; highest star stays on EXACTLY the same horizontal line, no orbit/bob, under1% total height variation. Tiny robe/hand motion only."
+  },
+  "mimic_porter_golden_vault": {
+    "SE": "Front SE, key-lantern staff SCREEN-RIGHT, original box lid mouth/teeth/red tongue and two dial eye ornaments stay on BOX. Broad squat safe body, top coin/gem pile and crown hinges remain.",
+    "NE": "True rear NE, reinforced brown/gold BACK chest panels toward camera, key-lantern staff SCREEN-LEFT, top crown/coins/jewel remain. No rear mouth, tongue or eyes. Front gems/coin seal normally occluded: skill brightens existing key-lantern core and visible top teal jewel instead; never invent a new rear face or huge back seal. In idle/move key lantern has a FIXED hand position and exactly ONE rear-visible top teal jewel stays at the SAME position/size. Other front jewels normally hidden, do not add/remove side gems or pulse their size. No arm sway or changing gem layout, fixed opaque material/light area; tiny feet motion only."
+  },
+  "mimic_porter_surprise_box": {
+    "SE": "Front SE, large STAR WAND SCREEN-RIGHT, toothy star lid and spring neck attached to original BOX. Huge purple ribbon/base panels and two feet remain, no separate humanoid head. For attack keep TOP STAR CREST at constant height and spring length constant: close only lower jaw/retract tongue at F3 with a tiny lid hinge tilt. No spring compression or head drop, under1% top-height change. Preserve full star lid and ribbon.",
+    "NE": "True rear NE: flat back of large star lid and huge purple ribbon bow toward camera, star wand SCREEN-LEFT. Original front mouth/tongue normally hidden; NO rear face or new eyes. Skill may brighten existing rear-visible wand rim and ribbon star clasp, no global glow. Keep spring, full star lid and broad ribbon every frame. In idle/move highest lid crest stays fixed, no spring bob."
+  }
+}

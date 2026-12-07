@@ -1,0 +1,318 @@
+{
+  "targetSpecies": "spider_tailor",
+  "speciesIndex": 1,
+  "phase": "bible",
+  "directionIndex": 0,
+  "slotIndex": 0,
+  "attempt": 1,
+  "done": true,
+  "history": [
+    {
+      "species": "spider_tailor",
+      "phase": "bible",
+      "dir": "SE",
+      "slot": "idle",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/spider_tailor/bible-original.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-be98ceed-38e8-48c4-9496-90ee41cbbb01.png"
+    },
+    {
+      "species": "spider_tailor",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "idle",
+      "attempt": 1,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "height spread 6.62%, must be <= 4%; palette distance 33.27 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/spider_tailor/SE/idle/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-883e5b3d-8de7-45a0-92c9-9c878e8ca877.png"
+    },
+    {
+      "species": "spider_tailor",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "idle",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/spider_tailor/SE/idle/attempt2.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-bd57c1c1-7374-4043-a222-272cabdda3ea.png"
+    },
+    {
+      "species": "spider_tailor",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "move",
+      "attempt": 1,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "geometry/noise frame 4",
+        "geometry/noise frame 5",
+        "height spread 5.30%, must be <= 4%; palette distance 36.06 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/spider_tailor/SE/move/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-7b2c7726-5432-4c88-b986-72f4352101b7.png"
+    },
+    {
+      "species": "spider_tailor",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "move",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/spider_tailor/SE/move/attempt2.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-a79f7fae-f716-4814-b6a2-d235cbf0c8a3.png"
+    },
+    {
+      "species": "spider_tailor",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "attack",
+      "attempt": 1,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "geometry/noise frame 4",
+        "geometry/noise frame 5",
+        "height spread 14.97%, must be <= 12%; palette distance 33.66 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/spider_tailor/SE/attack/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-86387ff8-c8a1-4ff3-bc1d-a12d50fae2da.png"
+    },
+    {
+      "species": "spider_tailor",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "attack",
+      "attempt": 2,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "geometry/noise frame 4",
+        "geometry/noise frame 5",
+        "height spread 19.44%, must be <= 12%; palette distance 31.70 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/spider_tailor/SE/attack/attempt2.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-64976425-05d6-448f-beed-ca0528dd4369.png"
+    },
+    {
+      "species": "spider_tailor",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "attack",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/spider_tailor/SE/attack/attempt3.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-9aeb50fe-02c4-47db-a124-34adbe278933.png"
+    },
+    {
+      "species": "spider_tailor",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "skill",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/spider_tailor/SE/skill/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-08447825-ca5a-4841-90bc-affa3ae300fc.png"
+    },
+    {
+      "species": "spider_tailor",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "hit",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/spider_tailor/SE/hit/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-a77c990b-8ce6-402d-bfce-e99f210e081e.png"
+    },
+    {
+      "species": "spider_tailor",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "death",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/spider_tailor/SE/death/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-5f3593c1-9e87-4c63-a810-af436a52a8fb.png"
+    },
+    {
+      "species": "spider_tailor",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "idle",
+      "attempt": 1,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "height spread 9.87%, must be <= 4%; palette distance 30.35 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/spider_tailor/NE/idle/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-e2235001-ff6d-4bce-ad8b-5aa18623f061.png"
+    },
+    {
+      "species": "spider_tailor",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "idle",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/spider_tailor/NE/idle/attempt2.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-ad483cd6-b4ba-4b29-9c5f-43271aad3a1f.png"
+    },
+    {
+      "species": "spider_tailor",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "move",
+      "attempt": 1,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "geometry/noise frame 4",
+        "geometry/noise frame 5",
+        "height spread 4.67%, must be <= 4%; palette distance 30.69 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/spider_tailor/NE/move/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-cf69371c-33b3-4419-95db-0491ffedcb64.png"
+    },
+    {
+      "species": "spider_tailor",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "move",
+      "attempt": 2,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "geometry/noise frame 4",
+        "geometry/noise frame 5",
+        "height spread 5.30%, must be <= 4%; palette distance 29.08 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/spider_tailor/NE/move/attempt2.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-d3b98c8d-a78c-4edf-9fbd-89885a2a77f4.png"
+    },
+    {
+      "species": "spider_tailor",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "move",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/spider_tailor/NE/move/attempt3.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-8cce9e16-e85f-4883-8215-b82bef7f6258.png"
+    },
+    {
+      "species": "spider_tailor",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "attack",
+      "attempt": 1,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "geometry/noise frame 4",
+        "geometry/noise frame 5",
+        "height spread 17.02%, must be <= 12%; palette distance 34.21 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/spider_tailor/NE/attack/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-8b006c4c-277d-4d5e-ad7b-3f18b94fb0fc.png"
+    },
+    {
+      "species": "spider_tailor",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "attack",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/spider_tailor/NE/attack/attempt2.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-829e6aec-8b4b-4541-9ae9-32e626037bda.png"
+    },
+    {
+      "species": "spider_tailor",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "skill",
+      "attempt": 1,
+      "passed": false,
+      "failures": [
+        "Missing full-body components"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/spider_tailor/NE/skill/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-daef742e-00c4-4b52-9146-a508207d40c0.png"
+    },
+    {
+      "species": "spider_tailor",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "skill",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/spider_tailor/NE/skill/attempt2.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-3082c8ab-4343-4a08-bc16-892a2a46bee4.png"
+    },
+    {
+      "species": "spider_tailor",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "hit",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/spider_tailor/NE/hit/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-77cd9b16-f40e-4456-91d4-11e4953b3046.png"
+    },
+    {
+      "species": "spider_tailor",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "death",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/spider_tailor/NE/death/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-f46ea99a-19cd-41d9-aea8-c3be4f134d52.png"
+    }
+  ],
+  "calls": 22,
+  "idleAttempt": {},
+  "lastFailure": ""
+}

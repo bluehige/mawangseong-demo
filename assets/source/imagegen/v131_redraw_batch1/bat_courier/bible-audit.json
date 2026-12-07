@@ -1,0 +1,12 @@
+{
+  "species": "bat_courier",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 796059,
+  "sha256": "7f77ce98a1a6a46a7ce51518b9d3ab77ff5e7fcc79e3984bb5fa0d55948f3247",
+  "pass_all": true
+}

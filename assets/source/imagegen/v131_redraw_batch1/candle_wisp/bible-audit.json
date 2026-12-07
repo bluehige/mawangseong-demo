@@ -1,0 +1,12 @@
+{
+  "species": "candle_wisp",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 877394,
+  "sha256": "c03af379f383020fc5d61433d1c61bbc87cfcf21cf733cffa2c5326da47b3d21",
+  "pass_all": true
+}

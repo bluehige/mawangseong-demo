@@ -1,0 +1,284 @@
+{
+  "asset": "rat_union_grand_union",
+  "kind": "row",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/SE/idle/attempt1.png",
+  "sha256": "c34a7a3ea243a6d1ddfcaed0a8bb9703c23ac260b9999b8a68b173096e18e1e3",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-fba06c11-bb86-43fb-8001-fadfbe320f9b.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.7540870496423593,
+  "native_alpha": true,
+  "failures": [],
+  "frames": [
+    {
+      "slot": "idle",
+      "frame": 0,
+      "cell": 0,
+      "height": 181,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 50.897038995720116,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.5494505494505495,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "idle",
+      "frame": 1,
+      "cell": 1,
+      "height": 182,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 50.544917629384244,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.5494505494505495,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "idle",
+      "frame": 2,
+      "cell": 2,
+      "height": 181,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 51.06865894971911,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.5494505494505495,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "idle",
+      "frame": 3,
+      "cell": 3,
+      "height": 181,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 51.29267607105531,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.5494505494505495,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": false,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "consistency": {
+    "silhouette_area": [
+      22467,
+      22401,
+      22113,
+      22183
+    ],
+    "area_spread_fraction": 0.015880848773047417,
+    "area_cv": 0.006594131961965903,
+    "mean_rgb": [
+      [
+        152.52967786032266,
+        113.87875423189453,
+        62.956312499342786
+      ],
+      [
+        153.03048445049075,
+        113.94786405185587,
+        62.7979116205036
+      ],
+      [
+        152.8560378033214,
+        113.39053350239604,
+        61.83904714545126
+      ],
+      [
+        153.31591092755548,
+        113.84272085898294,
+        62.25010968736151
+      ]
+    ],
+    "max_pairwise_mean_rgb_distance": 1.26220131679243,
+    "body_centroids": [
+      [
+        123.83802910936039,
+        151.86718297948102
+      ],
+      [
+        123.19146466675595,
+        151.45716709075487
+      ],
+      [
+        123.96119929453263,
+        152.49708316374983
+      ],
+      [
+        123.9083081639093,
+        152.40932245413154
+      ]
+    ],
+    "equipment_proxies": {
+      "cart": {
+        "frames": [
+          {
+            "pixels": 9483,
+            "centroid": [
+              127.1144152694295,
+              147.38015395971738
+            ]
+          },
+          {
+            "pixels": 9485,
+            "centroid": [
+              126.92440695835529,
+              147.04723247232474
+            ]
+          },
+          {
+            "pixels": 9425,
+            "centroid": [
+              127.02705570291778,
+              148.3831299734748
+            ]
+          },
+          {
+            "pixels": 9253,
+            "centroid": [
+              126.09845455527937,
+              147.73133037933644
+            ]
+          }
+        ],
+        "presence_proxy": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "presence_fraction": 1.0,
+        "min_to_median_area_ratio": 0.9787391580283478,
+        "max_centroid_shift_px": 1.3398353997186596
+      }
+    },
+    "glow_bright_color_pixels": [
+      6506,
+      6510,
+      6522,
+      6484
+    ],
+    "limits": {
+      "area_spread": 0.18,
+      "mean_rgb_delta": 22,
+      "equipment_centroid_px": 10
+    },
+    "limitations": "Equipment is COLOR+REGION proxy, not semantic detection. Presence/occlusion and skill brighter-glow require human contact-sheet confirmation. Death silhouette/position changes are intentional and reported, not forced equal.",
+    "failures": [],
+    "pass_all": true
+  },
+  "transforms": [
+    {
+      "source_bbox": [
+        113,
+        224,
+        453,
+        566
+      ],
+      "scale": 0.5321637426900585,
+      "destination": [
+        37,
+        50
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        660,
+        222,
+        996,
+        566
+      ],
+      "scale": 0.5321637426900585,
+      "destination": [
+        38,
+        49
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1201,
+        225,
+        1539,
+        566
+      ],
+      "scale": 0.5321637426900585,
+      "destination": [
+        38,
+        51
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1743,
+        225,
+        2083,
+        566
+      ],
+      "scale": 0.5321637426900585,
+      "destination": [
+        37,
+        51
+      ],
+      "body_foot232": true
+    }
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 56205,
+    "after_resize": 3547
+  },
+  "visible_islands": 39,
+  "island_owner_conflicts": 0,
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "particle_ownership": "whole connected visible islands: contained body seed owns entire fringe; seedless particles require unique nearest-body owner; touching bodies rejected; max distance30% source bay; bbox within own bay plus15% angled-equipment allowance",
+  "pass_all": true,
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/assembled/rows/SE/idle/attempt1.png",
+  "qa_algorithm": "0183d island-owner-v2"
+}

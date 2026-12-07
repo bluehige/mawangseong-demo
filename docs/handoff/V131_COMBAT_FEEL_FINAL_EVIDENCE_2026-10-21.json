@@ -1,0 +1,585 @@
+{
+  "workstream": "V131_COMBAT_FEEL_FINAL",
+  "target_version": "1.3.1",
+  "date": "2026-10-21",
+  "branch": "codex/v131",
+  "start_sha": "7d84e820d087d4f1b3a6fb2447ee6a0dd87d0e6a",
+  "reviewed_sha": "584b395c52b258bf86683a75d4562d1c433ddee3",
+  "baseline_sha": "f048a2b2c870b30c878d56ffab7061e1bb0cd9e5",
+  "policy_base_sha": "d0e9436ff030ac2b3df330d0f4b9e6cdd0532b67",
+  "policy": "PASS",
+  "code_files": [
+    "scripts/combat/V131CombatEffects.gd",
+    "scripts/combat/V131CombatFeel.gd",
+    "scripts/combat/V131SkillPresentation.gd",
+    "scripts/core/UISettings.gd",
+    "scripts/game/ApprovedBattleController.gd",
+    "scripts/game/GameRoot.gd",
+    "scripts/ui/SettingsWorkspaceUI.gd",
+    "tools/run_v131_final.py",
+    "tools/tests/V131CombatEffectsTest.gd",
+    "tools/tests/V131CombatFeelFinalProbe.gd",
+    "tools/tests/V131CombatFeelFinalProbe.gd.uid",
+    "tools/tests/V131CombatFeelFinalTest.gd",
+    "tools/tests/V131CombatFeelFinalTest.gd.uid",
+    "tools/tests/V131CombatFeelFinalTest.tscn"
+  ],
+  "direct_and_related_checks": 1721,
+  "performance": {
+    "exe-baseline-30C": {
+      "camera": "(1056.0, 1443.0)",
+      "fps": 59.9926129095971,
+      "frames": 900,
+      "p95_ms": 18.669,
+      "peak_enemies": 8,
+      "peak_time": 29.133333333333,
+      "render_size": "(1920.0, 1080.0)",
+      "renderer": "NVIDIA GeForce RTX 3060 Ti",
+      "window": "(900, 506)",
+      "zoom": 1.05
+    },
+    "exe-pretune-30C": {
+      "camera": "(1056.823, 1444.526)",
+      "fps": 59.9322825206466,
+      "frames": 899,
+      "p95_ms": 17.398,
+      "peak_enemies": 8,
+      "peak_time": 29.2666666666663,
+      "render_size": "(1920.0, 1080.0)",
+      "renderer": "NVIDIA GeForce RTX 3060 Ti",
+      "window": "(900, 506)",
+      "zoom": 1.05
+    },
+    "exe-current-30C": {
+      "camera": "(1056.823, 1444.526)",
+      "fps": 59.7974566148453,
+      "frames": 897,
+      "p95_ms": 17.26,
+      "peak_enemies": 8,
+      "peak_time": 28.8999999999996,
+      "render_size": "(1920.0, 1080.0)",
+      "renderer": "NVIDIA GeForce RTX 3060 Ti",
+      "window": "(900, 506)",
+      "zoom": 1.05
+    },
+    "exe-current-30C-vulkan": {
+      "camera": "(1056.823, 1444.526)",
+      "fps": 60.0291021087022,
+      "frames": 900,
+      "p95_ms": 17.628,
+      "peak_enemies": 8,
+      "peak_time": 29.0666666666663,
+      "render_size": "(1920.0, 1080.0)",
+      "renderer": "NVIDIA GeForce RTX 3060 Ti",
+      "window": "(900, 506)",
+      "zoom": 1.05
+    },
+    "exe-current-27D": {
+      "camera": "(1471.759, 1330.948)",
+      "fps": 59.8634579853187,
+      "frames": 898,
+      "p95_ms": 17.064,
+      "peak_enemies": 11,
+      "peak_time": 43.7833333333321,
+      "render_size": "(1920.0, 1080.0)",
+      "renderer": "NVIDIA GeForce RTX 3060 Ti",
+      "window": "(900, 506)",
+      "zoom": 1.05
+    },
+    "exe-current-27C": {
+      "camera": "(1056.0, 1443.0)",
+      "fps": 59.7890267206293,
+      "frames": 897,
+      "p95_ms": 17.76,
+      "peak_enemies": 10,
+      "peak_time": 42.3333333333322,
+      "render_size": "(1920.0, 1080.0)",
+      "renderer": "NVIDIA GeForce RTX 3060 Ti",
+      "window": "(900, 506)",
+      "zoom": 1.05
+    },
+    "exe-current-30D": {
+      "camera": "(1472.0, 1331.0)",
+      "fps": 59.9968761626479,
+      "frames": 900,
+      "p95_ms": 17.055,
+      "peak_enemies": 11,
+      "peak_time": 42.1166666666656,
+      "render_size": "(1920.0, 1080.0)",
+      "renderer": "NVIDIA GeForce RTX 3060 Ti",
+      "window": "(900, 506)",
+      "zoom": 1.05
+    },
+    "exe-current-30D-uncapped": {
+      "camera": "(1472.0, 1331.0)",
+      "fps": 144.369676368185,
+      "frames": 2156,
+      "p95_ms": 11.166,
+      "peak_enemies": 11,
+      "peak_time": 42.1666666666656,
+      "render_size": "(1920.0, 1080.0)",
+      "renderer": "NVIDIA GeForce RTX 3060 Ti",
+      "window": "(900, 506)",
+      "zoom": 1.05
+    }
+  },
+  "readability": {
+    "exe-pretune-30C": {
+      "body_center_3plus_aabb_samples": 1033,
+      "body_samples": 18138,
+      "dropped": 0,
+      "effect_peak": 26,
+      "flash_peak": 5,
+      "max_aabb_layers": 16,
+      "metric": "conservative sprite rectangles, transparent pixels included; not actual opaque occlusion",
+      "number_peak": 18,
+      "numbers_dropped": null,
+      "numbers_merged": null,
+      "priority_replaced": null
+    },
+    "exe-current-30C": {
+      "body_center_3plus_aabb_samples": 907,
+      "body_samples": 18152,
+      "dropped": 91,
+      "effect_peak": 10,
+      "flash_peak": 4,
+      "max_aabb_layers": 4,
+      "metric": "conservative sprite rectangles, transparent pixels included; not actual opaque occlusion",
+      "number_peak": 13,
+      "numbers_dropped": 0,
+      "numbers_merged": 69,
+      "priority_replaced": 37
+    },
+    "exe-current-30C-vulkan": {
+      "body_center_3plus_aabb_samples": 907,
+      "body_samples": 18185,
+      "dropped": 91,
+      "effect_peak": 10,
+      "flash_peak": 4,
+      "max_aabb_layers": 4,
+      "metric": "conservative sprite rectangles, transparent pixels included; not actual opaque occlusion",
+      "number_peak": 13,
+      "numbers_dropped": 0,
+      "numbers_merged": 69,
+      "priority_replaced": 37
+    },
+    "exe-current-27D": {
+      "body_center_3plus_aabb_samples": 1082,
+      "body_samples": 18133,
+      "dropped": 139,
+      "effect_peak": 9,
+      "flash_peak": 3,
+      "max_aabb_layers": 4,
+      "metric": "conservative sprite rectangles, transparent pixels included; not actual opaque occlusion",
+      "number_peak": 9,
+      "numbers_dropped": 0,
+      "numbers_merged": 78,
+      "priority_replaced": 101
+    },
+    "exe-current-27C": {
+      "body_center_3plus_aabb_samples": 722,
+      "body_samples": 19347,
+      "dropped": 109,
+      "effect_peak": 13,
+      "flash_peak": 3,
+      "max_aabb_layers": 4,
+      "metric": "conservative sprite rectangles, transparent pixels included; not actual opaque occlusion",
+      "number_peak": 12,
+      "numbers_dropped": 0,
+      "numbers_merged": 265,
+      "priority_replaced": 46
+    },
+    "exe-current-30D": {
+      "body_center_3plus_aabb_samples": 1847,
+      "body_samples": 18291,
+      "dropped": 199,
+      "effect_peak": 9,
+      "flash_peak": 3,
+      "max_aabb_layers": 5,
+      "metric": "conservative sprite rectangles, transparent pixels included; not actual opaque occlusion",
+      "number_peak": 7,
+      "numbers_dropped": 0,
+      "numbers_merged": 44,
+      "priority_replaced": 100
+    },
+    "exe-current-30D-uncapped": {
+      "body_center_3plus_aabb_samples": 4482,
+      "body_samples": 43669,
+      "dropped": 195,
+      "effect_peak": 9,
+      "flash_peak": 3,
+      "max_aabb_layers": 5,
+      "metric": "conservative sprite rectangles, transparent pixels included; not actual opaque occlusion",
+      "number_peak": 7,
+      "numbers_dropped": 0,
+      "numbers_merged": 44,
+      "priority_replaced": 99
+    }
+  },
+  "whole_battle_peak_enemies": {
+    "27D": 11,
+    "27C": 10,
+    "30D": 11,
+    "30C": 8
+  },
+  "stage5_same_duration_and_down_order": true,
+  "timing": {
+    "baseline": {
+      "case": "30C",
+      "duration": 131.016666666663,
+      "hp": 845,
+      "input": "130401_30 roster; D uses recorded DAY20 map; DAY27 is a QA counterfactual",
+      "peak_enemies": 8,
+      "peak_time": 28.8999999999996,
+      "variant": "baseline",
+      "win": true
+    },
+    "pretune": {
+      "case": "30C",
+      "duration": 173.35000000003,
+      "hp": 845,
+      "input": "130401_30 roster; D uses recorded DAY20 map; DAY27 is a QA counterfactual",
+      "peak_enemies": 8,
+      "peak_time": 28.8999999999996,
+      "variant": "pretune",
+      "win": true
+    },
+    "current": {
+      "case": "30C",
+      "duration": 173.35000000003,
+      "hp": 845,
+      "input": "130401_30 roster; D uses recorded DAY20 map; DAY27 is a QA counterfactual",
+      "peak_enemies": 8,
+      "peak_time": 28.8999999999996,
+      "variant": "current",
+      "win": true
+    }
+  },
+  "down_events": {
+    "baseline": [
+      {
+        "escaped": false,
+        "faction": "enemy",
+        "id": "explorer",
+        "order": 0,
+        "time": 34.566666666666
+      },
+      {
+        "escaped": false,
+        "faction": "enemy",
+        "id": "explorer",
+        "order": 1,
+        "time": 34.8999999999993
+      },
+      {
+        "escaped": false,
+        "faction": "monster",
+        "id": "river_frog",
+        "order": 2,
+        "time": 38.1999999999991
+      },
+      {
+        "escaped": false,
+        "faction": "enemy",
+        "id": "explorer",
+        "order": 3,
+        "time": 64.9833333333309
+      },
+      {
+        "escaped": false,
+        "faction": "enemy",
+        "id": "explorer",
+        "order": 4,
+        "time": 65.2333333333309
+      },
+      {
+        "escaped": false,
+        "faction": "enemy",
+        "id": "engineer",
+        "order": 5,
+        "time": 78.5166666666635
+      },
+      {
+        "escaped": false,
+        "faction": "enemy",
+        "id": "explorer",
+        "order": 6,
+        "time": 89.8333333333295
+      },
+      {
+        "escaped": false,
+        "faction": "enemy",
+        "id": "shieldbearer",
+        "order": 7,
+        "time": 94.4499999999959
+      },
+      {
+        "escaped": false,
+        "faction": "enemy",
+        "id": "engineer",
+        "order": 8,
+        "time": 96.2999999999958
+      },
+      {
+        "escaped": false,
+        "faction": "enemy",
+        "id": "official_hero_leon",
+        "order": 9,
+        "time": 100.533333333329
+      },
+      {
+        "escaped": false,
+        "faction": "enemy",
+        "id": "shieldbearer",
+        "order": 10,
+        "time": 106.149999999995
+      },
+      {
+        "escaped": false,
+        "faction": "monster",
+        "id": "crumpled_map",
+        "order": 11,
+        "time": 113.549999999995
+      },
+      {
+        "escaped": false,
+        "faction": "enemy",
+        "id": "selen_trainee_paladin",
+        "order": 12,
+        "time": 131.016666666663
+      }
+    ],
+    "pretune": [
+      {
+        "escaped": false,
+        "faction": "enemy",
+        "id": "explorer",
+        "order": 0,
+        "time": 36.9166666666659
+      },
+      {
+        "escaped": false,
+        "faction": "enemy",
+        "id": "explorer",
+        "order": 1,
+        "time": 37.7833333333325
+      },
+      {
+        "escaped": false,
+        "faction": "monster",
+        "id": "river_frog",
+        "order": 2,
+        "time": 39.8833333333324
+      },
+      {
+        "escaped": false,
+        "faction": "enemy",
+        "id": "explorer",
+        "order": 3,
+        "time": 70.316666666664
+      },
+      {
+        "escaped": false,
+        "faction": "enemy",
+        "id": "explorer",
+        "order": 4,
+        "time": 73.2999999999971
+      },
+      {
+        "escaped": false,
+        "faction": "enemy",
+        "id": "explorer",
+        "order": 5,
+        "time": 82.3999999999966
+      },
+      {
+        "escaped": false,
+        "faction": "enemy",
+        "id": "shieldbearer",
+        "order": 6,
+        "time": 87.7833333333296
+      },
+      {
+        "escaped": false,
+        "faction": "enemy",
+        "id": "engineer",
+        "order": 7,
+        "time": 96.4333333333291
+      },
+      {
+        "escaped": false,
+        "faction": "enemy",
+        "id": "official_hero_leon",
+        "order": 8,
+        "time": 101.999999999996
+      },
+      {
+        "escaped": false,
+        "faction": "monster",
+        "id": "crumpled_map",
+        "order": 9,
+        "time": 103.366666666662
+      },
+      {
+        "escaped": false,
+        "faction": "enemy",
+        "id": "engineer",
+        "order": 10,
+        "time": 115.883333333328
+      },
+      {
+        "escaped": false,
+        "faction": "monster",
+        "id": "mole_digger",
+        "order": 11,
+        "time": 119.949999999994
+      },
+      {
+        "escaped": false,
+        "faction": "enemy",
+        "id": "shieldbearer",
+        "order": 12,
+        "time": 139.11666666667
+      },
+      {
+        "escaped": false,
+        "faction": "enemy",
+        "id": "selen_trainee_paladin",
+        "order": 13,
+        "time": 173.333333333363
+      }
+    ],
+    "current": [
+      {
+        "escaped": false,
+        "faction": "enemy",
+        "id": "explorer",
+        "order": 0,
+        "time": 36.9166666666659
+      },
+      {
+        "escaped": false,
+        "faction": "enemy",
+        "id": "explorer",
+        "order": 1,
+        "time": 37.7833333333325
+      },
+      {
+        "escaped": false,
+        "faction": "monster",
+        "id": "river_frog",
+        "order": 2,
+        "time": 39.8833333333324
+      },
+      {
+        "escaped": false,
+        "faction": "enemy",
+        "id": "explorer",
+        "order": 3,
+        "time": 70.316666666664
+      },
+      {
+        "escaped": false,
+        "faction": "enemy",
+        "id": "explorer",
+        "order": 4,
+        "time": 73.2999999999971
+      },
+      {
+        "escaped": false,
+        "faction": "enemy",
+        "id": "explorer",
+        "order": 5,
+        "time": 82.3999999999966
+      },
+      {
+        "escaped": false,
+        "faction": "enemy",
+        "id": "shieldbearer",
+        "order": 6,
+        "time": 87.7833333333296
+      },
+      {
+        "escaped": false,
+        "faction": "enemy",
+        "id": "engineer",
+        "order": 7,
+        "time": 96.4333333333291
+      },
+      {
+        "escaped": false,
+        "faction": "enemy",
+        "id": "official_hero_leon",
+        "order": 8,
+        "time": 101.999999999996
+      },
+      {
+        "escaped": false,
+        "faction": "monster",
+        "id": "crumpled_map",
+        "order": 9,
+        "time": 103.366666666662
+      },
+      {
+        "escaped": false,
+        "faction": "enemy",
+        "id": "engineer",
+        "order": 10,
+        "time": 115.883333333328
+      },
+      {
+        "escaped": false,
+        "faction": "monster",
+        "id": "mole_digger",
+        "order": 11,
+        "time": 119.949999999994
+      },
+      {
+        "escaped": false,
+        "faction": "enemy",
+        "id": "shieldbearer",
+        "order": 12,
+        "time": 139.11666666667
+      },
+      {
+        "escaped": false,
+        "faction": "enemy",
+        "id": "selen_trainee_paladin",
+        "order": 13,
+        "time": 173.333333333363
+      }
+    ]
+  },
+  "historical_0134": {
+    "source": "docs/handoff/V131_OPTIMIZATION_2026-10-20.md",
+    "day": 27,
+    "seed": 131004,
+    "seconds": 18,
+    "peak_enemies": 9,
+    "fps": 59.89,
+    "p95_ms": 36.96,
+    "raw_json_available": false
+  },
+  "fixtures": "C uses actual DAY30 entry; D uses actual DAY20 entry and bypasses grade progression only; DAY27 and D DAY30 are QA counterfactuals, not natural campaign runs.",
+  "image_views": 10,
+  "maximum_viewed_image_size": [
+    960,
+    900
+  ],
+  "gif_paths": [
+    "tmp/v131_feel/final/normal-before-after.gif",
+    "tmp/v131_feel/final/mass-before-after.gif"
+  ],
+  "new_graphics": false,
+  "push": false,
+  "steam_operations": false,
+  "user_save_writes": false,
+  "review_range_base": "f048a2b2c870b30c878d56ffab7061e1bb0cd9e5",
+  "policy_exit": 0,
+  "policy_checked_head": "79efc95041919a663309ed7d9d52a59ced082ee0",
+  "policy_base_ref": "main",
+  "policy_final_files": 2871,
+  "policy_commits_inspected": 112,
+  "provenance_errors": 0,
+  "godot_processes_at_finish": 0
+}

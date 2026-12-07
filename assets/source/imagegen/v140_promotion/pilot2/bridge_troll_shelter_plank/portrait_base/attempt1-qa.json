@@ -1,0 +1,27 @@
+{
+  "asset": "bridge_troll_shelter_plank",
+  "kind": "portrait_base",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_shelter_plank/portrait_base/attempt1.png",
+  "sha256": "a1471a672bae5b94adfa5b160500b36ee21a9c7522b77f8ae391d15e8634c996",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-6f0944e2-2579-4922-a241-97f468bc3d94.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.3164279409557677,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_shelter_plank/assembled/portrait_base-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 14772,
+    "after_resize": 2054
+  },
+  "pass_all": true
+}

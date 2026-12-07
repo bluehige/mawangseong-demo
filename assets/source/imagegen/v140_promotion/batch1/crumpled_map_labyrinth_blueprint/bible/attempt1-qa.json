@@ -1,0 +1,21 @@
+{
+  "asset": "crumpled_map_labyrinth_blueprint",
+  "kind": "bible",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_labyrinth_blueprint/bible/attempt1.png",
+  "sha256": "e5f4a25b8e54c389bce1840543307af03e9e84c654000bc500faf978e663b5bf",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-1c4edb70-1005-48f5-b39a-e75eaa33eb34.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.47915394829217667,
+  "native_alpha": true,
+  "failures": [],
+  "pass_all": true
+}

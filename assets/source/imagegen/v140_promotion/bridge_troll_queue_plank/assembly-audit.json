@@ -1,0 +1,102 @@
+{
+  "selected": [
+    {
+      "direction": "SE",
+      "slot": "idle",
+      "attempt": "attempt1",
+      "source": "assets\\source\\imagegen\\v140_promotion\\bridge_troll_queue_plank\\SE\\idle\\attempt1.png",
+      "source_sha256": "d1c2018cfdf6376675bbc5ba8c090178f52203e61250d04d28cbd6058fc9ced6",
+      "assembled": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/assembled/rows/SE/idle/attempt1.png"
+    },
+    {
+      "direction": "SE",
+      "slot": "move",
+      "attempt": "attempt1",
+      "source": "assets\\source\\imagegen\\v140_promotion\\bridge_troll_queue_plank\\SE\\move\\attempt1.png",
+      "source_sha256": "ea934ac0adaa0e13ac924bfe6832cc8880a74c7777981e017a0d160697532554",
+      "assembled": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/assembled/rows/SE/move/attempt1.png"
+    },
+    {
+      "direction": "SE",
+      "slot": "attack",
+      "attempt": "attempt2",
+      "source": "assets\\source\\imagegen\\v140_promotion\\bridge_troll_queue_plank\\SE\\attack\\attempt2.png",
+      "source_sha256": "eb3ff249d23f7f53ad2aef5cd625812e5418897ce5f313ec78727653dfc94617",
+      "assembled": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/assembled/rows/SE/attack/attempt2.png"
+    },
+    {
+      "direction": "SE",
+      "slot": "skill",
+      "attempt": "attempt1",
+      "source": "assets\\source\\imagegen\\v140_promotion\\bridge_troll_queue_plank\\SE\\skill\\attempt1.png",
+      "source_sha256": "3b9347ba67416c5530e1df56f5f59c498773b4ad7a13f138725d27311fba2557",
+      "assembled": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/assembled/rows/SE/skill/attempt1.png"
+    },
+    {
+      "direction": "SE",
+      "slot": "hit",
+      "attempt": "attempt1",
+      "source": "assets\\source\\imagegen\\v140_promotion\\bridge_troll_queue_plank\\SE\\hit\\attempt1.png",
+      "source_sha256": "22d5dba164ea0a44ef3b74da40ec75c03b8738de586f94123ba24e76d8ed24ef",
+      "assembled": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/assembled/rows/SE/hit/attempt1.png"
+    },
+    {
+      "direction": "SE",
+      "slot": "death",
+      "attempt": "attempt1",
+      "source": "assets\\source\\imagegen\\v140_promotion\\bridge_troll_queue_plank\\SE\\death\\attempt1.png",
+      "source_sha256": "e0973b83197a087ba68913709ba17664fd1bbbaf2ba9bcff1e3fad283644d2d1",
+      "assembled": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/assembled/rows/SE/death/attempt1.png"
+    },
+    {
+      "direction": "NE",
+      "slot": "idle",
+      "attempt": "attempt1",
+      "source": "assets\\source\\imagegen\\v140_promotion\\bridge_troll_queue_plank\\NE\\idle\\attempt1.png",
+      "source_sha256": "47634cbbb764bdba23a2563178473cce659f5af0657ce5b9addbeb4af988a252",
+      "assembled": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/assembled/rows/NE/idle/attempt1.png"
+    },
+    {
+      "direction": "NE",
+      "slot": "move",
+      "attempt": "attempt2",
+      "source": "assets\\source\\imagegen\\v140_promotion\\bridge_troll_queue_plank\\NE\\move\\attempt2.png",
+      "source_sha256": "f5449c3e409b156922bea2bcf279927b40c15cca88c85fbca2bc9035c55f9487",
+      "assembled": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/assembled/rows/NE/move/attempt2.png"
+    },
+    {
+      "direction": "NE",
+      "slot": "attack",
+      "attempt": "attempt2",
+      "source": "assets\\source\\imagegen\\v140_promotion\\bridge_troll_queue_plank\\NE\\attack\\attempt2.png",
+      "source_sha256": "158630c6e8e2d2421b5c25e89bcd2e9ad12d1a48ae2657834eded3e74f163cc5",
+      "assembled": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/assembled/rows/NE/attack/attempt2.png"
+    },
+    {
+      "direction": "NE",
+      "slot": "skill",
+      "attempt": "attempt1",
+      "source": "assets\\source\\imagegen\\v140_promotion\\bridge_troll_queue_plank\\NE\\skill\\attempt1.png",
+      "source_sha256": "f658284b192166c95ad3f440df159591588f08a8b8d7d010df54dd00598a03b7",
+      "assembled": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/assembled/rows/NE/skill/attempt1.png"
+    },
+    {
+      "direction": "NE",
+      "slot": "hit",
+      "attempt": "attempt1",
+      "source": "assets\\source\\imagegen\\v140_promotion\\bridge_troll_queue_plank\\NE\\hit\\attempt1.png",
+      "source_sha256": "1f10973fdea5d91874abc7d3edda52f9871ce16c64a8a75f2a8a9fac10cfcfca",
+      "assembled": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/assembled/rows/NE/hit/attempt1.png"
+    },
+    {
+      "direction": "NE",
+      "slot": "death",
+      "attempt": "attempt3",
+      "source": "assets\\source\\imagegen\\v140_promotion\\bridge_troll_queue_plank\\NE\\death\\attempt3.png",
+      "source_sha256": "9232c3224694f1995d3b2e640a0fcbec7072fc9ed82fe579dde0eb5df602e06f",
+      "assembled": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/assembled/rows/NE/death/attempt3.png"
+    }
+  ],
+  "missing": [],
+  "operations": "0147 connected-alpha ownership; common row scale; individual cell centering and solid foot232; Lanczos; alpha1..8 cleanup only; no recoloring/background removal"
+}

@@ -10,6 +10,8 @@ const TEXT_PATH := "res://data/v130r/start_flow.json"
 var root: Node
 var catalog: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(TEXT_PATH))
 var menu_open := false
+var selected_difficulty := "normal"
+var difficulty_open := false
 var prologue_index := 0
 var naming_turn := 0
 var naming := false
@@ -26,6 +28,7 @@ var replaying := false
 var replay_on_continue := false
 var suspended_map: Control
 var suspended_battle_paused := false
+var _highlight_sig := ""
 
 func has_live_battle_view() -> bool:
 	var view: Node = root.ui_layer.get_node_or_null("ApprovedMapManagement")
@@ -71,6 +74,7 @@ func abandon_battle(view: Node) -> void:
 	var battle = view.battle
 	if battle==null: return
 	battle.running = false; battle._clear_active_combat_tweens()
+	if UISettings.is_mobile_input(): battle.dispose_mobile_presentation()
 	root.graph = battle.original_graph; root.rooms = battle.original_rooms; root.combat_scene = battle.original_controller
 	if root.effect_root.get_parent()!=battle.effects_home: root.effect_root.reparent(battle.effects_home,false)
 	root.effect_root.position = Vector2.ZERO; root._clear_units()
@@ -78,6 +82,15 @@ func abandon_battle(view: Node) -> void:
 
 func text(key: String) -> String:
 	return str(catalog[LanguageSettings.locale].get(key,key))
+
+func _commands_guide_text() -> String:
+	if UISettings.is_mobile_input():
+		return root.continuity.localized(
+			"모여!·공격!·지켜!·후퇴! 명령은 6초간 유지됩니다. 취소 버튼으로 해제하며 확인 시 재개됩니다.",
+			"Rally!, Attack!, Hold!, Retreat! last 6s. Use Cancel to clear, then tap Got it to resume.",
+			"集合、攻击、坚守、撤退持续6秒，点取消按钮退出，确认后继续。"
+		)
+	return text("commands")
 
 func locale_changed(_locale: String) -> void:
 	if root.current_screen=="title" or root.current_screen=="prologue" or root.current_screen=="name_entry": root._set_screen(root.current_screen,false)
@@ -116,15 +129,17 @@ func build_prologue() -> void:
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; hint.modulate.a = .6
 	screen.gui_input.connect(func(event):
 		if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT: next_prologue())
-	# Existing cave ambience includes water drips. No external audio is introduced.
 	root._shutdown_audio_for_exit()
-	if root.stage_ambience_player!=null:
-		root.stage_ambience_player.stream = load("res://assets/audio/ambience/stage01_cave.ogg")
-		root.stage_ambience_player.play()
 
 func next_prologue() -> void:
 	if root.current_screen!="prologue": return
-	if prologue_index<6: prologue_index += 1; root._set_screen("prologue",false)
+	if prologue_index<6:
+		prologue_index += 1
+		var lbl: Label = root.ui_layer.find_child("PrologueText",true,false) as Label
+		if is_instance_valid(lbl):
+			lbl.text = str(catalog[LanguageSettings.locale].prologue[prologue_index])
+		else:
+			root._set_screen("prologue",false)
 	else: begin_naming()
 
 func begin_naming() -> void:
@@ -135,11 +150,19 @@ func begin_naming() -> void:
 
 func next_naming() -> void:
 	preload("res://scripts/achievements/AchievementGameplay.gd").read_line("START_NAME_QUESTION_"+str(naming_turn),"CHR_BATI")
-	naming_turn += 1; root._set_screen("name_entry",false)
+	naming_turn += 1
+	if naming_turn == 1:
+		var lbl: Label = root.ui_layer.find_child("NamingTalk",true,false) as Label
+		if is_instance_valid(lbl):
+			lbl.text = str(catalog[LanguageSettings.locale].name_talk[1])
+			return
+	root._set_screen("name_entry",false)
 
 func build_naming_talk() -> void:
 	var screen: Panel = root.hud.panel(Rect2(0,0,1920,1080),Color("#08060d"),Color.TRANSPARENT,"NamingConversation","flat")
+	screen.name = "NamingConversation"
 	screen.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	screen.mouse_filter = Control.MOUSE_FILTER_STOP
 	root._onboarding_add_scene_illustration(screen,Rect2(0,0,1920,1080),root.ONBOARDING_START_SCENE)
 	var art: TextureRect = root.hud.texture(screen,root._onboarding_speaker_portrait_path("CHR_BATI","dry"),Rect2(650,160,620,530))
 	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -147,6 +170,10 @@ func build_naming_talk() -> void:
 	label(box,text("bati"),Rect2(42,24,400,44),28,"NamingSpeaker")
 	label(box,str(catalog[LanguageSettings.locale].name_talk[mini(naming_turn,1)]),Rect2(42,82,1216,100),32,"NamingTalk")
 	button(box,text("next"),Rect2(950,198,300,62),next_naming,"NamingNext")
+	screen.gui_input.connect(func(event):
+		if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
+			screen.accept_event()
+			next_naming())
 
 func input(event: InputEvent) -> bool:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_SPACE,KEY_ENTER]:
@@ -171,6 +198,8 @@ func confirm_name() -> void:
 func enter_day1() -> void:
 	GameState.day = 1
 	root._onboarding_set_stage("LV03_DAY01_MANAGEMENT_TUTORIAL")
+	if fresh and not intro_complete and root._story_begin_trigger("management_entered",{},"management","start_guide",false,1):
+		return
 	root._set_screen("management",false)
 	management_intro.call_deferred()
 
@@ -199,61 +228,145 @@ func _process(delta: float) -> void:
 				clear_guide()
 				if not command_pause_owned: command_paused = root.combat_paused; command_pause_owned = true
 				view.battle.set_pause_state(true)
-				show_guide(view,"command",text("commands"),Rect2(600,580,900,330),ack_commands)
+				var view_w: float = view.size.x / view.ui_unit
+				show_guide(view,"command",_commands_guide_text(),Rect2((view_w-760.0)*0.5,410.0,760.0,248.0),ack_commands)
 		else: clear_guide()
 		return
 	if guide_step>4 or not (replaying or (fresh and GameState.day==1)): clear_guide(); return
 	if guide_step==2 and view.placement.buildings.any(func(b): return not b.fixed): advance_guide(); return
 	if guide_step==3:
+		if view.monster_ui.mode!="place" and guide_key=="":
+			view.monster_ui.set_mode("place")
+			view.focus_day1_entrance()
 		var placed := 0
 		for id in view.monster_ui.assignments:
 			if view.monster_ui.members[id].species_id in ["slime","goblin","imp"]: placed += 1
 		if placed>=3: advance_guide(); return
 	var key := "%d:%s:%s" % [guide_step,LanguageSettings.locale,view.monster_ui.mode]
 	if key!=guide_key: show_guide(view,key,text("guide_"+str(guide_step)),guide_rect(view),advance_guide if guide_step==1 else Callable())
-	if is_instance_valid(guide): update_highlights(view)
+	if is_instance_valid(guide):
+		var hsig := "%d:%s:%s:%s:%s:%s:%.2f:%s" % [guide_step,LanguageSettings.locale,str(view.size),str(view.ui_unit),str(view.camera_center.round()),str(view.local_ui("build").position),snappedf(view.camera_scale,0.01),view.monster_ui.mode]
+		if hsig != _highlight_sig:
+			_highlight_sig = hsig
+			update_highlights(view)
 
 func guide_rect(view: Node) -> Rect2:
-	return Rect2(42,180,720,290) if guide_step==1 else Rect2(1010,170,790,290)
+	var view_w: float = view.size.x / view.ui_unit
+	var dock_y: float = view.local_ui("build").position.y
+	if guide_step == 1 or guide_step == 4:
+		var w := 740.0 if guide_step == 1 else 720.0
+		var h := 286.0 if guide_step == 1 else 240.0
+		var x := (view_w - w) * 0.5
+		var y := clampf((dock_y - h) * 0.5, 48.0, dock_y - h - 24.0)
+		return Rect2(x, y, w, h)
+	var w := 860.0
+	return Rect2((view_w - w) * 0.5, 16.0, w, 204.0)
+
+func _guide_pill_style(bg: Color = Color(0.08,0.065,0.12,0.94), border: Color = Color("#c8a86b"), radius: int = 12, border_w: int = 1) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = bg; style.border_color = border
+	style.set_border_width_all(border_w); style.set_corner_radius_all(radius)
+	style.shadow_color = Color(0,0,0,0.46); style.shadow_size = 8; style.shadow_offset = Vector2(0,2)
+	return style
+
+func _guide_label(parent: Node, content: String, rect: Rect2, font_size: int, id: String) -> Label:
+	var result := Label.new()
+	result.name = id; result.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	result.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; result.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	result.add_theme_font_override("font",UIFont.font_for_role(UIFont.ROLE_BODY))
+	result.add_theme_font_size_override("font_size",UISettings.scaled_font_size(font_size))
+	result.add_theme_color_override("font_color",Color("#f4eadc"))
+	result.text = content; result.position = rect.position; result.size = rect.size
+	parent.add_child(result)
+	return result
 
 func show_guide(view: Node, key: String, content: String, rect: Rect2, callback: Callable) -> void:
-	clear_guide(); guide_key = key
-	guide = Control.new(); guide.name = "StartGuide"; guide.mouse_filter = Control.MOUSE_FILTER_IGNORE; guide.z_index = 4095
+	clear_guide(); guide_key = key; _highlight_sig = ""
+	guide = Control.new(); guide.name = "StartGuide"; guide.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	guide.z_as_relative = false; guide.z_index = 3940
 	guide.scale = Vector2.ONE*view.ui_unit
 	view.add_child(guide)
-	var box := raster_panel(guide,rect,"StartGuidePanel")
+	var box := Panel.new(); box.name = "StartGuidePanel"; box.position = rect.position; box.size = rect.size
 	box.mouse_filter = Control.MOUSE_FILTER_STOP
-	label(box,text("guide_title")+"  "+("4 / 4" if key=="command" else str(guide_step)+" / 4"),Rect2(28,18,rect.size.x-56,40),25,"StartGuideHeading")
-	label(box,content,Rect2(28,65,rect.size.x-56,rect.size.y-155),25,"StartGuideText")
-	if callback.is_valid(): button(box,text("understood"),Rect2(rect.size.x-248,rect.size.y-68,220,52),callback,"StartGuideNext")
-	else: label(box,text("guide_do"),Rect2(28,rect.size.y-62,rect.size.x-56,44),20,"StartGuideAction")
+	box.add_theme_stylebox_override("panel",_guide_pill_style(Color(0.075,0.062,0.115,0.95),Color("#c8a86b"),12,1))
+	guide.add_child(box)
+	var accent := ColorRect.new(); accent.color = Color("#d8b672"); accent.position = Vector2(14,0); accent.size = Vector2(rect.size.x-28,2)
+	accent.mouse_filter = Control.MOUSE_FILTER_IGNORE; box.add_child(accent)
+	var step_label := ""
+	if key == "command":
+		step_label = text("battle")
+	elif view.placement.buildings.any(func(b): return not b.fixed):
+		step_label = "1 / 3" if guide_step == 1 else "2 / 3" if guide_step == 3 else "3 / 3"
+	else:
+		step_label = str(guide_step)+" / 4"
+	var heading := _guide_label(box,text("guide_title")+"  ·  "+step_label,Rect2(24,16,rect.size.x-48,36),24,"StartGuideHeading")
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heading.add_theme_font_override("font",UIFont.font_for_role(UIFont.ROLE_EMPHASIS))
+	heading.add_theme_color_override("font_color",Color("#f2d590"))
+	var body_h: float = rect.size.y - 126.0 if callback.is_valid() else rect.size.y - 108.0
+	var body := _guide_label(box,content,Rect2(32,58,rect.size.x-64,body_h),22,"StartGuideText")
+	body.add_theme_color_override("font_color",Color("#fff6e8"))
+	body.add_theme_constant_override("line_spacing",6)
+	body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	body.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	root.hud._register_target("StartGuideText",body)
+	if callback.is_valid():
+		var next_btn := Button.new(); next_btn.name = "StartGuideNext"; next_btn.text = text("understood")
+		next_btn.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		next_btn.position = Vector2((rect.size.x-184)*0.5,rect.size.y-62); next_btn.size = Vector2(184,48)
+		next_btn.add_theme_font_override("font",UIFont.font_for_role(UIFont.ROLE_BUTTON))
+		next_btn.add_theme_font_size_override("font_size",UISettings.scaled_font_size(20))
+		next_btn.add_theme_color_override("font_color",Color("#ffe6ab"))
+		next_btn.add_theme_stylebox_override("normal",_guide_pill_style(Color("#2a221b"),Color("#e6c373"),8,2))
+		next_btn.add_theme_stylebox_override("hover",_guide_pill_style(Color("#3b3024"),Color("#ffe7a3"),8,2))
+		next_btn.add_theme_stylebox_override("pressed",_guide_pill_style(Color("#211a14"),Color("#ffe7a3"),8,2))
+		next_btn.add_theme_stylebox_override("focus",_guide_pill_style(Color("#3b3024"),Color("#ffe7a3"),8,2))
+		next_btn.pressed.connect(callback); box.add_child(next_btn)
+	else:
+		var action_lbl := _guide_label(box,text("guide_do"),Rect2(24,rect.size.y-38,rect.size.x-48,28),17,"StartGuideAction")
+		action_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		action_lbl.add_theme_color_override("font_color",Color("#e6c98a"))
 	if key!="command": update_highlights(view)
-	else: ButtonGlow.attach(box.find_child("StartGuideNext",true,false))
 
 func update_highlights(view: Node) -> void:
 	if not is_instance_valid(guide): return
 	var old := guide.get_node_or_null("Targets")
 	if old!=null: old.free()
-	var targets := Control.new(); targets.name = "Targets"; targets.mouse_filter = Control.MOUSE_FILTER_IGNORE; guide.add_child(targets)
+	var targets := Control.new(); targets.name = "Targets"; targets.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	targets.z_as_relative = false; targets.z_index = 3850 if guide_step == 1 else 3945
+	guide.add_child(targets)
 	if guide_step==1:
+		var play_area := Rect2(Vector2(20,20),Vector2(view.size.x/view.ui_unit-40,view.local_ui("build").position.y-40))
 		for id in ["throne","entrance","vault"]:
 			var b := Buildings.building(view.placement,id)
 			var point: Vector2 = view.screen_cell(Vector2(b.rect.position)+Vector2(b.rect.size)/2)/view.ui_unit
-			var mark := raster_panel(targets,Rect2(point-Vector2(90,30),Vector2(180,60)),"Highlight_"+id)
-			label(mark,text(id),Rect2(8,5,164,50),24,"MapLabel_"+id).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			var mark := Panel.new(); mark.name = "Highlight_"+id
+			mark.position = point-Vector2(51,44); mark.size = Vector2(102,32)
+			mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			mark.visible = (id == "entrance") or play_area.has_point(point)
+			mark.add_theme_stylebox_override("panel",_guide_pill_style(Color(0.08,0.065,0.12,0.92),Color("#deb974"),16,1))
+			targets.add_child(mark)
+			var ml := _guide_label(mark,text(id),Rect2(6,3,90,26),15,"MapLabel_"+id)
+			ml.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			ml.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			ml.add_theme_font_override("font",UIFont.font_for_role(UIFont.ROLE_EMPHASIS))
+			ml.add_theme_color_override("font_color",Color("#ffe7a8"))
 	elif guide_step==2:
-		label(targets,"▼ "+text("build"),Rect2(630,832,670,50),30,"BuildHighlight")
+		var bh := _guide_label(targets,"▼ "+text("build"),Rect2(view.local_ui("build").position-Vector2(0,34),Vector2(560,28)),16,"BuildHighlight")
+		bh.add_theme_color_override("font_color",Color("#ffe29a"))
 		ButtonGlow.attach(view.chrome.find_child("BuildTab",true,false))
 		for control in view.palette_buttons.values(): ButtonGlow.attach(control)
 	elif guide_step==3:
-		label(targets,"▼ "+text("place"),Rect2(878,122,440,50),28,"PlaceHighlight")
+		var ph := _guide_label(targets,"▼ "+text("place"),Rect2(view.local_ui("tabs").position-Vector2(20,36),Vector2(360,28)),16,"PlaceHighlight")
+		ph.add_theme_color_override("font_color",Color("#ffe29a"))
+		ButtonGlow.attach(view.phase_button)
 		ButtonGlow.attach(view.chrome.find_child("PlaceTab",true,false))
 		ButtonGlow.attach(view.monster_ui.roster_panel.find_child("place_auto",true,false))
 		# The live placement mode owns its glowing legal defense cells.
 	elif guide_step==4:
-		label(targets,"▼ "+text("battle"),Rect2(1120,122,440,50),28,"BattleHighlight")
+		var btl := _guide_label(targets,"▼ "+text("battle"),Rect2(view.local_ui("tabs").position-Vector2(20,36),Vector2(360,28)),16,"BattleHighlight")
+		btl.add_theme_color_override("font_color",Color("#ffe29a"))
 		ButtonGlow.attach(view.chrome.find_child("ApprovedDayAction",true,false))
-	if guide_step==1: ButtonGlow.attach(guide.find_child("StartGuideNext",true,false))
 
 func advance_guide() -> void:
 	guide_step += 1; guide_key = ""; clear_guide()
@@ -266,6 +379,7 @@ func ack_commands() -> void:
 	command_pause_owned = false
 
 func clear_guide() -> void:
+	_highlight_sig = ""
 	if is_instance_valid(guide): guide.queue_free()
 	if is_instance_valid(guide) and root != null and root.ui_layer != null:
 		for glow in root.ui_layer.find_children("TutorialButtonGlow","",true,false):
@@ -321,15 +435,15 @@ func restore(value: Dictionary) -> void:
 
 func build_reset_confirmation() -> void:
 	var overlay: Panel = root.hud.panel(Rect2(0,0,1920,1080),Color("#000000c0"),Color.TRANSPARENT,"TitleResetConfirmation","flat")
-	overlay.name = "TitleResetConfirmation"; overlay.z_index = 500
+	overlay.name = "TitleResetConfirmation"; overlay.z_as_relative = false; overlay.z_index = 4080
 	var box := raster_panel(overlay,Rect2(520,320,880,430),"OverwritePanel")
 	box.mouse_filter = Control.MOUSE_FILTER_STOP
 	label(box,text("overwrite_title"),Rect2(48,38,784,60),36,"OverwriteHeading")
 	label(box,text("overwrite_body"),Rect2(48,120,784,130),28,"OverwriteDescription")
-	button(box,text("overwrite_yes"),Rect2(48,305,430,76),Callable(root,"_onboarding_start_new_game"),"TitleResetConfirmButton")
+	button(box,text("overwrite_yes"),Rect2(48,305,430,76),Callable(root,"_onboarding_start_new_game").bind(selected_difficulty),"TitleResetConfirmButton")
 	button(box,text("cancel"),Rect2(510,305,322,76),Callable(root,"_cancel_title_reset_confirmation"),"TitleResetCancelButton").grab_focus()
 
-func label(parent: Control, content: String, rect: Rect2, font_size: int, id: String) -> Label:
+func label(parent: Node, content: String, rect: Rect2, font_size: int, id: String) -> Label:
 	var result := Label.new()
 	result.name = id; result.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	result.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; result.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -339,7 +453,11 @@ func label(parent: Control, content: String, rect: Rect2, font_size: int, id: St
 	result.set_meta("hud_text_fit",true)
 	result.text = content; result.position = rect.position; result.size = rect.size
 	parent.add_child(result)
-	preload("res://scripts/ui/DialogueLayout.gd").fit_label(result,rect,20)
+	if id.begins_with("Difficulty"):
+		result.set_meta("dialogue_layout_managed",true)
+		result.autowrap_mode=TextServer.AUTOWRAP_WORD
+		result.add_theme_constant_override("line_spacing",ceili(result.get_theme_font("font").get_height(result.get_theme_font_size("font_size"))*.3))
+	else:preload("res://scripts/ui/DialogueLayout.gd").fit_label(result,rect,20)
 	return result
 
 func raster_panel(parent: Control, rect: Rect2, id: String) -> Panel:
@@ -352,13 +470,109 @@ func raster_panel(parent: Control, rect: Rect2, id: String) -> Panel:
 func button(parent: Control, content: String, rect: Rect2, callback: Callable, id: String) -> Button:
 	var result := Button.new(); result.text = content
 	result.add_theme_font_override("font",UIFont.font_for_role(UIFont.ROLE_BUTTON))
-	result.add_theme_font_size_override("font_size",26)
+	result.add_theme_font_size_override("font_size",UISettings.scaled_font_size(26))
 	for state in ["normal","hover","pressed","disabled","focus"]:
 		var style := Obsidian.new(); style.texture = load("res://assets/ui/uiux/obsidian_button.png"); style.button_shape = true
 		style.tint = Color(.45,.45,.5) if state=="disabled" else Color(1.25,1.16,.85) if state in ["hover","focus"] else Color.WHITE
 		result.add_theme_stylebox_override(state,style)
 	result.name = id; result.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	result.set_meta("uiux_external_button",true)
+	if id.begins_with("Difficulty"):
+		result.set_meta("reading_whole_words",true);result.set_meta("authored_caption",content)
 	parent.add_child(result); result.position = rect.position; result.custom_minimum_size = rect.size; result.size = rect.size
 	result.pressed.connect(callback)
 	return result
+
+func open_difficulty() -> void:
+	selected_difficulty = "normal"
+	difficulty_open = true
+	root._set_screen("title", false)
+	var title: Node = root.ui_layer.find_child("TitleWorkspace", true, false)
+	if title != null:
+		for child in title.find_children("*", "BaseButton", true, false):
+			child.disabled = true
+	var overlay := Control.new()
+	overlay.name = "DifficultySelection"
+	overlay.size = Vector2(1920,1080)
+	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	root.ui_layer.add_child(overlay)
+	var panel := Control.new()
+	panel.name = "DifficultyPanel"; panel.position = Vector2(240,20); panel.size = Vector2(1440,1040)
+	overlay.add_child(panel)
+	var art := TextureRect.new()
+	art.texture = load("res://assets/ui/v131/difficulty_panel.png")
+	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	art.size = panel.size; art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.add_child(art)
+	var heading := label(panel, difficulty_text("title"),Rect2(120,90,1200,100),44,"DifficultyHeading")
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	for i in GameState.Difficulty.IDS.size():
+		var id: String = GameState.Difficulty.IDS[i]
+		var card := Panel.new()
+		card.name="DifficultyCard_"+id;card.position=Vector2(112+i*416,254);card.size=Vector2(384,520)
+		card.mouse_filter=Control.MOUSE_FILTER_STOP;card.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
+		card.gui_input.connect(difficulty_card_input.bind(id,card))
+		card.mouse_entered.connect(difficulty_card_hover.bind(id,true))
+		card.mouse_exited.connect(difficulty_card_hover.bind(id,false))
+		panel.add_child(card)
+		var choice := button(card,difficulty_text(id),Rect2(24,32,336,88),select_difficulty.bind(id),"Difficulty_"+id)
+		choice.toggle_mode = true
+		choice.add_theme_color_override("font_pressed_color",Color("#ffe09a"))
+		choice.add_theme_color_override("font_hover_pressed_color",Color("#ffe09a"))
+		choice.set_pressed_no_signal(id == selected_difficulty)
+		var description := label(card,difficulty_text(id+"_desc"),Rect2(24,140,336,68),26,"DifficultyDescription_"+id)
+		description.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		description.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var hint := label(panel,difficulty_text("locked"),Rect2(120,820,1200,72),26,"DifficultyLockedHint")
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button(panel,difficulty_text("cancel"),Rect2(190,948,420,64),cancel_difficulty,"DifficultyCancelButton")
+	button(panel,difficulty_text("start"),Rect2(830,948,420,64),confirm_difficulty,"DifficultyStartButton")
+	preload("res://scripts/ui/DifficultyFeaturesUI.gd").comparison(root,panel)
+	preload("res://scripts/ui/kit/UIKit.gd").design_screen(overlay,"DifficultyStartButton","ornate")
+	heading.set_meta("design_font_role","title")
+	for difficulty in GameState.Difficulty.IDS:
+		preload("res://scripts/ui/kit/UIKit.gd").design_text(panel.find_child("Difficulty_"+difficulty,true,false),"key")
+	select_difficulty(selected_difficulty)
+	panel.find_child("Difficulty_normal",true,false).grab_focus()
+
+func difficulty_text(key: String) -> String:
+	return GameState.Difficulty.text(key,LanguageSettings.locale)
+
+func select_difficulty(id: String) -> void:
+	selected_difficulty = id
+	for candidate in GameState.Difficulty.IDS:
+		var choice := root.ui_layer.find_child("Difficulty_"+candidate,true,false) as Button
+		if choice != null: choice.set_pressed_no_signal(candidate == id)
+		var card: Control=root.ui_layer.find_child("DifficultyCard_"+candidate,true,false)
+		if card!=null: style_difficulty_card(card,candidate)
+
+func difficulty_card_input(event: InputEvent, id: String, card: Control) -> void:
+	if (event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and event.pressed) or (event is InputEventScreenTouch and event.pressed):
+		select_difficulty(id)
+		var choice: Control=card.get_node("Difficulty_"+id)
+		choice.grab_focus()
+		card.accept_event()
+
+func difficulty_card_hover(id: String, hovered: bool) -> void:
+	var card: Control=root.ui_layer.find_child("DifficultyCard_"+id,true,false)
+	if card==null:return
+	card.set_meta("difficulty_hovered",hovered)
+	style_difficulty_card(card,id)
+
+func style_difficulty_card(card: Control, id: String) -> void:
+	var selected: bool=id==selected_difficulty
+	var hovered: bool=card.get_meta("difficulty_hovered",false)
+	var style:=StyleBoxFlat.new()
+	style.bg_color=Color("25172ce8") if selected else Color("211a2be8") if hovered else Color("110f1ad9")
+	style.border_color=Color("e8bd76") if selected or hovered else Color("67546e")
+	style.set_border_width_all(3 if selected else 2 if hovered else 1);style.set_corner_radius_all(16)
+	card.add_theme_stylebox_override("panel",style)
+	card.pivot_offset=card.size/2;card.scale=Vector2.ONE*(1.025 if selected else 1.0)
+
+func cancel_difficulty() -> void:
+	difficulty_open = false
+	root._set_screen("title",false)
+
+func confirm_difficulty() -> void:
+	difficulty_open = false
+	root._onboarding_start_new_game(selected_difficulty)

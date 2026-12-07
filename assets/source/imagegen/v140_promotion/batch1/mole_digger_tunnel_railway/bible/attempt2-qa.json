@@ -1,0 +1,24 @@
+{
+  "asset": "mole_digger_tunnel_railway",
+  "kind": "bible",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 2,
+  "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_tunnel_railway/bible/attempt2.png",
+  "sha256": "d4f198fb871073e568991777214d53e3e0e811065f6d8aa796eb5f7d7979c3af",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-9f114e45-fcd6-4791-97c0-3deeacc8fb51.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.12957479930405055,
+  "native_alpha": true,
+  "failures": [
+    "Second human bible review: navy cloth and iron cart are now correct, keep them. Still unacceptable WHITE GRAY haze outlines the entire cap, pickaxe, cape, wheels and cart underside. Create crisp opaque material silhouettes directly against native alpha-zero background; absolutely NO global outer glow/drop shadow/sticker rim. Only luminous teal ore surfaces and tiny lantern interiors emit, no surrounding white light at all. Preserve three full views, exact large cart and mole geometry, two wheels, rails, pickaxe and goggles."
+  ],
+  "pass_all": false,
+  "human_review_rejection": "Second human bible review: navy cloth and iron cart are now correct, keep them. Still unacceptable WHITE GRAY haze outlines the entire cap, pickaxe, cape, wheels and cart underside. Create crisp opaque material silhouettes directly against native alpha-zero background; absolutely NO global outer glow/drop shadow/sticker rim. Only luminous teal ore surfaces and tiny lantern interiors emit, no surrounding white light at all. Preserve three full views, exact large cart and mole geometry, two wheels, rails, pickaxe and goggles."
+}

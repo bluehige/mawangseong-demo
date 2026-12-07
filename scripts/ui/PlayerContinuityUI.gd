@@ -15,7 +15,7 @@ var promotion_notice_remaining := 0.0
 var support_notice_remaining:=0.0
 var support_notice_deadline:=0.0
 var prototype_ambush_enabled := false
-const UPDATE_ID := "1.3.0"
+const UPDATE_ID := "1.4.1"
 
 func setup(value: Node) -> void:
 	root = value
@@ -125,7 +125,8 @@ func modal(name: String, title: String) -> Panel:
 	modal_previous_focus[name] = weakref(previous) if previous != null else null
 	var overlay: Panel = root.hud.panel(Rect2(0, 0, 1920, 1080), Color("#020104dd"), Color.TRANSPARENT, name, "flat")
 	overlay.name = name
-	overlay.z_index = 4000
+	overlay.z_as_relative = false
+	overlay.z_index = 4080 if name == "CampaignLeaveConfirmation" else 4065 if name in ["DialogueBacklogOverlay", "UpdateNotesOverlay"] else 4060
 	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
 	var panel: Panel = root.hud.child_panel(overlay, Rect2(360, 140, 1200, 800), Color("#100d18fa"), Color("#796284"), 2)
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -195,7 +196,7 @@ func build_menu() -> void:
 	panel.add_child(surface); surface.sync(panel)
 	surface._material.set_shader_parameter("top_color",Color(0.16,0.10,0.23,0.88))
 	surface._material.set_shader_parameter("bottom_color",Color(0.05,0.03,0.09,0.88))
-	root.hud.label(panel, checkpoint_text() + "\n" + loss_text(), Vector2(44, 110), Vector2(1112, 150), 22, Color("#d5c9df"), HORIZONTAL_ALIGNMENT_LEFT, "MenuCheckpoint", "body", VERTICAL_ALIGNMENT_TOP, TextServer.AUTOWRAP_WORD_SMART, 5)
+	root.hud.label(panel, checkpoint_text() + "\n" + GameState.Difficulty.current(GameState.difficulty,LanguageSettings.locale) + "\n" + loss_text(), Vector2(44, 110), Vector2(1112, 150), 22, Color("#d5c9df"), HORIZONTAL_ALIGNMENT_LEFT, "MenuCheckpoint", "body", VERTICAL_ALIGNMENT_TOP, TextServer.AUTOWRAP_WORD_SMART, 5)
 	var actions := [
 		[localized("계속", "Resume", "继续"), Callable(root, "_close_pause_menu"), "PauseResumeButton"],
 		[localized("저장", "Save", "保存"), Callable(self, "save_now"), "PauseSaveButton"],
@@ -293,7 +294,7 @@ func show_update() -> void:
 	update_open = true
 	var version := str(ProjectSettings.get_setting("application/config/version", ""))
 	var panel := modal("UpdateNotesOverlay", localized("업데이트 내역 · ", "Update notes · ", "更新记录 · ") + version)
-	var notes := localized("• 건물을 자유롭게 배치·회전하고 길을 자동으로 연결합니다.\n\n• 성장에 따라 1층 부지가 확장됩니다. 장식은 표시 평가에만 반영되며 전투 능력을 바꾸지 않습니다.\n\n• 소마왕성 승격은 금화 720·악명 720의 보유 조건입니다. 심사 시 차감하지 않습니다.\n\n• 관리·관전 카메라와 미니맵, 주요 화면을 새롭게 정리했습니다.\n\n• 의회 방어 목표를 1층 확장 구역으로 옮기고 기존 저장의 이관을 연결했습니다.", "• Place and rotate buildings freely. Roads connect automatically.\n\n• Growth expands first-floor grounds. Decorations affect appraisal only.\n\n• Castle review: hold 720 gold and 720 Infamy. No resources are spent.\n\n• Refreshed screens, cameras, unit tracking and minimap controls.\n\n• Council defense uses first-floor expansion areas. Older saves can migrate.", "• 自由放置、旋转建筑，自动连接道路。\n\n• 城堡成长会扩展一层地块。装饰仅影响显示评价，不改变战斗能力。\n\n• 小魔王城晋级审查要求持有720金币和720恶名，审查时均不扣除。\n\n• 更新主要界面、管理与观战镜头及小地图。\n\n• 议会防守目标移至一层扩展区域，并接入旧存档迁移。")
+	var notes := localized("• 몬스터 육성 개편: 레벨 3·5·8 특성 선택, 16종 32가지 승급 형태, 성장 리포트를 추가했습니다.\n• 내 식구 만들기: 성 지도에서 바로 쓰다듬기·간식 돌보기, 24종 전용 반응 대사, 강화된 유대 전투 효과와 1회차 합동기를 즐길 수 있습니다.\n• 건물 강화와 3종 시설 연계가 실제 전투 효과로 이어지며, 난이도별 특징과 패배 원인·재도전이 더 명확해졌습니다.\n• 결과·몬스터·시설·안내 화면 UI를 깔끔하게 재정비하고, 배치 중 캐릭터 설명창을 드래그로 이동할 수 있게 했습니다.\n• 배경음악·환경음 전환과 전투·배치·대사·레이어 표시 오류를 수정했습니다.", "• Companion growth overhaul: traits at Lv 3/5/8, 32 promotion branches across 16 species, and growth reports.\n• Closer bonds: quick pet & snack care right on the castle map, 24 species care reactions, stronger bond combat effects, and 1st-run duo links.\n• Facility upgrades and 3 synergies now impact combat directly, with clearer difficulty rules and defeat/retry details.\n• Redesigned compact UI across results, management, and modals, plus draggable monster info cards during placement.\n• Improved BGM/ambience transitions and fixed combat, placement, dialogue, and layering issues.", "• 魔物养成升级：新增3/5/8级特性选择、16种魔物32条晋升分支与成长报告。\n• 伙伴羁绊强化：可在城堡地图直接抚摸与喂食、新增24种专属互动台词、增强羁绊战斗效果并开放一周目合击。\n• 建筑强化与3种设施联动直接生效，难度特点与失败原因、重试流程更清晰。\n• 全面精简结算、魔物、设施与引导界面，布置阶段支持拖动魔物详情窗口。\n• 优化背景音乐与环境音切换，修复战斗、布置、对话及图层显示问题。")
 	root.hud.label(panel, notes, Vector2(64, 132), Vector2(1072, 500), 26, Color("#eee1d2"), HORIZONTAL_ALIGNMENT_LEFT, "UpdateNotesText", "body", VERTICAL_ALIGNMENT_TOP, TextServer.AUTOWRAP_WORD_SMART, 16)
 	root.hud.button(panel, localized("확인", "OK", "确定"), Rect2(340, 680, 520, 60), Callable(self, "acknowledge_update"), 24, "UpdateNotesConfirm")
 

@@ -1,0 +1,12 @@
+{
+  "species": "under_bed_shadow",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 882070,
+  "sha256": "d6c86232466783d5a548cb4f01883e8ea44779a231c287da7e81f153dcf819e2",
+  "pass_all": true
+}

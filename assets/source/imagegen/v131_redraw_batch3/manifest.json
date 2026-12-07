@@ -1,0 +1,2528 @@
+{
+  "batch": "batch3",
+  "target": "1.3.1",
+  "base": "db372ad25e4d3db743385eb0e9e42755929d6f70",
+  "runtime_connection": false,
+  "counts": {
+    "idle": 4,
+    "move": 6,
+    "attack": 6,
+    "skill": 6,
+    "hit": 2,
+    "death": 4
+  },
+  "units": {
+    "mimic_porter": {
+      "legacy": {
+        "source_path": "res://assets/sprites/v130r/quarter_final/mimic_porter/mimic_porter_sheet.png",
+        "faction": "monster",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/mimic_porter/mimic_porter_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          },
+          "NE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/mimic_porter/mimic_porter_sheet_ne.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Living squat golden-brown wooden treasure chest, hinged lid with jagged white teeth and red tongue inside, gold metal corners, short clawed feet and small carrying straps. No humanoid face.",
+      "palette": [
+        "69371D",
+        "33160D",
+        "CC812C",
+        "9B5723",
+        "F1D395",
+        "EEB54B",
+        "C11A1C"
+      ],
+      "attack": "snap toothed chest lid forward",
+      "skill": "open chest lid revealing teeth and tongue",
+      "missing": []
+    },
+    "rat_union": {
+      "legacy": {
+        "source_path": "res://assets/sprites/v130r/quarter_final/rat_union/rat_union_sheet.png",
+        "faction": "monster",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/rat_union/rat_union_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          },
+          "NE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/rat_union/rat_union_sheet_ne.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "A single tightly clustered trio of THREE small gray rats per animation pose, pink ears and red-pink tails, all wearing matching red headbands, holding one cheese-shaped yellow protest placard. Preserve three-rat group, not a single rat. Three rats overlap into ONE connected compact silhouette.",
+      "palette": [
+        "966764",
+        "C98A84",
+        "614641",
+        "CC1E1B",
+        "8E0C0E",
+        "F6B221",
+        "3D1E16"
+      ],
+      "attack": "jab forward as a tightly connected three-rat group holding placard",
+      "skill": "raise the cheese placard while all three rats rally in a compact connected cluster",
+      "missing": []
+    },
+    "slime": {
+      "legacy": {
+        "source_path": "res://assets/sprites/v130r/quarter_final/slime/slime_sheet.png",
+        "faction": "monster",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/slime/slime_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          },
+          "NE": {
+            "sheet": "res://assets/sprites/v130r/quarter_final/slime/slime_sheet_ne.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Bright but dungeon-muted translucent blue low domed slime with simple happy dark eyes, shiny soft jelly body, small gold-and-copper circular SHIELD attached on its right side. No limbs or face additions.",
+      "palette": [
+        "0180F8",
+        "DFA270",
+        "371E1A",
+        "1ABDFB",
+        "DDF3F4",
+        "9C4B1F",
+        "10438A"
+      ],
+      "attack": "lean and bash forward as one jelly body with attached shield",
+      "skill": "ripple and compress jelly body around its attached round shield",
+      "missing": []
+    },
+    "explorer": {
+      "legacy": {
+        "source_path": "res://assets/sprites/uiux3d/explorer_sheet.png",
+        "faction": "enemy",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/uiux3d/explorer_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Young brown-haired human adventurer with green scarf and shoulder cape, brown leather vest and boots, short silver sword and small round wooden shield with metal rim. Preserve cheerful youthful face.",
+      "palette": [
+        "673314",
+        "F1D7B9",
+        "271708",
+        "706C55",
+        "49482B",
+        "A05A2E",
+        "CC9670"
+      ],
+      "attack": "wind up sword F1/F2 slash F3 recover F4/F5/F6",
+      "skill": "brace small round shield in front",
+      "missing": []
+    },
+    "royal_scout": {
+      "legacy": {
+        "source_path": "res://assets/sprites/uiux3d/royal_scout_sheet.png",
+        "faction": "enemy",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/uiux3d/royal_scout_sheet.png",
+            "grid": {
+              "cell_size": [
+                307.5,
+                319.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Young human royal scout with blue hood and long blue cape, brown leather armor, silver bracers, gold trimmed curved short bow and quiver, dark brown boots. Preserve hooded archer silhouette.",
+      "palette": [
+        "16151B",
+        "6D543C",
+        "273558",
+        "E1CAAE",
+        "3D2F26",
+        "A68967",
+        "3A5994"
+      ],
+      "attack": "draw bow F1/F2 release F3 recover F4/F5/F6, no detached arrow",
+      "skill": "raise the same held bow in scouting aim",
+      "missing": []
+    },
+    "seal_chainbearer": {
+      "legacy": {
+        "source_path": "res://assets/sprites/uiux3d/seal_chainbearer_sheet.png",
+        "faction": "enemy",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/uiux3d/seal_chainbearer_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Pale silver-haired human seal keeper, long ivory white robe and ribbons, intricate gold armor, circular golden seal behind shoulder, connected gold chains and small hanging seals. Preserve white and gold slender silhouette.",
+      "palette": [
+        "856E58",
+        "F6EFE3",
+        "AC9477",
+        "150F0D",
+        "3E3025",
+        "D4C0A3",
+        "634D3A"
+      ],
+      "attack": "thrust connected short gold chain forward at chest height",
+      "skill": "raise connected gold seal and chain near chest",
+      "missing": []
+    },
+    "shadow_duelist": {
+      "legacy": {
+        "source_path": "res://assets/sprites/uiux3d/shadow_duelist_sheet.png",
+        "faction": "enemy",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/uiux3d/shadow_duelist_sheet.png",
+            "grid": {
+              "cell_size": [
+                310.25,
+                317.0
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Slender hooded human shadow duelist, face hidden in navy-purple hood, fitted charcoal armor, long ragged navy cloak, curved silver sword held close. Preserve dark assassin outfit.",
+      "palette": [
+        "201D2C",
+        "57516D",
+        "92879B",
+        "3B3852",
+        "2B283E",
+        "15121C",
+        "09070D"
+      ],
+      "attack": "slash held sword horizontally at chest height",
+      "skill": "brace curved sword in a guarded stance",
+      "missing": []
+    },
+    "shieldbearer": {
+      "legacy": {
+        "source_path": "res://assets/sprites/uiux3d/shieldbearer_sheet.png",
+        "faction": "enemy",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/uiux3d/shieldbearer_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Stocky human knight, rounded steel helmet with tall gold crest, dark face slit, blue scarf and cape, silver plate with gold trim, large blue gold eagle shield, short silver sword. Preserve eagle shield.",
+      "palette": [
+        "3D3837",
+        "B27C3E",
+        "291B13",
+        "575964",
+        "C1B8B1",
+        "7C4E22",
+        "ECB56E"
+      ],
+      "attack": "jab short sword beside shield",
+      "skill": "brace blue eagle shield",
+      "missing": []
+    },
+    "spore_doll": {
+      "legacy": {
+        "source_path": "res://assets/sprites/uiux3d/spore_doll_sheet.png",
+        "faction": "enemy",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/uiux3d/spore_doll_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Small woodland mushroom doll, broad floppy muted blue mushroom cap with cream spots, small dark face with amber eyes, knotted brown twig limbs, mossy green clothing, crooked brown branch staff with tiny gold leaves. Preserve mushroom cap and wooden body.",
+      "palette": [
+        "D4C2A9",
+        "1F1409",
+        "8F9CA7",
+        "50381D",
+        "8F6D44",
+        "494E50",
+        "627282"
+      ],
+      "attack": "jab attached branch staff forward",
+      "skill": "raise connected crooked branch staff",
+      "missing": []
+    },
+    "supply_raider": {
+      "legacy": {
+        "source_path": "res://assets/sprites/uiux3d/supply_raider_sheet.png",
+        "faction": "enemy",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/uiux3d/supply_raider_sheet.png",
+            "grid": {
+              "cell_size": [
+                328.0,
+                299.75
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Human supply raider with navy wrapped cap and scarf covering lower face, brown leather coat and armored shoulders, green pouches, tall hooked brown staff held close and rectangular brown wooden supply box. Preserve staff and supply crate.",
+      "palette": [
+        "5C462E",
+        "ECDFC9",
+        "BFA17E",
+        "1A1413",
+        "3B2A1D",
+        "2E3A5A",
+        "876B4E"
+      ],
+      "attack": "jab held hooked staff forward",
+      "skill": "lift held supply box close to torso",
+      "missing": []
+    },
+    "thief": {
+      "legacy": {
+        "source_path": "res://assets/sprites/uiux3d/thief_sheet.png",
+        "faction": "enemy",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/uiux3d/thief_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Small human thief with red eyes inside dark charcoal pointed hood, deep burgundy scarf and dark brown fitted leather armor, two short curved silver daggers, brown belts and boots. Preserve paired daggers and concealed face.",
+      "palette": [
+        "E9B78F",
+        "725255",
+        "321F1F",
+        "150B0B",
+        "6E3117",
+        "48383C",
+        "B26334"
+      ],
+      "attack": "slash paired daggers horizontally",
+      "skill": "cross paired daggers close to chest",
+      "missing": []
+    },
+    "ward_breaker": {
+      "legacy": {
+        "source_path": "res://assets/sprites/uiux3d/ward_breaker_sheet.png",
+        "faction": "enemy",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/uiux3d/ward_breaker_sheet.png",
+            "grid": {
+              "cell_size": [
+                322.25,
+                305.25
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Young tousled brown-haired human armored fighter, silver plate with gold trim, blue scarf and cape, large square dark gray metal hammer and small faceted blue crystal shield. Preserve square hammer and blue crystal shield.",
+      "palette": [
+        "131117",
+        "8A7C74",
+        "D7D8DD",
+        "6C5340",
+        "362A28",
+        "CAAE91",
+        "40404E"
+      ],
+      "attack": "swing square hammer horizontally below head",
+      "skill": "brace blue crystal shield while holding hammer",
+      "missing": []
+    },
+    "guild_commissioner_roman": {
+      "legacy": {
+        "source_path": "res://assets/sprites/uiux3d/roman_sheet.png",
+        "faction": "enemy",
+        "display_height": 181.44000000000003,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/uiux3d/roman_sheet.png",
+            "grid": {
+              "cell_size": [
+                306.25,
+                321.0
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "LARGE",
+      "body_height": 184,
+      "status": "complete",
+      "identity": "Adult human guild commissioner with dark brown brimmed hat and gold pin, short dark moustache beard, brown leather long coat, fur shoulder trim, gold buckles and belts, brown boots and compact leather document folio. Preserve official original commissioner outfit.",
+      "palette": [
+        "140E0D",
+        "5D4334",
+        "886446",
+        "2B201C",
+        "3E312C",
+        "B5906D",
+        "E4C4A6"
+      ],
+      "attack": "thrust held leather folio forward",
+      "skill": "open and raise leather document folio near chest",
+      "missing": []
+    },
+    "official_hero_leon": {
+      "legacy": {
+        "source_path": "res://assets/sprites/uiux3d/official_hero_leon_sheet.png",
+        "faction": "enemy",
+        "display_height": 181.44000000000003,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/uiux3d/official_hero_leon_sheet.png",
+            "grid": {
+              "cell_size": [
+                315.75,
+                311.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "LARGE",
+      "body_height": 184,
+      "status": "complete",
+      "identity": "Young bright golden-haired human hero, silver steel armor with gold trim, royal blue cape, straight silver sword, round royal blue shield with golden star cross emblem. Preserve youthful face blue cape and star shield.",
+      "palette": [
+        "211D21",
+        "F6F0E4",
+        "E8C28B",
+        "3E4350",
+        "805227",
+        "CC8B40",
+        "908279"
+      ],
+      "attack": "slash silver sword horizontally below head",
+      "skill": "brace round blue golden star shield",
+      "missing": []
+    },
+    "official_paladin_selen": {
+      "legacy": {
+        "source_path": "res://assets/sprites/uiux3d/selen_trainee_paladin_sheet.png",
+        "faction": "enemy",
+        "display_height": 181.44000000000003,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/uiux3d/selen_trainee_paladin_sheet.png",
+            "grid": {
+              "cell_size": [
+                324.0,
+                303.25
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "LARGE",
+      "body_height": 184,
+      "status": "complete",
+      "identity": "Stocky human paladin, white domed full helmet with gold rim and red diamond crest, dark face slit, white silver armor with gold trim, blue cloth, straight short silver sword and blue gold kite shield with golden cross. Preserve enclosed helmet.",
+      "palette": [
+        "875929",
+        "F1E9DE",
+        "57607C",
+        "2E221B",
+        "33394C",
+        "C59144",
+        "DDBF91"
+      ],
+      "attack": "thrust straight silver sword beside shield",
+      "skill": "brace golden cross kite shield",
+      "missing": []
+    },
+    "rival_brassa_council_champion": {
+      "legacy": {
+        "source_path": "",
+        "faction": "enemy",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/uiux3d/rival_brassa_council_champion_sheet.png",
+            "grid": {
+              "cell_size": [
+                333.75,
+                294.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Small dark charcoal demon council champion with swept black hair, two upward curved bronze-black horns, amber eyes, black and brown bronze-trimmed armor, heavy gauntlets and short sturdy legs. Preserve original horned dark demon silhouette, no new weapon.",
+      "palette": [
+        "27201E",
+        "E8CDA3",
+        "B48960",
+        "7D6456",
+        "42332C",
+        "5F483B",
+        "140F0E"
+      ],
+      "attack": "punch forward with armored gauntlet",
+      "skill": "brace both heavy gauntlets",
+      "missing": []
+    },
+    "rival_mirella_council_champion": {
+      "legacy": {
+        "source_path": "",
+        "faction": "enemy",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/uiux3d/rival_mirella_council_champion_sheet.png",
+            "grid": {
+              "cell_size": [
+                328.0,
+                299.75
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Small pale lavender feminine mushroom fae, very broad lavender purple mushroom parasol cap with silver trim and tiny hanging ornaments, pale bobbed hair, lavender dress with frilled petal skirt, tiny purple shoes and small held silver implement. Preserve fae cap and delicate costume.",
+      "palette": [
+        "95858E",
+        "EADAE1",
+        "615558",
+        "786C78",
+        "D2BBC7",
+        "B49EAB",
+        "44393D"
+      ],
+      "attack": "thrust held implement forward below cap",
+      "skill": "raise hands and held implement near chest without detached effects",
+      "missing": []
+    },
+    "rival_vesper_council_champion": {
+      "legacy": {
+        "source_path": "",
+        "faction": "enemy",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/uiux3d/rival_vesper_council_champion_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Small upright purple bat fox council champion, enormous triangular purple ears with lavender inner ears, small violet eyes, navy purple cape and outfit, gold trim, gold crescent chest ornament and belt, small folded purple bat wings. Preserve animal face and huge ears, no human face.",
+      "palette": [
+        "57434A",
+        "E6DCDB",
+        "40397B",
+        "110E25",
+        "B090B8",
+        "80658B",
+        "272458"
+      ],
+      "attack": "swipe forward with attached clawed hand",
+      "skill": "brace cape and connected bat wings",
+      "missing": []
+    },
+    "roman": {
+      "legacy": {
+        "source_path": "res://assets/sprites/uiux3d/roman_sheet.png",
+        "faction": "enemy",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/uiux3d/roman_sheet.png",
+            "grid": {
+              "cell_size": [
+                306.25,
+                321.0
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Adult human Roman with dark brown brimmed hat and gold pin, short dark moustache beard, brown leather long coat, fur shoulder trim, gold buckles and belts, brown boots and compact leather document folio. Preserve original outfit identical family to guild commissioner.",
+      "palette": [
+        "140E0D",
+        "5D4334",
+        "886446",
+        "2B201C",
+        "3E312C",
+        "B5906D",
+        "E4C4A6"
+      ],
+      "attack": "thrust held leather folio forward",
+      "skill": "raise leather document folio near chest",
+      "missing": []
+    },
+    "royal_strategist_evelyn": {
+      "legacy": {
+        "source_path": "res://assets/sprites/uiux3d/royal_strategist_evelyn_sheet.png",
+        "faction": "enemy",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/uiux3d/royal_strategist_evelyn_sheet.png",
+            "grid": {
+              "cell_size": [
+                307.5,
+                319.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Silver bob-haired female royal strategist, dark navy long officer coat with elaborate gold trim and wide split tails, gold shoulder armor, navy fitted trousers and boots, short gold baton and rolled parchment held close. Preserve pale hair and navy gold officer silhouette.",
+      "palette": [
+        "252225",
+        "CEA36D",
+        "454858",
+        "906F52",
+        "584231",
+        "B4A499",
+        "EDD6BF"
+      ],
+      "attack": "thrust short gold baton forward",
+      "skill": "raise held baton and parchment near chest",
+      "missing": []
+    },
+    "selen_trainee_paladin": {
+      "legacy": {
+        "source_path": "res://assets/sprites/uiux3d/selen_trainee_paladin_sheet.png",
+        "faction": "enemy",
+        "display_height": 181.44000000000003,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/uiux3d/selen_trainee_paladin_sheet.png",
+            "grid": {
+              "cell_size": [
+                324.0,
+                303.25
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "LARGE",
+      "body_height": 184,
+      "status": "complete",
+      "identity": "Human trainee paladin Selen, enclosed white domed helmet with gold rim and red diamond crest, black face slit, silver white gold armor, blue tabard, short straight silver sword and blue gold kite shield with cross. Preserve enclosed helmet and blue gold cross shield.",
+      "palette": [
+        "875929",
+        "F1E9DE",
+        "57607C",
+        "2E221B",
+        "33394C",
+        "C59144",
+        "DDBF91"
+      ],
+      "attack": "thrust straight short sword beside shield",
+      "skill": "brace blue gold cross shield",
+      "missing": []
+    },
+    "trainee_hero": {
+      "legacy": {
+        "source_path": "res://assets/sprites/uiux3d/trainee_hero_sheet.png",
+        "faction": "enemy",
+        "display_height": 134.39999999999998,
+        "hp_offset": [
+          0,
+          -6
+        ],
+        "name_offset": [
+          3,
+          -22
+        ],
+        "base_name_offset": [
+          -100,
+          -32
+        ],
+        "directions": {
+          "SE": {
+            "sheet": "res://assets/sprites/uiux3d/trainee_hero_sheet.png",
+            "grid": {
+              "cell_size": [
+                313.5,
+                313.5
+              ],
+              "columns": 4,
+              "rows": 4
+            },
+            "animations": {
+              "attack": {
+                "fps": 10.0,
+                "frame_seconds": [
+                  0.08,
+                  0.08,
+                  0.1,
+                  0.16
+                ],
+                "frames": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "loop": false,
+                "projectile_frame": null,
+                "strike_frame": 2
+              },
+              "down": {
+                "fps": 7.0,
+                "frames": [
+                  2,
+                  3
+                ],
+                "loop": false
+              },
+              "idle": {
+                "fps": 5.0,
+                "frames": [
+                  0,
+                  1
+                ],
+                "loop": true
+              },
+              "move": {
+                "fps": 10.0,
+                "frames": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "loop": true
+              },
+              "skill": {
+                "fps": 8.0,
+                "frames": [
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "loop": false
+              }
+            }
+          }
+        }
+      },
+      "size_class": "SMALL",
+      "body_height": 152,
+      "status": "complete",
+      "identity": "Young bright orange golden-haired trainee hero, silver armor with ornate gold trim, vivid red scarf and short red cape, blue tunic, brown gold boots, straight silver sword held close. Preserve red cape, golden hair and blue tunic; do not add shield.",
+      "palette": [
+        "23120D",
+        "A87E5D",
+        "F5E3C0",
+        "6B341D",
+        "EEA01D",
+        "C82D0C",
+        "3F608F"
+      ],
+      "attack": "slash held straight sword horizontally below head",
+      "skill": "brace straight sword close to torso",
+      "missing": []
+    }
+  },
+  "input_visual_views": [
+    {
+      "path": "originals-review.png",
+      "size": [
+        960,
+        924
+      ]
+    },
+    {
+      "path": "approved-style-reference.png",
+      "size": [
+        960,
+        320
+      ]
+    },
+    {
+      "path": "gutter-guide-preview.png",
+      "size": [
+        960,
+        320
+      ]
+    }
+  ]
+}

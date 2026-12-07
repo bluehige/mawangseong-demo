@@ -1,0 +1,1223 @@
+{
+  "status": "success",
+  "generation_count": 33,
+  "new_concepts": 28,
+  "retained_tier2_concepts": 4,
+  "missing": [],
+  "implementation_counts": {
+    "가": 0,
+    "나": 14,
+    "다": 18
+  },
+  "concepts": [
+    {
+      "asset": "kobold_scout_expedition_captain",
+      "source": "assets/source/imagegen/v140_promotion/concept3/kobold_scout_expedition_captain/attempt1.png",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_area_ratio": 1.4026866851047017,
+      "black_iou_with_base": 0.6025931586992042,
+      "tile_bbox": [
+        41,
+        42,
+        214,
+        232
+      ],
+      "inspection": {
+        "frames": [
+          {
+            "slot": "concept",
+            "frame": 0,
+            "cell": 0,
+            "height": 190,
+            "foot_y": 232,
+            "foot_delta": 0.0,
+            "foot_exempt": false,
+            "edge_pixels": 0,
+            "overflow": "NO_EDGE_CONTACT",
+            "border_noise_pixels": 0,
+            "fringe_noise_pixels": 0,
+            "palette_distance": null,
+            "strike_frame": false,
+            "empty": false,
+            "height_spread_percent": 0.0,
+            "height_limit_percent": null,
+            "height_check": "N/A",
+            "foot_check": "PASS"
+          }
+        ],
+        "has_strike_frame": false,
+        "native_alpha": true,
+        "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+        "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+      }
+    },
+    {
+      "asset": "kobold_scout_thousand_tracks",
+      "source": "assets/source/imagegen/v140_promotion/concept3/kobold_scout_thousand_tracks/attempt1.png",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_area_ratio": 1.9619913077834847,
+      "black_iou_with_base": 0.4780757097791798,
+      "tile_bbox": [
+        13,
+        43,
+        242,
+        232
+      ],
+      "inspection": {
+        "frames": [
+          {
+            "slot": "concept",
+            "frame": 0,
+            "cell": 0,
+            "height": 189,
+            "foot_y": 232,
+            "foot_delta": 0.0,
+            "foot_exempt": false,
+            "edge_pixels": 0,
+            "overflow": "NO_EDGE_CONTACT",
+            "border_noise_pixels": 0,
+            "fringe_noise_pixels": 0,
+            "palette_distance": null,
+            "strike_frame": false,
+            "empty": false,
+            "height_spread_percent": 0.0,
+            "height_limit_percent": null,
+            "height_check": "N/A",
+            "foot_check": "PASS"
+          }
+        ],
+        "has_strike_frame": false,
+        "native_alpha": true,
+        "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+        "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+      }
+    },
+    {
+      "asset": "stone_sentinel_wall_colossus",
+      "source": "assets/source/imagegen/v140_promotion/concept3/stone_sentinel_wall_colossus/attempt1.png",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_area_ratio": 1.3664451962662536,
+      "black_iou_with_base": 0.6519932845801439,
+      "tile_bbox": [
+        13,
+        20,
+        240,
+        232
+      ],
+      "inspection": {
+        "frames": [
+          {
+            "slot": "concept",
+            "frame": 0,
+            "cell": 0,
+            "height": 212,
+            "foot_y": 232,
+            "foot_delta": 0.0,
+            "foot_exempt": false,
+            "edge_pixels": 0,
+            "overflow": "NO_EDGE_CONTACT",
+            "border_noise_pixels": 0,
+            "fringe_noise_pixels": 0,
+            "palette_distance": null,
+            "strike_frame": false,
+            "empty": false,
+            "height_spread_percent": 0.0,
+            "height_limit_percent": null,
+            "height_check": "N/A",
+            "foot_check": "PASS"
+          }
+        ],
+        "has_strike_frame": false,
+        "native_alpha": true,
+        "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+        "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+      }
+    },
+    {
+      "asset": "stone_sentinel_rolling_boulder",
+      "source": "assets/source/imagegen/v140_promotion/concept3/stone_sentinel_rolling_boulder/attempt1.png",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_area_ratio": 1.237027677006481,
+      "black_iou_with_base": 0.7072419585640515,
+      "tile_bbox": [
+        12,
+        53,
+        244,
+        232
+      ],
+      "inspection": {
+        "frames": [
+          {
+            "slot": "concept",
+            "frame": 0,
+            "cell": 0,
+            "height": 179,
+            "foot_y": 232,
+            "foot_delta": 0.0,
+            "foot_exempt": false,
+            "edge_pixels": 0,
+            "overflow": "NO_EDGE_CONTACT",
+            "border_noise_pixels": 0,
+            "fringe_noise_pixels": 0,
+            "palette_distance": null,
+            "strike_frame": false,
+            "empty": false,
+            "height_spread_percent": 0.0,
+            "height_limit_percent": null,
+            "height_check": "N/A",
+            "foot_check": "PASS"
+          }
+        ],
+        "has_strike_frame": false,
+        "native_alpha": true,
+        "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+        "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+      }
+    },
+    {
+      "asset": "war_drummer_marching_maestro",
+      "source": "assets/source/imagegen/v140_promotion/concept3/war_drummer_marching_maestro/attempt1.png",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_area_ratio": 1.488708070408502,
+      "black_iou_with_base": 0.5179783247239947,
+      "tile_bbox": [
+        48,
+        42,
+        205,
+        232
+      ],
+      "inspection": {
+        "frames": [
+          {
+            "slot": "concept",
+            "frame": 0,
+            "cell": 0,
+            "height": 190,
+            "foot_y": 232,
+            "foot_delta": 0.0,
+            "foot_exempt": false,
+            "edge_pixels": 0,
+            "overflow": "NO_EDGE_CONTACT",
+            "border_noise_pixels": 0,
+            "fringe_noise_pixels": 0,
+            "palette_distance": null,
+            "strike_frame": false,
+            "empty": false,
+            "height_spread_percent": 0.0,
+            "height_limit_percent": null,
+            "height_check": "N/A",
+            "foot_check": "PASS"
+          }
+        ],
+        "has_strike_frame": false,
+        "native_alpha": true,
+        "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+        "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+      }
+    },
+    {
+      "asset": "war_drummer_thunder_drum",
+      "source": "assets/source/imagegen/v140_promotion/concept3/war_drummer_thunder_drum/attempt1.png",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_area_ratio": 2.0311358352706743,
+      "black_iou_with_base": 0.4573070935292004,
+      "tile_bbox": [
+        22,
+        42,
+        232,
+        232
+      ],
+      "inspection": {
+        "frames": [
+          {
+            "slot": "concept",
+            "frame": 0,
+            "cell": 0,
+            "height": 190,
+            "foot_y": 232,
+            "foot_delta": 0.0,
+            "foot_exempt": false,
+            "edge_pixels": 0,
+            "overflow": "NO_EDGE_CONTACT",
+            "border_noise_pixels": 0,
+            "fringe_noise_pixels": 0,
+            "palette_distance": null,
+            "strike_frame": false,
+            "empty": false,
+            "height_spread_percent": 0.0,
+            "height_limit_percent": null,
+            "height_check": "N/A",
+            "foot_check": "PASS"
+          }
+        ],
+        "has_strike_frame": false,
+        "native_alpha": true,
+        "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+        "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+      }
+    },
+    {
+      "asset": "moon_tracker_full_moon_sniper",
+      "source": "assets/source/imagegen/v140_promotion/concept3/moon_tracker_full_moon_sniper/attempt1.png",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_area_ratio": 1.5578580901856764,
+      "black_iou_with_base": 0.49745232202649586,
+      "tile_bbox": [
+        31,
+        50,
+        221,
+        232
+      ],
+      "inspection": {
+        "frames": [
+          {
+            "slot": "concept",
+            "frame": 0,
+            "cell": 0,
+            "height": 182,
+            "foot_y": 232,
+            "foot_delta": 0.0,
+            "foot_exempt": false,
+            "edge_pixels": 0,
+            "overflow": "NO_EDGE_CONTACT",
+            "border_noise_pixels": 0,
+            "fringe_noise_pixels": 0,
+            "palette_distance": null,
+            "strike_frame": false,
+            "empty": false,
+            "height_spread_percent": 0.0,
+            "height_limit_percent": null,
+            "height_check": "N/A",
+            "foot_check": "PASS"
+          }
+        ],
+        "has_strike_frame": false,
+        "native_alpha": true,
+        "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+        "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+      }
+    },
+    {
+      "asset": "moon_tracker_constellation_guide",
+      "source": "assets/source/imagegen/v140_promotion/concept3/moon_tracker_constellation_guide/attempt1.png",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_area_ratio": 1.8280835543766578,
+      "black_iou_with_base": 0.4987041511091588,
+      "tile_bbox": [
+        33,
+        42,
+        223,
+        232
+      ],
+      "inspection": {
+        "frames": [
+          {
+            "slot": "concept",
+            "frame": 0,
+            "cell": 0,
+            "height": 190,
+            "foot_y": 232,
+            "foot_delta": 0.0,
+            "foot_exempt": false,
+            "edge_pixels": 0,
+            "overflow": "NO_EDGE_CONTACT",
+            "border_noise_pixels": 0,
+            "fringe_noise_pixels": 0,
+            "palette_distance": null,
+            "strike_frame": false,
+            "empty": false,
+            "height_spread_percent": 0.0,
+            "height_limit_percent": null,
+            "height_check": "N/A",
+            "foot_check": "PASS"
+          }
+        ],
+        "has_strike_frame": false,
+        "native_alpha": true,
+        "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+        "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+      }
+    },
+    {
+      "asset": "mimic_porter_golden_vault",
+      "source": "assets/source/imagegen/v140_promotion/concept3/mimic_porter_golden_vault/attempt1.png",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_area_ratio": 1.324988361868308,
+      "black_iou_with_base": 0.6697871391953639,
+      "tile_bbox": [
+        12,
+        53,
+        243,
+        232
+      ],
+      "inspection": {
+        "frames": [
+          {
+            "slot": "concept",
+            "frame": 0,
+            "cell": 0,
+            "height": 179,
+            "foot_y": 232,
+            "foot_delta": 0.0,
+            "foot_exempt": false,
+            "edge_pixels": 0,
+            "overflow": "NO_EDGE_CONTACT",
+            "border_noise_pixels": 0,
+            "fringe_noise_pixels": 0,
+            "palette_distance": null,
+            "strike_frame": false,
+            "empty": false,
+            "height_spread_percent": 0.0,
+            "height_limit_percent": null,
+            "height_check": "N/A",
+            "foot_check": "PASS"
+          }
+        ],
+        "has_strike_frame": false,
+        "native_alpha": true,
+        "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+        "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+      }
+    },
+    {
+      "asset": "mimic_porter_surprise_box",
+      "source": "assets/source/imagegen/v140_promotion/concept3/mimic_porter_surprise_box/attempt2.png",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_area_ratio": 1.2778668597734444,
+      "black_iou_with_base": 0.5985915492957746,
+      "tile_bbox": [
+        25,
+        42,
+        229,
+        232
+      ],
+      "inspection": {
+        "frames": [
+          {
+            "slot": "concept",
+            "frame": 0,
+            "cell": 0,
+            "height": 190,
+            "foot_y": 232,
+            "foot_delta": 0.0,
+            "foot_exempt": false,
+            "edge_pixels": 0,
+            "overflow": "NO_EDGE_CONTACT",
+            "border_noise_pixels": 0,
+            "fringe_noise_pixels": 0,
+            "palette_distance": null,
+            "strike_frame": false,
+            "empty": false,
+            "height_spread_percent": 0.0,
+            "height_limit_percent": null,
+            "height_check": "N/A",
+            "foot_check": "PASS"
+          }
+        ],
+        "has_strike_frame": false,
+        "native_alpha": true,
+        "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+        "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+      }
+    },
+    {
+      "asset": "rat_union_cheese_knights",
+      "source": "assets/source/imagegen/v140_promotion/concept3/rat_union_cheese_knights/attempt1.png",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_area_ratio": 1.6506925922739395,
+      "black_iou_with_base": 0.542455191749274,
+      "tile_bbox": [
+        40,
+        45,
+        215,
+        232
+      ],
+      "inspection": {
+        "frames": [
+          {
+            "slot": "concept",
+            "frame": 0,
+            "cell": 0,
+            "height": 187,
+            "foot_y": 232,
+            "foot_delta": 0.0,
+            "foot_exempt": false,
+            "edge_pixels": 0,
+            "overflow": "NO_EDGE_CONTACT",
+            "border_noise_pixels": 0,
+            "fringe_noise_pixels": 0,
+            "palette_distance": null,
+            "strike_frame": false,
+            "empty": false,
+            "height_spread_percent": 0.0,
+            "height_limit_percent": null,
+            "height_check": "N/A",
+            "foot_check": "PASS"
+          }
+        ],
+        "has_strike_frame": false,
+        "native_alpha": true,
+        "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+        "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+      }
+    },
+    {
+      "asset": "rat_union_grand_union",
+      "source": "assets/source/imagegen/v140_promotion/concept3/rat_union_grand_union/attempt1.png",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_area_ratio": 2.1191602856405405,
+      "black_iou_with_base": 0.45132105684547635,
+      "tile_bbox": [
+        30,
+        42,
+        224,
+        232
+      ],
+      "inspection": {
+        "frames": [
+          {
+            "slot": "concept",
+            "frame": 0,
+            "cell": 0,
+            "height": 190,
+            "foot_y": 232,
+            "foot_delta": 0.0,
+            "foot_exempt": false,
+            "edge_pixels": 0,
+            "overflow": "NO_EDGE_CONTACT",
+            "border_noise_pixels": 0,
+            "fringe_noise_pixels": 0,
+            "palette_distance": null,
+            "strike_frame": false,
+            "empty": false,
+            "height_spread_percent": 0.0,
+            "height_limit_percent": null,
+            "height_check": "N/A",
+            "foot_check": "PASS"
+          }
+        ],
+        "has_strike_frame": false,
+        "native_alpha": true,
+        "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+        "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+      }
+    },
+    {
+      "asset": "crumpled_map_labyrinth_blueprint",
+      "source": "assets/source/imagegen/v140_promotion/concept3/crumpled_map_labyrinth_blueprint/attempt1.png",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_area_ratio": 1.3484322286167891,
+      "black_iou_with_base": 0.5781489631259585,
+      "tile_bbox": [
+        22,
+        43,
+        233,
+        232
+      ],
+      "inspection": {
+        "frames": [
+          {
+            "slot": "concept",
+            "frame": 0,
+            "cell": 0,
+            "height": 189,
+            "foot_y": 232,
+            "foot_delta": 0.0,
+            "foot_exempt": false,
+            "edge_pixels": 0,
+            "overflow": "NO_EDGE_CONTACT",
+            "border_noise_pixels": 0,
+            "fringe_noise_pixels": 0,
+            "palette_distance": null,
+            "strike_frame": false,
+            "empty": false,
+            "height_spread_percent": 0.0,
+            "height_limit_percent": null,
+            "height_check": "N/A",
+            "foot_check": "PASS"
+          }
+        ],
+        "has_strike_frame": false,
+        "native_alpha": true,
+        "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+        "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+      }
+    },
+    {
+      "asset": "crumpled_map_paper_crane_flight",
+      "source": "assets/source/imagegen/v140_promotion/concept3/crumpled_map_paper_crane_flight/attempt3.png",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_area_ratio": 1.4679996030958524,
+      "black_iou_with_base": 0.5964889758978145,
+      "tile_bbox": [
+        12,
+        45,
+        244,
+        232
+      ],
+      "inspection": {
+        "frames": [
+          {
+            "slot": "concept",
+            "frame": 0,
+            "cell": 0,
+            "height": 187,
+            "foot_y": 232,
+            "foot_delta": 0.0,
+            "foot_exempt": false,
+            "edge_pixels": 0,
+            "overflow": "NO_EDGE_CONTACT",
+            "border_noise_pixels": 0,
+            "fringe_noise_pixels": 0,
+            "palette_distance": null,
+            "strike_frame": false,
+            "empty": false,
+            "height_spread_percent": 0.0,
+            "height_limit_percent": null,
+            "height_check": "N/A",
+            "foot_check": "PASS"
+          }
+        ],
+        "has_strike_frame": false,
+        "native_alpha": true,
+        "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+        "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+      }
+    },
+    {
+      "asset": "river_frog_pond_king",
+      "source": "assets/source/imagegen/v140_promotion/concept3/river_frog_pond_king/attempt1.png",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_area_ratio": 1.5561978944806183,
+      "black_iou_with_base": 0.6209145282654833,
+      "tile_bbox": [
+        12,
+        48,
+        244,
+        232
+      ],
+      "inspection": {
+        "frames": [
+          {
+            "slot": "concept",
+            "frame": 0,
+            "cell": 0,
+            "height": 184,
+            "foot_y": 232,
+            "foot_delta": 0.0,
+            "foot_exempt": false,
+            "edge_pixels": 0,
+            "overflow": "NO_EDGE_CONTACT",
+            "border_noise_pixels": 0,
+            "fringe_noise_pixels": 0,
+            "palette_distance": null,
+            "strike_frame": false,
+            "empty": false,
+            "height_spread_percent": 0.0,
+            "height_limit_percent": null,
+            "height_check": "N/A",
+            "foot_check": "PASS"
+          }
+        ],
+        "has_strike_frame": false,
+        "native_alpha": true,
+        "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+        "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+      }
+    },
+    {
+      "asset": "river_frog_monsoon_singer",
+      "source": "assets/source/imagegen/v140_promotion/concept3/river_frog_monsoon_singer/attempt1.png",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_area_ratio": 1.7443558692874095,
+      "black_iou_with_base": 0.5419701165931549,
+      "tile_bbox": [
+        19,
+        42,
+        237,
+        232
+      ],
+      "inspection": {
+        "frames": [
+          {
+            "slot": "concept",
+            "frame": 0,
+            "cell": 0,
+            "height": 190,
+            "foot_y": 232,
+            "foot_delta": 0.0,
+            "foot_exempt": false,
+            "edge_pixels": 0,
+            "overflow": "NO_EDGE_CONTACT",
+            "border_noise_pixels": 0,
+            "fringe_noise_pixels": 0,
+            "palette_distance": null,
+            "strike_frame": false,
+            "empty": false,
+            "height_spread_percent": 0.0,
+            "height_limit_percent": null,
+            "height_check": "N/A",
+            "foot_check": "PASS"
+          }
+        ],
+        "has_strike_frame": false,
+        "native_alpha": true,
+        "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+        "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+      }
+    },
+    {
+      "asset": "glue_snail_castle_snail",
+      "source": "assets/source/imagegen/v140_promotion/concept3/glue_snail_castle_snail/attempt1.png",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_area_ratio": 1.244951534733441,
+      "black_iou_with_base": 0.5930737998566993,
+      "tile_bbox": [
+        42,
+        42,
+        210,
+        232
+      ],
+      "inspection": {
+        "frames": [
+          {
+            "slot": "concept",
+            "frame": 0,
+            "cell": 0,
+            "height": 190,
+            "foot_y": 232,
+            "foot_delta": 0.0,
+            "foot_exempt": false,
+            "edge_pixels": 0,
+            "overflow": "NO_EDGE_CONTACT",
+            "border_noise_pixels": 0,
+            "fringe_noise_pixels": 0,
+            "palette_distance": null,
+            "strike_frame": false,
+            "empty": false,
+            "height_spread_percent": 0.0,
+            "height_limit_percent": null,
+            "height_check": "N/A",
+            "foot_check": "PASS"
+          }
+        ],
+        "has_strike_frame": false,
+        "native_alpha": true,
+        "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+        "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+      }
+    },
+    {
+      "asset": "glue_snail_rainbow_trail",
+      "source": "assets/source/imagegen/v140_promotion/concept3/glue_snail_rainbow_trail/attempt1.png",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_area_ratio": 1.580304254173398,
+      "black_iou_with_base": 0.5919681049877487,
+      "tile_bbox": [
+        12,
+        71,
+        244,
+        232
+      ],
+      "inspection": {
+        "frames": [
+          {
+            "slot": "concept",
+            "frame": 0,
+            "cell": 0,
+            "height": 161,
+            "foot_y": 232,
+            "foot_delta": 0.0,
+            "foot_exempt": false,
+            "edge_pixels": 0,
+            "overflow": "NO_EDGE_CONTACT",
+            "border_noise_pixels": 0,
+            "fringe_noise_pixels": 0,
+            "palette_distance": null,
+            "strike_frame": false,
+            "empty": false,
+            "height_spread_percent": 0.0,
+            "height_limit_percent": null,
+            "height_check": "N/A",
+            "foot_check": "PASS"
+          }
+        ],
+        "has_strike_frame": false,
+        "native_alpha": true,
+        "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+        "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+      }
+    },
+    {
+      "asset": "under_bed_shadow_nightmare_captain",
+      "source": "assets/source/imagegen/v140_promotion/concept3/under_bed_shadow_nightmare_captain/attempt1.png",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_area_ratio": 1.3212204145760478,
+      "black_iou_with_base": 0.6321585118135491,
+      "tile_bbox": [
+        12,
+        53,
+        244,
+        232
+      ],
+      "inspection": {
+        "frames": [
+          {
+            "slot": "concept",
+            "frame": 0,
+            "cell": 0,
+            "height": 179,
+            "foot_y": 232,
+            "foot_delta": 0.0,
+            "foot_exempt": false,
+            "edge_pixels": 0,
+            "overflow": "NO_EDGE_CONTACT",
+            "border_noise_pixels": 0,
+            "fringe_noise_pixels": 0,
+            "palette_distance": null,
+            "strike_frame": false,
+            "empty": false,
+            "height_spread_percent": 0.0,
+            "height_limit_percent": null,
+            "height_check": "N/A",
+            "foot_check": "PASS"
+          }
+        ],
+        "has_strike_frame": false,
+        "native_alpha": true,
+        "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+        "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+      }
+    },
+    {
+      "asset": "under_bed_shadow_shadow_assassin",
+      "source": "assets/source/imagegen/v140_promotion/concept3/under_bed_shadow_shadow_assassin/attempt2.png",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_area_ratio": 1.2705387461355229,
+      "black_iou_with_base": 0.7535619226553938,
+      "tile_bbox": [
+        18,
+        42,
+        235,
+        232
+      ],
+      "inspection": {
+        "frames": [
+          {
+            "slot": "concept",
+            "frame": 0,
+            "cell": 0,
+            "height": 190,
+            "foot_y": 232,
+            "foot_delta": 0.0,
+            "foot_exempt": false,
+            "edge_pixels": 0,
+            "overflow": "NO_EDGE_CONTACT",
+            "border_noise_pixels": 0,
+            "fringe_noise_pixels": 0,
+            "palette_distance": null,
+            "strike_frame": false,
+            "empty": false,
+            "height_spread_percent": 0.0,
+            "height_limit_percent": null,
+            "height_check": "N/A",
+            "foot_check": "PASS"
+          }
+        ],
+        "has_strike_frame": false,
+        "native_alpha": true,
+        "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+        "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+      }
+    },
+    {
+      "asset": "candle_wisp_chandelier",
+      "source": "assets/source/imagegen/v140_promotion/concept3/candle_wisp_chandelier/attempt1.png",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_area_ratio": 2.0554896142433234,
+      "black_iou_with_base": 0.4153951890034364,
+      "tile_bbox": [
+        34,
+        43,
+        222,
+        232
+      ],
+      "inspection": {
+        "frames": [
+          {
+            "slot": "concept",
+            "frame": 0,
+            "cell": 0,
+            "height": 189,
+            "foot_y": 232,
+            "foot_delta": 0.0,
+            "foot_exempt": false,
+            "edge_pixels": 0,
+            "overflow": "NO_EDGE_CONTACT",
+            "border_noise_pixels": 0,
+            "fringe_noise_pixels": 0,
+            "palette_distance": null,
+            "strike_frame": false,
+            "empty": false,
+            "height_spread_percent": 0.0,
+            "height_limit_percent": null,
+            "height_check": "N/A",
+            "foot_check": "PASS"
+          }
+        ],
+        "has_strike_frame": false,
+        "native_alpha": true,
+        "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+        "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+      }
+    },
+    {
+      "asset": "candle_wisp_blue_soulflame",
+      "source": "assets/source/imagegen/v140_promotion/concept3/candle_wisp_blue_soulflame/attempt1.png",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_area_ratio": 2.0633036597428287,
+      "black_iou_with_base": 0.4803307681277186,
+      "tile_bbox": [
+        34,
+        42,
+        221,
+        232
+      ],
+      "inspection": {
+        "frames": [
+          {
+            "slot": "concept",
+            "frame": 0,
+            "cell": 0,
+            "height": 190,
+            "foot_y": 232,
+            "foot_delta": 0.0,
+            "foot_exempt": false,
+            "edge_pixels": 0,
+            "overflow": "NO_EDGE_CONTACT",
+            "border_noise_pixels": 0,
+            "fringe_noise_pixels": 0,
+            "palette_distance": null,
+            "strike_frame": false,
+            "empty": false,
+            "height_spread_percent": 0.0,
+            "height_limit_percent": null,
+            "height_check": "N/A",
+            "foot_check": "PASS"
+          }
+        ],
+        "has_strike_frame": false,
+        "native_alpha": true,
+        "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+        "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+      }
+    },
+    {
+      "asset": "curse_doll_curse_seamstress",
+      "source": "assets/source/imagegen/v140_promotion/concept3/curse_doll_curse_seamstress/attempt1.png",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_area_ratio": 1.4863984131482006,
+      "black_iou_with_base": 0.5490334539676935,
+      "tile_bbox": [
+        39,
+        42,
+        216,
+        232
+      ],
+      "inspection": {
+        "frames": [
+          {
+            "slot": "concept",
+            "frame": 0,
+            "cell": 0,
+            "height": 190,
+            "foot_y": 232,
+            "foot_delta": 0.0,
+            "foot_exempt": false,
+            "edge_pixels": 0,
+            "overflow": "NO_EDGE_CONTACT",
+            "border_noise_pixels": 0,
+            "fringe_noise_pixels": 0,
+            "palette_distance": null,
+            "strike_frame": false,
+            "empty": false,
+            "height_spread_percent": 0.0,
+            "height_limit_percent": null,
+            "height_check": "N/A",
+            "foot_check": "PASS"
+          }
+        ],
+        "has_strike_frame": false,
+        "native_alpha": true,
+        "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+        "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+      }
+    },
+    {
+      "asset": "curse_doll_plush_guardian",
+      "source": "assets/source/imagegen/v140_promotion/concept3/curse_doll_plush_guardian/attempt1.png",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_area_ratio": 1.8529328421649192,
+      "black_iou_with_base": 0.5063400037404152,
+      "tile_bbox": [
+        26,
+        42,
+        229,
+        232
+      ],
+      "inspection": {
+        "frames": [
+          {
+            "slot": "concept",
+            "frame": 0,
+            "cell": 0,
+            "height": 190,
+            "foot_y": 232,
+            "foot_delta": 0.0,
+            "foot_exempt": false,
+            "edge_pixels": 0,
+            "overflow": "NO_EDGE_CONTACT",
+            "border_noise_pixels": 0,
+            "fringe_noise_pixels": 0,
+            "palette_distance": null,
+            "strike_frame": false,
+            "empty": false,
+            "height_spread_percent": 0.0,
+            "height_limit_percent": null,
+            "height_check": "N/A",
+            "foot_check": "PASS"
+          }
+        ],
+        "has_strike_frame": false,
+        "native_alpha": true,
+        "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+        "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+      }
+    },
+    {
+      "asset": "mole_digger_drill_foreman",
+      "source": "assets/source/imagegen/v140_promotion/concept3/mole_digger_drill_foreman/attempt1.png",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_area_ratio": 1.8762581409117822,
+      "black_iou_with_base": 0.5051638667033875,
+      "tile_bbox": [
+        16,
+        42,
+        239,
+        232
+      ],
+      "inspection": {
+        "frames": [
+          {
+            "slot": "concept",
+            "frame": 0,
+            "cell": 0,
+            "height": 190,
+            "foot_y": 232,
+            "foot_delta": 0.0,
+            "foot_exempt": false,
+            "edge_pixels": 0,
+            "overflow": "NO_EDGE_CONTACT",
+            "border_noise_pixels": 0,
+            "fringe_noise_pixels": 0,
+            "palette_distance": null,
+            "strike_frame": false,
+            "empty": false,
+            "height_spread_percent": 0.0,
+            "height_limit_percent": null,
+            "height_check": "N/A",
+            "foot_check": "PASS"
+          }
+        ],
+        "has_strike_frame": false,
+        "native_alpha": true,
+        "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+        "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+      }
+    },
+    {
+      "asset": "mole_digger_tunnel_railway",
+      "source": "assets/source/imagegen/v140_promotion/concept3/mole_digger_tunnel_railway/attempt1.png",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_area_ratio": 1.8072495230576935,
+      "black_iou_with_base": 0.5363263248847926,
+      "tile_bbox": [
+        19,
+        42,
+        237,
+        232
+      ],
+      "inspection": {
+        "frames": [
+          {
+            "slot": "concept",
+            "frame": 0,
+            "cell": 0,
+            "height": 190,
+            "foot_y": 232,
+            "foot_delta": 0.0,
+            "foot_exempt": false,
+            "edge_pixels": 0,
+            "overflow": "NO_EDGE_CONTACT",
+            "border_noise_pixels": 0,
+            "fringe_noise_pixels": 0,
+            "palette_distance": null,
+            "strike_frame": false,
+            "empty": false,
+            "height_spread_percent": 0.0,
+            "height_limit_percent": null,
+            "height_check": "N/A",
+            "foot_check": "PASS"
+          }
+        ],
+        "has_strike_frame": false,
+        "native_alpha": true,
+        "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+        "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+      }
+    },
+    {
+      "asset": "hollow_armor_throne_paladin",
+      "source": "assets/source/imagegen/v140_promotion/concept3/hollow_armor_throne_paladin/attempt1.png",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_area_ratio": 1.4252047315741583,
+      "black_iou_with_base": 0.663213728549142,
+      "tile_bbox": [
+        18,
+        20,
+        237,
+        232
+      ],
+      "inspection": {
+        "frames": [
+          {
+            "slot": "concept",
+            "frame": 0,
+            "cell": 0,
+            "height": 212,
+            "foot_y": 232,
+            "foot_delta": 0.0,
+            "foot_exempt": false,
+            "edge_pixels": 0,
+            "overflow": "NO_EDGE_CONTACT",
+            "border_noise_pixels": 0,
+            "fringe_noise_pixels": 0,
+            "palette_distance": null,
+            "strike_frame": false,
+            "empty": false,
+            "height_spread_percent": 0.0,
+            "height_limit_percent": null,
+            "height_check": "N/A",
+            "foot_check": "PASS"
+          }
+        ],
+        "has_strike_frame": false,
+        "native_alpha": true,
+        "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+        "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+      }
+    },
+    {
+      "asset": "hollow_armor_ghost_swordmaster",
+      "source": "assets/source/imagegen/v140_promotion/concept3/hollow_armor_ghost_swordmaster/attempt2.png",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_area_ratio": 1.172611464968153,
+      "black_iou_with_base": 0.673993059207067,
+      "tile_bbox": [
+        12,
+        40,
+        244,
+        232
+      ],
+      "inspection": {
+        "frames": [
+          {
+            "slot": "concept",
+            "frame": 0,
+            "cell": 0,
+            "height": 192,
+            "foot_y": 232,
+            "foot_delta": 0.0,
+            "foot_exempt": false,
+            "edge_pixels": 0,
+            "overflow": "NO_EDGE_CONTACT",
+            "border_noise_pixels": 0,
+            "fringe_noise_pixels": 0,
+            "palette_distance": null,
+            "strike_frame": false,
+            "empty": false,
+            "height_spread_percent": 0.0,
+            "height_limit_percent": null,
+            "height_check": "N/A",
+            "foot_check": "PASS"
+          }
+        ],
+        "has_strike_frame": false,
+        "native_alpha": true,
+        "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+        "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+      }
+    }
+  ],
+  "runtime_connection": false,
+  "full_review": "NOT_REQUESTED",
+  "visual_review": "TARGETED_VISUAL_PASS_USER_APPROVAL_PENDING",
+  "direct_view_count": 15,
+  "behavior_group_counts": {
+    "원정 결산·동료 성장": 1,
+    "가짜 목표·경로 유도": 2,
+    "위급 아군에게 접근": 2,
+    "고정 정화 거점": 1,
+    "고정 길목 점유": 1,
+    "적 밀기": 2,
+    "박자 동기 공격": 1,
+    "단일 표식 집중 사격": 1,
+    "다중 팀 표식": 1,
+    "집단 유인·도발": 2,
+    "단일 적 임시 격리": 1,
+    "포위·생존 도둑 압수": 1,
+    "이동 군집 덮치기": 1,
+    "아군 운송": 2,
+    "물가 단일 속박": 1,
+    "둔화 지대 생성": 2,
+    "후방 차폐": 1,
+    "은신 해제 집단 공포": 1,
+    "잠복 후방 급습": 1,
+    "광역 촛농·노출 지대": 1,
+    "단일 연소·성호 해체": 1,
+    "연결 저주 전파": 1,
+    "다인 고통 분담·자가 봉합": 1,
+    "출현 충격·공병 봉쇄": 1,
+    "재조립·시선 회수": 1,
+    "강자 일대일 결투": 1
+  },
+  "maximum_species_per_shared_behavior": 2
+}

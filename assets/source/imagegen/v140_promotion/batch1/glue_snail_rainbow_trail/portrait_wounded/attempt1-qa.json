@@ -1,0 +1,27 @@
+{
+  "asset": "glue_snail_rainbow_trail",
+  "kind": "portrait_wounded",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/portrait_wounded/attempt1.png",
+  "sha256": "c9b630b2554fbdc77af028647cb803984723ec1d028ba351e88ec8a7314a0879",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-986a8e46-a240-488c-9231-910bd4887689.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.2801211561599373,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/assembled/portrait_wounded-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 35265,
+    "after_resize": 3690
+  },
+  "pass_all": true
+}

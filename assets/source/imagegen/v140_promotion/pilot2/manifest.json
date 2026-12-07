@@ -1,0 +1,221 @@
+{
+  "task": "0183d",
+  "target_version": "1.4.0",
+  "start_sha": "5209bdef5314e3678af142511291b8583c8c533f",
+  "status": "ART_COMPLETE_USER_CONFIRMATION_PENDING",
+  "runtime_connection": false,
+  "units": {
+    "spore_healer_rescue_lantern": {
+      "species": "spore_healer",
+      "title": "야간 구조대장 모리",
+      "size": "SMALL",
+      "height": 182,
+      "scale": 1.2,
+      "palette": [
+        "F1D9AE",
+        "B93830",
+        "C69B42",
+        "FFF0C8",
+        "7C5737",
+        "476B59",
+        "45352B"
+      ],
+      "identity": "RED SPOTTED mushroom captain cap, cream mushroom face, WHITE AND GOLD rescue commander cape and coat, LARGE herb-and-potion backpack, long gold LANTERN LANCE, exactly THREE hanging cap lantern pods. Glowing honey-gold lantern and close healing spores. Tall brave rescue captain, not the basic healer.",
+      "inventory": [
+        "large red cap with three lantern pods",
+        "white/gold rescue cape",
+        "large herb backpack",
+        "long lantern lance",
+        "gold lantern glow"
+      ],
+      "simplify": "갓 등불은3개, 배낭 약병은큰2개, 자수는십자문장1개, 잎과 포자는소수로 고정한다. 큰 갓·흰금 망토·배낭·랜턴 창은 축소하지 않는다.",
+      "attack": "a short forward lantern-lance thrust kept BELOW cap height",
+      "skill": "extend the lantern lance toward an unseen patient; golden lantern and cap lanterns brighten markedly at frames3/4, TWO close healing spores, then return"
+    },
+    "spore_healer_shelter_cap": {
+      "species": "spore_healer",
+      "title": "버섯 성소 모리",
+      "size": "SMALL",
+      "height": 182,
+      "scale": 1.2,
+      "palette": [
+        "E8D6AC",
+        "B64035",
+        "2E786D",
+        "CAA149",
+        "98B65B",
+        "4C6549",
+        "654B32"
+      ],
+      "identity": "VERY BROAD RED SPOTTED SANCTUARY ROOF-CAP, tiny mushroom tower and moss garden ON TOP, calm cream mushroom face, LONG TEAL PRIEST ROBES, LARGE ROOTED BRONZE BELL beside body, luminous TEAL/LIME spore curtain under cap. Broad living mushroom sanctuary, not a basic mushroom with a staff.",
+      "inventory": [
+        "broad red sanctuary roof-cap",
+        "one small roof tower and moss terrace",
+        "long teal robes",
+        "large rooted bell",
+        "teal/lime spore curtain"
+      ],
+      "simplify": "지붕 위 탑1개·이끼정원1덩어리·작은등불2개, 종 뿌리3갈래, 포자커튼3줄로 단순화한다. 넓은 지붕갓·긴 로브·큰 종은 유지한다.",
+      "attack": "a short close-body forward bump using the large bell, BELOW cap height",
+      "skill": "ring the large rooted bell; the THREE teal/lime spore-curtain strands brighten strongly at frames3/4 without widening the canopy, then return"
+    },
+    "bridge_troll_queue_plank": {
+      "species": "bridge_troll",
+      "title": "관문지기 벙벙",
+      "size": "LARGE",
+      "height": 212,
+      "scale": 1.15,
+      "palette": [
+        "83989B",
+        "657447",
+        "BA9B57",
+        "E89A3D",
+        "444D4B",
+        "A4ADA3",
+        "8A4933"
+      ],
+      "identity": "BLUE STONE gentle troll with MOSS HAIR and kind eyes; HUGE VERTICAL IRON-REINFORCED GATE-LEAF BARRICADE, BOTH shoulders massive BRIDGE-PILLAR PAULDRONS, tall BRIDGE-ARCH STONE CROWN, guardian armor, toll bell and waist chain, glowing ORANGE GATE RUNES. Tall proud gatekeeper, never a small wooden plank.",
+      "inventory": [
+        "huge vertical iron gate leaf",
+        "two bridge-pillar pauldrons",
+        "bridge-arch crown",
+        "waist bell and chain",
+        "orange gate runes"
+      ],
+      "simplify": "관문 룬3개·통행종1개·굵은사슬1줄·덩굴1줄로 고정한다. 성문 문짝·양어깨 돌기둥·아치 왕관의 큰 덩어리는 유지한다.",
+      "attack": "a chest-level forward shove with the HUGE UPRIGHT gate shield; keep crown and shoulders level",
+      "skill": "plant both feet and brace the huge gate leaf; THREE orange runes and crown keystone blaze brighter at frames3/4, then settle"
+    },
+    "bridge_troll_shelter_plank": {
+      "species": "bridge_troll",
+      "title": "수호 석상 벙벙",
+      "size": "LARGE",
+      "height": 212,
+      "scale": 1.15,
+      "palette": [
+        "879FA7",
+        "973D43",
+        "6C8245",
+        "B69B58",
+        "58B9D0",
+        "3F535D",
+        "B7BDA7"
+      ],
+      "identity": "BLUE STONE gentle troll with MOSS HAIR and kind eyes; EXACTLY TWO substantial BRIDGE-ARCH TOWER SHIELDS attached to BOTH forearms, broad stone guardian shoulder armor, LONG RICH RED CAPE, THREE large BLUE GLOWING CRYSTALS and small moss flowers. Wide protective statue, no ordinary wooden shield.",
+      "inventory": [
+        "two forearm arch tower shields",
+        "broad stone shoulder armor",
+        "long red guardian cape",
+        "moss flowers",
+        "three blue crystal glow points"
+      ],
+      "simplify": "큰 수정3개·이끼꽃3송이·망토 금테1줄로 단순화한다. 양팔 탑방패2개·넓은 견갑·긴 붉은 망토는 모든 프레임에 유지한다.",
+      "attack": "a short forward push with BOTH large forearm shields at chest level, keep head height fixed",
+      "skill": "open both forearm shields protectively sideways without changing their size; THREE blue crystals blaze brighter at frames3/4, red cape remains broad, then return"
+    }
+  },
+  "planned_calls": 64,
+  "generation_limit": 200,
+  "row_retries": 3,
+  "reference_concepts": {
+    "spore_healer_rescue_lantern": {
+      "path": "assets/source/imagegen/v140_promotion/concept2/spore_healer_rescue_lantern_tier2/attempt1.png",
+      "sha256": "03c57a2ab577a4e1167f24eb4c21b1568eceaae0a500825dab33f48ef4ea70dd"
+    },
+    "spore_healer_shelter_cap": {
+      "path": "assets/source/imagegen/v140_promotion/concept2/spore_healer_shelter_cap_tier2/attempt1.png",
+      "sha256": "60e6b1275f335efff694c73094481052eb81a5dcd54c340be4f94d75bc0ad432"
+    },
+    "bridge_troll_queue_plank": {
+      "path": "assets/source/imagegen/v140_promotion/concept2/bridge_troll_queue_plank_tier2/attempt1.png",
+      "sha256": "8065c3f5283d32b2e7fe84702eeda59fafb78ed6ca2a45fc986ca993e58625fd"
+    },
+    "bridge_troll_shelter_plank": {
+      "path": "assets/source/imagegen/v140_promotion/concept2/bridge_troll_shelter_plank_tier2/attempt1.png",
+      "sha256": "34b53594e07497359aae7d50e76978f800c7cd715b2769f64e23885ec6485a62"
+    }
+  },
+  "viewed_idle_references": [
+    "spore_healer_rescue_lantern/SE",
+    "spore_healer_rescue_lantern/NE",
+    "spore_healer_shelter_cap/SE",
+    "spore_healer_shelter_cap/NE",
+    "bridge_troll_queue_plank/SE",
+    "bridge_troll_queue_plank/NE",
+    "bridge_troll_shelter_plank/SE"
+  ],
+  "generation_count": 87,
+  "missing": [],
+  "qa_status": "success",
+  "selected_bibles": {
+    "spore_healer_rescue_lantern": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_rescue_lantern/bible/attempt1.png",
+    "spore_healer_shelter_cap": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/bible/attempt1.png",
+    "bridge_troll_queue_plank": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/bible/attempt1.png",
+    "bridge_troll_shelter_plank": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_shelter_plank/bible/attempt1.png"
+  },
+  "selected_rows": {
+    "spore_healer_rescue_lantern/SE/idle": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_rescue_lantern/SE/idle/attempt2.png",
+    "spore_healer_rescue_lantern/SE/move": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_rescue_lantern/SE/move/attempt1.png",
+    "spore_healer_rescue_lantern/SE/attack": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_rescue_lantern/SE/attack/attempt2.png",
+    "spore_healer_rescue_lantern/SE/skill": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_rescue_lantern/SE/skill/attempt1.png",
+    "spore_healer_rescue_lantern/SE/hit": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_rescue_lantern/SE/hit/attempt1.png",
+    "spore_healer_rescue_lantern/SE/death": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_rescue_lantern/SE/death/attempt1.png",
+    "spore_healer_rescue_lantern/NE/idle": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_rescue_lantern/NE/idle/attempt1.png",
+    "spore_healer_rescue_lantern/NE/move": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_rescue_lantern/NE/move/attempt2.png",
+    "spore_healer_rescue_lantern/NE/attack": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_rescue_lantern/NE/attack/attempt2.png",
+    "spore_healer_rescue_lantern/NE/skill": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_rescue_lantern/NE/skill/attempt1.png",
+    "spore_healer_rescue_lantern/NE/hit": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_rescue_lantern/NE/hit/attempt1.png",
+    "spore_healer_rescue_lantern/NE/death": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_rescue_lantern/NE/death/attempt1.png",
+    "spore_healer_shelter_cap/SE/idle": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/SE/idle/attempt2.png",
+    "spore_healer_shelter_cap/SE/move": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/SE/move/attempt1.png",
+    "spore_healer_shelter_cap/SE/attack": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/SE/attack/attempt1.png",
+    "spore_healer_shelter_cap/SE/skill": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/SE/skill/attempt2.png",
+    "spore_healer_shelter_cap/SE/hit": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/SE/hit/attempt1.png",
+    "spore_healer_shelter_cap/SE/death": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/SE/death/attempt1.png",
+    "spore_healer_shelter_cap/NE/idle": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/NE/idle/attempt1.png",
+    "spore_healer_shelter_cap/NE/move": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/NE/move/attempt2.png",
+    "spore_healer_shelter_cap/NE/attack": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/NE/attack/attempt4.png",
+    "spore_healer_shelter_cap/NE/skill": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/NE/skill/attempt3.png",
+    "spore_healer_shelter_cap/NE/hit": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/NE/hit/attempt1.png",
+    "spore_healer_shelter_cap/NE/death": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/NE/death/attempt1.png",
+    "bridge_troll_queue_plank/SE/idle": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/SE/idle/attempt2.png",
+    "bridge_troll_queue_plank/SE/move": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/SE/move/attempt1.png",
+    "bridge_troll_queue_plank/SE/attack": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/SE/attack/attempt2.png",
+    "bridge_troll_queue_plank/SE/skill": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/SE/skill/attempt2.png",
+    "bridge_troll_queue_plank/SE/hit": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/SE/hit/attempt1.png",
+    "bridge_troll_queue_plank/SE/death": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/SE/death/attempt2.png",
+    "bridge_troll_queue_plank/NE/idle": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/NE/idle/attempt1.png",
+    "bridge_troll_queue_plank/NE/move": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/NE/move/attempt1.png",
+    "bridge_troll_queue_plank/NE/attack": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/NE/attack/attempt1.png",
+    "bridge_troll_queue_plank/NE/skill": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/NE/skill/attempt1.png",
+    "bridge_troll_queue_plank/NE/hit": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/NE/hit/attempt1.png",
+    "bridge_troll_queue_plank/NE/death": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/NE/death/attempt1.png",
+    "bridge_troll_shelter_plank/SE/idle": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_shelter_plank/SE/idle/attempt1.png",
+    "bridge_troll_shelter_plank/SE/move": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_shelter_plank/SE/move/attempt1.png",
+    "bridge_troll_shelter_plank/SE/attack": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_shelter_plank/SE/attack/attempt1.png",
+    "bridge_troll_shelter_plank/SE/skill": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_shelter_plank/SE/skill/attempt3.png",
+    "bridge_troll_shelter_plank/SE/hit": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_shelter_plank/SE/hit/attempt1.png",
+    "bridge_troll_shelter_plank/SE/death": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_shelter_plank/SE/death/attempt1.png",
+    "bridge_troll_shelter_plank/NE/idle": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_shelter_plank/NE/idle/attempt3.png",
+    "bridge_troll_shelter_plank/NE/move": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_shelter_plank/NE/move/attempt1.png",
+    "bridge_troll_shelter_plank/NE/attack": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_shelter_plank/NE/attack/attempt2.png",
+    "bridge_troll_shelter_plank/NE/skill": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_shelter_plank/NE/skill/attempt2.png",
+    "bridge_troll_shelter_plank/NE/hit": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_shelter_plank/NE/hit/attempt1.png",
+    "bridge_troll_shelter_plank/NE/death": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_shelter_plank/NE/death/attempt2.png"
+  },
+  "selected_portraits": {
+    "spore_healer_rescue_lantern/base": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_rescue_lantern/portrait_base/attempt1.png",
+    "spore_healer_rescue_lantern/victory": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_rescue_lantern/portrait_victory/attempt1.png",
+    "spore_healer_rescue_lantern/wounded": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_rescue_lantern/portrait_wounded/attempt1.png",
+    "spore_healer_shelter_cap/base": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/portrait_base/attempt1.png",
+    "spore_healer_shelter_cap/victory": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/portrait_victory/attempt1.png",
+    "spore_healer_shelter_cap/wounded": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/portrait_wounded/attempt1.png",
+    "bridge_troll_queue_plank/base": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/portrait_base/attempt1.png",
+    "bridge_troll_queue_plank/victory": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/portrait_victory/attempt1.png",
+    "bridge_troll_queue_plank/wounded": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/portrait_wounded/attempt1.png",
+    "bridge_troll_shelter_plank/base": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_shelter_plank/portrait_base/attempt1.png",
+    "bridge_troll_shelter_plank/victory": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_shelter_plank/portrait_victory/attempt1.png",
+    "bridge_troll_shelter_plank/wounded": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_shelter_plank/portrait_wounded/attempt1.png"
+  },
+  "visual_review": "TARGETED_PASS"
+}

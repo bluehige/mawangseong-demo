@@ -1,0 +1,14 @@
+{
+  "source": "assets/source/imagegen/v140_promotion/spore_healer_shelter_cap/bible-original.png",
+  "sha256": "4668e7f4419e74357561879420f76a0a6ed52a719cc326920484abdf61b7ae2f",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.48838286714397744,
+  "native_alpha": true,
+  "pass_all": true,
+  "failures": []
+}

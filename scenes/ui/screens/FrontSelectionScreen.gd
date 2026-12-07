@@ -17,9 +17,9 @@ const CARD_ORDER := [
 	FrontCampaignServiceScript.GUILD_FRONT_ID
 ]
 const CARD_RECTS := {
-	"front_hero_oath": Rect2(132, 310, 520, 540),
-	"front_holy_purification": Rect2(700, 310, 520, 540),
-	"front_guild_repossession": Rect2(1268, 310, 520, 540)
+	"front_hero_oath": Rect2(132, 300, 520, 576),
+	"front_holy_purification": Rect2(700, 300, 520, 576),
+	"front_guild_repossession": Rect2(1268, 300, 520, 576)
 }
 const RIVAL_NAMES := {"leon": "레온", "selen": "셀렌", "roman": "로만"}
 
@@ -85,24 +85,25 @@ func _build() -> void:
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	content_root.add_child(shade)
 
-	_add_label(content_root, "새 회차 작전 전선", Rect2(132, 54, 1200, 66), 42, Color("#fff3d2"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_EMPHASIS)
-	_add_label(content_root, "%d회차 · 한 전선을 선택하면 이번 30일 캠페인에 유지됩니다." % cycle_index, Rect2(134, 124, 1260, 34), 19, Color("#c9bfd2"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_BODY)
-	_add_label(content_root, "작전 지도  /  최종 라이벌 루트", Rect2(1390, 70, 398, 36), 17, Color("#d7a9ff"), HORIZONTAL_ALIGNMENT_RIGHT, UIFontScript.ROLE_EMPHASIS)
+	_add_label(content_root, _loc("작전 전선 선택", "Choose Operation Front", "选择作战前线"), Rect2(132, 44, 1180, 62), 42, Color("#fff3d2"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_EMPHASIS)
+	_add_label(content_root, _loc("%d회차 · 이번 30일 동안 맞설 전선을 고르세요.", "Cycle %d · Pick the front for this 30-day run.", "第%d周目 · 选择本次30天战役面对的前线。") % cycle_index, Rect2(134, 112, 1180, 42), 20, Color("#c9bfd2"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_BODY)
 	var rotation_unlocked := bool(profile.get("front_rotation_unlocked", false))
 	var rotation_enabled := rotation_unlocked and bool(profile.get("front_rotation_enabled", false))
-	var rotation_text := "전선 순환 · 잠김"
+	var rotation_text := _loc("전선 순환 · 잠김", "Front Rotation · Locked", "前线轮换 · 未解锁")
 	if rotation_unlocked:
-		rotation_text = "전선 순환 · 켜짐" if rotation_enabled else "전선 순환 · 꺼짐 (기본)"
-	var rotation_button := _add_button(content_root, rotation_text, Rect2(1470, 116, 318, 48), Callable(self, "_toggle_front_rotation"), not rotation_unlocked)
+		rotation_text = _loc("전선 순환 · 켜짐", "Front Rotation · On", "前线轮换 · 开启") if rotation_enabled else _loc("전선 순환 · 꺼짐 (기본)", "Front Rotation · Off (Default)", "前线轮换 · 关闭（默认）")
+	var rot_h := 72.0 if UISettings.is_touch_ui() else 56.0
+	var rotation_button := _add_button(content_root, rotation_text, Rect2(1368, 56, 420, rot_h), Callable(self, "_toggle_front_rotation"), not rotation_unlocked)
 	rotation_button.name = "FrontRotationButton"
-	rotation_button.tooltip_text = "E16 대휴전 엔딩 보상입니다. 해금되어도 기본값은 꺼짐이며, 직접 켠 뒤에만 다음 회차의 전선 순환 변형이 적용됩니다." if rotation_unlocked else "E16 대휴전 엔딩을 보면 해금됩니다."
+	rotation_button.tooltip_text = _loc("E16 대휴전 엔딩 보상입니다. 켜면 다음 회차 전선이 순환합니다.", "E16 Armistice reward. When enabled, fronts rotate on future cycles.", "E16大休战结局奖励。开启后下周目前线将轮换。") if rotation_unlocked else _loc("E16 대휴전 엔딩을 보면 해금됩니다.", "Unlocked by reaching ending E16.", "达成结局E16后解锁。")
 
 	_build_invitation_strip()
 	for front_id in CARD_ORDER:
 		_build_front_card(front_id)
 
-	_add_label(content_root, "전선 선택은 저장됩니다. 각 전선은 고유 적·작전·최종 라이벌과 후일담으로 이어집니다.", Rect2(420, 888, 1080, 34), 17, Color("#bcb2c5"), HORIZONTAL_ALIGNMENT_CENTER, UIFontScript.ROLE_BODY)
-	var cancel_button := _add_button(content_root, "나중에 선택하기", Rect2(760, 946, 400, 64), Callable(self, "_cancel"), false)
+	var cancel_h := 72.0 if UISettings.is_touch_ui() else 64.0
+	var cancel_label := _loc("나중에 선택", "Decide later", "稍后再选") if UISettings.is_mobile_input() else _loc("나중에 선택 · ESC", "Decide later · ESC", "稍后再选 · ESC")
+	var cancel_button := _add_button(content_root, cancel_label, Rect2(740, 926, 440, cancel_h), Callable(self, "_cancel"), false)
 	cancel_button.name = "FrontSelectionCancelButton"
 	cancel_button.visible = allow_cancel
 
@@ -113,32 +114,47 @@ func _build() -> void:
 	_fit_design_canvas()
 
 
+func _loc(ko: String, en: String, zh: String) -> String:
+	return zh if LanguageSettings.locale == "zh_CN" else en if LanguageSettings.locale == "en" else ko
+
+
+func _rival_name(rival_id: String) -> String:
+	match rival_id:
+		"leon": return _loc("레온", "Leon", "里昂")
+		"selen": return _loc("셀렌", "Selen", "塞伦")
+		"roman": return _loc("로만", "Roman", "罗曼")
+		_: return LanguageSettings.ui_text(str(RIVAL_NAMES.get(rival_id, rival_id)))
+
+
 func _build_invitation_strip() -> void:
 	var required := FrontCampaignServiceScript.invitation_required(profile, catalog)
+	if not required:
+		return
 	var strip := Panel.new()
 	strip.name = "InvitationStrip"
-	strip.position = Vector2(132, 180)
-	strip.size = Vector2(1656, 98)
+	strip.position = Vector2(132, 168)
+	strip.size = Vector2(1656, 108)
 	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	strip.add_theme_stylebox_override("panel", _style(Color("#1d1328ee"), Color("#9b6a27"), 2, 10))
 	content_root.add_child(strip)
-	var text := "첫 진입 초대장  ·  대체 전선 하나를 즉시 해금하세요." if required else "프로필 해금 상태가 적용되었습니다. 금색 표시의 전선만 선택할 수 있습니다."
-	_add_label(strip, text, Rect2(28, 16, 910, 62), 18, Color("#f4e7d2"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_EMPHASIS)
-	if required:
-		var holy := _add_button(strip, "성광 초대장", Rect2(1010, 20, 280, 58), Callable(self, "_choose_invitation").bind(FrontCampaignServiceScript.HOLY_FRONT_ID), false)
-		holy.name = "HolyInvitationButton"
-		var guild := _add_button(strip, "길드 소환장", Rect2(1310, 20, 280, 58), Callable(self, "_choose_invitation").bind(FrontCampaignServiceScript.GUILD_FRONT_ID), false)
-		guild.name = "GuildInvitationButton"
+	var text := _loc("첫 진입 초대장 · 원하는 대체 전선 하나를 바로 해금하세요.", "First-entry invitation · Unlock one alternate front right away.", "首次进入邀请函 · 立即解锁一条替代前线。")
+	_add_label(strip, text, Rect2(28, 16, 940, 76), 19, Color("#f4e7d2"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_EMPHASIS)
+	var holy := _add_button(strip, _loc("성광 초대장", "Holy Invitation", "圣光邀请函"), Rect2(1000, 18, 300, 72), Callable(self, "_choose_invitation").bind(FrontCampaignServiceScript.HOLY_FRONT_ID), false)
+	holy.name = "HolyInvitationButton"
+	var guild := _add_button(strip, _loc("길드 소환장", "Guild Summons", "公会召唤函"), Rect2(1324, 18, 300, 72), Callable(self, "_choose_invitation").bind(FrontCampaignServiceScript.GUILD_FRONT_ID), false)
+	guild.name = "GuildInvitationButton"
 
 
 func _build_front_card(front_id: String) -> void:
 	var definition: Dictionary = catalog.get(front_id, {})
-	var locked := FrontCampaignServiceScript.lock_reason(profile, front_id, catalog) != ""
+	var lock_reason := FrontCampaignServiceScript.lock_reason(profile, front_id, catalog)
+	var locked := lock_reason != ""
 	var card := Button.new()
 	card.name = "FrontCardButton_%s" % front_id
 	var rect: Rect2 = CARD_RECTS[front_id]
 	card.position = rect.position
 	card.size = rect.size
+	card.clip_contents = true
 	card.mouse_filter = Control.MOUSE_FILTER_STOP
 	card.text = ""
 	card.disabled = locked
@@ -154,42 +170,80 @@ func _build_front_card(front_id: String) -> void:
 	var art_index := CARD_ORDER.find(front_id)
 	var emblem := TextureRect.new()
 	emblem.name = "FrontEmblem_%s" % front_id
-	emblem.position = Vector2(354, 14)
-	emblem.size = Vector2(136, 136)
+	emblem.position = Vector2(394, 16)
+	emblem.size = Vector2(104, 104)
 	emblem.texture = _sheet_cell(FRONT_ART_SHEET, Vector2i(art_index, 0), Vector2i(4, 3))
 	emblem.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	emblem.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	emblem.material = _chroma_material()
-	emblem.modulate.a = 0.72 if not locked else 0.28
+	emblem.modulate.a = 0.78 if not locked else 0.28
 	emblem.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	card.add_child(emblem)
 	var rival_art := TextureRect.new()
 	rival_art.name = "RivalCrest_%s" % front_id
-	rival_art.position = Vector2(374, 198)
-	rival_art.size = Vector2(116, 116)
+	rival_art.position = Vector2(332, 54)
+	rival_art.size = Vector2(56, 56)
 	rival_art.texture = _sheet_cell(FRONT_ART_SHEET, Vector2i(art_index, 1), Vector2i(4, 3))
 	rival_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	rival_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	rival_art.material = _chroma_material()
-	rival_art.modulate.a = 0.78 if not locked else 0.28
+	rival_art.modulate.a = 0.84 if not locked else 0.28
 	rival_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	card.add_child(rival_art)
 
-	var state_text := "잠김" if locked else "선택 가능"
+	var state_text := _loc("잠김", "Locked", "未解锁") if locked else _loc("선택 가능", "Available", "可选")
 	var state_color := Color("#81768a") if locked else Color("#ffd36a")
-	_add_label(card, state_text, Rect2(30, 24, 460, 28), 15, state_color, HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_EMPHASIS)
-	_add_label(card, str(definition.get("display_name", front_id)), Rect2(30, 72, 460, 54), 31, Color("#938b99") if locked else Color("#fff6df"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_EMPHASIS)
-	_add_label(card, str(definition.get("summary", "")), Rect2(30, 132, 460, 72), 17, Color("#918996") if locked else Color("#d8d0df"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_BODY)
+	_add_label(card, state_text, Rect2(28, 18, 298, 26), 16, state_color, HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_EMPHASIS)
+	_add_label(card, LanguageSettings.ui_text(str(definition.get("display_name", front_id))), Rect2(28, 48, 298, 86), 24, Color("#938b99") if locked else Color("#fff6df"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_EMPHASIS)
+	_add_divider(card, 144)
+
+	var body := VBoxContainer.new()
+	body.name = "FrontCardBody_%s" % front_id
+	body.position = Vector2(28, 150)
+	body.size = Vector2(464, 414)
+	body.clip_contents = true
+	body.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	body.add_theme_constant_override("separation", 4)
+	card.add_child(body)
+
+	_add_flow_label(body, LanguageSettings.ui_text(str(definition.get("summary", ""))), 15, Color("#918996") if locked else Color("#d8d0df"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_BODY)
 	var rival_id := str(definition.get("final_rival_id", ""))
-	_add_label(card, "최종 라이벌", Rect2(30, 228, 150, 24), 14, Color("#a899b2"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_BODY)
-	_add_label(card, str(RIVAL_NAMES.get(rival_id, rival_id)), Rect2(190, 218, 158, 38), 23, Color("#b2aab7") if locked else Color("#f2d38b"), HORIZONTAL_ALIGNMENT_RIGHT, UIFontScript.ROLE_EMPHASIS)
-	_add_divider(card, 274)
-	_add_label(card, "주요 위험", Rect2(30, 298, 130, 24), 14, Color("#a899b2"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_EMPHASIS)
-	_add_label(card, _join_labels(definition.get("danger_goals", [])), Rect2(30, 330, 460, 52), 16, Color("#aaa1ae") if locked else Color("#e5dce8"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_BODY)
-	_add_label(card, "추천 역할", Rect2(30, 398, 460, 28), 14, Color("#a899b2"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_EMPHASIS)
-	_add_label(card, _join_labels(definition.get("recommended_role_tags", [])), Rect2(30, 430, 460, 46), 16, Color("#aaa1ae") if locked else Color("#d7b3f0"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_BODY)
-	var footer := FrontCampaignServiceScript.lock_reason(profile, front_id, catalog) if locked else "이 전선으로 새 회차 시작"
-	_add_label(card, footer, Rect2(30, 492, 460, 30), 14, Color("#786f80") if locked else Color("#ffd36a"), HORIZONTAL_ALIGNMENT_CENTER, UIFontScript.ROLE_EMPHASIS)
+	_add_flow_label(body, "%s · %s" % [_loc("최종 라이벌", "Final Rival", "最终劲敌"), _rival_name(rival_id)], 16, Color("#b2aab7") if locked else Color("#f2d38b"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_EMPHASIS)
+
+	var mid_div := ColorRect.new()
+	mid_div.custom_minimum_size = Vector2(464, 1)
+	mid_div.color = Color("#5d4c67")
+	mid_div.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	body.add_child(mid_div)
+
+	_add_flow_label(body, _loc("주요 위험", "Key Threats", "主要威胁"), 15, Color("#a899b2"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_EMPHASIS)
+	_add_flow_label(body, _join_labels(definition.get("danger_goals", [])), 15, Color("#aaa1ae") if locked else Color("#e5dce8"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_BODY)
+	_add_flow_label(body, _loc("추천 역할", "Recommended Roles", "推荐定位"), 15, Color("#a899b2"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_EMPHASIS)
+	_add_flow_label(body, _join_labels(definition.get("recommended_role_tags", [])), 15, Color("#aaa1ae") if locked else Color("#d7b3f0"), HORIZONTAL_ALIGNMENT_LEFT, UIFontScript.ROLE_BODY)
+
+	var spacer := Control.new()
+	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	body.add_child(spacer)
+
+	var footer := LanguageSettings.ui_text(lock_reason) if locked else _loc("이 전선으로 시작", "Start this front", "以此前线开始")
+	_add_flow_label(body, footer, 15, Color("#786f80") if locked else Color("#ffd36a"), HORIZONTAL_ALIGNMENT_CENTER, UIFontScript.ROLE_EMPHASIS)
+
+
+func _add_flow_label(parent: Control, text_value: String, font_size: int, color: Color, alignment: HorizontalAlignment, role: String) -> Label:
+	var label := Label.new()
+	label.text = text_value
+	label.horizontal_alignment = alignment
+	label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.add_theme_font_override("font", UIFontScript.font_for_role(role))
+	label.add_theme_font_size_override("font_size", UISettings.scaled_font_size(maxi(15, font_size)))
+	label.add_theme_color_override("font_color", color)
+	label.tooltip_text = label.text
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(label)
+	return label
 
 
 func _choose_front(front_id: String) -> void:
@@ -228,7 +282,7 @@ func _add_label(parent: Control, text_value: String, rect: Rect2, font_size: int
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.add_theme_font_override("font", UIFontScript.font_for_role(role))
-	label.add_theme_font_size_override("font_size", UISettings.scaled_font_size(maxi(20, font_size)))
+	label.add_theme_font_size_override("font_size", UISettings.scaled_font_size(maxi(16, font_size)))
 	label.add_theme_color_override("font_color", color)
 	label.tooltip_text = label.text
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -244,7 +298,7 @@ func _add_button(parent: Control, text_value: String, rect: Rect2, callback: Cal
 	button.text = text_value
 	button.disabled = disabled
 	button.add_theme_font_override("font", UIFontScript.font_for_role(UIFontScript.ROLE_EMPHASIS))
-	button.add_theme_font_size_override("font_size", 18)
+	button.add_theme_font_size_override("font_size", UISettings.scaled_font_size(26))
 	button.add_theme_color_override("font_color", Color("#fff2cf"))
 	button.add_theme_stylebox_override("normal", _style(Color("#251730f4"), Color("#9b6a27"), 2, 8))
 	button.add_theme_stylebox_override("hover", _style(Color("#3a2348f8"), Color("#ffd36a"), 2, 8))
@@ -288,5 +342,5 @@ func _join_labels(values) -> String:
 		return "-"
 	var labels: Array[String] = []
 	for value in values:
-		labels.append(str(value))
+		labels.append(LanguageSettings.ui_text(str(value)))
 	return "  ·  ".join(labels) if not labels.is_empty() else "-"

@@ -1,0 +1,21 @@
+{
+  "asset": "hollow_armor_ghost_swordmaster",
+  "kind": "bible",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/bible/attempt1.png",
+  "sha256": "86cba4c9695e23dfc49bdf026c731ed3cee1d3fc04c5e888cfdd3417a6dcc032",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-21120383-3b89-4d1c-a42f-a7a7a2169d09.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.49685156639500216,
+  "native_alpha": true,
+  "failures": [],
+  "pass_all": true
+}

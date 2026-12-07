@@ -1,0 +1,21 @@
+<ko-KR>
+1.5.2 정식 출시 완성도 강화 업데이트!
+• UI 단순화: 2·3회차 확장 화면 5종 통일, 건설 분류(전체/시설/함정/장식), 몬스터 탭 1줄 정리
+• 방해 없는 1회성 가이드: 길목 배치·함정 시너지·카운터·마왕 권능·성의 심장/장식 안내 추가
+• 마왕 권능 & 후반 손맛 보강: 어둠 충격파 성 단계·비례 피해 추가, 속박 장막·왕좌 수호 마나 효율 개선
+• 다회차(의회) 및 1.3.3~1.5.1 구 저장 호환 전수 검증 완료
+</ko-KR>
+<en-US>
+v1.5.2 Launch Polish Update!
+• Cleaner UI: Unified 5 extension screens, categorized build tabs (All/Facilities/Traps/Decor), 1-row Monster tabs
+• Non-blocking tips: 1-time guides for Road Placement, Trap Synergies, Counters, Demon Powers & Castle Heart
+• Late-game feel: Dark Shockwave scales with Castle Stage & target max HP; improved Binding Veil & Throne Aegis mana efficiency
+• Full Cycle 1–3 Council & legacy save (1.3.3–1.5.1) compatibility verified
+</en-US>
+<zh-CN>
+1.5.2 正式版打磨更新！
+• 界面简化：统一5大扩展页面排版，新增建造栏分类筛选与单行魔物标签
+• 轻量一次性引导：提示通道部署、陷阱联动、预警反制、魔王权能与城之心用法
+• 手感优化：暗影冲击波新增城堡阶段与生命比例伤害，提升束缚帷幕与王座庇护魔力效率
+• 完成1–3周目议会流程及1.3.3–1.5.1旧存档兼容全量验证
+</zh-CN>

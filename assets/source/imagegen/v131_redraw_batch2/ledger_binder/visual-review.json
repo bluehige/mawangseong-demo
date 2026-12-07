@@ -1,0 +1,9 @@
+{
+  "rejected_rows": {
+    "SE/attack/attempt1": "Attack book torso is visibly shrunk relative to accepted idle by the overly wide extended ribbon. Keep the same book torso scale as accepted idle; curl all parchment ribbons close to the body, extend ribbon no more than one torso width. Use compact horizontal lash, no giant ribbon."
+  },
+  "evidence": "ledger_binder-SE-all-animations.png, direct view 11, 768x888",
+  "accepted_rows": {
+    "SE/attack/attempt2": "Direct view 12, 768x888: shorter curled ribbon, recognizable book torso restored relative to idle, contact F3 readable. Accepted. Numeric gates unchanged."
+  }
+}

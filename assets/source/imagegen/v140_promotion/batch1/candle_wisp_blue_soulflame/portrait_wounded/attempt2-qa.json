@@ -1,0 +1,27 @@
+{
+  "asset": "candle_wisp_blue_soulflame",
+  "kind": "portrait_wounded",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 2,
+  "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/portrait_wounded/attempt2.png",
+  "sha256": "eac480e783e7011d1fc2d762c17b84349544614d87adcfff65ada6b883d27b6e",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-d8f64957-fee7-457a-bdeb-cee8751e52f9.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.31124516380119505,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_blue_soulflame/assembled/portrait_wounded-attempt2.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 24804,
+    "after_resize": 3062
+  },
+  "pass_all": true
+}

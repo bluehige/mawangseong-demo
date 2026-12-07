@@ -1,0 +1,20 @@
+{
+  "job": {
+    "asset": "crumpled_map_paper_crane_flight",
+    "kind": "portrait_wounded",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "destination": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch1\\crumpled_map_paper_crane_flight\\portrait_wounded\\attempt1.png",
+    "prompt": "Use case: stylized-concept. ONE square native transparent UI PORTRAIT. Reference1 production bible identity,reference2 existing promotion atlas framing only,reference3 approved bold concept. APPROVED BOLD TIER2 DESIGN: A large friendly ORIGAMI CRANE made from warm golden map parchment, tiny original map face on the folded crane chest, dramatic folded crest, wide gold-foil patterned wings, curled scroll tail, TWO small glowing paper-crane escorts near the shoulders. Wide winged horizontal silhouette, ivory and gold accents, folded paper feet visible, no humanoid rider. COLOR DIRECTION: Ivory parchment, indigo-violet folded wing lining and lavender glow; GOLD only tiny map print. Fixed production simplification: one large crane,2 small escorts held close above feet,one simple tail fold. 0147 remake clean soft-painted modeled2D chibi, warm cute noble tone, restrained saturation, upper-left key light, cool ambient. Centered FRONT3/4 BUST, same head scale and crop as existing promotion portraits; tired but brave, small cloth bandage, no blood. Show face(s) and signature major promoted equipment/glow. For party show the compact squad faces; for vehicle/bear show rider and signature front. Bottom torso naturally cropped, transparent margin at top/sides. No full-body feet, frame, text, background, scenery, shadows or checkerboard. Final512x512. TIGHT UI CROP OVERRIDE: group heads and signature headgear occupy most of the square, shoulders fill the lower area. NOT a miniature full-body sprite or character sheet. Lower torso, vehicle wheels, legs and bear feet MUST be outside the crop. For a vehicle party, show captain/companion HEADS and upper cart rim only. Face readability takes priority over fitting an entire flag, tool or vehicle.  MAP IDENTITY OVERRIDE: the face is drawn on the EXISTING PARCHMENT TORSO, exactly as bible. Crop around that map face and upper folds/compass. NO new separate human head, bird head, flesh, human neck or additional eyes on the origami crest. ",
+    "referenced_image_paths": [
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch1\\crumpled_map_paper_crane_flight\\bible\\attempt1.png",
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch1\\portrait-reference.png",
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\concept3\\crumpled_map_paper_crane_flight\\attempt3.png"
+    ],
+    "job_path": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch1\\jobs\\crumpled_map_paper_crane_flight-portrait_wounded-SE-idle-1.json"
+  },
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-c75a4d69-0625-4da9-b6eb-879ddfb5930e.png",
+  "status": "RECORDED",
+  "source_sha256": "33ac9938484298150daf0118fb8ffe1ea92fd3453aeee780e0a3b53de3effbbd"
+}

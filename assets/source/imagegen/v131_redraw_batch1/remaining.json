@@ -1,0 +1,21 @@
+[
+  {
+    "species": "mimic_porter",
+    "missing": [
+      "SE/idle"
+    ]
+  },
+  {
+    "species": "rat_union",
+    "missing": [
+      "SE/attack",
+      "NE/attack"
+    ]
+  },
+  {
+    "species": "slime",
+    "missing": [
+      "SE/idle"
+    ]
+  }
+]

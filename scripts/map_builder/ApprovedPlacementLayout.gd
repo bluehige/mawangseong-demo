@@ -6,11 +6,15 @@ static func unit(screen: Vector2) -> float:
 
 static func panels(screen: Vector2) -> Dictionary:
 	var u := unit(screen)
-	return {"hud":Rect2(24*u,18*u,490*u,66*u),
-		"tabs":Rect2(screen.x/2-312*u,18*u,736*u,96*u),
-		"tools":Rect2(screen.x-220*u,18*u,196*u,66*u),
-		"build":Rect2(screen.x/2-438*u,screen.y-180*u,876*u,170*u),
-		"minimap":Rect2(screen.x-304*u,screen.y-246*u,280*u,222*u)}
+	var touch := UISettings.text_scale * (1.15 if UISettings.is_mobile_input() else 1.0)
+	var h := 238*touch*u
+	var action_width := 320*touch*u
+	return {"hud":Rect2(20*u,16*u,456*u,114*u),
+		"tabs":Rect2(screen.x-action_width-14*u,screen.y-h-12*u,action_width,h),
+		"tools":Rect2(screen.x-332*u,16*u,54*u,168*u),
+		"build":Rect2(14*u,screen.y-h-12*u,screen.x-action_width-40*u,h),
+		"minimap":Rect2(screen.x-270*u,16*u,256*u,168*u)}
+
 
 static func cut(region: Rect2, obstacle: Rect2) -> Array[Rect2]:
 	if not region.intersects(obstacle): return [region]
@@ -85,7 +89,7 @@ static func free_rect(rect: Rect2, safe: Rect2, obstacles: Array[Rect2]) -> bool
 		if rect.intersects(obstacle): return false
 	return true
 
-static func radial_group(center: Vector2, radius: float, screen: Vector2, obstacles: Array[Rect2], with_info: bool, info_height: float = 268) -> Dictionary:
+static func radial_group(center: Vector2, radius: float, screen: Vector2, obstacles: Array[Rect2], with_info: bool, info_height: float = 268, info_width: float = 360) -> Dictionary:
 	# A candidate is always one rigid circle/arc, never five independent searches.
 	var safe := Rect2(Vector2(12,12),screen-Vector2(24,24))
 	var edge := minf(minf(center.x,screen.x-center.x),minf(center.y,screen.y-center.y))
@@ -113,8 +117,8 @@ static func radial_group(center: Vector2, radius: float, screen: Vector2, obstac
 			# Adjacent on the emptier side; never search remote map vacancies.
 			var sides := [1,-1] if center.x<screen.x/2 else [-1,1]
 			for side in sides:
-				var x: float = center.x+radius+56 if side>0 else center.x-radius-56-360
-				var panel := Rect2(Vector2(x,center.y-info_height/2),Vector2(360,info_height))
+				var x: float = center.x+radius+56 if side>0 else center.x-radius-56-info_width
+				var panel := Rect2(Vector2(x,center.y-info_height/2),Vector2(info_width,info_height))
 				if not free_rect(panel,safe,obstacles): continue
 				if rects.any(func(rect): return panel.intersects(rect.grow(4))): continue
 				result["panel"] = panel

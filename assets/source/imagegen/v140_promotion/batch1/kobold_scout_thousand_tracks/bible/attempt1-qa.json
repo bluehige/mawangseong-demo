@@ -1,0 +1,21 @@
+{
+  "asset": "kobold_scout_thousand_tracks",
+  "kind": "bible",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_thousand_tracks/bible/attempt1.png",
+  "sha256": "6191c00c10013c572641d403d6d0c87aab25d1281b31b27e593aa39dc90e6ec8",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-bc32984c-b3e0-4e1e-b110-d67691352336.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.30307759225908854,
+  "native_alpha": true,
+  "failures": [],
+  "pass_all": true
+}

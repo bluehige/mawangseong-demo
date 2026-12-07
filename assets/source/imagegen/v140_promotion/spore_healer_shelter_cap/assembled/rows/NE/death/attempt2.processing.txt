@@ -1,0 +1,1 @@
+No generation for this derived file. See assembly-audit.json and row original -prompt.txt. Only 0147 assembly, uniform resize, placement, fine alpha1..8 cleanup. Original GPT outputs are preserved unchanged.

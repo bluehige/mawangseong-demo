@@ -1,0 +1,70 @@
+{
+  "asset": "crumpled_map_labyrinth_blueprint",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/concept3/crumpled_map_labyrinth_blueprint/attempt1.png",
+  "sha256": "6dbd502c1028244f742e60994445842e55d056ea353147fc182e530606a6b2d2",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-f762a911-72a9-49f3-965f-6c2ae4036848.png",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.5476001516041809,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/concept3/crumpled_map_labyrinth_blueprint/assembled/attempt1-cell.png",
+  "assembly": {
+    "source_bbox": [
+      95,
+      146,
+      1135,
+      1084
+    ],
+    "common_scale": 0.202991452991453,
+    "destination": [
+      22,
+      42
+    ],
+    "body_foot_target": 232,
+    "alpha_cleanup_before": 37905,
+    "alpha_cleanup_after": 1180
+  },
+  "tile_bbox": [
+    22,
+    43,
+    233,
+    232
+  ],
+  "opaque_area_ratio": 1.3484322286167891,
+  "black_iou_with_base": 0.5781489631259585,
+  "inspection": {
+    "frames": [
+      {
+        "slot": "concept",
+        "frame": 0,
+        "cell": 0,
+        "height": 189,
+        "foot_y": 232,
+        "foot_delta": 0.0,
+        "foot_exempt": false,
+        "edge_pixels": 0,
+        "overflow": "NO_EDGE_CONTACT",
+        "border_noise_pixels": 0,
+        "fringe_noise_pixels": 0,
+        "palette_distance": null,
+        "strike_frame": false,
+        "empty": false,
+        "height_spread_percent": 0.0,
+        "height_limit_percent": null,
+        "height_check": "N/A",
+        "foot_check": "PASS"
+      }
+    ],
+    "has_strike_frame": false,
+    "native_alpha": true,
+    "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+    "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+  },
+  "pass_all": true,
+  "generated_date": "2026-11-10"
+}

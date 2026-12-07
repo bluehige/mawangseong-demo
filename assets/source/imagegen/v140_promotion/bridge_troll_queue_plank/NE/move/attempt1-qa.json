@@ -1,0 +1,16 @@
+{
+  "source": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/NE/move/attempt1.png",
+  "sha256": "20c4ca1a82ba02d4c77c60b3384464e69272dd56635c32a5b196b85ac9fe096d",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 172,
+  "alpha_max": 252,
+  "transparent_fraction": 0.0,
+  "native_alpha": false,
+  "pass_all": false,
+  "failures": [
+    "Opaque or invalid native alpha"
+  ]
+}

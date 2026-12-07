@@ -1,0 +1,886 @@
+{
+  "selected_rows": [
+    {
+      "direction": "SE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/SE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            92,
+            199,
+            476,
+            563
+          ],
+          "scale": 0.4986301369863014,
+          "destination": [
+            32,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            637,
+            196,
+            1015,
+            563
+          ],
+          "scale": 0.4986301369863014,
+          "destination": [
+            34,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1175,
+            201,
+            1555,
+            563
+          ],
+          "scale": 0.4986301369863014,
+          "destination": [
+            33,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1715,
+            202,
+            2091,
+            563
+          ],
+          "scale": 0.4986301369863014,
+          "destination": [
+            34,
+            52
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/SE/move/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            88,
+            257,
+            304,
+            484
+          ],
+          "scale": 0.8088888888888889,
+          "destination": [
+            40,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            440,
+            257,
+            663,
+            483
+          ],
+          "scale": 0.8088888888888889,
+          "destination": [
+            38,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            796,
+            257,
+            1015,
+            483
+          ],
+          "scale": 0.8088888888888889,
+          "destination": [
+            39,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1151,
+            258,
+            1370,
+            483
+          ],
+          "scale": 0.8088888888888889,
+          "destination": [
+            39,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1505,
+            257,
+            1723,
+            483
+          ],
+          "scale": 0.8088888888888889,
+          "destination": [
+            40,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1856,
+            257,
+            2078,
+            483
+          ],
+          "scale": 0.8088888888888889,
+          "destination": [
+            38,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/SE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            68,
+            225,
+            356,
+            526
+          ],
+          "scale": 0.6066666666666667,
+          "destination": [
+            40,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            430,
+            225,
+            722,
+            526
+          ],
+          "scale": 0.6066666666666667,
+          "destination": [
+            39,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            787,
+            242,
+            1067,
+            528
+          ],
+          "scale": 0.6066666666666667,
+          "destination": [
+            43,
+            59
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1136,
+            227,
+            1413,
+            526
+          ],
+          "scale": 0.6066666666666667,
+          "destination": [
+            44,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1486,
+            224,
+            1766,
+            526
+          ],
+          "scale": 0.6066666666666667,
+          "destination": [
+            43,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1836,
+            225,
+            2121,
+            526
+          ],
+          "scale": 0.6066666666666667,
+          "destination": [
+            41,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/SE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            65,
+            246,
+            333,
+            523
+          ],
+          "scale": 0.6570397111913358,
+          "destination": [
+            40,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            416,
+            245,
+            688,
+            523
+          ],
+          "scale": 0.6570397111913358,
+          "destination": [
+            38,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            768,
+            244,
+            1045,
+            524
+          ],
+          "scale": 0.6570397111913358,
+          "destination": [
+            37,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1121,
+            241,
+            1400,
+            523
+          ],
+          "scale": 0.6570397111913358,
+          "destination": [
+            36,
+            47
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1476,
+            245,
+            1748,
+            523
+          ],
+          "scale": 0.6570397111913358,
+          "destination": [
+            38,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1830,
+            245,
+            2101,
+            523
+          ],
+          "scale": 0.6570397111913358,
+          "destination": [
+            39,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/SE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            381,
+            179,
+            781,
+            602
+          ],
+          "scale": 0.4323040380047506,
+          "destination": [
+            41,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1404,
+            230,
+            1801,
+            602
+          ],
+          "scale": 0.4323040380047506,
+          "destination": [
+            42,
+            72
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/SE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            109,
+            226,
+            450,
+            556
+          ],
+          "scale": 0.5531914893617021,
+          "destination": [
+            33,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            637,
+            248,
+            977,
+            556
+          ],
+          "scale": 0.5531914893617021,
+          "destination": [
+            34,
+            63
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1182,
+            270,
+            1537,
+            560
+          ],
+          "scale": 0.5531914893617021,
+          "destination": [
+            30,
+            72
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1697,
+            318,
+            2083,
+            568
+          ],
+          "scale": 0.5531914893617021,
+          "destination": [
+            21,
+            95
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/NE/idle/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            71,
+            148,
+            460,
+            528
+          ],
+          "scale": 0.47643979057591623,
+          "destination": [
+            35,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            614,
+            145,
+            981,
+            528
+          ],
+          "scale": 0.47643979057591623,
+          "destination": [
+            40,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1155,
+            150,
+            1525,
+            528
+          ],
+          "scale": 0.47643979057591623,
+          "destination": [
+            40,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1698,
+            148,
+            2072,
+            528
+          ],
+          "scale": 0.47643979057591623,
+          "destination": [
+            39,
+            51
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/NE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            71,
+            238,
+            303,
+            489
+          ],
+          "scale": 0.7309236947791165,
+          "destination": [
+            43,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            427,
+            240,
+            661,
+            488
+          ],
+          "scale": 0.7309236947791165,
+          "destination": [
+            42,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            787,
+            241,
+            1021,
+            489
+          ],
+          "scale": 0.7309236947791165,
+          "destination": [
+            42,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1144,
+            243,
+            1375,
+            488
+          ],
+          "scale": 0.7309236947791165,
+          "destination": [
+            43,
+            54
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1502,
+            239,
+            1731,
+            489
+          ],
+          "scale": 0.7309236947791165,
+          "destination": [
+            44,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1859,
+            241,
+            2085,
+            488
+          ],
+          "scale": 0.7309236947791165,
+          "destination": [
+            45,
+            52
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/NE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            69,
+            217,
+            326,
+            480
+          ],
+          "scale": 0.6973180076628352,
+          "destination": [
+            38,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            432,
+            218,
+            688,
+            480
+          ],
+          "scale": 0.6973180076628352,
+          "destination": [
+            38,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            783,
+            231,
+            1043,
+            480
+          ],
+          "scale": 0.6973180076628352,
+          "destination": [
+            37,
+            59
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1139,
+            219,
+            1385,
+            480
+          ],
+          "scale": 0.6973180076628352,
+          "destination": [
+            42,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1490,
+            219,
+            1746,
+            480
+          ],
+          "scale": 0.6973180076628352,
+          "destination": [
+            38,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1847,
+            218,
+            2101,
+            480
+          ],
+          "scale": 0.6973180076628352,
+          "destination": [
+            39,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/NE/skill/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            42,
+            200,
+            325,
+            482
+          ],
+          "scale": 0.6476868327402135,
+          "destination": [
+            36,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            391,
+            200,
+            689,
+            482
+          ],
+          "scale": 0.6476868327402135,
+          "destination": [
+            31,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            752,
+            200,
+            1049,
+            483
+          ],
+          "scale": 0.6476868327402135,
+          "destination": [
+            32,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1112,
+            200,
+            1413,
+            482
+          ],
+          "scale": 0.6476868327402135,
+          "destination": [
+            30,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1476,
+            200,
+            1774,
+            482
+          ],
+          "scale": 0.6476868327402135,
+          "destination": [
+            31,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1852,
+            200,
+            2137,
+            482
+          ],
+          "scale": 0.6476868327402135,
+          "destination": [
+            35,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/NE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            382,
+            169,
+            758,
+            525
+          ],
+          "scale": 0.5141242937853108,
+          "destination": [
+            31,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1405,
+            171,
+            1808,
+            524
+          ],
+          "scale": 0.5141242937853108,
+          "destination": [
+            24,
+            51
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/NE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            110,
+            160,
+            422,
+            524
+          ],
+          "scale": 0.5013774104683195,
+          "destination": [
+            50,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            631,
+            194,
+            963,
+            524
+          ],
+          "scale": 0.5013774104683195,
+          "destination": [
+            45,
+            67
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1161,
+            242,
+            1486,
+            528
+          ],
+          "scale": 0.5013774104683195,
+          "destination": [
+            46,
+            89
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1682,
+            298,
+            2004,
+            529
+          ],
+          "scale": 0.5013774104683195,
+          "destination": [
+            47,
+            116
+          ],
+          "body_foot232": true
+        }
+      ]
+    }
+  ],
+  "simplifications": "one broad barrel drum,one horned iron helmet,2 short mallets,3 rune marks,one close arc",
+  "algorithm": "0183d whole-island-owner-v2; bay-group seeds for party/vehicle, same thresholds and common-row scale"
+}

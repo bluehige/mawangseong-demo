@@ -18,8 +18,13 @@ func expect(ok: bool, label: String) -> void:
 func settle(count: int = 6) -> void:
 	for i in range(count): await get_tree().process_frame
 func write_json(path: String, data: Dictionary) -> void:
+	path=qa_path(path)
+	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
 	var f := FileAccess.open(path,FileAccess.WRITE)
 	f.store_string(JSON.stringify(data,"\t")); f.close()
+func qa_path(path: String) -> String:
+	var output:=OS.get_environment("MAWANG_QA_OUTPUT")
+	return "res://"+output+"/"+path.trim_prefix("res://tmp/") if output!="" and path.begins_with("res://tmp/") else path
 func capture(name: String) -> void:
 	if not OS.get_cmdline_user_args().has("--capture"): return
 	await settle()

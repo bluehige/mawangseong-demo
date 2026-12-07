@@ -1,0 +1,893 @@
+{
+  "selected_rows": [
+    {
+      "direction": "SE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/SE/idle/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            57,
+            119,
+            488,
+            587
+          ],
+          "scale": 0.3880597014925373,
+          "destination": [
+            44,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            595,
+            117,
+            1034,
+            587
+          ],
+          "scale": 0.3880597014925373,
+          "destination": [
+            43,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1133,
+            119,
+            1562,
+            587
+          ],
+          "scale": 0.3880597014925373,
+          "destination": [
+            45,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1667,
+            119,
+            2103,
+            588
+          ],
+          "scale": 0.3880597014925373,
+          "destination": [
+            43,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/SE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            27,
+            165,
+            351,
+            524
+          ],
+          "scale": 0.5098039215686274,
+          "destination": [
+            45,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            395,
+            165,
+            720,
+            526
+          ],
+          "scale": 0.5098039215686274,
+          "destination": [
+            45,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            752,
+            167,
+            1076,
+            522
+          ],
+          "scale": 0.5098039215686274,
+          "destination": [
+            45,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1110,
+            166,
+            1437,
+            523
+          ],
+          "scale": 0.5098039215686274,
+          "destination": [
+            44,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1476,
+            166,
+            1801,
+            522
+          ],
+          "scale": 0.5098039215686274,
+          "destination": [
+            45,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1839,
+            165,
+            2165,
+            524
+          ],
+          "scale": 0.5098039215686274,
+          "destination": [
+            45,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/SE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            35,
+            164,
+            369,
+            544
+          ],
+          "scale": 0.48021108179419525,
+          "destination": [
+            48,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            402,
+            170,
+            718,
+            543
+          ],
+          "scale": 0.48021108179419525,
+          "destination": [
+            52,
+            53
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            745,
+            191,
+            1106,
+            565
+          ],
+          "scale": 0.48021108179419525,
+          "destination": [
+            41,
+            55
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1105,
+            171,
+            1446,
+            552
+          ],
+          "scale": 0.48021108179419525,
+          "destination": [
+            46,
+            53
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1467,
+            169,
+            1796,
+            545
+          ],
+          "scale": 0.48021108179419525,
+          "destination": [
+            49,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1828,
+            165,
+            2154,
+            545
+          ],
+          "scale": 0.48021108179419525,
+          "destination": [
+            49,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/SE/skill/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            41,
+            182,
+            336,
+            514
+          ],
+          "scale": 0.5515151515151515,
+          "destination": [
+            46,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            404,
+            182,
+            703,
+            514
+          ],
+          "scale": 0.5515151515151515,
+          "destination": [
+            45,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            765,
+            182,
+            1090,
+            514
+          ],
+          "scale": 0.5515151515151515,
+          "destination": [
+            38,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1121,
+            182,
+            1458,
+            515
+          ],
+          "scale": 0.5515151515151515,
+          "destination": [
+            35,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1491,
+            182,
+            1783,
+            514
+          ],
+          "scale": 0.5515151515151515,
+          "destination": [
+            47,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1852,
+            182,
+            2144,
+            514
+          ],
+          "scale": 0.5515151515151515,
+          "destination": [
+            47,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/SE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            267,
+            60,
+            844,
+            692
+          ],
+          "scale": 0.2884310618066561,
+          "destination": [
+            45,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1209,
+            134,
+            1815,
+            690
+          ],
+          "scale": 0.2884310618066561,
+          "destination": [
+            40,
+            72
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/SE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            67,
+            113,
+            498,
+            587
+          ],
+          "scale": 0.3905579399141631,
+          "destination": [
+            44,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            569,
+            160,
+            1030,
+            595
+          ],
+          "scale": 0.3905579399141631,
+          "destination": [
+            38,
+            66
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1075,
+            197,
+            1554,
+            593
+          ],
+          "scale": 0.3905579399141631,
+          "destination": [
+            34,
+            80
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1596,
+            259,
+            2104,
+            591
+          ],
+          "scale": 0.3905579399141631,
+          "destination": [
+            29,
+            104
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/NE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            50,
+            92,
+            512,
+            604
+          ],
+          "scale": 0.3568627450980392,
+          "destination": [
+            45,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            594,
+            92,
+            1058,
+            604
+          ],
+          "scale": 0.3568627450980392,
+          "destination": [
+            45,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1141,
+            91,
+            1597,
+            604
+          ],
+          "scale": 0.3568627450980392,
+          "destination": [
+            46,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1679,
+            92,
+            2139,
+            604
+          ],
+          "scale": 0.3568627450980392,
+          "destination": [
+            46,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/NE/move/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            11,
+            133,
+            353,
+            531
+          ],
+          "scale": 0.4631043256997455,
+          "destination": [
+            49,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            379,
+            132,
+            710,
+            531
+          ],
+          "scale": 0.4631043256997455,
+          "destination": [
+            51,
+            47
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            736,
+            131,
+            1080,
+            530
+          ],
+          "scale": 0.4631043256997455,
+          "destination": [
+            48,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1097,
+            133,
+            1436,
+            532
+          ],
+          "scale": 0.4631043256997455,
+          "destination": [
+            49,
+            47
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1467,
+            133,
+            1798,
+            530
+          ],
+          "scale": 0.4631043256997455,
+          "destination": [
+            51,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1826,
+            133,
+            2160,
+            531
+          ],
+          "scale": 0.4631043256997455,
+          "destination": [
+            50,
+            48
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/NE/attack/attempt4.png",
+      "attempt": 4,
+      "transforms": [
+        {
+          "source_bbox": [
+            73,
+            231,
+            285,
+            478
+          ],
+          "scale": 0.7459016393442623,
+          "destination": [
+            49,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            451,
+            232,
+            647,
+            477
+          ],
+          "scale": 0.7459016393442623,
+          "destination": [
+            55,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            748,
+            231,
+            1011,
+            477
+          ],
+          "scale": 0.7459016393442623,
+          "destination": [
+            30,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1123,
+            231,
+            1372,
+            477
+          ],
+          "scale": 0.7459016393442623,
+          "destination": [
+            35,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1521,
+            231,
+            1735,
+            477
+          ],
+          "scale": 0.7459016393442623,
+          "destination": [
+            48,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1885,
+            231,
+            2095,
+            477
+          ],
+          "scale": 0.7459016393442623,
+          "destination": [
+            49,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/NE/skill/attempt3.png",
+      "attempt": 3,
+      "transforms": [
+        {
+          "source_bbox": [
+            116,
+            256,
+            309,
+            498
+          ],
+          "scale": 0.7489711934156379,
+          "destination": [
+            55,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            466,
+            256,
+            667,
+            498
+          ],
+          "scale": 0.7489711934156379,
+          "destination": [
+            52,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            811,
+            255,
+            1042,
+            498
+          ],
+          "scale": 0.7489711934156379,
+          "destination": [
+            41,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1152,
+            255,
+            1391,
+            498
+          ],
+          "scale": 0.7489711934156379,
+          "destination": [
+            38,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1514,
+            255,
+            1710,
+            499
+          ],
+          "scale": 0.7489711934156379,
+          "destination": [
+            54,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1860,
+            255,
+            2057,
+            498
+          ],
+          "scale": 0.7489711934156379,
+          "destination": [
+            54,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/NE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            273,
+            33,
+            852,
+            694
+          ],
+          "scale": 0.28173374613003094,
+          "destination": [
+            46,
+            47
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1146,
+            47,
+            1760,
+            693
+          ],
+          "scale": 0.28173374613003094,
+          "destination": [
+            41,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/NE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            55,
+            97,
+            495,
+            615
+          ],
+          "scale": 0.35271317829457366,
+          "destination": [
+            50,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            579,
+            139,
+            1029,
+            613
+          ],
+          "scale": 0.35271317829457366,
+          "destination": [
+            48,
+            65
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1105,
+            209,
+            1565,
+            612
+          ],
+          "scale": 0.35271317829457366,
+          "destination": [
+            47,
+            90
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1626,
+            286,
+            2122,
+            613
+          ],
+          "scale": 0.35271317829457366,
+          "destination": [
+            40,
+            117
+          ],
+          "body_foot232": true
+        }
+      ]
+    }
+  ],
+  "bible": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/bible/attempt1.png",
+  "portraits": {
+    "base": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/portrait_base/attempt1.png",
+    "victory": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/portrait_victory/attempt1.png",
+    "wounded": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/portrait_wounded/attempt1.png"
+  },
+  "operations": "Whole connected visible islands; touching bodies/ambiguous particles reject, no clipping into separate frames. One uniform scale per row, translate body foot232; alpha1..8 cleanup only. Raw originals preserved. No recolor/shape correction/background removal.",
+  "simplification_intent": "지붕 위 탑1개·이끼정원1덩어리·작은등불2개, 종 뿌리3갈래, 포자커튼3줄로 단순화한다. 넓은 지붕갓·긴 로브·큰 종은 유지한다.",
+  "observed_limit": "Small leaf/embroidery/particle counts and cloth folds may vary; all major forms and local luminous points retained."
+}

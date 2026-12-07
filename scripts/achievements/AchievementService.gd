@@ -130,6 +130,7 @@ func retroactive(payload: Dictionary, update4: Dictionary = {}) -> void:
 	Retro.apply(self,payload,update4)
 
 func observe_game(game: Node) -> void:
+	toast.game_ref = weakref(game)
 	Retro.observe(self,game)
 
 func persist() -> bool:

@@ -1,0 +1,46 @@
+{
+  "spore_healer_rescue_lantern": {
+    "source": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_rescue_lantern/bible/attempt1.png",
+    "sha256": "83a6fbd617855838a59e2bd3e77db0c4c8e43c4e257f3f3f0c42b864f098ef04",
+    "bbox": [
+      1469,
+      10,
+      2094,
+      594
+    ],
+    "operation": "exact crop only, no editing"
+  },
+  "spore_healer_shelter_cap": {
+    "source": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_shelter_cap/bible/attempt1.png",
+    "sha256": "746889fae944db4f6ebaacc42afff135ef09334f41ce10071ad76c2f8a7b1df0",
+    "bbox": [
+      1476,
+      13,
+      2035,
+      593
+    ],
+    "operation": "exact crop only, no editing"
+  },
+  "bridge_troll_queue_plank": {
+    "source": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_queue_plank/bible/attempt1.png",
+    "sha256": "c4deda146a80a1ea79383033c3e20123559ddc54c7dca65fb8f6a8f018770e3a",
+    "bbox": [
+      1218,
+      8,
+      1761,
+      652
+    ],
+    "operation": "exact crop only, no editing"
+  },
+  "bridge_troll_shelter_plank": {
+    "source": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_shelter_plank/bible/attempt1.png",
+    "sha256": "6f1d3ff37ae7657e06b8ef2325623d0d6304e8489a271fdad538aae42377b6a4",
+    "bbox": [
+      1450,
+      0,
+      2087,
+      577
+    ],
+    "operation": "exact crop only, no editing"
+  }
+}

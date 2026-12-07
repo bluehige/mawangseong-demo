@@ -123,12 +123,18 @@ func _build() -> void:
 			_restore_member_focus.call_deferred(b)
 	if owned_instance_ids.is_empty():
 		_paragraph(members,"보유한 동료가 없습니다.",452,24,UXTheme.MUTED)
-	var close_button := _button(content_root,"관리 화면으로 · ESC",Rect2(32,976,360,64),_close,"OutpostCloseButton")
+	var footer_y := 972 if UISettings.is_touch_ui() else 976
+	var footer_h := 72 if UISettings.is_touch_ui() else 64
+	var close_label := _loc("관리 화면으로","Back to management","返回管理") if UISettings.is_mobile_input() else _loc("관리 화면으로 · ESC","Back to management · ESC","返回管理 · ESC")
+	var close_button := _button(content_root,close_label,Rect2(32,footer_y,360,footer_h),_close,"OutpostCloseButton")
 	close_button.disabled = built_type == ""
 	notice = _label(content_root,"",Rect2(422,956,982,98),22,UXTheme.MUTED)
-	action = _button(content_root,"",Rect2(1440,976,448,64),_commit,"OutpostUpgradeButton" if built_type != "" else "OutpostBuildButton")
+	action = _button(content_root,"",Rect2(1440,footer_y,448,footer_h),_commit,"OutpostUpgradeButton" if built_type != "" else "OutpostBuildButton")
 	_build_detail()
 	_fit_design_canvas()
+
+func _loc(ko: String, en: String, zh: String) -> String:
+	return zh if LanguageSettings.locale == "zh_CN" else en if LanguageSettings.locale == "en" else ko
 
 func _restore_member_focus(control: Control) -> void:
 	if is_inside_tree() and not is_queued_for_deletion() and is_instance_valid(control) and control.is_inside_tree() and not control.is_queued_for_deletion():
@@ -169,8 +175,8 @@ func _build_detail() -> void:
 			var parts: Array[String] = []
 			for row in wave_preview:
 				var enemy := DataRegistry.enemy(str(row.get("enemy_id","")))
-				parts.append("%s ×%d" % [enemy.get("display_name",row.get("enemy_id","?")),row.get("count",1)])
-			_paragraph(content,"감시 예고 · "+", ".join(parts),800,24,UXTheme.PAPER)
+				parts.append("%s ×%d" % [LanguageSettings.ui_text(str(enemy.get("display_name",row.get("enemy_id","?")))),row.get("count",1)])
+			_paragraph(content,_loc("감시 예고 · %s","Watch Report · %s","监视预告 · %s") % ", ".join(parts),800,24,UXTheme.PAPER)
 	elif built_type != "":
 		notice.text = "유형은 회차당 하나입니다. 현재 건설된 전초기지는 바뀌지 않습니다."
 	else:

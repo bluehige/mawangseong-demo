@@ -1,0 +1,70 @@
+{
+  "asset": "candle_wisp_blue_soulflame",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/concept3/candle_wisp_blue_soulflame/attempt1.png",
+  "sha256": "76aa06b87fd3724adcbfd6d11ff2cbae138014a171db0e921d4f0eb341ba2857",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-22b4103d-5cd2-49f7-a02f-7ee18ca7df9b.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.566689941469594,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/concept3/candle_wisp_blue_soulflame/assembled/attempt1-cell.png",
+  "assembly": {
+    "source_bbox": [
+      106,
+      89,
+      1105,
+      1103
+    ],
+    "common_scale": 0.18756169792694966,
+    "destination": [
+      34,
+      42
+    ],
+    "body_foot_target": 232,
+    "alpha_cleanup_before": 75308,
+    "alpha_cleanup_after": 1270
+  },
+  "tile_bbox": [
+    34,
+    42,
+    221,
+    232
+  ],
+  "opaque_area_ratio": 2.0633036597428287,
+  "black_iou_with_base": 0.4803307681277186,
+  "inspection": {
+    "frames": [
+      {
+        "slot": "concept",
+        "frame": 0,
+        "cell": 0,
+        "height": 190,
+        "foot_y": 232,
+        "foot_delta": 0.0,
+        "foot_exempt": false,
+        "edge_pixels": 0,
+        "overflow": "NO_EDGE_CONTACT",
+        "border_noise_pixels": 0,
+        "fringe_noise_pixels": 0,
+        "palette_distance": null,
+        "strike_frame": false,
+        "empty": false,
+        "height_spread_percent": 0.0,
+        "height_limit_percent": null,
+        "height_check": "N/A",
+        "foot_check": "PASS"
+      }
+    ],
+    "has_strike_frame": false,
+    "native_alpha": true,
+    "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+    "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+  },
+  "pass_all": true
+}

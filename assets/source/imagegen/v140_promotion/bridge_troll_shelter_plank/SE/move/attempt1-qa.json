@@ -1,0 +1,16 @@
+{
+  "source": "assets/source/imagegen/v140_promotion/bridge_troll_shelter_plank/SE/move/attempt1.png",
+  "sha256": "8505c2adef27f4a77f42849cd33db7c5b3bcaac9d3bb0a4666dfe5cb53b020ca",
+  "size": [
+    2170,
+    725
+  ],
+  "alpha_min": 66,
+  "alpha_max": 252,
+  "transparent_fraction": 0.0,
+  "native_alpha": false,
+  "pass_all": false,
+  "failures": [
+    "Opaque or invalid native alpha"
+  ]
+}

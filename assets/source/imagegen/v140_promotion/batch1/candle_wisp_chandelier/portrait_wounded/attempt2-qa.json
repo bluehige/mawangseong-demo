@@ -1,0 +1,27 @@
+{
+  "asset": "candle_wisp_chandelier",
+  "kind": "portrait_wounded",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 2,
+  "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/portrait_wounded/attempt2.png",
+  "sha256": "0b0f370685014dcb8565a58685da91816a82193229a07a079083bba7f0885969",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-ada5a2e5-4417-4c76-bb02-a5cdf40fbb0c.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.31118793067924266,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/assembled/portrait_wounded-attempt2.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 51499,
+    "after_resize": 5507
+  },
+  "pass_all": true
+}

@@ -1,0 +1,15 @@
+{
+  "source": "assets/source/imagegen/v140_promotion/concept2/spore_healer_rescue_lantern_tier3/attempt1.png",
+  "sha256": "56fd5a28d6654e09b90dfbd636b13ef87133d3a715f6a27b9ef9d5e6d3b7ea9f",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.2324917520712031,
+  "failures": [
+    "Source touches image boundary"
+  ],
+  "pass_all": false
+}

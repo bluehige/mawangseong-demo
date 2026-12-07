@@ -1,0 +1,27 @@
+{
+  "asset": "war_drummer_marching_maestro",
+  "kind": "portrait_wounded",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/portrait_wounded/attempt1.png",
+  "sha256": "a4cc9ce5652f64eef7fb57d591593cb1dd24fd0056432b69f936e075bdfa634c",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-4c257f42-6822-48bf-954b-06330a738db7.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.3591931656021306,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch2/war_drummer_marching_maestro/assembled/portrait_wounded-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 61558,
+    "after_resize": 2448
+  },
+  "pass_all": true
+}

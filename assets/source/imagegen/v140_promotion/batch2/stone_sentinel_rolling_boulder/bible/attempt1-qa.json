@@ -1,0 +1,21 @@
+{
+  "asset": "stone_sentinel_rolling_boulder",
+  "kind": "bible",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/bible/attempt1.png",
+  "sha256": "a959e03836b298b2b7ff83673ee6f4f91746eefb83194e7d94d3b5dc56da3879",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-23ef624f-84af-4889-9439-139f3b55cbd7.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.36374805408870303,
+  "native_alpha": true,
+  "failures": [],
+  "pass_all": true
+}

@@ -1,0 +1,27 @@
+{
+  "asset": "under_bed_shadow_shadow_assassin",
+  "kind": "portrait_victory",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/portrait_victory/attempt1.png",
+  "sha256": "262ec97bd14103a3c266089bce80e894a4cffe0a3a795e2be646b3536e35e258",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-d9c6562c-d4cb-44f1-85ed-a148812e52c2.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.26039099125223525,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/under_bed_shadow_shadow_assassin/assembled/portrait_victory-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 58772,
+    "after_resize": 2533
+  },
+  "pass_all": true
+}

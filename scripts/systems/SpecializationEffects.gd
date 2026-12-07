@@ -115,6 +115,7 @@ func tick(delta_time: float) -> void:
 				ally.set_meta("spec_aura_damage",float(flag(spec,"aura_damage_multiplier",1)))
 	for enemy in controller.root.enemy_units:
 		if not enemy.is_alive() or enemy.new_skill_clock>=float(enemy.get_meta("spec_burn_until",0)): continue
+		if (enemy.new_skill_clock<float(enemy.get_meta("promotion_burn_until",0)) and float(enemy.get_meta("promotion_burn_dps",0))>=float(enemy.get_meta("spec_burn_dps",0))) or float(enemy.get_meta("promotion_burn_slice_dps",0))>=float(enemy.get_meta("spec_burn_dps",0)): continue
 		var carry := float(enemy.get_meta("spec_burn_carry",0))+delta_time*float(enemy.get_meta("spec_burn_dps",0))
 		var amount := floori(carry); enemy.set_meta("spec_burn_carry",carry-amount)
 		if amount>0: enemy.receive_magic_damage(amount)
@@ -123,8 +124,9 @@ func damage_multiplier(attacker: Node, victim: Node) -> float:
 	if not is_instance_valid(attacker) or not is_instance_valid(victim): return 1.0
 	var result := 1.0
 	if attacker.new_skill_clock<float(attacker.get_meta("spec_aura_until",0)): result *= float(attacker.get_meta("spec_aura_damage",1))
-	if victim.new_skill_clock<float(victim.get_meta("spec_mark_until",0)):
-		result *= float(rule(attacker).get("flags",{}).get("marked_damage_multiplier",1.0))
+	var mark:=float(rule(attacker).get("flags",{}).get("marked_damage_multiplier",1.0)) if victim.new_skill_clock<float(victim.get_meta("spec_mark_until",0)) else 1.0
+	var stars:=float(victim.get_meta("promotion_stars_multiplier",1.0)) if attacker.faction=="monster" and victim.new_skill_clock<float(victim.get_meta("promotion_stars_until",0)) else 1.0
+	result *= maxf(mark,stars)
 	if victim.new_skill_clock<float(victim.get_meta("spec_lured_until",0)) and int(victim.get_meta("spec_lured_by",0))==attacker.get_instance_id():
 		var multiplier := float(flag(rule(attacker),"lured_first_hit_multiplier",1.0))
 		if multiplier>1:
@@ -140,8 +142,8 @@ func after_legacy_skill(caster: Node, id: String, victim: Node) -> void:
 		victim.set_meta("spec_mark_until",victim.new_skill_clock+6)
 		caster.set_meta("spec_mark_target",victim.get_instance_id())
 	if id=="false_treasure":
-		for enemy in controller.monster_skills.enemies(caster,250/CELL):
-			enemy.set_meta("spec_lured_until",enemy.new_skill_clock+5+delta(rule(caster),id,"duration_bonus"))
+		for enemy in controller.monster_skills.enemies(caster,controller._combat_skill_float(caster.unit_id,id,"radius",250)/CELL):
+			enemy.set_meta("spec_lured_until",enemy.new_skill_clock+controller._combat_skill_float(caster.unit_id,id,"taunt_seconds",5)+delta(rule(caster),id,"duration_bonus"))
 			enemy.set_meta("spec_lured_by",caster.get_instance_id())
 
 func refund_tolls() -> int:

@@ -106,6 +106,7 @@ func run() -> void:
 		if arg.begins_with("stack_days="): stack_days=arg.get_slice("=",1)
 		if arg.begins_with("seeds="): stack_seeds=arg.get_slice("=",1)
 		if arg=="raster=full": fast=false
+		if arg=="replay_rng=true": replay_rng=true
 	expect(OS.get_user_data_dir().replace("\\","/").contains("v130r_b04") or OS.get_user_data_dir().replace("\\","/").contains("v130r_engage"),"isolated paired test profile")
 	if not failures.is_empty(): get_tree().quit(1); return
 	if fast and DisplayServer.get_name()=="headless":
@@ -124,7 +125,12 @@ func run() -> void:
 				layout_mode=assignment_mode
 				if not await restore_entry(snapshot): await finish_stacking(); return
 				seed(run_seed+day*1000)
+				if replay_rng:
+					expect(snapshot.has("rng"),"paired entry includes the recorded campaign RNG")
+					if not snapshot.has("rng"): await finish_stacking(); return
+					pending_rng=snapshot.rng.duplicate(true)
 				var result := await battle_day()
+				result["rng_source"]="checkpoint" if replay_rng else "fixed_per_day"
 				result.merge({"seed":run_seed,"day":day,"layout":layout_mode,"entry_sha256":JSON.stringify(snapshot).sha256_text(),"entry_file_sha256":FileAccess.get_sha256(path)},false)
 				rows.append(result); write_json("days",rows)
 				expect(not result.has("error"),"paired battle completes")

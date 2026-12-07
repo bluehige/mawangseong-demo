@@ -1,0 +1,16 @@
+{
+  "source": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/NE/death/attempt1.png",
+  "sha256": "bc82e08b1a81afa16044fc99c4d806f6f8499de5f92da85c1ae5c10d03b3f450",
+  "size": [
+    2170,
+    725
+  ],
+  "alpha_min": 35,
+  "alpha_max": 252,
+  "transparent_fraction": 0.0,
+  "native_alpha": false,
+  "pass_all": false,
+  "failures": [
+    "Opaque or invalid native alpha"
+  ]
+}

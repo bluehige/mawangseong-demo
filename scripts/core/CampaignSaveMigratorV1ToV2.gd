@@ -128,6 +128,12 @@ static func validate_v2(envelope: Dictionary, instance_templates: Dictionary, me
 		if not (active_run.get(key) is Dictionary):
 			return "현재 회차 자료 형식이 올바르지 않습니다: %s" % key
 	var monsters: Dictionary = active_run.get("monsters", {})
+	for monster in monsters.values():
+		if not (monster is Dictionary):
+			return "Invalid monster state"
+		var growth_error := preload("res://scripts/systems/monsters/MonsterGrowth.gd").validate_optional(monster)
+		if growth_error != "":
+			return growth_error
 	for required_instance_id in CORE_INSTANCE_IDS:
 		if instance_templates.has(required_instance_id) and not monsters.has(required_instance_id):
 			return "기존 핵심 몬스터 변환이 누락되었습니다: %s" % required_instance_id

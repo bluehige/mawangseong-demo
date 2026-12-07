@@ -111,10 +111,10 @@ func _check_day_four_additive_roster(catalog) -> void:
 	}
 	_expect(roster.try_start(4, "raid_roster_confirmed", facts, "raid"), "DAY 4 fixed-operator raid roster starts")
 	var roster_count := roster.cue_count()
-	var text := _active_text(roster)
+	_active_text(roster)
 	_expect(roster_count == 11, "two selected escorts add both two-cue reactions to seven common cues")
-	_expect(text.contains("곱이 때리면 돌아가?") and text.contains("못을 살짝 데우면"), "additive roster keeps both selected escort reactions")
-	_expect(not text.contains("밀어서 돌리는 건 자신"), "unselected Pudding reaction is excluded")
+	_expect(["008","009","012","013"].all(func(id): return roster.seen_cue_ids.has("STORY_D04_RAID_ROSTER_"+id)), "additive roster keeps both selected escort reactions")
+	_expect(not roster.seen_cue_ids.has("STORY_D04_RAID_ROSTER_010") and not roster.seen_cue_ids.has("STORY_D04_RAID_ROSTER_011"), "unselected Pudding reaction is excluded")
 
 
 	_expect(
@@ -161,6 +161,8 @@ func _check_dynamic_promotion_portraits() -> void:
 	})
 	_expect(str(first.get("speaker_id", "")) == "CHR_GOB" and str(first.get("portrait_emotion", "")) == "eager", "첫 승급자 곱 초상화로 실제 치환")
 	_expect(str(second.get("speaker_id", "")) == "CHR_PYNN" and str(second.get("portrait_emotion", "")) == "cast", "두 번째 승급자 핀 초상화로 실제 치환")
+	# This bare-script fixture never runs _ready(), which normally parents it.
+	root.start_flow.free()
 	root.free()
 
 

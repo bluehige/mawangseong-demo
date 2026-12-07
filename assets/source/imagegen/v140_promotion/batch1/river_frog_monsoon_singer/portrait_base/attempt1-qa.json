@@ -1,0 +1,27 @@
+{
+  "asset": "river_frog_monsoon_singer",
+  "kind": "portrait_base",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/portrait_base/attempt1.png",
+  "sha256": "a7941248a9c482c6c920d3c816124c18e0e1a95e73454f40e6559fd400124749",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-a0f52c3c-8f3c-41d7-897f-222d2b409202.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.19173604592894444,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/assembled/portrait_base-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 73877,
+    "after_resize": 2482
+  },
+  "pass_all": true
+}

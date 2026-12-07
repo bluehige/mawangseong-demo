@@ -1,0 +1,111 @@
+{
+  "source": "assets\\source\\imagegen\\v140_promotion\\bridge_troll_shelter_plank\\SE\\hit\\attempt1.png",
+  "sha256": "efca4323463a211acf11e4c08200b0a70008e59259ef46b57e1d3224616f0bdc",
+  "size": [
+    2170,
+    725
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.7620772286667726,
+  "native_alpha": true,
+  "frames": [
+    {
+      "slot": "hit",
+      "frame": 0,
+      "cell": 0,
+      "height": 183,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 33.777220738104276,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 10.382513661202186,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "hit",
+      "frame": 1,
+      "cell": 1,
+      "height": 164,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 34.005739866984555,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 10.382513661202186,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": false,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "source_sha256": "efca4323463a211acf11e4c08200b0a70008e59259ef46b57e1d3224616f0bdc",
+  "source_size": [
+    2170,
+    725
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 19647,
+    "after_resize": 1215
+  },
+  "component_gutters": [
+    412.4875755704649,
+    412.4875755704649
+  ],
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "source_solid_micro_islands": [
+    0,
+    0
+  ],
+  "transforms": [
+    {
+      "source_bbox": [
+        390,
+        151,
+        892,
+        674
+      ],
+      "destination": [
+        39,
+        48
+      ],
+      "scale": 0.35181644359464626,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        1300,
+        208,
+        1786,
+        674
+      ],
+      "destination": [
+        42,
+        68
+      ],
+      "scale": 0.35181644359464626,
+      "solid_foot": 232
+    }
+  ],
+  "palette_limit": 75,
+  "failures": [],
+  "pass_all": true,
+  "assembled": "assets/source/imagegen/v140_promotion/bridge_troll_shelter_plank/assembled/rows/SE/hit/attempt1.png"
+}

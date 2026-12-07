@@ -1,0 +1,12 @@
+{
+  "species": "mimic_porter",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 796846,
+  "sha256": "7694e14304da4059e87e8544a218cdeba15f02808e81802e104c05d5097d0716",
+  "pass_all": true
+}

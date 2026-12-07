@@ -45,6 +45,15 @@ func default_zoom() -> float:
 func manual() -> void:
 	automatic = false; manual_seconds = 0; tracked = null
 
+func touch_transform(before: Vector2, after: Vector2, factor: float) -> void:
+	if not UISettings.is_touch_ui(): return
+	manual()
+	var anchor: Vector2 = root._combat_screen_to_world(before)
+	root.combat_view_zoom = clampf(root.combat_view_zoom*factor,root.COMBAT_ZOOM_MIN,root.COMBAT_ZOOM_MAX)
+	root.combat_camera.zoom = Vector2.ONE*root.combat_view_zoom
+	root.combat_camera.position = clamp_point(anchor-(after-root.get_viewport_rect().size/2)/root.combat_view_zoom)
+	root.queue_world_overlay_redraw()
+
 func focus(point: Vector2) -> void:
 	manual()
 	root.combat_camera.position = clamp_point(point)

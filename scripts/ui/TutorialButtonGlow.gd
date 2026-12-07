@@ -17,11 +17,11 @@ static func attach(target: Control, step: String = "") -> void:
 func _ready() -> void:
 	texture = ART
 	draw_center = false
-	patch_margin_left = 45; patch_margin_right = 45
-	patch_margin_top = 35; patch_margin_bottom = 35
+	patch_margin_left = 44; patch_margin_right = 44
+	patch_margin_top = 40; patch_margin_bottom = 40
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	offset_left = -12; offset_top = -12; offset_right = 12; offset_bottom = 12
+	offset_left = -26; offset_top = -34; offset_right = 26; offset_bottom = 36
 	pulse = create_tween().set_loops().set_trans(Tween.TRANS_SINE)
 	pulse.tween_property(self,"modulate:a",0.30,0.6)
 	pulse.tween_property(self,"modulate:a",1.0,0.6)

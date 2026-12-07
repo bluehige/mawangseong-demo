@@ -22,7 +22,8 @@ func candidates()->Array:
 		if eligible(enemy):result.append(enemy)
 	return result
 func delay_cap(enemy)->float:
-	return float(DataRegistry.skill("echo_alarm").get("boss_interaction_delay",.7)) if DataRegistry.enemy(str(enemy.unit_id)).get("role_tags",[]).has("boss") else float(DataRegistry.skill("echo_alarm").get("normal_interaction_delay",2))
+	var base := float(DataRegistry.skill("echo_alarm").get("boss_interaction_delay",.7)) if DataRegistry.enemy(str(enemy.unit_id)).get("role_tags",[]).has("boss") else float(DataRegistry.skill("echo_alarm").get("normal_interaction_delay",2))
+	return base * combat.root._support_skill_multiplier("bat_courier")
 func credit_key(enemy,generation:int)->String:return "%d:%d"%[enemy.get_instance_id(),generation]
 func possible_delay(enemy)->float:
 	var generation:int=combat.native_objectives.channel_generation(enemy)
@@ -57,7 +58,7 @@ func cast(unit,plan:Dictionary)->void:
 		count+=1
 		var hidden:bool=combat.native_objectives.concealed(enemy) and not revealed(enemy) and not combat.native_objectives.watch_revealed(enemy)
 		var id:int=enemy.get_instance_id();var entry:Dictionary=warnings.get(id,{"unit":enemy,"sources":{}})
-		entry.sources[unit.get_instance_id()]=clock()+float(DataRegistry.skill("echo_alarm").get("duration",8));warnings[id]=entry
+		entry.sources[unit.get_instance_id()]=clock()+float(DataRegistry.skill("echo_alarm").get("duration",8))*combat.root._support_duration_multiplier(str(unit.unit_id));warnings[id]=entry
 		if hidden:revealed_count+=1
 		var channel:int=combat.native_objectives.channel_generation(enemy)
 		if channel>=0 and channel==int(plan.get("channel_ids",{}).get(enemy.get_instance_id(),-1)):

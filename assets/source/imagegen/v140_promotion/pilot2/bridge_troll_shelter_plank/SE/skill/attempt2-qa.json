@@ -1,0 +1,23 @@
+{
+  "asset": "bridge_troll_shelter_plank",
+  "kind": "row",
+  "direction": "SE",
+  "slot": "skill",
+  "attempt": 2,
+  "source": "assets/source/imagegen/v140_promotion/pilot2/bridge_troll_shelter_plank/SE/skill/attempt2.png",
+  "sha256": "f4e6727068fb735d4030473b5a03215734a2dba9b1a082732ee00a289deec787",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-3eb01e65-4b38-4bb1-a8f6-45643b976238.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.5741029730472208,
+  "native_alpha": true,
+  "failures": [
+    "Connected visible bodies touch across frames"
+  ],
+  "pass_all": false
+}

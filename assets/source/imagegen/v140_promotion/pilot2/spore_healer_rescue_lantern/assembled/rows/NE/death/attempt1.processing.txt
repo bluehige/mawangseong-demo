@@ -1,0 +1,1 @@
+Derived only: connected-alpha nearest-body ownership with bounded local particles, common-row uniform Lanczos scaling, translation to body foot232, alpha1..8 cleanup only. See row QA, profiles, consistency metrics and exact source prompts. No color/shape filter or background removal.

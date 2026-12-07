@@ -1,0 +1,886 @@
+{
+  "selected_rows": [
+    {
+      "direction": "SE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/SE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            113,
+            224,
+            453,
+            566
+          ],
+          "scale": 0.5321637426900585,
+          "destination": [
+            37,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            660,
+            222,
+            996,
+            566
+          ],
+          "scale": 0.5321637426900585,
+          "destination": [
+            38,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1201,
+            225,
+            1539,
+            566
+          ],
+          "scale": 0.5321637426900585,
+          "destination": [
+            38,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1743,
+            225,
+            2083,
+            566
+          ],
+          "scale": 0.5321637426900585,
+          "destination": [
+            37,
+            51
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/SE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            66,
+            249,
+            306,
+            505
+          ],
+          "scale": 0.7109375,
+          "destination": [
+            42,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            429,
+            249,
+            666,
+            505
+          ],
+          "scale": 0.7109375,
+          "destination": [
+            44,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            793,
+            249,
+            1030,
+            505
+          ],
+          "scale": 0.7109375,
+          "destination": [
+            44,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1154,
+            249,
+            1392,
+            505
+          ],
+          "scale": 0.7109375,
+          "destination": [
+            43,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1515,
+            249,
+            1754,
+            505
+          ],
+          "scale": 0.7109375,
+          "destination": [
+            43,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1880,
+            249,
+            2118,
+            505
+          ],
+          "scale": 0.7109375,
+          "destination": [
+            43,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/SE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            117,
+            299,
+            356,
+            544
+          ],
+          "scale": 0.7459016393442623,
+          "destination": [
+            39,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            452,
+            299,
+            700,
+            544
+          ],
+          "scale": 0.7459016393442623,
+          "destination": [
+            35,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            788,
+            301,
+            1059,
+            551
+          ],
+          "scale": 0.7459016393442623,
+          "destination": [
+            27,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1142,
+            297,
+            1392,
+            544
+          ],
+          "scale": 0.7459016393442623,
+          "destination": [
+            35,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1495,
+            299,
+            1740,
+            544
+          ],
+          "scale": 0.7459016393442623,
+          "destination": [
+            36,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1841,
+            299,
+            2087,
+            544
+          ],
+          "scale": 0.7459016393442623,
+          "destination": [
+            36,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/SE/skill/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            90,
+            259,
+            307,
+            493
+          ],
+          "scale": 0.7844827586206896,
+          "destination": [
+            43,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            448,
+            259,
+            668,
+            492
+          ],
+          "scale": 0.7844827586206896,
+          "destination": [
+            41,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            799,
+            259,
+            1023,
+            493
+          ],
+          "scale": 0.7844827586206896,
+          "destination": [
+            40,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1147,
+            259,
+            1373,
+            494
+          ],
+          "scale": 0.7844827586206896,
+          "destination": [
+            39,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1498,
+            259,
+            1724,
+            492
+          ],
+          "scale": 0.7844827586206896,
+          "destination": [
+            39,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1852,
+            260,
+            2073,
+            492
+          ],
+          "scale": 0.7844827586206896,
+          "destination": [
+            41,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/SE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            367,
+            218,
+            737,
+            584
+          ],
+          "scale": 0.4986301369863014,
+          "destination": [
+            36,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1433,
+            261,
+            1848,
+            584
+          ],
+          "scale": 0.4986301369863014,
+          "destination": [
+            24,
+            72
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/SE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            116,
+            227,
+            448,
+            565
+          ],
+          "scale": 0.5416666666666666,
+          "destination": [
+            38,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            658,
+            228,
+            998,
+            565
+          ],
+          "scale": 0.5416666666666666,
+          "destination": [
+            36,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1192,
+            235,
+            1543,
+            564
+          ],
+          "scale": 0.5416666666666666,
+          "destination": [
+            33,
+            55
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1728,
+            259,
+            2084,
+            564
+          ],
+          "scale": 0.5416666666666666,
+          "destination": [
+            31,
+            67
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/NE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            108,
+            269,
+            431,
+            580
+          ],
+          "scale": 0.5870967741935483,
+          "destination": [
+            33,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            651,
+            269,
+            975,
+            580
+          ],
+          "scale": 0.5870967741935483,
+          "destination": [
+            33,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1194,
+            268,
+            1514,
+            580
+          ],
+          "scale": 0.5870967741935483,
+          "destination": [
+            34,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1737,
+            269,
+            2059,
+            580
+          ],
+          "scale": 0.5870967741935483,
+          "destination": [
+            33,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/NE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            82,
+            320,
+            324,
+            557
+          ],
+          "scale": 0.774468085106383,
+          "destination": [
+            34,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            434,
+            319,
+            680,
+            555
+          ],
+          "scale": 0.774468085106383,
+          "destination": [
+            32,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            786,
+            320,
+            1031,
+            553
+          ],
+          "scale": 0.774468085106383,
+          "destination": [
+            33,
+            53
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1140,
+            319,
+            1383,
+            554
+          ],
+          "scale": 0.774468085106383,
+          "destination": [
+            34,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1491,
+            319,
+            1736,
+            555
+          ],
+          "scale": 0.774468085106383,
+          "destination": [
+            33,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1845,
+            319,
+            2090,
+            554
+          ],
+          "scale": 0.774468085106383,
+          "destination": [
+            33,
+            51
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/NE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            93,
+            290,
+            338,
+            532
+          ],
+          "scale": 0.7398373983739838,
+          "destination": [
+            37,
+            54
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            438,
+            290,
+            691,
+            531
+          ],
+          "scale": 0.7398373983739838,
+          "destination": [
+            34,
+            55
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            780,
+            283,
+            1043,
+            530
+          ],
+          "scale": 0.7398373983739838,
+          "destination": [
+            30,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1136,
+            289,
+            1388,
+            529
+          ],
+          "scale": 0.7398373983739838,
+          "destination": [
+            35,
+            54
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1486,
+            290,
+            1734,
+            530
+          ],
+          "scale": 0.7398373983739838,
+          "destination": [
+            36,
+            54
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1833,
+            292,
+            2080,
+            531
+          ],
+          "scale": 0.7398373983739838,
+          "destination": [
+            36,
+            56
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/NE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            104,
+            308,
+            332,
+            535
+          ],
+          "scale": 0.8053097345132744,
+          "destination": [
+            36,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            450,
+            308,
+            677,
+            535
+          ],
+          "scale": 0.8053097345132744,
+          "destination": [
+            36,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            795,
+            306,
+            1023,
+            536
+          ],
+          "scale": 0.8053097345132744,
+          "destination": [
+            36,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1142,
+            306,
+            1370,
+            535
+          ],
+          "scale": 0.8053097345132744,
+          "destination": [
+            36,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1487,
+            309,
+            1716,
+            535
+          ],
+          "scale": 0.8053097345132744,
+          "destination": [
+            36,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1832,
+            308,
+            2061,
+            535
+          ],
+          "scale": 0.8053097345132744,
+          "destination": [
+            36,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/NE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            344,
+            209,
+            757,
+            605
+          ],
+          "scale": 0.4619289340101523,
+          "destination": [
+            32,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1381,
+            249,
+            1797,
+            605
+          ],
+          "scale": 0.4619289340101523,
+          "destination": [
+            32,
+            69
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_grand_union/NE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            98,
+            230,
+            444,
+            575
+          ],
+          "scale": 0.5384615384615384,
+          "destination": [
+            35,
+            47
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            636,
+            258,
+            988,
+            574
+          ],
+          "scale": 0.5384615384615384,
+          "destination": [
+            33,
+            63
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1175,
+            294,
+            1530,
+            574
+          ],
+          "scale": 0.5384615384615384,
+          "destination": [
+            32,
+            82
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1717,
+            331,
+            2073,
+            574
+          ],
+          "scale": 0.5384615384615384,
+          "destination": [
+            32,
+            102
+          ],
+          "body_foot232": true
+        }
+      ]
+    }
+  ],
+  "simplifications": "captain plus3 small rats on ONE cart,2 wheels,one crown and pennant",
+  "algorithm": "0183d whole-island-owner-v2; bay-group seeds for party/vehicle, same thresholds and common-row scale"
+}

@@ -1,0 +1,23 @@
+{
+  "asset": "hollow_armor_throne_paladin",
+  "kind": "row",
+  "direction": "NE",
+  "slot": "hit",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_throne_paladin/NE/hit/attempt1.png",
+  "sha256": "41e93e4ee5905d0091cd30c7433d2e1a24e677194e15fbbee723241ca859f085",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-91691be8-f85f-4557-b137-2624a91eee7b.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 1,
+  "alpha_max": 255,
+  "transparent_fraction": 0.0,
+  "native_alpha": false,
+  "failures": [
+    "Missing genuine native alpha"
+  ],
+  "pass_all": false
+}

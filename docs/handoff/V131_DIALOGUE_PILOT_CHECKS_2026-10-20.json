@@ -1,0 +1,1286 @@
+{
+  "target": "v1.3.1 dialogue pilot; runtime version label unchanged at 1.3.0",
+  "reviewed_sha": "82364ab461d4ef2129da323fd7de1a454c711518",
+  "base_sha": "0031361f6452540a25307df854601c19ed05b71f",
+  "api_errors": [
+    {
+      "http_status": 400,
+      "status": "INVALID_ARGUMENT",
+      "message": "Request contains an invalid argument."
+    },
+    {
+      "http_status": 400,
+      "status": "INVALID_ARGUMENT",
+      "message": "Request contains an invalid argument."
+    }
+  ],
+  "api_diagnosis": {
+    "original_without_role": "HTTP 400 INVALID_ARGUMENT",
+    "explicit_user_role_only": "HTTP 400 INVALID_ARGUMENT",
+    "homogeneous_array_schema": "HTTP 200; all 156 reviews valid",
+    "cause": "Large repeated nested response schema rejected; server did not identify the exact unsupported limit",
+    "old_schema_bytes": 46987,
+    "new_schema_bytes": 392
+  },
+  "model": {
+    "name": "models/gemini-4-argon",
+    "version": "3.0",
+    "displayName": "Gemini 4 Argon",
+    "supportedGenerationMethods": [
+      "generateContent",
+      "countTokens",
+      "batchGenerateContent"
+    ]
+  },
+  "usage": [
+    {
+      "scene": "STORY_D01_MANAGEMENT_ENTRY",
+      "attempt": 0,
+      "seconds": 14.204,
+      "modelVersion": "gemini-4-argon",
+      "usage": {
+        "promptTokenCount": 19652,
+        "candidatesTokenCount": 923,
+        "totalTokenCount": 20575,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 19652
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 923
+          }
+        ]
+      }
+    },
+    {
+      "scene": "STORY_D01_MANAGEMENT_ENTRY",
+      "attempt": 1,
+      "seconds": 3.344,
+      "modelVersion": "gemini-4-argon",
+      "usage": {
+        "promptTokenCount": 7936,
+        "candidatesTokenCount": 57,
+        "totalTokenCount": 7993,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 7936
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 57
+          }
+        ]
+      }
+    },
+    {
+      "scene": "STORY_D01_PRECOMBAT",
+      "attempt": 0,
+      "seconds": 11.922,
+      "modelVersion": "gemini-4-argon",
+      "usage": {
+        "promptTokenCount": 19961,
+        "candidatesTokenCount": 979,
+        "totalTokenCount": 20940,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 19961
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 979
+          }
+        ]
+      }
+    },
+    {
+      "scene": "STORY_D01_PRECOMBAT",
+      "attempt": 1,
+      "seconds": 4.343,
+      "modelVersion": "gemini-4-argon",
+      "usage": {
+        "promptTokenCount": 8243,
+        "candidatesTokenCount": 57,
+        "totalTokenCount": 8300,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 8243
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 57
+          }
+        ]
+      }
+    },
+    {
+      "scene": "STORY_D01_RESULT_WIN",
+      "attempt": 0,
+      "seconds": 11.625,
+      "modelVersion": "gemini-4-argon",
+      "usage": {
+        "promptTokenCount": 19884,
+        "candidatesTokenCount": 958,
+        "totalTokenCount": 20842,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 19884
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 958
+          }
+        ]
+      }
+    },
+    {
+      "scene": "STORY_D01_RESULT_WIN",
+      "attempt": 1,
+      "seconds": 5.422,
+      "modelVersion": "gemini-4-argon",
+      "usage": {
+        "promptTokenCount": 8825,
+        "candidatesTokenCount": 103,
+        "totalTokenCount": 8928,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 8825
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 103
+          }
+        ]
+      }
+    },
+    {
+      "scene": "STORY_D01_RESULT_LOSS",
+      "attempt": 0,
+      "seconds": 8.422,
+      "modelVersion": "gemini-4-argon",
+      "usage": {
+        "promptTokenCount": 7464,
+        "candidatesTokenCount": 215,
+        "totalTokenCount": 7679,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 7464
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 215
+          }
+        ]
+      }
+    },
+    {
+      "scene": "STORY_D02_MANAGEMENT_ENTRY",
+      "attempt": 0,
+      "seconds": 13.485,
+      "modelVersion": "gemini-4-argon",
+      "usage": {
+        "promptTokenCount": 20220,
+        "candidatesTokenCount": 949,
+        "totalTokenCount": 21169,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 20220
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 949
+          }
+        ]
+      }
+    },
+    {
+      "scene": "STORY_D02_MANAGEMENT_ENTRY",
+      "attempt": 1,
+      "seconds": 16.343,
+      "modelVersion": "gemini-4-argon",
+      "usage": {
+        "promptTokenCount": 9772,
+        "candidatesTokenCount": 147,
+        "totalTokenCount": 9919,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 9772
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 147
+          }
+        ]
+      }
+    },
+    {
+      "scene": "STORY_D02_MANAGEMENT_ENTRY",
+      "attempt": 2,
+      "seconds": 3.61,
+      "modelVersion": "gemini-4-argon",
+      "usage": {
+        "promptTokenCount": 8473,
+        "candidatesTokenCount": 62,
+        "totalTokenCount": 8535,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 8473
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 62
+          }
+        ]
+      }
+    },
+    {
+      "scene": "V130R_JOIN_RIVER_FROG",
+      "attempt": 0,
+      "seconds": 14.079,
+      "modelVersion": "gemini-4-argon",
+      "usage": {
+        "promptTokenCount": 16721,
+        "candidatesTokenCount": 977,
+        "totalTokenCount": 17698,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 16721
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 977
+          }
+        ]
+      }
+    },
+    {
+      "scene": "START_PROLOGUE",
+      "attempt": 0,
+      "seconds": 15.515,
+      "modelVersion": "gemini-4-argon",
+      "usage": {
+        "promptTokenCount": 13703,
+        "candidatesTokenCount": 733,
+        "totalTokenCount": 14436,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 13703
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 733
+          }
+        ]
+      }
+    },
+    {
+      "scene": "START_PROLOGUE",
+      "attempt": 1,
+      "seconds": 5.0,
+      "modelVersion": "gemini-4-argon",
+      "usage": {
+        "promptTokenCount": 8842,
+        "candidatesTokenCount": 77,
+        "totalTokenCount": 8919,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 8842
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 77
+          }
+        ]
+      }
+    },
+    {
+      "scene": "START_NAME_TALK",
+      "attempt": 0,
+      "seconds": 5.953,
+      "modelVersion": "gemini-4-argon",
+      "usage": {
+        "promptTokenCount": 7955,
+        "candidatesTokenCount": 268,
+        "totalTokenCount": 8223,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 7955
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 268
+          }
+        ]
+      }
+    },
+    {
+      "scene": "START_NAME_CONFIRM",
+      "attempt": 0,
+      "seconds": 9.578,
+      "modelVersion": "gemini-4-argon",
+      "usage": {
+        "promptTokenCount": 6449,
+        "candidatesTokenCount": 141,
+        "totalTokenCount": 6590,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 6449
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 141
+          }
+        ]
+      }
+    },
+    {
+      "scene": "SEMANTIC_REVIEW",
+      "attempt": 0,
+      "seconds": 80.907,
+      "modelVersion": "gemini-4-argon",
+      "usage": {
+        "promptTokenCount": 50093,
+        "candidatesTokenCount": 7593,
+        "totalTokenCount": 57686,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 50093
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 7593
+          }
+        ]
+      }
+    }
+  ],
+  "cost_estimate_usd": 0.610776,
+  "cost_basis": "2026-10-20 official introductory pricing: input $2/M, cached $0.10/M, output incl thinking $10/M; not an invoice",
+  "validation": {
+    "total": 156,
+    "changed": 103,
+    "errors": []
+  },
+  "semantic_review": {
+    "STORY_D01_MANAGEMENT_ENTRY_001::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "STORY_D01_MANAGEMENT_ENTRY_001::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "STORY_D01_MANAGEMENT_ENTRY_001::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "STORY_D01_MANAGEMENT_ENTRY_002::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "캐릭터 말투에 맞게 자연스럽게 다듬음"
+    },
+    "STORY_D01_MANAGEMENT_ENTRY_002::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "문장을 간결하고 자연스럽게 다듬음"
+    },
+    "STORY_D01_MANAGEMENT_ENTRY_002::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "STORY_D01_MANAGEMENT_ENTRY_003::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "STORY_D01_MANAGEMENT_ENTRY_003::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "의미 보존 및 자연스러운 어휘 교체"
+    },
+    "STORY_D01_MANAGEMENT_ENTRY_003::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "STORY_D01_MANAGEMENT_ENTRY_004::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "호흡을 다듬고 원문 의미 보존"
+    },
+    "STORY_D01_MANAGEMENT_ENTRY_004::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "구어체로 자연스럽게 다듬음"
+    },
+    "STORY_D01_MANAGEMENT_ENTRY_004::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "STORY_D01_MANAGEMENT_ENTRY_005::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "간결하고 자연스러운 표현으로 수정"
+    },
+    "STORY_D01_MANAGEMENT_ENTRY_005::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "앞 대사와 호응하며 자연스럽게 다듬음"
+    },
+    "STORY_D01_MANAGEMENT_ENTRY_005::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "STORY_D01_MANAGEMENT_ENTRY_006::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "STORY_D01_MANAGEMENT_ENTRY_006::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "STORY_D01_MANAGEMENT_ENTRY_006::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "STORY_D01_MANAGEMENT_ENTRY_007::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "'곰팡이가 피다'로 자연스럽게 수정"
+    },
+    "STORY_D01_MANAGEMENT_ENTRY_007::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "평이하고 자연스러운 표현으로 다듬음"
+    },
+    "STORY_D01_MANAGEMENT_ENTRY_007::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "STORY_D01_MANAGEMENT_ENTRY_008::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "어조를 살려 자연스럽게 다듬음"
+    },
+    "STORY_D01_MANAGEMENT_ENTRY_008::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "결의가 느껴지도록 자연스럽게 수정"
+    },
+    "STORY_D01_MANAGEMENT_ENTRY_008::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "STORY_D01_PRECOMBAT_001::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "구어체로 간결하게 다듬음"
+    },
+    "STORY_D01_PRECOMBAT_001::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "간결하고 자연스러운 문장으로 수정"
+    },
+    "STORY_D01_PRECOMBAT_001::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "자연스러운 구어체로 다듬음"
+    },
+    "STORY_D01_PRECOMBAT_002::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "푸딩의 단순한 말투에 맞게 다듬음"
+    },
+    "STORY_D01_PRECOMBAT_002::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "단순하고 귀여운 어조로 다듬음"
+    },
+    "STORY_D01_PRECOMBAT_002::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "STORY_D01_PRECOMBAT_003::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "군더더기를 줄여 자연스럽게 수정"
+    },
+    "STORY_D01_PRECOMBAT_003::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "의미 보존 및 자연스러운 어휘 교체"
+    },
+    "STORY_D01_PRECOMBAT_003::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "호흡을 자연스럽게 다듬음"
+    },
+    "STORY_D01_PRECOMBAT_004::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "간결하고 자연스러운 구어체로 수정"
+    },
+    "STORY_D01_PRECOMBAT_004::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "간결하게 다듬고 의미 보존"
+    },
+    "STORY_D01_PRECOMBAT_004::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "캐릭터에 맞는 구어체로 수정"
+    },
+    "STORY_D01_PRECOMBAT_005::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "STORY_D01_PRECOMBAT_005::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "곱의 어눌하고 급한 말투 반영"
+    },
+    "STORY_D01_PRECOMBAT_005::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "구어체 어휘로 자연스럽게 수정"
+    },
+    "STORY_D01_PRECOMBAT_006::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "자연스러운 표현으로 다듬음"
+    },
+    "STORY_D01_PRECOMBAT_006::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "간결하고 명확하게 다듬음"
+    },
+    "STORY_D01_PRECOMBAT_006::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "마왕의 짧은 명령조에 맞게 수정"
+    },
+    "STORY_D01_PRECOMBAT_007::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "바티의 실무적인 말투로 간결화"
+    },
+    "STORY_D01_PRECOMBAT_007::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "자연스럽고 간결하게 다듬음"
+    },
+    "STORY_D01_PRECOMBAT_007::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "문장을 더 자연스럽게 다듬음"
+    },
+    "STORY_D01_PRECOMBAT_008::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "구어체로 자연스럽게 수정"
+    },
+    "STORY_D01_PRECOMBAT_008::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "곱의 단순한 어휘 수준에 맞춤"
+    },
+    "STORY_D01_PRECOMBAT_008::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "짧고 급한 말투로 자연스럽게 다듬음"
+    },
+    "STORY_D01_RESULT_WIN_001::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "단어 중복을 피해 자연스럽게 수정"
+    },
+    "STORY_D01_RESULT_WIN_001::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "자연스러운 구어체로 수정"
+    },
+    "STORY_D01_RESULT_WIN_001::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "STORY_D01_RESULT_WIN_002::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "STORY_D01_RESULT_WIN_002::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "STORY_D01_RESULT_WIN_002::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "구어체로 자연스럽게 다듬음"
+    },
+    "STORY_D01_RESULT_WIN_003::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "조사를 줄여 구어체로 다듬음"
+    },
+    "STORY_D01_RESULT_WIN_003::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "불필요한 부사를 덜어내어 간결화"
+    },
+    "STORY_D01_RESULT_WIN_003::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "어조를 살려 자연스럽게 수정"
+    },
+    "STORY_D01_RESULT_WIN_004::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "골딘의 회계 말투에 맞게 다듬음"
+    },
+    "STORY_D01_RESULT_WIN_004::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "간결하고 자연스러운 표현으로 수정"
+    },
+    "STORY_D01_RESULT_WIN_004::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "구어체로 자연스럽게 다듬음"
+    },
+    "STORY_D01_RESULT_WIN_005::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "STORY_D01_RESULT_WIN_005::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "STORY_D01_RESULT_WIN_005::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "푸딩의 귀여운 어조로 다듬음"
+    },
+    "STORY_D01_RESULT_WIN_006::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "문맥에 맞게 자연스럽게 다듬음"
+    },
+    "STORY_D01_RESULT_WIN_006::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "도치를 풀고 자연스러운 어순으로 수정"
+    },
+    "STORY_D01_RESULT_WIN_006::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "군더더기를 줄여 자연스럽게 수정"
+    },
+    "STORY_D01_RESULT_WIN_007::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "어색한 '더 지금'을 자연스럽게 수정"
+    },
+    "STORY_D01_RESULT_WIN_007::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "어색한 직역투를 자연스럽게 수정"
+    },
+    "STORY_D01_RESULT_WIN_007::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "어색한 시간 부사를 빼고 다듬음"
+    },
+    "STORY_D01_RESULT_WIN_008::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "간결하고 자연스러운 문장으로 수정"
+    },
+    "STORY_D01_RESULT_WIN_008::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "간결하게 다듬고 의미 보존"
+    },
+    "STORY_D01_RESULT_WIN_008::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "문장 호흡을 매끄럽게 다듬음"
+    },
+    "STORY_D01_RESULT_LOSS_001::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "STORY_D01_RESULT_LOSS_001::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "STORY_D01_RESULT_LOSS_001::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "STORY_D01_RESULT_LOSS_002::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "STORY_D01_RESULT_LOSS_002::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "STORY_D01_RESULT_LOSS_002::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "STORY_D02_MANAGEMENT_ENTRY_001::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "번역투를 벗기고 자연스럽게 수정"
+    },
+    "STORY_D02_MANAGEMENT_ENTRY_001::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "간결하고 자연스러운 표현으로 수정"
+    },
+    "STORY_D02_MANAGEMENT_ENTRY_001::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "구어체로 자연스럽게 다듬음"
+    },
+    "STORY_D02_MANAGEMENT_ENTRY_002::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "STORY_D02_MANAGEMENT_ENTRY_002::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "자연스러운 어휘로 교체"
+    },
+    "STORY_D02_MANAGEMENT_ENTRY_002::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "호흡을 자연스럽게 다듬음"
+    },
+    "STORY_D02_MANAGEMENT_ENTRY_003::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "STORY_D02_MANAGEMENT_ENTRY_003::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "바티의 건조한 보고조로 간결화"
+    },
+    "STORY_D02_MANAGEMENT_ENTRY_003::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "간결하고 자연스럽게 다듬음"
+    },
+    "STORY_D02_MANAGEMENT_ENTRY_004::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "구어체로 자연스럽게 다듬음"
+    },
+    "STORY_D02_MANAGEMENT_ENTRY_004::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "자연스러운 구어체로 수정"
+    },
+    "STORY_D02_MANAGEMENT_ENTRY_004::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "문장을 매끄럽게 연결함"
+    },
+    "STORY_D02_MANAGEMENT_ENTRY_005::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "이유가 잘 드러나도록 자연스럽게 수정"
+    },
+    "STORY_D02_MANAGEMENT_ENTRY_005::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "자연스러운 구어체로 다듬음"
+    },
+    "STORY_D02_MANAGEMENT_ENTRY_005::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "구어체로 자연스럽게 다듬음"
+    },
+    "STORY_D02_MANAGEMENT_ENTRY_006::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "도둑 캐릭터에 맞게 자연스럽게 수정"
+    },
+    "STORY_D02_MANAGEMENT_ENTRY_006::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "니아의 가벼운 말투에 맞게 다듬음"
+    },
+    "STORY_D02_MANAGEMENT_ENTRY_006::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "능청스러운 말투를 잘 살려 다듬음"
+    },
+    "STORY_D02_MANAGEMENT_ENTRY_007::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문의 '자르다' 언어유희는 줄었지만 의미는 보존됨"
+    },
+    "STORY_D02_MANAGEMENT_ENTRY_007::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "구어체로 자연스럽게 다듬음"
+    },
+    "STORY_D02_MANAGEMENT_ENTRY_007::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "자연스러운 어휘로 수정"
+    },
+    "STORY_D02_MANAGEMENT_ENTRY_008::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "STORY_D02_MANAGEMENT_ENTRY_008::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "간결하고 자연스럽게 다듬음"
+    },
+    "STORY_D02_MANAGEMENT_ENTRY_008::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "앞 대사와 호응하며 어순이 자연스러움"
+    },
+    "V130R_JOIN_RIVER_FROG_001::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "V130R_JOIN_RIVER_FROG_001::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "축약형으로 자연스럽게 다듬음"
+    },
+    "V130R_JOIN_RIVER_FROG_001::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "V130R_JOIN_RIVER_FROG_002::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "V130R_JOIN_RIVER_FROG_002::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "V130R_JOIN_RIVER_FROG_002::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "V130R_JOIN_RIVER_FROG_003::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "V130R_JOIN_RIVER_FROG_003::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "V130R_JOIN_RIVER_FROG_003::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "V130R_JOIN_RIVER_FROG_004::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "V130R_JOIN_RIVER_FROG_004::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "V130R_JOIN_RIVER_FROG_004::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "불필요한 사족을 줄여 자연스럽게 다듬음"
+    },
+    "V130R_JOIN_RIVER_FROG_005::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "존댓말을 살려 자연스럽게 다듬음"
+    },
+    "V130R_JOIN_RIVER_FROG_005::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "직관적인 동사로 자연스럽게 수정"
+    },
+    "V130R_JOIN_RIVER_FROG_005::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "V130R_JOIN_RIVER_FROG_006::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "V130R_JOIN_RIVER_FROG_006::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "구어체 축약형으로 자연스럽게 수정"
+    },
+    "V130R_JOIN_RIVER_FROG_006::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "캐릭터의 단호한 어조를 잘 살림"
+    },
+    "V130R_JOIN_RIVER_FROG_007::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "마왕의 허세 말투로 자연스럽게 수정"
+    },
+    "V130R_JOIN_RIVER_FROG_007::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문 감탄사를 복원하고 힘 있게 수정"
+    },
+    "V130R_JOIN_RIVER_FROG_007::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "마왕의 어조에 맞게 자연스럽게 다듬음"
+    },
+    "V130R_JOIN_RIVER_FROG_008::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "V130R_JOIN_RIVER_FROG_008::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "구어체 축약형으로 자연스럽게 수정"
+    },
+    "V130R_JOIN_RIVER_FROG_008::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "START_PROLOGUE_000::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "내레이션 톤에 맞게 쉽게 풀어 씀"
+    },
+    "START_PROLOGUE_001::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "조사를 다듬어 호흡을 매끄럽게 함"
+    },
+    "START_PROLOGUE_002::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "조사를 줄여 간결하게 다듬음"
+    },
+    "START_PROLOGUE_003::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "간결하고 자연스러운 표현으로 수정"
+    },
+    "START_PROLOGUE_004::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "START_PROLOGUE_005::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "START_PROLOGUE_006::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "조사를 줄여 자연스럽게 다듬음"
+    },
+    "START_NAME_TALK_000::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "START_NAME_TALK_001::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "START_NAME_CONFIRM_000::ko": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "START_PROLOGUE_000::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "내레이션 톤에 맞게 간결하게 다듬음"
+    },
+    "START_PROLOGUE_001::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "문장 호흡과 어휘를 자연스럽게 수정"
+    },
+    "START_PROLOGUE_002::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "짧고 리듬감 있게 다듬음"
+    },
+    "START_PROLOGUE_003::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "자연스럽고 간결한 문장으로 수정"
+    },
+    "START_PROLOGUE_004::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "관용구를 자연스럽게 다듬음"
+    },
+    "START_PROLOGUE_005::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "앞 문장과 맞춰 간결하게 수정"
+    },
+    "START_PROLOGUE_006::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "뒤이어 나오는 표현과 통일감 있게 수정"
+    },
+    "START_NAME_TALK_000::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "START_NAME_TALK_001::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "START_NAME_CONFIRM_000::en": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문 의미를 살려 더 자연스럽게 다듬음"
+    },
+    "START_PROLOGUE_000::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "단어 중복을 피해 자연스럽게 수정"
+    },
+    "START_PROLOGUE_001::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "일상적이고 자연스러운 어휘로 수정"
+    },
+    "START_PROLOGUE_002::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "동굴 배경에 맞게 '洞顶'으로 자연스럽게 수정"
+    },
+    "START_PROLOGUE_003::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "자연스러운 구어체로 다듬음"
+    },
+    "START_PROLOGUE_004::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "양사와 접속사를 자연스럽게 다듬음"
+    },
+    "START_PROLOGUE_005::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "매끄러운 표현으로 수정"
+    },
+    "START_PROLOGUE_006::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "어조를 자연스럽게 다듬음"
+    },
+    "START_NAME_TALK_000::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "START_NAME_TALK_001::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "원문과 동일하며 자연스러움"
+    },
+    "START_NAME_CONFIRM_000::zh_CN": {
+      "meaning_preserved": true,
+      "joke_added": false,
+      "reason": "군더더기를 빼고 간결하게 다듬음"
+    }
+  },
+  "layout_fallbacks": [
+    "STORY_D01_PRECOMBAT_003::en"
+  ],
+  "font_checks": {
+    "width_checks": 2388,
+    "width_failures": [],
+    "checks": 912,
+    "failures": [],
+    "overflows": 0,
+    "layout_cases": 2388
+  },
+  "source_audit": {
+    "sources": {
+      "data/localization/story_en.json": {
+        "pilot_pointers": 34,
+        "sha256": "6a2ef4353ca683e5dd2080e2c579e901ad6577d638bbdcbd28b816e52d2a1f73"
+      },
+      "data/localization/story_zh_cn.json": {
+        "pilot_pointers": 34,
+        "sha256": "18ec41035aa70f162cd2574fb9e8b77133acd4232526daeb553231336097c465"
+      },
+      "data/story/v122_main/day_01.json": {
+        "pilot_pointers": 26,
+        "sha256": "0627185c59149be26a6a06ccbd474d8e7a2eee0720a2635a91d1608837303966"
+      },
+      "data/story/v122_main/day_02.json": {
+        "pilot_pointers": 8,
+        "sha256": "eb830e7a42307ec841b04f2e62eb6941fa95188eba1f46608df471e3fba58db4"
+      },
+      "data/v130r/start_flow.json": {
+        "pilot_pointers": 30,
+        "sha256": "851961fea2169a226bdb129484b94528a3ba4ce5786a569fc2d2facf6fc55357"
+      },
+      "data/v130r/story/join_scenes.json": {
+        "pilot_pointers": 8,
+        "sha256": "5297c1a0ef1dfdf00e28b523133f02f53f8219eb0983feba7d115759c1876601"
+      },
+      "data/v130r/story/localization_story_en.json": {
+        "pilot_pointers": 8,
+        "sha256": "1ec3a38b0268d7e2844a12e4ae77656ed7ca20c86b5c563afa17de25f206beab"
+      },
+      "data/v130r/story/localization_story_zh_cn.json": {
+        "pilot_pointers": 8,
+        "sha256": "d776f28446542d204cde7fd1ab89c5a05f30363da448fefd9924704c667df0fe"
+      }
+    },
+    "source_match": true,
+    "unrelated_json_changes": 0
+  },
+  "exe": {
+    "captures": [
+      {
+        "height": 540,
+        "locale": "ko",
+        "path": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v131-text\\tmp\\v131_text\\pilot/01-ko-prologue.png",
+        "text": "왕국 지도엔 점 하나로 찍혀 있고, 배달 기사도 그 점조차 못 찾는 산속에 작은 동굴이 하나 있었다.",
+        "width": 960
+      },
+      {
+        "height": 540,
+        "locale": "en",
+        "path": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v131-text\\tmp\\v131_text\\pilot/02-en-nia.png",
+        "text": "Hey, rookie demon lord. Congrats on opening! I'm here to handle your first heist.",
+        "width": 960
+      },
+      {
+        "height": 540,
+        "locale": "zh_CN",
+        "path": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v131-text\\tmp\\v131_text\\pilot/03-zh-frog.png",
+        "text": "那就先把披风提起来吧。您正在擦我家客厅呢。",
+        "width": 960
+      }
+    ],
+    "checks": 12,
+    "executable": "C:/Users/blueh/Desktop/진행중인프로젝트/codex/마왕성/worktrees/v131-text/tmp/v131_text/pilot/MawangTextPilot.exe",
+    "failures": [],
+    "user_dir": "C:/Users/blueh/Desktop/진행중인프로젝트/codex/마왕성/worktrees/v131-text/tmp/v131_text/profiles/capture/APPDATA/Godot/app_userdata/마왕님, 마왕성 지켜주세요! Demo"
+  },
+  "python_tests": 9,
+  "whole_project_estimate": {
+    "language_records": 8363,
+    "by_locale": {
+      "ko": 2961,
+      "en": 2701,
+      "zh_CN": 2701
+    },
+    "estimated_input_tokens": 12554847,
+    "estimated_output_tokens": 763338,
+    "estimated_usd": 32.74,
+    "estimated_serial_api_hours": 3.33,
+    "count_rule": "Runtime story text, cue catalogs, onboarding/tutorial prose and monster line fields; exclude metadata, UI lookup keys, transcript mirrors and historical books. Counts include storage duplicates."
+  }
+}

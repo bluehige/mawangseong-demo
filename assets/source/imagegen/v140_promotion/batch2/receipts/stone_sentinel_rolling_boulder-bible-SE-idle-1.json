@@ -1,0 +1,18 @@
+{
+  "job": {
+    "asset": "stone_sentinel_rolling_boulder",
+    "kind": "bible",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "destination": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch2\\stone_sentinel_rolling_boulder\\bible\\attempt1.png",
+    "prompt": "Use case: stylized-concept. ONE transparent RGBA CHARACTER BIBLE. Reference is approved concept, preserve its drastic promoted shape and all large equipment, never revert to base. APPROVED BOLD TIER2 DESIGN: A broad ROUND BOULDER-armored charcoal gargoyle, huge curved rock plates form a nearly spherical body, enormous stone gauntlets, low rounded rock helmet with tiny horns, circular back rock plates. Controlled orange molten cracks glow between plates, not actual destructive fire. Low wide forward rolling-ready SE pose, friendly amber eyes. No castle towers. COLOR DIRECTION: Cool blue-gray round stone plates, local copper-orange crack light; no gold, no moss castle. Fixed production simplification: one nearly spherical rock shell,2 massive gauntlets,one large round stone mace,2 tiny horns,3 thick crack channels. 0147 remake clean soft-painted modeled2D chibi, warm cute noble tone, restrained saturation, upper-left key light, cool ambient. NO white sticker outline or glowing perimeter around the entire unit. Natural material highlights are allowed, magic light only at existing local points. EXACTLY THREE separated full-body equal-scale views in equal thirds: FRONT, SE FRONT3/4 toward bottomRIGHT, NE BACK3/4 toward upperRIGHT. REAR view must show back of helmet/hood/cape/vehicle, not second front face. Each party/vehicle is ONE complete unit per third. Below views:7 color swatches ['777F91', 'D58258', '474F60', 'B1B4C0', '8C8278', 'C8BBA8', '303B4D'] and concise English feature list, SIZE LARGE. Transparent margins, no background panel/paper/ground/shadow/checkerboard. All major shapes and local glow visible. Keep each entire view within central70% of its third. BATCH2 COLOR LOCK: Cool blue-gray round stone plates, local copper-orange crack light; no gold, no moss castle.. Preserve all bold large equipment from approved concept. No whole-unit white sticker border, ground shadow or outer haze; actual native alpha0 outside opaque materials. Local glow only on existing small emitters.  Keep carved friendly stone face and small horns, never human skin, flesh or hair. Portrait emotion uses carved brows/eyes, head tilt and core intensity. ",
+    "referenced_image_paths": [
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\concept3\\stone_sentinel_rolling_boulder\\attempt1.png"
+    ],
+    "job_path": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch2\\jobs\\stone_sentinel_rolling_boulder-bible-SE-idle-1.json"
+  },
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-23ef624f-84af-4889-9439-139f3b55cbd7.png",
+  "status": "RECORDED",
+  "source_sha256": "a959e03836b298b2b7ff83673ee6f4f91746eefb83194e7d94d3b5dc56da3879"
+}

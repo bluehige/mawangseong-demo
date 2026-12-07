@@ -1,0 +1,376 @@
+{
+  "workstream": "V131_ANDROID_0174_STORE",
+  "version": "1.3.1",
+  "source_sha": "88a2f1aa6632292c09de20b9095f9d3f38b17625",
+  "scope": "store-materials-only",
+  "play_console_access": false,
+  "submitted": false,
+  "aab_generated": false,
+  "files": [
+    {
+      "path": "Evidence/ANDROID_0173_AAB_2026-10-23.md",
+      "bytes": 16942,
+      "sha256": "b28f811e36f955ff699f93d62972166ae34b8270adcb7fd1ecfe0e5f48cc6751"
+    },
+    {
+      "path": "Evidence/apk_manifest.txt",
+      "bytes": 9685,
+      "sha256": "42a03dd1cd5f55de8fe8c951dc0e0b7e89ff14c02372fda1d45731b7076d2015"
+    },
+    {
+      "path": "Evidence/capture_scripts/Capture.gd",
+      "bytes": 4119,
+      "sha256": "d156693d3679cac11207b0de839b6fee7a547a570e8f8b8e8352c1d3d104172a"
+    },
+    {
+      "path": "Evidence/capture_scripts/capture.py",
+      "bytes": 8977,
+      "sha256": "884f6a7361f0bb1fdea48d63ac040c267fe2cb78469eafabe03859f51581cfe9"
+    },
+    {
+      "path": "Evidence/english_story_ocr.json",
+      "bytes": 117,
+      "sha256": "dee20da12501b759867ef9d3aedf99ba95ee84741c939fff34b9001cf138f4ed"
+    },
+    {
+      "path": "Evidence/export_story_fixed_result.json",
+      "bytes": 145,
+      "sha256": "9b57fb27368d2137e61a9f5d47fb3bf8d31875f716fb9150b18fcc635e3e9c48"
+    },
+    {
+      "path": "Evidence/final_environment.json",
+      "bytes": 562,
+      "sha256": "53d381615d5b781b17a68c8cdf90edb3f973da5aa146562290a522c73f95e709"
+    },
+    {
+      "path": "Evidence/godot_runtime_all.log",
+      "bytes": 1821,
+      "sha256": "c79898c487cc0b993a006a5ec702dd3cd3b8b620534a407f9a0255bdd48fb7f4"
+    },
+    {
+      "path": "Evidence/import_result.json",
+      "bytes": 133,
+      "sha256": "3f4dd4225a86325c6da6fc1f81575676ef2df0c52c7f24766de331a978c3f429"
+    },
+    {
+      "path": "Evidence/phone_en_result.json",
+      "bytes": 78,
+      "sha256": "435498c2a15160aabd0f64cf0d4d4de6eca4fe3ca2dd1ef2c21fd8184e099261"
+    },
+    {
+      "path": "Evidence/phone_en_story_result.json",
+      "bytes": 101,
+      "sha256": "ea7421c00d41eb1a91aae2e9828b442aa4b31749326502c63d30b30cc94912fd"
+    },
+    {
+      "path": "Evidence/phone_ko_result.json",
+      "bytes": 78,
+      "sha256": "35501f4329330bb9839a0f81bd8ca2fffcd3c314719b6bcf1cda292550a7a3d2"
+    },
+    {
+      "path": "Evidence/SOURCES_KO.md",
+      "bytes": 7985,
+      "sha256": "f4cf9d3272b4fa7b7227e139793ae548d18effca169368b4759b0e3c4b9288a7"
+    },
+    {
+      "path": "Evidence/story_text_verification.json",
+      "bytes": 230,
+      "sha256": "fbab13089884106e285f14c849f85308461f8a90d1fe631c30e86e728fbef61a"
+    },
+    {
+      "path": "Evidence/tablet_ko_result.json",
+      "bytes": 79,
+      "sha256": "4cceff6d97e5f033cfc5870d22ee4e0bb38d8c9d96372b43ac1f133022f4642f"
+    },
+    {
+      "path": "Evidence/visual_review.json",
+      "bytes": 2169,
+      "sha256": "3ef7280110f2cede869050193594b3f58addfe032c0084ef9eee522d2bf5b025"
+    },
+    {
+      "path": "Forms/DATA_SAFETY_KO.md",
+      "bytes": 4649,
+      "sha256": "5049fd1ca78f2d77f38690cfde3ecff8509551d3cdec8edff1bd0c175efcc9c0"
+    },
+    {
+      "path": "Forms/IARC_AND_AUDIENCE_KO.md",
+      "bytes": 4455,
+      "sha256": "595c2bdd8195b2768b6bcdfda67da8cd3fabc9863ffca82cf73a78a2665eabf1"
+    },
+    {
+      "path": "Graphics/common/app_icon.png",
+      "bytes": 427001,
+      "sha256": "3d98866a3efc53c12db16e45a5ee0618f9c8bc9867e2be97a02c74bfbb2349d2"
+    },
+    {
+      "path": "Graphics/common/feature_graphic.png",
+      "bytes": 1136450,
+      "sha256": "51a4875c252d6653cbbb91fb4c7640cb6642197b4e95cd82c49e4933b7c1868d"
+    },
+    {
+      "path": "Graphics/phone/en/01_title.png",
+      "bytes": 3368045,
+      "sha256": "d2aab4a5594732525a6645eb1de2de505ec7f350a811064d397902a0570c5e51"
+    },
+    {
+      "path": "Graphics/phone/en/02_defense_plan.png",
+      "bytes": 3301301,
+      "sha256": "146d8d43a020e77b1b714146a08a1266b270091ec86e25a9107bf491d97aa362"
+    },
+    {
+      "path": "Graphics/phone/en/03_companion.png",
+      "bytes": 3186828,
+      "sha256": "ead103cf3711bebc1521f050f718ec7def42c69ec018a47198c5c7cddc8a6641"
+    },
+    {
+      "path": "Graphics/phone/en/04_castle_map.png",
+      "bytes": 3242291,
+      "sha256": "44207b84e242f012b8ba9750b7aff3943c9e597cb8ca335628d7ef9f979bb78c"
+    },
+    {
+      "path": "Graphics/phone/en/05_battle.png",
+      "bytes": 3208688,
+      "sha256": "af03cef11238fdc1ff7a96babea02024156b992a3bee11ff18fcccb602b13184"
+    },
+    {
+      "path": "Graphics/phone/en/06_story.png",
+      "bytes": 1719999,
+      "sha256": "784c5d78ea46bcbd3941b2d59e217011bc160ae07f323b35d5eb3c26ca3fb34c"
+    },
+    {
+      "path": "Graphics/phone/ko/01_title.png",
+      "bytes": 3314090,
+      "sha256": "b89377935ab41a2739c1dd48b9324807cbbcbacce2b6fe3ff725c6a68703d852"
+    },
+    {
+      "path": "Graphics/phone/ko/02_defense_plan.png",
+      "bytes": 3288002,
+      "sha256": "59d3c71984319ab0f6cd076e21a8894a256af8a0a4c17a0dc8c056a810021994"
+    },
+    {
+      "path": "Graphics/phone/ko/03_companion.png",
+      "bytes": 3154927,
+      "sha256": "7c106710b6123b4f940d0fde83ef25160ec92749b596401ea04c613b4d7e3a30"
+    },
+    {
+      "path": "Graphics/phone/ko/04_castle_map.png",
+      "bytes": 3228592,
+      "sha256": "14fc750d21bbf5767ec476e3a2fc379839901a48130df88c04aea08da5bae2fc"
+    },
+    {
+      "path": "Graphics/phone/ko/05_battle.png",
+      "bytes": 3194924,
+      "sha256": "369064258724dce4634bb73bb5d63e3027414689da5f2f18c8132423f2184064"
+    },
+    {
+      "path": "Graphics/phone/ko/06_story.png",
+      "bytes": 1713174,
+      "sha256": "79c0b8c3afb688a114cb034a7c4c349c168fac92f65dd14d4c11bb107de6680d"
+    },
+    {
+      "path": "Graphics/tablet/ko/04_castle_map.png",
+      "bytes": 5168036,
+      "sha256": "b9c3f6035161fca385709d85dfdd75423a12413946311c3a7e56a8b640844367"
+    },
+    {
+      "path": "Graphics/tablet/ko/05_battle.png",
+      "bytes": 5106461,
+      "sha256": "d777f6a2b22eb709115ea40c7646a25ba8bdded67e2ab7402e5ddea4a78bf34f"
+    },
+    {
+      "path": "Listing/en-US/full_description.txt",
+      "bytes": 1665,
+      "sha256": "3a707947b405dcae22401d6cec1b7960b643fa43aa3b8bbc695f09d9afa297e9"
+    },
+    {
+      "path": "Listing/en-US/short_description.txt",
+      "bytes": 81,
+      "sha256": "61f5664208bfab1d8fa68b9d3606b98ec37770d03023371c421c0db9c1883228"
+    },
+    {
+      "path": "Listing/en-US/title.txt",
+      "bytes": 30,
+      "sha256": "01753d782b24f4b205171ab14474c292b6feed37dd6821b6b3c2dc10a82be585"
+    },
+    {
+      "path": "Listing/ko-KR/full_description.txt",
+      "bytes": 2020,
+      "sha256": "997a3638fcf745ec6541c6d711b19d6922075732c87fbea630d22f633f43ea36"
+    },
+    {
+      "path": "Listing/ko-KR/short_description.txt",
+      "bytes": 139,
+      "sha256": "ef96dd6ca11aa112c71757370f76ad5f66c7edd2357738a00a4a37970105d437"
+    },
+    {
+      "path": "Listing/ko-KR/title.txt",
+      "bytes": 43,
+      "sha256": "5eac4705d14183caa5dd02cb4c9b34fe6e399caea6db8e2b8b6f36363cb1422c"
+    },
+    {
+      "path": "Listing/listing.json",
+      "bytes": 5920,
+      "sha256": "10571b6b2a22e388b23d0a273940f117a7715848456c1fa9e8a8ccdf02b17fe5"
+    },
+    {
+      "path": "Listing/zh-CN/full_description.txt",
+      "bytes": 1546,
+      "sha256": "70ed443b70a667ee84786c2ea45837b385ee754ff4e79965aca625edbd0fc4e7"
+    },
+    {
+      "path": "Listing/zh-CN/short_description.txt",
+      "bytes": 112,
+      "sha256": "4711aae4c660154503504ff2faa98843e527efde0dd98626bbef1d971c08c171"
+    },
+    {
+      "path": "Listing/zh-CN/title.txt",
+      "bytes": 26,
+      "sha256": "3712108d1518aa1183557c37c34974a06a278dc56b0097432e2fff471910a39d"
+    },
+    {
+      "path": "Privacy/PRIVACY_EN.md",
+      "bytes": 3192,
+      "sha256": "c0f12dcfa8f80c503364cc2edd645c9f6895f4f701a3d84131a33856d0d942dc"
+    },
+    {
+      "path": "Privacy/PRIVACY_KO.md",
+      "bytes": 3496,
+      "sha256": "a4457ebf2ae7b509447e3dd65753ddcd7dc9831706b4ded6c104562cf3597a39"
+    },
+    {
+      "path": "Sources/imagegen/app_icon_raw.png",
+      "bytes": 1995658,
+      "sha256": "136a180868c19da2c1443a2c25fdc052495425c91192b0c1cf3fd58edbdbd9aa"
+    },
+    {
+      "path": "Sources/imagegen/feature_graphic_raw.png",
+      "bytes": 3137741,
+      "sha256": "ce45d8f94d57327145b81960651c62605e6b0c43e74b8165a9c6c5205c873ab0"
+    },
+    {
+      "path": "Sources/imagegen/icon_reference.png",
+      "bytes": 36764,
+      "sha256": "2d4e8f45238fb7fcf86d95f00be93e07ac8d2075830e2dd2360f31b978282011"
+    },
+    {
+      "path": "Sources/imagegen/SOURCE.md",
+      "bytes": 3596,
+      "sha256": "636ea32fdb88f778968d4396637df3d6e4df7f7a4ba41486982ebb5b198fe838"
+    },
+    {
+      "path": "Sources/imagegen/title_reference.png",
+      "bytes": 3696976,
+      "sha256": "15320756df3b2384b872f5ec808a0d3348b3c00f04dade7eefce01e7aa0df853"
+    },
+    {
+      "path": "Sources/rejected_header_fixture/phone/en/04_castle_map.png",
+      "bytes": 3302754,
+      "sha256": "dfe1cb37c7783d1daadc88a4646acfc649419e6307f6c61fb4bf7088c634e584"
+    },
+    {
+      "path": "Sources/rejected_header_fixture/phone/en/05_battle.png",
+      "bytes": 3303858,
+      "sha256": "80679fb7fa4942917906126d6d2388f9b6d4db74532d0df60d24c606d0610535"
+    },
+    {
+      "path": "Sources/rejected_header_fixture/phone/ko/04_castle_map.png",
+      "bytes": 3290345,
+      "sha256": "48033289a37e5e03774ff199c730882ab1ee816d232767be73d3df0aa408abb8"
+    },
+    {
+      "path": "Sources/rejected_header_fixture/phone/ko/05_battle.png",
+      "bytes": 3291333,
+      "sha256": "e9f3bff9ea9dae8ab568346936ebc369d885b64cb0fee795b90535ed8d0a90bc"
+    },
+    {
+      "path": "Sources/rejected_header_fixture/tablet/ko/04_castle_map.png",
+      "bytes": 5239733,
+      "sha256": "f017ef2bce31fc737515ed6f75c4545eb8388c0d09b0e21fd0bd437bb169d6d3"
+    },
+    {
+      "path": "Sources/rejected_header_fixture/tablet/ko/05_battle.png",
+      "bytes": 5235743,
+      "sha256": "4528aea2adf0076900ac449e74f41c882cb3f7e33c3411b24ae853f36415a2af"
+    },
+    {
+      "path": "Sources/rejected_story_fixture/phone/en/06_story.png",
+      "bytes": 1836691,
+      "sha256": "ed9357b881c0350428640c7900b8ecfe1a02dcd89b105474771f2a09d1854e69"
+    },
+    {
+      "path": "Sources/screenshots/phone/en/01_title.png",
+      "bytes": 3517111,
+      "sha256": "ae163ae372b33e0f798fe9876d0eac1d9b495daea7d15c8eb6f97de333d1af2e"
+    },
+    {
+      "path": "Sources/screenshots/phone/en/02_defense_plan.png",
+      "bytes": 3393195,
+      "sha256": "0d6e99b27772a7f30de97ecca674f48e699e8a7e74840e30adae47d1e6050efb"
+    },
+    {
+      "path": "Sources/screenshots/phone/en/03_companion.png",
+      "bytes": 3268697,
+      "sha256": "b5a31a6cc672320d1fac7b3ef0c1b137ba30d31c8912acba3325697996d2469f"
+    },
+    {
+      "path": "Sources/screenshots/phone/en/04_castle_map.png",
+      "bytes": 3302995,
+      "sha256": "c4af22b32549c73f128f30fc7bd417bd235be07a91a7da70a133bcec866ed839"
+    },
+    {
+      "path": "Sources/screenshots/phone/en/05_battle.png",
+      "bytes": 3305579,
+      "sha256": "874395f033173b1228fee89861ead7ce501f6f90e371f141e634788498afa557"
+    },
+    {
+      "path": "Sources/screenshots/phone/en/06_story.png",
+      "bytes": 1839253,
+      "sha256": "909fd2669cc99aae3e87bd325a97c6110e5b4e058b471e913ea1c1a32c3b94cf"
+    },
+    {
+      "path": "Sources/screenshots/phone/ko/01_title.png",
+      "bytes": 3458418,
+      "sha256": "7ff703daeec8f9a85423a889e2d6807744fd19b89b8f9d6fc2452c9e86a69b36"
+    },
+    {
+      "path": "Sources/screenshots/phone/ko/02_defense_plan.png",
+      "bytes": 3380778,
+      "sha256": "a69cf2bc69ed2417c93d2bea4ea70f9ac0294cf9f92ef5fb6f7a4385de5f6333"
+    },
+    {
+      "path": "Sources/screenshots/phone/ko/03_companion.png",
+      "bytes": 3240197,
+      "sha256": "384992d43c9b0c673e01cebcd84e56518f71b0dec7b7d8fd86afffb5ece60435"
+    },
+    {
+      "path": "Sources/screenshots/phone/ko/04_castle_map.png",
+      "bytes": 3290867,
+      "sha256": "92b4955df23eec0be3141aff9a8e3659b00413978bd61b7795f6945d30f046aa"
+    },
+    {
+      "path": "Sources/screenshots/phone/ko/05_battle.png",
+      "bytes": 3291321,
+      "sha256": "489ed900466e46b2359fa09d1ed4401935afb2134e11a523ef64ad0eaa621ea3"
+    },
+    {
+      "path": "Sources/screenshots/phone/ko/06_story.png",
+      "bytes": 1832270,
+      "sha256": "3e71c464ee7dc70071790a208047e48a5b588b6393a30065886783d12cbe9c8a"
+    },
+    {
+      "path": "Sources/screenshots/tablet/ko/04_castle_map.png",
+      "bytes": 5240420,
+      "sha256": "120900de2c59c102c7e44696ef2db46849514ef8870262f86063c2b9a25ea300"
+    },
+    {
+      "path": "Sources/screenshots/tablet/ko/05_battle.png",
+      "bytes": 5236572,
+      "sha256": "f320d2668729cd8b0d60abe421851545dbd5ec21b4194a5a257cdadf439884d7"
+    },
+    {
+      "path": "START_HERE_KO.md",
+      "bytes": 5998,
+      "sha256": "2c56c4bb6ea48c8cde8db5ee923ecca59f3ed2ec5d5693632ab4456db7f57917"
+    }
+  ]
+}

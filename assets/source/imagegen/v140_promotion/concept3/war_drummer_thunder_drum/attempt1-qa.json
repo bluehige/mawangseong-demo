@@ -1,0 +1,70 @@
+{
+  "asset": "war_drummer_thunder_drum",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/concept3/war_drummer_thunder_drum/attempt1.png",
+  "sha256": "410578f3473320ca353a24e748a73bc547dad155e7a101b0a3a0b1bcf370df35",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-9781efcb-8da6-4892-9b4c-69928a4852da.png",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.48541509275581296,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/concept3/war_drummer_thunder_drum/assembled/attempt1-cell.png",
+  "assembly": {
+    "source_bbox": [
+      53,
+      123,
+      1195,
+      1150
+    ],
+    "common_scale": 0.18518518518518517,
+    "destination": [
+      22,
+      42
+    ],
+    "body_foot_target": 232,
+    "alpha_cleanup_before": 77555,
+    "alpha_cleanup_after": 1441
+  },
+  "tile_bbox": [
+    22,
+    42,
+    232,
+    232
+  ],
+  "opaque_area_ratio": 2.0311358352706743,
+  "black_iou_with_base": 0.4573070935292004,
+  "inspection": {
+    "frames": [
+      {
+        "slot": "concept",
+        "frame": 0,
+        "cell": 0,
+        "height": 190,
+        "foot_y": 232,
+        "foot_delta": 0.0,
+        "foot_exempt": false,
+        "edge_pixels": 0,
+        "overflow": "NO_EDGE_CONTACT",
+        "border_noise_pixels": 0,
+        "fringe_noise_pixels": 0,
+        "palette_distance": null,
+        "strike_frame": false,
+        "empty": false,
+        "height_spread_percent": 0.0,
+        "height_limit_percent": null,
+        "height_check": "N/A",
+        "foot_check": "PASS"
+      }
+    ],
+    "has_strike_frame": false,
+    "native_alpha": true,
+    "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+    "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+  },
+  "pass_all": true,
+  "generated_date": "2026-11-10"
+}

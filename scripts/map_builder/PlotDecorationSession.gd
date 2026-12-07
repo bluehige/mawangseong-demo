@@ -113,12 +113,19 @@ static func draw_item(target: CanvasItem, id: String, p: Vector2, tint: Color = 
 			target.draw_colored_polygon(PackedVector2Array([p+Vector2(-12,-9)*s,p+Vector2(-9,-39)*s,p+Vector2(9,-39)*s,p+Vector2(12,-9)*s]),color)
 			target.draw_circle(p-Vector2(0,46)*s,10*s,color.lightened(0.15))
 			target.draw_line(p+Vector2(10,-33)*s,p+Vector2(17,-56)*s,Color("#d8bf8e")*tint,3*s)
+static func loc(ko: String, en: String, zh: String) -> String:
+	return [ko,en,zh][LanguageSettings.SUPPORTED_LOCALES.find(LanguageSettings.locale)]
+
+static func appraisal_text(value: Dictionary, castle_line: String) -> String:
+	var template := loc("%s\n평가 %d = 성장 %d + 꾸밈 %d (최대 10)\n전투 효과 없음 · 부지 확장은 기존 승급 조건 유지","%s\nAppraisal %d = growth %d + decor %d (max 10)\nNo combat effects · Land uses existing evolution gates","%s\n评分 %d = 成长 %d + 装饰 %d（上限10）\n不影响战斗 · 扩建仍需原有晋级条件")
+	return template % [castle_line,value.score,value.base,value.decoration]
+
 func build_status(ui) -> void:
 	if not root.graph.layout.has("plot_grid"): return
 	var value := Rules.evaluation(source(),root._castle_stage_index()-1)
 	var button: Button = ui.kit_button(root.ui_layer,root.continuity.localized("성 등급 %s · 위압감 %d","Castle grade %s · Dread %d","城堡评级 %s · 威慑 %d") % [value.grade,value.intimidation],Rect2(24,194,340,62),Callable(ui,"select_tool").bind("decor"),"DecorationStatusButton")
 	button.set_meta("u5b_occluder",true)
-	button.tooltip_text = root.continuity.localized("%s\n평가 %d = 성장 %d + 꾸밈 %d/10\n전투 효과 없음 · 부지 확장은 기존 승급 조건 유지","%s\nAppraisal %d = growth %d + decor %d/10\nNo combat effects · Land uses existing evolution gates","%s\n评分 %d = 成长 %d + 装饰 %d/10\n不影响战斗 · 扩建仍需原有晋级条件") % [LanguageSettings.ui_text(root._castle_stage_display_line()),value.score,value.base,value.decoration]
+	button.tooltip_text = appraisal_text(value,LanguageSettings.ui_text(root._castle_stage_display_line()))
 func build_palette(ui) -> void:
 	if not ENABLED: return
 	var dock: Control = ui.kit_panel(ui.TOOL_RECT,"DecorationToolbox")

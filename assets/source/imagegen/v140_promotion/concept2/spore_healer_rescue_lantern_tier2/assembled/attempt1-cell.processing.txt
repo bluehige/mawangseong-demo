@@ -1,0 +1,1 @@
+Derived concept cell only. Uniform Lanczos resize, translate to body foot232, alpha1..8 cleanup. No recolor, shape filter or background removal. See attempt QA and exact-prompts.json.

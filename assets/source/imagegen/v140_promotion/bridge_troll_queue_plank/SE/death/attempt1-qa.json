@@ -1,0 +1,183 @@
+{
+  "source": "assets\\source\\imagegen\\v140_promotion\\bridge_troll_queue_plank\\SE\\death\\attempt1.png",
+  "sha256": "e0973b83197a087ba68913709ba17664fd1bbbaf2ba9bcff1e3fad283644d2d1",
+  "size": [
+    2170,
+    725
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.6884805339265851,
+  "native_alpha": true,
+  "frames": [
+    {
+      "slot": "death",
+      "frame": 0,
+      "cell": 0,
+      "height": 184,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 36.740895771661435,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 40.76086956521739,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "death",
+      "frame": 1,
+      "cell": 1,
+      "height": 167,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 36.846302971236284,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 40.76086956521739,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "death",
+      "frame": 2,
+      "cell": 2,
+      "height": 154,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 37.53638205342701,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 40.76086956521739,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "death",
+      "frame": 3,
+      "cell": 3,
+      "height": 109,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 37.993830967181346,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 40.76086956521739,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": false,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "source_sha256": "e0973b83197a087ba68913709ba17664fd1bbbaf2ba9bcff1e3fad283644d2d1",
+  "source_size": [
+    2170,
+    725
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 98426,
+    "after_resize": 2112
+  },
+  "component_gutters": [
+    152.0,
+    147.48898263938224,
+    120.59850745345068,
+    120.59850745345068
+  ],
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "source_solid_micro_islands": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "transforms": [
+    {
+      "source_bbox": [
+        86,
+        162,
+        477,
+        580
+      ],
+      "destination": [
+        42,
+        48
+      ],
+      "scale": 0.44019138755980863,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        625,
+        195,
+        1000,
+        580
+      ],
+      "destination": [
+        45,
+        64
+      ],
+      "scale": 0.44019138755980863,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        1128,
+        230,
+        1519,
+        581
+      ],
+      "destination": [
+        42,
+        77
+      ],
+      "scale": 0.44019138755980863,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        1636,
+        336,
+        2110,
+        583
+      ],
+      "destination": [
+        23,
+        123
+      ],
+      "scale": 0.44019138755980863,
+      "solid_foot": 232
+    }
+  ],
+  "palette_limit": 75,
+  "failures": [],
+  "pass_all": true,
+  "assembled": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/assembled/rows/SE/death/attempt1.png"
+}

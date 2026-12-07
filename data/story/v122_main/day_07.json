@@ -26,7 +26,7 @@
           "id": "STORY_D07_MANAGEMENT_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "숫자가 왜 그렇게 당당하게 큰가? 조금 미안한 척이라도 해라.",
+          "text_ko": "숫자가 왜 이리 당당하게 크지? 조금 미안한 척이라도 해라.",
           "emotion_direction": "놀람",
           "portrait_emotion": "flustered",
           "source_line": 489
@@ -44,7 +44,7 @@
           "id": "STORY_D07_MANAGEMENT_004",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "병영은 안정적이고, 감시 초소는 도둑 대응이 빠르며, 회복 둥지는 긴 전투에 유리합니다.",
+          "text_ko": "병영은 안정적이고, 초소는 도둑 대응이 빠르며, 회복 둥지는 장기전에 유리합니다.",
           "emotion_direction": "설명",
           "portrait_emotion": "tutorial",
           "source_line": 491
@@ -80,7 +80,7 @@
           "id": "STORY_D07_MANAGEMENT_008",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "푸딩은 어디든 좋아. 다만 천장 물 떨어지는 데는 싫어. 자꾸 간이 안 맞아.",
+          "text_ko": "푸딩은 어디든 좋아! 천장 물 새는 곳만 빼고. 자꾸 몸 간이 안 맞아.",
           "emotion_direction": "진지",
           "portrait_emotion": "happy",
           "source_line": 495
@@ -98,7 +98,7 @@
           "id": "STORY_D07_MANAGEMENT_010",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "네가 자면서 주먹질한다는 사실이 더 문제야.",
+          "text_ko": "자면서 주먹질하는 게 더 문제라는 생각은 안 드니?",
           "emotion_direction": "건조",
           "portrait_emotion": "proud",
           "source_line": 535
@@ -116,7 +116,7 @@
           "id": "STORY_D07_MANAGEMENT_012",
           "speaker_id": "CHR_THIEF_NIA",
           "speaker_label": "니아",
-          "text_ko": "초소 창문 각도는 괜찮네. 다음엔 사각지대 찾아서 갈게.",
+          "text_ko": "초소 창문 각도 제법이네. 다음엔 사각지대로 슬쩍 갈게.",
           "emotion_direction": "화면 밖 쪽지",
           "portrait_emotion": "offscreen",
           "source_line": 538
@@ -125,7 +125,7 @@
           "id": "STORY_D07_MANAGEMENT_013",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "푹신해! 여기 들어오면 푸딩이 디저트처럼 다시 탱탱해져!",
+          "text_ko": "푹신해! 여기 누우면 푸딩이 디저트처럼 다시 탱탱해져!",
           "emotion_direction": "행복",
           "portrait_emotion": "happy",
           "source_line": 540
@@ -134,7 +134,7 @@
           "id": "STORY_D07_MANAGEMENT_014",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "치료 시설이 아니라 휴양 시설처럼 보이는군.",
+          "text_ko": "치료실이 아니라 온천 휴양지처럼 보이는군.",
           "emotion_direction": "흐뭇",
           "portrait_emotion": "serious",
           "source_line": 541
@@ -156,7 +156,7 @@
           "id": "STORY_D07_PRECOMBAT_001",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "하나만 고른다는 게 이렇게 어렵군. 다 고치면 안 되나?",
+          "text_ko": "하나만 고르려니 머리가 아프군. 몽땅 고치면 안 되나?",
           "emotion_direction": "고민",
           "portrait_emotion": "serious",
           "source_line": 499
@@ -165,7 +165,7 @@
           "id": "STORY_D07_PRECOMBAT_002",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "가능은 합니다. 미래의 마왕님께서 현재의 마왕님에게 돈을 보내 주시면 됩니다.",
+          "text_ko": "되긴 합니다. 미래의 마왕님이 지금의 마왕님께 송금해 주신다면요.",
           "emotion_direction": "건조",
           "portrait_emotion": "accounting",
           "source_line": 500
@@ -174,7 +174,7 @@
           "id": "STORY_D07_PRECOMBAT_003",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "곱은 큰 방 좋아! 주먹 휘둘러도 벽 안 때린다!",
+          "text_ko": "곱은 큰 방이 좋아! 마구 휘둘러도 벽 안 때린다!",
           "emotion_direction": "신남",
           "portrait_emotion": "eager",
           "source_line": 501
@@ -183,7 +183,7 @@
           "id": "STORY_D07_PRECOMBAT_004",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "네가 벽을 안 때리는 건 방 크기보다 방향 감각 문제야.",
+          "text_ko": "벽을 때리는 건 방 크기보다 네 방향 감각 문제야.",
           "emotion_direction": "빈정",
           "portrait_emotion": "proud",
           "source_line": 502
@@ -192,7 +192,7 @@
           "id": "STORY_D07_PRECOMBAT_005",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "회복 둥지가 좋아지면 푸딩 더 빨리 탱탱해질 수 있어.",
+          "text_ko": "회복 둥지가 좋아지면 푸딩이 더 빨리 탱탱해질 수 있어!",
           "emotion_direction": "소망",
           "portrait_emotion": "happy",
           "source_line": 503
@@ -201,7 +201,7 @@
           "id": "STORY_D07_PRECOMBAT_006",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "정답은 없습니다. 오늘 배치와 앞으로의 운영에 맞는 시설을 고르십시오.",
+          "text_ko": "정답은 없습니다. 오늘의 전술과 앞날의 운영에 맞는 것을 고르십시오.",
           "emotion_direction": "차분",
           "portrait_emotion": "stern",
           "source_line": 504
@@ -210,7 +210,7 @@
           "id": "STORY_D07_PRECOMBAT_007",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "좋아. 완벽한 성은 나중에 만들고, 오늘 필요한 성부터 만든다.",
+          "text_ko": "좋아. 완벽한 성은 나중에 짓고, 당장 필요한 성부터 다진다!",
           "emotion_direction": "결단",
           "portrait_emotion": "command",
           "source_line": 505
@@ -219,7 +219,7 @@
           "id": "STORY_D07_PRECOMBAT_008",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "처음으로 예산 안에서 나온 마왕다운 말씀입니다. 기록해 두겠습니다.",
+          "text_ko": "처음으로 예산에 들어맞는 명언이 나왔군요. 장부에 적어 두겠습니다.",
           "emotion_direction": "조금 흡족",
           "portrait_emotion": "relieved",
           "source_line": 506
@@ -244,7 +244,7 @@
           "id": "STORY_D07_COMBAT_01_001",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "탐험가가 주 경로로 들어옵니다. 도둑은 뒤늦게 보물 방으로 향합니다.",
+          "text_ko": "탐험가는 정면, 도둑은 보물 방 쪽입니다!",
           "emotion_direction": "집중",
           "portrait_emotion": "stern",
           "source_line": 510
@@ -253,7 +253,7 @@
           "id": "STORY_D07_COMBAT_01_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "강화한 시설을 중심으로 버텨라. 돈 들인 만큼 일을 시켜야 한다!",
+          "text_ko": "강화한 시설을 지켜라! 돈값은 시켜야지!",
           "emotion_direction": "지휘",
           "portrait_emotion": "command",
           "source_line": 511
@@ -271,7 +271,7 @@
           "id": "STORY_D07_COMBAT_01_004",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "전투 중에 회계 교육까지 받아야 해?",
+          "text_ko": "싸우는 중에 회계 잔소리까지 들어야 해?",
           "emotion_direction": "황당",
           "portrait_emotion": "proud",
           "source_line": 513
@@ -296,7 +296,7 @@
           "id": "STORY_D07_COMBAT_02_001",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "강화한 방 튼튼하다! 곱이 벽 한 번 쳐 봐도 돼?",
+          "text_ko": "방이 튼튼해졌다! 곱이 벽 쳐 봐도 돼?",
           "emotion_direction": "힘참",
           "portrait_emotion": "eager",
           "source_line": 514
@@ -305,7 +305,7 @@
           "id": "STORY_D07_COMBAT_02_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "적을 쳐라! 우리 시설 내구도 시험은 오늘 항목에 없다!",
+          "text_ko": "적을 쳐라! 벽 내구도 시험은 금지다!",
           "emotion_direction": "다급",
           "portrait_emotion": "serious",
           "source_line": 515
@@ -314,7 +314,7 @@
           "id": "STORY_D07_COMBAT_02_003",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "푸딩이 앞에서 막을게. 새 방은 뒤에서 우리를 도와줘!",
+          "text_ko": "푸딩이 앞에서 막을게! 새 방아 도와줘!",
           "emotion_direction": "용감",
           "portrait_emotion": "brave",
           "source_line": 516
@@ -323,7 +323,7 @@
           "id": "STORY_D07_COMBAT_02_004",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "방어선 안정. 선택한 시설이 제대로 기능하고 있습니다.",
+          "text_ko": "방어선 안정적입니다. 새 시설도 훌륭하군요.",
           "emotion_direction": "인정",
           "portrait_emotion": "stern",
           "source_line": 517
@@ -345,7 +345,7 @@
           "id": "STORY_D07_RESULT_WIN_001",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "벽 하나 고쳤을 뿐인데 성 전체가 조금 당당해 보이는군.",
+          "text_ko": "벽 하나 고쳤을 뿐인데, 성 전체가 훨씬 웅장해 보이는군.",
           "emotion_direction": "만족",
           "portrait_emotion": "proud",
           "source_line": 521
@@ -354,7 +354,7 @@
           "id": "STORY_D07_RESULT_WIN_002",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "벽이 당당한 게 아니라 무너지지 않는 겁니다. 큰 발전입니다.",
+          "text_ko": "웅장한 게 아니라 무너지지 않는 겁니다. 그래도 큰 진전입니다.",
           "emotion_direction": "담담",
           "portrait_emotion": "dry",
           "source_line": 522
@@ -363,7 +363,7 @@
           "id": "STORY_D07_RESULT_WIN_003",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "투자 비용은 컸지만 수리비 예상치가 내려갔습니다. 장기적으로는 이익입니다.",
+          "text_ko": "초기 비용은 들었으나 수리비가 절감됩니다. 길게 보면 남는 장사지요.",
           "emotion_direction": "계산",
           "portrait_emotion": "accounting",
           "source_line": 523
@@ -372,7 +372,7 @@
           "id": "STORY_D07_RESULT_WIN_004",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "곱도 강해진 것 같다. 방이 커져서 그렇게 보이는 건가?",
+          "text_ko": "곱도 더 세진 것 같다! 방이 넓어져서 그렇게 보이는 건가?",
           "emotion_direction": "뿌듯",
           "portrait_emotion": "eager",
           "source_line": 524
@@ -381,7 +381,7 @@
           "id": "STORY_D07_RESULT_WIN_005",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "아니. 네 주먹 소리가 전보다 묵직해졌어.",
+          "text_ko": "아니, 진짜로 네 주먹 소리가 전보다 묵직해졌어.",
           "emotion_direction": "관찰",
           "portrait_emotion": "proud",
           "source_line": 525
@@ -390,7 +390,7 @@
           "id": "STORY_D07_RESULT_WIN_006",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "푸딩도 몸이 전보다 탱탱해. 우리도 방처럼 강화되는 거야?",
+          "text_ko": "푸딩도 몸이 더 탱탱해! 우리도 방처럼 강화된 거야?",
           "emotion_direction": "놀람",
           "portrait_emotion": "happy",
           "source_line": 526
@@ -399,7 +399,7 @@
           "id": "STORY_D07_RESULT_WIN_007",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "시설만 자라는 게 아니라 너희도 자라고 있는 건가.",
+          "text_ko": "시설만 튼튼해진 게 아니라 너희도 성장하고 있었군.",
           "emotion_direction": "기대",
           "portrait_emotion": "serious",
           "source_line": 527
@@ -408,7 +408,7 @@
           "id": "STORY_D07_RESULT_WIN_008",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "내일은 푸딩·곱·핀의 성장 징후를 점검하겠습니다. 로로의 정찰 보고도 도착할 예정입니다.",
+          "text_ko": "내일은 셋의 성장을 살피겠습니다. 로로의 정찰 보고도 도착할 겁니다.",
           "emotion_direction": "예고",
           "portrait_emotion": "stern",
           "source_line": 528

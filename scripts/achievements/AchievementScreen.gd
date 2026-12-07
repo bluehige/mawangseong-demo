@@ -22,7 +22,7 @@ func text(ko: String, en: String, zh: String) -> String:
 func label(parent: Node, value: String, size_px: int, color := Color("f3e8d3")) -> Label:
 	var node := Label.new(); node.text = value
 	node.add_theme_font_override("font",FontKit.font_for_role("body"))
-	node.add_theme_font_size_override("font_size",size_px)
+	node.add_theme_font_size_override("font_size",UISettings.scaled_font_size(maxi(26,size_px)))
 	node.add_theme_color_override("font_color",color); parent.add_child(node)
 	return node
 
@@ -33,9 +33,10 @@ func panel_style(tint := Color.WHITE, inset := 22.0) -> StyleBox:
 
 func button(parent: Node, value: String, minimum: Vector2, font_size: int) -> Button:
 	var node := Button.new(); parent.add_child(node); node.text = value
+	node.clip_text = true; node.set_meta("readable_button_width",minimum.x)
 	node.custom_minimum_size = minimum
 	node.add_theme_font_override("font",FontKit.font_for_role("button"))
-	node.add_theme_font_size_override("font_size",font_size)
+	node.add_theme_font_size_override("font_size",UISettings.scaled_font_size(maxi(26,font_size)))
 	node.add_theme_color_override("font_color",Color("e9ddc7"))
 	node.add_theme_color_override("font_pressed_color",Color("ffe3a0"))
 	for state in ["normal","hover","pressed","hover_pressed","focus"]:
@@ -63,18 +64,21 @@ func setup(owner_service: Node) -> void:
 	var body := VBoxContainer.new(); body.add_theme_constant_override("separation",14); bounds.add_child(body)
 	var top := HBoxContainer.new(); body.add_child(top)
 	var heading := label(top,text("도전과제","Achievements","成就"),44,Color("e8c77b")); heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var close := button(top,text("돌아가기  ·  ESC","Back  ·  ESC","返回  ·  ESC"),Vector2(280,68),25)
+	var close := button(top,text("돌아가기  ·  ESC","Back  ·  ESC","返回  ·  ESC"),Vector2(360,68),26)
 	close.name = "AchievementBack"; close.pressed.connect(queue_free)
 	var languages := HBoxContainer.new(); body.add_child(languages); languages.add_theme_constant_override("separation",12)
 	for locale in LanguageSettings.SUPPORTED_LOCALES:
-		var language := button(languages,LanguageSettings.display_name(locale),Vector2(188,54),22)
+		var language := button(languages,LanguageSettings.display_name(locale),Vector2(228,54),26)
 		language.toggle_mode = true; language.set_pressed_no_signal(LanguageSettings.locale == locale)
 		language.pressed.connect(change_language.bind(locale))
 	totals = label(body,"",22,Color("c7b990"))
 	var columns := HBoxContainer.new(); body.add_child(columns); columns.size_flags_vertical = Control.SIZE_EXPAND_FILL; columns.add_theme_constant_override("separation",24)
-	var sets := VBoxContainer.new(); columns.add_child(sets); sets.custom_minimum_size.x = 360; sets.add_theme_constant_override("separation",10)
+	var sets_scroll := ScrollContainer.new(); sets_scroll.name = "AchievementCollectionsScroll"; columns.add_child(sets_scroll)
+	sets_scroll.custom_minimum_size.x = 360; sets_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED; sets_scroll.follow_focus = true
+	var sets := VBoxContainer.new(); sets_scroll.add_child(sets); sets.size_flags_horizontal = Control.SIZE_EXPAND_FILL; sets.add_theme_constant_override("separation",10)
 	for definition in service.catalog.sets:
 		var tab := button(sets,"",Vector2(360,80),22); tabs.append(tab)
+		tab.custom_minimum_size.x = 0; tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tab.toggle_mode = true; tab.set_meta("set_id",definition.id)
 		tab.pressed.connect(select.bind(str(definition.id)))
 	var scroll := ScrollContainer.new(); columns.add_child(scroll); scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -125,6 +129,7 @@ func refresh() -> void:
 				count += 1
 				if service.profile.unlocked.has(row.api_name): earned += 1
 		tab.text = "%s\n%d / %d" % [definition["name_"+locale_key()],earned,count]
+		preload("res://scripts/ui/FontReadability.gd").wrap_button(tab)
 		tab.set_pressed_no_signal(tab.get_meta("set_id") == selected_set)
 	totals.text = text("전체 진행","Overall progress","总进度")+"   %d / %d" % [service.profile.unlocked.size(),service.catalog.achievements.size()]
 	for row in service.catalog.achievements:

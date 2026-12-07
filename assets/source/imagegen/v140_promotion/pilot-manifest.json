@@ -1,0 +1,86 @@
+{
+  "target_version": "1.4.0",
+  "runtime_connection": false,
+  "pilots": {
+    "spore_healer_rescue_lantern": {
+      "species": "spore_healer",
+      "name": "왕진 등불 모리",
+      "action": "배치 범위 안 위급한 아군에게 다가가 회복을 먼저 건넨다.",
+      "appearance": "붉은 흰점 버섯갓·베이지 몸·올리브 망토·갈색 가방·금빛 등불 지팡이를 유지한다. 갓 뒤에 짧게 묶은 두 갈래 올리브 두건과 몸 옆에 두툼한 왕진 가방을 더한다. 등불은 앞으로 굽은 갈고리형, 포인트는 꿀빛 노랑이다.",
+      "identity": "Mori, small mushroom healer with scarlet cap and cream spots, beige body, olive cloak, brown boots and gold lantern staff. Add TWO SHORT olive scarf tails tied behind the cap, a chunky brown medical satchel at the hip and a forward-hooked lantern staff with honey-gold accent. Keep the original dominant red/beige/olive palette.",
+      "attack": "short forward staff tap below cap height",
+      "skill": "lean toward a nearby patient while extending the lantern staff horizontally",
+      "palette": [
+        "F7D5B8",
+        "8B6A23",
+        "AA0C0A",
+        "644113",
+        "3B1B06",
+        "F01521",
+        "DD9443"
+      ],
+      "size": "SMALL",
+      "height": 152
+    },
+    "spore_healer_shelter_cap": {
+      "species": "spore_healer",
+      "name": "쉼터 갓 모리",
+      "action": "배치 지점에 남아 몰려든 아군이 해로운 효과를 씻도록 돕는다.",
+      "appearance": "붉은 흰점 버섯갓·베이지 몸·올리브 망토·갈색 가방·금빛 등불 지팡이를 유지한다. 갓 양옆을 낮고 넓게 편 우산 실루엣과 종아리까지 내려오는 둥근 올리브 망토를 더한다. 등불은 몸 가까이 든 둥근 고리형, 포인트는 갓 아래 크림색 물결 테두리다.",
+      "identity": "Mori, small mushroom healer with scarlet cap and cream spots, beige body, olive cloak, brown boots and gold lantern staff. Cap spreads LOW AND BROAD like a shelter umbrella with a cream scalloped underside rim. Add a ROUND calf-length olive cape. Lantern staff has a round ring top held close to body. Keep original dominant red/beige/olive palette. No scarf tails or medical satchel enlargement.",
+      "attack": "short close-body staff tap below cap height",
+      "skill": "plant feet and open the rounded cape slightly while holding the lantern close, welcoming nearby allies",
+      "palette": [
+        "F7D5B8",
+        "8B6A23",
+        "AA0C0A",
+        "644113",
+        "3B1B06",
+        "F01521",
+        "DD9443"
+      ],
+      "size": "SMALL",
+      "height": 152
+    },
+    "bridge_troll_queue_plank": {
+      "species": "bridge_troll",
+      "name": "줄서기 판자 벙벙",
+      "action": "적이 모인 길목에 자리를 잡고 통행금지를 더 자주 외친다.",
+      "appearance": "청회색 돌 피부·처진 귀·작은 엄니·이끼 머리·갈색 앞치마와 목수건·맨발을 유지한다. 통행 판자를 가로로 넓힌 이중 가로대와 양쪽의 짧은 밧줄 고리를 더한다. 어깨는 낮고 넓은 실루엣, 포인트는 낡은 황토색 판자 끝이다.",
+      "identity": "Beongbeong, large gentle bridge troll, blue-gray stone skin, drooping ears, two small ivory tusks, moss hair and shoulders, worried kind eyes, brown apron, red-brown neckerchief, bare three-toed feet. Hold a WIDE HORIZONTAL DOUBLE-RAIL wooden toll plank across chest, short rope loops firmly attached at both ends, low broad shoulders, weathered ochre plank ends. Retain blue-gray/moss/brown dominant palette. No metal armor.",
+      "attack": "chest-level forward shove of the horizontal double-rail plank",
+      "skill": "brace and push the horizontal double-rail plank forward to stop a queue",
+      "palette": [
+        "758A91",
+        "43585F",
+        "667047",
+        "414C38",
+        "80634B",
+        "5F423D",
+        "B7AEA0"
+      ],
+      "size": "LARGE",
+      "height": 184
+    },
+    "bridge_troll_shelter_plank": {
+      "species": "bridge_troll",
+      "name": "등받이 방패 벙벙",
+      "action": "배치 범위 안 위급한 아군 앞에 서서 적의 시선을 끈다.",
+      "appearance": "청회색 돌 피부·처진 귀·작은 엄니·이끼 머리·갈색 앞치마와 목수건·맨발을 유지한다. 통행 판자를 세로로 세운 둥근 등받이형 나무 방패와 한쪽 어깨의 접힌 이끼 천을 더한다. 높고 한쪽으로 치우친 실루엣, 포인트는 방패의 크림색 둥근 나무못이다.",
+      "identity": "Beongbeong, large gentle bridge troll, blue-gray stone skin, drooping ears, two small ivory tusks, moss hair and shoulders, worried kind eyes, brown apron, red-brown neckerchief, bare three-toed feet. Turn original toll plank into a VERTICAL ROUND-TOP CHAIR-BACK wooden shield held on one side, cream round wooden pegs, folded moss cloth on one shoulder. Tall asymmetric silhouette. Retain blue-gray/moss/brown dominant palette. No metal armor or horizontal double rail.",
+      "attack": "short forward bump with the vertical round-top shield at chest height",
+      "skill": "step protectively to one side with the vertical shield in front of a nearby ally",
+      "palette": [
+        "758A91",
+        "43585F",
+        "667047",
+        "414C38",
+        "80634B",
+        "5F423D",
+        "B7AEA0"
+      ],
+      "size": "LARGE",
+      "height": 184
+    }
+  }
+}

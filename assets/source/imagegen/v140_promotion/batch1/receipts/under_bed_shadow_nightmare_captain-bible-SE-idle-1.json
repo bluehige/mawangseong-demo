@@ -1,0 +1,18 @@
+{
+  "job": {
+    "asset": "under_bed_shadow_nightmare_captain",
+    "kind": "bible",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "destination": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch1\\under_bed_shadow_nightmare_captain\\bible\\attempt1.png",
+    "prompt": "Use case: stylized-concept. ONE transparent RGBA CHARACTER BIBLE. Reference is approved concept, preserve its drastic promoted shape and all large equipment, never revert to base. APPROVED BOLD TIER2 DESIGN: A cute purple SHADOW NIGHTMARE CAPTAIN beneath an oversized star-pattern blanket crown-hood, broad flowing blanket cloak forming FOUR rounded shadow wing-arms, soft gold-trim pajama armor, oversized star-pillow scepter, a few tiny friendly glowing violet eye motifs. Wide winged silhouette, mischievous confident SE peekaboo pose, adorable not spooky, no teeth horror. COLOR DIRECTION: Plum blanket cloak, lavender star glow, minimal brass piping. Fixed production simplification: four rounded wing-arms,stars3,one pillow scepter,eyes2; cute no horror. 0147 remake clean soft-painted modeled2D chibi, warm cute noble tone, restrained saturation, upper-left key light, cool ambient. NO white sticker outline or glowing perimeter around the entire unit. Natural material highlights are allowed, magic light only at existing local points. EXACTLY THREE separated full-body equal-scale views in equal thirds: FRONT, SE FRONT3/4 toward bottomRIGHT, NE BACK3/4 toward upperRIGHT. REAR view must show back of helmet/hood/cape/vehicle, not second front face. Each party/vehicle is ONE complete unit per third. Below views:7 color swatches ['514164', '8A648D', 'B7A0CF', '6D7891', 'D2C7BB', '82724F', '292E42'] and concise English feature list, SIZE SMALL. Transparent margins, no background panel/paper/ground/shadow/checkerboard. All major shapes and local glow visible. Keep each entire view within central70% of its third.",
+    "referenced_image_paths": [
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\concept3\\under_bed_shadow_nightmare_captain\\attempt1.png"
+    ],
+    "job_path": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch1\\jobs\\under_bed_shadow_nightmare_captain-bible-SE-idle-1.json"
+  },
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-42a73e4e-8682-4604-a8ed-dd4fbfc0b1d2.png",
+  "status": "RECORDED",
+  "source_sha256": "a69bf086c98651d5327e1a14bd8a4a5b982cad6a308013811beef121aec50f60"
+}

@@ -1,0 +1,27 @@
+{
+  "asset": "stone_sentinel_wall_colossus",
+  "kind": "portrait_base",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/portrait_base/attempt1.png",
+  "sha256": "6a3525b682c1f5eb8f205cba549e680663b421a79e9dc7e7a0004d3d2b2ace72",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-9d378ae0-a16a-4b03-9d6f-3ddb3e275df9.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.25411760516268195,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/assembled/portrait_base-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 26123,
+    "after_resize": 2514
+  },
+  "pass_all": true
+}

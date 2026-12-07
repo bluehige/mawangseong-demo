@@ -1,0 +1,2452 @@
+{
+  "workstream": "V131-0135-NORMAL-BASE",
+  "overall_status": "PARTIAL",
+  "balance_gate": "FAIL",
+  "next_0136": "HOLD_USER_DECISION",
+  "target_version": "1.3.1",
+  "branch": "codex/v131",
+  "initial_head": "50062f9e278796ceb22ac98e6f4115252d6e827b",
+  "reviewed_sha": "72a22d55fd4e7119dc5bf6f9fdd8b7b5e206559a",
+  "review_merge_base": "f048a2b2c870b30c878d56ffab7061e1bb0cd9e5",
+  "cached_main": "d0e9436ff030ac2b3df330d0f4b9e6cdd0532b67",
+  "cached_origin_main": "d0e9436ff030ac2b3df330d0f4b9e6cdd0532b67",
+  "remote_freshness_verified": false,
+  "tuning_rounds": 2,
+  "seeds": [
+    130401,
+    130402,
+    130403,
+    130404,
+    130405,
+    130406,
+    130407,
+    130408,
+    130409,
+    130410
+  ],
+  "normal_retries_per_day": 1,
+  "reports": {
+    "baseline": {
+      "label": "v131_baseline",
+      "seeds": [
+        130401,
+        130402,
+        130403,
+        130404,
+        130405,
+        130406,
+        130407,
+        130408,
+        130409,
+        130410
+      ],
+      "completed": [],
+      "curve_days": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        30
+      ],
+      "curve_pass": 0,
+      "all_29_pass": 0,
+      "daily": {
+        "1": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 100.0,
+          "daily_damage_pct": 0.0,
+          "passed": false
+        },
+        "2": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 100.0,
+          "daily_damage_pct": 0.0,
+          "passed": false
+        },
+        "3": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 68.0,
+          "daily_damage_pct": 32.0,
+          "passed": false
+        },
+        "4": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 40.26666666666666,
+          "daily_damage_pct": 27.73333333333334,
+          "passed": false
+        },
+        "5": {
+          "reached": 10,
+          "first_win_pct": 0.0,
+          "remaining_pct": 0.0,
+          "daily_damage_pct": 40.26666666666666,
+          "passed": false
+        },
+        "6": {
+          "reached": 0,
+          "first_win_pct": null,
+          "remaining_pct": null,
+          "daily_damage_pct": null,
+          "passed": false
+        },
+        "7": {
+          "reached": 0,
+          "first_win_pct": null,
+          "remaining_pct": null,
+          "daily_damage_pct": null,
+          "passed": false
+        },
+        "8": {
+          "reached": 0,
+          "first_win_pct": null,
+          "remaining_pct": null,
+          "daily_damage_pct": null,
+          "passed": false
+        },
+        "9": {
+          "reached": 0,
+          "first_win_pct": null,
+          "remaining_pct": null,
+          "daily_damage_pct": null,
+          "passed": false
+        },
+        "10": {
+          "reached": 0,
+          "first_win_pct": null,
+          "remaining_pct": null,
+          "daily_damage_pct": null,
+          "passed": false
+        },
+        "11": {
+          "reached": 0,
+          "first_win_pct": null,
+          "remaining_pct": null,
+          "daily_damage_pct": null,
+          "passed": false
+        },
+        "12": {
+          "reached": 0,
+          "first_win_pct": null,
+          "remaining_pct": null,
+          "daily_damage_pct": null,
+          "passed": false
+        },
+        "13": {
+          "reached": 0,
+          "first_win_pct": null,
+          "remaining_pct": null,
+          "daily_damage_pct": null,
+          "passed": false
+        },
+        "14": {
+          "reached": 0,
+          "first_win_pct": null,
+          "remaining_pct": null,
+          "daily_damage_pct": null,
+          "passed": false
+        },
+        "15": {
+          "reached": 0,
+          "first_win_pct": null,
+          "remaining_pct": null,
+          "daily_damage_pct": null,
+          "passed": false
+        },
+        "16": {
+          "reached": 0,
+          "first_win_pct": null,
+          "remaining_pct": null,
+          "daily_damage_pct": null,
+          "passed": false
+        },
+        "17": {
+          "reached": 0,
+          "first_win_pct": null,
+          "remaining_pct": null,
+          "daily_damage_pct": null,
+          "passed": false
+        },
+        "18": {
+          "reached": 0,
+          "first_win_pct": null,
+          "remaining_pct": null,
+          "daily_damage_pct": null,
+          "passed": false
+        },
+        "19": {
+          "reached": 0,
+          "first_win_pct": null,
+          "remaining_pct": null,
+          "daily_damage_pct": null,
+          "passed": false
+        },
+        "20": {
+          "reached": 0,
+          "first_win_pct": null,
+          "remaining_pct": null,
+          "daily_damage_pct": null,
+          "passed": false
+        },
+        "21": {
+          "reached": 0,
+          "first_win_pct": null,
+          "remaining_pct": null,
+          "daily_damage_pct": null,
+          "passed": false
+        },
+        "22": {
+          "reached": 0,
+          "first_win_pct": null,
+          "remaining_pct": null,
+          "daily_damage_pct": null,
+          "passed": false
+        },
+        "23": {
+          "reached": 0,
+          "first_win_pct": null,
+          "remaining_pct": null,
+          "daily_damage_pct": null,
+          "passed": false
+        },
+        "24": {
+          "reached": 0,
+          "first_win_pct": null,
+          "remaining_pct": null,
+          "daily_damage_pct": null,
+          "passed": false
+        },
+        "25": {
+          "reached": 0,
+          "first_win_pct": null,
+          "remaining_pct": null,
+          "daily_damage_pct": null,
+          "passed": false
+        },
+        "26": {
+          "reached": 0,
+          "first_win_pct": null,
+          "remaining_pct": null,
+          "daily_damage_pct": null,
+          "passed": false
+        },
+        "27": {
+          "reached": 0,
+          "first_win_pct": null,
+          "remaining_pct": null,
+          "daily_damage_pct": null,
+          "passed": false
+        },
+        "28": {
+          "reached": 0,
+          "first_win_pct": null,
+          "remaining_pct": null,
+          "daily_damage_pct": null,
+          "passed": false
+        },
+        "29": {
+          "reached": 0,
+          "preparation_only": true
+        },
+        "30": {
+          "reached": 0,
+          "first_win_pct": null,
+          "remaining_pct": null,
+          "daily_damage_pct": null,
+          "passed": false
+        }
+      },
+      "day30_layouts": {},
+      "recommended_pass": false,
+      "passed": false,
+      "hp_definition": "Absolute pre-settlement remaining HP; daily damage reported separately",
+      "checks": 1092
+    },
+    "round1": {
+      "label": "v131_round1",
+      "seeds": [
+        130401,
+        130402,
+        130403,
+        130404,
+        130405,
+        130406,
+        130407,
+        130408,
+        130409,
+        130410
+      ],
+      "completed": [
+        130403,
+        130406
+      ],
+      "no_retry_completed": [
+        130403
+      ],
+      "curve_days": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        30
+      ],
+      "curve_pass": 11,
+      "all_29_pass": 11,
+      "hp_curve_pass": 18,
+      "win_curve_pass": 13,
+      "post_tutorial_27_pass": 11,
+      "daily": {
+        "1": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 100.0,
+          "target_win_pct": [
+            100,
+            100
+          ],
+          "target_hp_pct": [
+            85,
+            95
+          ],
+          "win_passed": true,
+          "hp_passed": false,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 100.0,
+          "passed": false
+        },
+        "2": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 100.0,
+          "target_win_pct": [
+            100,
+            100
+          ],
+          "target_hp_pct": [
+            85,
+            95
+          ],
+          "win_passed": true,
+          "hp_passed": false,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 100.0,
+          "passed": false
+        },
+        "3": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 84.79999999999998,
+          "target_win_pct": [
+            100,
+            100
+          ],
+          "target_hp_pct": [
+            85,
+            95
+          ],
+          "win_passed": true,
+          "hp_passed": false,
+          "daily_damage_pct": 15.2,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 84.79999999999998,
+          "passed": false
+        },
+        "4": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 84.79999999999998,
+          "target_win_pct": [
+            100,
+            100
+          ],
+          "target_hp_pct": [
+            85,
+            95
+          ],
+          "win_passed": true,
+          "hp_passed": false,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 84.79999999999998,
+          "passed": false
+        },
+        "5": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 80.0,
+          "target_win_pct": [
+            90,
+            100
+          ],
+          "target_hp_pct": [
+            60,
+            85
+          ],
+          "win_passed": true,
+          "hp_passed": true,
+          "daily_damage_pct": 4.799999999999999,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 80.0,
+          "passed": true
+        },
+        "6": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 80.0,
+          "target_win_pct": [
+            90,
+            100
+          ],
+          "target_hp_pct": [
+            60,
+            85
+          ],
+          "win_passed": true,
+          "hp_passed": true,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 80.0,
+          "passed": true
+        },
+        "7": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 80.0,
+          "target_win_pct": [
+            90,
+            100
+          ],
+          "target_hp_pct": [
+            60,
+            85
+          ],
+          "win_passed": true,
+          "hp_passed": true,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 80.0,
+          "passed": true
+        },
+        "8": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 80.0,
+          "target_win_pct": [
+            90,
+            100
+          ],
+          "target_hp_pct": [
+            60,
+            85
+          ],
+          "win_passed": true,
+          "hp_passed": true,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 80.0,
+          "passed": true
+        },
+        "9": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 80.0,
+          "target_win_pct": [
+            90,
+            100
+          ],
+          "target_hp_pct": [
+            60,
+            85
+          ],
+          "win_passed": true,
+          "hp_passed": true,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 80.0,
+          "passed": true
+        },
+        "10": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 80.0,
+          "target_win_pct": [
+            90,
+            100
+          ],
+          "target_hp_pct": [
+            60,
+            85
+          ],
+          "win_passed": true,
+          "hp_passed": true,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 80.0,
+          "passed": true
+        },
+        "11": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 80.0,
+          "target_win_pct": [
+            90,
+            100
+          ],
+          "target_hp_pct": [
+            60,
+            85
+          ],
+          "win_passed": true,
+          "hp_passed": true,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 80.0,
+          "passed": true
+        },
+        "12": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 80.0,
+          "target_win_pct": [
+            90,
+            100
+          ],
+          "target_hp_pct": [
+            60,
+            85
+          ],
+          "win_passed": true,
+          "hp_passed": true,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 80.0,
+          "passed": true
+        },
+        "13": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 80.0,
+          "target_win_pct": [
+            90,
+            100
+          ],
+          "target_hp_pct": [
+            60,
+            85
+          ],
+          "win_passed": true,
+          "hp_passed": true,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 80.0,
+          "passed": true
+        },
+        "14": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 80.0,
+          "target_win_pct": [
+            90,
+            100
+          ],
+          "target_hp_pct": [
+            60,
+            85
+          ],
+          "win_passed": true,
+          "hp_passed": true,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 80.0,
+          "passed": true
+        },
+        "15": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 78.4,
+          "target_win_pct": [
+            80,
+            95
+          ],
+          "target_hp_pct": [
+            45,
+            75
+          ],
+          "win_passed": false,
+          "hp_passed": false,
+          "daily_damage_pct": 1.6,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 78.4,
+          "passed": false
+        },
+        "16": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 81.4857142857143,
+          "target_win_pct": [
+            80,
+            95
+          ],
+          "target_hp_pct": [
+            45,
+            75
+          ],
+          "win_passed": false,
+          "hp_passed": false,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 81.4857142857143,
+          "passed": false
+        },
+        "17": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 81.4857142857143,
+          "target_win_pct": [
+            80,
+            95
+          ],
+          "target_hp_pct": [
+            45,
+            75
+          ],
+          "win_passed": false,
+          "hp_passed": false,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 81.4857142857143,
+          "passed": false
+        },
+        "18": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 81.4857142857143,
+          "target_win_pct": [
+            80,
+            95
+          ],
+          "target_hp_pct": [
+            45,
+            75
+          ],
+          "win_passed": false,
+          "hp_passed": false,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 81.4857142857143,
+          "passed": false
+        },
+        "19": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 80.88571428571429,
+          "target_win_pct": [
+            80,
+            95
+          ],
+          "target_hp_pct": [
+            45,
+            75
+          ],
+          "win_passed": false,
+          "hp_passed": false,
+          "daily_damage_pct": 0.6,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 80.88571428571429,
+          "passed": false
+        },
+        "20": {
+          "reached": 10,
+          "first_win_pct": 80.0,
+          "remaining_pct": 64.65714285714286,
+          "target_win_pct": [
+            80,
+            95
+          ],
+          "target_hp_pct": [
+            45,
+            75
+          ],
+          "win_passed": true,
+          "hp_passed": true,
+          "daily_damage_pct": 16.228571428571428,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 80,
+          "no_retry_cohort_hp": 64.65714285714286,
+          "passed": true
+        },
+        "21": {
+          "reached": 9,
+          "first_win_pct": 77.77777777777777,
+          "remaining_pct": 45.08465608465608,
+          "target_win_pct": [
+            80,
+            95
+          ],
+          "target_hp_pct": [
+            45,
+            75
+          ],
+          "win_passed": false,
+          "hp_passed": true,
+          "daily_damage_pct": 40.70899470899471,
+          "no_retry_reached": 8,
+          "no_retry_cohort_win_pct": 60,
+          "no_retry_cohort_hp": 30.576190476190476,
+          "passed": false
+        },
+        "22": {
+          "reached": 9,
+          "first_win_pct": 100.0,
+          "remaining_pct": 67.3068783068783,
+          "target_win_pct": [
+            80,
+            95
+          ],
+          "target_hp_pct": [
+            45,
+            75
+          ],
+          "win_passed": false,
+          "hp_passed": true,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 6,
+          "no_retry_cohort_win_pct": 60,
+          "no_retry_cohort_hp": 30.576190476190476,
+          "passed": false
+        },
+        "23": {
+          "reached": 9,
+          "first_win_pct": 100.0,
+          "remaining_pct": 67.3068783068783,
+          "target_win_pct": [
+            80,
+            95
+          ],
+          "target_hp_pct": [
+            45,
+            75
+          ],
+          "win_passed": false,
+          "hp_passed": true,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 6,
+          "no_retry_cohort_win_pct": 60,
+          "no_retry_cohort_hp": 30.576190476190476,
+          "passed": false
+        },
+        "24": {
+          "reached": 9,
+          "first_win_pct": 100.0,
+          "remaining_pct": 67.3068783068783,
+          "target_win_pct": [
+            80,
+            95
+          ],
+          "target_hp_pct": [
+            50,
+            75
+          ],
+          "win_passed": false,
+          "hp_passed": true,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 6,
+          "no_retry_cohort_win_pct": 60,
+          "no_retry_cohort_hp": 30.576190476190476,
+          "passed": false
+        },
+        "25": {
+          "reached": 9,
+          "first_win_pct": 100.0,
+          "remaining_pct": 67.3068783068783,
+          "target_win_pct": [
+            80,
+            95
+          ],
+          "target_hp_pct": [
+            50,
+            75
+          ],
+          "win_passed": false,
+          "hp_passed": true,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 6,
+          "no_retry_cohort_win_pct": 60,
+          "no_retry_cohort_hp": 30.576190476190476,
+          "passed": false
+        },
+        "26": {
+          "reached": 9,
+          "first_win_pct": 100.0,
+          "remaining_pct": 67.3068783068783,
+          "target_win_pct": [
+            80,
+            95
+          ],
+          "target_hp_pct": [
+            45,
+            65
+          ],
+          "win_passed": false,
+          "hp_passed": false,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 6,
+          "no_retry_cohort_win_pct": 60,
+          "no_retry_cohort_hp": 30.576190476190476,
+          "passed": false
+        },
+        "27": {
+          "reached": 9,
+          "first_win_pct": 55.55555555555556,
+          "remaining_pct": 40.714285714285715,
+          "target_win_pct": [
+            70,
+            90
+          ],
+          "target_hp_pct": [
+            40,
+            65
+          ],
+          "win_passed": false,
+          "hp_passed": true,
+          "daily_damage_pct": 26.59259259259259,
+          "no_retry_reached": 6,
+          "no_retry_cohort_win_pct": 30,
+          "no_retry_cohort_hp": 16.642857142857146,
+          "passed": false
+        },
+        "28": {
+          "reached": 8,
+          "first_win_pct": 62.5,
+          "remaining_pct": 48.474999999999994,
+          "target_win_pct": [
+            70,
+            90
+          ],
+          "target_hp_pct": [
+            40,
+            65
+          ],
+          "win_passed": false,
+          "hp_passed": true,
+          "daily_damage_pct": 37.5,
+          "no_retry_reached": 3,
+          "no_retry_cohort_win_pct": 30,
+          "no_retry_cohort_hp": 18.779999999999998,
+          "passed": false
+        },
+        "29": {
+          "reached": 7,
+          "preparation_only": true
+        },
+        "30": {
+          "reached": 7,
+          "first_win_pct": 14.285714285714286,
+          "remaining_pct": 2.3314285714285714,
+          "target_win_pct": [
+            60,
+            80
+          ],
+          "target_hp_pct": [
+            35,
+            55
+          ],
+          "win_passed": false,
+          "hp_passed": false,
+          "daily_damage_pct": 81.64,
+          "no_retry_reached": 3,
+          "no_retry_cohort_win_pct": 10,
+          "no_retry_cohort_hp": 1.6320000000000001,
+          "passed": false
+        }
+      },
+      "day30_layouts": {},
+      "recommended_pass": false,
+      "passed": false,
+      "hp_definition": "Absolute pre-settlement remaining HP; daily damage reported separately",
+      "retry_definition": "Primary daily curve includes prior legal retries; no-retry cohort uses an absorbing zero after first defeat, without inventing battle rows",
+      "checks": 9137
+    },
+    "round2": {
+      "label": "v131_round2",
+      "seeds": [
+        130401,
+        130402,
+        130403,
+        130404,
+        130405,
+        130406,
+        130407,
+        130408,
+        130409,
+        130410
+      ],
+      "completed": [
+        130401,
+        130402,
+        130404,
+        130405,
+        130406,
+        130407,
+        130408,
+        130409,
+        130410
+      ],
+      "no_retry_completed": [
+        130404,
+        130408,
+        130409,
+        130410
+      ],
+      "curve_days": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        30
+      ],
+      "curve_pass": 11,
+      "all_29_pass": 11,
+      "hp_curve_pass": 12,
+      "win_curve_pass": 14,
+      "post_tutorial_27_pass": 11,
+      "daily": {
+        "1": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 100.0,
+          "target_win_pct": [
+            100,
+            100
+          ],
+          "target_hp_pct": [
+            85,
+            95
+          ],
+          "win_passed": true,
+          "hp_passed": false,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 100.0,
+          "passed": false
+        },
+        "2": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 100.0,
+          "target_win_pct": [
+            100,
+            100
+          ],
+          "target_hp_pct": [
+            85,
+            95
+          ],
+          "win_passed": true,
+          "hp_passed": false,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 100.0,
+          "passed": false
+        },
+        "3": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 84.79999999999998,
+          "target_win_pct": [
+            100,
+            100
+          ],
+          "target_hp_pct": [
+            85,
+            95
+          ],
+          "win_passed": true,
+          "hp_passed": false,
+          "daily_damage_pct": 15.2,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 84.79999999999998,
+          "passed": false
+        },
+        "4": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 84.79999999999998,
+          "target_win_pct": [
+            100,
+            100
+          ],
+          "target_hp_pct": [
+            85,
+            95
+          ],
+          "win_passed": true,
+          "hp_passed": false,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 84.79999999999998,
+          "passed": false
+        },
+        "5": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 80.0,
+          "target_win_pct": [
+            90,
+            100
+          ],
+          "target_hp_pct": [
+            60,
+            85
+          ],
+          "win_passed": true,
+          "hp_passed": true,
+          "daily_damage_pct": 4.799999999999999,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 80.0,
+          "passed": true
+        },
+        "6": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 80.0,
+          "target_win_pct": [
+            90,
+            100
+          ],
+          "target_hp_pct": [
+            60,
+            85
+          ],
+          "win_passed": true,
+          "hp_passed": true,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 80.0,
+          "passed": true
+        },
+        "7": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 80.0,
+          "target_win_pct": [
+            90,
+            100
+          ],
+          "target_hp_pct": [
+            60,
+            85
+          ],
+          "win_passed": true,
+          "hp_passed": true,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 80.0,
+          "passed": true
+        },
+        "8": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 80.0,
+          "target_win_pct": [
+            90,
+            100
+          ],
+          "target_hp_pct": [
+            60,
+            85
+          ],
+          "win_passed": true,
+          "hp_passed": true,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 80.0,
+          "passed": true
+        },
+        "9": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 80.0,
+          "target_win_pct": [
+            90,
+            100
+          ],
+          "target_hp_pct": [
+            60,
+            85
+          ],
+          "win_passed": true,
+          "hp_passed": true,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 80.0,
+          "passed": true
+        },
+        "10": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 80.0,
+          "target_win_pct": [
+            90,
+            100
+          ],
+          "target_hp_pct": [
+            60,
+            85
+          ],
+          "win_passed": true,
+          "hp_passed": true,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 80.0,
+          "passed": true
+        },
+        "11": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 80.0,
+          "target_win_pct": [
+            90,
+            100
+          ],
+          "target_hp_pct": [
+            60,
+            85
+          ],
+          "win_passed": true,
+          "hp_passed": true,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 80.0,
+          "passed": true
+        },
+        "12": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 80.0,
+          "target_win_pct": [
+            90,
+            100
+          ],
+          "target_hp_pct": [
+            60,
+            85
+          ],
+          "win_passed": true,
+          "hp_passed": true,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 80.0,
+          "passed": true
+        },
+        "13": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 80.0,
+          "target_win_pct": [
+            90,
+            100
+          ],
+          "target_hp_pct": [
+            60,
+            85
+          ],
+          "win_passed": true,
+          "hp_passed": true,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 80.0,
+          "passed": true
+        },
+        "14": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 80.0,
+          "target_win_pct": [
+            90,
+            100
+          ],
+          "target_hp_pct": [
+            60,
+            85
+          ],
+          "win_passed": true,
+          "hp_passed": true,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 80.0,
+          "passed": true
+        },
+        "15": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 77.84666666666666,
+          "target_win_pct": [
+            80,
+            95
+          ],
+          "target_hp_pct": [
+            45,
+            75
+          ],
+          "win_passed": false,
+          "hp_passed": false,
+          "daily_damage_pct": 2.1533333333333333,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 77.84666666666666,
+          "passed": false
+        },
+        "16": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 80.89714285714287,
+          "target_win_pct": [
+            80,
+            95
+          ],
+          "target_hp_pct": [
+            45,
+            75
+          ],
+          "win_passed": false,
+          "hp_passed": false,
+          "daily_damage_pct": 0.11428571428571428,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 80.89714285714287,
+          "passed": false
+        },
+        "17": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 80.66285714285715,
+          "target_win_pct": [
+            80,
+            95
+          ],
+          "target_hp_pct": [
+            45,
+            75
+          ],
+          "win_passed": false,
+          "hp_passed": false,
+          "daily_damage_pct": 0.2342857142857143,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 80.66285714285715,
+          "passed": false
+        },
+        "18": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 80.66285714285715,
+          "target_win_pct": [
+            80,
+            95
+          ],
+          "target_hp_pct": [
+            45,
+            75
+          ],
+          "win_passed": false,
+          "hp_passed": false,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 80.66285714285715,
+          "passed": false
+        },
+        "19": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 79.6,
+          "target_win_pct": [
+            80,
+            95
+          ],
+          "target_hp_pct": [
+            45,
+            75
+          ],
+          "win_passed": false,
+          "hp_passed": false,
+          "daily_damage_pct": 1.0628571428571427,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 79.6,
+          "passed": false
+        },
+        "20": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 79.6,
+          "target_win_pct": [
+            80,
+            95
+          ],
+          "target_hp_pct": [
+            45,
+            75
+          ],
+          "win_passed": false,
+          "hp_passed": false,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 79.6,
+          "passed": false
+        },
+        "21": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 83.00000000000001,
+          "target_win_pct": [
+            80,
+            95
+          ],
+          "target_hp_pct": [
+            45,
+            75
+          ],
+          "win_passed": false,
+          "hp_passed": false,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 100,
+          "no_retry_cohort_hp": 83.00000000000001,
+          "passed": false
+        },
+        "22": {
+          "reached": 10,
+          "first_win_pct": 90.0,
+          "remaining_pct": 74.80952380952382,
+          "target_win_pct": [
+            80,
+            95
+          ],
+          "target_hp_pct": [
+            45,
+            75
+          ],
+          "win_passed": true,
+          "hp_passed": true,
+          "daily_damage_pct": 8.19047619047619,
+          "no_retry_reached": 10,
+          "no_retry_cohort_win_pct": 90,
+          "no_retry_cohort_hp": 74.80952380952382,
+          "passed": true
+        },
+        "23": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 84.80952380952382,
+          "target_win_pct": [
+            80,
+            95
+          ],
+          "target_hp_pct": [
+            45,
+            75
+          ],
+          "win_passed": false,
+          "hp_passed": false,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 9,
+          "no_retry_cohort_win_pct": 90,
+          "no_retry_cohort_hp": 74.80952380952382,
+          "passed": false
+        },
+        "24": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 84.80952380952382,
+          "target_win_pct": [
+            80,
+            95
+          ],
+          "target_hp_pct": [
+            50,
+            75
+          ],
+          "win_passed": false,
+          "hp_passed": false,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 9,
+          "no_retry_cohort_win_pct": 90,
+          "no_retry_cohort_hp": 74.80952380952382,
+          "passed": false
+        },
+        "25": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 84.80952380952382,
+          "target_win_pct": [
+            80,
+            95
+          ],
+          "target_hp_pct": [
+            50,
+            75
+          ],
+          "win_passed": false,
+          "hp_passed": false,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 9,
+          "no_retry_cohort_win_pct": 90,
+          "no_retry_cohort_hp": 74.80952380952382,
+          "passed": false
+        },
+        "26": {
+          "reached": 10,
+          "first_win_pct": 100.0,
+          "remaining_pct": 84.80952380952382,
+          "target_win_pct": [
+            80,
+            95
+          ],
+          "target_hp_pct": [
+            45,
+            65
+          ],
+          "win_passed": false,
+          "hp_passed": false,
+          "daily_damage_pct": 0.0,
+          "no_retry_reached": 9,
+          "no_retry_cohort_win_pct": 90,
+          "no_retry_cohort_hp": 74.80952380952382,
+          "passed": false
+        },
+        "27": {
+          "reached": 10,
+          "first_win_pct": 90.0,
+          "remaining_pct": 76.65714285714286,
+          "target_win_pct": [
+            70,
+            90
+          ],
+          "target_hp_pct": [
+            40,
+            65
+          ],
+          "win_passed": true,
+          "hp_passed": false,
+          "daily_damage_pct": 8.152380952380952,
+          "no_retry_reached": 9,
+          "no_retry_cohort_win_pct": 80,
+          "no_retry_cohort_hp": 66.65714285714286,
+          "passed": false
+        },
+        "28": {
+          "reached": 9,
+          "first_win_pct": 66.66666666666667,
+          "remaining_pct": 59.13777777777778,
+          "target_win_pct": [
+            70,
+            90
+          ],
+          "target_hp_pct": [
+            40,
+            65
+          ],
+          "win_passed": false,
+          "hp_passed": true,
+          "daily_damage_pct": 28.40888888888889,
+          "no_retry_reached": 8,
+          "no_retry_cohort_win_pct": 50,
+          "no_retry_cohort_hp": 43.224000000000004,
+          "passed": false
+        },
+        "29": {
+          "reached": 9,
+          "preparation_only": true
+        },
+        "30": {
+          "reached": 9,
+          "first_win_pct": 88.88888888888889,
+          "remaining_pct": 82.69333333333333,
+          "target_win_pct": [
+            60,
+            80
+          ],
+          "target_hp_pct": [
+            35,
+            55
+          ],
+          "win_passed": false,
+          "hp_passed": false,
+          "daily_damage_pct": 9.777777777777779,
+          "no_retry_reached": 5,
+          "no_retry_cohort_win_pct": 40,
+          "no_retry_cohort_hp": 34.424,
+          "passed": false
+        }
+      },
+      "day30_layouts": {
+        "recommended": {
+          "wins": 8,
+          "reached": 9,
+          "hp": 82.69333333333333
+        },
+        "anchor_cluster": {
+          "wins": 8,
+          "reached": 9,
+          "hp": 82.69333333333333
+        },
+        "final_line": {
+          "wins": 0,
+          "reached": 9,
+          "hp": 0.0
+        },
+        "first_line": {
+          "wins": 0,
+          "reached": 9,
+          "hp": 0.0
+        }
+      },
+      "recommended_pass": true,
+      "passed": false,
+      "hp_definition": "Absolute pre-settlement remaining HP; daily damage reported separately",
+      "retry_definition": "Primary daily curve includes prior legal retries; no-retry cohort uses an absorbing zero after first defeat, without inventing battle rows",
+      "checks": 9071
+    }
+  },
+  "round2_layouts": {
+    "recommended": {
+      "wins": 8,
+      "reached": 9,
+      "hp": 82.69333333333333
+    },
+    "anchor_cluster": {
+      "wins": 8,
+      "reached": 9,
+      "hp": 82.69333333333333
+    },
+    "final_line": {
+      "wins": 0,
+      "reached": 9,
+      "hp": 0.0
+    },
+    "first_line": {
+      "wins": 0,
+      "reached": 9,
+      "hp": 0.0
+    }
+  },
+  "final_replays": [
+    {
+      "seed": 130401,
+      "same": {
+        "win": true,
+        "combat_end_hp": true,
+        "combat_max_hp": true,
+        "duration": true,
+        "skills": true,
+        "trap_hits": true,
+        "units_after": true
+      }
+    },
+    {
+      "seed": 130402,
+      "same": {
+        "win": true,
+        "combat_end_hp": true,
+        "combat_max_hp": true,
+        "duration": true,
+        "skills": true,
+        "trap_hits": true,
+        "units_after": true
+      }
+    },
+    {
+      "seed": 130404,
+      "same": {
+        "win": true,
+        "combat_end_hp": true,
+        "combat_max_hp": true,
+        "duration": true,
+        "skills": true,
+        "trap_hits": true,
+        "units_after": true
+      }
+    },
+    {
+      "seed": 130405,
+      "same": {
+        "win": true,
+        "combat_end_hp": true,
+        "combat_max_hp": true,
+        "duration": true,
+        "skills": true,
+        "trap_hits": true,
+        "units_after": true
+      }
+    },
+    {
+      "seed": 130406,
+      "same": {
+        "win": true,
+        "combat_end_hp": true,
+        "combat_max_hp": true,
+        "duration": true,
+        "skills": true,
+        "trap_hits": true,
+        "units_after": true
+      }
+    },
+    {
+      "seed": 130407,
+      "same": {
+        "win": true,
+        "combat_end_hp": true,
+        "combat_max_hp": true,
+        "duration": true,
+        "skills": true,
+        "trap_hits": true,
+        "units_after": true
+      }
+    },
+    {
+      "seed": 130408,
+      "same": {
+        "win": true,
+        "combat_end_hp": true,
+        "combat_max_hp": true,
+        "duration": true,
+        "skills": true,
+        "trap_hits": true,
+        "units_after": true
+      }
+    },
+    {
+      "seed": 130409,
+      "same": {
+        "win": true,
+        "combat_end_hp": true,
+        "combat_max_hp": true,
+        "duration": true,
+        "skills": true,
+        "trap_hits": true,
+        "units_after": true
+      }
+    },
+    {
+      "seed": 130410,
+      "same": {
+        "win": true,
+        "combat_end_hp": true,
+        "combat_max_hp": true,
+        "duration": true,
+        "skills": true,
+        "trap_hits": true,
+        "units_after": true
+      }
+    }
+  ],
+  "native": {
+    "native": {
+      "combat_end_hp": 2500,
+      "combat_max_hp": 2500,
+      "day": 30,
+      "duration": 148.45,
+      "gold_stolen": 0,
+      "reason": "DAY 30 방어 성공.",
+      "seed": 130401,
+      "skills": 66,
+      "spawned": 11,
+      "trap_hits": 11,
+      "win": true
+    },
+    "reference": {
+      "win": true,
+      "combat_end_hp": 2500,
+      "combat_max_hp": 2500,
+      "duration": 148.45,
+      "spawned": 11,
+      "skills": 67,
+      "trap_hits": 11,
+      "gold_stolen": 0
+    },
+    "same": {
+      "win": true,
+      "combat_end_hp": true,
+      "combat_max_hp": true,
+      "duration": true,
+      "spawned": true,
+      "skills": false,
+      "trap_hits": true,
+      "gold_stolen": true
+    },
+    "actual_ui": [
+      "title",
+      "F7 DAY30 test-copy restore",
+      "click recommended deployment",
+      "F9 live combat",
+      "F8 899x506 capture",
+      "victory dialogue"
+    ],
+    "direct_image_views": 8,
+    "max_direct_image": [
+      902,
+      537
+    ],
+    "outcome_match": true,
+    "full_counter_match": false,
+    "limitation": "Live physics skill count differs; outcomes, HP, duration, spawns, traps and stolen gold match. No bit-identical live replay claim."
+  },
+  "engagement": {
+    "checks": 1749,
+    "failures": [],
+    "battles": 18,
+    "totals": {
+      "contacts": 576,
+      "engaged": 375,
+      "legacy_ignored_passes": 39,
+      "ignored_passes": 0,
+      "body_tunnels": 0,
+      "ranged_only_passes": 36,
+      "objective_role_passes": 1,
+      "exchanged_fire_passes": 2,
+      "engaging_other_passes": 0
+    },
+    "frog_classes": {
+      "not_passed": 69,
+      "ranged_only_pass": 9,
+      "exchanged_fire": 2
+    },
+    "frog_passes": [
+      {
+        "seed": 130401,
+        "day": 20,
+        "attacks": 0,
+        "classification": "ranged_only_pass",
+        "defender": "river_frog",
+        "defender_attacks": 0,
+        "enemy": "investigator",
+        "engaged": false,
+        "engaged_other": false,
+        "entry": 47.9999999999994,
+        "entry_projection": -72.1424865722656,
+        "last": 49.1999999999993,
+        "min_distance": 80.092155456543,
+        "objective": false,
+        "passed": true,
+        "response_radius": 80.0,
+        "swept_min_distance": 80.0864181518555
+      },
+      {
+        "seed": 130401,
+        "day": 20,
+        "attacks": 0,
+        "classification": "ranged_only_pass",
+        "defender": "river_frog",
+        "defender_attacks": 0,
+        "enemy": "roman",
+        "engaged": false,
+        "engaged_other": false,
+        "entry": 56.049999999999,
+        "entry_projection": -75.1262969970703,
+        "last": 57.5499999999989,
+        "min_distance": 80.0868988037109,
+        "objective": false,
+        "passed": true,
+        "response_radius": 80.0,
+        "swept_min_distance": 80.0864944458008
+      },
+      {
+        "seed": 130402,
+        "day": 20,
+        "attacks": 0,
+        "classification": "ranged_only_pass",
+        "defender": "river_frog",
+        "defender_attacks": 1,
+        "enemy": "explorer",
+        "engaged": false,
+        "engaged_other": false,
+        "entry": 1.65,
+        "entry_projection": -10.1181602478027,
+        "last": 2.5,
+        "min_distance": 104.106567382813,
+        "objective": false,
+        "passed": true,
+        "response_radius": 80.0,
+        "swept_min_distance": 95.3047409057617
+      },
+      {
+        "seed": 130402,
+        "day": 20,
+        "attacks": 57,
+        "classification": "exchanged_fire",
+        "defender": "river_frog",
+        "defender_attacks": 25,
+        "enemy": "engineer",
+        "engaged": true,
+        "engaged_other": false,
+        "entry": 15.8000000000001,
+        "entry_projection": -65.0653991699219,
+        "last": 107.799999999996,
+        "min_distance": 38.1515197753906,
+        "objective": true,
+        "passed": true,
+        "response_radius": 80.0,
+        "swept_min_distance": 38.1515197753906
+      },
+      {
+        "seed": 130402,
+        "day": 27,
+        "attacks": 0,
+        "classification": "ranged_only_pass",
+        "defender": "river_frog",
+        "defender_attacks": 1,
+        "enemy": "explorer",
+        "engaged": false,
+        "engaged_other": false,
+        "entry": 0.55,
+        "entry_projection": -45.9507904052734,
+        "last": 1.95,
+        "min_distance": 96.0869903564453,
+        "objective": false,
+        "passed": true,
+        "response_radius": 80.0,
+        "swept_min_distance": 96.0867156982422
+      },
+      {
+        "seed": 130402,
+        "day": 27,
+        "attacks": 0,
+        "classification": "ranged_only_pass",
+        "defender": "river_frog",
+        "defender_attacks": 0,
+        "enemy": "explorer",
+        "engaged": false,
+        "engaged_other": false,
+        "entry": 1.3,
+        "entry_projection": -56.323787689209,
+        "last": 2.15,
+        "min_distance": 96.1180648803711,
+        "objective": false,
+        "passed": true,
+        "response_radius": 80.0,
+        "swept_min_distance": 96.0867004394531
+      },
+      {
+        "seed": 130402,
+        "day": 27,
+        "attacks": 0,
+        "classification": "ranged_only_pass",
+        "defender": "river_frog",
+        "defender_attacks": 0,
+        "enemy": "explorer",
+        "engaged": false,
+        "engaged_other": false,
+        "entry": 3.99999999999999,
+        "entry_projection": -56.3237762451172,
+        "last": 4.84999999999999,
+        "min_distance": 96.1180725097656,
+        "objective": false,
+        "passed": true,
+        "response_radius": 80.0,
+        "swept_min_distance": 96.0866928100586
+      },
+      {
+        "seed": 130402,
+        "day": 27,
+        "attacks": 0,
+        "classification": "ranged_only_pass",
+        "defender": "river_frog",
+        "defender_attacks": 0,
+        "enemy": "explorer",
+        "engaged": false,
+        "engaged_other": false,
+        "entry": 5.49999999999999,
+        "entry_projection": -56.323787689209,
+        "last": 6.34999999999999,
+        "min_distance": 96.1180648803711,
+        "objective": false,
+        "passed": true,
+        "response_radius": 80.0,
+        "swept_min_distance": 96.0867004394531
+      },
+      {
+        "seed": 130402,
+        "day": 27,
+        "attacks": 0,
+        "classification": "ranged_only_pass",
+        "defender": "river_frog",
+        "defender_attacks": 0,
+        "enemy": "shieldbearer",
+        "engaged": false,
+        "engaged_other": false,
+        "entry": 11.65,
+        "entry_projection": -56.4150695800781,
+        "last": 13.2000000000001,
+        "min_distance": 96.0921859741211,
+        "objective": false,
+        "passed": true,
+        "response_radius": 80.0,
+        "swept_min_distance": 96.0866546630859
+      },
+      {
+        "seed": 130404,
+        "day": 27,
+        "attacks": 0,
+        "classification": "ranged_only_pass",
+        "defender": "river_frog",
+        "defender_attacks": 1,
+        "enemy": "explorer",
+        "engaged": false,
+        "engaged_other": false,
+        "entry": 1.65,
+        "entry_projection": -15.0761528015137,
+        "last": 2.5,
+        "min_distance": 104.10652923584,
+        "objective": false,
+        "passed": true,
+        "response_radius": 80.0,
+        "swept_min_distance": 95.3046798706055
+      },
+      {
+        "seed": 130404,
+        "day": 27,
+        "attacks": 14,
+        "classification": "exchanged_fire",
+        "defender": "river_frog",
+        "defender_attacks": 11,
+        "enemy": "engineer",
+        "engaged": true,
+        "engaged_other": false,
+        "entry": 16.0500000000001,
+        "entry_projection": -27.2803039550781,
+        "last": 42.0499999999997,
+        "min_distance": 37.816032409668,
+        "objective": true,
+        "passed": true,
+        "response_radius": 80.0,
+        "swept_min_distance": 37.816032409668
+      }
+    ]
+  },
+  "static_audit": {
+    "wave_leaf_changes": [
+      {
+        "path": [
+          "data/waves.json",
+          "day_15",
+          0,
+          "count"
+        ],
+        "before": 4,
+        "after": 5
+      },
+      {
+        "path": [
+          "data/waves.json",
+          "day_16",
+          0,
+          "count"
+        ],
+        "before": 4,
+        "after": 5
+      },
+      {
+        "path": [
+          "data/waves.json",
+          "day_17",
+          0,
+          "count"
+        ],
+        "before": 4,
+        "after": 5
+      },
+      {
+        "path": [
+          "data/waves.json",
+          "day_18",
+          0,
+          "count"
+        ],
+        "before": 4,
+        "after": 5
+      },
+      {
+        "path": [
+          "data/waves.json",
+          "day_19",
+          0,
+          "count"
+        ],
+        "before": 4,
+        "after": 5
+      },
+      {
+        "path": [
+          "data/waves.json",
+          "day_20",
+          1,
+          "spawn_interval"
+        ],
+        "before": 4.4,
+        "after": 8.8
+      },
+      {
+        "path": [
+          "data/waves.json",
+          "day_21",
+          1,
+          "count"
+        ],
+        "before": 2,
+        "after": 1
+      },
+      {
+        "path": [
+          "data/waves.json",
+          "day_22",
+          0,
+          "count"
+        ],
+        "before": 4,
+        "after": 5
+      },
+      {
+        "path": [
+          "data/waves.json",
+          "day_23",
+          0,
+          "count"
+        ],
+        "before": 4,
+        "after": 5
+      },
+      {
+        "path": [
+          "data/waves.json",
+          "day_24",
+          0,
+          "count"
+        ],
+        "before": 4,
+        "after": 5
+      },
+      {
+        "path": [
+          "data/waves.json",
+          "day_25",
+          0,
+          "count"
+        ],
+        "before": 4,
+        "after": 5
+      },
+      {
+        "path": [
+          "data/waves.json",
+          "day_26",
+          0,
+          "count"
+        ],
+        "before": 4,
+        "after": 5
+      },
+      {
+        "path": [
+          "data/waves.json",
+          "day_27",
+          1,
+          "count"
+        ],
+        "before": 2,
+        "after": 1
+      },
+      {
+        "path": [
+          "data/waves.json",
+          "day_28",
+          1,
+          "count"
+        ],
+        "before": 2,
+        "after": 1
+      },
+      {
+        "path": [
+          "data/waves.json",
+          "day_30",
+          1,
+          "grade_routes",
+          "C",
+          "waypoint_room_id"
+        ],
+        "before": "watchtower_2",
+        "after": ""
+      },
+      {
+        "path": [
+          "data/waves.json",
+          "day_30",
+          1,
+          "grade_routes",
+          "C",
+          "waypoint_room_ids"
+        ],
+        "before": [
+          "watchtower",
+          "recovery_nest"
+        ],
+        "after": []
+      },
+      {
+        "path": [
+          "data/v122/dual_front_day01_05_waves.json",
+          "day_1",
+          0,
+          "count"
+        ],
+        "before": 3,
+        "after": 4
+      },
+      {
+        "path": [
+          "data/v122/dual_front_day01_05_waves.json",
+          "day_3",
+          0,
+          "waypoint_room_id"
+        ],
+        "before": null,
+        "after": "barracks"
+      },
+      {
+        "path": [
+          "data/v122/dual_front_day01_05_waves.json",
+          "day_3",
+          1,
+          "waypoint_room_id"
+        ],
+        "before": null,
+        "after": "barracks"
+      },
+      {
+        "path": [
+          "data/v122/dual_front_day01_05_waves.json",
+          "day_4",
+          0,
+          "count"
+        ],
+        "before": 3,
+        "after": 2
+      },
+      {
+        "path": [
+          "data/v122/dual_front_day01_05_waves.json",
+          "day_4",
+          0,
+          "waypoint_room_id"
+        ],
+        "before": null,
+        "after": "barracks"
+      },
+      {
+        "path": [
+          "data/v122/dual_front_day01_05_waves.json",
+          "day_4",
+          1,
+          "count"
+        ],
+        "before": 2,
+        "after": 1
+      },
+      {
+        "path": [
+          "data/v122/dual_front_day01_05_waves.json",
+          "day_4",
+          1,
+          "waypoint_room_id"
+        ],
+        "before": null,
+        "after": "barracks"
+      },
+      {
+        "path": [
+          "data/v122/dual_front_day01_05_waves.json",
+          "day_5",
+          0,
+          "spawn_interval"
+        ],
+        "before": 6.0,
+        "after": 9.0
+      },
+      {
+        "path": [
+          "data/v122/dual_front_day01_05_waves.json",
+          "day_5",
+          0,
+          "waypoint_room_id"
+        ],
+        "before": null,
+        "after": "barracks"
+      },
+      {
+        "path": [
+          "data/v122/dual_front_day01_05_waves.json",
+          "day_5",
+          1,
+          "spawn_delay"
+        ],
+        "before": 4.0,
+        "after": 12.0
+      },
+      {
+        "path": [
+          "data/v122/dual_front_day01_05_waves.json",
+          "day_5",
+          1,
+          "spawn_interval"
+        ],
+        "before": 6.0,
+        "after": 9.0
+      },
+      {
+        "path": [
+          "data/v122/dual_front_day01_05_waves.json",
+          "day_5",
+          1,
+          "waypoint_room_id"
+        ],
+        "before": null,
+        "after": "barracks"
+      },
+      {
+        "path": [
+          "data/v122/dual_front_day01_05_waves.json",
+          "day_5",
+          2,
+          "spawn_delay"
+        ],
+        "before": 20.0,
+        "after": 24.0
+      },
+      {
+        "path": [
+          "data/v122/dual_front_day01_05_waves.json",
+          "day_5",
+          3,
+          "spawn_delay"
+        ],
+        "before": 24.0,
+        "after": 30.0
+      }
+    ],
+    "allowed_fields_only": true,
+    "stats_scales_unchanged": true,
+    "day29_empty": true,
+    "protected_files": 24,
+    "protected_unchanged": true
+  },
+  "unit_regressions": {
+    "b01_replay_13011": {
+      "path": "tmp/v130r_b01/replay_13011_headless_20261021_184718",
+      "checks": 51,
+      "failures": [],
+      "closures": 3
+    },
+    "b01_replay_13012": {
+      "path": "tmp/v130r_b01/replay_13012_headless_20261021_184804",
+      "checks": 51,
+      "failures": [],
+      "closures": 3
+    },
+    "b01_unit": {
+      "path": "tmp/v130r_b01/unit_13011_headless_20261021_184641",
+      "checks": 172,
+      "failures": []
+    },
+    "commands_unit": {
+      "path": "tmp/v130r_commands/v131_final_unit/checks.json",
+      "checks": 236,
+      "failures": []
+    },
+    "engagement_unit": {
+      "path": "tmp/v130r_engage/unit/checks.json",
+      "checks": 253,
+      "failures": []
+    }
+  },
+  "command_pairs": {
+    "battles": 24,
+    "checks": 2600,
+    "failures": [],
+    "both_accepted": 9
+  },
+  "additional_tests": {
+    "metrics_python": 6,
+    "wave_boundary": 177,
+    "recommendation": 412,
+    "save_roundtrip": 1912,
+    "historical_save": 42
+  },
+  "images": {
+    "direct_views": 8,
+    "max_width": 902,
+    "max_height": 537,
+    "saved_combat_capture": [
+      899,
+      506
+    ]
+  },
+  "constraints": {
+    "push": false,
+    "tag": false,
+    "main_write": false,
+    "steam_login_or_upload_or_steamworks": false,
+    "protected_release_write": false,
+    "real_user_save_write": false,
+    "new_art_or_font_changes": false,
+    "owned_engines_at_end": 0,
+    "whole_regression_or_review_agent": "NOT_REQUESTED"
+  },
+  "limitations": [
+    "Original 0125b raw daily HP logs are absent; repeated 93.60 is compatible with carried HP, not proven row-by-row for that historical run.",
+    "Live skill count 66 versus headless 67; victory, HP, duration, spawned count, traps and stolen gold match.",
+    "Normal curve and DAY30 target remain unmet; no third tuning round."
+  ],
+  "artifact_sha256": {
+    "tmp/v131_balance/v131_baseline_report.json": "dc727c469046236b6e8f3cb252ccf5a8c88f3082f0e9d6dac3f797588423c891",
+    "tmp/v131_balance/v131_round1_report.json": "f70e8bdd23c5c6d053213de6c87b4d3b9ea0ad5849d821fac972ac9a511099be",
+    "tmp/v131_balance/v131_round2_report.json": "e6905891a16bb98f4ae0e7bcac097724f42824d0f9e45134ff9e2d90dd3993de",
+    "tmp/v131_balance/v131_round2_source_check.json": "5b28fd5972071ead2aa1a41f7df46afdc5acf182ce825e85845fdea860419b0e",
+    "tmp/v130r_b04/v131_round2/days.json": "75a160a5b6cefcea05893d0d58583954c3c6f856a30fd0da4082d12932eca2b4",
+    "tmp/v130r_b04/v131_round2/checks.json": "f38954640510a391beffecb08120aca8428f3b3e57748e469353573f1fe10975",
+    "tmp/v130r_b04/v131_round2/run.json": "c0f67d11d9b5b49ac31e18c87db81f698e38a804648f3f9ed55a3662403d437e",
+    "tmp/v130r_b04/v131_round2_pairs/days.json": "2d9e90ee6516f32ec0fd8415ac73448a75e85abe070e7f7296c159c461a1a52e",
+    "tmp/v130r_b04/v131_round2_pairs/checks.json": "9ea2fa8f0c442a044aa7bc3e21798eabda53f6536ea970026cadf655627de7d0",
+    "tmp/v130r_b04/v131_round2_pairs/run.json": "995c37267cb609f63845d92b2b694f919f0f47f2ff3b067e627bbb8b71d0631f",
+    "tmp/v130r_commands/v131_final_paired/battles.json": "89528ca85d25724318b29e750b3855f7fd64ffe51eb2dc6b0a4a2bac2667a506",
+    "tmp/v130r_commands/v131_final_paired/checks.json": "986b90e905f2cc902a84290d6bc2e62d9576cfa35dde6478c49b4c5cb6413d63",
+    "tmp/v130r_b04/v131_final_contacts/days.json": "42e787884ce2a579252efc79fc267ce567f75637ed276ce1345fd157e9cfa3e7",
+    "tmp/v130r_b04/v131_final_contacts/checks.json": "e4e75111803c6bbe04f1f34b9ce56bcd6d6d73abfdedc73da752d84480a6a70c",
+    "tmp/v130r_engage/export_v131_native_final/run.json": "90c580d3d7c523f0d06f3b2a5cb3842454d60decf896bb578c3a57860de747b7",
+    "tmp/v130r_engage/exe_v131_native_final/run.json": "1ae01c11f5e5dab315676b7356ec649c66e65551022099c6ee272a6684f768e6"
+  },
+  "repository_policy": {
+    "base_ref": "main",
+    "result": "PASS",
+    "exit": 0,
+    "validated_document_head": "cfbfaa00f120dc961fad5868ed3d572686bd7b22",
+    "final_files": 2891,
+    "commits_inspected": 115,
+    "log": "tmp/v131_balance/policy_final.log"
+  },
+  "handoff_encoding": {
+    "utf8_verified": true,
+    "initial_powershell_ascii_pipe_replaced_korean": true,
+    "corrected_files": [
+      "docs/handoff/V131_BALANCE_BASE_2026-10-20.md",
+      "docs/handoff/CURRENT.md"
+    ],
+    "source_changed": false
+  }
+}

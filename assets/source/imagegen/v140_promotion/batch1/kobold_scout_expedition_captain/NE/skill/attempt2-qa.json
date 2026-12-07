@@ -1,0 +1,393 @@
+{
+  "asset": "kobold_scout_expedition_captain",
+  "kind": "row",
+  "direction": "NE",
+  "slot": "skill",
+  "attempt": 2,
+  "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/NE/skill/attempt2.png",
+  "sha256": "a25af466ff759887723f96be69108ac4219840d789d3aa1008c2e67cb3e88266",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-98fbf6d6-f32f-4dbd-bfa9-092503cc096a.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.7729483990110192,
+  "native_alpha": true,
+  "failures": [
+    "Human skill glow: rear F3/F4 looks too close to idle. Make the existing flag finial and rear-visible telescope lens shine clearly brighter with compact white-gold cores at F3/F4; cloth and backpack unchanged. The same finial is visibly glowing in approved SE skill."
+  ],
+  "frames": [
+    {
+      "slot": "skill",
+      "frame": 0,
+      "cell": 0,
+      "height": 162,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 35.274003715397825,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 10.989010989010989,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "skill",
+      "frame": 1,
+      "cell": 1,
+      "height": 163,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 35.307603077481005,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 10.989010989010989,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "skill",
+      "frame": 2,
+      "cell": 2,
+      "height": 174,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 35.10685467966087,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 10.989010989010989,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "skill",
+      "frame": 3,
+      "cell": 3,
+      "height": 182,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 35.12721335448271,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 10.989010989010989,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "skill",
+      "frame": 4,
+      "cell": 4,
+      "height": 172,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 35.48634206611673,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 10.989010989010989,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "skill",
+      "frame": 5,
+      "cell": 5,
+      "height": 164,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 35.08227582753927,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 10.989010989010989,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": false,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "consistency": {
+    "silhouette_area": [
+      13120,
+      12944,
+      13180,
+      13441,
+      13245,
+      13290
+    ],
+    "area_spread_fraction": 0.03764200959353698,
+    "area_cv": 0.011588862839289418,
+    "mean_rgb": [
+      [
+        137.57080657643527,
+        102.38688661200152,
+        74.38244876391597
+      ],
+      [
+        136.44231127007316,
+        101.77784596978526,
+        73.93087173300714
+      ],
+      [
+        138.47621134858872,
+        103.91331175510841,
+        75.54590307746135
+      ],
+      [
+        139.38453229140273,
+        104.69830172375397,
+        76.05825350386752
+      ],
+      [
+        137.2194883079704,
+        102.23376516068876,
+        73.83948276710477
+      ],
+      [
+        136.85319128414477,
+        101.77796449717755,
+        73.5887644641594
+      ]
+    ],
+    "max_pairwise_mean_rgb_distance": 4.659557870467072,
+    "body_centroids": [
+      [
+        130.3080792682927,
+        153.11745426829268
+      ],
+      [
+        128.58111866501855,
+        151.30693757725587
+      ],
+      [
+        126.97253414264037,
+        148.45379362670712
+      ],
+      [
+        124.76378245666245,
+        145.8352801130868
+      ],
+      [
+        127.42181955454889,
+        148.65843714609287
+      ],
+      [
+        128.9242287434161,
+        151.5665914221219
+      ]
+    ],
+    "equipment_proxies": {
+      "coat": {
+        "frames": [
+          {
+            "pixels": 4911,
+            "centroid": [
+              122.1284870698432,
+              166.8342496436571
+            ]
+          },
+          {
+            "pixels": 4909,
+            "centroid": [
+              121.9388877571807,
+              165.25015278060704
+            ]
+          },
+          {
+            "pixels": 4924,
+            "centroid": [
+              119.9908610885459,
+              164.24207961007312
+            ]
+          },
+          {
+            "pixels": 5026,
+            "centroid": [
+              118.01810584958217,
+              161.70970951054517
+            ]
+          },
+          {
+            "pixels": 4933,
+            "centroid": [
+              120.96513277924184,
+              163.83802959659437
+            ]
+          },
+          {
+            "pixels": 5004,
+            "centroid": [
+              121.05615507593924,
+              165.55135891286972
+            ]
+          }
+        ],
+        "presence_proxy": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "presence_fraction": 1.0,
+        "min_to_median_area_ratio": 0.9960434209191438,
+        "max_centroid_shift_px": 6.569333706834314
+      }
+    },
+    "glow_bright_color_pixels": [
+      3159,
+      3084,
+      3332,
+      3545,
+      3292,
+      3248
+    ],
+    "limits": {
+      "area_spread": 0.7,
+      "mean_rgb_delta": 55,
+      "equipment_centroid_px": null
+    },
+    "limitations": "Equipment is COLOR+REGION proxy, not semantic detection. Presence/occlusion and skill brighter-glow require human contact-sheet confirmation. Death silhouette/position changes are intentional and reported, not forced equal.",
+    "failures": [],
+    "pass_all": true
+  },
+  "transforms": [
+    {
+      "source_bbox": [
+        106,
+        329,
+        344,
+        612
+      ],
+      "scale": 0.5759493670886076,
+      "destination": [
+        59,
+        69
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        449,
+        328,
+        687,
+        612
+      ],
+      "scale": 0.5759493670886076,
+      "destination": [
+        59,
+        68
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        786,
+        309,
+        1030,
+        612
+      ],
+      "scale": 0.5759493670886076,
+      "destination": [
+        57,
+        57
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1127,
+        292,
+        1385,
+        612
+      ],
+      "scale": 0.5759493670886076,
+      "destination": [
+        53,
+        48
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1473,
+        310,
+        1719,
+        612
+      ],
+      "scale": 0.5759493670886076,
+      "destination": [
+        57,
+        58
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1821,
+        328,
+        2060,
+        612
+      ],
+      "scale": 0.5759493670886076,
+      "destination": [
+        59,
+        68
+      ],
+      "body_foot232": true
+    }
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 95404,
+    "after_resize": 5431
+  },
+  "visible_islands": 94,
+  "island_owner_conflicts": 0,
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "particle_ownership": "whole connected visible islands: contained body seed owns entire fringe; seedless particles require unique nearest-body owner; touching bodies rejected; max distance30% source bay; bbox within own bay plus15% angled-equipment allowance",
+  "pass_all": false,
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/assembled/rows/NE/skill/attempt2.png",
+  "human_review_rejection": "Human skill glow: rear F3/F4 looks too close to idle. Make the existing flag finial and rear-visible telescope lens shine clearly brighter with compact white-gold cores at F3/F4; cloth and backpack unchanged. The same finial is visibly glowing in approved SE skill.",
+  "qa_algorithm": "0183d island-owner-v2"
+}

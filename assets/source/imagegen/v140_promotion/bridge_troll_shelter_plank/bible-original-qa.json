@@ -1,0 +1,14 @@
+{
+  "source": "assets/source/imagegen/v140_promotion/bridge_troll_shelter_plank/bible-original.png",
+  "sha256": "4e1626c39fbee4e3e8d8baf4f2da5bbbff26083d39289957adb5f1dcbb55c210",
+  "size": [
+    1752,
+    897
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.42849325249563486,
+  "native_alpha": true,
+  "pass_all": true,
+  "failures": []
+}

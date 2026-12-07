@@ -1,0 +1,286 @@
+{
+  "asset": "glue_snail_rainbow_trail",
+  "kind": "row",
+  "direction": "NE",
+  "slot": "death",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/NE/death/attempt1.png",
+  "sha256": "928f45057c56e83c3470ee79b3366be0975709a23744d719ee60c774d01c0e82",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-39ea94ab-b73f-414c-804c-0ede80db9411.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.664206933040302,
+  "native_alpha": true,
+  "failures": [
+    "Human style rejection: first collapse frames have a broad white perimeter aura around shell/crest/cape/foot. Remove whole-unit sticker glow in ALL four frames, no global fading or pale film. Retain same rear camera, full jewel spiral/lamps/ribbon and attached staff; natural colored materials, only local jewel/lamp cores emit light while collapsing."
+  ],
+  "frames": [
+    {
+      "slot": "death",
+      "frame": 0,
+      "cell": 0,
+      "height": 161,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 51.32058609402971,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 16.770186335403725,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "death",
+      "frame": 1,
+      "cell": 1,
+      "height": 157,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 51.89349373329871,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 16.770186335403725,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "death",
+      "frame": 2,
+      "cell": 2,
+      "height": 150,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 53.3237883533447,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 16.770186335403725,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "death",
+      "frame": 3,
+      "cell": 3,
+      "height": 134,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 53.19674296033668,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 16.770186335403725,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": false,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "consistency": {
+    "silhouette_area": [
+      21745,
+      21770,
+      20022,
+      17079
+    ],
+    "area_spread_fraction": 0.23275776520789918,
+    "area_cv": 0.09484617865800983,
+    "mean_rgb": [
+      [
+        166.56352367124316,
+        123.2011814885656,
+        111.1330823411882
+      ],
+      [
+        166.93234203568736,
+        123.19159193483478,
+        110.6919421344545
+      ],
+      [
+        165.08142063363923,
+        120.42921548425133,
+        106.84902578450809
+      ],
+      [
+        165.27920789566934,
+        120.85275763661836,
+        105.65443813351543
+      ]
+    ],
+    "max_pairwise_mean_rgb_distance": 6.097549012025149,
+    "body_centroids": [
+      [
+        123.12968498505404,
+        157.58201885490917
+      ],
+      [
+        118.82439136426275,
+        162.72021129995406
+      ],
+      [
+        116.10883028668465,
+        169.97637598641495
+      ],
+      [
+        117.57626324726272,
+        178.87786170150477
+      ]
+    ],
+    "equipment_proxies": {
+      "opal": {
+        "frames": [
+          {
+            "pixels": 4379,
+            "centroid": [
+              105.60310573190226,
+              163.1861155514958
+            ]
+          },
+          {
+            "pixels": 4276,
+            "centroid": [
+              101.68334892422826,
+              169.11950420954162
+            ]
+          },
+          {
+            "pixels": 3717,
+            "centroid": [
+              96.27253161151467,
+              170.81678773204197
+            ]
+          },
+          {
+            "pixels": 3317,
+            "centroid": [
+              95.71811878203195,
+              175.330117576123
+            ]
+          }
+        ],
+        "presence_proxy": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "presence_fraction": 1.0,
+        "min_to_median_area_ratio": 0.8299762292005505,
+        "max_centroid_shift_px": 15.658536080146707
+      }
+    },
+    "glow_bright_color_pixels": [
+      5867,
+      5736,
+      5376,
+      4447
+    ],
+    "limits": {
+      "area_spread": null,
+      "mean_rgb_delta": 60,
+      "equipment_centroid_px": null
+    },
+    "limitations": "Equipment is COLOR+REGION proxy, not semantic detection. Presence/occlusion and skill brighter-glow require human contact-sheet confirmation. Death silhouette/position changes are intentional and reported, not forced equal.",
+    "failures": [],
+    "pass_all": true
+  },
+  "transforms": [
+    {
+      "source_bbox": [
+        129,
+        267,
+        451,
+        527
+      ],
+      "scale": 0.6408839779005525,
+      "destination": [
+        25,
+        68
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        649,
+        270,
+        995,
+        528
+      ],
+      "scale": 0.6408839779005525,
+      "destination": [
+        17,
+        70
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1177,
+        288,
+        1539,
+        534
+      ],
+      "scale": 0.6408839779005525,
+      "destination": [
+        12,
+        78
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1708,
+        310,
+        2047,
+        533
+      ],
+      "scale": 0.6408839779005525,
+      "destination": [
+        19,
+        92
+      ],
+      "body_foot232": true
+    }
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 288478,
+    "after_resize": 2138
+  },
+  "visible_islands": 4,
+  "island_owner_conflicts": 0,
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "particle_ownership": "whole connected visible islands: contained body seed owns entire fringe; seedless particles require unique nearest-body owner; touching bodies rejected; max distance30% source bay; bbox within own bay plus15% angled-equipment allowance",
+  "pass_all": false,
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/assembled/rows/NE/death/attempt1.png",
+  "human_review_rejection": "Human style rejection: first collapse frames have a broad white perimeter aura around shell/crest/cape/foot. Remove whole-unit sticker glow in ALL four frames, no global fading or pale film. Retain same rear camera, full jewel spiral/lamps/ribbon and attached staff; natural colored materials, only local jewel/lamp cores emit light while collapsing."
+}

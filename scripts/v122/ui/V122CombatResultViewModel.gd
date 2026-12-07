@@ -447,7 +447,7 @@ static func design_layout_contract(compact: bool = false, touch_landscape: bool 
 			"hero": Rect2(24, 16, 1872, 510),
 			"performance": Rect2(24, 546, 1872, 350),
 			"training_preview": Rect2(24, 916, 1000, 140),
-			"growth_review": Rect2(1052, 948, 300, 100),
+			"growth_review": Rect2(1052, 916, 300, 140),
 			"actions": Rect2(1380, 932, 516, 116)
 		}
 	if touch_landscape:

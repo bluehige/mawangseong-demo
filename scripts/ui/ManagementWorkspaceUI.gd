@@ -88,6 +88,7 @@ func kit_button(parent: Node, text: String, rect: Rect2, callback: Callable, id:
 	result.position = rect.position
 	result.size = rect.size
 	result.set_meta("ui_button_grade", grade)
+	result.set_meta("readable_button_width",rect.size.x)
 	if rect.size.y > 0 and rect.size.y < 70:
 		result.set_meta("kit_icon_button",true)
 		result.expand_icon = true
@@ -96,7 +97,7 @@ func kit_button(parent: Node, text: String, rect: Rect2, callback: Callable, id:
 	if rect.size.y > 0 and rect.size.y < 70:
 		result.custom_minimum_size = rect.size
 		result.add_theme_constant_override("icon_max_width",32)
-		result.add_theme_font_size_override("font_size",24)
+		result.add_theme_font_size_override("font_size",UISettings.scaled_font_size(24))
 	if rect.has_area(): result.size = rect.size
 	if result.tooltip_text.is_empty(): result.tooltip_text = LanguageSettings.presentation_text({"close":"닫기","info":"상세 정보","settings":"설정"}.get(icon,icon))
 	if callback.is_valid(): result.pressed.connect(callback)
@@ -233,6 +234,10 @@ func _tabs() -> void:
 		if entry[0] == "monster": callback = Callable(root,"_open_monster_screen"); id = "MonsterManagementButton"
 		if entry[0] == "start": callback = Callable(root,"_request_combat_start"); id = "StartCombatButton"
 		var b := kit_button(items, entry[1],Rect2(),callback,id,"primary" if entry[0] == "start" else "tactical",entry[2])
+		if entry[0] == "monster" and not root._pending_trait_choices().is_empty():
+			b.text += " (%d)" % root._pending_trait_choices().size()
+			b.pressed.disconnect(callback)
+			b.pressed.connect(Callable(root,"_open_trait_choices"))
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.set_meta("kit_button_height",96)
 		b.custom_minimum_size.y = 96

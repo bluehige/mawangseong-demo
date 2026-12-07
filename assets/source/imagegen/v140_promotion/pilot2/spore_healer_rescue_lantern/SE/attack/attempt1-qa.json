@@ -1,0 +1,24 @@
+{
+  "asset": "spore_healer_rescue_lantern",
+  "kind": "row",
+  "direction": "SE",
+  "slot": "attack",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/pilot2/spore_healer_rescue_lantern/SE/attack/attempt1.png",
+  "sha256": "66f74b6cbdb43fd708ab07c78827acfbef9384971a6bb1638e8f3c3cf95aa7bf",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-b7d24672-7d04-4f9c-87d4-41d0a50cc2f8.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.593135384552771,
+  "native_alpha": true,
+  "failures": [
+    "Connected visible bodies touch across frames"
+  ],
+  "pass_all": false,
+  "qa_algorithm": "0183d island-owner-v2"
+}

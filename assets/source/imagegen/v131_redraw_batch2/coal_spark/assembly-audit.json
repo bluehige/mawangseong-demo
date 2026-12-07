@@ -1,0 +1,2430 @@
+{
+  "status": "complete",
+  "missing": [],
+  "selected_rows": [
+    {
+      "frames": [
+        {
+          "slot": "idle",
+          "frame": 0,
+          "cell": 0,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.335602294264152,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.289473684210526,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 1,
+          "cell": 1,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.00600123741038,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.289473684210526,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 2,
+          "cell": 2,
+          "height": 147,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.746783823385876,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.289473684210526,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 3,
+          "cell": 3,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.518069621173183,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.289473684210526,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch2\\coal_spark\\SE\\idle\\attempt4.png",
+      "source_sha256": "ae74d2ae8ac41a9108c45edcec047a88aaf67439133c067f9fb8c44ba1bb3103",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 36154,
+        "after_resize": 2468
+      },
+      "component_gutters": [
+        90.09439494219383,
+        76.0,
+        76.0,
+        100.0
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            84,
+            121,
+            532,
+            614
+          ],
+          "destination": [
+            60,
+            82
+          ],
+          "scale": 0.304,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            618,
+            114,
+            1058,
+            614
+          ],
+          "destination": [
+            61,
+            80
+          ],
+          "scale": 0.304,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1129,
+            128,
+            1574,
+            613
+          ],
+          "destination": [
+            60,
+            85
+          ],
+          "scale": 0.304,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1671,
+            119,
+            2117,
+            614
+          ],
+          "destination": [
+            60,
+            82
+          ],
+          "scale": 0.304,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "coal_spark",
+      "direction": "SE",
+      "slot": "idle",
+      "attempt": 4
+    },
+    {
+      "frames": [
+        {
+          "slot": "move",
+          "frame": 0,
+          "cell": 0,
+          "height": 149,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.574544458718922,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 2.6315789473684212,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 1,
+          "cell": 1,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.340403410330904,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 2.6315789473684212,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 2,
+          "cell": 2,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.171407110068987,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 2.6315789473684212,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 3,
+          "cell": 3,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 24.056228209930016,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 2.6315789473684212,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 4,
+          "cell": 4,
+          "height": 148,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.72522007824329,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 2.6315789473684212,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 5,
+          "cell": 5,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.66633982367344,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 2.6315789473684212,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch2\\coal_spark\\SE\\move\\attempt1.png",
+      "source_sha256": "2189149e0b7278b531c118d178790013a41c68759d35c4afc43a5090b33415bf",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 37277,
+        "after_resize": 3348
+      },
+      "component_gutters": [
+        44.0,
+        36.138621999185304,
+        35.6931365951495,
+        35.6931365951495,
+        38.0,
+        42.0
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            31,
+            193,
+            368,
+            598
+          ],
+          "destination": [
+            65,
+            82
+          ],
+          "scale": 0.37163814180929094,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            409,
+            191,
+            728,
+            598
+          ],
+          "destination": [
+            68,
+            81
+          ],
+          "scale": 0.37163814180929094,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            758,
+            189,
+            1083,
+            596
+          ],
+          "destination": [
+            67,
+            81
+          ],
+          "scale": 0.37163814180929094,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1116,
+            189,
+            1447,
+            598
+          ],
+          "destination": [
+            66,
+            80
+          ],
+          "scale": 0.37163814180929094,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1482,
+            198,
+            1803,
+            598
+          ],
+          "destination": [
+            68,
+            83
+          ],
+          "scale": 0.37163814180929094,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1842,
+            189,
+            2155,
+            597
+          ],
+          "destination": [
+            70,
+            80
+          ],
+          "scale": 0.37163814180929094,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "coal_spark",
+      "direction": "SE",
+      "slot": "move",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "attack",
+          "frame": 0,
+          "cell": 0,
+          "height": 144,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 22.94094649954072,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 6.578947368421052,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 1,
+          "cell": 1,
+          "height": 142,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.10367715495948,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 6.578947368421052,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 2,
+          "cell": 2,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.076935410731004,
+          "strike_frame": true,
+          "empty": false,
+          "height_spread_percent": 6.578947368421052,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 3,
+          "cell": 3,
+          "height": 143,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.086787902625932,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 6.578947368421052,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 4,
+          "cell": 4,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 22.94871595630867,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 6.578947368421052,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 5,
+          "cell": 5,
+          "height": 149,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.13609845539888,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 6.578947368421052,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": true,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch2\\coal_spark\\SE\\attack\\attempt1.png",
+      "source_sha256": "fe43afebe57e40bcf45ed04a093fe2cd942928271a56cef6e54d924a3686fa37",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 37074,
+        "after_resize": 3483
+      },
+      "component_gutters": [
+        76.94153624668537,
+        53.25410782277739,
+        40.11234224026316,
+        40.11234224026316,
+        49.24428900898052,
+        49.24428900898052
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            51,
+            240,
+            343,
+            589
+          ],
+          "destination": [
+            67,
+            88
+          ],
+          "scale": 0.41643835616438357,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            378,
+            243,
+            710,
+            585
+          ],
+          "destination": [
+            59,
+            90
+          ],
+          "scale": 0.41643835616438357,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            741,
+            224,
+            1141,
+            589
+          ],
+          "destination": [
+            44,
+            80
+          ],
+          "scale": 0.41643835616438357,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1159,
+            244,
+            1431,
+            588
+          ],
+          "destination": [
+            71,
+            89
+          ],
+          "scale": 0.41643835616438357,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1504,
+            230,
+            1806,
+            591
+          ],
+          "destination": [
+            65,
+            82
+          ],
+          "scale": 0.41643835616438357,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1851,
+            233,
+            2135,
+            590
+          ],
+          "destination": [
+            69,
+            83
+          ],
+          "scale": 0.41643835616438357,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "coal_spark",
+      "direction": "SE",
+      "slot": "attack",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "skill",
+          "frame": 0,
+          "cell": 0,
+          "height": 103,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.420963567983378,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 31.788079470198674,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 1,
+          "cell": 1,
+          "height": 124,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.16387724940327,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 31.788079470198674,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 2,
+          "cell": 2,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.80987852627799,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 31.788079470198674,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 3,
+          "cell": 3,
+          "height": 128,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.11748777320856,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 31.788079470198674,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 4,
+          "cell": 4,
+          "height": 111,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.675881590196322,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 31.788079470198674,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 5,
+          "cell": 5,
+          "height": 104,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.66534704989417,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 31.788079470198674,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch2\\coal_spark\\SE\\skill\\attempt1.png",
+      "source_sha256": "01a564a19d395b637c77325e748b35966fa63d68b923e7904c70e333be2b78af",
+      "source_size": [
+        2172,
+        724
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 37144,
+        "after_resize": 2768
+      },
+      "component_gutters": [
+        76.90253571892151,
+        59.413803110051795,
+        53.25410782277739,
+        33.24154027718932,
+        33.24154027718932,
+        63.0317380372777
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            44,
+            307,
+            316,
+            606
+          ],
+          "destination": [
+            81,
+            129
+          ],
+          "scale": 0.3438914027149321,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            385,
+            247,
+            737,
+            607
+          ],
+          "destination": [
+            67,
+            108
+          ],
+          "scale": 0.3438914027149321,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            733,
+            168,
+            1117,
+            610
+          ],
+          "destination": [
+            62,
+            80
+          ],
+          "scale": 0.3438914027149321,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1136,
+            237,
+            1491,
+            610
+          ],
+          "destination": [
+            67,
+            104
+          ],
+          "scale": 0.3438914027149321,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1517,
+            287,
+            1816,
+            610
+          ],
+          "destination": [
+            76,
+            121
+          ],
+          "scale": 0.3438914027149321,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1876,
+            307,
+            2144,
+            608
+          ],
+          "destination": [
+            82,
+            128
+          ],
+          "scale": 0.3438914027149321,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "coal_spark",
+      "direction": "SE",
+      "slot": "skill",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "hit",
+          "frame": 0,
+          "cell": 0,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.02792547445039,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 9.868421052631579,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "hit",
+          "frame": 1,
+          "cell": 1,
+          "height": 137,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.240147820530325,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 9.868421052631579,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch2\\coal_spark\\SE\\hit\\attempt1.png",
+      "source_sha256": "3d8c667404391189e46efcaa0c35f5e17f64a602c253fbdad3b22f1e3d4efbb1",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 9125,
+        "after_resize": 1141
+      },
+      "component_gutters": [
+        332.78972339902566,
+        332.78972339902566
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            489,
+            153,
+            975,
+            663
+          ],
+          "destination": [
+            55,
+            80
+          ],
+          "scale": 0.2980392156862745,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1302,
+            202,
+            1726,
+            663
+          ],
+          "destination": [
+            65,
+            95
+          ],
+          "scale": 0.2980392156862745,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "coal_spark",
+      "direction": "SE",
+      "slot": "hit",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "death",
+          "frame": 0,
+          "cell": 0,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 22.98678444247598,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 36.666666666666664,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 1,
+          "cell": 1,
+          "height": 136,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 22.84494190432379,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 36.666666666666664,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 2,
+          "cell": 2,
+          "height": 109,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.02187018257796,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 36.666666666666664,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 3,
+          "cell": 3,
+          "height": 95,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 22.851181464978605,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 36.666666666666664,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch2\\coal_spark\\SE\\death\\attempt1.png",
+      "source_sha256": "6981c7f003304a8c099be7bae02eeb8fc5272f268afc35f189b338afbbeb6e05",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 30789,
+        "after_resize": 2208
+      },
+      "component_gutters": [
+        175.86358349584486,
+        73.97972695272672,
+        73.97972695272672,
+        87.0
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            100,
+            198,
+            438,
+            621
+          ],
+          "destination": [
+            67,
+            80
+          ],
+          "scale": 0.35933806146572106,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            600,
+            241,
+            1045,
+            622
+          ],
+          "destination": [
+            48,
+            96
+          ],
+          "scale": 0.35933806146572106,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1115,
+            338,
+            1565,
+            641
+          ],
+          "destination": [
+            47,
+            123
+          ],
+          "scale": 0.35933806146572106,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1649,
+            377,
+            2154,
+            641
+          ],
+          "destination": [
+            37,
+            137
+          ],
+          "scale": 0.35933806146572106,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "coal_spark",
+      "direction": "SE",
+      "slot": "death",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "idle",
+          "frame": 0,
+          "cell": 0,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 21.892311120180732,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.9473684210526314,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 1,
+          "cell": 1,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 21.992234625183112,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.9473684210526314,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 2,
+          "cell": 2,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 21.915703156192023,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.9473684210526314,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 3,
+          "cell": 3,
+          "height": 146,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 21.77821126917002,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.9473684210526314,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch2\\coal_spark\\NE\\idle\\attempt2.png",
+      "source_sha256": "b6fb9ec0a7b460d9cb3ccdeb57efae050485c387ebcb1f31ee93c722c33c4728",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 28628,
+        "after_resize": 2391
+      },
+      "component_gutters": [
+        174.6453549339346,
+        148.21605850919124,
+        148.21605850919124,
+        164.00304875214974
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            98,
+            181,
+            474,
+            626
+          ],
+          "destination": [
+            64,
+            81
+          ],
+          "scale": 0.3392857142857143,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            643,
+            178,
+            1028,
+            626
+          ],
+          "destination": [
+            62,
+            80
+          ],
+          "scale": 0.3392857142857143,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1173,
+            181,
+            1549,
+            626
+          ],
+          "destination": [
+            64,
+            81
+          ],
+          "scale": 0.3392857142857143,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1710,
+            196,
+            2088,
+            626
+          ],
+          "destination": [
+            64,
+            86
+          ],
+          "scale": 0.3392857142857143,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "coal_spark",
+      "direction": "NE",
+      "slot": "idle",
+      "attempt": 2
+    },
+    {
+      "frames": [
+        {
+          "slot": "move",
+          "frame": 0,
+          "cell": 0,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 22.660901620088314,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.3157894736842106,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 1,
+          "cell": 1,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 22.801308702496815,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.3157894736842106,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 2,
+          "cell": 2,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 22.60100100291239,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.3157894736842106,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 3,
+          "cell": 3,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 22.560688545522886,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.3157894736842106,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 4,
+          "cell": 4,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 22.714346214959843,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.3157894736842106,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 5,
+          "cell": 5,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 22.37773739835702,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.3157894736842106,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch2\\coal_spark\\NE\\move\\attempt1.png",
+      "source_sha256": "13c96cc2437cce70b2a38e7477ec894c656b04bcfe18ac4c8516561119379f2a",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 31945,
+        "after_resize": 3344
+      },
+      "component_gutters": [
+        92.91393867445294,
+        91.0494371207203,
+        85.09406559801923,
+        85.09406559801923,
+        87.05170877128145,
+        96.25487000666512
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            57,
+            246,
+            335,
+            583
+          ],
+          "destination": [
+            65,
+            81
+          ],
+          "scale": 0.44970414201183434,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            424,
+            246,
+            689,
+            582
+          ],
+          "destination": [
+            68,
+            81
+          ],
+          "scale": 0.44970414201183434,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            777,
+            245,
+            1039,
+            582
+          ],
+          "destination": [
+            69,
+            80
+          ],
+          "scale": 0.44970414201183434,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1119,
+            246,
+            1395,
+            583
+          ],
+          "destination": [
+            66,
+            81
+          ],
+          "scale": 0.44970414201183434,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1479,
+            246,
+            1753,
+            583
+          ],
+          "destination": [
+            66,
+            80
+          ],
+          "scale": 0.44970414201183434,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1846,
+            245,
+            2118,
+            583
+          ],
+          "destination": [
+            67,
+            80
+          ],
+          "scale": 0.44970414201183434,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "coal_spark",
+      "direction": "NE",
+      "slot": "move",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "attack",
+          "frame": 0,
+          "cell": 0,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.604252223327066,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 5.921052631578948,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 1,
+          "cell": 1,
+          "height": 145,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.51121283407901,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 5.921052631578948,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 2,
+          "cell": 2,
+          "height": 149,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.317927775925806,
+          "strike_frame": true,
+          "empty": false,
+          "height_spread_percent": 5.921052631578948,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 3,
+          "cell": 3,
+          "height": 143,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.50620628157124,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 5.921052631578948,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 4,
+          "cell": 4,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.62930108189925,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 5.921052631578948,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 5,
+          "cell": 5,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.32461859188898,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 5.921052631578948,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": true,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch2\\coal_spark\\NE\\attack\\attempt1.png",
+      "source_sha256": "d31df20aee7d443e25e58a2dd6a8330de487ee2198b7f84e4359b18ae8b7b12e",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 32764,
+        "after_resize": 3495
+      },
+      "component_gutters": [
+        89.82204629154248,
+        83.2946576918352,
+        21.93171219946131,
+        21.93171219946131,
+        37.0,
+        80.0
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            45,
+            247,
+            322,
+            564
+          ],
+          "destination": [
+            61,
+            80
+          ],
+          "scale": 0.4794952681388013,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            405,
+            256,
+            675,
+            562
+          ],
+          "destination": [
+            63,
+            86
+          ],
+          "scale": 0.4794952681388013,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            754,
+            251,
+            1130,
+            563
+          ],
+          "destination": [
+            38,
+            82
+          ],
+          "scale": 0.4794952681388013,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1141,
+            263,
+            1471,
+            564
+          ],
+          "destination": [
+            49,
+            88
+          ],
+          "scale": 0.4794952681388013,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1505,
+            247,
+            1781,
+            564
+          ],
+          "destination": [
+            62,
+            80
+          ],
+          "scale": 0.4794952681388013,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1858,
+            247,
+            2131,
+            564
+          ],
+          "destination": [
+            62,
+            80
+          ],
+          "scale": 0.4794952681388013,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "coal_spark",
+      "direction": "NE",
+      "slot": "attack",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "skill",
+          "frame": 0,
+          "cell": 0,
+          "height": 117,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 22.49791611886296,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 23.026315789473685,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 1,
+          "cell": 1,
+          "height": 136,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 22.34978923125437,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 23.026315789473685,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 2,
+          "cell": 2,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 22.827715479680542,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 23.026315789473685,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 3,
+          "cell": 3,
+          "height": 151,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 23.459928490380932,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 23.026315789473685,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 4,
+          "cell": 4,
+          "height": 136,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 22.86456191402643,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 23.026315789473685,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 5,
+          "cell": 5,
+          "height": 117,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 22.325929092329933,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 23.026315789473685,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch2\\coal_spark\\NE\\skill\\attempt1.png",
+      "source_sha256": "bf300530bae7c7dad9cc052fd25a10c44913e7baf2d2fd44be5d6b718b50c264",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 36413,
+        "after_resize": 3007
+      },
+      "component_gutters": [
+        130.23056476879765,
+        81.27115109311545,
+        52.172789842982326,
+        52.172789842982326,
+        55.31726674375732,
+        116.0
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            53,
+            282,
+            320,
+            581
+          ],
+          "destination": [
+            75,
+            115
+          ],
+          "scale": 0.39276485788113696,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            445,
+            235,
+            732,
+            580
+          ],
+          "destination": [
+            71,
+            96
+          ],
+          "scale": 0.39276485788113696,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            797,
+            192,
+            1082,
+            579
+          ],
+          "destination": [
+            72,
+            80
+          ],
+          "scale": 0.39276485788113696,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1124,
+            194,
+            1426,
+            579
+          ],
+          "destination": [
+            68,
+            81
+          ],
+          "scale": 0.39276485788113696,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1475,
+            233,
+            1752,
+            579
+          ],
+          "destination": [
+            73,
+            96
+          ],
+          "scale": 0.39276485788113696,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1865,
+            282,
+            2126,
+            581
+          ],
+          "destination": [
+            76,
+            115
+          ],
+          "scale": 0.39276485788113696,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "coal_spark",
+      "direction": "NE",
+      "slot": "skill",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "hit",
+          "frame": 0,
+          "cell": 0,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 21.736604717480574,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 15.131578947368421,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "hit",
+          "frame": 1,
+          "cell": 1,
+          "height": 129,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 21.57012344249304,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 15.131578947368421,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch2\\coal_spark\\NE\\hit\\attempt1.png",
+      "source_sha256": "5ad95d55e0bcb8037a7f3c67f761594e101c040ad2fa5186eca7b2b32752068b",
+      "source_size": [
+        2169,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 11606,
+        "after_resize": 1120
+      },
+      "component_gutters": [
+        471.1698207652948,
+        471.1698207652948
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            445,
+            122,
+            916,
+            635
+          ],
+          "destination": [
+            58,
+            80
+          ],
+          "scale": 0.2962962962962963,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1377,
+            199,
+            1800,
+            635
+          ],
+          "destination": [
+            65,
+            103
+          ],
+          "scale": 0.2962962962962963,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "coal_spark",
+      "direction": "NE",
+      "slot": "hit",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "death",
+          "frame": 0,
+          "cell": 0,
+          "height": 152,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 22.715651609096255,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 47.36842105263158,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 1,
+          "cell": 1,
+          "height": 130,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 22.56906508823093,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 47.36842105263158,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 2,
+          "cell": 2,
+          "height": 110,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 22.714130944543776,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 47.36842105263158,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 3,
+          "cell": 3,
+          "height": 80,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 22.959133790612263,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 47.36842105263158,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch2\\coal_spark\\NE\\death\\attempt1.png",
+      "source_sha256": "0e878ea1ee57f260deaeeaf8b1a1abef49e2b5f9f7db0a5f9e835c44e294eca1",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 18829,
+        "after_resize": 1797
+      },
+      "component_gutters": [
+        182.58422713914803,
+        138.0,
+        115.0,
+        115.0
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            115,
+            229,
+            447,
+            621
+          ],
+          "destination": [
+            63,
+            80
+          ],
+          "scale": 0.3877551020408163,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            618,
+            286,
+            1012,
+            621
+          ],
+          "destination": [
+            51,
+            102
+          ],
+          "scale": 0.3877551020408163,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1147,
+            338,
+            1553,
+            621
+          ],
+          "destination": [
+            49,
+            122
+          ],
+          "scale": 0.3877551020408163,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1665,
+            414,
+            2123,
+            622
+          ],
+          "destination": [
+            39,
+            151
+          ],
+          "scale": 0.3877551020408163,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "coal_spark",
+      "direction": "NE",
+      "slot": "death",
+      "attempt": 1
+    }
+  ]
+}

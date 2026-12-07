@@ -1,0 +1,27 @@
+{
+  "asset": "mole_digger_drill_foreman",
+  "kind": "portrait_base",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/portrait_base/attempt1.png",
+  "sha256": "3ebd03667173fa59dafb19c0d19c9fe907d0ecd48414d1e38be8612b78ad4247",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-3a8c391c-56bd-4fc2-a315-4c9d9ed17c2b.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.23992824238354332,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/mole_digger_drill_foreman/assembled/portrait_base-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 18152,
+    "after_resize": 2488
+  },
+  "pass_all": true
+}

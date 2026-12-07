@@ -1,0 +1,24 @@
+{
+  "asset": "river_frog_monsoon_singer",
+  "kind": "bible",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/river_frog_monsoon_singer/bible/attempt1.png",
+  "sha256": "583f3889627e34caaeb19dd4730ff826067f67fbd6eb76b9076db6af78df4662",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-f6be138b-2fb1-4122-a79b-f11fa19a51f7.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.11445328795417316,
+  "native_alpha": true,
+  "failures": [
+    "Human style rejection: broad white sticker glow surrounds entire frog, robe and tadpoles. Preserve the SAME broad lotus umbrella, blue robe, friendly cloud, microphone and two choir companions. Remove all luminous white perimeter outlines from body/cloth/feet; retain natural soft paint highlights. Magic light ONLY at cloud drops, small lotus microphone and existing music core. Front/SE/rear stay equal scale and same bold promoted shape."
+  ],
+  "pass_all": false,
+  "human_review_rejection": "Human style rejection: broad white sticker glow surrounds entire frog, robe and tadpoles. Preserve the SAME broad lotus umbrella, blue robe, friendly cloud, microphone and two choir companions. Remove all luminous white perimeter outlines from body/cloth/feet; retain natural soft paint highlights. Magic light ONLY at cloud drops, small lotus microphone and existing music core. Front/SE/rear stay equal scale and same bold promoted shape."
+}

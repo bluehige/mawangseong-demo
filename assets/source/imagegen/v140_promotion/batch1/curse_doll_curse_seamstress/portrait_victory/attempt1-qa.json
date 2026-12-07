@@ -1,0 +1,27 @@
+{
+  "asset": "curse_doll_curse_seamstress",
+  "kind": "portrait_victory",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/curse_doll_curse_seamstress/portrait_victory/attempt1.png",
+  "sha256": "c88e3b96120031c2be7f82b3a0b84d4d89f3b85f8ce6dfc3ecfed7aec2421a52",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-b5f8502c-c82c-478d-902f-6fffc48dd5d0.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.16921481244070014,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/curse_doll_curse_seamstress/assembled/portrait_victory-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 34714,
+    "after_resize": 3140
+  },
+  "pass_all": true
+}

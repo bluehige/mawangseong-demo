@@ -1,0 +1,63 @@
+{
+  "counter_banner": {
+    "ko": "저지 성공!",
+    "en": "COUNTER!",
+    "zh_CN": "拦截成功！"
+  },
+  "casts": {
+    "thief_steal": {
+      "cast_seconds": 2.5,
+      "stun_seconds": 2.2,
+      "bonus_mana": 15,
+      "bonus_damage_ratio": 0.12,
+      "boss_damage_ratio": 0.05,
+      "cooldown": 7.0,
+      "label": {
+        "ko": "! 절도 시전",
+        "en": "! Stealing",
+        "zh_CN": "! 偷窃中"
+      }
+    },
+    "engineer_sabotage": {
+      "cast_seconds": 2.5,
+      "stun_seconds": 2.2,
+      "bonus_mana": 15,
+      "bonus_damage_ratio": 0.12,
+      "boss_damage_ratio": 0.05,
+      "cooldown": 7.0,
+      "label": {
+        "ko": "! 시설 파괴",
+        "en": "! Sabotage",
+        "zh_CN": "! 破坏设施"
+      }
+    },
+    "elite_surge": {
+      "cast_seconds": 2.2,
+      "stun_seconds": 2.0,
+      "bonus_mana": 15,
+      "bonus_damage_ratio": 0.12,
+      "boss_damage_ratio": 0.05,
+      "cooldown": 9.0,
+      "damage_mult": 1.75,
+      "label": {
+        "ko": "! 정예 강타",
+        "en": "! Elite Surge",
+        "zh_CN": "! 精英重击"
+      }
+    },
+    "boss_special": {
+      "cast_seconds": 2.8,
+      "stun_seconds": 1.6,
+      "bonus_mana": 20,
+      "bonus_damage_ratio": 0.12,
+      "boss_damage_ratio": 0.05,
+      "cooldown": 11.0,
+      "damage_mult": 1.85,
+      "label": {
+        "ko": "! 보스 강타",
+        "en": "! Boss Surge",
+        "zh_CN": "! 首领强击"
+      }
+    }
+  }
+}

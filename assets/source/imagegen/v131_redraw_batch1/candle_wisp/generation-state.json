@@ -1,0 +1,191 @@
+{
+  "targetSpecies": "candle_wisp",
+  "speciesIndex": 1,
+  "phase": "bible",
+  "directionIndex": 0,
+  "slotIndex": 0,
+  "attempt": 1,
+  "done": true,
+  "history": [
+    {
+      "species": "candle_wisp",
+      "phase": "bible",
+      "dir": "SE",
+      "slot": "idle",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/candle_wisp/bible-original.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-c284bd8b-1efa-4142-ae80-3f5eb857bc7c.png"
+    },
+    {
+      "species": "candle_wisp",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "idle",
+      "attempt": 1,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "height spread 6.58%, must be <= 4%; palette distance 28.49 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/candle_wisp/SE/idle/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-ee0ba5aa-0102-4384-bc3d-aed1a8b832ef.png"
+    },
+    {
+      "species": "candle_wisp",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "idle",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/candle_wisp/SE/idle/attempt2.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-d3882d05-172a-4af3-89df-3110bbb22d98.png"
+    },
+    {
+      "species": "candle_wisp",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "move",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/candle_wisp/SE/move/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-d2ad8b6d-5136-49e1-ac57-46bed307902a.png"
+    },
+    {
+      "species": "candle_wisp",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "attack",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/candle_wisp/SE/attack/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-cd4b7e15-0597-49cf-867d-0ee98385fd1c.png"
+    },
+    {
+      "species": "candle_wisp",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "skill",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/candle_wisp/SE/skill/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-c42da2bf-522a-4b59-96a0-d9de706e7929.png"
+    },
+    {
+      "species": "candle_wisp",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "hit",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/candle_wisp/SE/hit/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-ff251d52-b97a-4abb-ab91-0f3f645cee55.png"
+    },
+    {
+      "species": "candle_wisp",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "death",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/candle_wisp/SE/death/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-5420dfa8-afce-4783-a13b-5c0617cec601.png"
+    },
+    {
+      "species": "candle_wisp",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "idle",
+      "attempt": 1,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "height spread 5.92%, must be <= 4%; palette distance 26.85 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/candle_wisp/NE/idle/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-d0060141-45ac-4111-b8da-367e69b7f7ce.png"
+    },
+    {
+      "species": "candle_wisp",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "idle",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/candle_wisp/NE/idle/attempt2.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-6b7c30e9-4201-4a23-8f3b-391c31f2f472.png"
+    },
+    {
+      "species": "candle_wisp",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "move",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/candle_wisp/NE/move/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-c47321c7-cb45-4c37-adaf-f72827e66945.png"
+    },
+    {
+      "species": "candle_wisp",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "attack",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/candle_wisp/NE/attack/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-c19c62c3-d112-413d-9681-c72d85abd2f0.png"
+    },
+    {
+      "species": "candle_wisp",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "skill",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/candle_wisp/NE/skill/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-7168d2af-a8ab-4e90-82d6-630696b35a08.png"
+    },
+    {
+      "species": "candle_wisp",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "hit",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/candle_wisp/NE/hit/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-0f5237ab-286c-48b2-85b1-03a65fe1b5bb.png"
+    },
+    {
+      "species": "candle_wisp",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "death",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/candle_wisp/NE/death/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-7b9f0b8b-5a9e-470b-9025-2fc8ca4effbf.png"
+    }
+  ],
+  "calls": 15,
+  "idleAttempt": {},
+  "lastFailure": ""
+}

@@ -1,0 +1,21 @@
+{
+  "asset": "mimic_porter_surprise_box",
+  "kind": "bible",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/bible/attempt1.png",
+  "sha256": "cc8f065bdc6a0a7627dbc0687408332115d448d760a85fb031539641b1529445",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-1ed63e4f-252d-41f9-a19e-13fe747ff73f.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.35360642227038247,
+  "native_alpha": true,
+  "failures": [],
+  "pass_all": true
+}

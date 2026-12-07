@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "forms": 4,
+  "rows": 48,
+  "frames": 224,
+  "generation_count": 87,
+  "mapped_images": 162,
+  "missing": [],
+  "required_comparisons": 6,
+  "old_png_changes": 0,
+  "prohibited_changes": 0,
+  "godot": "NOT_RUN",
+  "full_review": "NOT_REQUESTED",
+  "source_policy": "UNSUPPORTED_SOURCE_ONLY"
+}

@@ -1,0 +1,12 @@
+{
+  "species": "rival_brassa_council_champion",
+  "size": [
+    1536,
+    1024
+  ],
+  "alpha_min": 0,
+  "alpha_max": 254,
+  "transparent_pixels": 748460,
+  "sha256": "275b17d487e64308e9fc3094ef7ab1335a7468dc25dfd992ebbf79911168289a",
+  "pass_all": true
+}

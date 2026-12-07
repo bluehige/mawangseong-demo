@@ -1,0 +1,286 @@
+{
+  "asset": "war_drummer_thunder_drum",
+  "kind": "row",
+  "direction": "NE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/NE/idle/attempt1.png",
+  "sha256": "2513bfffb8d500da93d1cb274fd243c2d354912893c4a42133c92a0f5718f6f5",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-2f5037a7-ae78-4ba3-9bea-70ee937afcca.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.7508076167801145,
+  "native_alpha": true,
+  "failures": [
+    "Human bible-to-idle comparison: rear body is horizontally mirrored. Approved NE bible has blue lightning ARC on SCREEN-LEFT and red scarf/cape tail on SCREEN-RIGHT; this row reverses them. Regenerate exact NE bible camera and sides, no second front face, keep paired mallets, huge front barrel with normal rear occlusion, horned helmet and broad banner arch. Clean native alpha, no whole-body halo."
+  ],
+  "frames": [
+    {
+      "slot": "idle",
+      "frame": 0,
+      "cell": 0,
+      "height": 179,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 44.07807227591562,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 1.6574585635359116,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "idle",
+      "frame": 1,
+      "cell": 1,
+      "height": 181,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 43.97384123811809,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 1.6574585635359116,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "idle",
+      "frame": 2,
+      "cell": 2,
+      "height": 179,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 44.210650174986455,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 1.6574585635359116,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "idle",
+      "frame": 3,
+      "cell": 3,
+      "height": 178,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 44.05611607817437,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 1.6574585635359116,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": false,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "consistency": {
+    "silhouette_area": [
+      18762,
+      19241,
+      18742,
+      18733
+    ],
+    "area_spread_fraction": 0.026921752033705185,
+    "area_cv": 0.011380390969827457,
+    "mean_rgb": [
+      [
+        122.3241095024656,
+        93.2002984483066,
+        78.29675231254731
+      ],
+      [
+        121.68747633911681,
+        92.87980498832238,
+        78.88897475754045
+      ],
+      [
+        121.87671258745713,
+        92.58214357526496,
+        77.94637209894353
+      ],
+      [
+        122.21342214610509,
+        93.33290472266101,
+        78.28919737983168
+      ]
+    ],
+    "max_pairwise_mean_rgb_distance": 1.0064355153228879,
+    "body_centroids": [
+      [
+        133.10308069502184,
+        148.82469885939665
+      ],
+      [
+        132.9157008471493,
+        146.79907489215736
+      ],
+      [
+        132.1081528118664,
+        148.90086436879736
+      ],
+      [
+        132.8703891528319,
+        148.89766721827792
+      ]
+    ],
+    "equipment_proxies": {
+      "iron_vest": {
+        "frames": [
+          {
+            "pixels": 3716,
+            "centroid": [
+              136.69698600645856,
+              144.69456404736275
+            ]
+          },
+          {
+            "pixels": 3868,
+            "centroid": [
+              135.8249741468459,
+              143.30739400206826
+            ]
+          },
+          {
+            "pixels": 3699,
+            "centroid": [
+              134.4065963773993,
+              144.6831576101649
+            ]
+          },
+          {
+            "pixels": 3853,
+            "centroid": [
+              135.71502725149233,
+              144.94445886322347
+            ]
+          }
+        ],
+        "presence_proxy": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "presence_fraction": 1.0,
+        "min_to_median_area_ratio": 0.9774078478002378,
+        "max_centroid_shift_px": 2.2904180316509417
+      }
+    },
+    "glow_bright_color_pixels": [
+      2348,
+      2460,
+      2267,
+      2300
+    ],
+    "limits": {
+      "area_spread": 0.18,
+      "mean_rgb_delta": 22,
+      "equipment_centroid_px": 10
+    },
+    "limitations": "Equipment is COLOR+REGION proxy, not semantic detection. Presence/occlusion and skill brighter-glow require human contact-sheet confirmation. Death silhouette/position changes are intentional and reported, not forced equal.",
+    "failures": [],
+    "pass_all": true
+  },
+  "transforms": [
+    {
+      "source_bbox": [
+        107,
+        206,
+        468,
+        570
+      ],
+      "scale": 0.4918918918918919,
+      "destination": [
+        39,
+        53
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        646,
+        198,
+        1013,
+        570
+      ],
+      "scale": 0.4918918918918919,
+      "destination": [
+        37,
+        50
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1196,
+        206,
+        1555,
+        570
+      ],
+      "scale": 0.4918918918918919,
+      "destination": [
+        39,
+        53
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1736,
+        206,
+        2097,
+        570
+      ],
+      "scale": 0.4918918918918919,
+      "destination": [
+        39,
+        53
+      ],
+      "body_foot232": true
+    }
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 63469,
+    "after_resize": 4343
+  },
+  "visible_islands": 28,
+  "island_owner_conflicts": 0,
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "particle_ownership": "whole connected visible islands: contained body seed owns entire fringe; seedless particles require unique nearest-body owner; touching bodies rejected; max distance30% source bay; bbox within own bay plus15% angled-equipment allowance",
+  "pass_all": false,
+  "assembled": "assets/source/imagegen/v140_promotion/batch2/war_drummer_thunder_drum/assembled/rows/NE/idle/attempt1.png",
+  "human_review_rejection": "Human bible-to-idle comparison: rear body is horizontally mirrored. Approved NE bible has blue lightning ARC on SCREEN-LEFT and red scarf/cape tail on SCREEN-RIGHT; this row reverses them. Regenerate exact NE bible camera and sides, no second front face, keep paired mallets, huge front barrel with normal rear occlusion, horned helmet and broad banner arch. Clean native alpha, no whole-body halo."
+}

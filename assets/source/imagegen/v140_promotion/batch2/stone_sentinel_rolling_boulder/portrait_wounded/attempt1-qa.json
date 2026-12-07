@@ -1,0 +1,27 @@
+{
+  "asset": "stone_sentinel_rolling_boulder",
+  "kind": "portrait_wounded",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/portrait_wounded/attempt1.png",
+  "sha256": "61d28906d5935dd38b22c1318c27fd0fabaa03d15476a198fd39942b4bd4e8b6",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-e1011d77-116c-4d34-8ee2-b719858a3640.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.24601466694138566,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_rolling_boulder/assembled/portrait_wounded-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 13972,
+    "after_resize": 1782
+  },
+  "pass_all": true
+}

@@ -1,0 +1,14 @@
+{
+  "source": "assets/source/imagegen/v140_promotion/spore_healer_rescue_lantern/bible-original.png",
+  "sha256": "f0328b6ba37fab1db47bba87f3588ca23d0636958bf3d65571badbbb0f53318d",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.48246372188024694,
+  "native_alpha": true,
+  "pass_all": true,
+  "failures": []
+}

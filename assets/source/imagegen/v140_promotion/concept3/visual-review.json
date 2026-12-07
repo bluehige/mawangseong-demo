@@ -1,0 +1,144 @@
+{
+  "task": "0183c",
+  "status": "TARGETED_VISUAL_PASS_USER_APPROVAL_PENDING",
+  "direct_view_count": 15,
+  "maximum_view_dimension": 960,
+  "images": [
+    {
+      "path": "tmp/v140_promotion/concept3/references-1.png",
+      "sha256": "190ba9462d3f38ed9c108c33b381ef86aaa88c028a1b0d8396d6ed049786cb85",
+      "size": [
+        960,
+        960
+      ]
+    },
+    {
+      "path": "tmp/v140_promotion/concept3/references-2.png",
+      "sha256": "5dcc60186b1508727aec352878616fd68b7310c6b66b48885dae91ff31bffe9e",
+      "size": [
+        960,
+        960
+      ]
+    },
+    {
+      "path": "tmp/v140_promotion/concept3/references-3.png",
+      "sha256": "b4ae109428e0563ee404c721a6b536ee70b23d42e048f96d7a51abf27c86d1f5",
+      "size": [
+        960,
+        960
+      ]
+    },
+    {
+      "path": "tmp/v140_promotion/concept3/references-4.png",
+      "sha256": "5ed26caadcb2b3250d386092bccc15ce12a70960947f177dca940d7b303ac7d2",
+      "size": [
+        960,
+        960
+      ]
+    },
+    {
+      "path": "tmp/v140_promotion/concept2/existing-six-baseline.png",
+      "sha256": "4263d726fa2bf7f489020032dfee5e6f3c0b786f2b41e818a0ee589e3dc3788a",
+      "size": [
+        960,
+        940
+      ]
+    },
+    {
+      "path": "tmp/v140_promotion/concept2/selected-tier2-reference.png",
+      "sha256": "e2b05018ce98806574afd8cc654d5f096800fbe7b5e31bce5070ce0baaf9a7f3",
+      "size": [
+        960,
+        520
+      ]
+    },
+    {
+      "path": "tmp/v140_promotion/concept3/interim-size-review.png",
+      "sha256": "a5104208442cc1962dcb4adba8e463756a449ea458d36bafa9070f9a1ecc1edb",
+      "size": [
+        960,
+        650
+      ]
+    },
+    {
+      "path": "tmp/v140_promotion/concept3/qa-contact-1.png",
+      "sha256": "91459fd80ac526f2e58f846f03860bf0cea6871d75326f877b6b78355a5424d2",
+      "size": [
+        960,
+        940
+      ]
+    },
+    {
+      "path": "tmp/v140_promotion/concept3/qa-contact-2.png",
+      "sha256": "3f4d2bbb982112733b18b8d5d2588385d9aa1bed3456737bdd749aab3400ccd0",
+      "size": [
+        960,
+        940
+      ]
+    },
+    {
+      "path": "tmp/v140_promotion/concept3/qa-contact-3.png",
+      "sha256": "dcbe8a1f9094511b86685bf1c699b7770bea6d1a64d96057cc9a1587b63f2847",
+      "size": [
+        960,
+        940
+      ]
+    },
+    {
+      "path": "tmp/v140_promotion/concept3/qa-contact-4.png",
+      "sha256": "d103a05a23582872cfaad4d02c897833211992d49589e473752dcfa2985eea52",
+      "size": [
+        960,
+        940
+      ]
+    },
+    {
+      "path": "tmp/v140_promotion/concept3/qa-contact-5.png",
+      "sha256": "245916ad8077691c916cc80300a2afc84c34643fe2c51a55e1b75bef2d3f77f1",
+      "size": [
+        960,
+        940
+      ]
+    },
+    {
+      "path": "tmp/v140_promotion/concept3/overview-1.png",
+      "sha256": "2d563308241d3f43c3fa6b2a1f95a4260a9b6cf27e34d9ab11ac8e4953828bd1",
+      "size": [
+        960,
+        936
+      ]
+    },
+    {
+      "path": "tmp/v140_promotion/concept3/overview-2.png",
+      "sha256": "bfb9780f53b35e03177aa68ff501292e37084bdfa6ec33731a244136d9dbd906",
+      "size": [
+        960,
+        790
+      ]
+    },
+    {
+      "path": "tmp/v140_promotion/concept3/overview-3.png",
+      "sha256": "1d0195b71754c11f712b345dfa24099fb859933987985c4209460f3ee135b36f",
+      "size": [
+        960,
+        790
+      ]
+    }
+  ],
+  "new_forms_reviewed": 28,
+  "retained_selected_forms": 4,
+  "checks": [
+    "All28 native transparent sources accepted by actual alpha, body foot232 and zero-edge gates.",
+    "All28 at128px color and black silhouette reviewed on five contact sheets.",
+    "Basic vs A/B silhouette and equipment are visibly distinct; user taste approval remains pending.",
+    "Three overview boards include all16 species and32 forms; Korean labels and behavior readable."
+  ],
+  "visual_variants": [
+    "kobold B: wide brim illusionist hat + hood cloak",
+    "map B: folded paper-dragon variant",
+    "doll B: Nubi inside bear, no separate external rider"
+  ],
+  "prohibited_image_processing": false,
+  "godot": "NOT_RUN",
+  "animation_and_portraits": "NOT_CREATED"
+}

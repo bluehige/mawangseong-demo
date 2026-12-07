@@ -1,0 +1,27 @@
+{
+  "asset": "kobold_scout_expedition_captain",
+  "kind": "portrait_victory",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/portrait_victory/attempt1.png",
+  "sha256": "09b9e90d441fd5c61e5b84fed24f0cfd953ee283a43a4f6d03c222e298897821",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-2fe425e3-dfe4-4a43-8133-0840e5a88e96.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.319987841141203,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/kobold_scout_expedition_captain/assembled/portrait_victory-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 29306,
+    "after_resize": 3324
+  },
+  "pass_all": true
+}

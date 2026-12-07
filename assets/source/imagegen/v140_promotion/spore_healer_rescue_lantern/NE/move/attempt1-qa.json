@@ -1,0 +1,258 @@
+{
+  "source": "assets\\source\\imagegen\\v140_promotion\\spore_healer_rescue_lantern\\NE\\move\\attempt1.png",
+  "sha256": "af0bfcf3bf8e3123214c868004740424ee337a659bafa7dd775d2b2015f5120c",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.7863732792039315,
+  "native_alpha": true,
+  "frames": [
+    {
+      "slot": "move",
+      "frame": 0,
+      "cell": 0,
+      "height": 151,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 27.976777728045366,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.6622516556291391,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "move",
+      "frame": 1,
+      "cell": 1,
+      "height": 151,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 28.14078917719472,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.6622516556291391,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "move",
+      "frame": 2,
+      "cell": 2,
+      "height": 151,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 28.12463929019745,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.6622516556291391,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "move",
+      "frame": 3,
+      "cell": 3,
+      "height": 151,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 28.32918640715468,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.6622516556291391,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "move",
+      "frame": 4,
+      "cell": 4,
+      "height": 150,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 28.696392367949073,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.6622516556291391,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "move",
+      "frame": 5,
+      "cell": 5,
+      "height": 151,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 28.17919663109407,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 0.6622516556291391,
+      "height_limit_percent": 4,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": false,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "source_sha256": "af0bfcf3bf8e3123214c868004740424ee337a659bafa7dd775d2b2015f5120c",
+  "source_size": [
+    2172,
+    724
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 45775,
+    "after_resize": 3855
+  },
+  "component_gutters": [
+    86.68333173107735,
+    86.68333173107735,
+    86.28441342444185,
+    86.28441342444185,
+    88.07383266328314,
+    89.10667763978185
+  ],
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "source_solid_micro_islands": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "transforms": [
+    {
+      "source_bbox": [
+        53,
+        240,
+        335,
+        529
+      ],
+      "destination": [
+        54,
+        81
+      ],
+      "scale": 0.5241379310344828,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        415,
+        240,
+        692,
+        529
+      ],
+      "destination": [
+        55,
+        81
+      ],
+      "scale": 0.5241379310344828,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        774,
+        240,
+        1050,
+        529
+      ],
+      "destination": [
+        55,
+        81
+      ],
+      "scale": 0.5241379310344828,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        1132,
+        240,
+        1407,
+        529
+      ],
+      "destination": [
+        56,
+        81
+      ],
+      "scale": 0.5241379310344828,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        1490,
+        240,
+        1764,
+        530
+      ],
+      "destination": [
+        56,
+        81
+      ],
+      "scale": 0.5241379310344828,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        1847,
+        240,
+        2118,
+        529
+      ],
+      "destination": [
+        57,
+        81
+      ],
+      "scale": 0.5241379310344828,
+      "solid_foot": 232
+    }
+  ],
+  "palette_limit": 75,
+  "failures": [
+    "Visual QA: front-facing frame(s) in required NE rear-view row"
+  ],
+  "pass_all": false,
+  "assembled": "assets/source/imagegen/v140_promotion/spore_healer_rescue_lantern/assembled/rows/NE/move/attempt1.png",
+  "mechanical_pass_all": true
+}

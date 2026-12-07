@@ -1,0 +1,23 @@
+{
+  "asset": "candle_wisp_chandelier",
+  "kind": "row",
+  "direction": "NE",
+  "slot": "attack",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/candle_wisp_chandelier/NE/attack/attempt1.png",
+  "sha256": "4ddd0c0d537685512b2f4e719e8bcf8a19cfef25519f09a87785211cf571a4e3",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-49406ec2-8901-404a-9c3d-9594368e1397.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 253,
+  "transparent_fraction": 0.0005748705269476919,
+  "native_alpha": true,
+  "failures": [
+    "Missing full-body group in source bay"
+  ],
+  "pass_all": false
+}

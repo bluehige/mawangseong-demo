@@ -1,0 +1,177 @@
+{
+  "asset": "mimic_porter_golden_vault",
+  "kind": "row",
+  "direction": "SE",
+  "slot": "hit",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/SE/hit/attempt1.png",
+  "sha256": "81079556e3e78671a8bd2563eedd1c79e0cb6ed064d2c7521347efa187ba4121",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-c0c612ad-05f8-4281-acbd-845792f4a8fe.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.8609105847399856,
+  "native_alpha": true,
+  "failures": [],
+  "frames": [
+    {
+      "slot": "hit",
+      "frame": 0,
+      "cell": 0,
+      "height": 199,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 66.96684097328092,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 15.577889447236181,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "hit",
+      "frame": 1,
+      "cell": 1,
+      "height": 168,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 65.59108960618993,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 15.577889447236181,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": false,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "consistency": {
+    "silhouette_area": [
+      25740,
+      24346
+    ],
+    "area_spread_fraction": 0.05566425747713932,
+    "area_cv": 0.02783212873856966,
+    "mean_rgb": [
+      [
+        148.61859322615948,
+        99.24763941888574,
+        45.189664762410544
+      ],
+      [
+        151.82696033205096,
+        102.520667200827,
+        47.84019331763813
+      ]
+    ],
+    "max_pairwise_mean_rgb_distance": 5.2944907186246635,
+    "body_centroids": [
+      [
+        117.20361305361305,
+        147.35897435897436
+      ],
+      [
+        116.99182617267724,
+        157.6686519346094
+      ]
+    ],
+    "equipment_proxies": {
+      "teal_gems": {
+        "frames": [
+          {
+            "pixels": 593,
+            "centroid": [
+              101.12816188870151,
+              122.92074198988196
+            ]
+          },
+          {
+            "pixels": 679,
+            "centroid": [
+              113.09425625920471,
+              129.45655375552283
+            ]
+          }
+        ],
+        "presence_proxy": [
+          1,
+          1
+        ],
+        "presence_fraction": 1.0,
+        "min_to_median_area_ratio": 0.9323899371069182,
+        "max_centroid_shift_px": 13.634670876837403
+      }
+    },
+    "glow_bright_color_pixels": [
+      8182,
+      7801
+    ],
+    "limits": {
+      "area_spread": 0.4,
+      "mean_rgb_delta": 35,
+      "equipment_centroid_px": null
+    },
+    "limitations": "Equipment is COLOR+REGION proxy, not semantic detection. Presence/occlusion and skill brighter-glow require human contact-sheet confirmation. Death silhouette/position changes are intentional and reported, not forced equal.",
+    "failures": [],
+    "pass_all": true
+  },
+  "transforms": [
+    {
+      "source_bbox": [
+        348,
+        196,
+        755,
+        567
+      ],
+      "scale": 0.5395348837209303,
+      "destination": [
+        18,
+        32
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1416,
+        255,
+        1846,
+        567
+      ],
+      "scale": 0.5395348837209303,
+      "destination": [
+        12,
+        64
+      ],
+      "body_foot232": true
+    }
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 35356,
+    "after_resize": 2197
+  },
+  "visible_islands": 25,
+  "island_owner_conflicts": 0,
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "particle_ownership": "whole connected visible islands: contained body seed owns entire fringe; seedless particles require unique nearest-body owner; touching bodies rejected; max distance30% source bay; bbox within own bay plus15% angled-equipment allowance",
+  "pass_all": true,
+  "assembled": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_golden_vault/assembled/rows/SE/hit/attempt1.png"
+}

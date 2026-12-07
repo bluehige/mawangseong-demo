@@ -1,0 +1,12 @@
+{
+  "species": "choir_exorcist",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 756534,
+  "sha256": "80bbb84df3643f5ab17a2307092e8c92b0265760d46afe930ef2184113118ab4",
+  "pass_all": true
+}

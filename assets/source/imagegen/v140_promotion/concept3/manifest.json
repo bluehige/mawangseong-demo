@@ -1,0 +1,2369 @@
+{
+  "task": "0183c",
+  "target_version": "1.4.0",
+  "start_sha": "fd9b7ec4f264f25e82798c5ea95eb1bf8977e662",
+  "runtime_connection": false,
+  "forms": [
+    {
+      "id": "kobold_scout_expedition_captain",
+      "monster_id": "kobold_scout",
+      "branch": "expedition_captain",
+      "display_name": "원정 선장 로로",
+      "display_name_en": "Expedition Captain Roro",
+      "display_name_zh_CN": "远征船长洛洛",
+      "behavior_axis": "원정 결산·동료 성장",
+      "role_summary": "원정을 이끌어 보상을 늘리고 함께 돌아온 동료를 성장시킨다.",
+      "implementation_grade": "다",
+      "appearance_direction": "큰 삼각 선장 모자, 금장 긴 선장 코트, 큰 망원경과 깃발, 등에 보물 지도 통, 빛나는 금 단추로 5요소를 바꾼다. 초록갈색 피부·긴 주둥이·작은 뿔만 유지. 금색·아이보리 보조색, 위로 높은 당당한 선장 실루엣.",
+      "prompt_direction": "A brave kobold EXPEDITION CAPTAIN in a HUGE tricorn hat, long structured navy-and-ivory captain coat with glowing gold buttons, large brass telescope, tall gold-tipped expedition flag and treasure-map tube on the back. High heroic vertical silhouette, proud experienced SE stride. Green-brown reptile face remains visible. Gold and ivory accents.",
+      "stat_multipliers": {
+        "max_hp": 1.08,
+        "move_speed": 1.08
+      },
+      "skill_upgrade": {
+        "skill_id": "rumor_boost",
+        "skill_display_name": "소문 부풀리기",
+        "baseline": "전투 악명 +8, CD18초. 원정 보상·동료 경험치 효과는 없음.",
+        "baseline_data": {
+          "display_name": "소문 부풀리기",
+          "icon": "res://assets/sprites/ui/skills/skill_rumor_boost.png",
+          "cost_mana": 0,
+          "cooldown": 18,
+          "description": "이번 전투의 악명 보상을 조금 올립니다."
+        },
+        "summary": "초안: 전투 효과는 유지. 성공 원정의 기본 금화 보상 +12%, 생환한 동행 몬스터 경험치 +15%(자신 제외), 결산당 1회.",
+        "draft_parameters": {
+          "expedition_gold_multiplier": 1.12,
+          "companion_xp_multiplier": 1.15,
+          "settlement_once": true
+        }
+      },
+      "implementation_rules": [
+        "소문 부풀리기의 원정 보고 확장으로 성공 결산 이벤트에 1회만 적용; 전투 CD로 원정 보상을 반복 지급하지 않는다.",
+        "동행 명단·생환 상태가 있는 몬스터만 경험치를 받는다. 악명·위험도는 바꾸지 않아 기존 원정 특화와 역할을 나눈다.",
+        "원정 중 방어 AI 없음. 복귀 뒤 전투 소문 효과는 기존 그대로이며 전투 시트 제작은 이번에 불필요하다."
+      ],
+      "minimal_ai_rules": [
+        "소문 부풀리기의 원정 보고 확장으로 성공 결산 이벤트에 1회만 적용; 전투 CD로 원정 보상을 반복 지급하지 않는다.",
+        "동행 명단·생환 상태가 있는 몬스터만 경험치를 받는다. 악명·위험도는 바꾸지 않아 기존 원정 특화와 역할을 나눈다.",
+        "원정 중 방어 AI 없음. 복귀 뒤 전투 소문 효과는 기존 그대로이며 전투 시트 제작은 이번에 불필요하다."
+      ],
+      "ai_behavior": "NEW_PROMOTION_RULES_REQUIRED",
+      "role_tag": "expedition_captain",
+      "needs_new_ai": true,
+      "stage": 1,
+      "required_level": 3,
+      "required_flags": [
+        "campaign_chapter_two_started"
+      ],
+      "cost": {
+        "gold": 120,
+        "mana": 60,
+        "infamy": 20
+      },
+      "draft_status": "DRAFT_NOT_CONNECTED",
+      "balance_note": "모든 수치 초안 — 밸런스 미확정, 게임 미연결",
+      "nominal_join_day_draft": 1,
+      "unlock_day": 12,
+      "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+      "integration_note": "설계 초안 전용. 새 스킬ID 없음. 기존 skill_id 한 개의 조건부 확장만 정의하며 코드·런타임 미연결.",
+      "appearance_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "appearance_intensity": "2단계(과감)",
+      "scale_draft": 1.23,
+      "behavior_group": "원정 결산·동료 성장",
+      "specialization_reference": {
+        "rolo_trail_master": {
+          "display_name": "흔적 장인",
+          "effect": "가짜 발자국 감속 +10%, 범위 +1칸."
+        },
+        "rolo_raid_captain": {
+          "display_name": "원정대장",
+          "effect": "원정 악명 보상 +10%, 원정 위험 -1."
+        }
+      },
+      "combat_sheet_requirement": "A: 원정 전용 역할에는 불필요. 향후 방어 복귀 연출 재사용 시 별도 제작 판단."
+    },
+    {
+      "id": "kobold_scout_thousand_tracks",
+      "monster_id": "kobold_scout",
+      "branch": "thousand_tracks",
+      "display_name": "천 발자국 로로",
+      "display_name_en": "Thousand Tracks Roro",
+      "display_name_zh_CN": "千踪幻术洛洛",
+      "behavior_axis": "다중 가짜 경로",
+      "role_summary": "여러 갈래 가짜 발자국으로 적 무리의 진로를 흩뜨린다.",
+      "implementation_grade": "다",
+      "appearance_direction": "큰 뾰족 두건과 넓은 환술 망토, 보석 버클 로브, 등불 여러 개를 단 긴 장대, 등 뒤 부채꼴 빛 발자국으로 5요소 변화. 초록갈색 피부·주둥이·뿔 유지. 보라·청록 보조색, 옆으로 넓은 망토와 경로 소품, 노련한 장난기.",
+      "prompt_direction": "A kobold master PATH ILLUSIONIST, enormous pointed hood and broad violet cloak with teal jewel clasps; long horizontal lantern pole carrying several luminous teal lanterns; three compact curling trails of glowing footprints fan out behind the shoulders ABOVE the feet. Wide spreading silhouette, sly confident kind smile. Not a ship captain.",
+      "stat_multipliers": {
+        "max_hp": 1.08,
+        "def": 1.06
+      },
+      "skill_upgrade": {
+        "skill_id": "false_footprints",
+        "skill_display_name": "가짜 발자국",
+        "baseline": "반경260px, 3초 이동속도×0.62, CD9초; 현재 실행부는 둔화·위협 지정이며 다중 경로 없음.",
+        "baseline_data": {
+          "display_name": "가짜 발자국",
+          "icon": "res://assets/sprites/ui/skills/skill_false_footprints.png",
+          "cost_mana": 0,
+          "cooldown": 9,
+          "description": "가까운 적들에게 가짜 흔적을 남겨 3초 동안 이동 속도를 낮춥니다."
+        },
+        "summary": "초안: 반경260px의 일반 적 최대5명을 3개 가짜 경로에 나누어 3초 유도. 기존 둔화×0.62·CD9 유지.",
+        "draft_parameters": {
+          "false_paths": 3,
+          "max_redirect_targets": 5,
+          "redirect_seconds": 3.0
+        }
+      },
+      "implementation_rules": [
+        "방어 복귀 시에만 사용. 적을 거리순으로 뽑아 서로 다른 3개 유효 경로점에 순환 배정한다.",
+        "벽·미개방 방·층 경계를 넘지 않으며 보스는 경로 강제 없이 기존 둔화만 받는다.",
+        "3초 또는 경로점 도착 후 원래 목표를 복구한다. 로로B는 향후 SE/NE 전투 시트가 필요하다."
+      ],
+      "minimal_ai_rules": [
+        "방어 복귀 시에만 사용. 적을 거리순으로 뽑아 서로 다른 3개 유효 경로점에 순환 배정한다.",
+        "벽·미개방 방·층 경계를 넘지 않으며 보스는 경로 강제 없이 기존 둔화만 받는다.",
+        "3초 또는 경로점 도착 후 원래 목표를 복구한다. 로로B는 향후 SE/NE 전투 시트가 필요하다."
+      ],
+      "ai_behavior": "NEW_PROMOTION_RULES_REQUIRED",
+      "role_tag": "thousand_tracks",
+      "needs_new_ai": true,
+      "stage": 1,
+      "required_level": 3,
+      "required_flags": [
+        "campaign_chapter_two_started"
+      ],
+      "cost": {
+        "gold": 140,
+        "mana": 80,
+        "infamy": 20
+      },
+      "draft_status": "DRAFT_NOT_CONNECTED",
+      "balance_note": "모든 수치 초안 — 밸런스 미확정, 게임 미연결",
+      "nominal_join_day_draft": 1,
+      "unlock_day": 12,
+      "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+      "integration_note": "설계 초안 전용. 새 스킬ID 없음. 기존 skill_id 한 개의 조건부 확장만 정의하며 코드·런타임 미연결.",
+      "required_bond": 25,
+      "appearance_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "appearance_intensity": "2단계(과감)",
+      "scale_draft": 1.23,
+      "behavior_group": "가짜 목표·경로 유도",
+      "specialization_reference": {
+        "rolo_trail_master": {
+          "display_name": "흔적 장인",
+          "effect": "가짜 발자국 감속 +10%, 범위 +1칸."
+        },
+        "rolo_raid_captain": {
+          "display_name": "원정대장",
+          "effect": "원정 악명 보상 +10%, 원정 위험 -1."
+        }
+      },
+      "concept_visual_variant": "시안 채택 세부: 두건은 챙 넓은 뾰족 환술사 모자+후드 망토로 해석했다. 원정 선장의 삼각 모자/수직 코트와 더 명확히 구별되고 등불 장대를 유지한다.",
+      "combat_sheet_requirement": "B: 방어 복귀 시 사용하므로 후속 SE/NE 전투 시트 필요. 이번에는 콘셉트 한 컷만."
+    },
+    {
+      "id": "stone_sentinel_wall_colossus",
+      "monster_id": "stone_sentinel",
+      "branch": "wall_colossus",
+      "display_name": "성벽 거인 돌콩",
+      "display_name_en": "Wall Colossus Dolkong",
+      "display_name_zh_CN": "城墙巨像石豆",
+      "behavior_axis": "고정 길목 점유",
+      "role_summary": "뿌리내린 몸으로 넓은 길목을 막고 더 넓은 석맥 파동을 보낸다.",
+      "implementation_grade": "다",
+      "appearance_direction": "암회색 돌·작은 뿔·호박 눈 유지. 몸통은 성탑 중갑, 머리는 성가퀴 왕관, 어깨는 성벽 흉벽, 가슴은 빛나는 호박 핵, 등은 덩굴 망토로 5요소 변화. 높고 각진 성탑 축, 은회색·호박빛, 든든한 정면 버팀.",
+      "prompt_direction": "A towering charcoal BASALT CASTLE-TOWER GOLEM with crenellated crown, huge battlement shoulder armor, squared castle-tower torso, bright AMBER crystal chest core and trailing deep green vines. Small original gargoyle horns and warm amber eyes remain. Tall architectural vertical silhouette, heroic rooted stance, silver-gray stone and amber glow.",
+      "stat_multipliers": {
+        "max_hp": 1.2,
+        "def": 1.1
+      },
+      "skill_upgrade": {
+        "skill_id": "rooted_guard",
+        "skill_display_name": "뿌리내린 수호",
+        "baseline": "뿌리내린 수호 8초 DEF+5·피해25% 감소, CD10초. 석맥 파동 기준 반경180px·피해32·2.5초 속도×0.7.",
+        "baseline_data": {
+          "display_name": "뿌리내린 수호",
+          "icon": "res://assets/sprites/ui/skills/skill_hold_corridor.png",
+          "cost_mana": 0,
+          "cooldown": 10,
+          "description": "8초 동안 방어력 +5와 받는 피해 25% 감소를 얻습니다."
+        },
+        "summary": "초안: 수호 8초 동안 이동 고정·통로 폭 최대1.5칸 차단. 수호 중 기존 석맥 파동 시전의 반경만180→230px, 피해·CD는 유지.",
+        "draft_parameters": {
+          "guard_seconds": 8,
+          "blocking_width_cells": 1.5,
+          "conditional_pulse_radius": 230
+        }
+      },
+      "implementation_rules": [
+        "수호 자세에 임시 점유체를 만들되 아군 통행과 비행 적은 막지 않고 해제·사망 때 즉시 제거한다.",
+        "강화 대상 ID는 rooted_guard 하나. 석맥 파동 자체의 상시 수치·사용 횟수는 변경하지 않고 자세 중 범위 보정만 받는다.",
+        "우회 가능한 경로에서만 점유체를 허용하며 보스 밀어내기 면역을 관통하지 않는다."
+      ],
+      "minimal_ai_rules": [
+        "수호 자세에 임시 점유체를 만들되 아군 통행과 비행 적은 막지 않고 해제·사망 때 즉시 제거한다.",
+        "강화 대상 ID는 rooted_guard 하나. 석맥 파동 자체의 상시 수치·사용 횟수는 변경하지 않고 자세 중 범위 보정만 받는다.",
+        "우회 가능한 경로에서만 점유체를 허용하며 보스 밀어내기 면역을 관통하지 않는다."
+      ],
+      "ai_behavior": "NEW_PROMOTION_RULES_REQUIRED",
+      "role_tag": "wall_colossus",
+      "needs_new_ai": true,
+      "stage": 1,
+      "required_level": 3,
+      "required_flags": [
+        "campaign_chapter_two_started"
+      ],
+      "cost": {
+        "gold": 120,
+        "mana": 60,
+        "infamy": 20
+      },
+      "draft_status": "DRAFT_NOT_CONNECTED",
+      "balance_note": "모든 수치 초안 — 밸런스 미확정, 게임 미연결",
+      "nominal_join_day_draft": 9,
+      "unlock_day": 13,
+      "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+      "integration_note": "설계 초안 전용. 새 스킬ID 없음. 기존 skill_id 한 개의 조건부 확장만 정의하며 코드·런타임 미연결.",
+      "appearance_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "appearance_intensity": "2단계(과감)",
+      "scale_draft": 1.18,
+      "behavior_group": "고정 길목 점유",
+      "specialization_reference": {
+        "dolkong_gate_stone": {
+          "display_name": "성문석",
+          "effect": "입구 방어선 방어력 +5."
+        },
+        "dolkong_quake": {
+          "display_name": "땅울림",
+          "effect": "석상 파동 범위 +1칸, 1초 기절."
+        }
+      }
+    },
+    {
+      "id": "stone_sentinel_rolling_boulder",
+      "monster_id": "stone_sentinel",
+      "branch": "rolling_boulder",
+      "display_name": "구름바위 돌콩",
+      "display_name_en": "Rolling Boulder Dolkong",
+      "display_name_zh_CN": "滚石石豆",
+      "behavior_axis": "선형 굴림 밀기",
+      "role_summary": "길을 따라 굴러가며 앞의 적 줄을 밀어낸다.",
+      "implementation_grade": "다",
+      "appearance_direction": "암회색 바위·뿔·호박 눈 유지. 둥근 바위 판금, 낮은 둥근 투구, 거대한 돌 건틀릿, 등 원형 돌 고리, 주황 용암 균열 발광으로 5요소 변화. 옆으로 낮고 넓은 구체 축, 검정·주황, 앞으로 구를 듯 자신 있는 자세.",
+      "prompt_direction": "A broad ROUND BOULDER-armored charcoal gargoyle, huge curved rock plates form a nearly spherical body, enormous stone gauntlets, low rounded rock helmet with tiny horns, circular back rock plates. Controlled orange molten cracks glow between plates, not actual destructive fire. Low wide forward rolling-ready SE pose, friendly amber eyes. No castle towers.",
+      "stat_multipliers": {
+        "max_hp": 1.12,
+        "atk": 1.12
+      },
+      "skill_upgrade": {
+        "skill_id": "stone_pulse",
+        "skill_display_name": "석맥 파동",
+        "baseline": "반경180px 피해32·2.5초 속도×0.7, CD9초·마나16. 이동·밀치기 없음.",
+        "baseline_data": {
+          "display_name": "석맥 파동",
+          "icon": "res://assets/sprites/ui/skills/skill_quick_slash.png",
+          "cost_mana": 16,
+          "cooldown": 9,
+          "description": "주변 적들에게 피해를 주고 이동 속도를 낮춥니다."
+        },
+        "summary": "초안: 제자리 파동 대신 길 방향 최대2칸 굴림, 접촉 적마다 피해32 1회·일반 적0.75칸 밀침. 도착 파동 반경120px, 총 타격은 대상당1회.",
+        "draft_parameters": {
+          "roll_distance_cells": 2,
+          "push_cells": 0.75,
+          "end_radius_px": 120,
+          "hits_per_target": 1
+        }
+      },
+      "implementation_rules": [
+        "길 그래프의 다음 적 방향으로만 굴리고 벽·다리 끝 앞에서 멈춘다; 같은 적 중복 타격은 토큰으로 막는다.",
+        "보스·고정 적은 피해·기존 둔화만, 일반 적은 안전 경로 안에서 밀린다.",
+        "굴림 동안 기본 공격 정지, 도착 후 원래 배치 반경으로 복귀한다."
+      ],
+      "minimal_ai_rules": [
+        "길 그래프의 다음 적 방향으로만 굴리고 벽·다리 끝 앞에서 멈춘다; 같은 적 중복 타격은 토큰으로 막는다.",
+        "보스·고정 적은 피해·기존 둔화만, 일반 적은 안전 경로 안에서 밀린다.",
+        "굴림 동안 기본 공격 정지, 도착 후 원래 배치 반경으로 복귀한다."
+      ],
+      "ai_behavior": "NEW_PROMOTION_RULES_REQUIRED",
+      "role_tag": "rolling_boulder",
+      "needs_new_ai": true,
+      "stage": 1,
+      "required_level": 3,
+      "required_flags": [
+        "campaign_chapter_two_started"
+      ],
+      "cost": {
+        "gold": 140,
+        "mana": 80,
+        "infamy": 20
+      },
+      "draft_status": "DRAFT_NOT_CONNECTED",
+      "balance_note": "모든 수치 초안 — 밸런스 미확정, 게임 미연결",
+      "nominal_join_day_draft": 9,
+      "unlock_day": 13,
+      "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+      "integration_note": "설계 초안 전용. 새 스킬ID 없음. 기존 skill_id 한 개의 조건부 확장만 정의하며 코드·런타임 미연결.",
+      "required_bond": 25,
+      "appearance_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "appearance_intensity": "2단계(과감)",
+      "scale_draft": 1.18,
+      "behavior_group": "적 밀기",
+      "specialization_reference": {
+        "dolkong_gate_stone": {
+          "display_name": "성문석",
+          "effect": "입구 방어선 방어력 +5."
+        },
+        "dolkong_quake": {
+          "display_name": "땅울림",
+          "effect": "석상 파동 범위 +1칸, 1초 기절."
+        }
+      }
+    },
+    {
+      "id": "war_drummer_marching_maestro",
+      "monster_id": "war_drummer",
+      "branch": "marching_maestro",
+      "display_name": "행진 악단장 두둠",
+      "display_name_en": "Marching Maestro Dudum",
+      "display_name_zh_CN": "行进乐队长咚咚",
+      "behavior_axis": "박자 동기 공격",
+      "role_summary": "장단으로 아군의 공격을 재촉하고 네 번째 박자에 함께 강타한다.",
+      "implementation_grade": "다",
+      "appearance_direction": "해골 같은 귀여운 얼굴·빨강 두건·금빛 북 모티프 유지. 큰 깃털 악단장 모자, 금술 제복, 등에 여러 크기 북, 지휘봉 겸 큰 북채, 떠다니는 금빛 음표로 5요소 변화. 위로 높은 행진 제복, 빨강·금색, 당당한 행진.",
+      "prompt_direction": "A cheerful skeleton-goblin MARCHING BANDMASTER wearing a towering feathered red shako over red headwrap, crisp red-and-ivory uniform with gold tassels, several sizable brass drums in a ONE-MAN-BAND rack on the back, large baton drumsticks, compact glowing golden music notes. Proud marching SE stance, tall vertical silhouette, friendly original skull face.",
+      "stat_multipliers": {
+        "max_hp": 1.08,
+        "atk": 1.08
+      },
+      "skill_upgrade": {
+        "skill_id": "war_rhythm",
+        "skill_display_name": "진군 장단",
+        "baseline": "같은 방 아군 DEF+2 7초, CD11초·마나14. 공격속도·박자 카운터 없음.",
+        "baseline_data": {
+          "display_name": "진군 장단",
+          "icon": "res://assets/sprites/ui/skills/skill_rumor_boost.png",
+          "cost_mana": 14,
+          "cooldown": 11,
+          "description": "같은 방 아군에게 7초 동안 방어력 +2를 부여합니다."
+        },
+        "summary": "초안: DEF+2 7초 유지 + 공격속도15% 증가. 1.5초마다 박자, 네 번째(6초)에 범위 내 아군 각자의 다음 기본 공격 피해+25%, 1회.",
+        "draft_parameters": {
+          "attack_speed_bonus": 0.15,
+          "beat_interval": 1.5,
+          "fourth_beat_next_hit_multiplier": 1.25
+        }
+      },
+      "implementation_rules": [
+        "같은 장단의 시간축 하나를 공유하며 대상마다 독립 중첩하지 않는다.",
+        "4박 직전 범위에 있는 살아 있는 아군만 다음 기본 공격 1회를 강화, 2초 내 미사용 시 소멸한다.",
+        "기존 버팀 박자 회복·리듬 특화의 적 약화 수치는 변경하지 않고 속도/합주 효과만 승급 층에서 처리한다."
+      ],
+      "minimal_ai_rules": [
+        "같은 장단의 시간축 하나를 공유하며 대상마다 독립 중첩하지 않는다.",
+        "4박 직전 범위에 있는 살아 있는 아군만 다음 기본 공격 1회를 강화, 2초 내 미사용 시 소멸한다.",
+        "기존 버팀 박자 회복·리듬 특화의 적 약화 수치는 변경하지 않고 속도/합주 효과만 승급 층에서 처리한다."
+      ],
+      "ai_behavior": "NEW_PROMOTION_RULES_REQUIRED",
+      "role_tag": "marching_maestro",
+      "needs_new_ai": true,
+      "stage": 1,
+      "required_level": 3,
+      "required_flags": [
+        "campaign_chapter_two_started"
+      ],
+      "cost": {
+        "gold": 120,
+        "mana": 60,
+        "infamy": 20
+      },
+      "draft_status": "DRAFT_NOT_CONNECTED",
+      "balance_note": "모든 수치 초안 — 밸런스 미확정, 게임 미연결",
+      "nominal_join_day_draft": 12,
+      "unlock_day": 16,
+      "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+      "integration_note": "설계 초안 전용. 새 스킬ID 없음. 기존 skill_id 한 개의 조건부 확장만 정의하며 코드·런타임 미연결.",
+      "appearance_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "appearance_intensity": "2단계(과감)",
+      "scale_draft": 1.23,
+      "behavior_group": "박자 동기 공격",
+      "specialization_reference": {
+        "dudum_war_band": {
+          "display_name": "전투 악단",
+          "effect": "리듬 버프 범위 +1칸."
+        },
+        "dudum_lullaby": {
+          "display_name": "자장 북",
+          "effect": "리듬 대신 주변 적 공격 속도 -15%."
+        }
+      }
+    },
+    {
+      "id": "war_drummer_thunder_drum",
+      "monster_id": "war_drummer",
+      "branch": "thunder_drum",
+      "display_name": "천둥 북 두둠",
+      "display_name_en": "Thunder Drum Dudum",
+      "display_name_zh_CN": "雷鸣战鼓咚咚",
+      "behavior_axis": "방사 충격 정지",
+      "role_summary": "거대한 북의 충격파로 적 무리를 멈추고 사방으로 밀어낸다.",
+      "implementation_grade": "나",
+      "appearance_direction": "귀여운 해골 얼굴·빨강 천·금빛 북 유지. 뿔투구, 철테 전투 조끼, 몸 옆을 넓게 채우는 초대형 전고, 번개 북채, 등 뒤 푸른 번개 고리로 5요소 변화. 철색·푸른 번개, 옆으로 넓은 북 실루엣, 안정된 연주 자세.",
+      "prompt_direction": "A warm cute skull-faced goblin THUNDER DRUMMER wearing a rounded horned iron helmet and red scarf, reinforced iron ceremonial vest, a HUGE thunder-rune barrel war drum carried ACROSS the body, oversized lightning-shaped mallets, a controlled blue lightning arc behind the drum. Broad low horizontal silhouette, stable powerful SE drumming pose. Gold drum body remains, blue and iron accents.",
+      "stat_multipliers": {
+        "max_hp": 1.12,
+        "def": 1.08
+      },
+      "skill_upgrade": {
+        "skill_id": "war_rhythm",
+        "skill_display_name": "진군 장단",
+        "baseline": "아군 DEF+2 7초, CD11초·마나14. 자장 북 특화는 반경180px 적 공격간격×(1/0.85≈1.17647)의 적대 장단 분기가 이미 있음.",
+        "baseline_data": {
+          "display_name": "진군 장단",
+          "icon": "res://assets/sprites/ui/skills/skill_rumor_boost.png",
+          "cost_mana": 14,
+          "cooldown": 11,
+          "description": "같은 방 아군에게 7초 동안 방어력 +2를 부여합니다."
+        },
+        "summary": "초안: 장단의 아군 방어 버프를 반경200px 적 충격파로 교체: 일반 적 행동정지0.8초·바깥쪽0.5칸 밀침. CD11·마나14 유지.",
+        "draft_parameters": {
+          "replace_guard_buff": true,
+          "shock_radius_px": 200,
+          "interrupt_seconds": 0.8,
+          "radial_push_cells": 0.5
+        }
+      },
+      "implementation_rules": [
+        "기존 적대 장단 분기와 범위 조회를 재사용하고 버프 대신 정지·밀침을 적용한다.",
+        "보스는 정지0.25초만, 밀침 없음. 벽 뒤·불통 경로로 적을 보내지 않는다.",
+        "어느 특화여도 방어/적 공격간격 기본효과와 중복 지급하지 않고 해당 장단의 교체 규칙을 1회 적용한다."
+      ],
+      "minimal_ai_rules": [
+        "기존 적대 장단 분기와 범위 조회를 재사용하고 버프 대신 정지·밀침을 적용한다.",
+        "보스는 정지0.25초만, 밀침 없음. 벽 뒤·불통 경로로 적을 보내지 않는다.",
+        "어느 특화여도 방어/적 공격간격 기본효과와 중복 지급하지 않고 해당 장단의 교체 규칙을 1회 적용한다."
+      ],
+      "ai_behavior": "NEW_PROMOTION_RULES_REQUIRED",
+      "role_tag": "thunder_drum",
+      "needs_new_ai": true,
+      "stage": 1,
+      "required_level": 3,
+      "required_flags": [
+        "campaign_chapter_two_started"
+      ],
+      "cost": {
+        "gold": 140,
+        "mana": 80,
+        "infamy": 20
+      },
+      "draft_status": "DRAFT_NOT_CONNECTED",
+      "balance_note": "모든 수치 초안 — 밸런스 미확정, 게임 미연결",
+      "nominal_join_day_draft": 12,
+      "unlock_day": 16,
+      "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+      "integration_note": "설계 초안 전용. 새 스킬ID 없음. 기존 skill_id 한 개의 조건부 확장만 정의하며 코드·런타임 미연결.",
+      "required_bond": 25,
+      "appearance_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "appearance_intensity": "2단계(과감)",
+      "scale_draft": 1.23,
+      "behavior_group": "적 밀기",
+      "specialization_reference": {
+        "dudum_war_band": {
+          "display_name": "전투 악단",
+          "effect": "리듬 버프 범위 +1칸."
+        },
+        "dudum_lullaby": {
+          "display_name": "자장 북",
+          "effect": "리듬 대신 주변 적 공격 속도 -15%."
+        }
+      }
+    },
+    {
+      "id": "moon_tracker_full_moon_sniper",
+      "monster_id": "moon_tracker",
+      "branch": "full_moon_sniper",
+      "display_name": "보름달 저격수 루미",
+      "display_name_en": "Full Moon Sniper Lumi",
+      "display_name_zh_CN": "满月狙手露米",
+      "behavior_axis": "단일 표식 집중 사격",
+      "role_summary": "표식 하나에 화력을 모아 정예와 보스를 빠르게 쓰러뜨린다.",
+      "implementation_grade": "나",
+      "appearance_direction": "짙은 보라 털·큰 귀·초승달 문양 유지. 은빛 달관, 은 판금과 긴 망토, 초승달 대궁, 등 보름달 후광, 수정 화살통으로 5요소 변화. 은색·차가운 흰빛, 위로 높은 대궁 축, 침착한 저격 자세.",
+      "prompt_direction": "A dark violet wolf-cat FULL MOON SNIPER with huge expressive ears, silver crescent circlet, layered SILVER PLATE armor and long navy cloak, enormous upright CRESCENT GREATBOW, a pale full-moon halo behind shoulders and crystalline arrow quiver. Tall archer silhouette, poised expert SE aiming-ready stance. Silver and cool white glow, cute serene face.",
+      "stat_multipliers": {
+        "atk": 1.16,
+        "max_hp": 1.04
+      },
+      "skill_upgrade": {
+        "skill_id": "moon_mark",
+        "skill_display_name": "달빛 표식",
+        "baseline": "단일 마법피해×1.65·자신을 향한 도발6초, CD6초·마나14. 팀 집중 표식은 없음.",
+        "baseline_data": {
+          "display_name": "달빛 표식",
+          "icon": "res://assets/sprites/ui/skills/skill_fireball.png",
+          "cost_mana": 14,
+          "cooldown": 6,
+          "description": "사거리 안의 적에게 강한 피해를 주고 자신을 추적하게 만듭니다."
+        },
+        "summary": "초안: 정예/보스 우선, 첫 피해×1.65 유지. 6초 표식 동안 루미의 같은 대상 기본 공격 피해+30%, 표식은 동시1개.",
+        "draft_parameters": {
+          "marked_basic_damage_multiplier": 1.3,
+          "mark_seconds": 6,
+          "mark_limit": 1,
+          "prefer_elite_boss": true
+        }
+      },
+      "implementation_rules": [
+        "사거리 안 보스→정예→현재 적 순으로 선택하며 표식 생존 중 다른 적으로 바꾸지 않는다.",
+        "기존 6초 도발은 그대로이고 공격 증폭은 루미의 기본 공격에만 적용한다.",
+        "대상 사망·사거리 이탈 때 표식을 끝내고 다음 CD에 재평가한다; 사냥꾼의 표식 대상 피해+15%와 조합하되 승급은 정예/보스 목표고정·기본공격 추가증폭을 더한다. 달빛 길잡이의 팀 추적/이동+10%와도 별도 축이다."
+      ],
+      "minimal_ai_rules": [
+        "사거리 안 보스→정예→현재 적 순으로 선택하며 표식 생존 중 다른 적으로 바꾸지 않는다.",
+        "기존 6초 도발은 그대로이고 공격 증폭은 루미의 기본 공격에만 적용한다.",
+        "대상 사망·사거리 이탈 때 표식을 끝내고 다음 CD에 재평가한다; 사냥꾼의 표식 대상 피해+15%와 조합하되 승급은 정예/보스 목표고정·기본공격 추가증폭을 더한다. 달빛 길잡이의 팀 추적/이동+10%와도 별도 축이다."
+      ],
+      "ai_behavior": "NEW_PROMOTION_RULES_REQUIRED",
+      "role_tag": "full_moon_sniper",
+      "needs_new_ai": true,
+      "stage": 1,
+      "required_level": 3,
+      "required_flags": [
+        "campaign_chapter_two_started"
+      ],
+      "cost": {
+        "gold": 120,
+        "mana": 60,
+        "infamy": 20
+      },
+      "draft_status": "DRAFT_NOT_CONNECTED",
+      "balance_note": "모든 수치 초안 — 밸런스 미확정, 게임 미연결",
+      "nominal_join_day_draft": 16,
+      "unlock_day": 20,
+      "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+      "integration_note": "설계 초안 전용. 새 스킬ID 없음. 기존 skill_id 한 개의 조건부 확장만 정의하며 코드·런타임 미연결.",
+      "appearance_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "appearance_intensity": "2단계(과감)",
+      "scale_draft": 1.23,
+      "behavior_group": "단일 표식 집중 사격",
+      "specialization_reference": {
+        "lumi_hunter": {
+          "display_name": "사냥꾼",
+          "effect": "표식 대상 피해 +15%."
+        },
+        "lumi_moon_guide": {
+          "display_name": "달빛 길잡이",
+          "effect": "표식 대상 위치를 아군 전체가 추적, 이동 +10%."
+        }
+      }
+    },
+    {
+      "id": "moon_tracker_constellation_guide",
+      "monster_id": "moon_tracker",
+      "branch": "constellation_guide",
+      "display_name": "별무리 인도자 루미",
+      "display_name_en": "Constellation Guide Lumi",
+      "display_name_zh_CN": "群星引路露米",
+      "behavior_axis": "다중 팀 표식",
+      "role_summary": "여러 적에게 별 표식을 나누어 모든 아군의 사냥을 이끈다.",
+      "implementation_grade": "다",
+      "appearance_direction": "보라 털·큰 귀·달 문양 유지. 별보석 관, 옆으로 펼친 별자리 마력 망토, 긴 사제 로브, 별 등불 지팡이, 작은 별 정령 세 개로 5요소 변화. 금색·청록 별빛, 넓은 망토 축, 길을 안내하는 노련한 미소.",
+      "prompt_direction": "A violet wolf-cat CONSTELLATION GUIDE in a star-jewel crown, flowing deep violet priest robe, a broad spread cloak with luminous constellation embroidery, large star LANTERN STAFF, three simple small golden-teal star spirits close above the shoulders. Wide graceful cloak silhouette, kind knowledgeable SE guide stance. Gold and teal star glow; NO bow.",
+      "stat_multipliers": {
+        "max_hp": 1.08,
+        "def": 1.06
+      },
+      "skill_upgrade": {
+        "skill_id": "moon_mark",
+        "skill_display_name": "달빛 표식",
+        "baseline": "단일 피해×1.65·자신 도발6초, CD6초·마나14; 다중 표식·팀 피해 보너스 없음.",
+        "baseline_data": {
+          "display_name": "달빛 표식",
+          "icon": "res://assets/sprites/ui/skills/skill_fireball.png",
+          "cost_mana": 14,
+          "cooldown": 6,
+          "description": "사거리 안의 적에게 강한 피해를 주고 자신을 추적하게 만듭니다."
+        },
+        "summary": "초안: 반경220px 적 최대3명 각각 피해×0.65, 6초 별 표식으로 아군 피해+10%. 자기 도발은 없애고 CD8초·마나18.",
+        "draft_parameters": {
+          "max_targets": 3,
+          "damage_multiplier": 0.65,
+          "team_damage_taken_multiplier": 1.1,
+          "mark_seconds": 6,
+          "cooldown_override": 8,
+          "cost_mana_override": 18
+        }
+      },
+      "implementation_rules": [
+        "가까운 서로 다른 적 3명에게 표식 ID를 공유하며 아군이 기본 목표를 평가할 때 표식 적을 우선한다.",
+        "강제 도발·벽 너머 추격은 없고 기존 사거리 안 후보에만 우선도 적용한다.",
+        "여러 루미·다른 피해증가 표식과는 같은 효과의 최대값만 적용해 곱연산 폭증을 막는다."
+      ],
+      "minimal_ai_rules": [
+        "가까운 서로 다른 적 3명에게 표식 ID를 공유하며 아군이 기본 목표를 평가할 때 표식 적을 우선한다.",
+        "강제 도발·벽 너머 추격은 없고 기존 사거리 안 후보에만 우선도 적용한다.",
+        "여러 루미·다른 피해증가 표식과는 같은 효과의 최대값만 적용해 곱연산 폭증을 막는다."
+      ],
+      "ai_behavior": "NEW_PROMOTION_RULES_REQUIRED",
+      "role_tag": "constellation_guide",
+      "needs_new_ai": true,
+      "stage": 1,
+      "required_level": 3,
+      "required_flags": [
+        "campaign_chapter_two_started"
+      ],
+      "cost": {
+        "gold": 140,
+        "mana": 80,
+        "infamy": 20
+      },
+      "draft_status": "DRAFT_NOT_CONNECTED",
+      "balance_note": "모든 수치 초안 — 밸런스 미확정, 게임 미연결",
+      "nominal_join_day_draft": 16,
+      "unlock_day": 20,
+      "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+      "integration_note": "설계 초안 전용. 새 스킬ID 없음. 기존 skill_id 한 개의 조건부 확장만 정의하며 코드·런타임 미연결.",
+      "required_bond": 25,
+      "appearance_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "appearance_intensity": "2단계(과감)",
+      "scale_draft": 1.23,
+      "behavior_group": "다중 팀 표식",
+      "specialization_reference": {
+        "lumi_hunter": {
+          "display_name": "사냥꾼",
+          "effect": "표식 대상 피해 +15%."
+        },
+        "lumi_moon_guide": {
+          "display_name": "달빛 길잡이",
+          "effect": "표식 대상 위치를 아군 전체가 추적, 이동 +10%."
+        }
+      }
+    },
+    {
+      "id": "mimic_porter_golden_vault",
+      "monster_id": "mimic_porter",
+      "branch": "golden_vault",
+      "display_name": "황금 금고 미미",
+      "display_name_en": "Golden Vault Mimi",
+      "display_name_zh_CN": "黄金金库咪咪",
+      "behavior_axis": "집단 유인·자가 버팀",
+      "role_summary": "금고를 활짝 열어 더 먼 적까지 끌어모으고 혼자 버틴다.",
+      "implementation_grade": "나",
+      "appearance_direction": "금갈색 상자·장난스런 입·빨강 혀 유지. 큰 금보석 금고 몸, 금고 왕관 같은 경첩 장식, 다이얼 눈 장식, 금속 받침 발, 위로 넘치는 발광 금화와 보석으로 5요소 변화. 청록 보석·금빛, 넓고 낮은 정육면체, 능청스럽고 든든한 태도.",
+      "prompt_direction": "A huge GOLD-AND-JEWEL TREASURE VAULT MIMIC, squat wide reinforced golden chest body, heavy safe-door panels and dial-shaped eye ornaments, ornate crown-like gold hinges, stout metal claw feet, a compact pile of softly glowing gold coins and teal jewels rising from the open toothy lid. Friendly cheeky face, original red tongue. Broad stable cube silhouette, no human body.",
+      "stat_multipliers": {
+        "max_hp": 1.2,
+        "def": 1.1
+      },
+      "skill_upgrade": {
+        "skill_id": "false_treasure",
+        "skill_display_name": "가짜 보물",
+        "baseline": "반경250px 적 도발5초·3초 속도×0.66, CD10초·마나10.",
+        "baseline_data": {
+          "display_name": "가짜 보물",
+          "icon": "res://assets/sprites/ui/skills/skill_loot_instinct.png",
+          "cost_mana": 10,
+          "cooldown": 10,
+          "description": "주변 적을 유인하고 3초 동안 이동 속도를 낮춥니다."
+        },
+        "summary": "초안: 유인 반경250→320px·도발5→6초, 시전 직후 자신 피해20% 감소4초. 둔화·CD·마나 유지.",
+        "draft_parameters": {
+          "radius_override": 320,
+          "taunt_seconds": 6,
+          "self_damage_reduction": 0.2,
+          "self_guard_seconds": 4
+        }
+      },
+      "implementation_rules": [
+        "가짜 보물의 범위/도발 수치를 매개변수화하고 시전자에게 기존 방패 효과를 덧붙인다.",
+        "유인 범위 밖으로 추적하지 않고 들어온 적을 자기 주변에 묶는다.",
+        "피해감소는 다른 방패와 최대값으로 계산하며 미끼 장인의 유인+3초·금고 이빨의 첫타+50%와 달리 유인 중 자기 버팀을 더한다."
+      ],
+      "minimal_ai_rules": [
+        "가짜 보물의 범위/도발 수치를 매개변수화하고 시전자에게 기존 방패 효과를 덧붙인다.",
+        "유인 범위 밖으로 추적하지 않고 들어온 적을 자기 주변에 묶는다.",
+        "피해감소는 다른 방패와 최대값으로 계산하며 미끼 장인의 유인+3초·금고 이빨의 첫타+50%와 달리 유인 중 자기 버팀을 더한다."
+      ],
+      "ai_behavior": "NEW_PROMOTION_RULES_REQUIRED",
+      "role_tag": "golden_vault",
+      "needs_new_ai": true,
+      "stage": 1,
+      "required_level": 3,
+      "required_flags": [
+        "campaign_chapter_two_started"
+      ],
+      "cost": {
+        "gold": 120,
+        "mana": 60,
+        "infamy": 20
+      },
+      "draft_status": "DRAFT_NOT_CONNECTED",
+      "balance_note": "모든 수치 초안 — 밸런스 미확정, 게임 미연결",
+      "nominal_join_day_draft": 17,
+      "unlock_day": 21,
+      "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+      "integration_note": "설계 초안 전용. 새 스킬ID 없음. 기존 skill_id 한 개의 조건부 확장만 정의하며 코드·런타임 미연결.",
+      "appearance_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "appearance_intensity": "2단계(과감)",
+      "scale_draft": 1.23,
+      "behavior_group": "집단 유인·도발",
+      "specialization_reference": {
+        "mimi_bait_master": {
+          "display_name": "미끼 장인",
+          "effect": "가짜 보물 유인 시간 +3초."
+        },
+        "mimi_vault_jaws": {
+          "display_name": "금고 이빨",
+          "effect": "유인된 적 첫 공격 피해 +50%."
+        }
+      }
+    },
+    {
+      "id": "mimic_porter_surprise_box",
+      "monster_id": "mimic_porter",
+      "branch": "surprise_box",
+      "display_name": "깜짝 상자 미미",
+      "display_name_en": "Surprise Box Mimi",
+      "display_name_zh_CN": "惊喜魔盒咪咪",
+      "behavior_axis": "단일 적 임시 격리",
+      "role_summary": "유인한 적 하나를 꿀꺽 삼켜 잠시 전장에서 치운다.",
+      "implementation_grade": "다",
+      "appearance_direction": "금갈색 상자·큰 이빨 입·빨강 혀 유지. 별모양 큰 뚜껑, 용수철 몸통, 보라 리본 의상, 큰 곡선 금속 발, 별 폭죽 발광으로 5요소 변화. 보라·분홍금빛, 위로 솟는 용수철 축, 장난스러운 당당함. 적을 실제로 넣어 그리지 않는다.",
+      "prompt_direction": "A dramatic cheerful JACK-IN-THE-BOX MIMIC, golden-brown box base with big friendly teeth and red tongue, a LARGE spring neck rising into a hinged star-shaped chest lid, huge purple ribbon bow and striped purple panels, chunky curved metal feet, compact glowing pink-gold star confetti ABOVE the feet. Tall bouncing vertical silhouette, playful NOT scary, no victim, no gore.",
+      "stat_multipliers": {
+        "max_hp": 1.12,
+        "atk": 1.08
+      },
+      "skill_upgrade": {
+        "skill_id": "false_treasure",
+        "skill_display_name": "가짜 보물",
+        "baseline": "반경250px 도발5초·둔화3초, CD10초·마나10; 적 임시 격리 없음.",
+        "baseline_data": {
+          "display_name": "가짜 보물",
+          "icon": "res://assets/sprites/ui/skills/skill_loot_instinct.png",
+          "cost_mana": 10,
+          "cooldown": 10,
+          "description": "주변 적을 유인하고 3초 동안 이동 속도를 낮춥니다."
+        },
+        "summary": "초안: 가장 가까운 유인 일반 적1명을 2.5초 격리 후 앞의 빈 길에 배출. 격리 동안 피해·회복·행동 없음, CD14초·마나16.",
+        "draft_parameters": {
+          "swallow_targets": 1,
+          "swallow_seconds": 2.5,
+          "cooldown_override": 14,
+          "cost_mana_override": 16
+        }
+      },
+      "implementation_rules": [
+        "시전 직후 유인 반경 안 일반 적1명만 선택; 보스·용사·고정 적은 기존 유인/둔화만 받는다.",
+        "삼킨 적의 목표·위치를 저장하고 미미 사망 시에도 즉시 안전하게 배출해 적 수·승리 판정을 보존한다.",
+        "공격이 적을 놓친 경우 재시도하지 않으며 시각 연출은 귀여운 상자 속 숨바꼭질로 한다."
+      ],
+      "minimal_ai_rules": [
+        "시전 직후 유인 반경 안 일반 적1명만 선택; 보스·용사·고정 적은 기존 유인/둔화만 받는다.",
+        "삼킨 적의 목표·위치를 저장하고 미미 사망 시에도 즉시 안전하게 배출해 적 수·승리 판정을 보존한다.",
+        "공격이 적을 놓친 경우 재시도하지 않으며 시각 연출은 귀여운 상자 속 숨바꼭질로 한다."
+      ],
+      "ai_behavior": "NEW_PROMOTION_RULES_REQUIRED",
+      "role_tag": "surprise_box",
+      "needs_new_ai": true,
+      "stage": 1,
+      "required_level": 3,
+      "required_flags": [
+        "campaign_chapter_two_started"
+      ],
+      "cost": {
+        "gold": 140,
+        "mana": 80,
+        "infamy": 20
+      },
+      "draft_status": "DRAFT_NOT_CONNECTED",
+      "balance_note": "모든 수치 초안 — 밸런스 미확정, 게임 미연결",
+      "nominal_join_day_draft": 17,
+      "unlock_day": 21,
+      "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+      "integration_note": "설계 초안 전용. 새 스킬ID 없음. 기존 skill_id 한 개의 조건부 확장만 정의하며 코드·런타임 미연결.",
+      "required_bond": 25,
+      "appearance_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "appearance_intensity": "2단계(과감)",
+      "scale_draft": 1.23,
+      "behavior_group": "단일 적 임시 격리",
+      "specialization_reference": {
+        "mimi_bait_master": {
+          "display_name": "미끼 장인",
+          "effect": "가짜 보물 유인 시간 +3초."
+        },
+        "mimi_vault_jaws": {
+          "display_name": "금고 이빨",
+          "effect": "유인된 적 첫 공격 피해 +50%."
+        }
+      }
+    },
+    {
+      "id": "rat_union_cheese_knights",
+      "monster_id": "rat_union",
+      "branch": "cheese_knights",
+      "display_name": "치즈 기사단",
+      "display_name_en": "Cheese Knights",
+      "display_name_zh_CN": "奶酪骑士团",
+      "behavior_axis": "포위·생존 도둑 압수",
+      "role_summary": "세 기사쥐가 도둑을 포위해 묶고 도망치기 전에 금화를 되찾는다.",
+      "implementation_grade": "다",
+      "appearance_direction": "회색 쥐·분홍 귀·노랑 치즈 유지. 딱 세 마리의 금속 투구, 치즈 문장 판금, 큰 치즈 방패, 포크 창, 공용 금빛 발광 깃발로 5요소 변화. 은색·노랑, 세로로 선 삼각 기사 대형. 세 쥐를 한 칸 안 단순하게 묶고 당당하게.",
+      "prompt_direction": "ONE compact unit of EXACTLY THREE cute gray RAT KNIGHTS with pink ears: three simple silver helmets and plate tabards, triangular yellow cheese shields, fork lances and one short shared glowing golden cheese pennant. Tight triangular formation, tall upright knight silhouette. Each rat face readable at tiny scale, no crowd, no separate ground tiles.",
+      "stat_multipliers": {
+        "max_hp": 1.12,
+        "atk": 1.08
+      },
+      "skill_upgrade": {
+        "skill_id": "swarm",
+        "skill_display_name": "우르르",
+        "baseline": "단일 적 빠른3연타·2초 속도×0.85, CD9초. 치즈값 회수는 반경3칸 도둑 사망 시 이미100% 회수.",
+        "baseline_data": {
+          "display_name": "우르르",
+          "icon": "",
+          "cost_mana": 0,
+          "cooldown": 9,
+          "description": "빠른 3연타 + 2초 이동 속도 15% 감소.",
+          "type": "active",
+          "passive": false,
+          "impl_note": "기본 공격 3회 + apply_slow(2.0, 0.85).",
+          "implementation_status": "design_only",
+          "asset_status": "not_generated"
+        },
+        "summary": "초안: 도둑에게 3연타 완료 시1.5초 속박·현재 소지 도난금50% 즉시 압수. 일반 적에게 기존 3연타/둔화, CD9초 유지.",
+        "draft_parameters": {
+          "thief_root_seconds": 1.5,
+          "carried_stolen_gold_reclaim_ratio": 0.5,
+          "hits_required": 3
+        }
+      },
+      "implementation_rules": [
+        "3쥐의 포위는 한 유닛의3타 판정이며 독립 소환수·3칸 점유로 만들지 않는다.",
+        "실제로 남은 도난 원금만 차감·반환하고 사망 회수 기록과 같은 원장을 써 원금 중복 반환을 막는다. 금고 지부의 별도20% 보너스는 사망 시 남은 원금 회수분에만 적용, 조기 압수에는 미적용한다.",
+        "기존 특화의 반경/회수금 보너스와 달리 생존 중 조기 압수이며 세 번째 타격 전에 이탈하면 발동하지 않는다."
+      ],
+      "minimal_ai_rules": [
+        "3쥐의 포위는 한 유닛의3타 판정이며 독립 소환수·3칸 점유로 만들지 않는다.",
+        "실제로 남은 도난 원금만 차감·반환하고 사망 회수 기록과 같은 원장을 써 원금 중복 반환을 막는다. 금고 지부의 별도20% 보너스는 사망 시 남은 원금 회수분에만 적용, 조기 압수에는 미적용한다.",
+        "기존 특화의 반경/회수금 보너스와 달리 생존 중 조기 압수이며 세 번째 타격 전에 이탈하면 발동하지 않는다."
+      ],
+      "ai_behavior": "NEW_PROMOTION_RULES_REQUIRED",
+      "role_tag": "cheese_knights",
+      "needs_new_ai": true,
+      "stage": 1,
+      "required_level": 3,
+      "required_flags": [
+        "campaign_chapter_two_started"
+      ],
+      "cost": {
+        "gold": 120,
+        "mana": 60,
+        "infamy": 20
+      },
+      "draft_status": "DRAFT_NOT_CONNECTED",
+      "balance_note": "모든 수치 초안 — 밸런스 미확정, 게임 미연결",
+      "nominal_join_day_draft": 4,
+      "unlock_day": 12,
+      "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+      "integration_note": "설계 초안 전용. 새 스킬ID 없음. 기존 skill_id 한 개의 조건부 확장만 정의하며 코드·런타임 미연결.",
+      "appearance_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "appearance_intensity": "2단계(과감)",
+      "scale_draft": 1.23,
+      "behavior_group": "포위·생존 도둑 압수",
+      "specialization_reference": {
+        "rats_vault_union": {
+          "display_name": "금고 지부",
+          "effect": "치즈값 회수 범위 4칸, 회수한 금화 +20%."
+        },
+        "rats_night_shift": {
+          "display_name": "야간조",
+          "effect": "우르르 5연타, 쿨다운 +2초."
+        }
+      }
+    },
+    {
+      "id": "rat_union_grand_union",
+      "monster_id": "rat_union",
+      "branch": "grand_union",
+      "display_name": "대왕 쥐 연합",
+      "display_name_en": "Grand Rat Union",
+      "display_name_zh_CN": "大王鼠联盟",
+      "behavior_axis": "이동 군집 덮치기",
+      "role_summary": "치즈 수레의 무리가 한꺼번에 덮쳐 넓은 적 무리를 늦춘다.",
+      "implementation_grade": "나",
+      "appearance_direction": "회색 쥐·분홍 귀·치즈 노랑 유지. 왕관 쓴 대장, 금테 제복, 거대한 치즈 수레 전차, 공용 치즈 창깃발, 금빛 바퀴 룬으로 5요소 변화. 빨강·금색, 옆으로 넓은 낮은 수레 축. 쥐는 대장과 동료 넷 이하, 바퀴 둘로 단순화.",
+      "prompt_direction": "ONE compact CHEESE CHARIOT RAT UNION: a crowned gray rat captain and three small gray rat companions with pink ears ride one broad golden-yellow cheese cart, TWO large readable wheels, red-and-gold tabards, short cheese pennant, glowing gold wheel runes. Wide low wagon silhouette, four rats maximum, one connected simple vehicle fitting one cell, not a sprawling army.",
+      "stat_multipliers": {
+        "max_hp": 1.12,
+        "move_speed": 1.06
+      },
+      "skill_upgrade": {
+        "skill_id": "swarm",
+        "skill_display_name": "우르르",
+        "baseline": "단일3연타·2초 속도×0.85, CD9초.",
+        "baseline_data": {
+          "display_name": "우르르",
+          "icon": "",
+          "cost_mana": 0,
+          "cooldown": 9,
+          "description": "빠른 3연타 + 2초 이동 속도 15% 감소.",
+          "type": "active",
+          "passive": false,
+          "impl_note": "기본 공격 3회 + apply_slow(2.0, 0.85).",
+          "implementation_status": "design_only",
+          "asset_status": "not_generated"
+        },
+        "summary": "초안: 주 대상 주변1.5칸 최대5명에게 3연타 총피해의60%씩·3초 속도×0.75, CD11초.",
+        "draft_parameters": {
+          "area_cells": 1.5,
+          "max_targets": 5,
+          "total_damage_multiplier": 0.6,
+          "slow_seconds": 3,
+          "slow_factor": 0.75,
+          "cooldown_override": 11
+        }
+      },
+      "implementation_rules": [
+        "기존3타를 개별 적마다 세 번 늘리지 않고 동일 시전 토큰의 광역3회로 처리한다.",
+        "시전 시작의 주 대상 지점까지 최대0.5칸 전진하며 유닛 점유는1칸 그대로이다.",
+        "보스도 둔화 저항을 적용하며 쥐 개체·수레를 새 전투 유닛으로 분리하지 않는다."
+      ],
+      "minimal_ai_rules": [
+        "기존3타를 개별 적마다 세 번 늘리지 않고 동일 시전 토큰의 광역3회로 처리한다.",
+        "시전 시작의 주 대상 지점까지 최대0.5칸 전진하며 유닛 점유는1칸 그대로이다.",
+        "보스도 둔화 저항을 적용하며 쥐 개체·수레를 새 전투 유닛으로 분리하지 않는다."
+      ],
+      "ai_behavior": "NEW_PROMOTION_RULES_REQUIRED",
+      "role_tag": "grand_union",
+      "needs_new_ai": true,
+      "stage": 1,
+      "required_level": 3,
+      "required_flags": [
+        "campaign_chapter_two_started"
+      ],
+      "cost": {
+        "gold": 140,
+        "mana": 80,
+        "infamy": 20
+      },
+      "draft_status": "DRAFT_NOT_CONNECTED",
+      "balance_note": "모든 수치 초안 — 밸런스 미확정, 게임 미연결",
+      "nominal_join_day_draft": 4,
+      "unlock_day": 12,
+      "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+      "integration_note": "설계 초안 전용. 새 스킬ID 없음. 기존 skill_id 한 개의 조건부 확장만 정의하며 코드·런타임 미연결.",
+      "required_bond": 25,
+      "appearance_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "appearance_intensity": "2단계(과감)",
+      "scale_draft": 1.23,
+      "behavior_group": "이동 군집 덮치기",
+      "specialization_reference": {
+        "rats_vault_union": {
+          "display_name": "금고 지부",
+          "effect": "치즈값 회수 범위 4칸, 회수한 금화 +20%."
+        },
+        "rats_night_shift": {
+          "display_name": "야간조",
+          "effect": "우르르 5연타, 쿨다운 +2초."
+        }
+      }
+    },
+    {
+      "id": "crumpled_map_labyrinth_blueprint",
+      "monster_id": "crumpled_map",
+      "branch": "labyrinth_blueprint",
+      "display_name": "미궁 설계도 꼬깃",
+      "display_name_en": "Labyrinth Blueprint Kkogit",
+      "display_name_zh_CN": "迷宫蓝图皱皱",
+      "behavior_axis": "건물 목표 오인",
+      "role_summary": "미궁 설계도로 탐험가와 일반 적을 엉뚱한 건물로 보낸다.",
+      "implementation_grade": "나",
+      "appearance_direction": "금빛 양피지·말린 지도 끝·작은 얼굴 유지. 큰 나침반 왕관, 두루마리 날개와 망토, 금속 지도 프레임 갑주, 커다란 지도 바늘, 떠다니는 발광 점선 경로로 5요소 변화. 청록·금색, 위로 긴 펼친 설계도, 자신 있게 길을 지휘한다.",
+      "prompt_direction": "A living golden PARCHMENT LABYRINTH BLUEPRINT, tiny original friendly map face centered on a tall unfurled scroll torso, huge curled scroll wings and cloak, brass compass crown, ornate metal map-frame armor edges, large compass pointer tool, compact luminous teal dotted route lines curling near shoulders. Tall angular map silhouette, NO human head or legs, warm gold and teal.",
+      "stat_multipliers": {
+        "max_hp": 1.08,
+        "def": 1.08
+      },
+      "skill_upgrade": {
+        "skill_id": "wrong_way",
+        "skill_display_name": "엉터리 길안내",
+        "baseline": "반경2.5칸 탐험가 계열 목표를 다른 건물로4초 변경, CD10초.",
+        "baseline_data": {
+          "display_name": "엉터리 길안내",
+          "icon": "",
+          "cost_mana": 0,
+          "cooldown": 10,
+          "description": "주변 2.5칸 탐험가 계열 적의 목표를 4초 동안 엉뚱한 건물로 바꾼다.",
+          "type": "active",
+          "passive": false,
+          "impl_note": "기존 가짜 목표 처리(false_footprints·false_treasure) 재사용, 대상 태그 explorer.",
+          "implementation_status": "design_only",
+          "asset_status": "not_generated"
+        },
+        "summary": "초안: 탐험가 전원 + 비보스 일반 적 최대2명까지 대상 확장, 유효 건물 목표4초·반경/CD 유지.",
+        "draft_parameters": {
+          "additional_normal_targets": 2,
+          "false_goal_seconds": 4,
+          "radius_cells": 2.5
+        }
+      },
+      "implementation_rules": [
+        "기존 탐험가 필터 뒤에 일반 적2명을 추가하며 유효한 다른 건물이 없으면 해당 적은 제외한다.",
+        "보스·목표 고정·강제 도발 중 적은 제외하고 틀린 건물 도착/4초 뒤 원래 목표를 복구한다.",
+        "미궁 지도의 조사관 추가/지속+2초와 달리 일반 적까지 대상을 넓힌다. 진짜 길잡이의 아군 이동 버프는 유지한다."
+      ],
+      "minimal_ai_rules": [
+        "기존 탐험가 필터 뒤에 일반 적2명을 추가하며 유효한 다른 건물이 없으면 해당 적은 제외한다.",
+        "보스·목표 고정·강제 도발 중 적은 제외하고 틀린 건물 도착/4초 뒤 원래 목표를 복구한다.",
+        "미궁 지도의 조사관 추가/지속+2초와 달리 일반 적까지 대상을 넓힌다. 진짜 길잡이의 아군 이동 버프는 유지한다."
+      ],
+      "ai_behavior": "NEW_PROMOTION_RULES_REQUIRED",
+      "role_tag": "labyrinth_blueprint",
+      "needs_new_ai": true,
+      "stage": 1,
+      "required_level": 3,
+      "required_flags": [
+        "campaign_chapter_two_started"
+      ],
+      "cost": {
+        "gold": 120,
+        "mana": 60,
+        "infamy": 20
+      },
+      "draft_status": "DRAFT_NOT_CONNECTED",
+      "balance_note": "모든 수치 초안 — 밸런스 미확정, 게임 미연결",
+      "nominal_join_day_draft": 5,
+      "unlock_day": 12,
+      "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+      "integration_note": "설계 초안 전용. 새 스킬ID 없음. 기존 skill_id 한 개의 조건부 확장만 정의하며 코드·런타임 미연결.",
+      "appearance_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "appearance_intensity": "2단계(과감)",
+      "scale_draft": 1.23,
+      "behavior_group": "가짜 목표·경로 유도",
+      "specialization_reference": {
+        "map_labyrinth": {
+          "display_name": "미궁 지도",
+          "effect": "엉터리 길안내 대상에 조사관 추가, 6초."
+        },
+        "map_guide": {
+          "display_name": "진짜 길잡이",
+          "effect": "지도 펼치기 +25%, 범위 3칸."
+        }
+      }
+    },
+    {
+      "id": "crumpled_map_paper_crane_flight",
+      "monster_id": "crumpled_map",
+      "branch": "paper_crane_flight",
+      "display_name": "종이학 편대 꼬깃",
+      "display_name_en": "Paper Crane Flight Kkogit",
+      "display_name_zh_CN": "纸鹤编队皱皱",
+      "behavior_axis": "긴급 단발 공수",
+      "role_summary": "종이학으로 아군을 태워 위험한 방어 지점에 빠르게 내려준다.",
+      "implementation_grade": "다",
+      "appearance_direction": "금빛 지도 종이·말린 끝·작은 얼굴 유지. 큰 종이학으로 접힌 몸, 투구 같은 접힌 볏, 금박 날개, 큰 꼬리 두루마리, 작은 발광 종이학 둘로 5요소 변화. 아이보리·금빛, 옆으로 넓은 날개 축, 자랑스런 공수 자세. 탑승 아군은 그리지 않는다.",
+      "prompt_direction": "A large friendly ORIGAMI CRANE made from warm golden map parchment, tiny original map face on the folded crane chest, dramatic folded crest, wide gold-foil patterned wings, curled scroll tail, TWO small glowing paper-crane escorts near the shoulders. Wide winged horizontal silhouette, ivory and gold accents, folded paper feet visible, no humanoid rider.",
+      "stat_multipliers": {
+        "max_hp": 1.08,
+        "move_speed": 1.12
+      },
+      "skill_upgrade": {
+        "skill_id": "map_spread",
+        "skill_display_name": "지도 펼치기",
+        "baseline": "반경2칸 아군 이동속도+15% 5초, CD16초; 운반 없음.",
+        "baseline_data": {
+          "display_name": "지도 펼치기",
+          "icon": "",
+          "cost_mana": 0,
+          "cooldown": 16,
+          "description": "주변 2칸 아군 이동 속도 +15% (5초).",
+          "type": "active",
+          "passive": false,
+          "impl_note": "apply_night_relay_buff 형식의 이동 버프.",
+          "implementation_status": "design_only",
+          "asset_status": "not_generated"
+        },
+        "summary": "초안: 아군1명을 같은 방 또는 인접 방어선의 빈 지점에 최대2칸 운반, 이동0.8초·착지 후 속도+15% 5초, CD16초.",
+        "draft_parameters": {
+          "transport_allies": 1,
+          "max_transport_cells": 2,
+          "flight_seconds": 0.8,
+          "landing_move_bonus": 0.15
+        }
+      },
+      "implementation_rules": [
+        "수동 목표 또는 적 압박이 큰 유효 지점 하나를 골라 가까운 비고정 아군에게 탑승 제안을 한다; HP최저 추적 AI를 재사용하지 않는다.",
+        "길 연결이 있는 방어 지점만 목적지로 삼고 이동 중 점유·피해 판정은 원래 아군 위치를 점진 이동해 보존한다.",
+        "아군이 없거나 목적지가 차면 기존 이동속도 버프만 적용한다. 순간 입구를 남기는 파파B와 달리1명 단발 공수이다."
+      ],
+      "minimal_ai_rules": [
+        "수동 목표 또는 적 압박이 큰 유효 지점 하나를 골라 가까운 비고정 아군에게 탑승 제안을 한다; HP최저 추적 AI를 재사용하지 않는다.",
+        "길 연결이 있는 방어 지점만 목적지로 삼고 이동 중 점유·피해 판정은 원래 아군 위치를 점진 이동해 보존한다.",
+        "아군이 없거나 목적지가 차면 기존 이동속도 버프만 적용한다. 순간 입구를 남기는 파파B와 달리1명 단발 공수이다."
+      ],
+      "ai_behavior": "NEW_PROMOTION_RULES_REQUIRED",
+      "role_tag": "paper_crane_flight",
+      "needs_new_ai": true,
+      "stage": 1,
+      "required_level": 3,
+      "required_flags": [
+        "campaign_chapter_two_started"
+      ],
+      "cost": {
+        "gold": 140,
+        "mana": 80,
+        "infamy": 20
+      },
+      "draft_status": "DRAFT_NOT_CONNECTED",
+      "balance_note": "모든 수치 초안 — 밸런스 미확정, 게임 미연결",
+      "nominal_join_day_draft": 5,
+      "unlock_day": 12,
+      "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+      "integration_note": "설계 초안 전용. 새 스킬ID 없음. 기존 skill_id 한 개의 조건부 확장만 정의하며 코드·런타임 미연결.",
+      "required_bond": 25,
+      "appearance_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "appearance_intensity": "2단계(과감)",
+      "scale_draft": 1.23,
+      "behavior_group": "아군 운송",
+      "specialization_reference": {
+        "map_labyrinth": {
+          "display_name": "미궁 지도",
+          "effect": "엉터리 길안내 대상에 조사관 추가, 6초."
+        },
+        "map_guide": {
+          "display_name": "진짜 길잡이",
+          "effect": "지도 펼치기 +25%, 범위 3칸."
+        }
+      },
+      "concept_visual_variant": "시안 채택 세부: 통상 종이학 대신 허용된 종이용형 접기를 택했다. 뾰족하게 접힌 머리/가슴·큰 접이 날개가 한 칸에서 더 큰 면적과 A의 펼친 설계도와의 차이를 만든다."
+    },
+    {
+      "id": "river_frog_pond_king",
+      "monster_id": "river_frog",
+      "branch": "pond_king",
+      "display_name": "연못 대왕 퐁당",
+      "display_name_en": "Pond King Pongdang",
+      "display_name_zh_CN": "池塘大王扑通",
+      "behavior_axis": "물가 단일 속박",
+      "role_summary": "굵어진 혀로 물가의 강한 적도 오래 붙잡는다.",
+      "implementation_grade": "나",
+      "appearance_direction": "청록 몸·졸린 눈·크림 배 유지. 크게 자란 황소개구리 체형, 수련 보석 왕관, 연잎 왕실 망토, 금테 가슴 갑주, 빛나는 큰 수련 홀로 5요소 변화. 금색·연분홍 발광, 위로 높은 왕관 축, 느긋하지만 당당한 자세.",
+      "prompt_direction": "A majestic plump teal BULLFROG POND KING with sleepy kind eyes and cream belly, large gold-and-lotus jewel crown, long layered lotus-leaf royal cape, gold-edged breastplate and oversized softly glowing pink lotus scepter. Tall proud crowned silhouette with stout frog feet. Warm cute royal dignity, no human proportions.",
+      "stat_multipliers": {
+        "max_hp": 1.16,
+        "atk": 1.08
+      },
+      "skill_upgrade": {
+        "skill_id": "tongue_snag",
+        "skill_display_name": "혀 낚시",
+        "baseline": "다리·물가 적1명 속박1.5초 +3초 속도×0.6, CD9초.",
+        "baseline_data": {
+          "display_name": "혀 낚시",
+          "icon": "",
+          "cost_mana": 0,
+          "cooldown": 9,
+          "description": "다리·물가 칸 위의 적 하나를 혀로 붙잡아 1.5초 묶고, 3초 동안 이동 속도 40% 감소(젖음).",
+          "type": "active",
+          "passive": false,
+          "impl_note": "apply_root(1.5) + apply_slow(3.0, 0.6). 대상 조건: 적이 bridge 또는 water_adjacent 칸에 있을 때 우선.",
+          "implementation_status": "design_only",
+          "asset_status": "not_generated"
+        },
+        "summary": "초안: 일반/정예 속박1.5→2.5초, 속박 면역 보스는1초 이동속도×0.8 대체. 일반/정예는 기존 젖음3초×0.6 유지, 보스는 그 둔화까지1초×0.8로 대체. CD9 유지.",
+        "draft_parameters": {
+          "root_seconds": 2.5,
+          "boss_resisted_slow_seconds": 1,
+          "boss_resisted_slow_factor": 0.8
+        }
+      },
+      "implementation_rules": [
+        "다리·물가 적을 우선하고 일반보다 정예를 먼저 붙든다.",
+        "보스 속박 면역을 제거하지 않고 면역 결과를 약한 둔화로 대체한다; 면역 대상에게 긴 속박을 약속하지 않는다.",
+        "기존 특화 사거리/일반 지속 보너스와 중복 시 가장 긴 속박 하나만 적용한다."
+      ],
+      "minimal_ai_rules": [
+        "다리·물가 적을 우선하고 일반보다 정예를 먼저 붙든다.",
+        "보스 속박 면역을 제거하지 않고 면역 결과를 약한 둔화로 대체한다; 면역 대상에게 긴 속박을 약속하지 않는다.",
+        "기존 특화 사거리/일반 지속 보너스와 중복 시 가장 긴 속박 하나만 적용한다."
+      ],
+      "ai_behavior": "NEW_PROMOTION_RULES_REQUIRED",
+      "role_tag": "pond_king",
+      "needs_new_ai": true,
+      "stage": 1,
+      "required_level": 3,
+      "required_flags": [
+        "campaign_chapter_two_started"
+      ],
+      "cost": {
+        "gold": 120,
+        "mana": 60,
+        "infamy": 20
+      },
+      "draft_status": "DRAFT_NOT_CONNECTED",
+      "balance_note": "모든 수치 초안 — 밸런스 미확정, 게임 미연결",
+      "nominal_join_day_draft": 6,
+      "unlock_day": 12,
+      "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+      "integration_note": "설계 초안 전용. 새 스킬ID 없음. 기존 skill_id 한 개의 조건부 확장만 정의하며 코드·런타임 미연결.",
+      "appearance_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "appearance_intensity": "2단계(과감)",
+      "scale_draft": 1.23,
+      "behavior_group": "물가 단일 속박",
+      "specialization_reference": {
+        "frog_bridge_watch": {
+          "display_name": "다리 망꾼",
+          "effect": "혀 낚시 사거리 +40, 묶기 +0.5초."
+        },
+        "frog_choir": {
+          "display_name": "웅덩이 합창단",
+          "effect": "웅덩이 노래 범위 3칸, 방어력 +4."
+        }
+      }
+    },
+    {
+      "id": "river_frog_monsoon_singer",
+      "monster_id": "river_frog",
+      "branch": "monsoon_singer",
+      "display_name": "장맛비 가수 퐁당",
+      "display_name_en": "Monsoon Singer Pongdang",
+      "display_name_zh_CN": "梅雨歌手扑通",
+      "behavior_axis": "임시 물가·젖음 지대",
+      "role_summary": "노래로 비를 불러 마른 길을 물가로 만들고 적 무리를 젖게 한다.",
+      "implementation_grade": "다",
+      "appearance_direction": "청록 몸·졸린 눈·크림 배 유지. 넓은 연잎 우산 모자, 우비형 공연 로브, 큰 꽃 마이크, 등에 작은 비구름, 반짝 빗방울과 단순 올챙이 합창 둘로 5요소 변화. 하늘색·연두빛, 옆으로 넓은 우산 축, 즐겁고 노련한 노래 자세.",
+      "prompt_direction": "A plump teal frog MONSOON SINGER with sleepy smiling eyes and cream belly, HUGE broad lotus-leaf umbrella hat, sky-blue raincoat performance robe, large lotus-flower microphone staff, one compact friendly rain cloud over the back, a few luminous raindrops and TWO simple tiny tadpole choir sprites close above the feet. Wide umbrella silhouette, joyful expert singer SE pose.",
+      "stat_multipliers": {
+        "max_hp": 1.12,
+        "def": 1.08
+      },
+      "skill_upgrade": {
+        "skill_id": "puddle_song",
+        "skill_display_name": "웅덩이 노래",
+        "baseline": "반경2칸 아군 DEF+3 5초, CD14초; 지형·적 젖음 없음.",
+        "baseline_data": {
+          "display_name": "웅덩이 노래",
+          "icon": "",
+          "cost_mana": 0,
+          "cooldown": 14,
+          "description": "주변 2칸 아군 방어력 +3 (5초).",
+          "type": "active",
+          "passive": false,
+          "impl_note": "activate_guard(5.0, 3) 범위 적용.",
+          "implementation_status": "design_only",
+          "asset_status": "not_generated"
+        },
+        "summary": "초안: 기존 방어 버프 유지 + 반경1.5칸에 임시 water_adjacent 판정5초·적 속도×0.8. CD14 유지.",
+        "draft_parameters": {
+          "temporary_water_radius_cells": 1.5,
+          "temporary_water_seconds": 5,
+          "enemy_slow_factor": 0.8
+        }
+      },
+      "implementation_rules": [
+        "장판이 겹쳐도 물가 참조 카운트만 늘리고5초 뒤 원래 지형으로 정확히 되돌린다.",
+        "혀 낚시·비 오는 날은 임시 물가를 읽지만 실제 다리/건물/이동 가능성은 바꾸지 않는다.",
+        "적은 비 안에서만 젖음 둔화; 다른 날씨·끈끈이와는 가장 강한 둔화만 적용한다."
+      ],
+      "minimal_ai_rules": [
+        "장판이 겹쳐도 물가 참조 카운트만 늘리고5초 뒤 원래 지형으로 정확히 되돌린다.",
+        "혀 낚시·비 오는 날은 임시 물가를 읽지만 실제 다리/건물/이동 가능성은 바꾸지 않는다.",
+        "적은 비 안에서만 젖음 둔화; 다른 날씨·끈끈이와는 가장 강한 둔화만 적용한다."
+      ],
+      "ai_behavior": "NEW_PROMOTION_RULES_REQUIRED",
+      "role_tag": "monsoon_singer",
+      "needs_new_ai": true,
+      "stage": 1,
+      "required_level": 3,
+      "required_flags": [
+        "campaign_chapter_two_started"
+      ],
+      "cost": {
+        "gold": 140,
+        "mana": 80,
+        "infamy": 20
+      },
+      "draft_status": "DRAFT_NOT_CONNECTED",
+      "balance_note": "모든 수치 초안 — 밸런스 미확정, 게임 미연결",
+      "nominal_join_day_draft": 6,
+      "unlock_day": 12,
+      "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+      "integration_note": "설계 초안 전용. 새 스킬ID 없음. 기존 skill_id 한 개의 조건부 확장만 정의하며 코드·런타임 미연결.",
+      "required_bond": 25,
+      "appearance_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "appearance_intensity": "2단계(과감)",
+      "scale_draft": 1.23,
+      "behavior_group": "둔화 지대 생성",
+      "specialization_reference": {
+        "frog_bridge_watch": {
+          "display_name": "다리 망꾼",
+          "effect": "혀 낚시 사거리 +40, 묶기 +0.5초."
+        },
+        "frog_choir": {
+          "display_name": "웅덩이 합창단",
+          "effect": "웅덩이 노래 범위 3칸, 방어력 +4."
+        }
+      }
+    },
+    {
+      "id": "glue_snail_castle_snail",
+      "monster_id": "glue_snail",
+      "branch": "castle_snail",
+      "display_name": "성채 달팽이 느릿",
+      "display_name_en": "Castle Snail Neurit",
+      "display_name_zh_CN": "城堡蜗牛慢慢",
+      "behavior_axis": "후방 차폐",
+      "role_summary": "성채 껍질을 앞세워 등 뒤 아군이 받는 피해를 줄인다.",
+      "implementation_grade": "나",
+      "appearance_direction": "연보라 몸·처진 눈 더듬이·따뜻한 청동 나선 유지. 껍질은 큰 성탑 요새, 금속 성가퀴, 높은 깃발, 가슴 보호판, 등에 박힌 청록 수정으로 5요소 변화. 돌색·청록 수정, 위로 높은 성채 축, 느리지만 듬직한 수호 태도.",
+      "prompt_direction": "A lavender CASTLE SNAIL with drooping friendly eyestalks, enormous warm bronze spiral shell transformed into a compact STONE FORTRESS with battlement towers, tall pennant, bronze armored apron and glowing TEAL crystal insets. Tall fortified shell silhouette, broad original snail foot clearly visible, gentle dependable SE stance. One simple castle shell, not a landscape.",
+      "stat_multipliers": {
+        "max_hp": 1.2,
+        "def": 1.1
+      },
+      "skill_upgrade": {
+        "skill_id": "shell_retreat",
+        "skill_display_name": "집으로 쏙",
+        "baseline": "HP35% 이하일 때 자신4초 피해60% 감소, CD20초.",
+        "baseline_data": {
+          "display_name": "집으로 쏙",
+          "icon": "",
+          "cost_mana": 0,
+          "cooldown": 20,
+          "description": "체력 35% 이하일 때 껍질에 숨어 4초 동안 받는 피해 60% 감소.",
+          "type": "active",
+          "passive": false,
+          "impl_note": "activate_shield(4.0, 0.6) — trigger_hp_ratio 방식(기존 스킬 형식).",
+          "trigger_hp_ratio": 0.35,
+          "implementation_status": "design_only",
+          "asset_status": "not_generated"
+        },
+        "summary": "초안: 자신 효과 유지 + 뒤쪽120도·1.5칸 아군 최대2명 피해20% 감소4초. HP35% 진입 조건·CD20 유지.",
+        "draft_parameters": {
+          "rear_arc_degrees": 120,
+          "rear_radius_cells": 1.5,
+          "ally_targets": 2,
+          "ally_damage_reduction": 0.2
+        }
+      },
+      "implementation_rules": [
+        "기존 껍질 방어를 발동할 때 마지막 적 방향의 반대 부채꼴을 고정해 대상2명을 뽑는다.",
+        "정면으로 이동한 아군은 보호가 끝나며 자신 방패60%와 아군20%는 각각 적용한다.",
+        "기존 특화의 자신 방어·장판 지속을 강화하는 대신 뒤쪽 위치 보호를 만든다."
+      ],
+      "minimal_ai_rules": [
+        "기존 껍질 방어를 발동할 때 마지막 적 방향의 반대 부채꼴을 고정해 대상2명을 뽑는다.",
+        "정면으로 이동한 아군은 보호가 끝나며 자신 방패60%와 아군20%는 각각 적용한다.",
+        "기존 특화의 자신 방어·장판 지속을 강화하는 대신 뒤쪽 위치 보호를 만든다."
+      ],
+      "ai_behavior": "NEW_PROMOTION_RULES_REQUIRED",
+      "role_tag": "castle_snail",
+      "needs_new_ai": true,
+      "stage": 1,
+      "required_level": 3,
+      "required_flags": [
+        "campaign_chapter_two_started"
+      ],
+      "cost": {
+        "gold": 120,
+        "mana": 60,
+        "infamy": 20
+      },
+      "draft_status": "DRAFT_NOT_CONNECTED",
+      "balance_note": "모든 수치 초안 — 밸런스 미확정, 게임 미연결",
+      "nominal_join_day_draft": 8,
+      "unlock_day": 12,
+      "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+      "integration_note": "설계 초안 전용. 새 스킬ID 없음. 기존 skill_id 한 개의 조건부 확장만 정의하며 코드·런타임 미연결.",
+      "appearance_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "appearance_intensity": "2단계(과감)",
+      "scale_draft": 1.23,
+      "behavior_group": "후방 차폐",
+      "specialization_reference": {
+        "snail_trail_layer": {
+          "display_name": "길 칠장이",
+          "effect": "점액 자국 2칸, 쿨다운 -2초."
+        },
+        "snail_fortress": {
+          "display_name": "이동식 요새",
+          "effect": "최대 체력 +20%, 집으로 쏙 감소율 70%."
+        }
+      }
+    },
+    {
+      "id": "glue_snail_rainbow_trail",
+      "monster_id": "glue_snail",
+      "branch": "rainbow_trail",
+      "display_name": "무지개 점액 느릿",
+      "display_name_en": "Rainbow Slime Neurit",
+      "display_name_zh_CN": "彩虹黏液慢慢",
+      "behavior_axis": "이동 경로 장판",
+      "role_summary": "기어간 길 전체에 반짝이는 끈끈이를 남긴다.",
+      "implementation_grade": "다",
+      "appearance_direction": "연보라 몸·처진 더듬이·청동 나선 모티프 유지. 넓은 보석 나선 껍질, 수정 머리관, 더듬이 등불, 유리 같은 옆 갑주, 짧게 감긴 무지개 점액띠로 5요소 변화. 분홍·청록·금색의 절제된 국소 발광, 옆으로 긴 보석 축. 점액은 발 아래 멀리 늘리지 않는다.",
+      "prompt_direction": "A lavender JEWEL SPIRAL SNAIL, large broad bronze-and-gem spiral shell with faceted opal insets, crystal crest, softly glowing antenna lanterns, translucent-looking jewel side armor (solid opaque body), a short contained rainbow slime ribbon curling beside and BEHIND the body ABOVE the bottom of the foot. Low wide shell silhouette, restrained pink teal gold glow, sleepy confident charm. No castle.",
+      "stat_multipliers": {
+        "max_hp": 1.12,
+        "move_speed": 1.08
+      },
+      "skill_upgrade": {
+        "skill_id": "slime_trail",
+        "skill_display_name": "점액 자국",
+        "baseline": "앞 길1칸 끈끈이6초, CD12초.",
+        "baseline_data": {
+          "display_name": "점액 자국",
+          "icon": "",
+          "cost_mana": 0,
+          "cooldown": 12,
+          "description": "앞쪽 길 칸 하나에 6초 동안 끈끈이 웅덩이를 만든다(끈끈이 함정과 같은 효과).",
+          "type": "active",
+          "passive": false,
+          "impl_note": "함정 런타임(0090)의 sticky 효과를 임시 함정으로 6초 생성.",
+          "implementation_status": "design_only",
+          "asset_status": "not_generated"
+        },
+        "summary": "초안: 시전 후6초 동안 실제 통과한 길 칸마다6초 끈끈이, 동시최대4칸·CD12초. 느릿이 움직이지 않으면 앞1칸만.",
+        "draft_parameters": {
+          "trail_record_seconds": 6,
+          "puddle_seconds": 6,
+          "max_live_trail_cells": 4
+        }
+      },
+      "implementation_rules": [
+        "실제 길 칸 변경 때만 장판을 기록하며 순간이동 사이의 칸은 채우지 않는다.",
+        "4칸 초과 시 가장 오래된 장판부터 제거; 기존 함정과 중복 속도감소는 최대값이다.",
+        "주변2칸 끈끈한 이웃의+2초는 한 번만 합산하고 길 칠장이의 앞2칸/CD-2초와 이동 경로 기록을 구분한다. 동시 장판4칸 상한은 특화와 합쳐도 유지한다."
+      ],
+      "minimal_ai_rules": [
+        "실제 길 칸 변경 때만 장판을 기록하며 순간이동 사이의 칸은 채우지 않는다.",
+        "4칸 초과 시 가장 오래된 장판부터 제거; 기존 함정과 중복 속도감소는 최대값이다.",
+        "주변2칸 끈끈한 이웃의+2초는 한 번만 합산하고 길 칠장이의 앞2칸/CD-2초와 이동 경로 기록을 구분한다. 동시 장판4칸 상한은 특화와 합쳐도 유지한다."
+      ],
+      "ai_behavior": "NEW_PROMOTION_RULES_REQUIRED",
+      "role_tag": "rainbow_trail",
+      "needs_new_ai": true,
+      "stage": 1,
+      "required_level": 3,
+      "required_flags": [
+        "campaign_chapter_two_started"
+      ],
+      "cost": {
+        "gold": 140,
+        "mana": 80,
+        "infamy": 20
+      },
+      "draft_status": "DRAFT_NOT_CONNECTED",
+      "balance_note": "모든 수치 초안 — 밸런스 미확정, 게임 미연결",
+      "nominal_join_day_draft": 8,
+      "unlock_day": 12,
+      "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+      "integration_note": "설계 초안 전용. 새 스킬ID 없음. 기존 skill_id 한 개의 조건부 확장만 정의하며 코드·런타임 미연결.",
+      "required_bond": 25,
+      "appearance_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "appearance_intensity": "2단계(과감)",
+      "scale_draft": 1.23,
+      "behavior_group": "둔화 지대 생성",
+      "specialization_reference": {
+        "snail_trail_layer": {
+          "display_name": "길 칠장이",
+          "effect": "점액 자국 2칸, 쿨다운 -2초."
+        },
+        "snail_fortress": {
+          "display_name": "이동식 요새",
+          "effect": "최대 체력 +20%, 집으로 쏙 감소율 70%."
+        }
+      }
+    },
+    {
+      "id": "under_bed_shadow_nightmare_captain",
+      "monster_id": "under_bed_shadow",
+      "branch": "nightmare_captain",
+      "display_name": "악몽 대장 쉿",
+      "display_name_en": "Nightmare Captain Shh",
+      "display_name_zh_CN": "梦魇队长嘘嘘",
+      "behavior_axis": "은신 해제 집단 공포",
+      "role_summary": "이불에서 불쑥 나와 주변 적 무리를 입구로 달아나게 한다.",
+      "implementation_grade": "다",
+      "appearance_direction": "짙은 보라 그림자·밝은 보라 눈·이불 모티프 유지. 별무늬 큰 이불 왕관 후드, 여러 팔처럼 펼친 망토, 금빛 잠옷 갑주, 큰 별 베개 홀, 작은 귀여운 발광 눈 장식으로 5요소 변화. 연보라·금빛, 옆으로 넓은 날개 축. 무섭지 않은 장난 대장.",
+      "prompt_direction": "A cute purple SHADOW NIGHTMARE CAPTAIN beneath an oversized star-pattern blanket crown-hood, broad flowing blanket cloak forming FOUR rounded shadow wing-arms, soft gold-trim pajama armor, oversized star-pillow scepter, a few tiny friendly glowing violet eye motifs. Wide winged silhouette, mischievous confident SE peekaboo pose, adorable not spooky, no teeth horror.",
+      "stat_multipliers": {
+        "max_hp": 1.12,
+        "def": 1.08
+      },
+      "skill_upgrade": {
+        "skill_id": "peekaboo",
+        "skill_display_name": "까꿍",
+        "baseline": "은신 공격1.8배 피해·맞은 적 공포2.5초, CD11초. 악몽 담당 특화는 이미 적중 대상 주변1칸 공포3.5초.",
+        "baseline_data": {
+          "display_name": "까꿍",
+          "icon": "",
+          "cost_mana": 0,
+          "cooldown": 11,
+          "description": "은신 상태에서 공격하면 1.8배 피해, 대상은 2.5초 동안 겁에 질려 입구 쪽으로 도망간다.",
+          "type": "active",
+          "passive": false,
+          "impl_note": "damage_multiplier 1.8 + 기존 '가짜 목표' 처리(로로·미미의 false goal)로 목표를 입구로 2.5초 변경.",
+          "implementation_status": "design_only",
+          "asset_status": "not_generated"
+        },
+        "summary": "초안: 연속 은신3초 뒤 은신 해제 순간 자기 주변1.5칸 일반 적 최대4명에게 공포2.5초(적중 불필요), 까꿍 CD11초 소모. 공격으로 해제하면 기존1.8배 피해는 단일 대상에만.",
+        "draft_parameters": {
+          "armed_stealth_seconds": 3,
+          "self_fear_radius_cells": 1.5,
+          "fear_max_targets": 4,
+          "fear_seconds": 2.5,
+          "requires_hit": false
+        }
+      },
+      "implementation_rules": [
+        "3초 잠복 뒤 수동 공개 또는 공격/발각으로 은신이 풀릴 때 까꿍의 사용 가능 여부를 확인해 자기 중심 공포를1회 방출한다.",
+        "입구 쪽 유효 길로 유도하며 보스·공포면역은 제외한다. 군중이 없으면 시전을 보류하고 악몽 특화의 적중 공포와 같은 순간 중복 방출하지 않는다.",
+        "기존 악몽 특화의 적중 중심 광역과 달리 공격 명중 없이 자기 주위 군중을 흩뜨린다."
+      ],
+      "minimal_ai_rules": [
+        "3초 잠복 뒤 수동 공개 또는 공격/발각으로 은신이 풀릴 때 까꿍의 사용 가능 여부를 확인해 자기 중심 공포를1회 방출한다.",
+        "입구 쪽 유효 길로 유도하며 보스·공포면역은 제외한다. 군중이 없으면 시전을 보류하고 악몽 특화의 적중 공포와 같은 순간 중복 방출하지 않는다.",
+        "기존 악몽 특화의 적중 중심 광역과 달리 공격 명중 없이 자기 주위 군중을 흩뜨린다."
+      ],
+      "ai_behavior": "NEW_PROMOTION_RULES_REQUIRED",
+      "role_tag": "nightmare_captain",
+      "needs_new_ai": true,
+      "stage": 1,
+      "required_level": 3,
+      "required_flags": [
+        "campaign_chapter_two_started"
+      ],
+      "cost": {
+        "gold": 120,
+        "mana": 60,
+        "infamy": 20
+      },
+      "draft_status": "DRAFT_NOT_CONNECTED",
+      "balance_note": "모든 수치 초안 — 밸런스 미확정, 게임 미연결",
+      "nominal_join_day_draft": 10,
+      "unlock_day": 14,
+      "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+      "integration_note": "설계 초안 전용. 새 스킬ID 없음. 기존 skill_id 한 개의 조건부 확장만 정의하며 코드·런타임 미연결.",
+      "appearance_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "appearance_intensity": "2단계(과감)",
+      "scale_draft": 1.23,
+      "behavior_group": "은신 해제 집단 공포",
+      "specialization_reference": {
+        "shadow_nightmare": {
+          "display_name": "악몽 담당",
+          "effect": "까꿍 공포 3.5초, 대상 주변 1칸 적도 겁먹음."
+        },
+        "shadow_lullaby": {
+          "display_name": "자장가 그림자",
+          "effect": "은신 중 주변 아군 회복 +2/초."
+        }
+      }
+    },
+    {
+      "id": "under_bed_shadow_shadow_assassin",
+      "monster_id": "under_bed_shadow",
+      "branch": "shadow_assassin",
+      "display_name": "그림자 자객 쉿",
+      "display_name_en": "Shadow Assassin Shh",
+      "display_name_zh_CN": "暗影刺客嘘嘘",
+      "behavior_axis": "잠복 후방 급습",
+      "role_summary": "오래 숨어 기다렸다가 적 치유사와 마법사를 단숨에 덮친다.",
+      "implementation_grade": "다",
+      "appearance_direction": "짙은 보라 몸·보랏빛 눈·부드러운 천 유지. 초승달 두건, 날렵한 은테 그림자 갑주, 긴 목도리, 달빛 단검 둘, 등에 초승달 발광 고리로 5요소 변화. 은색·차가운 달빛, 위로 긴 날렵한 축. 귀엽고 침착한 노련함, 잔혹 표현 없음.",
+      "prompt_direction": "A sleek cute PURPLE SHADOW ASSASSIN with bright crescent-shaped violet eyes, tall crescent hood, fitted silver-trim shadow armor, long flowing navy scarf, TWO rounded moonlight daggers and compact pale crescent aura above the back. Tall slim vertical silhouette, confident expert SE crouch-ready stance, friendly stylized stealth hero, no victim no violence.",
+      "stat_multipliers": {
+        "atk": 1.16,
+        "move_speed": 1.08
+      },
+      "skill_upgrade": {
+        "skill_id": "peekaboo",
+        "skill_display_name": "까꿍",
+        "baseline": "은신 공격1.8배 피해·공포2.5초, CD11초.",
+        "baseline_data": {
+          "display_name": "까꿍",
+          "icon": "",
+          "cost_mana": 0,
+          "cooldown": 11,
+          "description": "은신 상태에서 공격하면 1.8배 피해, 대상은 2.5초 동안 겁에 질려 입구 쪽으로 도망간다.",
+          "type": "active",
+          "passive": false,
+          "impl_note": "damage_multiplier 1.8 + 기존 '가짜 목표' 처리(로로·미미의 false goal)로 목표를 입구로 2.5초 변경.",
+          "implementation_status": "design_only",
+          "asset_status": "not_generated"
+        },
+        "summary": "초안: 연속 은신4초를 채우면 치유사/마법사 우선, 첫 타격×2.4·공포 없음·CD13초.4초 미충족은 기존×1.8·공포2.5초.",
+        "draft_parameters": {
+          "charged_stealth_seconds": 4,
+          "charged_damage_multiplier": 2.4,
+          "charged_fear_seconds": 0,
+          "cooldown_override": 13
+        }
+      },
+      "implementation_rules": [
+        "연속 은신 시간은 피해·공격·발각 시 리셋하고 시전 직전4초를 확인한다.",
+        "배치3칸·같은 연결 길 안 치유사→마법사→현재 적 순, 뒤편 안전 지점으로 우회 접근하되 벽 통과·순간살해는 없다.",
+        "일격 처치는 보장하지 않으며 보스에게도 피해 공식·저항을 그대로 적용한다."
+      ],
+      "minimal_ai_rules": [
+        "연속 은신 시간은 피해·공격·발각 시 리셋하고 시전 직전4초를 확인한다.",
+        "배치3칸·같은 연결 길 안 치유사→마법사→현재 적 순, 뒤편 안전 지점으로 우회 접근하되 벽 통과·순간살해는 없다.",
+        "일격 처치는 보장하지 않으며 보스에게도 피해 공식·저항을 그대로 적용한다."
+      ],
+      "ai_behavior": "NEW_PROMOTION_RULES_REQUIRED",
+      "role_tag": "shadow_assassin",
+      "needs_new_ai": true,
+      "stage": 1,
+      "required_level": 3,
+      "required_flags": [
+        "campaign_chapter_two_started"
+      ],
+      "cost": {
+        "gold": 140,
+        "mana": 80,
+        "infamy": 20
+      },
+      "draft_status": "DRAFT_NOT_CONNECTED",
+      "balance_note": "모든 수치 초안 — 밸런스 미확정, 게임 미연결",
+      "nominal_join_day_draft": 10,
+      "unlock_day": 14,
+      "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+      "integration_note": "설계 초안 전용. 새 스킬ID 없음. 기존 skill_id 한 개의 조건부 확장만 정의하며 코드·런타임 미연결.",
+      "required_bond": 25,
+      "appearance_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "appearance_intensity": "2단계(과감)",
+      "scale_draft": 1.23,
+      "behavior_group": "잠복 후방 급습",
+      "specialization_reference": {
+        "shadow_nightmare": {
+          "display_name": "악몽 담당",
+          "effect": "까꿍 공포 3.5초, 대상 주변 1칸 적도 겁먹음."
+        },
+        "shadow_lullaby": {
+          "display_name": "자장가 그림자",
+          "effect": "은신 중 주변 아군 회복 +2/초."
+        }
+      }
+    },
+    {
+      "id": "candle_wisp_chandelier",
+      "monster_id": "candle_wisp",
+      "branch": "chandelier",
+      "display_name": "샹들리에 녹녹",
+      "display_name_en": "Chandelier Noknok",
+      "display_name_zh_CN": "吊灯烛灵融融",
+      "behavior_axis": "광역 촛농·노출 지대",
+      "role_summary": "촛농 비를 넓게 뿌리고 그 자리를 환히 비춘다.",
+      "implementation_grade": "나",
+      "appearance_direction": "크림 촛농 얼굴·녹는 몸·불꽃 모티프 유지. 금빛 샹들리에 왕관 프레임, 촛대 팔 여러 개, 큰 중앙 불꽃, 금속 보석 조끼, 등 위 짧은 금사슬과 작은 불씨로 5요소 변화. 금색·주황, 옆으로 펼친 촛대 축. 떠 있어도 몸체 바닥을232에 정렬.",
+      "prompt_direction": "A floating GOLDEN CHANDELIER WAX SPIRIT with original friendly drooping cream wax face, broad ornate gold chandelier crown frame and FOUR large candle arms, one prominent warm orange central flame, jewel-studded brass torso housing, short decorative chain arch over the back and a few compact glowing wax sparks. Wide chandelier silhouette, no ceiling attachment, no ground shadow, friendly noble SE pose.",
+      "stat_multipliers": {
+        "max_hp": 1.08,
+        "atk": 1.1
+      },
+      "skill_upgrade": {
+        "skill_id": "wax_drip",
+        "skill_display_name": "촛농 뚝뚝",
+        "baseline": "단일 마법피해·2초 속도×0.8, 성스러운 적 피해+30%, CD8초. 촛불 비추기 기본 반경3칸 은신 노출.",
+        "baseline_data": {
+          "display_name": "촛농 뚝뚝",
+          "icon": "",
+          "cost_mana": 0,
+          "cooldown": 8,
+          "description": "불꽃 탄으로 피해 + 2초 이동 속도 20% 감소. 성스러운 계열 적(셀렌·성기사·퇴마사)에게 피해 +30%.",
+          "type": "active",
+          "passive": false,
+          "impl_note": "마법 피해 + apply_slow(2.0, 0.8) + 대상 태그 holy 배율.",
+          "implementation_status": "design_only",
+          "asset_status": "not_generated"
+        },
+        "summary": "초안: 반경1.5칸 최대4명 각각 기존 피해의70%·기존 둔화, 그 영역4초 은신 노출. CD10초.",
+        "draft_parameters": {
+          "area_cells": 1.5,
+          "max_targets": 4,
+          "damage_multiplier": 0.7,
+          "reveal_zone_seconds": 4,
+          "cooldown_override": 10
+        }
+      },
+      "implementation_rules": [
+        "기존 촛농 타격을 범위화하고 맞은 지점에 촛불 비추기와 같은 노출 판정만4초 남긴다.",
+        "강화 ID는 wax_drip 하나이며 candle_light의 상시3칸 반경은 바꾸지 않는다.",
+        "지역 조명은 실제 광원·시야 전체 시스템을 추가하지 않고 해당 영역의 은신 노출 표시로 한정한다."
+      ],
+      "minimal_ai_rules": [
+        "기존 촛농 타격을 범위화하고 맞은 지점에 촛불 비추기와 같은 노출 판정만4초 남긴다.",
+        "강화 ID는 wax_drip 하나이며 candle_light의 상시3칸 반경은 바꾸지 않는다.",
+        "지역 조명은 실제 광원·시야 전체 시스템을 추가하지 않고 해당 영역의 은신 노출 표시로 한정한다."
+      ],
+      "ai_behavior": "NEW_PROMOTION_RULES_REQUIRED",
+      "role_tag": "chandelier",
+      "needs_new_ai": true,
+      "stage": 1,
+      "required_level": 3,
+      "required_flags": [
+        "campaign_chapter_two_started"
+      ],
+      "cost": {
+        "gold": 120,
+        "mana": 60,
+        "infamy": 20
+      },
+      "draft_status": "DRAFT_NOT_CONNECTED",
+      "balance_note": "모든 수치 초안 — 밸런스 미확정, 게임 미연결",
+      "nominal_join_day_draft": 15,
+      "unlock_day": 19,
+      "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+      "integration_note": "설계 초안 전용. 새 스킬ID 없음. 기존 skill_id 한 개의 조건부 확장만 정의하며 코드·런타임 미연결.",
+      "appearance_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "appearance_intensity": "2단계(과감)",
+      "scale_draft": 1.23,
+      "behavior_group": "광역 촛농·노출 지대",
+      "specialization_reference": {
+        "wisp_beacon": {
+          "display_name": "등대지기",
+          "effect": "촛불 비추기 범위 4칸, 주변 아군 명중 시 피해 +5%."
+        },
+        "wisp_bonfire": {
+          "display_name": "모닥불",
+          "effect": "촛농 뚝뚝이 주변 1칸에 화상 2초."
+        }
+      }
+    },
+    {
+      "id": "candle_wisp_blue_soulflame",
+      "monster_id": "candle_wisp",
+      "branch": "blue_soulflame",
+      "display_name": "푸른 혼불 녹녹",
+      "display_name_en": "Blue Soulflame Noknok",
+      "display_name_zh_CN": "蓝魂烛火融融",
+      "behavior_axis": "단일 연소·성호 해체",
+      "role_summary": "한 적을 깊게 태우고 성스러운 적의 보호막을 녹인다.",
+      "implementation_grade": "다",
+      "appearance_direction": "크림 촛농 얼굴·녹는 몸·불꽃 모티프 유지하되 요청에 따라 주 불꽃은 파랑·보라로 전환. 높은 랜턴 투구, 철·은 랜턴 갑주, 긴 촛농 망토, 큰 영혼불 창, 등 푸른 불꽃 고리로 5요소 변화. 위로 긴 혼불 축, 따뜻한 미소·절제된 발광.",
+      "prompt_direction": "A friendly CREAM WAX SOULFLAME KNIGHT, tall lantern helmet framing the original soft drooping wax face, silver-and-iron lantern armor, long sculpted dripping-wax cape, large blue flame lantern spear, controlled BLUE AND VIOLET soulflame halo behind shoulders. Tall vertical flame silhouette. Original wax body readable, noble warm cute demeanor, not a sinister ghost.",
+      "stat_multipliers": {
+        "atk": 1.16,
+        "max_hp": 1.06
+      },
+      "skill_upgrade": {
+        "skill_id": "wax_drip",
+        "skill_display_name": "촛농 뚝뚝",
+        "baseline": "단일 마법피해·둔화2초×0.8, 성스러운 적 피해+30%, CD8초. 지속연소·보호막 침식 없음.",
+        "baseline_data": {
+          "display_name": "촛농 뚝뚝",
+          "icon": "",
+          "cost_mana": 0,
+          "cooldown": 8,
+          "description": "불꽃 탄으로 피해 + 2초 이동 속도 20% 감소. 성스러운 계열 적(셀렌·성기사·퇴마사)에게 피해 +30%.",
+          "type": "active",
+          "passive": false,
+          "impl_note": "마법 피해 + apply_slow(2.0, 0.8) + 대상 태그 holy 배율.",
+          "implementation_status": "design_only",
+          "asset_status": "not_generated"
+        },
+        "summary": "초안: 기존 타격/둔화 유지 +4초간 매초기본 촛농 피해의15% 연소. 성스러운 적에게 매초 남은 보호막의8% 추가 침식(HP로 전이 없음).",
+        "draft_parameters": {
+          "burn_seconds": 4,
+          "burn_tick_base_damage_ratio": 0.15,
+          "holy_shield_current_ratio_per_second": 0.08
+        }
+      },
+      "implementation_rules": [
+        "기본 타격 계산값을 저장해4틱 지속피해를 내고 같은 시전자의 연소는 시간만 갱신한다.",
+        "성스러운 태그가 있고 실제 보호막이 있을 때만 남은 보호막8%를 별도로 제거; 무적·피해감소·보스 기믹 해제 금지.",
+        "죽은 대상에게 틱을 남기지 않으며 모닥불의 주변1칸·2초·3DPS 화상과 달리 한 적을4초 태우며 보호막을 침식한다. 같은 적의 두 화상은 더 강한 틱만 적용하고 등대지기의 아군피해+5%는 그대로이다."
+      ],
+      "minimal_ai_rules": [
+        "기본 타격 계산값을 저장해4틱 지속피해를 내고 같은 시전자의 연소는 시간만 갱신한다.",
+        "성스러운 태그가 있고 실제 보호막이 있을 때만 남은 보호막8%를 별도로 제거; 무적·피해감소·보스 기믹 해제 금지.",
+        "죽은 대상에게 틱을 남기지 않으며 모닥불의 주변1칸·2초·3DPS 화상과 달리 한 적을4초 태우며 보호막을 침식한다. 같은 적의 두 화상은 더 강한 틱만 적용하고 등대지기의 아군피해+5%는 그대로이다."
+      ],
+      "ai_behavior": "NEW_PROMOTION_RULES_REQUIRED",
+      "role_tag": "blue_soulflame",
+      "needs_new_ai": true,
+      "stage": 1,
+      "required_level": 3,
+      "required_flags": [
+        "campaign_chapter_two_started"
+      ],
+      "cost": {
+        "gold": 140,
+        "mana": 80,
+        "infamy": 20
+      },
+      "draft_status": "DRAFT_NOT_CONNECTED",
+      "balance_note": "모든 수치 초안 — 밸런스 미확정, 게임 미연결",
+      "nominal_join_day_draft": 15,
+      "unlock_day": 19,
+      "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+      "integration_note": "설계 초안 전용. 새 스킬ID 없음. 기존 skill_id 한 개의 조건부 확장만 정의하며 코드·런타임 미연결.",
+      "required_bond": 25,
+      "appearance_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "appearance_intensity": "2단계(과감)",
+      "scale_draft": 1.23,
+      "behavior_group": "단일 연소·성호 해체",
+      "specialization_reference": {
+        "wisp_beacon": {
+          "display_name": "등대지기",
+          "effect": "촛불 비추기 범위 4칸, 주변 아군 명중 시 피해 +5%."
+        },
+        "wisp_bonfire": {
+          "display_name": "모닥불",
+          "effect": "촛농 뚝뚝이 주변 1칸에 화상 2초."
+        }
+      }
+    },
+    {
+      "id": "curse_doll_curse_seamstress",
+      "monster_id": "curse_doll",
+      "branch": "curse_seamstress",
+      "display_name": "저주 재봉사 누비",
+      "display_name_en": "Curse Seamstress Nubi",
+      "display_name_zh_CN": "诅咒裁缝布布",
+      "behavior_axis": "연결 저주 전파",
+      "role_summary": "붉은 실로 적들을 이어 한 몸의 저주를 옆으로 번뜨린다.",
+      "implementation_grade": "다",
+      "appearance_direction": "베이지 인형 얼굴·짝짝이 단추·자주 패치 유지. 빛나는 큰 단추 모자, 프릴 재봉사 드레스, 거대한 바늘 창과 둥근 끝 가위, 등 실패 배낭, 떠다니는 붉은 실 고리로 5요소 변화. 진홍·금빛, 위로 높은 재봉사 축, 당당한 장인.",
+      "prompt_direction": "A cute beige RAGDOLL CURSE SEAMSTRESS with mismatched luminous button eyes and plum patchwork face, oversized button fascinator hat, elaborate frilled plum seamstress dress, HUGE sewing needle lance and rounded toy scissors, large thread-spool backpack and contained glowing RED thread loops above the feet. Tall expert craftswoman silhouette, cheerful confidence, no horror pins in flesh.",
+      "stat_multipliers": {
+        "atk": 1.08,
+        "max_hp": 1.08
+      },
+      "skill_upgrade": {
+        "skill_id": "stitch_curse",
+        "skill_display_name": "바느질 저주",
+        "baseline": "적1명(보스 우선)6초 받는피해+20%·공격력-15%, CD12초.",
+        "baseline_data": {
+          "display_name": "바느질 저주",
+          "icon": "",
+          "cost_mana": 0,
+          "cooldown": 12,
+          "description": "적 하나(보스 우선)에게 6초 동안 받는 피해 +20%, 공격력 -15%.",
+          "type": "active",
+          "passive": false,
+          "impl_note": "apply_bounty_target 형식 피해 배율 + apply_soft_counter 공격 감소, boss_priority_seconds 재사용.",
+          "implementation_status": "design_only",
+          "asset_status": "not_generated"
+        },
+        "summary": "초안: 주 대상 효과 유지, 1초 뒤 주 대상 주변1.5칸 일반 적 최대2명에게 같은 약화의 절반(피해+10%·공격-7.5%)4초 전파.",
+        "draft_parameters": {
+          "spread_delay": 1,
+          "spread_radius_cells": 1.5,
+          "spread_targets": 2,
+          "spread_seconds": 4,
+          "spread_damage_taken_bonus": 0.1,
+          "spread_attack_penalty": 0.075
+        }
+      },
+      "implementation_rules": [
+        "원래 저주 대상과 주변2명을 실 링크로 표시하고1회만 전파; 전파본은 다시 전파하지 않는다.",
+        "주 대상이 지연 중 죽어도 마지막 유효 위치 기준으로 판정하며 죽은 적·범위 밖은 제외한다.",
+        "겹친 저주는 가장 강한 동일 약화만 적용한다; 기존 특화의 한 대상 강도와 전파 축을 분리한다."
+      ],
+      "minimal_ai_rules": [
+        "원래 저주 대상과 주변2명을 실 링크로 표시하고1회만 전파; 전파본은 다시 전파하지 않는다.",
+        "주 대상이 지연 중 죽어도 마지막 유효 위치 기준으로 판정하며 죽은 적·범위 밖은 제외한다.",
+        "겹친 저주는 가장 강한 동일 약화만 적용한다; 기존 특화의 한 대상 강도와 전파 축을 분리한다."
+      ],
+      "ai_behavior": "NEW_PROMOTION_RULES_REQUIRED",
+      "role_tag": "curse_seamstress",
+      "needs_new_ai": true,
+      "stage": 1,
+      "required_level": 3,
+      "required_flags": [
+        "campaign_chapter_two_started"
+      ],
+      "cost": {
+        "gold": 120,
+        "mana": 60,
+        "infamy": 20
+      },
+      "draft_status": "DRAFT_NOT_CONNECTED",
+      "balance_note": "모든 수치 초안 — 밸런스 미확정, 게임 미연결",
+      "nominal_join_day_draft": 18,
+      "unlock_day": 22,
+      "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+      "integration_note": "설계 초안 전용. 새 스킬ID 없음. 기존 skill_id 한 개의 조건부 확장만 정의하며 코드·런타임 미연결.",
+      "appearance_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "appearance_intensity": "2단계(과감)",
+      "scale_draft": 1.23,
+      "behavior_group": "연결 저주 전파",
+      "specialization_reference": {
+        "doll_hex_mistress": {
+          "display_name": "저주 장인",
+          "effect": "바느질 저주 +30% / -20%, 8초."
+        },
+        "doll_guardian": {
+          "display_name": "수호 인형",
+          "effect": "대신 아파 줄게 40%, 대상 2명."
+        }
+      }
+    },
+    {
+      "id": "curse_doll_plush_guardian",
+      "monster_id": "curse_doll",
+      "branch": "plush_guardian",
+      "display_name": "봉제 수호 거인 누비",
+      "display_name_en": "Plush Guardian Nubi",
+      "display_name_zh_CN": "缝偶守护巨人布布",
+      "behavior_axis": "다인 고통 분담·자가 봉합",
+      "role_summary": "큰 곰 인형으로 여러 아군의 아픔을 나눠 받고 스스로 꿰맨다.",
+      "implementation_grade": "다",
+      "appearance_direction": "베이지 작은 누비 얼굴·짝짝이 단추·자주 패치만 유지. 누비가 조종하는 커다란 패치워크 곰 몸, 넓은 솜 견갑, 큰 봉제 장갑, 등 실패/실날개, 빛나는 하트 패치로 5요소 변화. 크림·연분홍, 옆으로 넓은 곰 축. 작은 누비를 곰 가슴 열린 주머니에 분명히 보이게 단순화.",
+      "prompt_direction": "ONE compact PLUSH BEAR GUARDIAN unit, a BIG broad soft cream-and-plum PATCHWORK TEDDY BEAR with oversized stitched mittens, padded shoulder armor, simple back thread spools and a glowing pink HEART PATCH. The small original beige button-eyed NUBI doll is clearly seated in an open chest pouch controlling it; exactly one doll and one bear, large simple shapes readable at128px, wide protective SE stance, no additional riders.",
+      "stat_multipliers": {
+        "max_hp": 1.2,
+        "def": 1.08
+      },
+      "skill_upgrade": {
+        "skill_id": "proxy_pain",
+        "skill_display_name": "대신 아파 줄게",
+        "baseline": "반경2칸 최저HP아군1명 피해30%를5초 대신 받음, CD18초.",
+        "baseline_data": {
+          "display_name": "대신 아파 줄게",
+          "icon": "",
+          "cost_mana": 0,
+          "cooldown": 18,
+          "description": "주변 2칸에서 가장 다친 아군 하나가 5초 동안 받는 피해의 30%를 누비가 대신 받는다.",
+          "type": "active",
+          "passive": false,
+          "impl_note": "apply_duo_damage_redirect(protector=누비, 5.0, 0.3) 재사용.",
+          "implementation_status": "design_only",
+          "asset_status": "not_generated"
+        },
+        "summary": "초안: 아군최대3명 각각피해20%를5초 분담, 누적 전가피해의25%를 종료 시 자가회복(최대HP15% 상한), CD18 유지.",
+        "draft_parameters": {
+          "max_allies": 3,
+          "redirect_ratio": 0.2,
+          "self_heal_redirect_ratio": 0.25,
+          "self_heal_max_hp_cap": 0.15
+        }
+      },
+      "implementation_rules": [
+        "아군마다 링크1개, 누비가 받은 전가 피해를 다른 링크로 재전가하지 않아 순환을 차단한다.",
+        "누비 HP가15% 이하이면 새 전가를 중단하고 즉시 링크 종료; 무적/사망 상태에 전가하지 않는다.",
+        "자가 봉합은 실제 받은 전가 피해만 기준으로 하며 종료1회, 과잉회복·부활 없음."
+      ],
+      "minimal_ai_rules": [
+        "아군마다 링크1개, 누비가 받은 전가 피해를 다른 링크로 재전가하지 않아 순환을 차단한다.",
+        "누비 HP가15% 이하이면 새 전가를 중단하고 즉시 링크 종료; 무적/사망 상태에 전가하지 않는다.",
+        "자가 봉합은 실제 받은 전가 피해만 기준으로 하며 종료1회, 과잉회복·부활 없음."
+      ],
+      "ai_behavior": "NEW_PROMOTION_RULES_REQUIRED",
+      "role_tag": "plush_guardian",
+      "needs_new_ai": true,
+      "stage": 1,
+      "required_level": 3,
+      "required_flags": [
+        "campaign_chapter_two_started"
+      ],
+      "cost": {
+        "gold": 140,
+        "mana": 80,
+        "infamy": 20
+      },
+      "draft_status": "DRAFT_NOT_CONNECTED",
+      "balance_note": "모든 수치 초안 — 밸런스 미확정, 게임 미연결",
+      "nominal_join_day_draft": 18,
+      "unlock_day": 22,
+      "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+      "integration_note": "설계 초안 전용. 새 스킬ID 없음. 기존 skill_id 한 개의 조건부 확장만 정의하며 코드·런타임 미연결.",
+      "required_bond": 25,
+      "appearance_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "appearance_intensity": "2단계(과감)",
+      "scale_draft": 1.23,
+      "behavior_group": "다인 고통 분담·자가 봉합",
+      "specialization_reference": {
+        "doll_hex_mistress": {
+          "display_name": "저주 장인",
+          "effect": "바느질 저주 +30% / -20%, 8초."
+        },
+        "doll_guardian": {
+          "display_name": "수호 인형",
+          "effect": "대신 아파 줄게 40%, 대상 2명."
+        }
+      },
+      "concept_visual_variant": "시안 채택 세부: 누비를 밖에 태우는 대신 곰 인형 안에 든 내장형으로 읽는다. 별도 작은 승객을 줄여128px에서도 단추 얼굴·패치워크 곰·하트가 읽히게 한다."
+    },
+    {
+      "id": "mole_digger_drill_foreman",
+      "monster_id": "mole_digger",
+      "branch": "drill_foreman",
+      "display_name": "굴착 대장 파파",
+      "display_name_en": "Drill Foreman Papa",
+      "display_name_zh_CN": "钻掘队长帕帕",
+      "behavior_axis": "출현 충격·공병 봉쇄",
+      "role_summary": "굴에서 솟구쳐 주변을 멈추고 공병의 작업을 무너뜨린다.",
+      "implementation_grade": "나",
+      "appearance_direction": "갈색 두더지·고글·광부 등불 유지. 큰 철제 헬멧, 강철 작업 중갑, 한쪽 거대 드릴 팔과 큰 집게 장갑, 등 광석 배낭, 주황 불꽃/램프 발광으로 5요소 변화. 쇠·주황, 위로 큰 드릴 축, 능숙한 공사 대장.",
+      "prompt_direction": "A squat brown MOLE DRILL FOREMAN with original dark goggles and bright mining lamp, oversized steel mining helmet, heavy steel work armor, one HUGE conical DRILL ARM and one chunky digging gauntlet, ore-tool backpack and a few contained warm orange sparks. Tall equipment-forward silhouette, expert confident SE emergence-ready stance. No tunnel scenery or ground rubble.",
+      "stat_multipliers": {
+        "max_hp": 1.12,
+        "atk": 1.12
+      },
+      "skill_upgrade": {
+        "skill_id": "tunnel_hop",
+        "skill_display_name": "굴 파기",
+        "baseline": "같은/다음 방어선의 적 있는 빈 수비 지점으로 자신 즉시이동, CD14초. 공사 방해 기준2.5초 행동방해·DEF-3 4초.",
+        "baseline_data": {
+          "display_name": "굴 파기",
+          "icon": "",
+          "cost_mana": 0,
+          "cooldown": 14,
+          "description": "적이 있는 다른 빈 수비 지점(같은 또는 다음 방어선)으로 즉시 이동.",
+          "type": "active",
+          "passive": false,
+          "impl_note": "새 소형 처리: 자기 자신 순간 이동(베베 spectral_transfer의 아군 이동 코드 재사용).",
+          "implementation_status": "design_only",
+          "asset_status": "not_generated"
+        },
+        "summary": "초안: 착지 반경1칸 일반 적 정지0.8초; 공병/방패병은 기존 공사 방해 효과(2.5초·DEF-3 4초)를 1회 전달. CD14 유지.",
+        "draft_parameters": {
+          "landing_radius_cells": 1,
+          "normal_interrupt_seconds": 0.8,
+          "engineer_interrupt_seconds": 2.5,
+          "engineer_def_penalty": 3,
+          "engineer_def_seconds": 4
+        }
+      },
+      "implementation_rules": [
+        "굴 파기의 유효 착지 선택·이동 완료 훅을 재사용하고 착지 적 목록만 추가한다.",
+        "강화 ID는 tunnel_hop 하나, 공사 방해 별도 쿨타임/수치는 변경하지 않는다. 착지 부가 타격과 같은 순간의 공사 방해는 중복 시간 합산 금지.",
+        "보스 정지는0.25초 상한이며 공병 방해도 면역을 존중한다."
+      ],
+      "minimal_ai_rules": [
+        "굴 파기의 유효 착지 선택·이동 완료 훅을 재사용하고 착지 적 목록만 추가한다.",
+        "강화 ID는 tunnel_hop 하나, 공사 방해 별도 쿨타임/수치는 변경하지 않는다. 착지 부가 타격과 같은 순간의 공사 방해는 중복 시간 합산 금지.",
+        "보스 정지는0.25초 상한이며 공병 방해도 면역을 존중한다."
+      ],
+      "ai_behavior": "NEW_PROMOTION_RULES_REQUIRED",
+      "role_tag": "drill_foreman",
+      "needs_new_ai": true,
+      "stage": 1,
+      "required_level": 3,
+      "required_flags": [
+        "campaign_chapter_two_started"
+      ],
+      "cost": {
+        "gold": 120,
+        "mana": 60,
+        "infamy": 20
+      },
+      "draft_status": "DRAFT_NOT_CONNECTED",
+      "balance_note": "모든 수치 초안 — 밸런스 미확정, 게임 미연결",
+      "nominal_join_day_draft": 20,
+      "unlock_day": 24,
+      "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+      "integration_note": "설계 초안 전용. 새 스킬ID 없음. 기존 skill_id 한 개의 조건부 확장만 정의하며 코드·런타임 미연결.",
+      "appearance_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "appearance_intensity": "2단계(과감)",
+      "scale_draft": 1.23,
+      "behavior_group": "출현 충격·공병 봉쇄",
+      "specialization_reference": {
+        "mole_foreman": {
+          "display_name": "현장 반장",
+          "effect": "굴 파기 후 2초 동안 주변 아군 방어력 +3."
+        },
+        "mole_saboteur": {
+          "display_name": "부실 공사 감별사",
+          "effect": "공사 방해 행동 방해 3.5초."
+        }
+      }
+    },
+    {
+      "id": "mole_digger_tunnel_railway",
+      "monster_id": "mole_digger",
+      "branch": "tunnel_railway",
+      "display_name": "땅굴 철도 파파",
+      "display_name_en": "Tunnel Railway Papa",
+      "display_name_zh_CN": "地道铁路帕帕",
+      "behavior_axis": "지속 양방향 통로",
+      "role_summary": "두 굴 입구를 이어 아군이 방어선 사이를 오가게 한다.",
+      "implementation_grade": "다",
+      "appearance_direction": "갈색 두더지·고글·램프 유지. 차장 헬멧, 금속 제복, 큰 광차, 짧은 곡괭이와 접힌 레일 묶음, 빛나는 보석 광맥 짐으로 5요소 변화. 청록·금빛, 옆으로 넓은 광차 축. 한 칸에 바퀴 둘·짧은 레일만, 배경 땅굴 없이.",
+      "prompt_direction": "ONE brown MOLE RAILWAY CONDUCTOR in a broad compact iron MINECART, large conductor-miner helmet lamp, structured metal work uniform, original round dark goggles, chunky pickaxe, bundled short folded rails on the back, glowing TEAL gem ore cargo and two readable wheels. Wide low vehicle silhouette, confident kind SE driver pose. No ground rail extending outside the cart envelope, one mole only.",
+      "stat_multipliers": {
+        "max_hp": 1.12,
+        "def": 1.08
+      },
+      "skill_upgrade": {
+        "skill_id": "tunnel_hop",
+        "skill_display_name": "굴 파기",
+        "baseline": "자신만 같은/다음 방어선 빈 지점으로 순간이동, CD14초.",
+        "baseline_data": {
+          "display_name": "굴 파기",
+          "icon": "",
+          "cost_mana": 0,
+          "cooldown": 14,
+          "description": "적이 있는 다른 빈 수비 지점(같은 또는 다음 방어선)으로 즉시 이동.",
+          "type": "active",
+          "passive": false,
+          "impl_note": "새 소형 처리: 자기 자신 순간 이동(베베 spectral_transfer의 아군 이동 코드 재사용).",
+          "implementation_status": "design_only",
+          "asset_status": "not_generated"
+        },
+        "summary": "초안: 시작·착지점에12초 양방향 통로1쌍. 아군이 입구를 선택하면1초 뒤 반대 빈 지점으로 이동, 개별 재사용4초, 시전CD18초.",
+        "draft_parameters": {
+          "portal_seconds": 12,
+          "portal_pairs": 1,
+          "transit_seconds": 1,
+          "ally_transit_cooldown": 4,
+          "cooldown_override": 18
+        }
+      },
+      "implementation_rules": [
+        "굴 파기 성공 시 두 합법 수비 지점에만 입구 생성; 같은 방/인접 방어선 연결을 유지하며 적은 이용 불가.",
+        "한 번에 아군1명 통과, 도착점이 차면 대기 후 취소하고 원위치 보존; 소환물·고정시설은 제외한다.",
+        "파파 사망/통로만료 때 대기열을 원위치로 취소, 진행 중 이동은 안전 빈 지점에 마무리한다."
+      ],
+      "minimal_ai_rules": [
+        "굴 파기 성공 시 두 합법 수비 지점에만 입구 생성; 같은 방/인접 방어선 연결을 유지하며 적은 이용 불가.",
+        "한 번에 아군1명 통과, 도착점이 차면 대기 후 취소하고 원위치 보존; 소환물·고정시설은 제외한다.",
+        "파파 사망/통로만료 때 대기열을 원위치로 취소, 진행 중 이동은 안전 빈 지점에 마무리한다."
+      ],
+      "ai_behavior": "NEW_PROMOTION_RULES_REQUIRED",
+      "role_tag": "tunnel_railway",
+      "needs_new_ai": true,
+      "stage": 1,
+      "required_level": 3,
+      "required_flags": [
+        "campaign_chapter_two_started"
+      ],
+      "cost": {
+        "gold": 140,
+        "mana": 80,
+        "infamy": 20
+      },
+      "draft_status": "DRAFT_NOT_CONNECTED",
+      "balance_note": "모든 수치 초안 — 밸런스 미확정, 게임 미연결",
+      "nominal_join_day_draft": 20,
+      "unlock_day": 24,
+      "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+      "integration_note": "설계 초안 전용. 새 스킬ID 없음. 기존 skill_id 한 개의 조건부 확장만 정의하며 코드·런타임 미연결.",
+      "required_bond": 25,
+      "appearance_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "appearance_intensity": "2단계(과감)",
+      "scale_draft": 1.23,
+      "behavior_group": "아군 운송",
+      "specialization_reference": {
+        "mole_foreman": {
+          "display_name": "현장 반장",
+          "effect": "굴 파기 후 2초 동안 주변 아군 방어력 +3."
+        },
+        "mole_saboteur": {
+          "display_name": "부실 공사 감별사",
+          "effect": "공사 방해 행동 방해 3.5초."
+        }
+      }
+    },
+    {
+      "id": "hollow_armor_throne_paladin",
+      "monster_id": "hollow_armor",
+      "branch": "throne_paladin",
+      "display_name": "옥좌의 성기사 텅텅",
+      "display_name_en": "Throne Paladin Teongteong",
+      "display_name_zh_CN": "王座圣骑空空",
+      "behavior_axis": "재조립·시선 회수",
+      "role_summary": "두 번 재조립하며 그 순간 멀리 있는 적의 시선까지 끌어온다.",
+      "implementation_grade": "나",
+      "appearance_direction": "빈 은철 갑옷·틈 투구·붉은 천 유지. 높은 깃 왕관 투구, 금테 대형 판금, 큰 타워실드, 왕실 긴 망토, 내부 푸른 혼불과 가슴 보석으로 5요소 변화. 금빛·푸른 불꽃, 위로 높은 성기사 축, 속은 비어 있어도 당당한 수호 태도.",
+      "prompt_direction": "A grand EMPTY SILVER ARMOR THRONE PALADIN, tall crowned slit helmet with red plume, massive gold-trim plate pauldrons and breastplate, enormous upright tower shield, long royal red cape, blue soulflame shining through empty armor gaps and a blue chest jewel. Tall proud knight silhouette, NO human face or flesh inside, warm cute chibi proportions.",
+      "stat_multipliers": {
+        "max_hp": 1.2,
+        "def": 1.08
+      },
+      "skill_upgrade": {
+        "skill_id": "reassemble",
+        "skill_display_name": "판금 재조립",
+        "baseline": "생존HP30% 이하 전투당1회, 3초 피해90% 감소 후 최대HP25% 회복. 용사의 자세는1.5칸 최대3명4초 도발.",
+        "baseline_data": {
+          "display_name": "판금 재조립",
+          "icon": "",
+          "cost_mana": 0,
+          "cooldown": 0,
+          "description": "전투당 1번, 체력 30% 이하에서 3초 동안 받는 피해 90% 감소 후 최대 체력 25% 회복.",
+          "type": "active",
+          "passive": false,
+          "impl_note": "activate_shield(3.0, 0.9) → 종료 시 heal(25%). 부활이 아니라 버티기라 사망 처리 변경 없음.",
+          "trigger_hp_ratio": 0.3,
+          "once_per_battle": true,
+          "implementation_status": "design_only",
+          "asset_status": "not_generated"
+        },
+        "summary": "초안: 재조립1→2회(발동 사이 최소12초), 각 발동 시 반경2칸 일반 적최대4명3초 도발. 재조립 방패·회복은 유지.",
+        "draft_parameters": {
+          "charges_per_battle": 2,
+          "retrigger_lock_seconds": 12,
+          "activation_taunt_radius_cells": 2,
+          "activation_taunt_targets": 4,
+          "activation_taunt_seconds": 3
+        }
+      },
+      "implementation_rules": [
+        "강화 ID는 reassemble 하나, 발동 시 기존 도발 효과를 부가 방출하며 hero_pose 자체의 범위/CD는 바꾸지 않는다.",
+        "회복 완료 후에도HP30% 이하일 때만12초 뒤 남은1회가 발동, 사망 뒤 재조립·부활하지 않는다.",
+        "같은 적 도발은 덮어쓰되 시간합산 없음; 보스의 강제 목표 면역은 유지한다."
+      ],
+      "minimal_ai_rules": [
+        "강화 ID는 reassemble 하나, 발동 시 기존 도발 효과를 부가 방출하며 hero_pose 자체의 범위/CD는 바꾸지 않는다.",
+        "회복 완료 후에도HP30% 이하일 때만12초 뒤 남은1회가 발동, 사망 뒤 재조립·부활하지 않는다.",
+        "같은 적 도발은 덮어쓰되 시간합산 없음; 보스의 강제 목표 면역은 유지한다."
+      ],
+      "ai_behavior": "NEW_PROMOTION_RULES_REQUIRED",
+      "role_tag": "throne_paladin",
+      "needs_new_ai": true,
+      "stage": 1,
+      "required_level": 3,
+      "required_flags": [
+        "campaign_chapter_two_started"
+      ],
+      "cost": {
+        "gold": 120,
+        "mana": 60,
+        "infamy": 20
+      },
+      "draft_status": "DRAFT_NOT_CONNECTED",
+      "balance_note": "모든 수치 초안 — 밸런스 미확정, 게임 미연결",
+      "nominal_join_day_draft": 25,
+      "unlock_day": 29,
+      "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+      "integration_note": "설계 초안 전용. 새 스킬ID 없음. 기존 skill_id 한 개의 조건부 확장만 정의하며 코드·런타임 미연결.",
+      "appearance_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "appearance_intensity": "2단계(과감)",
+      "scale_draft": 1.18,
+      "behavior_group": "재조립·시선 회수",
+      "specialization_reference": {
+        "armor_throne_guard": {
+          "display_name": "옥좌 근위대",
+          "effect": "옥좌 5칸 이내 방어력 +5."
+        },
+        "armor_wandering_knight": {
+          "display_name": "떠돌이 기사",
+          "effect": "용사의 자세 쿨다운 -3초, 도발 대상 4명."
+        }
+      }
+    },
+    {
+      "id": "hollow_armor_ghost_swordmaster",
+      "monster_id": "hollow_armor",
+      "branch": "ghost_swordmaster",
+      "display_name": "유령 검호 텅텅",
+      "display_name_en": "Ghost Swordmaster Teongteong",
+      "display_name_zh_CN": "幽灵剑豪空空",
+      "behavior_axis": "강자 일대일 결투",
+      "role_summary": "가장 강한 적 하나를 붙잡아 자신과의 결투에 묶어 둔다.",
+      "implementation_grade": "다",
+      "appearance_direction": "빈 은철 갑옷·틈 투구·붉은 천 유지. 날렵한 뿔깃 투구, 비늘 판금 코트, 거대한 곡선 대검, 옆으로 긴 찢어진 깃발 망토, 붉은 혼불 고리로 5요소 변화. 검은 은색·붉은 발광, 옆으로 긴 대검 축, 침착한 결투 자세. 인체·잔혹 묘사 없이.",
+      "prompt_direction": "A sleek EMPTY SILVER ARMOR GHOST SWORDMASTER, refined slit helmet with swept crest, articulated dark silver lamellar coat, one HUGE curved GREATSWORD held diagonally across a broad silhouette, long flowing torn red banner-cape, controlled RED soulflame glowing through empty gaps and behind the blade. Calm expert SE duel-ready stance, no human face inside, cute noble proportions, no violence.",
+      "stat_multipliers": {
+        "atk": 1.16,
+        "max_hp": 1.08
+      },
+      "skill_upgrade": {
+        "skill_id": "hero_pose",
+        "skill_display_name": "용사의 자세",
+        "baseline": "반경1.5칸 최대3명4초 도발, CD10초.",
+        "baseline_data": {
+          "display_name": "용사의 자세",
+          "icon": "",
+          "cost_mana": 0,
+          "cooldown": 10,
+          "description": "주변 1.5칸 적 최대 3명을 4초 도발.",
+          "type": "active",
+          "passive": false,
+          "impl_note": "apply_taunt 범위(max_normal_targets 3, normal_taunt_seconds 4) — 기존 도발 형식.",
+          "implementation_status": "design_only",
+          "asset_status": "not_generated"
+        },
+        "summary": "초안: 반경2칸 보스→용사→최대공격력 적1명만5초 결투, 텅텅도 그 적만 공격. 일반 적 목표고정, 보스는 우선위협만. CD12초.",
+        "draft_parameters": {
+          "duel_radius_cells": 2,
+          "duel_targets": 1,
+          "duel_seconds": 5,
+          "cooldown_override": 12
+        }
+      },
+      "implementation_rules": [
+        "결투쌍을 저장해 양쪽 목표평가에 적용하되 보스의 강제행동·단계전환·범위공격을 취소하지 않는다.",
+        "일반 적의 대상변경만 막고 이동속도·공격 자체는 그대로; 결투 범위 이탈/한쪽 사망이면 즉시 해제한다.",
+        "아군은 결투 적을 계속 공격 가능하며 무적격리·일격처치가 아니다. 재조립은 기본1회 그대로이다."
+      ],
+      "minimal_ai_rules": [
+        "결투쌍을 저장해 양쪽 목표평가에 적용하되 보스의 강제행동·단계전환·범위공격을 취소하지 않는다.",
+        "일반 적의 대상변경만 막고 이동속도·공격 자체는 그대로; 결투 범위 이탈/한쪽 사망이면 즉시 해제한다.",
+        "아군은 결투 적을 계속 공격 가능하며 무적격리·일격처치가 아니다. 재조립은 기본1회 그대로이다."
+      ],
+      "ai_behavior": "NEW_PROMOTION_RULES_REQUIRED",
+      "role_tag": "ghost_swordmaster",
+      "needs_new_ai": true,
+      "stage": 1,
+      "required_level": 3,
+      "required_flags": [
+        "campaign_chapter_two_started"
+      ],
+      "cost": {
+        "gold": 140,
+        "mana": 80,
+        "infamy": 20
+      },
+      "draft_status": "DRAFT_NOT_CONNECTED",
+      "balance_note": "모든 수치 초안 — 밸런스 미확정, 게임 미연결",
+      "nominal_join_day_draft": 25,
+      "unlock_day": 29,
+      "unlock_policy_draft": "max(12, actual_join_day + 4); nominal day is fallback only",
+      "integration_note": "설계 초안 전용. 새 스킬ID 없음. 기존 skill_id 한 개의 조건부 확장만 정의하며 코드·런타임 미연결.",
+      "required_bond": 25,
+      "appearance_status": "TIER2_SELECTED_STRENGTH_CONCEPT_REVIEW_PENDING_0183C",
+      "appearance_intensity": "2단계(과감)",
+      "scale_draft": 1.18,
+      "behavior_group": "강자 일대일 결투",
+      "specialization_reference": {
+        "armor_throne_guard": {
+          "display_name": "옥좌 근위대",
+          "effect": "옥좌 5칸 이내 방어력 +5."
+        },
+        "armor_wandering_knight": {
+          "display_name": "떠돌이 기사",
+          "effect": "용사의 자세 쿨다운 -3초, 도발 대상 4명."
+        }
+      }
+    }
+  ],
+  "planned_calls": 28,
+  "generation_limit": 70,
+  "status": "CONCEPTS_READY_USER_REVIEW_PENDING",
+  "chosen": {
+    "kobold_scout_expedition_captain": "assets/source/imagegen/v140_promotion/concept3/kobold_scout_expedition_captain/attempt1.png",
+    "kobold_scout_thousand_tracks": "assets/source/imagegen/v140_promotion/concept3/kobold_scout_thousand_tracks/attempt1.png",
+    "stone_sentinel_wall_colossus": "assets/source/imagegen/v140_promotion/concept3/stone_sentinel_wall_colossus/attempt1.png",
+    "stone_sentinel_rolling_boulder": "assets/source/imagegen/v140_promotion/concept3/stone_sentinel_rolling_boulder/attempt1.png",
+    "war_drummer_marching_maestro": "assets/source/imagegen/v140_promotion/concept3/war_drummer_marching_maestro/attempt1.png",
+    "war_drummer_thunder_drum": "assets/source/imagegen/v140_promotion/concept3/war_drummer_thunder_drum/attempt1.png",
+    "moon_tracker_full_moon_sniper": "assets/source/imagegen/v140_promotion/concept3/moon_tracker_full_moon_sniper/attempt1.png",
+    "moon_tracker_constellation_guide": "assets/source/imagegen/v140_promotion/concept3/moon_tracker_constellation_guide/attempt1.png",
+    "mimic_porter_golden_vault": "assets/source/imagegen/v140_promotion/concept3/mimic_porter_golden_vault/attempt1.png",
+    "mimic_porter_surprise_box": "assets/source/imagegen/v140_promotion/concept3/mimic_porter_surprise_box/attempt2.png",
+    "rat_union_cheese_knights": "assets/source/imagegen/v140_promotion/concept3/rat_union_cheese_knights/attempt1.png",
+    "rat_union_grand_union": "assets/source/imagegen/v140_promotion/concept3/rat_union_grand_union/attempt1.png",
+    "crumpled_map_labyrinth_blueprint": "assets/source/imagegen/v140_promotion/concept3/crumpled_map_labyrinth_blueprint/attempt1.png",
+    "crumpled_map_paper_crane_flight": "assets/source/imagegen/v140_promotion/concept3/crumpled_map_paper_crane_flight/attempt3.png",
+    "river_frog_pond_king": "assets/source/imagegen/v140_promotion/concept3/river_frog_pond_king/attempt1.png",
+    "river_frog_monsoon_singer": "assets/source/imagegen/v140_promotion/concept3/river_frog_monsoon_singer/attempt1.png",
+    "glue_snail_castle_snail": "assets/source/imagegen/v140_promotion/concept3/glue_snail_castle_snail/attempt1.png",
+    "glue_snail_rainbow_trail": "assets/source/imagegen/v140_promotion/concept3/glue_snail_rainbow_trail/attempt1.png",
+    "under_bed_shadow_nightmare_captain": "assets/source/imagegen/v140_promotion/concept3/under_bed_shadow_nightmare_captain/attempt1.png",
+    "under_bed_shadow_shadow_assassin": "assets/source/imagegen/v140_promotion/concept3/under_bed_shadow_shadow_assassin/attempt2.png",
+    "candle_wisp_chandelier": "assets/source/imagegen/v140_promotion/concept3/candle_wisp_chandelier/attempt1.png",
+    "candle_wisp_blue_soulflame": "assets/source/imagegen/v140_promotion/concept3/candle_wisp_blue_soulflame/attempt1.png",
+    "curse_doll_curse_seamstress": "assets/source/imagegen/v140_promotion/concept3/curse_doll_curse_seamstress/attempt1.png",
+    "curse_doll_plush_guardian": "assets/source/imagegen/v140_promotion/concept3/curse_doll_plush_guardian/attempt1.png",
+    "mole_digger_drill_foreman": "assets/source/imagegen/v140_promotion/concept3/mole_digger_drill_foreman/attempt1.png",
+    "mole_digger_tunnel_railway": "assets/source/imagegen/v140_promotion/concept3/mole_digger_tunnel_railway/attempt1.png",
+    "hollow_armor_throne_paladin": "assets/source/imagegen/v140_promotion/concept3/hollow_armor_throne_paladin/attempt1.png",
+    "hollow_armor_ghost_swordmaster": "assets/source/imagegen/v140_promotion/concept3/hollow_armor_ghost_swordmaster/attempt2.png"
+  },
+  "missing": [],
+  "actual_generation_count": 33,
+  "design_source": "docs/design/v140/V140_PROMOTION_DESIGN.md"
+}

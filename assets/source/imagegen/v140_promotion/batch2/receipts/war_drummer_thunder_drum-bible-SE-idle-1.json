@@ -1,0 +1,18 @@
+{
+  "job": {
+    "asset": "war_drummer_thunder_drum",
+    "kind": "bible",
+    "direction": "SE",
+    "slot": "idle",
+    "attempt": 1,
+    "destination": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\batch2\\war_drummer_thunder_drum\\bible\\attempt1.png",
+    "prompt": "Use case: stylized-concept. ONE transparent RGBA CHARACTER BIBLE. Reference is approved concept, preserve its drastic promoted shape and all large equipment, never revert to base. APPROVED BOLD TIER2 DESIGN: A warm cute skull-faced goblin THUNDER DRUMMER wearing a rounded horned iron helmet and red scarf, reinforced iron ceremonial vest, a HUGE thunder-rune barrel war drum carried ACROSS the body, oversized lightning-shaped mallets, a controlled blue lightning arc behind the drum. Broad low horizontal silhouette, stable powerful SE drumming pose. Gold drum body remains, blue and iron accents. COLOR DIRECTION: Cool iron vest/helmet, muted bronze drum and localized sky-blue lightning; red scarf small only. Fixed production simplification: one broad barrel drum,one horned iron helmet,2 short mallets,3 rune marks,one close arc. 0147 remake clean soft-painted modeled2D chibi, warm cute noble tone, restrained saturation, upper-left key light, cool ambient. NO white sticker outline or glowing perimeter around the entire unit. Natural material highlights are allowed, magic light only at existing local points. EXACTLY THREE separated full-body equal-scale views in equal thirds: FRONT, SE FRONT3/4 toward bottomRIGHT, NE BACK3/4 toward upperRIGHT. REAR view must show back of helmet/hood/cape/vehicle, not second front face. Each party/vehicle is ONE complete unit per third. Below views:7 color swatches ['D5C8AD', '7C8F9F', 'B39B6B', '76A9C3', '627183', '8D6660', '344451'] and concise English feature list, SIZE SMALL. Transparent margins, no background panel/paper/ground/shadow/checkerboard. All major shapes and local glow visible. Keep each entire view within central70% of its third. BATCH2 COLOR LOCK: Cool iron vest/helmet, muted bronze drum and localized sky-blue lightning; red scarf small only.. Preserve all bold large equipment from approved concept. No whole-unit white sticker border, ground shadow or outer haze; actual native alpha0 outside opaque materials. Local glow only on existing small emitters.  Keep the original cute stylized skull-goblin face and red headwrap/scarf accent, not a realistic human skeleton or fleshy human head; no scary teeth detail. ",
+    "referenced_image_paths": [
+      "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\assets\\source\\imagegen\\v140_promotion\\concept3\\war_drummer_thunder_drum\\attempt1.png"
+    ],
+    "job_path": "C:\\Users\\blueh\\Desktop\\진행중인프로젝트\\codex\\마왕성\\worktrees\\v140-art\\tmp\\v140_promotion\\batch2\\jobs\\war_drummer_thunder_drum-bible-SE-idle-1.json"
+  },
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-38ef3c39-89d0-4bb0-bdae-dc50539b31ef.png",
+  "status": "RECORDED",
+  "source_sha256": "024b1162e75183497fe3eb55301aa3702f90d193a949504c8d474ffe7e0de753"
+}

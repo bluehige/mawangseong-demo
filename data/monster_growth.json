@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "rolo_activity": {
+    "expedition_exp": 60,
+    "support_budget_ratio": 1.0,
+    "catch_up_level_gap": 1
+  },
+  "types": {
+    "shield": {
+      "max_hp": 26,
+      "atk": 2,
+      "def": 2
+    },
+    "attack": {
+      "max_hp": 14,
+      "atk": 4,
+      "def": 1
+    },
+    "support": {
+      "max_hp": 18,
+      "atk": 2,
+      "def": 1,
+      "skill_effect_per_level": 0.03
+    }
+  },
+  "species_types": {
+    "slime": "shield",
+    "stone_sentinel": "shield",
+    "armored_beetle": "shield",
+    "glue_snail": "shield",
+    "bridge_troll": "shield",
+    "hollow_armor": "shield",
+    "goblin": "attack",
+    "imp": "attack",
+    "moon_tracker": "attack",
+    "graveyard_hound": "attack",
+    "under_bed_shadow": "attack",
+    "candle_wisp": "attack",
+    "mole_digger": "attack",
+    "rat_union": "attack",
+    "kobold_scout": "support",
+    "spore_healer": "support",
+    "war_drummer": "support",
+    "mimic_porter": "support",
+    "ghost_housemaid": "support",
+    "spider_tailor": "support",
+    "bat_courier": "support",
+    "river_frog": "support",
+    "crumpled_map": "support",
+    "curse_doll": "support"
+  },
+  "reward": {
+    "deployed": 1.0,
+    "reserve": 0.7,
+    "mvp_bonus": 0.1,
+    "mvp_weights": {
+      "damage_dealt": 1,
+      "damage_absorbed": 1,
+      "effective_healing": 1,
+      "shield_absorbed": 1
+    }
+  },
+  "skill_effect_fields": [
+    "duration",
+    "slow_duration",
+    "root_seconds",
+    "def_bonus",
+    "shield_max_hp_ratio",
+    "shield_bonus",
+    "redirect_ratio",
+    "hold_seconds",
+    "normal_interaction_delay",
+    "boss_interaction_delay"
+  ],
+  "skill_relative_fields": [
+    "move_multiplier",
+    "attack_interval_multiplier",
+    "attack_multiplier",
+    "damage_taken_multiplier",
+    "slow_factor"
+  ]
+}

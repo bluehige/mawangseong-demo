@@ -1,0 +1,12 @@
+{
+  "species": "ghost_housemaid",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 820450,
+  "sha256": "c945bf7067514a30c9caaa8b0fedabfb3a7de6fa2dc3e94c9a9281d37531f90d",
+  "pass_all": true
+}

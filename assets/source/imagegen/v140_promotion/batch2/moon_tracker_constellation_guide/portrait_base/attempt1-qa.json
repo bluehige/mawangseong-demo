@@ -1,0 +1,27 @@
+{
+  "asset": "moon_tracker_constellation_guide",
+  "kind": "portrait_base",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/portrait_base/attempt1.png",
+  "sha256": "d6b76e0a450e1746892650e830b0b30715ccccc4d04d8a0805eaf5a85f149e36",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-6e879e1a-b4c4-4d7e-9fb5-d171c9f5bf19.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.27402646459559077,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/assembled/portrait_base-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 63961,
+    "after_resize": 4183
+  },
+  "pass_all": true
+}

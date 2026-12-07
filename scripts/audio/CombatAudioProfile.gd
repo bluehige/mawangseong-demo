@@ -12,18 +12,27 @@ const MATERIAL_STONE := "stone"
 
 const BLUNT_IDS := [
 	"slime", "stone_sentinel", "war_drummer", "mimic_porter", "armored_beetle",
-	"shieldbearer", "ward_breaker", "engineer"
+	"shieldbearer", "ward_breaker", "engineer", "bridge_troll", "hollow_armor",
+	"mole_digger", "river_frog", "seal_chainbearer", "monster_binder",
+	"reliquary_guard", "rival_brassa_council_champion", "official_paladin_selen"
 ]
-const CLAW_IDS := ["kobold_scout", "spore_healer", "moon_tracker"]
+const CLAW_IDS := ["kobold_scout", "spore_healer", "moon_tracker", "bat_courier", "rat_union", "spider_tailor", "graveyard_hound"]
+const MAGIC_IDS := ["imp", "candle_wisp", "crumpled_map", "curse_doll", "ghost_housemaid", "glue_snail", "under_bed_shadow", "choir_exorcist", "coal_spark", "combat_alchemist", "ledger_binder", "root_tender", "royal_field_medic", "spore_doll", "rival_mirella_council_champion", "rival_vesper_council_champion"]
+const BLADE_IDS := ["goblin", "anti_magic_archer", "bounty_tracker", "dusk_courier", "explorer", "guild_commissioner_roman", "investigator", "official_hero_leon", "roman", "royal_scout", "royal_strategist_evelyn", "selen_trainee_paladin", "shadow_duelist", "supply_raider", "thief", "trainee_hero"]
 const METAL_IDS := [
 	"armored_beetle", "shieldbearer", "ward_breaker", "engineer",
-	"trainee_hero", "official_hero_leon", "selen_trainee_paladin"
+	"trainee_hero", "official_hero_leon", "selen_trainee_paladin", "hollow_armor",
+	"official_paladin_selen", "reliquary_guard", "seal_chainbearer", "rival_brassa_council_champion"
 ]
 
 
-static func attack_family(attacker_id: String, contact_kind: String) -> String:
+static func has_explicit_profile(unit_id: String) -> bool:
+	return unit_id in BLADE_IDS or unit_id in BLUNT_IDS or unit_id in CLAW_IDS or unit_id in MAGIC_IDS or unit_id=="bronze_automaton"
+
+
+static func attack_family(attacker_id: String, _contact_kind: String) -> String:
 	var normalized_id := attacker_id.to_lower()
-	if normalized_id == "imp" and contact_kind in ["projectile", "area"]:
+	if normalized_id in MAGIC_IDS:
 		return FAMILY_FIRE_MAGIC
 	if normalized_id in BLUNT_IDS or normalized_id.contains("automaton") or normalized_id.contains("shield"):
 		return FAMILY_BLUNT_SHIELD

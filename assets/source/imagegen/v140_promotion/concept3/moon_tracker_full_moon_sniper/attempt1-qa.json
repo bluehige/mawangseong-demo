@@ -1,0 +1,70 @@
+{
+  "asset": "moon_tracker_full_moon_sniper",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/concept3/moon_tracker_full_moon_sniper/attempt1.png",
+  "sha256": "233b0eb8017f3522fb1e6ffecb7bc2072373c4e1f62dcd88566c6126b217c7e4",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-818044a9-2ce7-4314-a0ab-7e88546b827a.png",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.2844142762299398,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/concept3/moon_tracker_full_moon_sniper/assembled/attempt1-cell.png",
+  "assembly": {
+    "source_bbox": [
+      114,
+      59,
+      1199,
+      1111
+    ],
+    "common_scale": 0.1807802093244529,
+    "destination": [
+      30,
+      42
+    ],
+    "body_foot_target": 232,
+    "alpha_cleanup_before": 310484,
+    "alpha_cleanup_after": 776
+  },
+  "tile_bbox": [
+    31,
+    50,
+    221,
+    232
+  ],
+  "opaque_area_ratio": 1.5578580901856764,
+  "black_iou_with_base": 0.49745232202649586,
+  "inspection": {
+    "frames": [
+      {
+        "slot": "concept",
+        "frame": 0,
+        "cell": 0,
+        "height": 182,
+        "foot_y": 232,
+        "foot_delta": 0.0,
+        "foot_exempt": false,
+        "edge_pixels": 0,
+        "overflow": "NO_EDGE_CONTACT",
+        "border_noise_pixels": 0,
+        "fringe_noise_pixels": 0,
+        "palette_distance": null,
+        "strike_frame": false,
+        "empty": false,
+        "height_spread_percent": 0.0,
+        "height_limit_percent": null,
+        "height_check": "N/A",
+        "foot_check": "PASS"
+      }
+    ],
+    "has_strike_frame": false,
+    "native_alpha": true,
+    "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+    "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning."
+  },
+  "pass_all": true,
+  "generated_date": "2026-11-10"
+}

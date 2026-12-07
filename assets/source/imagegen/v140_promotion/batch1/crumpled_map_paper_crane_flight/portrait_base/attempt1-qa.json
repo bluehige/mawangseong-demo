@@ -1,0 +1,27 @@
+{
+  "asset": "crumpled_map_paper_crane_flight",
+  "kind": "portrait_base",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/portrait_base/attempt1.png",
+  "sha256": "24ab9d1fb9ad47134f1e135333187fd97d298e4f3c67c74fe68e5a5edbd3f75e",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-d19d6033-707c-4c6f-b337-7eacd4f1fae3.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.2942405673455787,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/crumpled_map_paper_crane_flight/assembled/portrait_base-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 28930,
+    "after_resize": 2956
+  },
+  "pass_all": true
+}

@@ -17,7 +17,7 @@
           "id": "STORY_D10_MANAGEMENT_001",
           "speaker_id": "CHR_ROLO",
           "speaker_label": "로로",
-          "text_ko": "큰일입니다! 아니, 좋은 일일 수도 있습니다! 길드 게시판에 우리 성 이름이 올라갔습니다!",
+          "text_ko": "큰일, 아니 경사입니다! 길드 게시판에 우리 성 이름이 정식으로 걸렸습니다!",
           "emotion_direction": "흥분",
           "portrait_emotion": "mischief",
           "source_line": 683
@@ -26,7 +26,7 @@
           "id": "STORY_D10_MANAGEMENT_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "드디어! 철자는 제대로 적혔나?",
+          "text_ko": "오오, 드디어! 그래, 철자는 제대로 적혀 있더냐?",
           "emotion_direction": "감격",
           "portrait_emotion": "proud",
           "source_line": 684
@@ -35,7 +35,7 @@
           "id": "STORY_D10_MANAGEMENT_003",
           "speaker_id": "CHR_ROLO",
           "speaker_label": "로로",
-          "text_ko": "처음엔 한 글자 틀렸는데 제가 몰래 고쳤습니다. 글씨체가 좀 다르긴 합니다.",
+          "text_ko": "한 글자가 틀려서 제가 몰래 고쳤습니다! 딱 그 글자만 제 글씨체긴 합니다!",
           "emotion_direction": "머뭇",
           "portrait_emotion": "mischief",
           "source_line": 685
@@ -44,7 +44,7 @@
           "id": "STORY_D10_MANAGEMENT_004",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "현상금 액수는 아직 작습니다. 이름 칸이 현상금 칸보다 긴 상태입니다.",
+          "text_ko": "현상금 액수는 아직 푼돈입니다. 이름 칸 길이가 현상금 숫자보다 깁니다.",
           "emotion_direction": "확인",
           "portrait_emotion": "accounting",
           "source_line": 686
@@ -53,7 +53,7 @@
           "id": "STORY_D10_MANAGEMENT_005",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "이름을 줄여야 하나, 현상금을 늘려야 하나.",
+          "text_ko": "음... 이름을 줄여야 할까, 아니면 현상금을 올려야 할까?",
           "emotion_direction": "상처",
           "portrait_emotion": "serious",
           "source_line": 687
@@ -62,7 +62,7 @@
           "id": "STORY_D10_MANAGEMENT_006",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "고민할 시간 없습니다. 아이리스의 보고를 확인할 조사대가 오고 있습니다.",
+          "text_ko": "고민하실 때가 아닙니다. 아이리스의 보고를 확인할 조사대가 몰려옵니다.",
           "emotion_direction": "엄중",
           "portrait_emotion": "stern",
           "source_line": 688
@@ -71,7 +71,7 @@
           "id": "STORY_D10_MANAGEMENT_007",
           "speaker_id": "CHR_INVESTIGATOR_IRIS",
           "speaker_label": "아이리스",
-          "text_ko": "보고 내용은 정확했습니다. 오늘은 실제 방어력을 최종 확인하겠습니다.",
+          "text_ko": "제 사전 조사는 끝났습니다. 오늘은 이곳의 실제 방어력을 최종 검증하죠.",
           "emotion_direction": "멀리서 차분",
           "portrait_emotion": "inquisitive",
           "source_line": 689
@@ -80,7 +80,7 @@
           "id": "STORY_D10_MANAGEMENT_008",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "그리고 이번엔 나도 지도를 보고 왔다! 지난번처럼 입구에서부터 헤매지 않을 거다!",
+          "text_ko": "이번엔 나도 지도를 싹 외우고 왔다! 지난번처럼 입구에서 헤매지 않아!",
           "emotion_direction": "멀리서 결의",
           "portrait_emotion": "determined",
           "source_line": 690
@@ -102,7 +102,7 @@
           "id": "STORY_D10_PRECOMBAT_001",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "레온, 새 매뉴얼은 준비했나?",
+          "text_ko": "여어, 레온! 이번엔 새 공략 매뉴얼이라도 챙겨 왔나?",
           "emotion_direction": "경쟁심",
           "portrait_emotion": "serious",
           "source_line": 694
@@ -111,7 +111,7 @@
           "id": "STORY_D10_PRECOMBAT_002",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "물론이다. ‘작은 마왕성 공략법’에 책갈피까지 붙였다.",
+          "text_ko": "당연하지! ‘작은 마왕성 공략법’ 챕터에 책갈피까지 꽂아 뒀다고!",
           "emotion_direction": "자신만만",
           "portrait_emotion": "determined",
           "source_line": 695
@@ -120,7 +120,7 @@
           "id": "STORY_D10_PRECOMBAT_003",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "제목부터 마음에 안 든다.",
+          "text_ko": "‘작은’이라니... 제목부터 더럽게 마음에 안 드는군.",
           "emotion_direction": "발끈",
           "portrait_emotion": "offended",
           "source_line": 696
@@ -129,7 +129,7 @@
           "id": "STORY_D10_PRECOMBAT_004",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "나도 ‘거대한 마왕성’이라고 쓰고 싶었는데 종이가 너무 많이 남더라.",
+          "text_ko": "‘거대한 마왕성’이라고 쓰고 싶었지만, 종이가 너무 많이 남았다고!",
           "emotion_direction": "솔직",
           "portrait_emotion": "determined",
           "source_line": 697
@@ -138,7 +138,7 @@
           "id": "STORY_D10_PRECOMBAT_005",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "저 용사, 실력보다 도발이 먼저 늘었네.",
+          "text_ko": "저 풋내기 용사, 검술보다 도발하는 주둥이가 먼저 늘었네.",
           "emotion_direction": "빈정",
           "portrait_emotion": "proud",
           "source_line": 698
@@ -147,7 +147,7 @@
           "id": "STORY_D10_PRECOMBAT_006",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "레온 또 왔다! 이번에도 못 지나가게 하면 되지?",
+          "text_ko": "레온 또 왔다! 마왕님, 이번에도 못 지나가게 막으면 되지?",
           "emotion_direction": "반가움",
           "portrait_emotion": "happy",
           "source_line": 699
@@ -156,7 +156,7 @@
           "id": "STORY_D10_PRECOMBAT_007",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "곱은 레온 기억한다! 오래 때려야 쓰러지는 사람!",
+          "text_ko": "곱은 레온 기억해! 아주 오래 두들겨야 쓰러지는 녀석!",
           "emotion_direction": "신남",
           "portrait_emotion": "eager",
           "source_line": 700
@@ -165,7 +165,7 @@
           "id": "STORY_D10_PRECOMBAT_008",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "탐험가 셋, 조사관 하나, 도둑 하나, 마지막에 레온입니다. 오늘은 지금까지 배운 모든 배치를 써야 합니다.",
+          "text_ko": "탐험가 셋, 조사관, 도둑, 그리고 레온입니다. 모든 배치 역량을 동원하십시오.",
           "emotion_direction": "지휘",
           "portrait_emotion": "stern",
           "source_line": 701
@@ -190,7 +190,7 @@
           "id": "STORY_D10_COMBAT_01_001",
           "speaker_id": "CHR_INVESTIGATOR_IRIS",
           "speaker_label": "아이리스",
-          "text_ko": "전열 유지 확인. 보물 방 대응도 전보다 빨라졌군요.",
+          "text_ko": "전열 안정 확인. 보물고 대응도 전보다 빠르군요.",
           "emotion_direction": "분석",
           "portrait_emotion": "inquisitive",
           "source_line": 705
@@ -199,7 +199,7 @@
           "id": "STORY_D10_COMBAT_01_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "기록할 시간에 물러나라. 오늘 보고서 결론은 이미 정해졌다. ‘침입 실패’다!",
+          "text_ko": "헛소리 말고 물러나라! 오늘 결론은 ‘침입 실패’다!",
           "emotion_direction": "지휘",
           "portrait_emotion": "command",
           "source_line": 706
@@ -208,7 +208,7 @@
           "id": "STORY_D10_COMBAT_01_003",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "지난번과 같은 길, 같은 함정이라고 생각하지 마! 전부 공부하고 왔다!",
+          "text_ko": "지난번 함정엔 안 걸려! 전부 철저히 공부해 왔다고!",
           "emotion_direction": "진입하며 결연",
           "portrait_emotion": "determined",
           "source_line": 707
@@ -217,7 +217,7 @@
           "id": "STORY_D10_COMBAT_01_004",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "그럼 시험도 봐야지. 첫 문제, 화염구를 피하는 가장 빠른 방법은?",
+          "text_ko": "그럼 시험 봐야지! 첫 문제, 화염구 피하는 법은?",
           "emotion_direction": "장난",
           "portrait_emotion": "proud",
           "source_line": 708
@@ -242,7 +242,7 @@
           "id": "STORY_D10_COMBAT_02_001",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "방패를 들고 왼쪽으로—아니, 오른쪽인가?",
+          "text_ko": "방패 들고 왼쪽으로... 아니, 오른쪽이었나?!",
           "emotion_direction": "당황",
           "portrait_emotion": "flustered",
           "source_line": 709
@@ -251,7 +251,7 @@
           "id": "STORY_D10_COMBAT_02_002",
           "speaker_id": "CHR_THIEF_NIA",
           "speaker_label": "니아",
-          "text_ko": "정답은 애초에 남의 성에 안 들어가는 거야.",
+          "text_ko": "땡! 정답은 애초에 남의 성에 안 들어오는 거지!",
           "emotion_direction": "화면 밖 웃음",
           "portrait_emotion": "offscreen",
           "source_line": 710
@@ -260,7 +260,7 @@
           "id": "STORY_D10_COMBAT_02_003",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "놀려도 소용없다! 이번엔 마왕의 왕좌 앞까지 반드시 간다!",
+          "text_ko": "놀려도 소용없어! 이번엔 마왕 왕좌까지 뚫는다!",
           "emotion_direction": "다시 결의",
           "portrait_emotion": "determined",
           "source_line": 711
@@ -269,7 +269,7 @@
           "id": "STORY_D10_COMBAT_02_004",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "와라, 레온. 네가 공부한 만큼 우리도 자랐다. 오늘은 누가 더 많이 배웠는지 확인하자!",
+          "text_ko": "와라, 레온! 우리도 성장했다. 승부해 보자!",
           "emotion_direction": "진심",
           "portrait_emotion": "serious",
           "source_line": 712
@@ -291,7 +291,7 @@
           "id": "STORY_D10_RESULT_WIN_001",
           "speaker_id": "CHR_HERO_LEON",
           "speaker_label": "레온",
-          "text_ko": "또 졌네. 분명 지도를 외웠는데, 너희 움직임은 지도에 없었어.",
+          "text_ko": "또 졌어... 지도는 다 외웠는데, 너희 움직임은 지도에 없었잖아.",
           "emotion_direction": "숨을 고르며",
           "portrait_emotion": "determined",
           "source_line": 716
@@ -300,7 +300,7 @@
           "id": "STORY_D10_RESULT_WIN_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "성은 방으로만 서 있는 게 아니다. 안에서 움직이는 녀석들이 성을 만드는 거다.",
+          "text_ko": "성은 벽과 방으로만 서는 게 아니다. 안에서 뛰는 녀석들이 성을 만드는 거지.",
           "emotion_direction": "뿌듯",
           "portrait_emotion": "proud",
           "source_line": 717
@@ -309,7 +309,7 @@
           "id": "STORY_D10_RESULT_WIN_003",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "우리 얘기지?",
+          "text_ko": "헤헤... 푸딩이랑 친구들 얘기지?",
           "emotion_direction": "감동",
           "portrait_emotion": "happy",
           "source_line": 718
@@ -318,7 +318,7 @@
           "id": "STORY_D10_RESULT_WIN_004",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "그래. 너희 얘기다.",
+          "text_ko": "그래. 바로 너희들 얘기다.",
           "emotion_direction": "다정",
           "portrait_emotion": "serious",
           "source_line": 719
@@ -327,7 +327,7 @@
           "id": "STORY_D10_RESULT_WIN_005",
           "speaker_id": "CHR_INVESTIGATOR_IRIS",
           "speaker_label": "아이리스",
-          "text_ko": "길드 보고를 수정하겠습니다. 이곳은 임시 소굴이 아니라 성장 중인 마왕성입니다.",
+          "text_ko": "길드 보고서를 수정해야겠군요. 여긴 단순한 소굴이 아니라 자라나는 마왕성입니다.",
           "emotion_direction": "인정",
           "portrait_emotion": "inquisitive",
           "source_line": 720
@@ -336,7 +336,7 @@
           "id": "STORY_D10_RESULT_WIN_006",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "첫 고비를 넘겼습니다. 이제 왕국은 우리를 우연한 사고로 취급할 수 없습니다.",
+          "text_ko": "첫 고비를 넘겼습니다, 마왕님. 이제 왕국도 우릴 단순한 우연으로 보지 못합니다.",
           "emotion_direction": "조용한 만족",
           "portrait_emotion": "stern",
           "source_line": 721
@@ -345,7 +345,7 @@
           "id": "STORY_D10_RESULT_WIN_007",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "대신 공식 경고문, 조사 비용, 등록 심사 같은 단어들이 장부로 달려오고 있습니다.",
+          "text_ko": "대신 공식 경고장, 조사 비용, 심사 청구서가 제 장부로 쏟아져 들어오겠군요.",
           "emotion_direction": "걱정",
           "portrait_emotion": "panic",
           "source_line": 722
@@ -354,7 +354,7 @@
           "id": "STORY_D10_RESULT_WIN_008",
           "speaker_id": "CHR_ROLO",
           "speaker_label": "로로",
-          "text_ko": "방금 전령을 봤습니다! 왕국 인장이 찍힌 경고문이 내일 아침 도착합니다!",
+          "text_ko": "방금 전령을 포착했습니다! 왕국의 봉인이 찍힌 공식 경고문이 내일 도착합니다!",
           "emotion_direction": "예고",
           "portrait_emotion": "mischief",
           "source_line": 723

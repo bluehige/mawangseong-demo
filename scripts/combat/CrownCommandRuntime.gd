@@ -134,6 +134,7 @@ func tick(delta:float)->void:
 			if unit.attack_cooldown>0 or combat.presentation_hold or combat.pending_atomic_tail.is_valid() or bool(state.in_flight):continue
 			state.in_flight=true
 			var impact:Dictionary=combat._perform_standard_attack(unit,current,false,Callable(self,"_strike_contact").bind(unit,current,state,id))
+			if bool(impact.get("queued",false)): continue
 			state.in_flight=false
 			if int(state.generation)!=generation or not chains.has(id):continue
 			if not bool(impact.get("applied",false)):_return(unit,state);continue
@@ -153,7 +154,12 @@ func tick(delta:float)->void:
 			if str(state.phase)=="return":combat.root._log("왕명 복귀 정체 · 현재 위치에서 종료.");_finish(unit,state)
 			else:_return(unit,state)
 func _strike_contact(impact:Dictionary,unit,current,state:Dictionary,id:int)->void:
-	if int(state.generation)!=generation or not chains.has(id) or not bool(impact.get("applied",false)):return
+	if bool(impact.get("queued",false)):
+		state.in_flight=false
+	if int(state.generation)!=generation or not chains.has(id):return
+	if not bool(impact.get("applied",false)):
+		if bool(impact.get("queued",false)): _return(unit,state)
+		return
 	state.strikes=int(state.strikes)+1;unit.set_meta("royal_chain_result",{"phase":"contact","strikes":state.strikes})
 	if int(state.strikes)==1:state.plan.primary_contact_point=current.global_position
 	_record(unit,"royal_chain_contacts",1);_record(unit,"royal_chain_actual_hp_damage",float(impact.get("actual_hp_loss",0)))
@@ -164,6 +170,17 @@ func _strike_contact(impact:Dictionary,unit,current,state:Dictionary,id:int)->vo
 	if int(state.generation)!=generation or not chains.has(id) or not active(unit):return
 	if int(state.strikes)==1 and str(state.plan.source)=="goblin_ambush_captain":trap_windows[id]={"unit":unit,"target":state.plan.primary,"ends":clock()+4.0}
 	if str(state.plan.source)=="goblin_vault_keeper":_record(unit,"royal_chain_theft_seconds_cancelled",interrupt_objective_channel(current))
+	if bool(impact.get("queued",false)): _finish_queued_strike(impact,unit,state,id)
+func _finish_queued_strike(impact:Dictionary,unit,state:Dictionary,id:int)->void:
+	if int(state.generation)!=generation or not chains.has(id): return
+	if not bool(impact.get("applied",false)): _return(unit,state); return
+	if not active(unit): cancel(unit); return
+	if bool(state.cancel_requested): _finish(unit,state,bool(state.cancel_navigation)); return
+	var plan:Dictionary=state.plan
+	combat.spawn_effect_burst("slash",unit.global_position,Vector2.ZERO,Vector2.ONE,12)
+	if str(state.phase)=="primary" and alive(plan.secondary) and is_instance_valid(plan.primary) and room(plan.secondary)==str(plan.primary_room) and plan.secondary.global_position.distance_to(plan.primary.global_position)<=float(unit.attack_range)+38:
+		state.phase="secondary"; _approach(unit,plan.secondary.global_position,"왕명 보조 적 접근")
+	else: _return(unit,state)
 func interrupt_objective_channel(enemy)->float:
 	var native_seconds:float=combat.native_objectives.interrupt(enemy)
 	if native_seconds>0:return native_seconds

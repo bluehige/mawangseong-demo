@@ -27,6 +27,7 @@ def engines():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--label", default="baseline")
+    parser.add_argument("--difficulty", choices=["easy","normal","hard"], default="normal")
     parser.add_argument("--seeds", default="130401")
     parser.add_argument("--rendered", action="store_true")
     parser.add_argument("--engagement", action="store_true")
@@ -56,6 +57,7 @@ def main():
     if args.stack_source:
         input_paths.append("tools/tests/V130RB04Stacking.gd")
     input_paths.append("tools/tests/V130RB04FastMap.gd")
+    input_paths += ["data/difficulty.json", "scripts/systems/Difficulty.gd", "scripts/core/GameState.gd", "scripts/systems/MonsterFoodService.gd", "scripts/ui/StartFlow.gd"]
     input_paths.append("tools/tests/V130RB04RandomState.gd")
     input_paths += ["scripts/game/CombatSceneController.gd", "scripts/units/Unit.gd", "scripts/units/ApprovedBattleUnit.gd", "scripts/map_builder/ApprovedBattleMap.gd"]
     input_paths += ["scripts/map_builder/ApprovedMonsterPlacementUI.gd", "scripts/map_builder/ApprovedGradeProgression.gd", "scripts/ui/StartFlow.gd", "data/monster_instances.json", "data/regular_version/update4/monster_instances.json", "data/v130r/monster_instances_new.json"]
@@ -76,7 +78,7 @@ def main():
     command += ["--scene", "res://tools/tests/"+scene+".tscn", "--", "label=" + args.label, "seeds=" + args.seeds, "last_day=" + str(args.last_day), "layout=" + args.layout]
     if args.stack_source:
         command += ["stack_source="+args.stack_source, "stack_days="+args.stack_days]
-    command += ["retries="+str(args.retries)]
+    command += ["retries="+str(args.retries), "difficulty="+args.difficulty]
     for flag in ["record_rng", "replay_rng", "capture_next", "skip_missing"]:
         if getattr(args, flag): command.append(flag+"=true")
     if args.full_raster:

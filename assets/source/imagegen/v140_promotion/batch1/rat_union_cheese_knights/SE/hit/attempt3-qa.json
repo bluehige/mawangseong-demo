@@ -1,0 +1,177 @@
+{
+  "asset": "rat_union_cheese_knights",
+  "kind": "row",
+  "direction": "SE",
+  "slot": "hit",
+  "attempt": 3,
+  "source": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/SE/hit/attempt3.png",
+  "sha256": "c531226eb1dd32403dcd7e8d11266fc43e573fbf8811e4f7670011236d82ae3c",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-ba5db24f-29de-456f-80c2-82eb7802ec36.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.7809984941444604,
+  "native_alpha": true,
+  "failures": [],
+  "frames": [
+    {
+      "slot": "hit",
+      "frame": 0,
+      "cell": 0,
+      "height": 182,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 47.994670396723706,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 7.6923076923076925,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "hit",
+      "frame": 1,
+      "cell": 1,
+      "height": 168,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 47.16981951070769,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 7.6923076923076925,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": false,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "consistency": {
+    "silhouette_area": [
+      19045,
+      17451
+    ],
+    "area_spread_fraction": 0.08735203857957037,
+    "area_cv": 0.043676019289785185,
+    "mean_rgb": [
+      [
+        165.04017362536752,
+        126.75649147455083,
+        93.04486979173744
+      ],
+      [
+        167.46779997448232,
+        126.38055875781916,
+        91.80597426825936
+      ]
+    ],
+    "max_pairwise_mean_rgb_distance": 2.7512828310662174,
+    "body_centroids": [
+      [
+        132.56140719348912,
+        154.82005775794173
+      ],
+      [
+        130.4255916566386,
+        158.33952209042462
+      ]
+    ],
+    "equipment_proxies": {
+      "armor": {
+        "frames": [
+          {
+            "pixels": 4482,
+            "centroid": [
+              136.20638107987506,
+              135.2445336903168
+            ]
+          },
+          {
+            "pixels": 3671,
+            "centroid": [
+              131.1043312448924,
+              144.24979569599563
+            ]
+          }
+        ],
+        "presence_proxy": [
+          1,
+          1
+        ],
+        "presence_fraction": 1.0,
+        "min_to_median_area_ratio": 0.9005274132221268,
+        "max_centroid_shift_px": 10.350152477599984
+      }
+    },
+    "glow_bright_color_pixels": [
+      6500,
+      6241
+    ],
+    "limits": {
+      "area_spread": 0.4,
+      "mean_rgb_delta": 35,
+      "equipment_centroid_px": null
+    },
+    "limitations": "Equipment is COLOR+REGION proxy, not semantic detection. Presence/occlusion and skill brighter-glow require human contact-sheet confirmation. Death silhouette/position changes are intentional and reported, not forced equal.",
+    "failures": [],
+    "pass_all": true
+  },
+  "transforms": [
+    {
+      "source_bbox": [
+        401,
+        226,
+        741,
+        646
+      ],
+      "scale": 0.46547314578005117,
+      "destination": [
+        49,
+        42
+      ],
+      "body_foot232": true
+    },
+    {
+      "source_bbox": [
+        1377,
+        262,
+        1751,
+        644
+      ],
+      "scale": 0.46547314578005117,
+      "destination": [
+        41,
+        55
+      ],
+      "body_foot232": true
+    }
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 124836,
+    "after_resize": 1416
+  },
+  "visible_islands": 16,
+  "island_owner_conflicts": 0,
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "particle_ownership": "whole connected visible islands: contained body seed owns entire fringe; seedless particles require unique nearest-body owner; touching bodies rejected; max distance30% source bay; bbox within own bay plus15% angled-equipment allowance",
+  "pass_all": true,
+  "assembled": "assets/source/imagegen/v140_promotion/batch1/rat_union_cheese_knights/assembled/rows/SE/hit/attempt3.png"
+}

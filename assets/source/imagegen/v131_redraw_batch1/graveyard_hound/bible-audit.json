@@ -1,0 +1,12 @@
+{
+  "species": "graveyard_hound",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 787679,
+  "sha256": "d7422c1db4abddf2f65b1ded93570dafc081a9d8cb02eb773167d6ab8293b1ed",
+  "pass_all": true
+}

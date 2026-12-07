@@ -1,0 +1,23 @@
+{
+  "asset": "hollow_armor_ghost_swordmaster",
+  "kind": "row",
+  "direction": "NE",
+  "slot": "skill",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/hollow_armor_ghost_swordmaster/NE/skill/attempt1.png",
+  "sha256": "76199013149f0cf8c108298d34dc9962d705ad54e3a4e652ca4e4e883bb44184",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-bc2d84e3-0d9a-4ef8-a0f3-da78f3a7f027.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.7372918002095988,
+  "native_alpha": true,
+  "failures": [
+    "Source frame boundary contact"
+  ],
+  "pass_all": false
+}

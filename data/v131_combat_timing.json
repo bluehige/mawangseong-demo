@@ -1,0 +1,746 @@
+{
+  "schema": 1,
+  "units": {
+    "armored_beetle": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "blunt_shield",
+      "impact_material": "metal"
+    },
+    "bat_courier": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "claw_bite",
+      "impact_material": "body"
+    },
+    "bridge_troll": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "blunt_shield",
+      "impact_material": "body"
+    },
+    "candle_wisp": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "fire_magic",
+      "impact_material": "body"
+    },
+    "crumpled_map": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "fire_magic",
+      "impact_material": "body"
+    },
+    "curse_doll": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "fire_magic",
+      "impact_material": "body"
+    },
+    "ghost_housemaid": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "fire_magic",
+      "impact_material": "body"
+    },
+    "glue_snail": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "fire_magic",
+      "impact_material": "body"
+    },
+    "goblin": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "0140_confirmed",
+      "contact": "melee",
+      "attack_family": "blade",
+      "impact_material": "body"
+    },
+    "graveyard_hound": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "claw_bite",
+      "impact_material": "body"
+    },
+    "hollow_armor": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "blunt_shield",
+      "impact_material": "metal"
+    },
+    "imp": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "launch",
+      "attack_family": "fire_magic",
+      "impact_material": "body"
+    },
+    "kobold_scout": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "claw_bite",
+      "impact_material": "body"
+    },
+    "mimic_porter": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "blunt_shield",
+      "impact_material": "body"
+    },
+    "mole_digger": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "blunt_shield",
+      "impact_material": "body"
+    },
+    "moon_tracker": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "claw_bite",
+      "impact_material": "body"
+    },
+    "rat_union": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "claw_bite",
+      "impact_material": "body"
+    },
+    "river_frog": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "blunt_shield",
+      "impact_material": "body"
+    },
+    "slime": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "blunt_shield",
+      "impact_material": "body"
+    },
+    "spider_tailor": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "claw_bite",
+      "impact_material": "body"
+    },
+    "spore_healer": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "claw_bite",
+      "impact_material": "body"
+    },
+    "stone_sentinel": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "blunt_shield",
+      "impact_material": "stone"
+    },
+    "under_bed_shadow": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "fire_magic",
+      "impact_material": "body"
+    },
+    "war_drummer": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "blunt_shield",
+      "impact_material": "body"
+    },
+    "anti_magic_archer": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "blade",
+      "impact_material": "body"
+    },
+    "bounty_tracker": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "blade",
+      "impact_material": "body"
+    },
+    "bronze_automaton": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "blunt_shield",
+      "impact_material": "metal"
+    },
+    "choir_exorcist": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "fire_magic",
+      "impact_material": "body"
+    },
+    "coal_spark": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "fire_magic",
+      "impact_material": "body"
+    },
+    "combat_alchemist": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "fire_magic",
+      "impact_material": "body"
+    },
+    "dusk_courier": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "blade",
+      "impact_material": "body"
+    },
+    "engineer": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "blunt_shield",
+      "impact_material": "metal"
+    },
+    "explorer": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "0140_confirmed",
+      "contact": "melee",
+      "attack_family": "blade",
+      "impact_material": "body"
+    },
+    "guild_commissioner_roman": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "blade",
+      "impact_material": "body"
+    },
+    "investigator": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "blade",
+      "impact_material": "body"
+    },
+    "ledger_binder": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "fire_magic",
+      "impact_material": "body"
+    },
+    "monster_binder": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "blunt_shield",
+      "impact_material": "body"
+    },
+    "official_hero_leon": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "blade",
+      "impact_material": "metal"
+    },
+    "official_paladin_selen": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "blunt_shield",
+      "impact_material": "metal"
+    },
+    "reliquary_guard": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "blunt_shield",
+      "impact_material": "metal"
+    },
+    "rival_brassa_council_champion": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "blunt_shield",
+      "impact_material": "metal"
+    },
+    "rival_mirella_council_champion": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "fire_magic",
+      "impact_material": "body"
+    },
+    "rival_vesper_council_champion": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "fire_magic",
+      "impact_material": "body"
+    },
+    "roman": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "blade",
+      "impact_material": "body"
+    },
+    "root_tender": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "fire_magic",
+      "impact_material": "body"
+    },
+    "royal_field_medic": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "fire_magic",
+      "impact_material": "body"
+    },
+    "royal_scout": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "blade",
+      "impact_material": "body"
+    },
+    "royal_strategist_evelyn": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "blade",
+      "impact_material": "body"
+    },
+    "seal_chainbearer": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "blunt_shield",
+      "impact_material": "metal"
+    },
+    "selen_trainee_paladin": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "blade",
+      "impact_material": "metal"
+    },
+    "shadow_duelist": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "blade",
+      "impact_material": "body"
+    },
+    "shieldbearer": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "blunt_shield",
+      "impact_material": "metal"
+    },
+    "spore_doll": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "fire_magic",
+      "impact_material": "body"
+    },
+    "supply_raider": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "blade",
+      "impact_material": "body"
+    },
+    "thief": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "blade",
+      "impact_material": "body"
+    },
+    "trainee_hero": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "blade",
+      "impact_material": "metal"
+    },
+    "ward_breaker": {
+      "strike_frame": 3,
+      "frame_seconds": [
+        0.08,
+        0.08,
+        0.1,
+        0.16
+      ],
+      "evidence": "F3_default_unread",
+      "contact": "melee",
+      "attack_family": "blunt_shield",
+      "impact_material": "metal"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "species": "trainee_hero",
+  "size": [
+    1774,
+    887
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_pixels": 653069,
+  "sha256": "19023d3ffede1fa5be466b33b2b1b61f17057529a1587e812f90e3b68186a607",
+  "pass_all": true
+}

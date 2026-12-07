@@ -1,0 +1,14 @@
+{
+  "alpha_threshold": 8,
+  "pixels_cleaned": 430292,
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "rgb_equal": true,
+  "alpha_above_threshold_equal": true,
+  "before_zero": 580079,
+  "after_zero": 1010371,
+  "source_sha256": "ed597d7650fbc375c666082e225f7b67be542befc8f4bca4ccf3936abf48bc5f",
+  "runtime_sha256": "49f6c540831bb360c6d157eed618067ecf3640a0c28f348cf075fa7b96aeebb9"
+}

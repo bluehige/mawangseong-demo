@@ -3,18 +3,26 @@ extends RefCounted
 const Layout = preload("res://scripts/map_builder/ApprovedMapLayout.gd")
 const Roads = preload("res://scripts/map_builder/AutoRoadBuilder.gd")
 const Defense = preload("res://scripts/map_builder/DefenseLayout.gd")
+const Effects = preload("res://scripts/systems/FacilityGrowth.gd")
 const SIZE := Vector2i(32,18)
 const FIXED := ["entrance","throne","vault"]
+const TRAP_KINDS := ["spikes","sticky","push_pad","blast_mine","fear_statue"]
 const ROLES := {"watchtower":"watch_post","bait_treasure":"treasure","recovery_nest":"recovery","barracks":"barracks","ward_core":"ward_core"}
-const NAMES := {"watchtower":"map.watchtower","bait_treasure":"map.decoy_treasury","recovery_nest":"map.recovery_nest","barracks":"map.barracks","ward_core":"map.ward_core","entrance":"map.entrance","throne":"map.throne","vault":"map.vault","spikes":"map.spike_trap","sticky":"map.sticky_trap"}
+const NAMES := {"watchtower":"map.watchtower","bait_treasure":"map.decoy_treasury","recovery_nest":"map.recovery_nest","barracks":"map.barracks","ward_core":"map.ward_core","entrance":"map.entrance","throne":"map.throne","vault":"map.vault","spikes":"map.spike_trap","sticky":"map.sticky_trap","push_pad":"map.push_pad_trap","blast_mine":"map.blast_mine_trap","fear_statue":"map.fear_statue_trap"}
 const SAVE_PATH := "res://tmp/v130r_step2/copies/layout_test.json"
+
+static func is_trap(kind: String) -> bool:
+	return kind in TRAP_KINDS
 
 static func enabled() -> bool:
 	return bool(ProjectSettings.get_setting("debug/approved_map_step2",false))
 
 static func initial(game: Node, grade: String = "E") -> Dictionary:
 	var plan := Layout.read(grade)
-	var state := {"grade":grade,"size":Vector2i(plan.size[0],plan.size[1]),"buildings":[],"traps":[],"water":{},"catalog":{},"stage":1 if grade=="F" else 3,"day":1 if grade=="F" else 7,"resources":{"gold":1245,"mana":320,"food":18},"serial":0}
+	var state := {"grade":grade,"size":Vector2i(plan.size[0],plan.size[1]),"buildings":[],"traps":[],"decorations":[],"water":{},"catalog":{},"stage":1 if grade=="F" else 3,"day":1 if grade=="F" else 7,"resources":{"gold":1245,"mana":320,"food":18},"serial":0}
+	if grade == "F" and GameState.difficulty != "normal":
+		for key in state.resources:
+			state.resources[key] = GameState.Difficulty.amount(int(state.resources[key]), GameState.difficulty, "starting_resources")
 	state["stage_rules"] = JSON.parse_string(FileAccess.get_file_as_string("res://data/castle_evolution_stages.json"))
 	state["plan_defense"] = {}
 	for t in plan.traps: state.traps.append({"kind":str(t.kind),"cell":[int(t.cell[0]),int(t.cell[1])]})
@@ -27,9 +35,10 @@ static func initial(game: Node, grade: String = "E") -> Dictionary:
 		for stage in state.stage_rules.values():
 			if ROLES[id] in stage.unlocked_facilities:
 				state.catalog[id].stage = int(stage.index); break
-	# Individual one-cell traps have no existing purchase rules; temporary prices.
-	for id in ["spikes","sticky"]:
-		state.catalog[id] = {"name":NAMES[id],"size":Vector2i.ONE,"capacity":0,"cost":{"gold":40 if id=="spikes" else 60},"unique":false,"stage":1,"aura":0.0}
+	# Keep the established 40/60 prices: one early wave's gold buys a spike,
+	# while reusable crowd control costs 50% more. Stage-5 tuning is separate.
+	for id in TRAP_KINDS:
+		state.catalog[id] = {"name":NAMES[id],"size":Vector2i.ONE,"capacity":0,"cost":{"gold":int(Effects.catalog.traps[id].gold)},"unique":false,"stage":1,"aura":0.0}
 	for b in plan.buildings:
 		var r: Array = b.rect
 		var kind: String = b.get("kind",b.id)
@@ -37,8 +46,7 @@ static func initial(game: Node, grade: String = "E") -> Dictionary:
 		if grade in ["D","C"] and not b.fixed: cap += 2 if grade=="D" else 3
 		if b.id=="throne": cap = 4
 		if b.id=="vault": cap = 2
-		var paid: Dictionary = state.catalog.get(kind,{}).get("cost",{}).duplicate()
-		var row := {"id":b.id,"kind":kind,"rect":Rect2i(r[0],r[1],r[2],r[3]),"fixed":b.fixed,"capacity":cap,"aura":float(state.catalog.get(kind,{}).get("aura",0.0)),"level":1,"preferred":b.door,"paid":paid}
+		var row := {"id":b.id,"kind":kind,"rect":Rect2i(r[0],r[1],r[2],r[3]),"fixed":b.fixed,"capacity":cap,"aura":float(state.catalog.get(kind,{}).get("aura",0.0)),"level":1,"preferred":b.door,"paid":{},"payment_recorded":true,"free_initial":true}
 		if grade in ["D","C"]:
 			row["capacity_bonus"] = 0 if b.fixed else 2 if grade=="D" else 3
 			row["plan_site_id"] = b.id
@@ -92,6 +100,8 @@ static func clear_anchors(state: Dictionary, occ: Dictionary) -> Dictionary:
 
 static func rebuild(source: Dictionary) -> Dictionary:
 	var s := source.duplicate(true)
+	for b in s.buildings:
+		if Effects.catalog.facilities.has(b.kind): b.aura=Effects.effects(s,b).radius
 	s.merge({"ok":false,"errors":[],"road_cells":{},"anchor_network":{},"doors":{},"paths":[],"bridges":{},"defense_points":{},"influence":{}},true)
 	var occ := occupied(s.buildings)
 	for i in range(s.buildings.size()):
@@ -329,20 +339,25 @@ static func can_pay(s: Dictionary, cost: Dictionary) -> bool:
 static func pay(s: Dictionary, cost: Dictionary, signum: int = -1) -> void:
 	for resource in cost: s.resources[resource] = int(s.resources.get(resource,0))+int(cost[resource])*signum
 
+static func construction_cost(s: Dictionary, kind: String) -> Dictionary:
+	# Keep catalog prices unscaled: legacy free-grant migration subtracts them.
+	return GameState.Difficulty.facility_cost(s.catalog[kind].cost,GameState.difficulty,int(s.day))
+
 static func preview(s: Dictionary, kind: String, origin: Vector2i, moving: String = "") -> Dictionary:
 	var candidate := s.duplicate(true)
 	var rule: Dictionary = s.catalog[kind]
+	var cost := construction_cost(s,kind)
 	if moving=="":
 		if s.stage<int(rule.stage): return {"ok":false,"errors":[LanguageSettings.text("map.castle_stage_not_unlocked")]}
-		if not can_pay(s,rule.cost): return {"ok":false,"errors":[LanguageSettings.text("map.not_enough_resources")]}
-		if kind in ["spikes","sticky"]:
+		if not can_pay(s,cost): return {"ok":false,"errors":[LanguageSettings.text("map.not_enough_resources")]}
+		if is_trap(kind):
 			if not s.road_cells.has(origin) or s.water.has(origin): return {"ok":false,"errors":[LanguageSettings.text("map.place_only_on_dry_roads")]}
 			for t in s.traps:
 				if Vector2i(t.cell[0],t.cell[1])==origin: return {"ok":false,"errors":[LanguageSettings.text("map.overlaps_a_trap")]}
 			candidate.traps.append({"cell":[origin.x,origin.y],"kind":kind})
-			pay(candidate,rule.cost)
+			pay(candidate,cost)
 			return rebuild(candidate)
-		if s.buildings.size()>=int(stage_rule(s).get("area_room_count",s.buildings.size()+1)):
+		if construction_count(s)>=int(stage_rule(s).get("area_room_count",construction_count(s)+1)):
 			return {"ok":false,"errors":[LanguageSettings.text("map.building_limit_for_this_stage_reached")]}
 		if rule.unique:
 			var maximum := 2 if s.get("grade","") in ["D","C"] and kind=="bait_treasure" or s.get("grade","")=="C" and kind=="recovery_nest" else 1
@@ -353,24 +368,52 @@ static func preview(s: Dictionary, kind: String, origin: Vector2i, moving: Strin
 		candidate.serial += 1
 		var capacity: int = int(rule.capacity)+int(stage_rule(s).get("facility_capacity_bonus",0))
 		var prefix := "_owned_" if s.get("grade","") in ["D","C"] else "_"
-		candidate.buildings.append({"id":kind+prefix+str(candidate.serial),"kind":kind,"rect":Rect2i(origin,rule.size),"fixed":false,"capacity":capacity,"aura":rule.aura,"level":1,"preferred":"S","paid":rule.cost.duplicate()})
+		candidate.buildings.append({"id":kind+prefix+str(candidate.serial),"kind":kind,"rect":Rect2i(origin,rule.size),"fixed":false,"capacity":capacity,"aura":rule.aura,"level":1,"preferred":"S","paid":cost.duplicate(),"payment_recorded":true,"free_initial":false})
 		candidate.buildings[-1]["capacity_bonus"] = int(stage_rule(s).get("facility_capacity_bonus",0))
 		for site_id in s.get("plan_defense",{}):
 			var site: Dictionary = s.plan_defense[site_id]
 			if site.get("kind","")==kind and site.rect.position==origin: candidate.buildings[-1]["plan_site_id"] = site_id
-		pay(candidate,rule.cost)
+		pay(candidate,cost)
 	else:
 		var found := building(candidate,moving)
 		if found.is_empty() or found.fixed: return {"ok":false,"errors":[LanguageSettings.text("map.fixed_facility")]}
 		found.rect.position = origin
 	return rebuild(candidate)
 
+static func construction_count(s: Dictionary) -> int:
+	# Entrance, throne and vault are infrastructure, not purchasable facilities.
+	return s.buildings.filter(func(row): return row.kind not in FIXED).size()
+
 static func refund(b: Dictionary, s: Dictionary) -> Dictionary:
-	# Existing game has no individual-building dismantle economy. Branch test:
-	# refund half the recorded purchase + upgrade cost, never more than paid.
 	var result := {}
-	for resource in b.paid: result[resource] = int(b.paid[resource])/2
+	var spent := effective_paid(b,s)
+	for resource in spent: result[resource] = int(spent[resource])/2
 	return result
+
+static func initial_grant(b: Dictionary, s: Dictionary) -> bool:
+	if b.has("free_initial"): return bool(b.free_initial)
+	# Initial authored IDs survive movement and castle expansion. Purchased
+	# buildings use serial IDs (or _owned_ IDs in D/C), not bare kind IDs.
+	if str(b.id)==str(b.kind): return true
+	# Serial purchase IDs from F/E can coincide with D/C authored site IDs.
+	# The campaign serial is authoritative for those pre-marker purchases.
+	var suffix:=str(b.id).trim_prefix(str(b.kind)+"_")
+	if suffix.is_valid_int() and int(suffix)>0 and int(suffix)<=int(s.get("serial",0)):
+		var serial_taken_elsewhere:=false
+		for other in s.get("legacy_serial_owners",s.buildings):
+			if str(other.id)!=str(b.id) and str(other.id).get_slice("_",str(other.id).get_slice_count("_")-1)==suffix:
+				serial_taken_elsewhere=true; break
+		if not serial_taken_elsewhere: return false
+	for original in Layout.read(str(s.get("grade","E"))).buildings:
+		if str(b.id)==str(original.id) and str(b.kind)==str(original.get("kind",original.id)): return true
+	return false
+
+static func effective_paid(b: Dictionary, s: Dictionary) -> Dictionary:
+	var spent := integer_values(b.get("paid",{}))
+	if not bool(b.get("payment_recorded",false)) and initial_grant(b,s):
+		for key in s.catalog.get(b.kind,{}).get("cost",{}):
+			spent[key]=maxi(0,int(spent.get(key,0))-int(s.catalog[b.kind].cost[key]))
+	return spent
 
 static func dismantle(s: Dictionary, id: String) -> Dictionary:
 	var b := building(s,id)
@@ -383,7 +426,7 @@ static func dismantle(s: Dictionary, id: String) -> Dictionary:
 static func upgrade_cost(s: Dictionary, b: Dictionary) -> Dictionary:
 	var days = JSON.parse_string(FileAccess.get_file_as_string("res://data/campaign_days.json"))
 	var base: Dictionary = days.get("day_7",{}).get("facility_upgrade_cost",{"gold":90,"mana":30})
-	return {"gold":int(base.get("gold",90))*int(b.level),"mana":int(base.get("mana",30))*int(b.level)}
+	return GameState.Difficulty.facility_cost({"gold":int(base.get("gold",90))*int(b.level),"mana":int(base.get("mana",30))*int(b.level)},GameState.difficulty,int(s.day))
 
 static func upgrade(s: Dictionary, id: String) -> Dictionary:
 	var b := building(s,id)
@@ -393,6 +436,7 @@ static func upgrade(s: Dictionary, id: String) -> Dictionary:
 	if not can_pay(s,cost): return {"ok":false,"errors":[LanguageSettings.text("map.not_enough_resources")]}
 	var next := s.duplicate(true)
 	var row := building(next,id)
+	row.paid=effective_paid(row,next); row["free_initial"]=initial_grant(row,next); row["payment_recorded"]=true
 	row.level += 1; row.capacity = mini(8,row.capacity+1)
 	for key in cost: row.paid[key] = int(row.paid.get(key,0))+int(cost[key])
 	pay(next,cost)
@@ -409,16 +453,25 @@ static func snapshot(s: Dictionary) -> Dictionary:
 		var row: Dictionary = b.duplicate(true)
 		row.rect = [b.rect.position.x,b.rect.position.y,b.rect.size.x,b.rect.size.y]
 		rows.append(row)
-	return {"specializations":s.get("specializations",{}).duplicate(true),"food_state":s.get("food_state",{}).duplicate(true),"schema":"v130r_step2_placement_1","grade":s.get("grade","E"),"buildings":rows,"traps":s.traps,"resources":s.resources,"stage":s.stage,"day":s.day,"serial":s.serial}
+	return {"facility_daily":s.get("facility_daily",{}).duplicate(true),"specializations":s.get("specializations",{}).duplicate(true),"food_state":s.get("food_state",{}).duplicate(true),"schema":"v130r_step2_placement_1","grade":s.get("grade","E"),"buildings":rows,"traps":s.traps,"decorations":s.get("decorations",[]).duplicate(true),"resources":s.resources,"stage":s.stage,"day":s.day,"serial":s.serial}
 
 static func restore(data: Variant, baseline: Dictionary) -> Dictionary:
 	# Legacy v5/v6 or a campaign JSON has no branch extension: safe baseline.
 	if not data is Dictionary or data.get("schema","")!="v130r_step2_placement_1": return baseline.duplicate(true)
 	if str(data.get("grade","E"))!=str(baseline.get("grade","E")): return {"ok":false,"errors":[LanguageSettings.text("map.layout_grade_mismatch")]}
 	var s := baseline.duplicate(true)
+	s.serial=int(data.get("serial",baseline.serial))
+	s["facility_daily"]={}
+	if data.get("facility_daily") is Dictionary and data.facility_daily.get("days") is Array:
+		var days: Array=[]
+		if data.facility_daily.get("days") is Array:
+			for day in data.facility_daily.days:
+				if (day is int or day is float) and int(day)>=1 and int(day)<=30 and int(day) not in days: days.append(int(day))
+		s.facility_daily={"days":days}
 	s["specializations"] = preload("res://scripts/systems/SpecializationEffects.gd").valid_choices(data.get("specializations",{}))
 	if not data.get("buildings") is Array: return {"ok":false,"errors":[LanguageSettings.text("map.invalid_saved_layout_format")]}
 	s.buildings = []
+	s["legacy_serial_owners"]=data.buildings
 	for b in data.buildings:
 		if not b is Dictionary or not b.get("rect") is Array or b.rect.size()!=4: return {"ok":false,"errors":[LanguageSettings.text("map.invalid_saved_building_format")]}
 		for key in ["id","kind","capacity","aura","level","preferred","paid","fixed"]:
@@ -429,6 +482,7 @@ static func restore(data: Variant, baseline: Dictionary) -> Dictionary:
 		row.capacity = int(b.capacity); row.level = int(b.level); row.aura = float(b.aura)
 		if row.has("capacity_bonus"): row.capacity_bonus = int(row.capacity_bonus)
 		row.paid = integer_values(b.paid)
+		row.paid=effective_paid(row,s); row["free_initial"]=initial_grant(row,s); row["payment_recorded"]=true
 		if row.kind in FIXED:
 			var original := building(baseline,row.kind)
 			if row.rect!=original.rect or not row.fixed: return {"ok":false,"errors":[LanguageSettings.text("map.fixed_facility_changed")]}
@@ -436,6 +490,7 @@ static func restore(data: Variant, baseline: Dictionary) -> Dictionary:
 		else:
 			if row.rect.size!=s.catalog[row.kind].size or row.fixed: return {"ok":false,"errors":[LanguageSettings.text("map.invalid_facility_size")]}
 		s.buildings.append(row)
+	s.erase("legacy_serial_owners")
 	for key in ["stage","day","serial"]: s[key] = int(data.get(key,baseline[key]))
 	s.resources = integer_values(data.get("resources",baseline.resources))
 	if data.has("food_state"):
@@ -444,12 +499,63 @@ static func restore(data: Variant, baseline: Dictionary) -> Dictionary:
 	for row in s.buildings: row.paid.erase("food")
 	s.traps = []
 	for trap in data.get("traps",baseline.traps):
-		if not trap is Dictionary or not trap.get("cell") is Array or trap.cell.size()!=2 or trap.get("kind","") not in ["spikes","sticky"]: return {"ok":false,"errors":[LanguageSettings.text("map.invalid_saved_trap_format")]}
+		if not trap is Dictionary or not trap.get("cell") is Array or trap.cell.size()!=2 or not is_trap(str(trap.get("kind",""))): return {"ok":false,"errors":[LanguageSettings.text("map.invalid_saved_trap_format")]}
 		var restored: Dictionary = trap.duplicate(true)
 		restored.kind = str(trap.kind); restored.cell = [int(trap.cell[0]),int(trap.cell[1])]
 		if restored.has("owned_count"): restored.owned_count = int(restored.owned_count)
 		s.traps.append(restored)
+	s["decorations"] = []
+	var decor_rules = preload("res://scripts/map_builder/PlotDecorationRules.gd")
+	for dec in data.get("decorations", []):
+		if not dec is Dictionary or not dec.get("cell") is Array or dec.cell.size() != 2: continue
+		var dec_id := str(dec.get("id", ""))
+		if decor_rules.item(dec_id).is_empty(): continue
+		s.decorations.append({"id": dec_id, "cell": [int(dec.cell[0]), int(dec.cell[1])], "paid": integer_values(dec.get("paid", {}))})
 	return rebuild(s)
+
+static func place_decoration(s: Dictionary, id: String, cell: Vector2i) -> Dictionary:
+	var decor_rules = preload("res://scripts/map_builder/PlotDecorationRules.gd")
+	var dims := Vector2i(int(s.get("size", SIZE).x), int(s.get("size", SIZE).y))
+	if cell.x < 0 or cell.y < 0 or cell.x >= dims.x or cell.y >= dims.y:
+		return {"ok": false, "errors": ["outside_bounds"]}
+	if s.get("water", {}).has(cell) or s.get("road_cells", {}).has(cell):
+		return {"ok": false, "errors": ["invalid_cell"]}
+	for b in s.get("buildings", []):
+		if b.rect.has_point(cell):
+			return {"ok": false, "errors": ["occupied_by_building"]}
+	var entries: Array = s.get("decorations", [])
+	for d in entries:
+		if d is Dictionary and d.get("cell") is Array and d.cell.size() == 2 and Vector2i(int(d.cell[0]), int(d.cell[1])) == cell:
+			return {"ok": false, "errors": ["occupied_by_decoration"]}
+	var cap_check: Dictionary = decor_rules.can_add_decoration(entries, id)
+	if not bool(cap_check.get("ok", false)):
+		return {"ok": false, "errors": [str(cap_check.get("reason", "cap_reached"))]}
+	var dec_cost: Dictionary = decor_rules.cost(id)
+	if not can_pay(s, dec_cost):
+		return {"ok": false, "errors": [LanguageSettings.text("map.not_enough_resources")]}
+	var next := s.duplicate(true)
+	if not next.has("decorations"):
+		next["decorations"] = []
+	next.decorations.append({"id": id, "cell": [cell.x, cell.y], "paid": dec_cost.duplicate()})
+	pay(next, dec_cost)
+	return rebuild(next)
+
+static func remove_decoration(s: Dictionary, cell: Vector2i) -> Dictionary:
+	var decor_rules = preload("res://scripts/map_builder/PlotDecorationRules.gd")
+	var entries: Array = s.get("decorations", [])
+	var found_idx := -1
+	for i in range(entries.size()):
+		var d = entries[i]
+		if d is Dictionary and d.get("cell") is Array and d.cell.size() == 2 and Vector2i(int(d.cell[0]), int(d.cell[1])) == cell:
+			found_idx = i
+			break
+	if found_idx < 0:
+		return {"ok": false, "errors": ["not_found"]}
+	var next := s.duplicate(true)
+	var removed: Dictionary = next.decorations[found_idx]
+	next.decorations.remove_at(found_idx)
+	pay(next, decor_rules.refund(str(removed.get("id", "")), removed.get("paid", {})), 1)
+	return rebuild(next)
 
 static func integer_values(data: Dictionary) -> Dictionary:
 	var result := {}

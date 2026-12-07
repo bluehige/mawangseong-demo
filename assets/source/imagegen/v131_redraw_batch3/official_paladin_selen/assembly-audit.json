@@ -1,0 +1,2430 @@
+{
+  "status": "complete",
+  "missing": [],
+  "selected_rows": [
+    {
+      "frames": [
+        {
+          "slot": "idle",
+          "frame": 0,
+          "cell": 0,
+          "height": 182,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 34.31390600559721,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.0869565217391304,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 1,
+          "cell": 1,
+          "height": 182,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 34.37291628911663,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.0869565217391304,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 2,
+          "cell": 2,
+          "height": 182,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 34.7273675869306,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.0869565217391304,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 3,
+          "cell": 3,
+          "height": 184,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 34.67709735107121,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.0869565217391304,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\official_paladin_selen\\SE\\idle\\attempt1.png",
+      "source_sha256": "60005111882027de0cfa37d85c161217b11619af392a2530acab89e508301219",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 29735,
+        "after_resize": 3078
+      },
+      "component_gutters": [
+        112.94689017409908,
+        110.69326989478628,
+        110.69326989478628,
+        115.69356075426151
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            43,
+            146,
+            500,
+            602
+          ],
+          "destination": [
+            36,
+            50
+          ],
+          "scale": 0.4,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            580,
+            146,
+            1031,
+            604
+          ],
+          "destination": [
+            38,
+            50
+          ],
+          "scale": 0.4,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1109,
+            147,
+            1560,
+            605
+          ],
+          "destination": [
+            38,
+            49
+          ],
+          "scale": 0.4,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1644,
+            144,
+            2107,
+            604
+          ],
+          "destination": [
+            35,
+            48
+          ],
+          "scale": 0.4,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "official_paladin_selen",
+      "direction": "SE",
+      "slot": "idle",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "move",
+          "frame": 0,
+          "cell": 0,
+          "height": 182,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 36.5048666343362,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.0869565217391304,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 1,
+          "cell": 1,
+          "height": 182,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 36.49096737175824,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.0869565217391304,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 2,
+          "cell": 2,
+          "height": 182,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 36.27517051177195,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.0869565217391304,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 3,
+          "cell": 3,
+          "height": 183,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 36.563084454232005,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.0869565217391304,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 4,
+          "cell": 4,
+          "height": 184,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 36.23721503760037,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.0869565217391304,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 5,
+          "cell": 5,
+          "height": 182,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 36.69121211822038,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 1.0869565217391304,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\official_paladin_selen\\SE\\move\\attempt1.png",
+      "source_sha256": "1201942f3f89c5d5bb03c02ae55bf37d48a6f8d682b2ed2d7c5752b25b1d6425",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 21892,
+        "after_resize": 4341
+      },
+      "component_gutters": [
+        76.92203845452875,
+        76.92203845452875,
+        78.29431652425353,
+        77.3692445355388,
+        77.3692445355388,
+        82.29216244576394
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            32,
+            247,
+            340,
+            575
+          ],
+          "destination": [
+            42,
+            50
+          ],
+          "scale": 0.5558912386706949,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            395,
+            247,
+            703,
+            576
+          ],
+          "destination": [
+            42,
+            49
+          ],
+          "scale": 0.5558912386706949,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            758,
+            247,
+            1066,
+            577
+          ],
+          "destination": [
+            42,
+            49
+          ],
+          "scale": 0.5558912386706949,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1144,
+            247,
+            1425,
+            578
+          ],
+          "destination": [
+            50,
+            49
+          ],
+          "scale": 0.5558912386706949,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1479,
+            247,
+            1786,
+            578
+          ],
+          "destination": [
+            42,
+            48
+          ],
+          "scale": 0.5558912386706949,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1847,
+            246,
+            2145,
+            576
+          ],
+          "destination": [
+            45,
+            50
+          ],
+          "scale": 0.5558912386706949,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "official_paladin_selen",
+      "direction": "SE",
+      "slot": "move",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "attack",
+          "frame": 0,
+          "cell": 0,
+          "height": 173,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 35.032728399990674,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 2.2598870056497176,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 1,
+          "cell": 1,
+          "height": 174,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 34.836391208153984,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 2.2598870056497176,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 2,
+          "cell": 2,
+          "height": 177,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 34.05699451867086,
+          "strike_frame": true,
+          "empty": false,
+          "height_spread_percent": 2.2598870056497176,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 3,
+          "cell": 3,
+          "height": 176,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 33.61998614335354,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 2.2598870056497176,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 4,
+          "cell": 4,
+          "height": 175,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 34.99295077099562,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 2.2598870056497176,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 5,
+          "cell": 5,
+          "height": 176,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 35.134692495665405,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 2.2598870056497176,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": true,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\official_paladin_selen\\SE\\attack\\attempt1.png",
+      "source_sha256": "04b6a8fa695ca7ded06af265edda02f0d2d563ecda8bcb7af75159766e9168a7",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 33920,
+        "after_resize": 4080
+      },
+      "component_gutters": [
+        47.4236228055175,
+        47.4236228055175,
+        82.07313811473277,
+        82.07313811473277,
+        68.00735254367721,
+        68.00735254367721
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            12,
+            221,
+            305,
+            514
+          ],
+          "destination": [
+            41,
+            58
+          ],
+          "scale": 0.5941644562334217,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            345,
+            219,
+            672,
+            514
+          ],
+          "destination": [
+            31,
+            57
+          ],
+          "scale": 0.5941644562334217,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            770,
+            216,
+            1147,
+            514
+          ],
+          "destination": [
+            16,
+            55
+          ],
+          "scale": 0.5941644562334217,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1170,
+            216,
+            1482,
+            514
+          ],
+          "destination": [
+            35,
+            55
+          ],
+          "scale": 0.5941644562334217,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1560,
+            216,
+            1808,
+            513
+          ],
+          "destination": [
+            54,
+            57
+          ],
+          "scale": 0.5941644562334217,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1859,
+            214,
+            2157,
+            513
+          ],
+          "destination": [
+            39,
+            54
+          ],
+          "scale": 0.5941644562334217,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "official_paladin_selen",
+      "direction": "SE",
+      "slot": "attack",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "skill",
+          "frame": 0,
+          "cell": 0,
+          "height": 177,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 33.88117656927929,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 4.945054945054945,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 1,
+          "cell": 1,
+          "height": 173,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 33.08717873931848,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 4.945054945054945,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 2,
+          "cell": 2,
+          "height": 176,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 33.14043090834952,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 4.945054945054945,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 3,
+          "cell": 3,
+          "height": 174,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 32.769706040471725,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 4.945054945054945,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 4,
+          "cell": 4,
+          "height": 182,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 33.1282518342207,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 4.945054945054945,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 5,
+          "cell": 5,
+          "height": 181,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 33.89328541866419,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 4.945054945054945,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\official_paladin_selen\\SE\\skill\\attempt1.png",
+      "source_sha256": "c5cdea6b38ec5fb6c6f1ae8008755328882d6e7b7d3d5298feccc5353f491095",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 28314,
+        "after_resize": 4318
+      },
+      "component_gutters": [
+        81.54140052758476,
+        58.137767414994535,
+        58.137767414994535,
+        86.31338250816034,
+        67.97793759742936,
+        67.97793759742936
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            25,
+            240,
+            344,
+            528
+          ],
+          "destination": [
+            29,
+            54
+          ],
+          "scale": 0.6195286195286195,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            394,
+            245,
+            731,
+            528
+          ],
+          "destination": [
+            23,
+            58
+          ],
+          "scale": 0.6195286195286195,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            747,
+            242,
+            1077,
+            528
+          ],
+          "destination": [
+            26,
+            55
+          ],
+          "scale": 0.6195286195286195,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1152,
+            246,
+            1402,
+            528
+          ],
+          "destination": [
+            50,
+            57
+          ],
+          "scale": 0.6195286195286195,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1462,
+            232,
+            1765,
+            529
+          ],
+          "destination": [
+            34,
+            49
+          ],
+          "scale": 0.6195286195286195,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1800,
+            236,
+            2118,
+            528
+          ],
+          "destination": [
+            29,
+            51
+          ],
+          "scale": 0.6195286195286195,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "official_paladin_selen",
+      "direction": "SE",
+      "slot": "skill",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "hit",
+          "frame": 0,
+          "cell": 0,
+          "height": 169,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 33.667068497172366,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 8.152173913043478,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "hit",
+          "frame": 1,
+          "cell": 1,
+          "height": 184,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 33.87725185899148,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 8.152173913043478,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\official_paladin_selen\\SE\\hit\\attempt1.png",
+      "source_sha256": "695c41dc97cee9999ebd6b3b5656a4f5461b25b0cf42bfeeb5b968084df77f64",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 10311,
+        "after_resize": 1662
+      },
+      "component_gutters": [
+        335.1611552671341,
+        335.1611552671341
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            445,
+            188,
+            944,
+            609
+          ],
+          "destination": [
+            28,
+            63
+          ],
+          "scale": 0.4008714596949891,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1246,
+            151,
+            1794,
+            610
+          ],
+          "destination": [
+            18,
+            48
+          ],
+          "scale": 0.4008714596949891,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "official_paladin_selen",
+      "direction": "SE",
+      "slot": "hit",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "death",
+          "frame": 0,
+          "cell": 0,
+          "height": 150,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 35.353196455112496,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 43.333333333333336,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 1,
+          "cell": 1,
+          "height": 131,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 35.094763753492984,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 43.333333333333336,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 2,
+          "cell": 2,
+          "height": 110,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 34.95331064319068,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 43.333333333333336,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 3,
+          "cell": 3,
+          "height": 85,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 35.465096577649874,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 43.333333333333336,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\official_paladin_selen\\SE\\death\\attempt1.png",
+      "source_sha256": "da683d7bb46edd1cf1111420cd64b61c6c3de52dc99417ee0a481ce47d109fe4",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 17065,
+        "after_resize": 2275
+      },
+      "component_gutters": [
+        154.2886904474855,
+        85.0,
+        83.0,
+        83.0
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            68,
+            247,
+            444,
+            578
+          ],
+          "destination": [
+            42,
+            82
+          ],
+          "scale": 0.45714285714285713,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            557,
+            287,
+            1024,
+            576
+          ],
+          "destination": [
+            21,
+            100
+          ],
+          "scale": 0.45714285714285713,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1106,
+            341,
+            1551,
+            584
+          ],
+          "destination": [
+            26,
+            121
+          ],
+          "scale": 0.45714285714285713,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1631,
+            405,
+            2121,
+            591
+          ],
+          "destination": [
+            16,
+            147
+          ],
+          "scale": 0.45714285714285713,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "official_paladin_selen",
+      "direction": "SE",
+      "slot": "death",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "idle",
+          "frame": 0,
+          "cell": 0,
+          "height": 184,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 38.28929077876291,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.5434782608695652,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 1,
+          "cell": 1,
+          "height": 184,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 38.42557977139761,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.5434782608695652,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 2,
+          "cell": 2,
+          "height": 183,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 38.36537716752602,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.5434782608695652,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "idle",
+          "frame": 3,
+          "cell": 3,
+          "height": 184,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 38.36331841164583,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 0.5434782608695652,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\official_paladin_selen\\NE\\idle\\attempt1.png",
+      "source_sha256": "88d9208b29c1fe6ed61f05f964760ff1469e59635102fb31c5978052071dccf6",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 22558,
+        "after_resize": 2895
+      },
+      "component_gutters": [
+        180.70141117323905,
+        168.15766411317682,
+        168.15766411317682,
+        178.51890656174209
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            85,
+            181,
+            491,
+            628
+          ],
+          "destination": [
+            44,
+            48
+          ],
+          "scale": 0.4116331096196868,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            629,
+            181,
+            1045,
+            628
+          ],
+          "destination": [
+            42,
+            48
+          ],
+          "scale": 0.4116331096196868,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1169,
+            183,
+            1579,
+            628
+          ],
+          "destination": [
+            43,
+            49
+          ],
+          "scale": 0.4116331096196868,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1713,
+            181,
+            2131,
+            628
+          ],
+          "destination": [
+            42,
+            48
+          ],
+          "scale": 0.4116331096196868,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "official_paladin_selen",
+      "direction": "NE",
+      "slot": "idle",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "move",
+          "frame": 0,
+          "cell": 0,
+          "height": 178,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 38.30878326371303,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 2.73224043715847,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 1,
+          "cell": 1,
+          "height": 180,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 37.71051939250546,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 2.73224043715847,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 2,
+          "cell": 2,
+          "height": 179,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 38.20264067490081,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 2.73224043715847,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 3,
+          "cell": 3,
+          "height": 179,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 37.388218256230104,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 2.73224043715847,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 4,
+          "cell": 4,
+          "height": 181,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 38.356219687505565,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 2.73224043715847,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "move",
+          "frame": 5,
+          "cell": 5,
+          "height": 183,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 38.39914621061459,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 2.73224043715847,
+          "height_limit_percent": 4,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\official_paladin_selen\\NE\\move\\attempt1.png",
+      "source_sha256": "dbf09c48cc0d31d24db3e0c95ee82cb3beec0c4635571306864836d8f58d03c8",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 22240,
+        "after_resize": 3949
+      },
+      "component_gutters": [
+        77.3692445355388,
+        77.3692445355388,
+        93.94147114027967,
+        95.25754563287887,
+        95.25754563287887,
+        100.62305898749054
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            34,
+            213,
+            344,
+            565
+          ],
+          "destination": [
+            49,
+            53
+          ],
+          "scale": 0.5096952908587258,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            383,
+            213,
+            685,
+            569
+          ],
+          "destination": [
+            51,
+            51
+          ],
+          "scale": 0.5096952908587258,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            745,
+            218,
+            1048,
+            573
+          ],
+          "destination": [
+            51,
+            52
+          ],
+          "scale": 0.5096952908587258,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1123,
+            216,
+            1430,
+            572
+          ],
+          "destination": [
+            50,
+            52
+          ],
+          "scale": 0.5096952908587258,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1487,
+            213,
+            1793,
+            570
+          ],
+          "destination": [
+            50,
+            50
+          ],
+          "scale": 0.5096952908587258,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1856,
+            209,
+            2155,
+            570
+          ],
+          "destination": [
+            52,
+            48
+          ],
+          "scale": 0.5096952908587258,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "official_paladin_selen",
+      "direction": "NE",
+      "slot": "move",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "attack",
+          "frame": 0,
+          "cell": 0,
+          "height": 172,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 36.16721343756904,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 2.840909090909091,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 1,
+          "cell": 1,
+          "height": 171,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 35.48373732458121,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 2.840909090909091,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 2,
+          "cell": 2,
+          "height": 176,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 35.40518033688906,
+          "strike_frame": true,
+          "empty": false,
+          "height_spread_percent": 2.840909090909091,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 3,
+          "cell": 3,
+          "height": 174,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 35.74164984509146,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 2.840909090909091,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 4,
+          "cell": 4,
+          "height": 173,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 36.054627027134735,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 2.840909090909091,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "attack",
+          "frame": 5,
+          "cell": 5,
+          "height": 172,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 36.65805546404629,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 2.840909090909091,
+          "height_limit_percent": 12,
+          "height_check": "PASS",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": true,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\official_paladin_selen\\NE\\attack\\attempt1.png",
+      "source_sha256": "92646278f52436256b50df880e7fbefc5b157ae6866c12f7dabb7cbe55550b0a",
+      "source_size": [
+        2172,
+        724
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 21068,
+        "after_resize": 4010
+      },
+      "component_gutters": [
+        62.76941930590086,
+        62.76941930590086,
+        69.29646455628166,
+        51.40038910358559,
+        51.40038910358559,
+        64.8459713474939
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            40,
+            231,
+            349,
+            534
+          ],
+          "destination": [
+            40,
+            60
+          ],
+          "scale": 0.5670886075949367,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            397,
+            231,
+            649,
+            535
+          ],
+          "destination": [
+            56,
+            61
+          ],
+          "scale": 0.5670886075949367,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            709,
+            226,
+            1104,
+            538
+          ],
+          "destination": [
+            16,
+            55
+          ],
+          "scale": 0.5670886075949367,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1130,
+            228,
+            1483,
+            537
+          ],
+          "destination": [
+            28,
+            57
+          ],
+          "scale": 0.5670886075949367,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1521,
+            229,
+            1827,
+            537
+          ],
+          "destination": [
+            41,
+            58
+          ],
+          "scale": 0.5670886075949367,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1880,
+            230,
+            2156,
+            535
+          ],
+          "destination": [
+            49,
+            59
+          ],
+          "scale": 0.5670886075949367,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "official_paladin_selen",
+      "direction": "NE",
+      "slot": "attack",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "skill",
+          "frame": 0,
+          "cell": 0,
+          "height": 183,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 37.83290780979069,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.8251366120218577,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 1,
+          "cell": 1,
+          "height": 181,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 35.55410519519907,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.8251366120218577,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 2,
+          "cell": 2,
+          "height": 176,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 34.443177339196396,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.8251366120218577,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 3,
+          "cell": 3,
+          "height": 180,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 35.10527555873322,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.8251366120218577,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 4,
+          "cell": 4,
+          "height": 181,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 36.203217103452985,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.8251366120218577,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "skill",
+          "frame": 5,
+          "cell": 5,
+          "height": 183,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 37.93496893773916,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 3.8251366120218577,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\official_paladin_selen\\NE\\skill\\attempt1.png",
+      "source_sha256": "5754777d5f6845a38514f7e56cea04ee20183ec6b84c4a7dfa3aeb18dd8ba493",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 22164,
+        "after_resize": 4275
+      },
+      "component_gutters": [
+        60.166435825965294,
+        60.166435825965294,
+        70.00714249274856,
+        71.19691004531025,
+        71.19691004531025,
+        83.0
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            89,
+            247,
+            396,
+            564
+          ],
+          "destination": [
+            39,
+            49
+          ],
+          "scale": 0.5768025078369906,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            447,
+            248,
+            717,
+            564
+          ],
+          "destination": [
+            50,
+            50
+          ],
+          "scale": 0.5768025078369906,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            763,
+            259,
+            1101,
+            564
+          ],
+          "destination": [
+            30,
+            56
+          ],
+          "scale": 0.5768025078369906,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1143,
+            250,
+            1456,
+            564
+          ],
+          "destination": [
+            37,
+            51
+          ],
+          "scale": 0.5768025078369906,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1490,
+            248,
+            1752,
+            564
+          ],
+          "destination": [
+            52,
+            50
+          ],
+          "scale": 0.5768025078369906,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1821,
+            245,
+            2130,
+            564
+          ],
+          "destination": [
+            39,
+            48
+          ],
+          "scale": 0.5768025078369906,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "official_paladin_selen",
+      "direction": "NE",
+      "slot": "skill",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "hit",
+          "frame": 0,
+          "cell": 0,
+          "height": 182,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 34.85540049353671,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 14.285714285714286,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "hit",
+          "frame": 1,
+          "cell": 1,
+          "height": 156,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 34.96921651360005,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 14.285714285714286,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\official_paladin_selen\\NE\\hit\\attempt1.png",
+      "source_sha256": "271d6422e1d9d593900f12a514c3b26a2c664d56054b7375535a7c163a8fff8d",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 8724,
+        "after_resize": 1487
+      },
+      "component_gutters": [
+        463.47923362325525,
+        463.47923362325525
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            475,
+            214,
+            938,
+            624
+          ],
+          "destination": [
+            24,
+            49
+          ],
+          "scale": 0.44878048780487806,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1397,
+            275,
+            1828,
+            624
+          ],
+          "destination": [
+            31,
+            76
+          ],
+          "scale": 0.44878048780487806,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "official_paladin_selen",
+      "direction": "NE",
+      "slot": "hit",
+      "attempt": 1
+    },
+    {
+      "frames": [
+        {
+          "slot": "death",
+          "frame": 0,
+          "cell": 0,
+          "height": 153,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 36.763606093794316,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 47.712418300653596,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 1,
+          "cell": 1,
+          "height": 125,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 35.1931535746129,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 47.712418300653596,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 2,
+          "cell": 2,
+          "height": 103,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 34.88210470400956,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 47.712418300653596,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        },
+        {
+          "slot": "death",
+          "frame": 3,
+          "cell": 3,
+          "height": 80,
+          "foot_y": 232,
+          "foot_delta": 0.0,
+          "foot_exempt": false,
+          "edge_pixels": 0,
+          "overflow": "NO_EDGE_CONTACT",
+          "border_noise_pixels": 0,
+          "fringe_noise_pixels": 0,
+          "palette_distance": 34.49022784969841,
+          "strike_frame": false,
+          "empty": false,
+          "height_spread_percent": 47.712418300653596,
+          "height_limit_percent": null,
+          "height_check": "N/A",
+          "foot_check": "PASS"
+        }
+      ],
+      "has_strike_frame": false,
+      "native_alpha": true,
+      "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+      "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+      "source": "assets\\source\\imagegen\\v131_redraw_batch3\\official_paladin_selen\\NE\\death\\attempt1.png",
+      "source_sha256": "e893c27536d5dea9601fb001fe34a06df7fed8568620014e2369d6dab529d8ac",
+      "source_size": [
+        2170,
+        725
+      ],
+      "alpha_cleanup": {
+        "threshold": 8,
+        "before_resize": 24382,
+        "after_resize": 2212
+      },
+      "component_gutters": [
+        152.0,
+        85.0,
+        85.0,
+        87.0
+      ],
+      "neighbor_solid_pixels": 0,
+      "unassigned_visible_pixels": 0,
+      "source_solid_micro_islands": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transforms": [
+        {
+          "source_bbox": [
+            92,
+            226,
+            445,
+            566
+          ],
+          "destination": [
+            48,
+            78
+          ],
+          "scale": 0.45161290322580644,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            594,
+            293,
+            1023,
+            570
+          ],
+          "destination": [
+            31,
+            107
+          ],
+          "scale": 0.45161290322580644,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1105,
+            344,
+            1543,
+            573
+          ],
+          "destination": [
+            29,
+            129
+          ],
+          "scale": 0.45161290322580644,
+          "solid_foot": 232
+        },
+        {
+          "source_bbox": [
+            1627,
+            399,
+            2123,
+            578
+          ],
+          "destination": [
+            16,
+            151
+          ],
+          "scale": 0.45161290322580644,
+          "solid_foot": 232
+        }
+      ],
+      "palette_limit": 75,
+      "failures": [],
+      "pass_all": true,
+      "species": "official_paladin_selen",
+      "direction": "NE",
+      "slot": "death",
+      "attempt": 1
+    }
+  ]
+}

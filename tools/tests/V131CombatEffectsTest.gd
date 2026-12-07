@@ -1,0 +1,110 @@
+extends "res://tools/tests/V131CombatFeelProbe.gd"
+
+func run() -> void:
+	await prepare_pair()
+	if not failures.is_empty(): finish(); return
+	for unit in [gob,explorer]: unit.set_physics_process(false)
+	var effects: RefCounted = battle.combat_effects
+	check(effects.slots.size()==48,"fixed pool has 48 sprites")
+	check(effects.frames.size()==10,"ten generated sheets")
+	for id in effects.frames:
+		var animation: SpriteFrames = effects.frames[id]
+		check(animation.get_frame_count("default")==4,id+" has four frames")
+		for index in 4:
+			var frame: AtlasTexture = animation.get_frame_texture("default",index)
+			check(frame.region.size==Vector2(256,256),id+" cell dimensions")
+			check(frame.region.position==Vector2(index%2,index/2)*256,id+" row-major frame order")
+	for id in preload("res://scripts/combat/V131CombatFeel.gd").timing_info:
+		for material in ["body","metal","stone"]:
+			for outcome in ["normal","blocked","strong","death"]:
+				var rule: Dictionary = effects.profile(id,material,outcome,"melee")
+				check(effects.frames.has(rule.base),id+" mapped "+material+" "+outcome)
+	check(effects.profile("goblin","body","normal","melee").base=="slash","blade mapping")
+	check(effects.profile("slime","body","normal","melee").base=="blunt","blunt mapping")
+	check(effects.profile("graveyard_hound","body","normal","melee").base=="claw_bite","claw/bite mapping")
+	check(effects.profile("curse_doll","body","normal","melee").base=="magic","magic mapping")
+	check(effects.profile("imp","body","normal","projectile").base=="fire","Pin fire mapping")
+	check(effects.profile("combat_alchemist","body","normal","melee").base=="poison","acid mapping")
+	check(effects.profile("goblin","stone","normal","ice").base=="ice","explicit ice contact mapping")
+	check(effects.profile("goblin","body","blocked","melee").base=="spark","block mapping")
+	check(effects.profile("goblin","metal","strong","melee").secondary=="spark","heavy spark mapping")
+	effects.tick(2)
+	var hp_before: int = explorer.hp
+	var position_before: Vector2 = explorer.position
+	var cooldown_before: float = explorer.attack_cooldown
+	seed(1310142); var expected_random := randf(); seed(1310142)
+	var sprite: AnimatedSprite2D = effects.emit("slash",explorer.position,134.4)
+	check(sprite!=null and sprite.frame==0 and sprite.visible,"sheet starts on first frame")
+	effects.tick(.07)
+	check(sprite.frame==1,"second frame clock")
+	effects.tick(.07)
+	check(sprite.frame==2,"third frame clock")
+	effects.tick(.07)
+	check(sprite.frame==3,"fourth frame clock")
+	effects.tick(.07)
+	check(not sprite.visible and effects.active_count()==0,"complete sheet returns to pool")
+	check(randf()==expected_random,"cosmetic effects consume no gameplay RNG")
+	check(explorer.hp==hp_before and explorer.position==position_before and explorer.attack_cooldown==cooldown_before,"effect clock preserves HP/collision/cooldown")
+	var normal: AnimatedSprite2D = effects.emit("spark",Vector2.ZERO,134.4)
+	var scale_before: Vector2 = normal.scale
+	effects.tick(1)
+	UISettings.reduce_combat_effects=true
+	var reduced: AnimatedSprite2D = effects.emit("spark",Vector2.ZERO,134.4)
+	check(reduced.scale.is_equal_approx(scale_before*.65) and is_equal_approx(reduced.modulate.a,.55),"reduce shrinks and dims")
+	UISettings.reduce_combat_effects=false; effects.tick(1)
+	var reused_before: int = effects.reused
+	for index in 80: effects.emit("spark",Vector2.ZERO,134.4)
+	check(effects.active_count()<=effects.visible_limit() and effects.dropped>=32,"visible global and spatial caps preserve the fixed pool")
+	var arrived := [0]
+	battle.spawn_projectile(Vector2.ZERO,Vector2(100,0),func(): arrived[0]+=1,false)
+	var flight: Tween = battle.active_combat_tweens.back()
+	flight.pause(); flight.custom_step(.119)
+	check(arrived[0]==0,"saturated visual pool preserves projectile delay")
+	flight.custom_step(.002)
+	check(arrived[0]==1,"saturated visual pool preserves one arrival callback")
+	effects.tick(1)
+	check(effects.emit("spark",Vector2.ZERO,134.4)!=null and effects.reused>reused_before,"pool reuses existing sprites")
+	effects.tick(1)
+	var projectile := Node2D.new(); game.effect_root.add_child(projectile)
+	for index in 20: effects.trail(projectile,134.4)
+	check(effects.trails.size()==12,"trail emitter cap")
+	effects.tick(.025)
+	check(int(effects.emitted.get("fire",0))>0 and effects.active_count()<=4,"projectile tails use generated fire within the spatial cap")
+	projectile.free(); effects.tick(1)
+	check(effects.trails.is_empty(),"destroyed projectile releases trail record")
+	var pooled: AnimatedSprite2D = effects.emit("fire",Vector2.ZERO,134.4)
+	effects.trail(pooled,134.4); effects.release(pooled)
+	var recycled: AnimatedSprite2D = effects.emit("magic",Vector2.ZERO,134.4)
+	check(pooled==recycled,"pooled flight sprite reused")
+	effects.tick(.001)
+	check(effects.trails.is_empty(),"recycled sprite does not inherit an old projectile trail")
+	effects.tick(1)
+	# Downed actors stay in the simulation exactly as before; only map visuals fade.
+	explorer.receive_damage(99999)
+	check(explorer.down and effects.deaths.size()==1,"enemy down starts cosmetic sequence")
+	var smoke_before: int = effects.emitted.get("smoke",0)
+	var custom_death: bool = explorer.sprite.animation.begins_with("death")
+	var death_frames: int = explorer.sprite.sprite_frames.get_frame_count(explorer.sprite.animation) if custom_death else 2
+	var frame_seconds: float = 1.0/explorer.sprite.sprite_frames.get_animation_speed(explorer.sprite.animation) if custom_death else float(effects.data.death.frame_seconds)
+	effects.tick(frame_seconds*.5)
+	check(explorer.sprite.frame==0 and is_equal_approx(explorer.map_visual.modulate.a,1),"first down frame held")
+	for index in range(1,death_frames):
+		effects.tick(frame_seconds)
+		check(explorer.sprite.frame==index,"declared death frame "+str(index)+" held")
+		check(int(effects.emitted.get("smoke",0))==smoke_before,"smoke waits for all declared death frames")
+	effects.tick(frame_seconds*.5+.000001)
+	check(int(effects.emitted.get("smoke",0))==smoke_before+1,"smoke after complete death animation")
+	effects.tick(.175)
+	check(explorer.map_visual.modulate.a>.4 and explorer.map_visual.modulate.a<.6,"enemy fade midpoint")
+	effects.tick(.175)
+	check(is_zero_approx(explorer.map_visual.modulate.a) and explorer.hp==0 and explorer.down,"enemy dissolves without removal or resurrection")
+	gob.receive_damage(99999)
+	smoke_before=effects.emitted.get("smoke",0)
+	effects.tick(.2)
+	check(gob.down and gob.map_visual.modulate.a>=.8,"recoverable ally body remains")
+	check(int(effects.emitted.get("smoke",0))==smoke_before,"recoverable ally never gets death smoke")
+	var slot_count: int = effects.slots.size()
+	effects.dispose()
+	check(slot_count==48 and effects.slots.is_empty() and effects.trails.is_empty() and effects.deaths.is_empty(),"battle cleanup releases all pooled state")
+	print("FEEL_STAGE2_CHECKS ",checks," failures=",failures)
+	finish()

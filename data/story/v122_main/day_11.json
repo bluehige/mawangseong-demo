@@ -35,7 +35,7 @@
           "id": "STORY_D11_MANAGEMENT_003",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "토벌 경고문입니다. 조공과는 반대 방향의 호의입니다.",
+          "text_ko": "토벌 경고문입니다. 조공과는 정반대 방향의 호의입니다.",
           "emotion_direction": "건조함",
           "portrait_emotion": "dry",
           "source_line": 752
@@ -53,7 +53,7 @@
           "id": "STORY_D11_MANAGEMENT_005",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "내 목에 현상금을 걸겠다는 종이를 팔 생각부터 하냐?",
+          "text_ko": "내 목에 현상금 건다는 종이를 팔 생각부터 하냐?",
           "emotion_direction": "황당",
           "portrait_emotion": "serious",
           "source_line": 754
@@ -62,7 +62,7 @@
           "id": "STORY_D11_MANAGEMENT_006",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "현상금이 종이값과 경쟁할 만큼 작습니다. 그래서 종이라도 건지는 겁니다.",
+          "text_ko": "현상금이 종잇값과 다툴 만큼 적습니다. 종이라도 건져야지요.",
           "emotion_direction": "진지",
           "portrait_emotion": "accounting",
           "source_line": 755
@@ -71,7 +71,7 @@
           "id": "STORY_D11_MANAGEMENT_007",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "그런데 이거 거꾸로 붙어 있지 않아요?",
+          "text_ko": "그런데 이거 거꾸로 붙어 있지 않아?",
           "emotion_direction": "호기심",
           "portrait_emotion": "happy",
           "source_line": 756
@@ -98,7 +98,7 @@
           "id": "STORY_D11_MANAGEMENT_010",
           "speaker_id": "CHR_ROLO",
           "speaker_label": "로로",
-          "text_ko": "내가 뒤집어 붙였어. 원본 베끼다가 손에 풀이 묻었거든.",
+          "text_ko": "내가 거꾸로 붙였어. 원본 베끼다가 손에 풀이 묻었거든.",
           "emotion_direction": "머쓱함",
           "portrait_emotion": "flustered",
           "source_line": 759
@@ -107,7 +107,7 @@
           "id": "STORY_D11_MANAGEMENT_011",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "아무튼 왕국이 직접 경고할 정도면 이제 우리도 꽤 유명해졌다는 뜻이지.",
+          "text_ko": "아무튼 왕국이 직접 경고할 정도면 우리도 꽤 유명해진 거지.",
           "emotion_direction": "불안한 허세",
           "portrait_emotion": "proud",
           "source_line": 760
@@ -138,7 +138,7 @@
           "id": "STORY_D11_PRECOMBAT_001",
           "speaker_id": "CHR_ROLO",
           "speaker_label": "로로",
-          "text_ko": "경고문 사본이 길드 게시판 세 군데에 더 붙었어. 이번에는 탐험가만 오는 게 아니야.",
+          "text_ko": "경고문 사본이 길드 게시판 세 군데에 더 붙었습니다! 이번엔 탐험가만 오는 게 아닙니다!",
           "emotion_direction": "보고",
           "portrait_emotion": "briefing",
           "source_line": 765
@@ -156,7 +156,7 @@
           "id": "STORY_D11_PRECOMBAT_003",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "방 이름을 전부 바꾸면 어떨까? 보물 방은 창고, 왕좌는 화장실.",
+          "text_ko": "방 이름을 다 바꾸면 어떨까? 보물 방은 창고, 왕좌는 화장실로.",
           "emotion_direction": "잔꾀",
           "portrait_emotion": "serious",
           "source_line": 767
@@ -174,7 +174,7 @@
           "id": "STORY_D11_PRECOMBAT_005",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "왕좌를 화장실로 쓰는 쪽은 괜찮다는 뜻이네.",
+          "text_ko": "왕좌를 화장실로 쓰는 건 괜찮다는 소리네.",
           "emotion_direction": "빈정거림",
           "portrait_emotion": "proud",
           "source_line": 769
@@ -192,7 +192,7 @@
           "id": "STORY_D11_PRECOMBAT_007",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "왕국이 진짜로 우리를 잡으러 오는 거죠?",
+          "text_ko": "왕국이 진짜 우리 잡으러 오는 거야?",
           "emotion_direction": "긴장",
           "portrait_emotion": "happy",
           "source_line": 771
@@ -201,7 +201,7 @@
           "id": "STORY_D11_PRECOMBAT_008",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "그래도 우리가 하던 일은 똑같아. 들어오는 사람을 막고, 서로 자리를 지키는 거야.",
+          "text_ko": "그래도 우리가 할 일은 똑같아. 침입자를 막고, 각자 자리를 지키는 거지.",
           "emotion_direction": "다독임",
           "portrait_emotion": "soft",
           "source_line": 772
@@ -210,7 +210,7 @@
           "id": "STORY_D11_PRECOMBAT_009",
           "speaker_id": "CHR_ROLO",
           "speaker_label": "로로",
-          "text_ko": "나는 정찰까지만 할게. 지금 전투에 들어가면 지도를 든 채로 제일 먼저 넘어질 자신이 있어.",
+          "text_ko": "전 정찰까지만 맡겠습니다! 지금 나서면 지도 든 채로 제일 먼저 넘어질 자신 있습니다!",
           "emotion_direction": "아쉬움",
           "portrait_emotion": "mischief",
           "source_line": 773
@@ -262,7 +262,7 @@
           "id": "STORY_D11_COMBAT_01_001",
           "speaker_id": "CHR_INVESTIGATOR_IRIS",
           "speaker_label": "아이리스",
-          "text_ko": "입구는 협소함. 슬라임 한 마리가 통로 대부분을 차지함.",
+          "text_ko": "입구 협소함. 슬라임 하나가 통로 대부분을 차지함.",
           "emotion_direction": "기록 중",
           "portrait_emotion": "inquisitive",
           "source_line": 780
@@ -271,7 +271,7 @@
           "id": "STORY_D11_COMBAT_01_002",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "대부분이라뇨. 저 요즘 조금 빠졌거든요.",
+          "text_ko": "대부분이라니! 푸딩이 요즘 살 빠졌거든!",
           "emotion_direction": "억울함",
           "portrait_emotion": "happy",
           "source_line": 781
@@ -289,7 +289,7 @@
           "id": "STORY_D11_COMBAT_01_004",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "마음이요.",
+          "text_ko": "마음이!",
           "emotion_direction": "상처",
           "portrait_emotion": "happy",
           "source_line": 783
@@ -314,7 +314,7 @@
           "id": "STORY_D11_COMBAT_02_001",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "잡담 그만! 보라색 후드 둘이 금고 쪽으로 빠진다!",
+          "text_ko": "잡담 그만! 보라색 후드 둘이 금고 쪽으로 튄다!",
           "emotion_direction": "다급함",
           "portrait_emotion": "eager",
           "source_line": 784
@@ -341,7 +341,7 @@
           "id": "STORY_D11_COMBAT_02_004",
           "speaker_id": "CHR_INVESTIGATOR_IRIS",
           "speaker_label": "아이리스",
-          "text_ko": "보물 방 위치 확인. 방어 병력이 즉시 추격함.",
+          "text_ko": "보물 방 위치 확인. 방어 병력이 즉각 추격함.",
           "emotion_direction": "담담함",
           "portrait_emotion": "inquisitive",
           "source_line": 787
@@ -366,7 +366,7 @@
           "id": "STORY_D11_COMBAT_03_001",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "‘즉시’가 아닙니다. 조금 더 즉시 움직여 주십시오!",
+          "text_ko": "‘즉시’가 아닙니다. 훨씬 더 즉시 움직이십시오!",
           "emotion_direction": "절박함",
           "portrait_emotion": "panic",
           "source_line": 788
@@ -375,7 +375,7 @@
           "id": "STORY_D11_COMBAT_03_002",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "걱정 마! 저 후드가 자기 집 문처럼 느껴질 때까지 따라간다!",
+          "text_ko": "걱정 마! 저 후드 녀석 집 앞까지 쫓아간다!",
           "emotion_direction": "신남",
           "portrait_emotion": "eager",
           "source_line": 789
@@ -384,7 +384,7 @@
           "id": "STORY_D11_COMBAT_03_003",
           "speaker_id": "CHR_ROLO",
           "speaker_label": "로로",
-          "text_ko": "다음 무리는 없어. 지금 들어온 도둑만 막으면 돼.",
+          "text_ko": "다음 무리는 없어. 들어온 도둑들만 막으면 돼!",
           "emotion_direction": "원거리 보고",
           "portrait_emotion": "briefing",
           "source_line": 790
@@ -393,7 +393,7 @@
           "id": "STORY_D11_COMBAT_03_004",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "좋아. 로로가 길을 보고, 곱이 쫓고, 푸딩과 핀이 앞을 막는다. 우리 방식대로 끝내자.",
+          "text_ko": "길은 로로, 추격은 곱, 앞은 푸딩과 핀! 끝내자!",
           "emotion_direction": "진심",
           "portrait_emotion": "serious",
           "source_line": 791
@@ -424,7 +424,7 @@
           "id": "STORY_D11_RESULT_WIN_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "이겼는데 왜 등급이 올라갈수록 기분이 나쁘지?",
+          "text_ko": "이겼는데 왜 등급이 오를수록 기분이 나쁘지?",
           "emotion_direction": "미묘함",
           "portrait_emotion": "serious",
           "source_line": 796
@@ -433,7 +433,7 @@
           "id": "STORY_D11_RESULT_WIN_003",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "적이 더 강해진다는 뜻까지 정확히 이해하셨기 때문입니다.",
+          "text_ko": "그만큼 더 센 놈들이 몰려온다는 뜻이니까요.",
           "emotion_direction": "건조함",
           "portrait_emotion": "dry",
           "source_line": 797
@@ -442,7 +442,7 @@
           "id": "STORY_D11_RESULT_WIN_004",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "금화 손실도 크지 않습니다. 오늘만큼은 경고문을 액자에 넣어도 되겠습니다.",
+          "text_ko": "금화 손실도 적습니다. 오늘만큼은 저 경고문을 액자에 걸 예산이 나오겠군요.",
           "emotion_direction": "안도",
           "portrait_emotion": "relieved",
           "source_line": 798
@@ -451,7 +451,7 @@
           "id": "STORY_D11_RESULT_WIN_005",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "마왕님 침대 위에 걸자. 아침마다 위기감을 느끼게.",
+          "text_ko": "마왕님 침대 위에 걸자. 아침마다 위기감 팍팍 들게.",
           "emotion_direction": "장난기",
           "portrait_emotion": "proud",
           "source_line": 799
@@ -460,7 +460,7 @@
           "id": "STORY_D11_RESULT_WIN_006",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "잠은 자게 해줘.",
+          "text_ko": "잠은 좀 편하게 자자.",
           "emotion_direction": "질색",
           "portrait_emotion": "serious",
           "source_line": 800
@@ -469,7 +469,7 @@
           "id": "STORY_D11_RESULT_WIN_007",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "그래도 이제 아무도 여길 그냥 구멍이라고 하진 않겠죠?",
+          "text_ko": "그래도 이제 아무도 여길 그냥 구멍이라곤 안 부르겠지?",
           "emotion_direction": "조심스러움",
           "portrait_emotion": "happy",
           "source_line": 801
@@ -478,7 +478,7 @@
           "id": "STORY_D11_RESULT_WIN_008",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "그래. 네가 막은 입구도, 우리가 지킨 방도 전부 마왕성의 일부야.",
+          "text_ko": "그래. 네가 막아낸 입구도, 우리가 지킨 방도 다 마왕성의 일부야.",
           "emotion_direction": "따뜻함",
           "portrait_emotion": "soft",
           "source_line": 802
@@ -487,7 +487,7 @@
           "id": "STORY_D11_RESULT_WIN_009",
           "speaker_id": "CHR_ROLO",
           "speaker_label": "로로",
-          "text_ko": "그럼 나도 이 성의 눈이 될게. 싸우지 못해도 먼저 보고 돌아오는 건 할 수 있으니까.",
+          "text_ko": "그럼 나도 이 성의 눈이 될게. 싸우진 못해도 먼저 보고 돌아올 순 있으니까.",
           "emotion_direction": "결심",
           "portrait_emotion": "mischief",
           "source_line": 803
@@ -496,7 +496,7 @@
           "id": "STORY_D11_RESULT_WIN_010",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "넘어지지만 마. 지도 주울 사람은 나밖에 없어.",
+          "text_ko": "넘어지지만 마. 네 지도 주워줄 사람은 나밖에 없다고.",
           "emotion_direction": "친근함",
           "portrait_emotion": "eager",
           "source_line": 804
@@ -514,7 +514,7 @@
           "id": "STORY_D11_RESULT_WIN_012",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "왕국이 오늘 전투 기록을 가져갔습니다. 내일은 우리도 먼저 한 명을 성장시켜야겠습니다.",
+          "text_ko": "왕국이 오늘 전투 기록을 챙겨갔습니다. 내일은 우리도 동료를 성장시켜야겠습니다.",
           "emotion_direction": "예고",
           "portrait_emotion": "stern",
           "source_line": 806

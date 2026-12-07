@@ -1,0 +1,8 @@
+1.3.2 — Phase, card placement and battle command improvements
+
+• Reworked phase buttons and the card tray to make construction, deployment and battle easier to follow.
+• Improved card placement by dragging or by clicking a card and then its destination.
+• Organized battle commands into Rally, Attack, Hold and Retreat. Rally and Attack use target selection; right-click or ESC cancels targeting.
+• Improved dialogue advancement by clicking anywhere on the screen.
+• Adjusted text padding in dialogue boxes.
+• Fixed command notifications to follow the selected language.

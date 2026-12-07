@@ -7,6 +7,7 @@ func build_title() -> void:
 	root._refresh_campaign_save_status()
 	var screen := panel(Rect2(0, 0, 1920, 1080), "TitleWorkspace")
 	screen.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	preload("res://scripts/ui/DifficultyFeaturesUI.gd").seal(root)
 	var backgrounds: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(BACKGROUND_CATALOG))
 	var background_id := choose_background_id(root.campaign_profile, root.update3_profile, backgrounds)
 	screen.set_meta("background_id", background_id)
@@ -43,7 +44,7 @@ func build_title() -> void:
 	if not root.start_flow.menu_open:
 		primary = _menu_button(menu,root.start_flow.text("start"),Callable(root.start_flow,"open_menu"),"TitleStartButton","",true)
 	else:
-		primary = _menu_button(menu,root.start_flow.text("new"),Callable(root,"_onboarding_start_new_game"),"CampaignNewGameButton","",true)
+		primary = _menu_button(menu,root.start_flow.text("new"),Callable(root.start_flow,"open_difficulty"),"CampaignNewGameButton","",true)
 		var continuing := _menu_button(menu,root.start_flow.text("continue"),Callable(root,"_continue_campaign_save"),"CampaignContinueButton")
 		continuing.disabled = not valid
 		if valid:
@@ -55,7 +56,7 @@ func build_title() -> void:
 				duration = root.start_flow.text("time")+" %02d:%02d" % [seconds/3600,(seconds%3600)/60]
 			var info := Label.new(); info.name = "ContinueSaveSummary"
 			info.text = "DAY %02d · %s · %s" % [int(summary.get("day",1)),grade,duration]
-			info.add_theme_font_override("font",UIFont.font_for_role(UIFont.ROLE_BODY)); info.add_theme_font_size_override("font_size",20)
+			info.add_theme_font_override("font",UIFont.font_for_role(UIFont.ROLE_BODY)); info.add_theme_font_size_override("font_size",UISettings.scaled_font_size(20))
 			info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; menu.add_child(info)
 		_menu_button(menu,root.start_flow.text("settings"),Callable(root,"_open_settings_screen"),"TitleSettingsButton")
 		_menu_button(menu,root.start_flow.text("achievements"),Callable(AchievementService,"open_screen"),"TitleAchievementsButton")
@@ -82,7 +83,7 @@ func build_title() -> void:
 		language_button.tooltip_text = root.continuity.localized("언어 · 즉시 적용하고 저장합니다.", "Language · apply and save immediately.", "语言 · 立即应用并保存。")
 	Kit.apply_scale(menu, UISettings.text_scale, UISettings.is_touch_ui())
 	for child in menu.get_children():
-		if child is Button: child.add_theme_font_size_override("font_size",32)
+		if child is Button: child.add_theme_font_size_override("font_size",UISettings.scaled_font_size(32))
 
 	Kit.apply_scale(language_margin, UISettings.text_scale, UISettings.is_touch_ui())
 	for child in languages.get_children():

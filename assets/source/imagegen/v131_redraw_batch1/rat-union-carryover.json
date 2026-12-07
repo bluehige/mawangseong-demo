@@ -1,0 +1,365 @@
+{
+  "status": "partial; no complete direction",
+  "local_source_directory": "assets/source/imagegen/v131_redraw_batch1/rat_union",
+  "images_not_staged": [
+    "assets/source/imagegen/v131_redraw_batch1/rat_union/bible-original.png",
+    "assets/source/imagegen/v131_redraw_batch1/rat_union/NE/attack/attempt1.png",
+    "assets/source/imagegen/v131_redraw_batch1/rat_union/NE/attack/attempt2.png",
+    "assets/source/imagegen/v131_redraw_batch1/rat_union/NE/attack/attempt3.png",
+    "assets/source/imagegen/v131_redraw_batch1/rat_union/NE/attack/attempt4.png",
+    "assets/source/imagegen/v131_redraw_batch1/rat_union/NE/death/attempt1.png",
+    "assets/source/imagegen/v131_redraw_batch1/rat_union/NE/hit/attempt1.png",
+    "assets/source/imagegen/v131_redraw_batch1/rat_union/NE/idle/attempt1.png",
+    "assets/source/imagegen/v131_redraw_batch1/rat_union/NE/move/attempt1.png",
+    "assets/source/imagegen/v131_redraw_batch1/rat_union/NE/move/attempt2.png",
+    "assets/source/imagegen/v131_redraw_batch1/rat_union/NE/skill/attempt1.png",
+    "assets/source/imagegen/v131_redraw_batch1/rat_union/SE/attack/attempt1.png",
+    "assets/source/imagegen/v131_redraw_batch1/rat_union/SE/attack/attempt2.png",
+    "assets/source/imagegen/v131_redraw_batch1/rat_union/SE/attack/attempt3.png",
+    "assets/source/imagegen/v131_redraw_batch1/rat_union/SE/attack/attempt4.png",
+    "assets/source/imagegen/v131_redraw_batch1/rat_union/SE/death/attempt1.png",
+    "assets/source/imagegen/v131_redraw_batch1/rat_union/SE/hit/attempt1.png",
+    "assets/source/imagegen/v131_redraw_batch1/rat_union/SE/idle/attempt1.png",
+    "assets/source/imagegen/v131_redraw_batch1/rat_union/SE/move/attempt1.png",
+    "assets/source/imagegen/v131_redraw_batch1/rat_union/SE/move/attempt2.png",
+    "assets/source/imagegen/v131_redraw_batch1/rat_union/SE/move/attempt3.png",
+    "assets/source/imagegen/v131_redraw_batch1/rat_union/SE/skill/attempt1.png"
+  ],
+  "generation_calls": [
+    {
+      "species": "rat_union",
+      "phase": "bible",
+      "dir": "SE",
+      "slot": "idle",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/rat_union/bible-original.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-7e875165-82b6-497a-93ed-cc78ec108c3c.png"
+    },
+    {
+      "species": "rat_union",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "idle",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/rat_union/SE/idle/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-58ddf6b4-e1e0-4799-9227-37655d6a619b.png"
+    },
+    {
+      "species": "rat_union",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "move",
+      "attempt": 1,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "geometry/noise frame 4",
+        "geometry/noise frame 5",
+        "height spread 4.61%, must be <= 4%; palette distance 41.00 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/rat_union/SE/move/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-fe6299aa-b059-4e7b-969d-2d45f8741f77.png"
+    },
+    {
+      "species": "rat_union",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "move",
+      "attempt": 2,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "geometry/noise frame 4",
+        "geometry/noise frame 5",
+        "height spread 5.26%, must be <= 4%; palette distance 40.39 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/rat_union/SE/move/attempt2.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-d95bb8ae-4aa4-4781-a34a-f4d898481729.png"
+    },
+    {
+      "species": "rat_union",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "move",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/rat_union/SE/move/attempt3.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-bd35a126-01ee-411e-8775-ced99abdb0b7.png"
+    },
+    {
+      "species": "rat_union",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "attack",
+      "attempt": 1,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "geometry/noise frame 4",
+        "geometry/noise frame 5",
+        "height spread 26.32%, must be <= 12%; palette distance 40.49 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/rat_union/SE/attack/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-e68aef91-a8f4-49ba-a218-a16d24024a2c.png"
+    },
+    {
+      "species": "rat_union",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "attack",
+      "attempt": 2,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "geometry/noise frame 4",
+        "geometry/noise frame 5",
+        "height spread 20.00%, must be <= 12%; palette distance 40.75 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/rat_union/SE/attack/attempt2.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-c7233c46-43a6-4097-bc16-9641f1269d42.png"
+    },
+    {
+      "species": "rat_union",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "attack",
+      "attempt": 3,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "geometry/noise frame 4",
+        "geometry/noise frame 5",
+        "height spread 28.95%, must be <= 12%; palette distance 41.55 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/rat_union/SE/attack/attempt3.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-69ca7d20-fe82-465a-b01f-209efc287663.png"
+    },
+    {
+      "species": "rat_union",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "attack",
+      "attempt": 4,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "geometry/noise frame 4",
+        "geometry/noise frame 5",
+        "height spread 23.84%, must be <= 12%; palette distance 40.32 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/rat_union/SE/attack/attempt4.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-95414e1f-dbb0-4655-bceb-e2b2ee8567da.png"
+    },
+    {
+      "species": "rat_union",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "skill",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/rat_union/SE/skill/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-7d097343-c18f-45e0-9b3a-584a1df8db3e.png"
+    },
+    {
+      "species": "rat_union",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "hit",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/rat_union/SE/hit/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-37a23432-25c5-46a6-a3a9-670b9c61b9f8.png"
+    },
+    {
+      "species": "rat_union",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "death",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/rat_union/SE/death/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-61f974f5-f020-4160-9309-49c5553a9d00.png"
+    },
+    {
+      "species": "rat_union",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "idle",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/rat_union/NE/idle/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-fce8cf68-f391-40e7-8b2b-c7df779d15d8.png"
+    },
+    {
+      "species": "rat_union",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "move",
+      "attempt": 1,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "geometry/noise frame 4",
+        "geometry/noise frame 5",
+        "height spread 7.24%, must be <= 4%; palette distance 39.97 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/rat_union/NE/move/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-a4d31f8c-81d4-425a-bf2b-02d57c39b317.png"
+    },
+    {
+      "species": "rat_union",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "move",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/rat_union/NE/move/attempt2.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-d39818bf-9295-4829-bf7e-50a1fc123daf.png"
+    },
+    {
+      "species": "rat_union",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "attack",
+      "attempt": 1,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "geometry/noise frame 4",
+        "geometry/noise frame 5",
+        "height spread 12.58%, must be <= 12%; palette distance 38.31 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/rat_union/NE/attack/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-58332215-d728-49c1-b7b1-c9aff4695f9c.png"
+    },
+    {
+      "species": "rat_union",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "attack",
+      "attempt": 2,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "geometry/noise frame 4",
+        "geometry/noise frame 5",
+        "height spread 16.45%, must be <= 12%; palette distance 38.26 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/rat_union/NE/attack/attempt2.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-8708fb9a-55e1-4956-a7e3-3e27851993aa.png"
+    },
+    {
+      "species": "rat_union",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "attack",
+      "attempt": 3,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "geometry/noise frame 4",
+        "geometry/noise frame 5",
+        "height spread 15.89%, must be <= 12%; palette distance 39.17 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/rat_union/NE/attack/attempt3.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-3da01a6e-a20f-43e8-823e-0474d39ae3cd.png"
+    },
+    {
+      "species": "rat_union",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "attack",
+      "attempt": 4,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "geometry/noise frame 4",
+        "geometry/noise frame 5",
+        "height spread 19.87%, must be <= 12%; palette distance 37.47 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/rat_union/NE/attack/attempt4.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-1e4799e6-96bb-4eda-8e70-b23b7e0de614.png"
+    },
+    {
+      "species": "rat_union",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "skill",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/rat_union/NE/skill/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-b37d5794-f941-4f88-b7c8-7a9b2a025cef.png"
+    },
+    {
+      "species": "rat_union",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "hit",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/rat_union/NE/hit/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-cdad3589-e56d-414f-9da3-3bdba8cfe3ba.png"
+    },
+    {
+      "species": "rat_union",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "death",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/rat_union/NE/death/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-73a11a5b-4e0b-4196-b5d5-4956e87a8dee.png"
+    }
+  ],
+  "missing": [
+    "SE/attack",
+    "NE/attack"
+  ],
+  "reason": "No valid related runtime candidate exists; no false SOURCE runtime mapping. Preserve local images for next batch."
+}

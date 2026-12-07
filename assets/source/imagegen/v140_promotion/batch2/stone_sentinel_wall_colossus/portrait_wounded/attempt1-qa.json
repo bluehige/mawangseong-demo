@@ -1,0 +1,27 @@
+{
+  "asset": "stone_sentinel_wall_colossus",
+  "kind": "portrait_wounded",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/portrait_wounded/attempt1.png",
+  "sha256": "70376c9e1f7fed67f2e36e2485486399839b7d0347655b63de506d7240a9cbd1",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-41eff545-c9d7-464e-9c44-57b05646dc57.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    1254,
+    1254
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.295445642524464,
+  "native_alpha": true,
+  "failures": [],
+  "assembled": "assets/source/imagegen/v140_promotion/batch2/stone_sentinel_wall_colossus/assembled/portrait_wounded-attempt1.png",
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 25471,
+    "after_resize": 2327
+  },
+  "pass_all": true
+}

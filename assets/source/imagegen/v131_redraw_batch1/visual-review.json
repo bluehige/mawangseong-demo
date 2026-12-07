@@ -1,0 +1,22 @@
+{
+  "review_type": "offline contact sheets; no Godot or live runtime review",
+  "direct_views": 15,
+  "maximum_allowed_views": 15,
+  "initial_limit_exception": "Initial gutter-guide.png was accidentally viewed at 1536x512. The other fourteen views were previews at or below 960px.",
+  "viewed": [
+    "originals-review.png", "approved-style-reference.png", "gutter-guide.png",
+    "bibles-review.png", "bible-qa-1.png", "bible-qa-2.png", "bible-qa-3.png",
+    "animation-qa-1.png", "animation-qa-2.png", "animation-qa-3.png", "animation-qa-4.png",
+    "animation-qa-5.png", "animation-qa-6.png", "animation-qa-7.png", "shadow-idle-final-review.png"
+  ],
+  "findings": [
+    "Original appearance, major equipment, species and palette families retained across all 21 identity bibles; same painterly chunky chibi style reference as pilot.",
+    "SE front and NE rear views remain distinct in the reviewed pairs; exact in-game flip and world-direction behavior is deferred to 0147d.",
+    "rat_union retains the three-rat group and cheese placard, moon_tracker retains bow/quiver, stone_sentinel retains two horns and folded wings.",
+    "Rejected under_bed_shadow SE idle attempt3 because frame3 turns to a rear view. Attempt4 passed numerical QA and final direct review: four consistent front openings with purple eyes.",
+    "Missing rows are visible review blanks, not runtime replacements. No missing frames are synthesized or repeated to make a passing sheet."
+  ],
+  "remaining_numerical_rows": ["mimic_porter/SE/idle", "rat_union/SE/attack", "rat_union/NE/attack", "slime/SE/idle"],
+  "user_approval_of_new_bibles": "not claimed; batch instruction used for continuous production, final review remains pending",
+  "review_limitations": "Contact-sheet review does not establish live playback timing, world-facing flip, perceived screen size or final user taste approval."
+}

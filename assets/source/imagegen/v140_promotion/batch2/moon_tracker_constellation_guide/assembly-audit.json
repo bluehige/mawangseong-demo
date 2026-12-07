@@ -1,0 +1,886 @@
+{
+  "selected_rows": [
+    {
+      "direction": "SE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/SE/idle/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            88,
+            179,
+            435,
+            555
+          ],
+          "scale": 0.5400593471810089,
+          "destination": [
+            34,
+            30
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            625,
+            179,
+            975,
+            555
+          ],
+          "scale": 0.5400593471810089,
+          "destination": [
+            33,
+            30
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1174,
+            179,
+            1521,
+            555
+          ],
+          "scale": 0.5400593471810089,
+          "destination": [
+            34,
+            30
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1716,
+            179,
+            2066,
+            554
+          ],
+          "scale": 0.5400593471810089,
+          "destination": [
+            33,
+            30
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/SE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            39,
+            213,
+            294,
+            499
+          ],
+          "scale": 0.6431095406360424,
+          "destination": [
+            46,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            403,
+            212,
+            655,
+            500
+          ],
+          "scale": 0.6431095406360424,
+          "destination": [
+            47,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            767,
+            213,
+            1019,
+            499
+          ],
+          "scale": 0.6431095406360424,
+          "destination": [
+            47,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1131,
+            213,
+            1381,
+            500
+          ],
+          "scale": 0.6431095406360424,
+          "destination": [
+            47,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1490,
+            213,
+            1741,
+            499
+          ],
+          "scale": 0.6431095406360424,
+          "destination": [
+            47,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1851,
+            213,
+            2105,
+            499
+          ],
+          "scale": 0.6431095406360424,
+          "destination": [
+            46,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/SE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            99,
+            266,
+            301,
+            501
+          ],
+          "scale": 0.8878048780487805,
+          "destination": [
+            38,
+            24
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            447,
+            265,
+            664,
+            500
+          ],
+          "scale": 0.8878048780487805,
+          "destination": [
+            31,
+            24
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            792,
+            270,
+            1011,
+            503
+          ],
+          "scale": 0.8878048780487805,
+          "destination": [
+            31,
+            26
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1144,
+            270,
+            1361,
+            500
+          ],
+          "scale": 0.8878048780487805,
+          "destination": [
+            31,
+            29
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1505,
+            267,
+            1703,
+            500
+          ],
+          "scale": 0.8878048780487805,
+          "destination": [
+            40,
+            26
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1866,
+            265,
+            2063,
+            501
+          ],
+          "scale": 0.8878048780487805,
+          "destination": [
+            40,
+            23
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/SE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            27,
+            214,
+            330,
+            547
+          ],
+          "scale": 0.5432835820895522,
+          "destination": [
+            45,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            389,
+            213,
+            690,
+            547
+          ],
+          "scale": 0.5432835820895522,
+          "destination": [
+            46,
+            52
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            751,
+            203,
+            1058,
+            548
+          ],
+          "scale": 0.5432835820895522,
+          "destination": [
+            44,
+            46
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1113,
+            203,
+            1430,
+            547
+          ],
+          "scale": 0.5432835820895522,
+          "destination": [
+            42,
+            46
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1474,
+            210,
+            1778,
+            548
+          ],
+          "scale": 0.5432835820895522,
+          "destination": [
+            45,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1837,
+            214,
+            2138,
+            547
+          ],
+          "scale": 0.5432835820895522,
+          "destination": [
+            46,
+            52
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/SE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            327,
+            180,
+            714,
+            591
+          ],
+          "scale": 0.5083798882681564,
+          "destination": [
+            29,
+            24
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1387,
+            238,
+            1788,
+            591
+          ],
+          "scale": 0.5083798882681564,
+          "destination": [
+            26,
+            54
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/SE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            101,
+            179,
+            430,
+            545
+          ],
+          "scale": 0.5852090032154341,
+          "destination": [
+            31,
+            19
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            621,
+            204,
+            972,
+            544
+          ],
+          "scale": 0.5852090032154341,
+          "destination": [
+            25,
+            34
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1164,
+            227,
+            1522,
+            544
+          ],
+          "scale": 0.5852090032154341,
+          "destination": [
+            23,
+            47
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1686,
+            276,
+            2061,
+            545
+          ],
+          "scale": 0.5852090032154341,
+          "destination": [
+            18,
+            76
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/NE/idle/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            128,
+            189,
+            448,
+            537
+          ],
+          "scale": 0.5384615384615384,
+          "destination": [
+            42,
+            46
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            672,
+            189,
+            990,
+            536
+          ],
+          "scale": 0.5384615384615384,
+          "destination": [
+            42,
+            45
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1215,
+            190,
+            1535,
+            536
+          ],
+          "scale": 0.5384615384615384,
+          "destination": [
+            42,
+            46
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1757,
+            190,
+            2078,
+            536
+          ],
+          "scale": 0.5384615384615384,
+          "destination": [
+            41,
+            46
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/NE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            80,
+            199,
+            345,
+            504
+          ],
+          "scale": 0.621160409556314,
+          "destination": [
+            45,
+            44
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            435,
+            202,
+            691,
+            503
+          ],
+          "scale": 0.621160409556314,
+          "destination": [
+            48,
+            46
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            785,
+            205,
+            1041,
+            504
+          ],
+          "scale": 0.621160409556314,
+          "destination": [
+            48,
+            47
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1136,
+            199,
+            1397,
+            504
+          ],
+          "scale": 0.621160409556314,
+          "destination": [
+            47,
+            45
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1498,
+            201,
+            1750,
+            504
+          ],
+          "scale": 0.621160409556314,
+          "destination": [
+            49,
+            46
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1859,
+            200,
+            2121,
+            504
+          ],
+          "scale": 0.621160409556314,
+          "destination": [
+            46,
+            45
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/NE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            84,
+            218,
+            322,
+            483
+          ],
+          "scale": 0.8053097345132744,
+          "destination": [
+            32,
+            19
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            437,
+            216,
+            678,
+            483
+          ],
+          "scale": 0.8053097345132744,
+          "destination": [
+            31,
+            17
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            775,
+            217,
+            1046,
+            483
+          ],
+          "scale": 0.8053097345132744,
+          "destination": [
+            19,
+            19
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1141,
+            216,
+            1395,
+            484
+          ],
+          "scale": 0.8053097345132744,
+          "destination": [
+            25,
+            17
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1494,
+            217,
+            1746,
+            483
+          ],
+          "scale": 0.8053097345132744,
+          "destination": [
+            26,
+            19
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1850,
+            217,
+            2087,
+            483
+          ],
+          "scale": 0.8053097345132744,
+          "destination": [
+            32,
+            18
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/NE/skill/attempt3.png",
+      "attempt": 3,
+      "transforms": [
+        {
+          "source_bbox": [
+            83,
+            204,
+            344,
+            506
+          ],
+          "scale": 0.610738255033557,
+          "destination": [
+            48,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            435,
+            205,
+            694,
+            506
+          ],
+          "scale": 0.610738255033557,
+          "destination": [
+            49,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            788,
+            187,
+            1058,
+            506
+          ],
+          "scale": 0.610738255033557,
+          "destination": [
+            45,
+            38
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1137,
+            185,
+            1412,
+            508
+          ],
+          "scale": 0.610738255033557,
+          "destination": [
+            44,
+            37
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1493,
+            205,
+            1751,
+            506
+          ],
+          "scale": 0.610738255033557,
+          "destination": [
+            49,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1846,
+            206,
+            2105,
+            508
+          ],
+          "scale": 0.610738255033557,
+          "destination": [
+            49,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/NE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            423,
+            179,
+            746,
+            533
+          ],
+          "scale": 0.527536231884058,
+          "destination": [
+            43,
+            45
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1444,
+            191,
+            1772,
+            533
+          ],
+          "scale": 0.527536231884058,
+          "destination": [
+            41,
+            53
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch2/moon_tracker_constellation_guide/NE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            147,
+            200,
+            442,
+            534
+          ],
+          "scale": 0.65,
+          "destination": [
+            32,
+            16
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            669,
+            221,
+            971,
+            532
+          ],
+          "scale": 0.65,
+          "destination": [
+            30,
+            31
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1191,
+            250,
+            1503,
+            532
+          ],
+          "scale": 0.65,
+          "destination": [
+            26,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1699,
+            284,
+            2048,
+            534
+          ],
+          "scale": 0.65,
+          "destination": [
+            14,
+            71
+          ],
+          "body_foot232": true
+        }
+      ]
+    }
+  ],
+  "simplifications": "one star crown,one broad constellation cloak,one star lantern staff,3 close star spirits,one simple robe",
+  "algorithm": "0183d whole-island-owner-v2; bay-group seeds for party/vehicle, same thresholds and common-row scale"
+}

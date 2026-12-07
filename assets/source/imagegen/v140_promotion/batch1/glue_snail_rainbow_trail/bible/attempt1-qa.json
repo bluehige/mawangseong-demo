@@ -1,0 +1,21 @@
+{
+  "asset": "glue_snail_rainbow_trail",
+  "kind": "bible",
+  "direction": "SE",
+  "slot": "idle",
+  "attempt": 1,
+  "source": "assets/source/imagegen/v140_promotion/batch1/glue_snail_rainbow_trail/bible/attempt1.png",
+  "sha256": "1eec93a48836e8d097bda1fdc8bfadab74aeb5e33fa4f21c95d4cd2744a751b4",
+  "generated_path": "C:\\Users\\blueh\\.codex\\generated_images\\01a1c55a-ef97-7fd2-9cb8-a46ac12b254a\\exec-5e27c03a-a2fb-4db8-8c36-fc9155c1ff07.png",
+  "generated_date": "2026-11-11",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.4099068506252353,
+  "native_alpha": true,
+  "failures": [],
+  "pass_all": true
+}

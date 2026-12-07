@@ -1,0 +1,497 @@
+{
+  "species_count": 54,
+  "pilot_species_excluded": [
+    "bridge_troll",
+    "goblin",
+    "imp"
+  ],
+  "runtime_connection": false,
+  "profiles": {
+    "armored_beetle": {
+      "batch": "batch1",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch1/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch1/armored_beetle_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch1/armored_beetle_sheet_ne.png"
+      }
+    },
+    "bat_courier": {
+      "batch": "batch1",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch1/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch1/bat_courier_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch1/bat_courier_sheet_ne.png"
+      }
+    },
+    "candle_wisp": {
+      "batch": "batch1",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch1/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch1/candle_wisp_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch1/candle_wisp_sheet_ne.png"
+      }
+    },
+    "crumpled_map": {
+      "batch": "batch1",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch1/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch1/crumpled_map_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch1/crumpled_map_sheet_ne.png"
+      }
+    },
+    "curse_doll": {
+      "batch": "batch1",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch1/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch1/curse_doll_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch1/curse_doll_sheet_ne.png"
+      }
+    },
+    "ghost_housemaid": {
+      "batch": "batch1",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch1/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch1/ghost_housemaid_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch1/ghost_housemaid_sheet_ne.png"
+      }
+    },
+    "glue_snail": {
+      "batch": "batch1",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch1/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch1/glue_snail_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch1/glue_snail_sheet_ne.png"
+      }
+    },
+    "graveyard_hound": {
+      "batch": "batch1",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch1/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch1/graveyard_hound_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch1/graveyard_hound_sheet_ne.png"
+      }
+    },
+    "hollow_armor": {
+      "batch": "batch1",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch1/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch1/hollow_armor_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch1/hollow_armor_sheet_ne.png"
+      }
+    },
+    "kobold_scout": {
+      "batch": "batch1",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch1/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch1/kobold_scout_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch1/kobold_scout_sheet_ne.png"
+      }
+    },
+    "mole_digger": {
+      "batch": "batch1",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch1/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch1/mole_digger_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch1/mole_digger_sheet_ne.png"
+      }
+    },
+    "moon_tracker": {
+      "batch": "batch1",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch1/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch1/moon_tracker_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch1/moon_tracker_sheet_ne.png"
+      }
+    },
+    "river_frog": {
+      "batch": "batch1",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch1/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch1/river_frog_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch1/river_frog_sheet_ne.png"
+      }
+    },
+    "spider_tailor": {
+      "batch": "batch1",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch1/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch1/spider_tailor_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch1/spider_tailor_sheet_ne.png"
+      }
+    },
+    "spore_healer": {
+      "batch": "batch1",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch1/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch1/spore_healer_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch1/spore_healer_sheet_ne.png"
+      }
+    },
+    "stone_sentinel": {
+      "batch": "batch1",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch1/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch1/stone_sentinel_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch1/stone_sentinel_sheet_ne.png"
+      }
+    },
+    "under_bed_shadow": {
+      "batch": "batch1",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch1/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch1/under_bed_shadow_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch1/under_bed_shadow_sheet_ne.png"
+      }
+    },
+    "war_drummer": {
+      "batch": "batch1",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch1/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch1/war_drummer_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch1/war_drummer_sheet_ne.png"
+      }
+    },
+    "anti_magic_archer": {
+      "batch": "batch2",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch2/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch2/anti_magic_archer_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch2/anti_magic_archer_sheet_ne.png"
+      }
+    },
+    "bounty_tracker": {
+      "batch": "batch2",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch2/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch2/bounty_tracker_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch2/bounty_tracker_sheet_ne.png"
+      }
+    },
+    "bronze_automaton": {
+      "batch": "batch2",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch2/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch2/bronze_automaton_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch2/bronze_automaton_sheet_ne.png"
+      }
+    },
+    "choir_exorcist": {
+      "batch": "batch2",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch2/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch2/choir_exorcist_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch2/choir_exorcist_sheet_ne.png"
+      }
+    },
+    "coal_spark": {
+      "batch": "batch2",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch2/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch2/coal_spark_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch2/coal_spark_sheet_ne.png"
+      }
+    },
+    "combat_alchemist": {
+      "batch": "batch2",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch2/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch2/combat_alchemist_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch2/combat_alchemist_sheet_ne.png"
+      }
+    },
+    "dusk_courier": {
+      "batch": "batch2",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch2/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch2/dusk_courier_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch2/dusk_courier_sheet_ne.png"
+      }
+    },
+    "engineer": {
+      "batch": "batch2",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch2/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch2/engineer_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch2/engineer_sheet_ne.png"
+      }
+    },
+    "investigator": {
+      "batch": "batch2",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch2/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch2/investigator_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch2/investigator_sheet_ne.png"
+      }
+    },
+    "ledger_binder": {
+      "batch": "batch2",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch2/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch2/ledger_binder_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch2/ledger_binder_sheet_ne.png"
+      }
+    },
+    "monster_binder": {
+      "batch": "batch2",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch2/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch2/monster_binder_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch2/monster_binder_sheet_ne.png"
+      }
+    },
+    "reliquary_guard": {
+      "batch": "batch2",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch2/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch2/reliquary_guard_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch2/reliquary_guard_sheet_ne.png"
+      }
+    },
+    "root_tender": {
+      "batch": "batch2",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch2/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch2/root_tender_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch2/root_tender_sheet_ne.png"
+      }
+    },
+    "royal_field_medic": {
+      "batch": "batch2",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch2/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch2/royal_field_medic_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch2/royal_field_medic_sheet_ne.png"
+      }
+    },
+    "mimic_porter": {
+      "batch": "batch3",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch3/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch3/mimic_porter_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch3/mimic_porter_sheet_ne.png"
+      }
+    },
+    "rat_union": {
+      "batch": "batch3",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch3/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch3/rat_union_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch3/rat_union_sheet_ne.png"
+      }
+    },
+    "slime": {
+      "batch": "batch3",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch3/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch3/slime_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch3/slime_sheet_ne.png"
+      }
+    },
+    "explorer": {
+      "batch": "batch3",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch3/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch3/explorer_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch3/explorer_sheet_ne.png"
+      }
+    },
+    "royal_scout": {
+      "batch": "batch3",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch3/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch3/royal_scout_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch3/royal_scout_sheet_ne.png"
+      }
+    },
+    "seal_chainbearer": {
+      "batch": "batch3",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch3/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch3/seal_chainbearer_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch3/seal_chainbearer_sheet_ne.png"
+      }
+    },
+    "shadow_duelist": {
+      "batch": "batch3",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch3/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch3/shadow_duelist_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch3/shadow_duelist_sheet_ne.png"
+      }
+    },
+    "shieldbearer": {
+      "batch": "batch3",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch3/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch3/shieldbearer_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch3/shieldbearer_sheet_ne.png"
+      }
+    },
+    "spore_doll": {
+      "batch": "batch3",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch3/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch3/spore_doll_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch3/spore_doll_sheet_ne.png"
+      }
+    },
+    "supply_raider": {
+      "batch": "batch3",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch3/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch3/supply_raider_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch3/supply_raider_sheet_ne.png"
+      }
+    },
+    "thief": {
+      "batch": "batch3",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch3/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch3/thief_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch3/thief_sheet_ne.png"
+      }
+    },
+    "ward_breaker": {
+      "batch": "batch3",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch3/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch3/ward_breaker_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch3/ward_breaker_sheet_ne.png"
+      }
+    },
+    "guild_commissioner_roman": {
+      "batch": "batch3",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch3/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch3/guild_commissioner_roman_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch3/guild_commissioner_roman_sheet_ne.png"
+      }
+    },
+    "official_hero_leon": {
+      "batch": "batch3",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch3/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch3/official_hero_leon_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch3/official_hero_leon_sheet_ne.png"
+      }
+    },
+    "official_paladin_selen": {
+      "batch": "batch3",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch3/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch3/official_paladin_selen_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch3/official_paladin_selen_sheet_ne.png"
+      }
+    },
+    "rival_brassa_council_champion": {
+      "batch": "batch3",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch3/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch3/rival_brassa_council_champion_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch3/rival_brassa_council_champion_sheet_ne.png"
+      }
+    },
+    "rival_mirella_council_champion": {
+      "batch": "batch3",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch3/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch3/rival_mirella_council_champion_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch3/rival_mirella_council_champion_sheet_ne.png"
+      }
+    },
+    "rival_vesper_council_champion": {
+      "batch": "batch3",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch3/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch3/rival_vesper_council_champion_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch3/rival_vesper_council_champion_sheet_ne.png"
+      }
+    },
+    "roman": {
+      "batch": "batch3",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch3/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch3/roman_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch3/roman_sheet_ne.png"
+      }
+    },
+    "royal_strategist_evelyn": {
+      "batch": "batch3",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch3/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch3/royal_strategist_evelyn_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch3/royal_strategist_evelyn_sheet_ne.png"
+      }
+    },
+    "selen_trainee_paladin": {
+      "batch": "batch3",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch3/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch3/selen_trainee_paladin_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch3/selen_trainee_paladin_sheet_ne.png"
+      }
+    },
+    "trainee_hero": {
+      "batch": "batch3",
+      "profile_draft": "assets/source/imagegen/v131_redraw_batch3/profile-draft.json",
+      "enabled": false,
+      "sheets": {
+        "SE": "res://assets/sprites/v131_redraw_batch3/trainee_hero_sheet.png",
+        "NE": "res://assets/sprites/v131_redraw_batch3/trainee_hero_sheet_ne.png"
+      }
+    }
+  }
+}

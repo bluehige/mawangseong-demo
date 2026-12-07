@@ -1,0 +1,111 @@
+{
+  "source": "assets\\source\\imagegen\\v140_promotion\\bridge_troll_queue_plank\\SE\\hit\\attempt1.png",
+  "sha256": "22d5dba164ea0a44ef3b74da40ec75c03b8738de586f94123ba24e76d8ed24ef",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.7578968387208368,
+  "native_alpha": true,
+  "frames": [
+    {
+      "slot": "hit",
+      "frame": 0,
+      "cell": 0,
+      "height": 183,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 34.049373757240026,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 14.754098360655737,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "hit",
+      "frame": 1,
+      "cell": 1,
+      "height": 156,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 33.862989540281234,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 14.754098360655737,
+      "height_limit_percent": null,
+      "height_check": "N/A",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": false,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "source_sha256": "22d5dba164ea0a44ef3b74da40ec75c03b8738de586f94123ba24e76d8ed24ef",
+  "source_size": [
+    2172,
+    724
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 20866,
+    "after_resize": 1149
+  },
+  "component_gutters": [
+    473.0,
+    473.0
+  ],
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "source_solid_micro_islands": [
+    0,
+    2
+  ],
+  "transforms": [
+    {
+      "source_bbox": [
+        347,
+        106,
+        869,
+        646
+      ],
+      "destination": [
+        39,
+        48
+      ],
+      "scale": 0.34074074074074073,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        1339,
+        184,
+        1837,
+        644
+      ],
+      "destination": [
+        43,
+        75
+      ],
+      "scale": 0.34074074074074073,
+      "solid_foot": 232
+    }
+  ],
+  "palette_limit": 75,
+  "failures": [],
+  "pass_all": true,
+  "assembled": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/assembled/rows/SE/hit/attempt1.png"
+}

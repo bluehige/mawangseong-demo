@@ -1,0 +1,305 @@
+{
+  "targetSpecies": "slime",
+  "speciesIndex": 1,
+  "phase": "bible",
+  "directionIndex": 0,
+  "slotIndex": 0,
+  "attempt": 1,
+  "done": true,
+  "history": [
+    {
+      "species": "slime",
+      "phase": "bible",
+      "dir": "SE",
+      "slot": "idle",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/slime/bible-original.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-c15ed20e-baa6-4ae4-abd4-77549643ce2d.png"
+    },
+    {
+      "species": "slime",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "idle",
+      "attempt": 1,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "height spread 7.89%, must be <= 4%; palette distance 34.55 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/slime/SE/idle/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-67f1fe32-a2d8-4a25-8dad-703f25b80284.png"
+    },
+    {
+      "species": "slime",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "idle",
+      "attempt": 2,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "height spread 7.95%, must be <= 4%; palette distance 34.83 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/slime/SE/idle/attempt2.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-cf41c5ca-65e7-4043-ad81-f94927093b0b.png"
+    },
+    {
+      "species": "slime",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "idle",
+      "attempt": 3,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "height spread 10.27%, must be <= 4%; palette distance 34.86 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/slime/SE/idle/attempt3.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-a312fbd9-be16-4b7c-98e7-fe20ce2d3b6f.png"
+    },
+    {
+      "species": "slime",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "idle",
+      "attempt": 4,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "height spread 7.24%, must be <= 4%; palette distance 35.89 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/slime/SE/idle/attempt4.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-759af71e-7fd6-435c-be02-663bc6ac52bb.png"
+    },
+    {
+      "species": "slime",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "move",
+      "attempt": 1,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "geometry/noise frame 4",
+        "geometry/noise frame 5",
+        "height spread 11.41%, must be <= 4%; palette distance 34.18 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/slime/SE/move/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-66b10be8-41a9-4ea5-bf7a-8fbf852e31fb.png"
+    },
+    {
+      "species": "slime",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "move",
+      "attempt": 2,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/slime/SE/move/attempt2.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-81945a57-678d-42d1-ad7f-9ab3e321b464.png"
+    },
+    {
+      "species": "slime",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "attack",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/slime/SE/attack/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-8983765a-056d-44a7-9a55-529585452cc2.png"
+    },
+    {
+      "species": "slime",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "skill",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/slime/SE/skill/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-21f78af3-1f19-48ae-8150-4e52f2708a36.png"
+    },
+    {
+      "species": "slime",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "hit",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/slime/SE/hit/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-5cbc1443-407b-4852-bb4a-fc02d4585590.png"
+    },
+    {
+      "species": "slime",
+      "phase": "row",
+      "dir": "SE",
+      "slot": "death",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/slime/SE/death/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-b03bd4d5-9f81-42e8-b9d8-f61fd419d933.png"
+    },
+    {
+      "species": "slime",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "idle",
+      "attempt": 1,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "height spread 13.82%, must be <= 4%; palette distance 32.42 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/slime/NE/idle/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-bc94b225-002d-42b6-965d-0c01a361e87c.png"
+    },
+    {
+      "species": "slime",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "idle",
+      "attempt": 2,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "height spread 6.62%, must be <= 4%; palette distance 34.22 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/slime/NE/idle/attempt2.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-8e4385a4-b4a1-46b2-84de-0048eac06d4f.png"
+    },
+    {
+      "species": "slime",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "idle",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/slime/NE/idle/attempt3.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-15205d06-70bf-4af8-9df3-24b31169fdc1.png"
+    },
+    {
+      "species": "slime",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "move",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/slime/NE/move/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-305dc6eb-89f9-4270-8055-6993141db454.png"
+    },
+    {
+      "species": "slime",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "attack",
+      "attempt": 1,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "geometry/noise frame 4",
+        "geometry/noise frame 5",
+        "height spread 13.53%, must be <= 12%; palette distance 35.31 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/slime/NE/attack/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-0594e880-abb3-49ae-9e35-dd04176ce234.png"
+    },
+    {
+      "species": "slime",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "attack",
+      "attempt": 2,
+      "passed": false,
+      "failures": [
+        "geometry/noise frame 0",
+        "geometry/noise frame 1",
+        "geometry/noise frame 2",
+        "geometry/noise frame 3",
+        "geometry/noise frame 4",
+        "geometry/noise frame 5",
+        "height spread 13.67%, must be <= 12%; palette distance 33.60 must be <=75"
+      ],
+      "path": "assets/source/imagegen/v131_redraw_batch1/slime/NE/attack/attempt2.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-5579276b-55d8-4eb8-9875-5799c18965d2.png"
+    },
+    {
+      "species": "slime",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "attack",
+      "attempt": 3,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/slime/NE/attack/attempt3.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-51774d85-98f6-4b46-96d3-4c3e0aef904d.png"
+    },
+    {
+      "species": "slime",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "skill",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/slime/NE/skill/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-59d021bc-3ce4-4b50-9339-2903f25c549c.png"
+    },
+    {
+      "species": "slime",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "hit",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/slime/NE/hit/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-6f944f3c-bdca-44c8-a0ba-c4b10c74f7a1.png"
+    },
+    {
+      "species": "slime",
+      "phase": "row",
+      "dir": "NE",
+      "slot": "death",
+      "attempt": 1,
+      "passed": true,
+      "failures": [],
+      "path": "assets/source/imagegen/v131_redraw_batch1/slime/NE/death/attempt1.png",
+      "generatedPath": "C:\\Users\\blueh\\.codex\\generated_images\\01a15979-d651-73b2-bc3f-820d0ce8c621\\exec-f52c5d7a-c513-4413-894f-d061aeb1b762.png"
+    }
+  ],
+  "calls": 21,
+  "idleAttempt": {},
+  "lastFailure": ""
+}

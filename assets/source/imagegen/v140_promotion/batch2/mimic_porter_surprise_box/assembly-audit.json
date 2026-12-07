@@ -1,0 +1,886 @@
+{
+  "selected_rows": [
+    {
+      "direction": "SE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/SE/idle/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            119,
+            225,
+            467,
+            590
+          ],
+          "scale": 0.4932249322493225,
+          "destination": [
+            42,
+            53
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            664,
+            219,
+            1013,
+            590
+          ],
+          "scale": 0.4932249322493225,
+          "destination": [
+            42,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1205,
+            225,
+            1552,
+            590
+          ],
+          "scale": 0.4932249322493225,
+          "destination": [
+            42,
+            53
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1750,
+            228,
+            2095,
+            589
+          ],
+          "scale": 0.4932249322493225,
+          "destination": [
+            43,
+            54
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/SE/move/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            69,
+            252,
+            338,
+            528
+          ],
+          "scale": 0.6594202898550725,
+          "destination": [
+            39,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            425,
+            250,
+            693,
+            527
+          ],
+          "scale": 0.6594202898550725,
+          "destination": [
+            39,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            785,
+            254,
+            1047,
+            527
+          ],
+          "scale": 0.6594202898550725,
+          "destination": [
+            41,
+            53
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1136,
+            250,
+            1402,
+            527
+          ],
+          "scale": 0.6594202898550725,
+          "destination": [
+            40,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1496,
+            251,
+            1762,
+            527
+          ],
+          "scale": 0.6594202898550725,
+          "destination": [
+            40,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1852,
+            249,
+            2120,
+            526
+          ],
+          "scale": 0.6594202898550725,
+          "destination": [
+            39,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/SE/attack/attempt3.png",
+      "attempt": 3,
+      "transforms": [
+        {
+          "source_bbox": [
+            101,
+            273,
+            333,
+            517
+          ],
+          "scale": 0.7489711934156379,
+          "destination": [
+            41,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            456,
+            271,
+            692,
+            517
+          ],
+          "scale": 0.7489711934156379,
+          "destination": [
+            39,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            804,
+            288,
+            1042,
+            517
+          ],
+          "scale": 0.7489711934156379,
+          "destination": [
+            39,
+            61
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1150,
+            272,
+            1386,
+            517
+          ],
+          "scale": 0.7489711934156379,
+          "destination": [
+            39,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1505,
+            271,
+            1738,
+            517
+          ],
+          "scale": 0.7489711934156379,
+          "destination": [
+            40,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1862,
+            273,
+            2093,
+            517
+          ],
+          "scale": 0.7489711934156379,
+          "destination": [
+            41,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/SE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            76,
+            257,
+            362,
+            558
+          ],
+          "scale": 0.6066666666666667,
+          "destination": [
+            41,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            429,
+            257,
+            718,
+            558
+          ],
+          "scale": 0.6066666666666667,
+          "destination": [
+            40,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            781,
+            254,
+            1073,
+            558
+          ],
+          "scale": 0.6066666666666667,
+          "destination": [
+            39,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1131,
+            253,
+            1422,
+            558
+          ],
+          "scale": 0.6066666666666667,
+          "destination": [
+            39,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1483,
+            256,
+            1774,
+            558
+          ],
+          "scale": 0.6066666666666667,
+          "destination": [
+            39,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1837,
+            257,
+            2123,
+            558
+          ],
+          "scale": 0.6066666666666667,
+          "destination": [
+            41,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/SE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            389,
+            247,
+            740,
+            612
+          ],
+          "scale": 0.5,
+          "destination": [
+            40,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1397,
+            272,
+            1775,
+            612
+          ],
+          "scale": 0.5,
+          "destination": [
+            33,
+            63
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "SE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/SE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            131,
+            260,
+            451,
+            577
+          ],
+          "scale": 0.5777777777777777,
+          "destination": [
+            35,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            650,
+            262,
+            993,
+            575
+          ],
+          "scale": 0.5777777777777777,
+          "destination": [
+            29,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1171,
+            300,
+            1543,
+            577
+          ],
+          "scale": 0.5777777777777777,
+          "destination": [
+            20,
+            73
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1698,
+            327,
+            2063,
+            576
+          ],
+          "scale": 0.5777777777777777,
+          "destination": [
+            22,
+            89
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "idle",
+      "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/NE/idle/attempt2.png",
+      "attempt": 2,
+      "transforms": [
+        {
+          "source_bbox": [
+            129,
+            240,
+            403,
+            535
+          ],
+          "scale": 0.6190476190476191,
+          "destination": [
+            43,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            672,
+            239,
+            953,
+            535
+          ],
+          "scale": 0.6190476190476191,
+          "destination": [
+            41,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1214,
+            240,
+            1492,
+            535
+          ],
+          "scale": 0.6190476190476191,
+          "destination": [
+            42,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1757,
+            240,
+            2037,
+            535
+          ],
+          "scale": 0.6190476190476191,
+          "destination": [
+            41,
+            49
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "move",
+      "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/NE/move/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            72,
+            253,
+            333,
+            532
+          ],
+          "scale": 0.65,
+          "destination": [
+            43,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            421,
+            252,
+            682,
+            532
+          ],
+          "scale": 0.65,
+          "destination": [
+            43,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            768,
+            252,
+            1031,
+            532
+          ],
+          "scale": 0.65,
+          "destination": [
+            42,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1116,
+            251,
+            1376,
+            530
+          ],
+          "scale": 0.65,
+          "destination": [
+            43,
+            51
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1467,
+            250,
+            1727,
+            532
+          ],
+          "scale": 0.65,
+          "destination": [
+            43,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1815,
+            251,
+            2077,
+            530
+          ],
+          "scale": 0.65,
+          "destination": [
+            43,
+            52
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "attack",
+      "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/NE/attack/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            130,
+            251,
+            359,
+            495
+          ],
+          "scale": 0.7520661157024794,
+          "destination": [
+            42,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            474,
+            258,
+            700,
+            495
+          ],
+          "scale": 0.7520661157024794,
+          "destination": [
+            43,
+            55
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            806,
+            272,
+            1032,
+            494
+          ],
+          "scale": 0.7520661157024794,
+          "destination": [
+            43,
+            65
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1132,
+            260,
+            1362,
+            495
+          ],
+          "scale": 0.7520661157024794,
+          "destination": [
+            41,
+            56
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1468,
+            252,
+            1698,
+            495
+          ],
+          "scale": 0.7520661157024794,
+          "destination": [
+            41,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1809,
+            252,
+            2037,
+            495
+          ],
+          "scale": 0.7520661157024794,
+          "destination": [
+            42,
+            50
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "skill",
+      "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/NE/skill/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            115,
+            254,
+            354,
+            513
+          ],
+          "scale": 0.7054263565891473,
+          "destination": [
+            43,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            457,
+            253,
+            695,
+            513
+          ],
+          "scale": 0.7054263565891473,
+          "destination": [
+            44,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            792,
+            251,
+            1033,
+            513
+          ],
+          "scale": 0.7054263565891473,
+          "destination": [
+            43,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1131,
+            251,
+            1373,
+            513
+          ],
+          "scale": 0.7054263565891473,
+          "destination": [
+            42,
+            48
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1474,
+            253,
+            1712,
+            513
+          ],
+          "scale": 0.7054263565891473,
+          "destination": [
+            44,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1813,
+            251,
+            2052,
+            514
+          ],
+          "scale": 0.7054263565891473,
+          "destination": [
+            43,
+            47
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "hit",
+      "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/NE/hit/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            458,
+            274,
+            741,
+            565
+          ],
+          "scale": 0.629757785467128,
+          "destination": [
+            39,
+            50
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1430,
+            289,
+            1722,
+            566
+          ],
+          "scale": 0.629757785467128,
+          "destination": [
+            36,
+            59
+          ],
+          "body_foot232": true
+        }
+      ]
+    },
+    {
+      "direction": "NE",
+      "slot": "death",
+      "source": "assets/source/imagegen/v140_promotion/batch2/mimic_porter_surprise_box/NE/death/attempt1.png",
+      "attempt": 1,
+      "transforms": [
+        {
+          "source_bbox": [
+            126,
+            242,
+            403,
+            530
+          ],
+          "scale": 0.6341463414634146,
+          "destination": [
+            40,
+            49
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            670,
+            270,
+            948,
+            530
+          ],
+          "scale": 0.6341463414634146,
+          "destination": [
+            40,
+            67
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1204,
+            296,
+            1499,
+            530
+          ],
+          "scale": 0.6341463414634146,
+          "destination": [
+            34,
+            84
+          ],
+          "body_foot232": true
+        },
+        {
+          "source_bbox": [
+            1721,
+            336,
+            2028,
+            530
+          ],
+          "scale": 0.6341463414634146,
+          "destination": [
+            30,
+            110
+          ],
+          "body_foot232": true
+        }
+      ]
+    }
+  ],
+  "simplifications": "one star-shaped lid,one thick spring neck,one huge ribbon,one large star wand,2 curved feet,2 close confetti stars",
+  "algorithm": "0183d whole-island-owner-v2; bay-group seeds for party/vehicle, same thresholds and common-row scale"
+}

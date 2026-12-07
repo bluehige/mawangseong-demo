@@ -4,6 +4,7 @@ const FOLDER := "res://data/v130r/story/"
 const TextLayout = preload("res://scripts/ui/DialogueLayout.gd")
 var documents: Dictionary = {}
 var translations: Dictionary = {}
+var _localized_index: Dictionary = {}
 var bark_clock := 0.0
 var bark_last: Dictionary = {}
 var bark_queue: Array = []
@@ -30,12 +31,16 @@ func entries(scene: Dictionary, block: Dictionary = {}) -> Array:
 	return result
 
 func localized_entry(id: String) -> Dictionary:
-	for kind in documents:
-		for scene in scenes(kind):
-			for block in scene.get("segments",[scene]):
-				for line in entries(scene,block):
-					if line.id==id: return line
-	return {}
+	var locale: String = "zh_cn" if LanguageSettings.locale == "zh_CN" else LanguageSettings.locale
+	if not _localized_index.has(locale):
+		var index: Dictionary = {}
+		for kind in documents:
+			for scene in scenes(kind):
+				for block in scene.get("segments",[scene]):
+					for line in entries(scene,block):
+						index[str(line.id)] = line
+		_localized_index[locale] = index
+	return _localized_index[locale].get(id,{})
 
 func restore_pending(game: Node) -> void:
 	var ids: Array = []
@@ -101,6 +106,7 @@ func management(game: Node) -> bool:
 		var result: Dictionary = game.DuoLinkServiceScript.complete_memory_event(game.update3_profile,event,DataRegistry.update3_duo_links)
 		if result.get("ok",false):
 			game.update3_profile = result.profile
+			game._auto_equip_duo_link_if_room(str(result.get("link_id","")))
 			game._record_update3_metric_count("new_duo_memories_this_run",1)
 			var flags: Dictionary = game.update3_active_run.get("front_flags",{}).duplicate(true)
 			flags["event_%s_choice" % event] = "remember_together"
@@ -132,6 +138,12 @@ func first_battle(game: Node, deployed_species: Array) -> bool:
 func memory(game: Node, species: String, memory_id: String) -> bool:
 	for scene in scenes("bond_scenes"):
 		if scene.monster_id==species and scene.memory_id==memory_id and allowed(game,scene.conditions): return start(game,entries(scene),[scene.id])
+	var entry := DataRegistry.memory_entry(memory_id)
+	if not entry.is_empty() and str(entry.get("monster_id",""))==species and game.monster_roster.get(species,{}).get("unlocked_memory_ids",[]).has(memory_id):
+		var speaker: String = game._story_monster_character_id(species)
+		var lines: Array = [{"speaker":"NARRATOR","text":LanguageSettings.ui_text(str(entry.get("summary",""))),"dialogue_header":LanguageSettings.ui_text(str(entry.get("title","")))}]
+		if str(entry.get("quote",""))!="": lines.append({"speaker":speaker,"text":LanguageSettings.ui_text(str(entry.quote)),"dialogue_header":LanguageSettings.ui_text(str(entry.title))})
+		return start(game,lines,[])
 	return false
 
 func reset_battle() -> void:
@@ -141,6 +153,7 @@ func reset_battle() -> void:
 	clear_bark()
 
 func bark(game: Node, unit: Node, event: String) -> bool:
+	if game.has_method("_retry_skip_presentation") and game._retry_skip_presentation(): return false
 	if not is_instance_valid(unit) or not unit.is_alive() or unit.faction!="monster": return false
 	var key: String = str(unit.unit_id)+":"+event
 	if bark_clock-float(bark_last.get(key,-1000.0))<25.0: return false
@@ -164,22 +177,27 @@ func tick_barks(game: Node, delta: float) -> void:
 		clear_bark(); bark_queue.clear(); bark_locale = LanguageSettings.locale
 	bark_clock += delta; bark_gap = maxf(0,bark_gap-delta)
 	if is_instance_valid(bark_panel):
+		bark_panel.visible = not (game.pause_menu_open or game.story_combat_overlay_open or game.continuity.confirmation_action != "")
 		bark_remaining -= delta
 		if bark_remaining<=0: clear_bark()
-	if is_instance_valid(bark_panel) or bark_gap>0 or DisplayServer.get_name()=="headless": return
+	if is_instance_valid(bark_panel) or bark_gap>0 or DisplayServer.get_name()=="headless" or game.pause_menu_open or game.story_combat_overlay_open or game.continuity.confirmation_action != "": return
 	while not bark_queue.is_empty():
 		var next: Dictionary = bark_queue.pop_front()
 		var unit = next.unit.get_ref()
 		if not is_instance_valid(unit) or not unit.is_alive() or float(next.expires)<bark_clock: continue
-		# Same dark bordered panel, portrait and typography as CombatStoryFeed.
-		bark_panel = game.hud.panel(Rect2(32,212,1080,160),Color("#0b0e18ec"),Color("#655578"),"V130RCombatBark","flat")
-		bark_panel.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED; bark_panel.z_index = 116
+		# Compact nonmodal side bark so main tactical UI stays primary.
+		bark_panel = game.hud.panel(Rect2(1470,196,430,92),Color("#0b0e18e6"),Color("#655578"),"V130RCombatBark","flat")
+		bark_panel.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		bark_panel.z_as_relative = false; bark_panel.z_index = 3925
 		AchievementService.count("STAT_BARK_SPECIES",1,str(unit.unit_id))
 		var cue: Dictionary = next.cue
 		var path: String = game._onboarding_speaker_portrait_path(cue.speaker_id,cue.portrait_emotion,true)
-		if path!="": game.hud.texture(bark_panel,path,Rect2(16,20,100,112))
-		var heading: Label = game.hud.label(bark_panel,cue.speaker_label,Vector2(132,12),Vector2(912,32),22,Color("#e8bd76"))
-		var label: Label = game.hud.label(bark_panel,cue.text,Vector2(132,48),Vector2(912,96),23,Color("#f4eadc"))
+		if path!="": game.hud.texture(bark_panel,path,Rect2(12,12,68,68))
+		var heading: Label = game.hud.label(bark_panel,game._companion_speaker_name(cue.speaker_id,cue.speaker_label),Vector2(90,10),Vector2(322,24),15,Color("#e8bd76"))
+		heading.add_theme_font_size_override("font_size",UISettings.scaled_font_size(15))
+		game._apply_companion_speaker_label(heading,str(cue.speaker_id))
+		var label: Label = game.hud.label(bark_panel,cue.text,Vector2(90,36),Vector2(322,46),15,Color("#f4eadc"))
+		label.add_theme_font_size_override("font_size",UISettings.scaled_font_size(15))
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		TextLayout.grow_feed(bark_panel,heading,label)
 		if is_instance_valid(game.combat_story_feed.panel):
@@ -194,11 +212,15 @@ func ignore_input(node: Node) -> void:
 func show_victory(game: Node) -> void:
 	if victory_cue.is_empty(): return
 	var cue: Dictionary = victory_cue
-	var panel: Control = game.hud.panel(Rect2(32,112,1080,112),Color("#0b0e18ec"),Color("#655578"),"V130RVictoryBark","flat")
+	var panel: Control = game.hud.panel(Rect2(32,320,560,88),Color("#0b0e18e6"),Color("#655578"),"V130RVictoryBark","flat")
 	panel.name = "V130RVictoryBark"
-	panel.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED; panel.z_index = 116
-	var heading: Label = game.hud.label(panel,cue.speaker_label,Vector2(24,24),Vector2(1032,30),22,Color("#e8bd76"))
-	var text: Label = game.hud.label(panel,cue.text,Vector2(20,44),Vector2(1040,62),23,Color("#f4eadc"))
+	panel.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	panel.z_as_relative = false; panel.z_index = 3925
+	var heading: Label = game.hud.label(panel,game._companion_speaker_name(cue.speaker_id,cue.speaker_label),Vector2(18,12),Vector2(524,24),15,Color("#e8bd76"))
+	heading.add_theme_font_size_override("font_size",UISettings.scaled_font_size(15))
+	game._apply_companion_speaker_label(heading,str(cue.speaker_id))
+	var text: Label = game.hud.label(panel,cue.text,Vector2(18,38),Vector2(524,40),16,Color("#f4eadc"))
+	text.add_theme_font_size_override("font_size",UISettings.scaled_font_size(16))
 	TextLayout.grow_feed(panel,heading,text)
 	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; ignore_input(panel)
 	game.get_tree().create_timer(3.5).timeout.connect(Callable(panel,"queue_free"))

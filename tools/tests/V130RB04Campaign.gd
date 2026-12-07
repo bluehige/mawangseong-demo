@@ -6,6 +6,7 @@ const RandomState = preload("res://tools/tests/V130RB04RandomState.gd")
 var game: Node
 var mode := "b04"
 var run_seed := 130401
+var difficulty_id := "normal"
 var locale := "ko"
 var started := 0
 var label := "baseline"
@@ -37,7 +38,7 @@ func _physics_process(_delta: float) -> void:
 			if is_instance_valid(unit): unit.set_physics_process(false)
 func capture(_id: String) -> void: pass
 func placement_value(layout: Dictionary, v: Node) -> int:
-	var assigned := Members.auto_place(layout,v.monster_ui.members,v.monster_ui.unlocked(),v.monster_ui.food_income)
+	var assigned := Members.recommend(layout,v.monster_ui.members,v.monster_ui.unlocked(),v.monster_ui.food_income,game.monster_roster)
 	var value := assigned.size()*1000
 	for id in assigned:
 		var preferred := Members.preferences(v.monster_ui.members[id].species_id,str(layout.grade),int(layout.day))
@@ -105,6 +106,8 @@ func place_defenders(v: Node) -> void:
 		expect(tank_ports.size()==2,"both C throne entrances have a durable guard")
 	Grade.stash(game,v.placement,assignments)
 
+func configure_trial_battle(_battle: RefCounted) -> void: pass
+
 func battle_day() -> Dictionary:
 	var v := view()
 	if v==null: return {"error":"no management view"}
@@ -136,12 +139,15 @@ func battle_day() -> Dictionary:
 	if v==null or v.battle==null: return {"error":"battle did not start","guide":game.start_flow.guide_step,"status":v.status_text.text if v!=null else game.current_screen,"story":game.story_director.current_scene_id,"queue":game.onboarding_dialogue_queue,"active":game.story_director.is_active()}
 	if not game.start_flow.command_seen: game.start_flow.ack_commands()
 	var b=v.battle
+	configure_trial_battle(b)
 	# Use the player's normal x3 control only after its tutorial unlock.
 	b.set_speed(3.0 if game._combat_speed_unlocked() else 1.0)
 	v.set_physics_process(false)
 	for unit in game.monster_units+game.enemy_units: unit.set_physics_process(false)
 	var hp_start := GameState.demon_lord_hp
+	var max_hp_start := GameState.demon_lord_max_hp
 	var steps := 0
+	var navigation_trace: Array=[]
 	var captured := false
 	var battle_started := Time.get_ticks_msec()
 	while b.running and game.combat_time<600:
@@ -158,6 +164,9 @@ func battle_day() -> Dictionary:
 		for tween in b.active_combat_tweens.duplicate():
 			if tween!=null and tween.is_valid(): tween.pause(); tween.custom_step(1.0/60.0)
 		steps+=1
+		if bool(b.get_meta("record_navigation_trace",false)) and steps%200==0:
+			for unit in game.enemy_units:
+				if unit.is_alive(): navigation_trace.append({"time":game.combat_time,"id":unit.unit_id,"position":[unit.position.x,unit.position.y],"goal":unit.goal_room,"clock":unit.new_skill_clock,"original_goal":unit.get_meta("v130r_original_goal",""),"false_until":unit.get_meta("v130r_false_until",0),"hp":unit.hp})
 		if steps%3600==0: print("B04_PROGRESS ",run_seed," D",GameState.day," t=",game.combat_time," screen=",game.current_screen," paused=",game.combat_paused," queue=",game.onboarding_dialogue_queue.size())
 		if GameState.day==30 and not captured and game.combat_time>85 and DisplayServer.get_name()!="headless":
 			await RenderingServer.frame_post_draw
@@ -166,18 +175,33 @@ func battle_day() -> Dictionary:
 				captured=true
 		if steps%300==0: await frames(1)
 	var result: Dictionary=b.last_result.duplicate(true)
-	result.merge({"seed":run_seed,"day":GameState.day,"grade":battle_grade,"layout":layout_mode,"assignments":assignments,"roster_before":roster,"wallet_before":wallet,"hp_start":hp_start,"hp":GameState.demon_lord_hp,"max_hp":GameState.demon_lord_max_hp,"timeout":b.running,"simulation_hz":60,"steps":steps})
+	result.merge({"seed":run_seed,"day":GameState.day,"grade":battle_grade,"difficulty":GameState.difficulty,"layout":layout_mode,"assignments":assignments,"roster_before":roster,"wallet_before":wallet,"hp_start":hp_start,"hp":GameState.demon_lord_hp,"max_hp":GameState.demon_lord_max_hp,"timeout":b.running,"simulation_hz":60,"steps":steps})
 	result["units_after"]=[]
+	result["max_hp_start"]=max_hp_start
 	for unit in game.monster_units+game.enemy_units:
-		if is_instance_valid(unit): result.units_after.append({"id":unit.unit_id,"faction":unit.faction,"hp":unit.hp,"down":unit.down,"position":[unit.position.x,unit.position.y],"goal":unit.goal_room})
+		if is_instance_valid(unit):
+			var navigation_meta: Dictionary={}
+			for key in unit.get_meta_list():
+				if str(key).begins_with("v130r_") or str(key).begins_with("promotion_false") or str(key)=="next_objective": navigation_meta[str(key)]=unit.get_meta(key)
+			result.units_after.append({"id":unit.unit_id,"faction":unit.faction,"hp":unit.hp,"down":unit.down,"position":[unit.position.x,unit.position.y],"goal":unit.goal_room,"skill_clock":unit.new_skill_clock,"navigation_meta":navigation_meta,"path":unit.path_points.map(func(point): return [point.x,point.y]),"velocity":[unit.velocity.x,unit.velocity.y],"current_room":unit.current_room,"root_timer":unit.root_timer,"interrupt_timer":unit.action_interrupt_timer})
 	result["schedule"]=game.wave_manager.schedule.duplicate(true)
 	result["directive"]=game.global_directive
+	result["skill_events"]=b.skill_events.duplicate(true)
+	if not navigation_trace.is_empty(): result["navigation_trace"]=navigation_trace
 	result["captured"]=captured
 	result["speed"]=game.combat_speed
 	if b.has_method("engagement_report"): result["engagement"]=b.engagement_report()
 	expect(not result.get("win",false) or result.spawned==game.wave_manager.total_to_spawn,"a victory spawns the complete active campaign schedule")
+	# Decisive-hit presentation can defer settlement by 400 ms of real time.
+	# Fast headless frames must wait for the actual result, not advance DAY early.
+	var settle_started := Time.get_ticks_msec()
+	while is_instance_valid(v) and v.finish_pending and Time.get_ticks_msec()-settle_started<10000:
+		await get_tree().create_timer(.01).timeout
+	expect(not is_instance_valid(v) or not v.finish_pending,"deferred combat result settles before campaign advance")
 	await frames(5); await drain(); await frames(2)
 	result["settlement"]=game.result_summary.duplicate(true)
+	result["settled_hp"]=GameState.demon_lord_hp
+	result["settled_max_hp"]=GameState.demon_lord_max_hp
 	result["roster_after"]=game.monster_roster.duplicate(true)
 	result["wallet_after"]={"gold":GameState.gold,"mana":GameState.mana,"food":GameState.food}
 	expect(not result.timeout,"battle completes before timeout")
@@ -310,6 +334,7 @@ func campaign() -> void:
 		var result := await battle_day()
 		result.merge({"seed":run_seed,"day":day},false)
 		rows.append(result); write_json("days",rows); write_json("purchases",purchases)
+		write_json("checks",{"checks":checks,"failures":failures,"elapsed_msec":Time.get_ticks_msec()-started,"complete":false})
 		print("B04_DAY ",run_seed," D",day," win=",result.get("win",false)," HP=",result.get("hp",-1),"/",result.get("max_hp",-1)," roster=",game.monster_roster.size()," gold=",GameState.gold)
 		if result.get("preparation_only",false):
 			expect(result.advanced and game.current_screen=="result","DAY29 normal preparation result")
@@ -320,11 +345,17 @@ func campaign() -> void:
 		# Preserve first-attempt curves separately from a normal player retry.
 		if not result.get("win",false):
 			if retries==0: return
-			game._edit_placement_from_result(); await drain(); await frames(3)
-			var retry_result := await battle_day()
-			result["retry"]=retry_result
-			write_json("days",rows)
-			print("B04_RETRY ",run_seed," D",day," win=",retry_result.get("win",false)," HP=",retry_result.get("hp",-1))
+			var retry_result: Dictionary={}
+			for attempt in range(retries):
+				game._edit_placement_from_result(); await drain(); await frames(3)
+				retry_result=await battle_day()
+				if attempt==0: result["retry"]=retry_result
+				else:
+					if not result.has("extra_retries"): result["extra_retries"]=[]
+					result.extra_retries.append(retry_result)
+				write_json("days",rows)
+				print("B04_RETRY ",run_seed," D",day," attempt=",attempt+1," win=",retry_result.get("win",false)," HP=",retry_result.get("hp",-1))
+				if retry_result.get("win",false) or retry_result.has("error"): break
 			if not retry_result.get("win",false): return
 		if game._result_growth_choice_required():
 			for growth in game.last_growth_summary:
@@ -339,6 +370,7 @@ func run() -> void:
 	started=Time.get_ticks_msec()
 	var seeds := "130401"
 	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("difficulty="): difficulty_id=arg.get_slice("=",1)
 		if arg.begins_with("label="): label=arg.get_slice("=",1)
 		if arg.begins_with("seeds="): seeds=arg.get_slice("=",1)
 		if arg.begins_with("last_day="): last_day=int(arg.get_slice("=",1))
@@ -424,6 +456,9 @@ func new_game() -> void:
 	await press("TitleStartButton")
 	await capture("menu")
 	await press("CampaignNewGameButton")
+	await press("Difficulty_"+difficulty_id)
+	await press("DifficultyStartButton")
+	expect(GameState.difficulty==difficulty_id,"selected campaign difficulty is applied")
 	await capture("prologue")
 	for i in 7: await press("PrologueNext")
 	await press("NamingNext"); await press("NamingNext")

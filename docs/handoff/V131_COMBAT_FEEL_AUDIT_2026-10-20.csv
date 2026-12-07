@@ -1,0 +1,58 @@
+﻿faction,id,name,sprite_path,attack_frames,attack_ne_frames,attack_fps,sheet_ms,action_timer_ms,baseline_damage_ms,strike_marker,death_frames,death_ms,attack_family,impact_material,hit_reaction_ms,vfx,attack_interval
+monster,armored_beetle,톡톡,res://assets/sprites/v130r/quarter_final/armored_beetle/armored_beetle_sheet.png,4,4,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blunt_shield,metal,180,slash,1.2
+monster,bat_courier,포포,res://assets/sprites/v130r/quarter_final/bat_courier/bat_courier_sheet.png,4,4,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,1.0
+monster,bridge_troll,벙벙,res://assets/sprites/v130r/quarter_final/bridge_troll/bridge_troll_sheet.png,4,4,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,1.5
+monster,candle_wisp,녹녹,res://assets/sprites/v130r/quarter_final/candle_wisp/candle_wisp_sheet.png,4,4,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,1.15
+monster,crumpled_map,꼬깃,res://assets/sprites/v130r/quarter_final/crumpled_map/crumpled_map_sheet.png,4,4,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,1.3
+monster,curse_doll,누비,res://assets/sprites/v130r/quarter_final/curse_doll/curse_doll_sheet.png,4,4,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,1.3
+monster,ghost_housemaid,베베,res://assets/sprites/v130r/quarter_final/ghost_housemaid/ghost_housemaid_sheet.png,4,4,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,1.2
+monster,glue_snail,느릿,res://assets/sprites/v130r/quarter_final/glue_snail/glue_snail_sheet.png,4,4,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,1.6
+monster,goblin,고블린,res://assets/sprites/v130r/quarter_final/goblin/goblin_sheet.png,4,4,10.0,400.0,420,0,visual_frame3_200ms,2,285.714,blade,body,180,slash,0.9
+monster,graveyard_hound,코코,res://assets/sprites/v130r/quarter_final/graveyard_hound/graveyard_hound_sheet.png,4,4,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,claw_bite,body,180,slash,0.9
+monster,hollow_armor,텅텅,res://assets/sprites/v130r/quarter_final/hollow_armor/hollow_armor_sheet.png,4,4,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,1.5
+monster,imp,임프,res://assets/sprites/v130r/quarter_final/imp/imp_sheet.png,4,4,10.0,400.0,420,120,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,fire_magic,body,180,impact+fireball,1.2
+monster,kobold_scout,로로,res://assets/sprites/v130r/quarter_final/kobold_scout/kobold_scout_sheet.png,4,4,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,claw_bite,body,180,slash,1.1
+monster,mimic_porter,미미,res://assets/sprites/v130r/quarter_final/mimic_porter/mimic_porter_sheet.png,4,4,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blunt_shield,body,180,slash,1.2
+monster,mole_digger,파파,res://assets/sprites/v130r/quarter_final/mole_digger/mole_digger_sheet.png,4,4,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,1.0
+monster,moon_tracker,루미,res://assets/sprites/v130r/quarter_final/moon_tracker/moon_tracker_sheet.png,4,4,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,claw_bite,body,180,slash,1.0
+monster,rat_union,찍찍단,res://assets/sprites/v130r/quarter_final/rat_union/rat_union_sheet.png,4,4,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,0.6
+monster,river_frog,퐁당,res://assets/sprites/v130r/quarter_final/river_frog/river_frog_sheet.png,4,4,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,1.2
+monster,slime,슬라임,res://assets/sprites/v130r/quarter_final/slime/slime_sheet.png,4,4,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blunt_shield,body,180,slash,1.4
+monster,spider_tailor,실키,res://assets/sprites/v130r/quarter_final/spider_tailor/spider_tailor_sheet.png,4,4,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,1.1
+monster,spore_healer,모리,res://assets/sprites/v130r/quarter_final/spore_healer/spore_healer_sheet.png,4,4,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,claw_bite,body,180,slash,1.35
+monster,stone_sentinel,돌콩,res://assets/sprites/v130r/quarter_final/stone_sentinel/stone_sentinel_sheet.png,4,4,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blunt_shield,stone,180,slash,1.55
+monster,under_bed_shadow,쉿,res://assets/sprites/v130r/quarter_final/under_bed_shadow/under_bed_shadow_sheet.png,4,4,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,1.0
+monster,war_drummer,두둠,res://assets/sprites/v130r/quarter_final/war_drummer/war_drummer_sheet.png,4,4,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blunt_shield,body,180,slash,1.25
+enemy,anti_magic_archer,파마 궁수,res://assets/sprites/uiux3d/anti_magic_archer_sheet.png,4,,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,1.25
+enemy,bounty_tracker,현상금 추적자,res://assets/sprites/uiux3d/bounty_tracker_sheet.png,4,,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,0.95
+enemy,bronze_automaton,청동 자동병,res://assets/sprites/uiux3d/bronze_automaton_sheet.png,4,,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blunt_shield,metal,180,slash,1.2
+enemy,choir_exorcist,성가 퇴마사,res://assets/sprites/uiux3d/choir_exorcist_sheet.png,4,,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,1.4
+enemy,coal_spark,숯불 정령,res://assets/sprites/uiux3d/coal_spark_sheet.png,4,,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,1.0
+enemy,combat_alchemist,전투 연금술사,res://assets/sprites/uiux3d/combat_alchemist_sheet.png,4,,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,1.5
+enemy,dusk_courier,황혼 전령,res://assets/sprites/uiux3d/dusk_courier_sheet.png,4,,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,1.1
+enemy,engineer,왕국 공병,res://assets/sprites/uiux3d/engineer_sheet.png,4,,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blunt_shield,metal,180,slash,1.15
+enemy,explorer,탐험가,res://assets/sprites/uiux3d/explorer_sheet.png,4,,10.0,400.0,420,0,visual_frame3_200ms,2,285.714,blade,body,180,slash,1.1
+enemy,guild_commissioner_roman,길드 총감사관 로만,res://assets/sprites/uiux3d/roman_sheet.png,4,,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,1.05
+enemy,investigator,왕국 조사관,res://assets/sprites/uiux3d/investigator_sheet.png,4,,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,1.15
+enemy,ledger_binder,장부 구속술사,res://assets/sprites/uiux3d/ledger_binder_sheet.png,4,,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,1.35
+enemy,monster_binder,마물 구속병,res://assets/sprites/uiux3d/monster_binder_sheet.png,4,,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,1.3
+enemy,official_hero_leon,정식 용사 레온,res://assets/sprites/uiux3d/official_hero_leon_sheet.png,4,,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,metal,180,slash,0.9
+enemy,official_paladin_selen,정식 성기사 셀렌,res://assets/sprites/uiux3d/selen_trainee_paladin_sheet.png,4,,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,1.0
+enemy,reliquary_guard,성물 수호기사,res://assets/sprites/uiux3d/reliquary_guard_sheet.png,4,,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,1.3
+enemy,rival_brassa_council_champion,철종 공방마왕 브라사,res://assets/sprites/uiux3d/rival_brassa_council_champion_sheet.png,4,,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,1.05
+enemy,rival_mirella_council_champion,안개정원 마왕 미렐라,res://assets/sprites/uiux3d/rival_mirella_council_champion_sheet.png,4,,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,1.1
+enemy,rival_vesper_council_champion,야간우편 마왕 베스퍼,res://assets/sprites/uiux3d/rival_vesper_council_champion_sheet.png,4,,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,0.85
+enemy,roman,길드 조사대장 로만,res://assets/sprites/uiux3d/roman_sheet.png,4,,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,1.15
+enemy,root_tender,뿌리 정원사,res://assets/sprites/uiux3d/root_tender_sheet.png,4,,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,1.15
+enemy,royal_field_medic,왕실 야전의무관,res://assets/sprites/uiux3d/royal_field_medic_sheet.png,4,,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,1.45
+enemy,royal_scout,왕실 정찰병,res://assets/sprites/uiux3d/royal_scout_sheet.png,4,,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,1.15
+enemy,royal_strategist_evelyn,왕실 전략가 에블린,res://assets/sprites/uiux3d/royal_strategist_evelyn_sheet.png,4,,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,1.2
+enemy,seal_chainbearer,봉인 사슬병,res://assets/sprites/uiux3d/seal_chainbearer_sheet.png,4,,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,1.35
+enemy,selen_trainee_paladin,성기사 견습 셀렌,res://assets/sprites/uiux3d/selen_trainee_paladin_sheet.png,4,,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,metal,180,slash,1.05
+enemy,shadow_duelist,그림자 결투사,res://assets/sprites/uiux3d/shadow_duelist_sheet.png,4,,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,0.9
+enemy,shieldbearer,왕국 방패병,res://assets/sprites/uiux3d/shieldbearer_sheet.png,4,,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blunt_shield,metal,180,slash,1.25
+enemy,spore_doll,포자 인형,res://assets/sprites/uiux3d/spore_doll_sheet.png,4,,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,1.3
+enemy,supply_raider,보급 약탈병,res://assets/sprites/uiux3d/supply_raider_sheet.png,4,,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,1.05
+enemy,thief,도둑,res://assets/sprites/uiux3d/thief_sheet.png,4,,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,body,180,slash,0.8
+enemy,trainee_hero,수련생 용사,res://assets/sprites/uiux3d/trainee_hero_sheet.png,4,,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blade,metal,180,slash,1.0
+enemy,ward_breaker,결계 파쇄병,res://assets/sprites/uiux3d/ward_breaker_sheet.png,4,,10.0,400.0,420,0,UNSPECIFIED_NOT_VISUALLY_REVIEWED,2,285.714,blunt_shield,metal,180,slash,1.4

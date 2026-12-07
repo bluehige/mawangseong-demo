@@ -1,0 +1,258 @@
+{
+  "source": "assets\\source\\imagegen\\v140_promotion\\bridge_troll_queue_plank\\NE\\attack\\attempt1.png",
+  "sha256": "24e54c12008ab763fd74ef9eb0624b9678886f9de74dee4c016cec4c1466ad4c",
+  "size": [
+    2172,
+    724
+  ],
+  "alpha_min": 0,
+  "alpha_max": 255,
+  "transparent_fraction": 0.6525747077317542,
+  "native_alpha": true,
+  "frames": [
+    {
+      "slot": "attack",
+      "frame": 0,
+      "cell": 0,
+      "height": 181,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 33.75904262187924,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 8.839779005524862,
+      "height_limit_percent": 12,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "attack",
+      "frame": 1,
+      "cell": 1,
+      "height": 181,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 33.87497757957784,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 8.839779005524862,
+      "height_limit_percent": 12,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "attack",
+      "frame": 2,
+      "cell": 2,
+      "height": 172,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 34.13053279595375,
+      "strike_frame": true,
+      "empty": false,
+      "height_spread_percent": 8.839779005524862,
+      "height_limit_percent": 12,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "attack",
+      "frame": 3,
+      "cell": 3,
+      "height": 165,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 34.299837483938354,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 8.839779005524862,
+      "height_limit_percent": 12,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "attack",
+      "frame": 4,
+      "cell": 4,
+      "height": 180,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 34.171347102024335,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 8.839779005524862,
+      "height_limit_percent": 12,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    },
+    {
+      "slot": "attack",
+      "frame": 5,
+      "cell": 5,
+      "height": 181,
+      "foot_y": 232,
+      "foot_delta": 0.0,
+      "foot_exempt": false,
+      "edge_pixels": 0,
+      "overflow": "NO_EDGE_CONTACT",
+      "border_noise_pixels": 0,
+      "fringe_noise_pixels": 0,
+      "palette_distance": 33.76314254567814,
+      "strike_frame": false,
+      "empty": false,
+      "height_spread_percent": 8.839779005524862,
+      "height_limit_percent": 12,
+      "height_check": "PASS",
+      "foot_check": "PASS"
+    }
+  ],
+  "has_strike_frame": true,
+  "palette_metric": "alpha-weighted nearest RGB Euclidean distance (0..441.67)",
+  "overflow_note": "Already clipped pixels cannot be recovered; edge contact is a review warning.",
+  "source_sha256": "24e54c12008ab763fd74ef9eb0624b9678886f9de74dee4c016cec4c1466ad4c",
+  "source_size": [
+    2172,
+    724
+  ],
+  "alpha_cleanup": {
+    "threshold": 8,
+    "before_resize": 197927,
+    "after_resize": 3638
+  },
+  "component_gutters": [
+    86.05230967266364,
+    64.0,
+    64.0,
+    50.00999900019995,
+    50.00999900019995,
+    67.0
+  ],
+  "neighbor_solid_pixels": 0,
+  "unassigned_visible_pixels": 0,
+  "source_solid_micro_islands": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "transforms": [
+    {
+      "source_bbox": [
+        51,
+        314,
+        319,
+        617
+      ],
+      "destination": [
+        47,
+        50
+      ],
+      "scale": 0.6052631578947368,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        403,
+        311,
+        697,
+        615
+      ],
+      "destination": [
+        39,
+        49
+      ],
+      "scale": 0.6052631578947368,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        757,
+        330,
+        1050,
+        617
+      ],
+      "destination": [
+        39,
+        59
+      ],
+      "scale": 0.6052631578947368,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        1108,
+        342,
+        1463,
+        618
+      ],
+      "destination": [
+        20,
+        66
+      ],
+      "scale": 0.6052631578947368,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        1510,
+        316,
+        1801,
+        617
+      ],
+      "destination": [
+        40,
+        51
+      ],
+      "scale": 0.6052631578947368,
+      "solid_foot": 232
+    },
+    {
+      "source_bbox": [
+        1863,
+        313,
+        2137,
+        613
+      ],
+      "destination": [
+        45,
+        50
+      ],
+      "scale": 0.6052631578947368,
+      "solid_foot": 232
+    }
+  ],
+  "palette_limit": 75,
+  "failures": [
+    "Visual QA: front-facing frame(s) in required NE rear-view row"
+  ],
+  "pass_all": false,
+  "assembled": "assets/source/imagegen/v140_promotion/bridge_troll_queue_plank/assembled/rows/NE/attack/attempt1.png",
+  "mechanical_pass_all": true
+}

@@ -101,8 +101,9 @@ func duo_and_save()->void:
 	var rows:Array=game._commit_or_rollback_battle_progress(true);game.result_summary={"win":true,"growth":rows};game.last_growth_summary=rows
 	expect(rows.any(func(row):return str(row.monster_id)=="spore_healer" and int(row.support_contribution.effective_healing)==healed),"result rows snapshot actual support without references")
 	game._set_screen(Constants.SCREEN_RESULT,false);await settle()
-	expect(game.find_child("ResultMeasuredSupport",true,false)!=null,"actual result draws measured role contribution")
-	var scroll=game.find_child("ResultGrowthScroll",true,false);var labels=game.find_children("ResultMeasuredSupport","Label",true,false)
+	var measured_label=game.find_child("ResultHealing_spore_healer",true,false)
+	expect(measured_label!=null and measured_label.text==str(healed),"actual result draws measured role contribution")
+	var scroll=game.find_child("ResultGrowthScroll",true,false);var labels=game.find_children("ResultHealing_spore_healer","Label",true,false)
 	if scroll!=null and not labels.is_empty():scroll.ensure_control_visible(labels[-1]);await settle()
 	await capture("measured_spore_duo_result")
 	game._set_campaign_save_path_for_tests("user://growth_v1.json","user://growth_v2.json","user://growth_v3.json","user://growth_v4.json","user://growth_v5.json")

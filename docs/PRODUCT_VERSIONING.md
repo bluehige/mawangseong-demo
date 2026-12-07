@@ -1,6 +1,6 @@
 # 제품 버전 체계
 
-최종 갱신: 2026-10-15
+최종 갱신: 2026-12-05
 
 이 문서는 2026-07-16 이후 새로 만드는 프로젝트 표기, 브랜치, 태그, 빌드와 릴리스의 단일 버전 기준이다.
 
@@ -142,3 +142,39 @@
 - Project/update identifiers use 1.2.12; Windows file/product metadata use 1.2.12.0. The next source commit is frozen before export.
 - No change to App5267750, Depot5267751, user-data directory, save-format filenames or Cloud configuration.
 - No immutable Git tag is claimed created. A build manifest's v1.2.12 field records the intended release label, with explicit tag_state=not_created. Upload/default/announcement status is recorded separately in the handoff. Remote Git integration and two-PC Steam Cloud validation are not part of this local upload preparation.
+
+## 1.4.0 성장·난이도 뼈대 — 2026-11-11
+
+- 사용자 0184 지시: 프로젝트·설치 버전은 1.4.0, Windows 파일·제품 버전은 1.4.0.0. Android 버전 이름 1.4.0, 코드는 10400으로 구분한다.
+- 배포 manifest는 export 시 프로젝트 버전을 읽는 기존 생성 경로를 유지하며 이번에는 생성하지 않는다. 과거 출시 manifest·자산 출처 문서는 보존한다.
+- codex/v140에서 단계별 영어 로컬 커밋만 한다. 별도 승인된 로컬 main 병합 9201b526은 이 브랜치에 merge/rebase하지 않는다. 원격 최신성은 조회하지 않는다.
+- 저장 v1~v6의 파일명·경로·버전 번호를 유지하고 새 필드를 선택 필드로 추가한다. 패키지·push·태그·main 변경·업로드는 이번 범위가 아니다.
+
+## 2026-11-28 사용자 확정 — 1.5.0 이후 패치·대형 DLC 계보
+
+- 2026-11-28 사용자 결정으로 1.4.1 이후 제품 출시 순서와 대형 DLC 버전 번호를 아래와 같이 확정한다. 위 2026-10-15 기록은 이력으로 보존하되, 충돌 시 이 결정이 우선한다.
+- 상세 마일스톤은 [전체 마스터 로드맵](design/plans/MASTER_RELEASE_ROADMAP_2026-11-28.md)과 [1.5.0 개발 예정표](design/plans/V150_DEVELOPMENT_ROADMAP_2026-11-28.md)를 따른다.
+
+| 구분 | 제품 버전 | Android 코드 | 저장 버전 | 확정 내용 |
+|---|---|---:|---|---|
+| 완료 / 출시 대기 | `1.4.1` | `10401` | v5 | 내 식구 만들기(돌보기 개편·전용 반응·1회차 합동기·4탭 통합·대기 모션·드래그 정보창) |
+| **다음 대형 패치** | **`1.5.0`** | `10500` | v5(선택 필드 확장) | **본편 완성**: 길목 자유 배치·목줄 완화·신규 함정 3종·카운터·마왕 권능 4종·승격 720 실제 지출·장식 6종 전투 효과·자율 생활·E18 새 그림·전투 2분 압축 |
+| 선택 안정화 | `1.5.1` | `10501` | v5 | 1.5.0 출시 후 피드백·밸런스 핫픽스(필요 시) |
+| **대형 DLC #1** | **`2.0.0`** | `20000` | **v6** | 구 `v0.5` 「연맹 주간과 일곱 밤의 성」 (M0~M5 / 원문 Phase 0~35) |
+| DLC #1 안정화·관측 | `2.1.0` | `20100` | v6 | 2.0.0 안정화 및 `v0.6` Phase 0 전제조건(프로필 8종×5시드·왕관/로스터 통계·외부 관측) 확보 |
+| **대형 DLC #2** | **`3.0.0`** | `30000` | **v7** | 구 `v0.6` 「잊힌 분성과 이어지는 이름」 (N0~N5 / 원문 Phase 0~35) |
+| 완결 유지보수 | `3.1.0+` | `30100+` | v7 | E00~E34 전수 검증 및 완결판 정리 |
+
+- 2026-10-15 보류 백로그 5건(승격 720 실제 지출, 장식 전투 효과·상한 재설계, 길 길이·배치 실험, E18 새 그림, 자연 30일 완주 검증)은 모두 `1.5.0`에 통합한다.
+- `1.5.0` 본편의 장식 6종 전투 효과는 비용·수량/효과 상한을 두어 본편에만 적용하고, `2.0.0` 연맹 주간(규격화 모드)의 고정 장식 18종은 비전투 수평 보상으로 분리한다.
+- 기존 `v0.*`, `v1.2.*`, `v1.3.0` 불변 태그는 보존하며, `v1.5.0`, `v2.0.0`, `v3.0.0` 새 SemVer 태그를 각 출시 시점에 고정한다.
+
+## 2026-12-05 사용자 확정 — 1.5.1 / 1.5.2 정식 출시 완성도 강화
+
+- **`mawangseong/` 단일 저장소 규칙**: 2026-11-28 이후 모든 작업은 `worktrees/` 대신 `mawangseong/` 단일 저장소에서 수행한다.
+- **`1.5.1` (`10501`)**: `codex/v150 @ 48cca69306bc1b35289375c421d0fe95539fdb5e`, 불변 태그 `v1.5.1`. Steam `Build 27037402` (`default` 라이브), Google Play 비공개 Alpha `10501` 배포 및 **Google Play 프로덕션 액세스 권한 승인** 완료.
+- **`1.5.2` (`10502`)**: `codex/v152` → `main` 병합, 불변 태그 `v1.5.2`. Windows 파일/제품 버전 `1.5.2.0`, Android `version/code=10502` · `version/name="1.5.2"`, 저장 스키마 **`v5` 하위 호환 유지** (`1.3.3~1.5.1` 구 저장 보호).
+  - 포함 범위: 확장 UI 5종 PC/모바일 통일 및 UX 경량화(Stage 1), 신규 유저 4단계 온보딩 및 설정 다시 보기(Stage 2), 마왕 권능/함정/장식/어려움 후반 밸런스 튜닝(Stage 3), 의회 2·3회차·구 저장·전수 회귀 QA 및 감시 예고 영/중 한글 누락 수정(Stage 4), Steam·Google Play 3언어 스토어 자산·문구 전면 최신화(Stage 5), 1.5.2 패키지 생성·`main` 정렬(Stage 6).
+- **`1.5.3` (`10503`)**: `codex/v153` → `main` 병합, 불변 태그 `v1.5.3`. Windows 파일/제품 버전 `1.5.3.0`, Android `version/code=10503` · `version/name="1.5.3"`, 저장 스키마 **`v5` 하위 호환 유지**.
+  - 포함 범위: 전투 좌측 고정 아군·적군 HP 패널(`BattleFixedHPPanel`) 및 머리 위 두꺼운 단순 HP바(`PortraitHealthBar` `simple_overhead`), 안드로이드 터치 드롭다운 선택 카드(`TouchOptionPopupOverlay`), 바티 이름 안내 대화창 화면 전체 터치/클릭 넘기기.
+- **다음 대형 확장 (`2.0.0`, `20000`, 저장 `v6`)**: `v1.5.3`이 고정된 최신 `main`에서 `M0(저장 v6)`부터 새로 분기하여 착수한다. 기존 `v1.5.1` · `v1.5.2` 등 모든 과거 공개 태그는 보존하며 이동/삭제하지 않는다.

@@ -42,7 +42,7 @@ func setup_case(species: String, policy: String) -> void:
 	if species == "slime":
 		game.update4_active_run.campaign_mode_id = Modes.COUNCIL_MODE_ID
 		game.update4_active_run.crown = {"crown_form_id": "crown_pudding_royal_bastion", "selected_instance_id": "mon_core_pudding"}
-		game.update4_active_run.upper_floor = {"crown_suppressed": false}
+		game.update4_active_run.expansion = {"crown_suppressed": false}
 	var position: Vector2 = game.graph.center("entrance")
 	caster = game._create_unit(species, game._scaled_monster_stats(species), Constants.FACTION_MONSTER, "entrance")
 	caster.global_position = position
@@ -92,7 +92,7 @@ func effect_case(species: String, policy: String, automatic: bool) -> Dictionary
 		var moved_position: Vector2 = ally.global_position
 		combat.update_monster_path(ally)
 		expect(ally.global_position == moved_position, "next actual AI starts from completed displacement")
-		expect(not combat.hud._combat_unit_status_text(caster, false).contains("전투 미지원") and combat.hud._selected_unit_skill_summary(caster).contains("계단 꿰매기"), "both recovered Silky skills presented without false unavailable label")
+		expect(not combat.hud._combat_unit_status_text(caster, false).contains("전투 미지원") and combat.hud._selected_unit_skill_summary(caster).contains(str(DataRegistry.skill("stitch_stairway").display_name)), "both recovered Silky skills presented without false unavailable label")
 	else:
 		expect(GameState.mana == 500 and ally.royal_jelly_timer == 6.0 and ally.royal_jelly_redirect_timer == 6.0, "actual royal six-second guard/redirect")
 		expect(outsider.royal_jelly_timer == 0.0, "other room receives no royal guard")
@@ -122,10 +122,10 @@ func guards() -> void:
 	expect(ally.path_points.is_empty() and ally.duo_barrier > 0, "fixed target shieldonly")
 	await dispose_case()
 	await setup_case("slime", "always")
-	game.update4_active_run.upper_floor.crown_suppressed = true
+	game.update4_active_run.expansion.crown_suppressed = true
 	expect(not game.combat_scene.request_selected_skill(2) and not game.combat_scene.skill_actions.is_active(), "suppressed crown has no usable royal slot")
-	game.update4_active_run.upper_floor.crown_suppressed = false
-	game.combat_scene.request_selected_skill(2); game.update4_active_run.upper_floor.crown_suppressed = true; game.combat_scene.skill_actions.skip()
+	game.update4_active_run.expansion.crown_suppressed = false
+	game.combat_scene.request_selected_skill(2); game.update4_active_run.expansion.crown_suppressed = true; game.combat_scene.skill_actions.skip()
 	expect(ally.royal_jelly_timer == 0 and caster.get_meta("royal_jelly_uses", 0) == 0, "suppression during preparation cancels effect/use")
 	await dispose_case()
 

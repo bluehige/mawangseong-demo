@@ -17,7 +17,7 @@
           "id": "STORY_D14_MANAGEMENT_001",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "소마왕성 승격 심사는 금화 720, 악명 720의 보유 자격을 확인합니다. 지출은 없습니다.",
+          "text_ko": "소마왕성 승격 확정 시 금화 720, 악명 720이 실제로 지출됩니다.",
           "emotion_direction": "엄숙함",
           "portrait_emotion": "accounting",
           "source_line": 1001
@@ -26,7 +26,7 @@
           "id": "STORY_D14_MANAGEMENT_002",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "잠깐. 악명도 지불하는 거야? 악명은 어디에 보관하는데?",
+          "text_ko": "잠깐. 악명도 내는 거야? 애초에 악명은 어디다 보관하는데?",
           "emotion_direction": "경악",
           "portrait_emotion": "serious",
           "source_line": 1002
@@ -35,7 +35,7 @@
           "id": "STORY_D14_MANAGEMENT_003",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "장부상 보유량만 확인합니다. 금화도 악명도 차감하지 않습니다.",
+          "text_ko": "장부상 승격 비용입니다. 승격 확정 전까지는 보유만 하면 되고 확정 시 1회 차감됩니다.",
           "emotion_direction": "진지",
           "portrait_emotion": "accounting",
           "source_line": 1003
@@ -53,7 +53,7 @@
           "id": "STORY_D14_MANAGEMENT_005",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "네 목소리만 들려주면 금방 다시 채워질걸.",
+          "text_ko": "네 목소리 한 번 들려주면 금방 다시 채워질걸.",
           "emotion_direction": "시큰둥",
           "portrait_emotion": "proud",
           "source_line": 1005
@@ -71,7 +71,7 @@
           "id": "STORY_D14_MANAGEMENT_007",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "금화 720이면 간식이 몇 개예요?",
+          "text_ko": "금화 720닢이면 간식이 몇 개야?",
           "emotion_direction": "조심스러움",
           "portrait_emotion": "happy",
           "source_line": 1007
@@ -80,7 +80,7 @@
           "id": "STORY_D14_MANAGEMENT_008",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "계산하지 마십시오. 제가 흔들립니다.",
+          "text_ko": "계산하지 마십시오. 장부 담당인 제가 흔들립니다.",
           "emotion_direction": "고통",
           "portrait_emotion": "accounting",
           "source_line": 1008
@@ -89,7 +89,7 @@
           "id": "STORY_D14_MANAGEMENT_009",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "오늘은 성이 바뀌는 날이 아닙니다. 자원을 보유한 채 지켜서 내일 심사받을 자격을 확보하는 날입니다.",
+          "text_ko": "오늘은 성이 바뀌는 날이 아니라, 자원을 지켜 내일 심사 자격을 확보하는 날입니다.",
           "emotion_direction": "차분함",
           "portrait_emotion": "stern",
           "source_line": 1009
@@ -98,7 +98,7 @@
           "id": "STORY_D14_MANAGEMENT_010",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "그러니까 돈은 그대로고, 벽도 오늘은 그대로라는 거네?",
+          "text_ko": "그러니까 돈도 안 쓰고, 오늘은 벽도 그대로라는 거지?",
           "emotion_direction": "아쉬움",
           "portrait_emotion": "serious",
           "source_line": 1010
@@ -116,7 +116,7 @@
           "id": "STORY_D14_MANAGEMENT_012",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "마왕님, 벽에 직접 ‘소마왕성’이라고 써두면 싸게 끝나지 않을까?",
+          "text_ko": "마왕님, 벽에 직접 ‘소마왕성’이라고 써두면 싸게 먹히지 않을까?",
           "emotion_direction": "장난기",
           "portrait_emotion": "proud",
           "source_line": 1012
@@ -138,7 +138,7 @@
           "id": "STORY_D14_PRECOMBAT_001",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "가짜 간판으로 성장하는 마왕은 되지 않겠다.",
+          "text_ko": "가짜 간판으로 성장하는 마왕은 되지 않겠다!",
           "emotion_direction": "진지한 척",
           "portrait_emotion": "serious",
           "source_line": 1016
@@ -147,7 +147,7 @@
           "id": "STORY_D14_PRECOMBAT_002",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "어제까지 왕좌를 화장실로 바꾸자고 하셨던 분의 선언이라 더 감동적입니다.",
+          "text_ko": "어제까지 왕좌를 화장실로 바꾸자던 분의 선언이라 더 감동적입니다.",
           "emotion_direction": "건조함",
           "portrait_emotion": "dry",
           "source_line": 1017
@@ -156,7 +156,7 @@
           "id": "STORY_D14_PRECOMBAT_003",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "그건 교란 작전이었어.",
+          "text_ko": "그건 어디까지나 교란 작전이었어!",
           "emotion_direction": "민망",
           "portrait_emotion": "serious",
           "source_line": 1018
@@ -174,7 +174,7 @@
           "id": "STORY_D14_PRECOMBAT_005",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "돈이 무거우면 도둑도 느려지겠네.",
+          "text_ko": "돈이 무거우면 도둑 발도 느려지겠네!",
           "emotion_direction": "씩 웃음",
           "portrait_emotion": "eager",
           "source_line": 1020
@@ -192,7 +192,7 @@
           "id": "STORY_D14_PRECOMBAT_007",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "앞은 제가 버틸게요. 곱은 마지막까지 금고 쪽을 봐요.",
+          "text_ko": "앞은 푸딩이가 버틸게! 곱은 끝까지 금고 쪽을 지켜봐 줘!",
           "emotion_direction": "결심",
           "portrait_emotion": "brave",
           "source_line": 1022
@@ -201,7 +201,7 @@
           "id": "STORY_D14_PRECOMBAT_008",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "조사관은 내가 맡을게. 심사 자료가 너무 자세해지면 귀찮으니까.",
+          "text_ko": "조사관은 내가 맡을게. 심사 자료가 너무 자세해지면 피곤하잖아.",
           "emotion_direction": "여유",
           "portrait_emotion": "proud",
           "source_line": 1023
@@ -210,7 +210,7 @@
           "id": "STORY_D14_PRECOMBAT_009",
           "speaker_id": "CHR_INVESTIGATOR_IRIS",
           "speaker_label": "아이리스",
-          "text_ko": "소마왕성 후보지 사전 기록을 시작합니다.",
+          "text_ko": "소마왕성 후보지 사전 실사를 시작합니다.",
           "emotion_direction": "냉정함",
           "portrait_emotion": "stern",
           "source_line": 1024
@@ -219,7 +219,7 @@
           "id": "STORY_D14_PRECOMBAT_010",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "아직 후보지라고?",
+          "text_ko": "아직 겨우 후보지 취급이라고?!",
           "emotion_direction": "못마땅",
           "portrait_emotion": "serious",
           "source_line": 1025
@@ -228,7 +228,7 @@
           "id": "STORY_D14_PRECOMBAT_011",
           "speaker_id": "CHR_INVESTIGATOR_IRIS",
           "speaker_label": "아이리스",
-          "text_ko": "내일 심사관이 왕좌까지 도달하면 후보에서 탈락합니다.",
+          "text_ko": "내일 심사관이 왕좌에 도달하면 후보에서 즉시 탈락합니다.",
           "emotion_direction": "담담함",
           "portrait_emotion": "inquisitive",
           "source_line": 1026
@@ -237,7 +237,7 @@
           "id": "STORY_D14_PRECOMBAT_012",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "그럼 오늘 기록에 크게 써. ‘내일도 실패 예정’이라고.",
+          "text_ko": "그럼 오늘 기록에 크게 적어 둬라. ‘내일도 실패 예정’이라고!",
           "emotion_direction": "도발",
           "portrait_emotion": "serious",
           "source_line": 1027
@@ -246,7 +246,7 @@
           "id": "STORY_D14_PRECOMBAT_013",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "돈도 중요하지만, 막다가 누가 다치면 심사는 어떡해요?",
+          "text_ko": "돈도 소중하지만, 지키다 누가 다치면 심사는 어떡해?",
           "emotion_direction": "조심스러움",
           "portrait_emotion": "happy",
           "source_line": 1028
@@ -255,7 +255,7 @@
           "id": "STORY_D14_PRECOMBAT_014",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "비용은 다시 모을 수 있어. 너희 자리를 버리면서까지 장부만 지키진 마.",
+          "text_ko": "비용은 다시 모으면 돼. 너희가 다치면서까지 장부만 지키진 마라.",
           "emotion_direction": "단호함",
           "portrait_emotion": "serious",
           "source_line": 1029
@@ -298,7 +298,7 @@
           "id": "STORY_D14_COMBAT_01_002",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "기록할 내용 하나 추가해. 방패 옆은 잘 탄다고.",
+          "text_ko": "기록에 하나 추가해! 방패 옆구리는 잘 탄다고!",
           "emotion_direction": "빈정거림",
           "portrait_emotion": "proud",
           "source_line": 1035
@@ -307,7 +307,7 @@
           "id": "STORY_D14_COMBAT_01_003",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "밀리진 않아요! 조금… 납작해질 뿐이에요!",
+          "text_ko": "밀리지 않아! 조금… 납작해졌을 뿐이야!",
           "emotion_direction": "힘겨움",
           "portrait_emotion": "happy",
           "source_line": 1036
@@ -316,7 +316,7 @@
           "id": "STORY_D14_COMBAT_01_004",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "푸딩, 괜찮아?",
+          "text_ko": "푸딩, 괜찮은 거냐?!",
           "emotion_direction": "걱정",
           "portrait_emotion": "serious",
           "source_line": 1037
@@ -341,7 +341,7 @@
           "id": "STORY_D14_COMBAT_02_001",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "네! 원래도 둥글어서 티 안 나요!",
+          "text_ko": "응! 원래도 둥글어서 티 전혀 안 나!",
           "emotion_direction": "억지로 밝게",
           "portrait_emotion": "happy",
           "source_line": 1038
@@ -350,7 +350,7 @@
           "id": "STORY_D14_COMBAT_02_002",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "후방 도둑 접근! 저들이 들고 가는 건 금화가 아니라 내일의 벽입니다!",
+          "text_ko": "도둑 접근! 저건 금화가 아니라 내일의 벽입니다!",
           "emotion_direction": "다급함",
           "portrait_emotion": "panic",
           "source_line": 1039
@@ -359,7 +359,7 @@
           "id": "STORY_D14_COMBAT_02_003",
           "speaker_id": "NARRATOR",
           "speaker_label": "도둑",
-          "text_ko": "금화 몇 개 훔치는데 왜 이렇게 거창해?",
+          "text_ko": "금화 몇 닢 훔치는데 왜 이렇게 거창해?!",
           "emotion_direction": "당황",
           "portrait_emotion": "none",
           "source_line": 1040
@@ -402,7 +402,7 @@
           "id": "STORY_D14_COMBAT_03_002",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "그러니까 내려놓고 가!",
+          "text_ko": "그러니까 얌전히 내려놓고 꺼져!",
           "emotion_direction": "의기양양",
           "portrait_emotion": "eager",
           "source_line": 1043
@@ -420,7 +420,7 @@
           "id": "STORY_D14_COMBAT_03_004",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "금고가 아니라 내일을 지키는 거야. 전부 끝까지 막아!",
+          "text_ko": "금고가 아니라 내일을 지킨다. 끝까지 막아라!",
           "emotion_direction": "진심",
           "portrait_emotion": "serious",
           "source_line": 1045
@@ -469,7 +469,7 @@
           "id": "STORY_D14_RESULT_WIN_003",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "돈을 안 쓰고 지켰을 뿐인데 왜 보스 하나 잡은 기분이지?",
+          "text_ko": "돈을 안 쓰고 지켰을 뿐인데 왜 보스라도 쓰러뜨린 기분이지?",
           "emotion_direction": "털썩",
           "portrait_emotion": "serious",
           "source_line": 1055,
@@ -487,7 +487,7 @@
           "id": "STORY_D14_RESULT_WIN_004",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "내일 실제 보스가 옵니다. 기분을 너무 일찍 사용하지 마십시오.",
+          "text_ko": "내일 진짜 보스가 옵니다. 그 성취감은 아껴 두십시오.",
           "emotion_direction": "차분함",
           "portrait_emotion": "stern",
           "source_line": 1056,
@@ -505,7 +505,7 @@
           "id": "STORY_D14_RESULT_WIN_005",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "한쪽이 기준 아래로 내려갔습니다. 이 상태로는 내일 심사를 시작할 수 없습니다.",
+          "text_ko": "한쪽이 기준치 밑으로 떨어졌습니다. 이대로는 내일 심사를 시작할 수 없습니다.",
           "emotion_direction": "침통",
           "portrait_emotion": "accounting",
           "source_line": 1058
@@ -514,7 +514,7 @@
           "id": "STORY_D14_RESULT_WIN_006",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "전투는 이겼는데 준비금을 놓쳤군. 다시 채우자. 여기서 성장을 접진 않아.",
+          "text_ko": "전투는 이겼는데 준비금을 놓쳤군. 다시 채우면 된다. 성장을 포기하진 않아!",
           "emotion_direction": "이를 악묾",
           "portrait_emotion": "serious",
           "source_line": 1059
@@ -523,7 +523,7 @@
           "id": "STORY_D14_RESULT_WIN_007",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "심사 자격은 사라진 게 아니라 보류된 겁니다. 기준을 회복하면 다시 이어집니다.",
+          "text_ko": "심사 자격이 사라진 건 아닙니다. 기준치를 다시 채우면 심사는 이어집니다.",
           "emotion_direction": "차분함",
           "portrait_emotion": "stern",
           "source_line": 1060
@@ -532,7 +532,7 @@
           "id": "STORY_D14_RESULT_WIN_008",
           "speaker_id": "CHR_PYNN",
           "speaker_label": "핀",
-          "text_ko": "기분도 예산제로 운영하네.",
+          "text_ko": "기분까지 예산제로 운영하는 거냐고.",
           "emotion_direction": "피곤함",
           "portrait_emotion": "proud",
           "source_line": 1062
@@ -541,7 +541,7 @@
           "id": "STORY_D14_RESULT_WIN_009",
           "speaker_id": "CHR_PUDDING",
           "speaker_label": "푸딩",
-          "text_ko": "심사를 통과하면 우리 방도 정말 달라져요?",
+          "text_ko": "심사를 통과하면 우리 방도 정말 달라져?",
           "emotion_direction": "기대",
           "portrait_emotion": "happy",
           "source_line": 1063
@@ -550,7 +550,7 @@
           "id": "STORY_D14_RESULT_WIN_010",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "네. 벽과 바닥뿐 아니라 이곳을 보는 왕국의 태도도 달라질 겁니다.",
+          "text_ko": "그렇습니다. 벽과 바닥뿐 아니라 이곳을 대하는 왕국의 시선도 달라질 겁니다.",
           "emotion_direction": "부드러움",
           "portrait_emotion": "stern",
           "source_line": 1064
@@ -559,7 +559,7 @@
           "id": "STORY_D14_RESULT_WIN_011",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "내 방도 생겨?",
+          "text_ko": "그럼 내 방도 따로 생기는 거야?!",
           "emotion_direction": "신남",
           "portrait_emotion": "eager",
           "source_line": 1065
@@ -568,7 +568,7 @@
           "id": "STORY_D14_RESULT_WIN_012",
           "speaker_id": "CHR_GOLDIN",
           "speaker_label": "골딘",
-          "text_ko": "공동 숙소의 벽지가 바뀝니다.",
+          "text_ko": "공동 숙소의 벽지가 새것으로 바뀝니다.",
           "emotion_direction": "즉답",
           "portrait_emotion": "accounting",
           "source_line": 1066
@@ -577,7 +577,7 @@
           "id": "STORY_D14_RESULT_WIN_013",
           "speaker_id": "CHR_GOB",
           "speaker_label": "곱",
-          "text_ko": "그건 내 방이 아니잖아.",
+          "text_ko": "그건 내 방이 아니잖아!",
           "emotion_direction": "실망",
           "portrait_emotion": "eager",
           "source_line": 1067
@@ -586,7 +586,7 @@
           "id": "STORY_D14_RESULT_WIN_014",
           "speaker_id": "CHR_DARKLORD_PLAYER",
           "speaker_label": "마왕",
-          "text_ko": "조금만 기다려. 언젠가는 각자 이름 붙은 방도 만들어 줄 테니까.",
+          "text_ko": "조금만 기다려라. 언젠가는 각자 이름이 걸린 방도 만들어 줄 테니까.",
           "emotion_direction": "따뜻한 허세",
           "portrait_emotion": "soft",
           "source_line": 1068
@@ -595,7 +595,7 @@
           "id": "STORY_D14_RESULT_WIN_015",
           "speaker_id": "CHR_ROLO",
           "speaker_label": "로로",
-          "text_ko": "흰 갑옷이 오고 있어. 한 손에는 검, 다른 손에는 엄청 두꺼운 점검표.",
+          "text_ko": "흰 갑옷이 오고 있습니다! 한 손에는 검, 다른 손에는 엄청 두꺼운 점검표입니다!",
           "emotion_direction": "급한 보고",
           "portrait_emotion": "briefing",
           "source_line": 1069
@@ -604,7 +604,7 @@
           "id": "STORY_D14_RESULT_WIN_016",
           "speaker_id": "CHR_BATI",
           "speaker_label": "바티",
-          "text_ko": "성기사 견습 셀렌입니다. 내일은 칼보다 점검표가 더 귀찮을 겁니다.",
+          "text_ko": "견습 성기사 셀렌입니다. 내일은 칼보다 점검표가 훨씬 성가실 겁니다.",
           "emotion_direction": "무표정",
           "portrait_emotion": "stern",
           "source_line": 1070
