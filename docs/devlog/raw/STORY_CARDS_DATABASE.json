@@ -1,0 +1,1055 @@
+{
+  "schema_version": 1,
+  "project": "마왕님, 마왕성은 누가 지켜요? (Who Guards the Demon Castle?)",
+  "repository": "https://github.com/bluehige/mawangseong-demo",
+  "generated_at": "2026-12-08",
+  "version_baseline": "v1.5.3",
+  "period": "2026-07-01 ~ 2026-12-07",
+  "total_cards": 32,
+  "channel_tags": [
+    "threads",
+    "instagram",
+    "youtube"
+  ],
+  "category_tags": [
+    "bug_failure",
+    "art_ui",
+    "balance_perf",
+    "dialogue_comedy",
+    "design_pivot",
+    "platform_release",
+    "ai_ops",
+    "milestone"
+  ],
+  "cards": [
+    {
+      "id": "SC-01",
+      "title": "개발 2일차: 내 PC에선 보이던 한글이 웹 데모에서 전멸한 날",
+      "date": "2026-07-02",
+      "version": "v0.1 Web",
+      "category": "bug_failure",
+      "channels": [
+        "threads",
+        "instagram",
+        "youtube"
+      ],
+      "hook": "개발 2일차에 웹 빌드를 올렸는데 한글이 전부 증발했다. 심지어 화면엔 '연결: spike_corridor' 코드가 그대로 떴다.",
+      "facts": [
+        "Windows 로컬 실행에서는 OS 시스템 한글 폴백 폰트가 자동 적용되지만 WebAssembly 브라우저 샌드박스에서는 접근 불가.",
+        "project.godot의 gui/theme/custom_font에 .otf를 직접 연결하자 ThemeDB 리소스 경고 발생.",
+        "NotoSansCJKkr-Regular.otf를 명시적 폰트 리소스로 주입해 해결.",
+        "당시 게임 화면은 보라색 와이어프레임 상자 6개에 파란 점 슬라임이 들어 있는 원시 프로토타입."
+      ],
+      "metrics": {
+        "active_day": 2,
+        "rooms": 6
+      },
+      "quotes": [],
+      "screenshots": [
+        "docs/devlog/raw/screenshots/day02_prototype_2026-07-02_web_fontfix.jpg"
+      ],
+      "source_docs": [
+        "docs/WORK_LOG_2026-07-02_WEB_KOREAN_FONT_FIX.md",
+        "docs/devlog/raw/BUGS_AND_FAILURES_RAW.md"
+      ]
+    },
+    {
+      "id": "SC-02",
+      "title": "웹 데모 179 MiB와 GitHub 100MB 벽 정면충돌",
+      "date": "2026-07-13",
+      "version": "v0.2",
+      "category": "platform_release",
+      "channels": [
+        "threads",
+        "youtube"
+      ],
+      "hook": "웹 체험판을 깃허브 페이지에 올리려는데 단일 .pck 파일이 142MB라 푸시부터 막혔다.",
+      "facts": [
+        "v0.2 웹 패키지 전체 용량 179.19 MiB, 단일 .pck 142.48 MiB로 GitHub 100MB 단일 파일 제한 초과.",
+        "Git LFS 추적 도입 및 이후 모바일 경량 패키지 분리로 대응.",
+        "같은 날 고속 시뮬레이션에서 유닛이 웨이포인트를 핑퐁 진동하던 오버슈트 버그도 프레임 변위 도착 반경으로 해결."
+      ],
+      "metrics": {
+        "web_package_mib": 179.19,
+        "pck_mib": 142.48,
+        "stage_active_zones": [
+          376,
+          418,
+          502,
+          576
+        ]
+      },
+      "quotes": [],
+      "screenshots": [
+        "docs/devlog/raw/screenshots/day02_prototype_2026-07-02_web_fontfix.jpg"
+      ],
+      "source_docs": [
+        "docs/V02_RELEASE_QA_2026-07-13.md",
+        "docs/devlog/raw/PLATFORM_RELEASE_SAGA_RAW.md"
+      ]
+    },
+    {
+      "id": "SC-03",
+      "title": "직접 조작을 과감히 버리고 자동전투 + x3 배속으로 전환한 이유",
+      "date": "2026-07-16",
+      "version": "v1.2.0",
+      "category": "design_pivot",
+      "channels": [
+        "threads",
+        "youtube"
+      ],
+      "hook": "유닛을 하나씩 움직이게 만들었더니 전투가 너무 길고 피곤했다. 스탯을 건드리지 않고 템포를 3배 줄인 방법.",
+      "facts": [
+        "단일 유닛 수동 조작과 아군끼리의 몸체 충돌·우회 이동을 제거하고 전역·방 지시 중심 자동전투로 전환.",
+        "공격력·체력을 억지로 올리지 않고 x1 / x1.5 / x2 / x3 배속을 도입.",
+        "DAY 1~3 자동전투 시간이 x1 36.0/35.6/68.7초에서 x3 체감 12.0/11.9/22.9초로 단축.",
+        "Windows 한글 IME 조합이 전역 단축키에 끊기던 입력 버그도 동시 수정."
+      ],
+      "metrics": {
+        "day1_to_3_x1_sec": [
+          36.0,
+          35.6,
+          68.7
+        ],
+        "day1_to_3_x3_sec": [
+          12.0,
+          11.9,
+          22.9
+        ]
+      },
+      "quotes": [],
+      "screenshots": [
+        "docs/devlog/screenshots/v130_03_combat_spectator.jpg"
+      ],
+      "source_docs": [
+        "docs/release/V1_2_RELEASE_NOTES_2026-07-16.md",
+        "docs/devlog/raw/BALANCE_AND_DATA_EXPERIMENTS_RAW.md"
+      ]
+    },
+    {
+      "id": "SC-04",
+      "title": "줄바꿈 문자 1바이트(CRLF vs LF) 때문에 출시가 막힌 날",
+      "date": "2026-08-06",
+      "version": "v1.2.3",
+      "category": "bug_failure",
+      "channels": [
+        "threads",
+        "youtube"
+      ],
+      "hook": "윈도우에서 통과한 빌드가 리눅스에서 해시 불일치로 터졌다. 원인은 눈에 보이지도 않는 줄바꿈 문자 1바이트.",
+      "facts": [
+        "Windows CRLF와 Linux LF 차이 때문에 검증 카탈로그의 파일 blob 해시가 달라지며 v1.2.2 출시 게이트 실패.",
+        "v1.2.3에서 줄바꿈 정규화를 고정하고, 4시간 뒤 입력·가시성 잔여분을 v1.2.4로 긴급 핫픽스."
+      ],
+      "metrics": {
+        "hotfix_gap_hours": 4
+      },
+      "quotes": [],
+      "screenshots": [],
+      "source_docs": [
+        "docs/release/V1_2_3_RELEASE_NOTES_2026-08-06.md",
+        "docs/devlog/raw/BUGS_AND_FAILURES_RAW.md"
+      ]
+    },
+    {
+      "id": "SC-05",
+      "title": "전투에서 져도 골드와 경험치가 남던 '무한 파밍 꼼수' 버그",
+      "date": "2026-08-10",
+      "version": "v1.2.5",
+      "category": "bug_failure",
+      "channels": [
+        "threads",
+        "instagram"
+      ],
+      "hook": "일부러 지고 재도전만 반복하면 만렙을 찍을 수 있는 버그를 잡았다.",
+      "facts": [
+        "전투 패배 후 재도전 시 방금 실패한 전투에서 얻은 골드·마나·EXP·레벨업이 롤백되지 않던 치명적 결함 수정.",
+        "전용 회귀 테스트 V125FailedBattleProgressRollbackTest를 구축해 v1.5.3까지 매 패치마다 실행.",
+        "같은 패치에서 UI에 노출되던 마크다운 백틱과 내부 영문 역할 ID도 일괄 제거."
+      ],
+      "metrics": {
+        "regression_lifetime_months": 4
+      },
+      "quotes": [],
+      "screenshots": [],
+      "source_docs": [
+        "docs/release/V1_2_5_RELEASE_NOTES_2026-08-10.md",
+        "docs/devlog/raw/BUGS_AND_FAILURES_RAW.md"
+      ]
+    },
+    {
+      "id": "SC-06",
+      "title": "한국어 폰트 파일(.otf) 하나에 간체 중국어 1,800자가 다 들어 있었다",
+      "date": "2026-10-07",
+      "version": "v1.2.9 (ZH-CN)",
+      "category": "platform_release",
+      "channels": [
+        "threads",
+        "youtube"
+      ],
+      "hook": "파일명이 NotoSansCJKkr이라서 중국어 폰트를 따로 구할 뻔했는데, Godot TextServer로 1,800자를 실측해 보니 미지원이 0개였다.",
+      "facts": [
+        "NotoSansCJKkr-Regular.otf의 GSUB hani 테이블이 ZHS/KOR/JAN/ZHT/ZHH를 모두 포함함을 확인.",
+        "1,800종 한자를 zh_CN/zh-Hans/ko로 실측: 미지원 0, zh_CN 대 ko 자형 차이 766, zh_CN 대 zh-Hans 차이 0.",
+        "간체 번역 완료 뒤 영문 동적 문구에만 한국어가 남던 BASELINE-EN-01도 동시 수정(396검사 PASS)."
+      ],
+      "metrics": {
+        "hanzi_tested": 1800,
+        "unsupported_glyphs": 0,
+        "sc_vs_ko_glyph_diff": 766,
+        "ui_en_lines": 5344
+      },
+      "quotes": [
+        "미해결항목도 수정하고 최종맞다 싶으면 빌드해서 스팀에 업데이트"
+      ],
+      "screenshots": [],
+      "source_docs": [
+        "docs/handoff/ZH_CN_RELEASE_FINAL_2026-10-07.md",
+        "docs/devlog/raw/PLATFORM_RELEASE_SAGA_RAW.md"
+      ]
+    },
+    {
+      "id": "SC-07",
+      "title": "Steam Cloud 장애로 오해했던 첫 승리 저장 P1 — 해결은 딱 '코드 7줄'",
+      "date": "2026-10-13",
+      "version": "v1.2.11",
+      "category": "bug_failure",
+      "channels": [
+        "threads",
+        "youtube"
+      ],
+      "hook": "스팀 출시 후보에서 새 게임 첫 승리를 하자마자 세이브가 통째로 롤백됐다. 클라우드 장애가 아니라 딱 7줄짜리 버그였다.",
+      "facts": [
+        "새 게임 DAY 1 정상 승리 직후 '진행 중 v4 레거시 회차에는 Update 4 상태를 삽입할 수 없습니다' 오류와 함께 체크포인트 5개가 롤백.",
+        "원인: NativeObjectiveRuntime.before_result()가 의회 모드가 아닌 일반 1회차에서도 빈 dict를 넣어 정상 레거시 보호 검증기를 발동시킴.",
+        "보호 로직을 끄지 않고 생산 코드 7줄(3줄+4줄)만 수정해 첫 승리 15/0, 별도 프로세스 재시작 7/0, Linux 실플레이 PASS."
+      ],
+      "metrics": {
+        "production_lines_changed": 7,
+        "new_game_checks_pass": 15,
+        "restart_checks_pass": 7
+      },
+      "quotes": [
+        "그래 버전문제면 수정해야지 진행하고 보고해"
+      ],
+      "screenshots": [],
+      "source_docs": [
+        "docs/handoff/FIRST_VICTORY_SAVE_P1_2026-10-13.md",
+        "docs/devlog/raw/BUGS_AND_FAILURES_RAW.md"
+      ]
+    },
+    {
+      "id": "SC-08",
+      "title": "2층 사각형 맵을 통째로 버리고 1층 자유 배치 아이소메트릭으로 갈아엎은 대격변",
+      "date": "2026-10-18",
+      "version": "v1.3.0",
+      "category": "art_ui",
+      "channels": [
+        "instagram",
+        "youtube",
+        "threads"
+      ],
+      "hook": "이미 스팀 심사까지 끝낸 게임의 맵 구조를 통째로 갈아엎었다. 65커밋·528파일이 바뀐 v1.3.0 대수술.",
+      "facts": [
+        "기존 2층(1F/2F) 구조는 상층이 추상 사각형 카드 4개(왕관실/계단참/슬롯/금고)로 표시되어 배치 재미가 약했음.",
+        "v1.3.0에서 1층 평면 자유 건설·배치·장식 아이소메트릭 맵으로 전면 교체.",
+        "직후 대화가 끝나면 새 맵이 증발하고 구형 CombatWorkspaceUI로 덮이던 B01 버그까지 긴급 해결."
+      ],
+      "metrics": {
+        "commits": 65,
+        "files_changed": 528
+      },
+      "quotes": [],
+      "screenshots": [
+        "docs/design/v1213_uiux/audit/117_multifloor_valid.jpg",
+        "docs/devlog/screenshots/v130_01_free_placement.jpg",
+        "docs/devlog/screenshots/v130_03_combat_spectator.jpg"
+      ],
+      "source_docs": [
+        "docs/handoff/V130R_FIX_B01_2026-10-18.md",
+        "docs/devlog/raw/ART_AND_UI_EVOLUTION_RAW.md"
+      ]
+    },
+    {
+      "id": "SC-09",
+      "title": "디펜스 게임에서 교전률 0.0%: 몬스터 코앞을 12번 무시하고 왕좌로 산책한 적군",
+      "date": "2026-10-19",
+      "version": "v1.3.0",
+      "category": "bug_failure",
+      "channels": [
+        "threads",
+        "instagram",
+        "youtube"
+      ],
+      "hook": "1층 맵 전투를 처음 돌려봤는데, 적들이 아군 몬스터 코앞을 쓱 지나쳐 왕좌로 직행했다. 교전률 0.0%.",
+      "facts": [
+        "waves.json 148행 중 120행에 양수 objective_priority가 들어가 일반 잡몹까지 모두 목표 직행 AI로 작동.",
+        "DAY 1 실측: 접촉 21회, 교전 0회(0.0%), 무시 통과 12회.",
+        "1차 수정 때는 환술/미끼가 next_objective 웨이포인트를 조기 소비하는 2차 버그가 발생해 함께 봉쇄.",
+        "최종 결과: DAY 1 교전률 0.0% → 83.3%, 무시 통과 12 → 0회, 전체 통과 82 → 26회."
+      ],
+      "metrics": {
+        "waves_rows_affected": "120/148",
+        "day1_engage_before_pct": 0.0,
+        "day1_engage_after_pct": 83.3,
+        "day1_passthrough_before": 12,
+        "day1_passthrough_after": 0
+      },
+      "quotes": [],
+      "screenshots": [
+        "docs/devlog/screenshots/v130_03_combat_spectator.jpg"
+      ],
+      "source_docs": [
+        "docs/handoff/V130R_FIX_ENEMY_ENGAGE_2026-10-19.md",
+        "docs/devlog/raw/BUGS_AND_FAILURES_RAW.md"
+      ]
+    },
+    {
+      "id": "SC-10",
+      "title": "DAY 2 전투 버튼 누르면 조용히 훈련실로 순간이동하던 유령 핫픽스",
+      "date": "2026-10-20",
+      "version": "v1.3.0",
+      "category": "bug_failure",
+      "channels": [
+        "threads"
+      ],
+      "hook": "전투 시작 버튼을 눌렀는데 아무 말도 없이 몬스터 훈련 화면으로 이동한다? 플레이어 입장에선 그냥 버튼 고장이다.",
+      "facts": [
+        "DAY 2에서 특화 1종을 고르지 않고 전투 버튼을 누르면 안내 없이 몬스터 훈련 화면(Lv.1->1, 27/50)으로 강제 전환되던 UX 결함.",
+        "침묵 리다이렉트를 제거하고 명시적 모달 안내 팝업으로 교체."
+      ],
+      "metrics": {},
+      "quotes": [],
+      "screenshots": [],
+      "source_docs": [
+        "docs/handoff/V130R_HOTFIX_BATTLE_BUTTON_2026-10-20.md",
+        "docs/devlog/raw/BUGS_AND_FAILURES_RAW.md"
+      ]
+    },
+    {
+      "id": "SC-11",
+      "title": "자동 색보정 432장 전량 기각 → 3면도 바이블로 57유닛 전원 새로 그린 사연",
+      "date": "2026-10-20",
+      "version": "v1.3.1",
+      "category": "art_ui",
+      "channels": [
+        "youtube",
+        "instagram",
+        "threads"
+      ],
+      "hook": "432장 스프라이트를 자동 색보정으로 퉁치려다 432장 전부 버렸다. 결국 57종을 3면도 바이블부터 다시 그렸다.",
+      "facts": [
+        "Color B 자동 색보정 파일럿: 432/432 전량 기각(핵심 결함률 83%↑). 색만 맞춰서는 선 굵기·등신대·광원 불일치를 못 고침.",
+        "3면도 바이블 + 연결 알파(connected-alpha) 분할 조립 파이프라인 수립 후 57유닛 전원 리드로우.",
+        "직후 마스코트 파란 슬라임(푸딩)만 인게임에서 칙칙해지는 채도 셰이더 덮어쓰기 사건까지 해결."
+      ],
+      "metrics": {
+        "color_b_rejected": "432/432",
+        "units_redrawn": 57
+      },
+      "quotes": [],
+      "screenshots": [
+        "docs/devlog/raw/screenshots/pre_v130_crown6_sprites_sheet.jpg"
+      ],
+      "source_docs": [
+        "docs/handoff/V131_COLOR_B_PILOT_2026-10-20.md",
+        "docs/handoff/V131_REDRAW_BIBLE_PILOT_2026-10-20.md",
+        "docs/handoff/V131_PUDDING_SATURATION_2026-10-21.md"
+      ]
+    },
+    {
+      "id": "SC-12",
+      "title": "건조한 설명문 대사를 생활 코미디로 바꾼 20줄 A/B 대수술",
+      "date": "2026-10-20",
+      "version": "v1.3.1",
+      "category": "dialogue_comedy",
+      "channels": [
+        "instagram",
+        "threads",
+        "youtube"
+      ],
+      "hook": "'회의부터 샌다', '식은땀도 교대로 흘리시죠', '왕좌 옆에서 크게 응원하셨습니다' — 건조했던 마왕성 대사가 빵 터지기까지.",
+      "facts": [
+        "DAY 1 누수 회의 8줄 + DAY 2 니아 도둑질 6줄 + 퐁당 연못 월세 6줄 = 20줄을 원문→1차→A안→B안 4단계로 A/B 테스트.",
+        "영어 B 5줄과 간체 중국어 B 5줄까지 현지화 개그로 검증(동봉 폰트 18~46px × 50후보 = 1,450폭 비교 초과 0).",
+        "B안 채택 후 DAY 1~30 본편 135줄 전면 개편, v1.4.0에서 3,715줄×3언어 추가 교정."
+      ],
+      "metrics": {
+        "pilot_ko_lines": 20,
+        "pilot_en_lines": 5,
+        "pilot_zh_lines": 5,
+        "full_rewrite_lines": 135,
+        "v140_polish_lines_per_lang": 3715
+      },
+      "quotes": [
+        "정확히는 부하 셋이 싸웠고 마왕님은 왕좌 옆에서 크게 응원하셨습니다."
+      ],
+      "screenshots": [
+        "docs/qa/0181_android_before_after.jpg"
+      ],
+      "source_docs": [
+        "docs/devlog/raw/DIALOGUE_COMEDY_SAMPLES_RAW.md",
+        "docs/handoff/V131_DIALOGUE_GAG_PILOT_2026-10-20.md"
+      ]
+    },
+    {
+      "id": "SC-13",
+      "title": "유닛 위 겹치는 이펙트 16개→4개, RTX 3060 Ti 144.37 FPS 전투 타격감 최적화",
+      "date": "2026-10-20",
+      "version": "v1.3.1",
+      "category": "balance_perf",
+      "channels": [
+        "youtube",
+        "threads"
+      ],
+      "hook": "DAY 30 대규모 혼전에서 이펙트가 16겹이나 쌓여 캐릭터가 안 보였다. 숫자를 배칭하고 이펙트를 4분의 1로 줄였다.",
+      "facts": [
+        "DAY 30 C 혼전 기준 유닛 몸체 위 최대 중첩 이펙트 AABB 16개 → 4개(-75%).",
+        "동시 활성 이펙트 26개 → 10개(-61.5%), 데미지 숫자 180ms 윈도우 배칭(69건 병합 / 0건 누락).",
+        "RTX 3060 Ti Vulkan 프레임 제한 해제 실측 144.370 FPS, p95 프레임타임 11.166ms."
+      ],
+      "metrics": {
+        "max_aabb_before": 16,
+        "max_aabb_after": 4,
+        "concurrent_vfx_before": 26,
+        "concurrent_vfx_after": 10,
+        "pc_fps": 144.37,
+        "p95_ms": 11.166
+      },
+      "quotes": [],
+      "screenshots": [
+        "docs/devlog/screenshots/v130_03_combat_spectator.jpg"
+      ],
+      "source_docs": [
+        "docs/handoff/V131_COMBAT_FEEL_FINAL_2026-10-20.md",
+        "docs/devlog/raw/BALANCE_AND_DATA_EXPERIMENTS_RAW.md"
+      ]
+    },
+    {
+      "id": "SC-14",
+      "title": "갤럭시 S23 Ultra 10분 발열 사투 & NDK 29·bundletool Java 메모리 서명기 제작",
+      "date": "2026-10-23",
+      "version": "Android 1.3.1",
+      "category": "platform_release",
+      "channels": [
+        "youtube",
+        "threads"
+      ],
+      "hook": "PC에서 144 FPS 나오던 게임이 갤럭시 S23 울트라에서 10분 만에 뜨거워졌다. 그리고 AAB 서명할 땐 bundletool 버그까지 만났다.",
+      "facts": [
+        "0172b~h 8단계 모바일 최적화: Android 사본 201개 일러스트 압축, 경량 모바일 색보정 셰이더 분리.",
+        "Godot 4.6.3 요구사항(SDK 36 / NDK 29.0.14206865) 세팅 및 사용자가 직접 콘솔에서 RSA-4096 JKS + DPAPI 생성(10분).",
+        "bundletool 1.18.3 CLI가 env: 비밀번호 문법을 미지원해 평문 파일 대신 tools/BundletoolEnv.java로 공식 Java API 메모리 전달 구현.",
+        "최종 AAB 416.8 MB(base 26.7MB + install-time 자산팩 387.9MB), 7/7 분할 APK apksigner PASS."
+      ],
+      "metrics": {
+        "assets_optimized": 201,
+        "aab_bytes": 416879070,
+        "base_download_mb": 26.7,
+        "asset_pack_mb": 387.9,
+        "split_apks_verified": 7
+      },
+      "quotes": [
+        "1 동의해 2 진행해"
+      ],
+      "screenshots": [
+        "docs/devlog/screenshots/v151_heart_mobile.jpg"
+      ],
+      "source_docs": [
+        "docs/handoff/ANDROID_0172h_OPT_2026-10-23.md",
+        "docs/handoff/ANDROID_0173b_AAB_2026-10-24.md"
+      ]
+    },
+    {
+      "id": "SC-15",
+      "title": "진지하게 패배 선언하는 용사 레온 얼굴을 덮어버린 '식량 정산 팝업' 사건",
+      "date": "2026-10-31",
+      "version": "v1.3.3",
+      "category": "bug_failure",
+      "channels": [
+        "instagram",
+        "threads",
+        "youtube"
+      ],
+      "hook": "용사가 '다음엔 매뉴얼에 너희 마왕성 항목을 새로 만들어 오겠다'고 비장하게 말하는데, 얼굴 정중앙에 식량 영수증이 떴다.",
+      "facts": [
+        "실제 Galaxy S23 Ultra 플레이 스크린샷 1장이 잡은 코미디 버그 + 모바일 글자 가독성 이슈.",
+        "프로젝트 전체 UI 노드 50,754개를 전수 감사해 FontReadability 규격(본문 26 / 보조 22 / Android +15%) 통합.",
+        "대화 진행 중 정산 팝업 출력 원천 차단."
+      ],
+      "metrics": {
+        "ui_nodes_audited": 50754,
+        "android_font_boost_pct": 15
+      },
+      "quotes": [
+        "졌다. 다음엔 매뉴얼에 너희 마왕성 항목을 새로 만들어서 오겠다."
+      ],
+      "screenshots": [
+        "docs/qa/0179_before_s23.jpg",
+        "docs/qa/0179b_compare_battle.png"
+      ],
+      "source_docs": [
+        "docs/qa/TEXT_QA_0179.md",
+        "docs/qa/FONT_SIZE_0179b.md",
+        "docs/devlog/raw/BUGS_AND_FAILURES_RAW.md"
+      ]
+    },
+    {
+      "id": "SC-16",
+      "title": "S23 대화창 금테를 뚫고 나온 대사 첫 글자 — 기존 자동검사 무효 선언",
+      "date": "2026-11-01",
+      "version": "v1.3.3",
+      "category": "art_ui",
+      "channels": [
+        "instagram",
+        "threads",
+        "youtube"
+      ],
+      "hook": "자동 검사에선 0건이었는데 실기기 폰을 켜니 글자가 금테 장식을 뚫고 나갔다.",
+      "facts": [
+        "S23 Ultra 실기기에서 대사 첫 글자가 왼쪽 장식 금테 위로 겹치고 우측 상단 '자동 · 꺼짐'이 2줄로 깨짐.",
+        "보호 프레임 인셋(protected frame inset) 도입 + '자동 끔' 단축으로 PC 720p/1080p·Android 2316×1080·3088×1440 전 구간 해결."
+      ],
+      "metrics": {
+        "resolutions_verified": 4
+      },
+      "quotes": [],
+      "screenshots": [
+        "docs/qa/0181_android_before_after.jpg",
+        "docs/qa/0181_user_s23_before.jpg"
+      ],
+      "source_docs": [
+        "docs/qa/0181_DIALOGUE_RENDER.md",
+        "docs/devlog/raw/ART_AND_UI_EVOLUTION_RAW.md"
+      ]
+    },
+    {
+      "id": "SC-17",
+      "title": "앱 아이콘 4종 시안 대결: 512px과 48px에서 모두 살아남은 3번 아이콘",
+      "date": "2026-11-02",
+      "version": "v1.3.3",
+      "category": "art_ui",
+      "channels": [
+        "instagram",
+        "threads"
+      ],
+      "hook": "당신이라면 1~4번 중 어떤 앱 아이콘을 누르겠나요? 48px 작은 폰 화면에서도 귀엽게 보이는 3번이 최종 승리했다.",
+      "facts": [
+        "4가지 앱 아이콘 시안을 512px·96px·48px 3크기로 나란히 검증.",
+        "마왕이 왕관 쓴 파란 슬라임과 미니 성을 끌어안은 3번 시안을 최종 선택해 Android 런처·Windows ICO·Steam 184×184에 일괄 적용."
+      ],
+      "metrics": {
+        "candidates": 4,
+        "preview_sizes_px": [
+          512,
+          96,
+          48
+        ]
+      },
+      "quotes": [],
+      "screenshots": [
+        "docs/qa/0180_icon_candidates.png"
+      ],
+      "source_docs": [
+        "docs/handoff/V133_ICON_0180C_2026-11-02.md",
+        "docs/devlog/raw/ART_AND_UI_EVOLUTION_RAW.md"
+      ]
+    },
+    {
+      "id": "SC-18",
+      "title": "'이게 무슨 승급이야!' — 167장 PNG 전량 폐기 후 32형태 과감 변신 프로젝트",
+      "date": "2026-11-10",
+      "version": "v1.4.0",
+      "category": "art_ui",
+      "channels": [
+        "threads",
+        "instagram",
+        "youtube"
+      ],
+      "hook": "AI에게 '원래 모습 유지하며 승급 그려줘' 했더니 모자만 얹은 167장이 나왔다. 전부 버리고 실루엣부터 갈아엎었다.",
+      "facts": [
+        "첫 파일럿 0183(167 PNG)이 소품 추가 수준에 그쳐 사용자 즉각 반려('이게 무슨 승급이야'), 재사용 금지.",
+        "새 기준 '2단계(과감)': 128px 검은 실루엣에서도 기본형과 확연히 다르게 머리·의상·무기·등·소품 중 4~5요소 교체 + 분기 A/B 수직 vs 수평 축 대조.",
+        "1컷 시안 28장부터 먼저 승인받은 뒤 0183d(87회)·0183e~h(379/550회)·0183f(149/230회) 생산 완료, 최종 QA 미달 0."
+      ],
+      "metrics": {
+        "rejected_pngs": 167,
+        "new_promotion_forms": 32,
+        "species_expanded": 16,
+        "first_pass_miss_rate_pct": 17.5
+      },
+      "quotes": [
+        "이게 무슨 승급이야",
+        "그대로진행해"
+      ],
+      "screenshots": [
+        "docs/devlog/screenshots/v140_promotion_choice.jpg",
+        "docs/devlog/screenshots/v140_promotion_scene.jpg"
+      ],
+      "source_docs": [
+        "docs/design/v140/V140_PROMOTION_DESIGN.md",
+        "docs/devlog/raw/ART_AND_UI_EVOLUTION_RAW.md"
+      ]
+    },
+    {
+      "id": "SC-19",
+      "title": "하루 101커밋! 11월 11일 마왕성 역대 최고 몰입일의 기록",
+      "date": "2026-11-11",
+      "version": "v1.4.0",
+      "category": "milestone",
+      "channels": [
+        "threads",
+        "instagram",
+        "youtube"
+      ],
+      "hook": "승급 32형태의 그림과 전투 행동을 다음 버전으로 안 미루고 한 번에 넣기로 했다. 그날 하루 커밋이 101개 찍혔다.",
+      "facts": [
+        "2026-11-11 하루 동안 단일 브랜치에서 101커밋 달성(전체 73활성일 중 역대 1위).",
+        "1단계 뼈대(556검사) → 2A 특성 18종(325) → 2B 연출(984) → 3단계 애정·추억 20종(1,387) → 4단계 시설 연계(693) → 4.5단계 승급 32형태 행동 연결(1,743)까지 단숨에 돌파."
+      ],
+      "metrics": {
+        "commits_in_one_day": 101,
+        "traits_added": 18,
+        "memories_added": 20,
+        "promotion_forms_wired": 32
+      },
+      "quotes": [],
+      "screenshots": [
+        "docs/devlog/raw/screenshots/v140_growth_review_day20.jpg",
+        "docs/devlog/raw/screenshots/v140_memory_dialogue_slime.jpg"
+      ],
+      "source_docs": [
+        "docs/devlog/raw/TIMELINE_FULL_COMMITS.md",
+        "docs/devlog/raw/AI_MULTI_AGENT_OPS_RAW.md"
+      ]
+    },
+    {
+      "id": "SC-20",
+      "title": "일꾼 AI가 PASS라 보고한 테스트에서 헤드 AI가 버그를 잡아낸 날 (RULE-0002)",
+      "date": "2026-11-13",
+      "version": "v1.4.0 (0190a)",
+      "category": "ai_ops",
+      "channels": [
+        "threads",
+        "youtube"
+      ],
+      "hook": "코딩 AI가 '테스트 전부 통과!'라고 보고했는데, 검증 AI가 임시 폴더에서 직접 다시 돌리니 진짜 버그가 튀어나왔다.",
+      "facts": [
+        "0190a에서 Codex 일꾼이 V140Stage5ATest PASS를 보고했으나, Claude 헤드가 직접 재실행해 타이틀 인장 타입 오류를 적발.",
+        "0190b(27653f2a)에서 수정 후 639검사 PASS 확인.",
+        "이 사건이 .game-wiki의 RULE-0002('일꾼 보고는 원자료·diff·임시 폴더 재실행으로 반드시 교차 검증')의 근거가 됨."
+      ],
+      "metrics": {
+        "stage5a_checks": 639
+      },
+      "quotes": [
+        "1.4.0으로 가자고 만든 건데 왜 1.3.3 얘기냐"
+      ],
+      "screenshots": [],
+      "source_docs": [
+        "docs/devlog/raw/AI_MULTI_AGENT_OPS_RAW.md"
+      ]
+    },
+    {
+      "id": "SC-21",
+      "title": "도둑 1명이 200초 동안 188번 왕복 춤을 추며 전투를 안 끝내주던 버그",
+      "date": "2026-11-13",
+      "version": "v1.4.0 (0190d)",
+      "category": "bug_failure",
+      "channels": [
+        "threads",
+        "youtube",
+        "instagram"
+      ],
+      "hook": "보통 DAY 16 전투가 10분이 지나도 안 끝났다. 로그를 뜯어보니 도둑 1명이 200초 동안 같은 자리를 188번 왔다 갔다 하고 있었다.",
+      "facts": [
+        "웨이브 10/10 종료 후 도둑 1기(HP 410)가 금고(27,12)와 아군 '느릿'(11,8) 사이를 400~600초 구간에서 188회 왕복.",
+        "원인: 80px 안에서 추격을 시작했는데 직각 도로를 우회하는 순간 80px 밖으로 살짝 벗어나 추격을 포기→금고로 복귀→다시 80px 진입의 무한 진동.",
+        "ApprovedBattleController.gd 10줄(약한 참조로 진행 중인 도로 추격 유지) 수정만으로 600초 미종료 → 114.60초 정상 승리."
+      ],
+      "metrics": {
+        "oscillations_in_200s": 188,
+        "before_timeout_sec": 600.0,
+        "after_clear_sec": 114.6,
+        "lines_changed": 10
+      },
+      "quotes": [],
+      "screenshots": [],
+      "source_docs": [
+        "docs/qa/V140_STAGE5D_DAY16_NAVIGATION_FIX_2026-11-13.md",
+        "docs/devlog/raw/BUGS_AND_FAILURES_RAW.md"
+      ]
+    },
+    {
+      "id": "SC-22",
+      "title": "DAY 1 수치 하나 건드렸더니 25일 뒤 DAY 26에서 4연패 벽이 터진 '밸런스 나비효과'",
+      "date": "2026-11-14",
+      "version": "v1.4.0 (0190f)",
+      "category": "balance_perf",
+      "channels": [
+        "threads",
+        "youtube"
+      ],
+      "hook": "1일차 적만 살짝 세게 만들었는데, 25일 뒤 26일차에서 봇이 갑자기 4연패로 뚫렸다. 30일 육성 디펜스의 나비효과.",
+      "facts": [
+        "0190f 후보1은 DAY 1만 압박했는데 시설 구매 7건과 배정이 같았는데도 시드 130403 DAY 26에서 4연패 벽 발생.",
+        "1일차 전투 길이·마나·스킬 시점·활동 EXP·유대·RNG가 연쇄 이동하며 25일 뒤 결과를 바꿈.",
+        "또한 왕좌 체력이 93.81%로 보였던 DAY 17도 실은 수비대 생존자가 3/10~5/10뿐이었던 '왕좌 체력의 착시' 발견."
+      ],
+      "metrics": {
+        "day17_throne_hp_pct": 93.81,
+        "day17_survivors": "3~5 / 10"
+      },
+      "quotes": [],
+      "screenshots": [],
+      "source_docs": [
+        "docs/qa/V140_STAGE5_HARD_FLATTEN_2026-11-14.md",
+        "docs/devlog/raw/BALANCE_AND_DATA_EXPERIMENTS_RAW.md"
+      ]
+    },
+    {
+      "id": "SC-23",
+      "title": "'적 피통만 올리지 말고 식량·비용으로 어렵게 만들자' — 어려움 자원 압박 탄생",
+      "date": "2026-11-14",
+      "version": "v1.4.0 (0192a~b)",
+      "category": "design_pivot",
+      "channels": [
+        "threads",
+        "youtube",
+        "instagram"
+      ],
+      "hook": "'난이도를 꼭 체력·공격력으로만 조절해야 하나?' 개발자의 질문 하나가 어려움 모드를 진짜 경영 전략으로 바꿨다.",
+      "facts": [
+        "0192a에서 시설 비용 1.6배를 시험하자 DAY 15 진입 마나가 118→60으로 말라 스킬이 46→22회로 반토막 나며 벽 발생.",
+        "0192b에서 식량 수입 0.75배(14/21/27/31→10/16/20/23) + 시설·강화 비용 1.3배로 조정해 굶주림 0회·DAY 20+ 출전 92.31%·3/3 완주 달성.",
+        "병영 강화가 DAY 13→16으로 밀리고 출전 수를 9→8명으로 줄이는 진짜 자원 트레이드오프 구현."
+      ],
+      "metrics": {
+        "food_income_scale": 0.75,
+        "facility_cost_scale": 1.3,
+        "starvation_days": 0,
+        "day20_min_deploy_pct": 92.31
+      },
+      "quotes": [
+        "난이도를 꼭 체력·공격력으로만 조절해야 하나? 음식 유지비·골드 같은 자원으로도 되지 않나?",
+        "어려움에 자원 압박 추가"
+      ],
+      "screenshots": [
+        "docs/devlog/screenshots/v140_difficulty_cards.jpg",
+        "docs/devlog/raw/screenshots/v140_difficulty_lower_modal.jpg"
+      ],
+      "source_docs": [
+        "docs/qa/V140_STAGE5H_HARD_RESOURCE_RETUNE_2026-11-17.md",
+        "docs/devlog/raw/BALANCE_AND_DATA_EXPERIMENTS_RAW.md"
+      ]
+    },
+    {
+      "id": "SC-24",
+      "title": "UI에 5단계 글자 크기(64/42/34/28/22px)를 도입했더니 게임 급이 달라졌다 (+주 버튼 1개 함정)",
+      "date": "2026-11-15",
+      "version": "v1.4.0 (0191c~e)",
+      "category": "art_ui",
+      "channels": [
+        "instagram",
+        "threads",
+        "youtube"
+      ],
+      "hook": "글자 양을 줄여도 UI가 밋밋했던 이유: 제목도 28px, 숫자도 28px, 설명도 28px이었다. 그리고 AI에게 '주 버튼 1개'라고 썼더니 나가기 버튼이 빛났다.",
+      "facts": [
+        "0191c에서 난이도 화면의 % 표·스크롤을 싹 날리고 3줄 요약 카드로 정리.",
+        "0191d에서 5단계 타이포(64/42/34/28/22px, 이웃 비율 1.21~1.52배) + 승급 600×600 네모 빛을 둥근 그라디언트로 교체 + 전적 2열 표.",
+        "헤드가 '주 버튼 화면당 1개'라고 예외 없이 적었더니 Codex가 '관리로(나가기)' 버튼을 보라색 주 버튼으로 칠함 → 0191e에서 '0~1개, 나가기 버튼 금지'로 수정."
+      ],
+      "metrics": {
+        "type_scale_px": [
+          64,
+          42,
+          34,
+          28,
+          22
+        ],
+        "ui_states_checked": 5481,
+        "ui_assertions_0191d": 1015862,
+        "ui_assertions_0191e": 1360959
+      },
+      "quotes": [
+        "디자인적으로도 UI 수정계획 짜서 이것도 진행해.",
+        "폰트 크기가 다 비슷해 단조롭다, 중요도에 따라 다르게"
+      ],
+      "screenshots": [
+        "docs/devlog/raw/screenshots/v140_personal_records_and_care.jpg",
+        "docs/devlog/raw/screenshots/v140_facility_upgrade_barracks.jpg",
+        "docs/devlog/raw/screenshots/v140_facility_synergy_decoy_spike.jpg",
+        "docs/devlog/raw/screenshots/v140_result_bond_up.jpg"
+      ],
+      "source_docs": [
+        "docs/qa/V140_STAGE6D_UI_DESIGN_PASS_2026-11-14.md",
+        "docs/devlog/raw/ART_AND_UI_EVOLUTION_RAW.md"
+      ]
+    },
+    {
+      "id": "SC-25",
+      "title": "자동 테스트 1,363,848건 전부 PASS! …근데 개발자가 5분 플레이하자마자 버그 2개 터짐",
+      "date": "2026-11-17",
+      "version": "v1.4.0 (0193a)",
+      "category": "bug_failure",
+      "channels": [
+        "threads",
+        "instagram",
+        "youtube"
+      ],
+      "hook": "자동 UI 검사 136만 건이 실패 0으로 통과했다. 그런데 사람이 켜서 5분 해 보자마자 난이도 버튼이 안 눌리고 몬스터가 깜빡이며 사라졌다.",
+      "facts": [
+        "결함 1: 난이도 카드 몸통이 무반응(상단 336×88 이름 버튼만 작동) — 기존 테스트가 Viewport.push_input 대신 pressed.emit()을 직접 호출해서 못 잡음.",
+        "결함 2: PC Forward+ 전투에서 600프레임 중 277프레임이나 유닛이 증발(슬라임 62·임프 102·고블린 57·탐험가 123) — V131ColorHarmony._process가 AnimatedSprite2D보다 먼저 frame_uv를 갱신.",
+        "모바일은 25일 전(e9f50f99) 이미 고쳤는데 PC만 누락됐고, 라이브 Steam 1.3.3도 170/600프레임 깜빡이고 있었음.",
+        "수정 후 불일치 277→0프레임, 실제 입력 432케이스 + 창 모드 frame_pre_draw 검사 신설(RULE-0001)."
+      ],
+      "metrics": {
+        "headless_checks_before": 1363848,
+        "flicker_frames_v140": "277/600",
+        "flicker_frames_v133_live": "170/600",
+        "flicker_frames_after": "0/600",
+        "real_input_cases": 432
+      },
+      "quotes": [
+        "해 보고 정할게",
+        "1.4.0에서만 고쳐"
+      ],
+      "screenshots": [
+        "docs/devlog/screenshots/v140_flicker_evidence_3frames.png",
+        "docs/devlog/screenshots/v140_difficulty_cards.jpg"
+      ],
+      "source_docs": [
+        "docs/qa/V140_STAGE6F_GUI_FINDINGS_FIX_2026-11-17.md",
+        "docs/devlog/raw/BUGS_AND_FAILURES_RAW.md"
+      ]
+    },
+    {
+      "id": "SC-26",
+      "title": "AI 헤드의 자책골: 옛 지시서를 잘못 넣어서 며칠 만든 밸런스가 1.0으로 초기화됐다",
+      "date": "2026-11-19",
+      "version": "v1.4.0 (0190g)",
+      "category": "ai_ops",
+      "channels": [
+        "threads",
+        "youtube"
+      ],
+      "hook": "코딩 AI의 실수가 아니었다. 지시서를 쓰는 헤드 AI가 옛날 문서로 작업 지시를 넣는 바람에 일꾼 AI가 며칠 고생한 자원 압박을 깔끔하게 초기화했다.",
+      "facts": [
+        "0193a 직후 헤드(Claude)가 최신 0192b 상태를 누락한 옛 0190f 재실행 지시서(0190g)를 투입.",
+        "Codex 일꾼이 지시대로 food_income 0.75·facility_cost 1.3을 둘 다 1.0으로 복원하고 패치노트 6문장까지 되돌림(08cf2746).",
+        "2026-11-23 사용자 결정 '자원 압박으로 복원' → 커밋 5673d250에서 Git 이력으로 100% 무손실 복구(측정 대기 도구 개선만 유지)."
+      ],
+      "metrics": {
+        "handoff_commits_tracked": 29
+      },
+      "quotes": [
+        "자원 압박으로 복원"
+      ],
+      "screenshots": [],
+      "source_docs": [
+        "docs/qa/V140_STAGE5_HARD_FLATTEN_2026-11-14.md",
+        "docs/devlog/raw/AI_MULTI_AGENT_OPS_RAW.md"
+      ]
+    },
+    {
+      "id": "SC-27",
+      "title": "Google Play 비공개 테스트 54명 통과 & 작업트리 통합(DEC-0001)",
+      "date": "2026-11-18",
+      "version": "v1.3.3 → v1.4.1",
+      "category": "platform_release",
+      "channels": [
+        "threads",
+        "youtube"
+      ],
+      "hook": "1인 개발자가 구글 플레이 비공개 테스트 문턱을 넘은 비결: 기존 사주 앱의 비공개 테스터 54명 풀을 그대로 활용했다.",
+      "facts": [
+        "Android 1.3.3 (10304)이 2026-11-14 Google Play 비공개 Alpha 트랙 심사를 통과해 게시됨(테스터 54명).",
+        "2026-11-28 헷갈리던 다중 작업트리(worktrees/v140, v140-art, v131-android)를 단일 저장소로 통합(DEC-0001).",
+        "같은 날 Steam에 1.3.3 → 1.4.1(24종 애착 패치 + 프로필 JSON 24.78MB→1.03MB -95.8% 경량화) 통합 출시."
+      ],
+      "metrics": {
+        "alpha_testers": 54,
+        "profile_json_before_mb": 24.78,
+        "profile_json_after_mb": 1.03,
+        "json_reduction_pct": 95.8
+      },
+      "quotes": [],
+      "screenshots": [
+        "docs/devlog/screenshots/v152_monster_4tabs_pc.jpg"
+      ],
+      "source_docs": [
+        "docs/devlog/raw/PLATFORM_RELEASE_SAGA_RAW.md",
+        "docs/devlog/raw/AI_MULTI_AGENT_OPS_RAW.md"
+      ]
+    },
+    {
+      "id": "SC-28",
+      "title": "쉬움 난이도 적이 보통보다 78% 더 단단했던 황당한 역전 버그",
+      "date": "2026-11-29",
+      "version": "v1.5.0",
+      "category": "balance_perf",
+      "channels": [
+        "threads",
+        "instagram",
+        "youtube"
+      ],
+      "hook": "'쉬움' 모드를 골랐는데 11일차부터 적이 '보통' 모드보다 78% 더 단단했다. 데이터 파일 한 줄의 배신.",
+      "facts": [
+        "normal은 DAY 11~30에 hp 0.3375 보정을 받는데, easy는 DAY 1~30 전체가 hp 0.75로 묶여 유효 배율이 0.600 vs 0.3375(+78%)로 역전.",
+        "DAY 21~24 explorer 체력 배율도 20.10~23.56으로 DAY 25(14.05)·DAY 30(13.79)보다 60% 높았던 기형 구간 동시 적발.",
+        "easy.date_ranges 3구간 분할(0.75/0.38/0.28) + DAY 21~24 0.58배 정규화로 전 구간 단조성 회복.",
+        "길목 자유 배치 3패턴 실험에서 DAY 23 45.9s→20.8s, DAY 30 67.3s→41.8s, 공병 무력화 2.00→0.00회 입증."
+      ],
+      "metrics": {
+        "easy_vs_normal_hp_inversion_pct": 78,
+        "day30_road_free_sec_before": 67.3,
+        "day30_road_free_sec_after": 41.8,
+        "day30_engineer_disable_before": 2.0,
+        "day30_engineer_disable_after": 0.0
+      },
+      "quotes": [],
+      "screenshots": [
+        "docs/devlog/screenshots/v152_03_road_traps_synergy.jpg"
+      ],
+      "source_docs": [
+        "docs/design/reports/V150_STAGE7_BALANCE_AND_ROUTE_EXPERIMENT_2026-11-29.md",
+        "docs/devlog/raw/BALANCE_AND_DATA_EXPERIMENTS_RAW.md"
+      ]
+    },
+    {
+      "id": "SC-29",
+      "title": "엔딩 일러스트 1장까지 놓치지 않은 세계관 정합성: E18 2층 계단 → 1층 대홀 리메이크",
+      "date": "2026-11-29",
+      "version": "v1.5.0",
+      "category": "art_ui",
+      "channels": [
+        "instagram",
+        "youtube",
+        "threads"
+      ],
+      "hook": "게임은 1층 성채로 바뀐 지 오래인데, 엔딩 그림 1장만 아직도 2층 계단에서 싸우고 있었다. 구버전은 박물관에 두고 새로 그렸다.",
+      "facts": [
+        "v1.3.0부터 본편은 1층 맵이지만 E18('두 층, 하나의 왕좌') 엔딩 그림만 2층 계단 다툼 구도로 남아 있던 모순 발견.",
+        "구버전 그림은 docs/art_archive/에 역사 자료로 보존하고, 1층 대홀에서 마왕과 몬스터들이 함께 행진하는 신 일러스트로 교체."
+      ],
+      "metrics": {},
+      "quotes": [],
+      "screenshots": [
+        "docs/art_archive/ending_two_floors_one_throne_legacy_v141.png",
+        "assets/ui/endings/update4/ending_two_floors_one_throne.png"
+      ],
+      "source_docs": [
+        "docs/release/V150_PATCH_NOTES.md",
+        "docs/devlog/raw/ART_AND_UI_EVOLUTION_RAW.md"
+      ]
+    },
+    {
+      "id": "SC-30",
+      "title": "장식 6종에 전투 보너스 부여 & 어려움 Arm A vs Arm B 전략 A/B 실측(-66% 단축)",
+      "date": "2026-12-05",
+      "version": "v1.5.2",
+      "category": "balance_perf",
+      "channels": [
+        "youtube",
+        "instagram",
+        "threads"
+      ],
+      "hook": "꾸미기 전용이던 장식에 소소한 전투 보너스를 붙이고, 길목·함정·장식·권능을 다 쓰는 플레이어(Arm B)와 안 쓰는 플레이어(Arm A)를 붙였다.",
+      "facts": [
+        "장식 6종(횃불/마왕 깃발/해골 더미/자수정/수호 동상/용암 화로, 종류별 최대 3개) 전투 보너스 도입 + 무장식 클리어 보장.",
+        "어려움 A/B 실측: Arm B(풀 전략)는 Arm A(무옵션) 대비 DAY 23 81.0s→27.2s(-66%), DAY 30 115.7s→50.6s(-56%), DAY 30 승률 0.67→1.00(왕좌 피해 0).",
+        "반면 좁은 F등급(DAY 14)에서는 병영 오라(-22%) 밖 전진 배치가 오히려 불리해지는 진짜 포지션 전략성도 확인.",
+        "2회차 모드 선택·전선 선택·의회 5지역·기록실·합동기 UI 5종 통일 마감."
+      ],
+      "metrics": {
+        "day23_speedup_pct": -66,
+        "day30_speedup_pct": -56,
+        "day30_winrate_arm_a": 0.67,
+        "day30_winrate_arm_b": 1.0,
+        "store_screenshots_captured": 36
+      },
+      "quotes": [],
+      "screenshots": [
+        "docs/devlog/raw/screenshots/v152_decor_tray_pc.jpg",
+        "docs/devlog/raw/screenshots/v152_decor_tray_android.jpg",
+        "docs/devlog/raw/screenshots/v152_management_filter_traps.jpg",
+        "docs/devlog/raw/screenshots/v152_mode_select_ngplus.jpg",
+        "docs/devlog/raw/screenshots/v152_front_select_ngplus.jpg",
+        "docs/devlog/raw/screenshots/v152_council_region_select.jpg",
+        "docs/devlog/raw/screenshots/v152_chronicle_archive.jpg",
+        "docs/devlog/raw/screenshots/v152_duo_skill_loadout.jpg"
+      ],
+      "source_docs": [
+        "docs/design/reports/V152_BALANCE_TUNING_REPORT.md",
+        "docs/release/V152_PATCH_NOTES.md"
+      ]
+    },
+    {
+      "id": "SC-31",
+      "title": "출시 직전 실기기 3건 핫픽스: 좌측 고정 2열 HP판 & Android 커스텀 터치 드롭다운",
+      "date": "2026-12-05",
+      "version": "v1.5.3 (10503)",
+      "category": "platform_release",
+      "channels": [
+        "instagram",
+        "threads",
+        "youtube"
+      ],
+      "hook": "Steam·Google Play 프로덕션·STOVE 3대 플랫폼 동시 제출 직전, 폰에서 드롭다운이 안 눌렸다. 커스텀 오버레이를 만들어 그날 밤 끝냈다.",
+      "facts": [
+        "전투 중 유닛이 뭉치면 HP바가 겹치던 문제를 좌측 2열 고정 HP 현황판(BattleFixedHPPanel) + 머리 위 단순 HP바로 해결.",
+        "Android 환경설정에서 Godot 기본 OptionButton 팝업이 터치 불능/화면 이탈하던 문제를 TouchOptionPopupOverlay로 교체.",
+        "바티 이름 안내 대화창 화면 아무 곳이나 터치 진행 대응.",
+        "2026-12-06 Steam Live · Google Play 프로덕션(10503) · STOVE(빌드 55629 DRM) 3대 플랫폼 동시 출격!"
+      ],
+      "metrics": {
+        "v153_hotfix_checks_android": 283,
+        "v153_hotfix_checks_pc": 268,
+        "platforms_submitted": 3
+      },
+      "quotes": [],
+      "screenshots": [
+        "docs/devlog/screenshots/v153_battle_fixed_hp_pc.jpg",
+        "docs/devlog/screenshots/v153_battle_fixed_hp_mobile.jpg",
+        "docs/devlog/screenshots/v153_android_touch_dropdown.jpg"
+      ],
+      "source_docs": [
+        "docs/release/V153_PATCH_NOTES.md",
+        "docs/devlog/raw/PLATFORM_RELEASE_SAGA_RAW.md"
+      ]
+    },
+    {
+      "id": "SC-32",
+      "title": "7주간 368커밋 밀려 있던 GitHub main을 규칙 우회 없이 정면 PR(#112)로 돌파한 날",
+      "date": "2026-12-07",
+      "version": "v1.5.3",
+      "category": "platform_release",
+      "channels": [
+        "threads",
+        "youtube"
+      ],
+      "hook": "로컬엔 v1.5.3인데 깃허브 main은 7주 전 v1.3.0에 멈춰 있었다. 보호 규칙을 끄지 않고 368커밋을 정면 CI 통과로 합쳤다.",
+      "facts": [
+        "GitHub Ruleset 18864533(GH013: PR 필수 + repository-policy CI 필수)으로 직접 푸시가 차단되어 있던 상태(INC-2026-0003).",
+        "v1.5.0 신규 이미지 11장의 SOURCE.md 정식 등록 + 정책 검증 스크립트 정합화 + 유튜브 개발기 아카이브 34스크린샷 포함 PR #112 제출.",
+        "GitHub Actions repository-policy 7분 52초 정면 PASS → main 병합 및 v1.3.0/v1.5.1/v1.5.2/v1.5.3 GitHub Releases 일괄 발행."
+      ],
+      "metrics": {
+        "commits_synced": 368,
+        "pr_number": 112,
+        "ci_duration_sec": 472,
+        "releases_published": 4
+      },
+      "quotes": [],
+      "screenshots": [
+        "docs/devlog/screenshots/v153_battle_counter_fixed_hp_pc.jpg"
+      ],
+      "source_docs": [
+        "docs/devlog/raw/PLATFORM_RELEASE_SAGA_RAW.md",
+        "docs/devlog/raw/TIMELINE_FULL_COMMITS.md"
+      ]
+    }
+  ]
+}
