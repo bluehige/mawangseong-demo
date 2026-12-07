@@ -353,6 +353,47 @@ The real changed file is assets/sprites/actual_monster.png.
     Add-ReviewedHandoff $mappedImage $mappedImageReview
     Assert-PolicyPass "image with exact source mapping" (Invoke-Policy $mappedImage)
 
+    $antigravityImage = New-PolicyFixture "antigravity-mapped-image"
+    Write-TextFile (
+        Join-Path $antigravityImage.Repository "assets/sprites/new_trap.png"
+    ) "runtime trap image"
+    Write-TextFile (
+        Join-Path $antigravityImage.Repository "assets/source/imagegen/new_trap/source.png"
+    ) "source trap image"
+    Write-TextFile (
+        Join-Path $antigravityImage.Repository "assets/source/imagegen/new_trap/SOURCE.md"
+    ) @"
+# New trap image source
+
+- Generation model: Antigravity image-generator
+- Generated date: 2026-11-29
+- Target version: v1.5.0
+- Source image path: assets/source/imagegen/new_trap/source.png
+- Runtime image path: assets/sprites/new_trap.png
+"@
+    $antigravityReview = Commit-ReviewTarget $antigravityImage "art: add Antigravity mapped image"
+    Add-ReviewedHandoff $antigravityImage $antigravityReview
+    Assert-PolicyPass "image with Antigravity source mapping" (Invoke-Policy $antigravityImage)
+
+    $sourceOnlyImage = New-PolicyFixture "source-only-image"
+    Write-TextFile (
+        Join-Path $sourceOnlyImage.Repository "assets/source/imagegen/rejected_pilot/concept.png"
+    ) "archived concept image"
+    Write-TextFile (
+        Join-Path $sourceOnlyImage.Repository "assets/source/imagegen/rejected_pilot/SOURCE.md"
+    ) @"
+# Archived source-only concept
+
+- Generation model: GPT internal image generation
+- Generated date: 2026-11-10
+- Target version: 1.4.0
+- Source image path: assets/source/imagegen/rejected_pilot/concept.png
+- Runtime image path: N/A
+"@
+    $sourceOnlyReview = Commit-ReviewTarget $sourceOnlyImage "art: add archived source-only concept"
+    Add-ReviewedHandoff $sourceOnlyImage $sourceOnlyReview
+    Assert-PolicyPass "archived source-only image with N/A runtime path" (Invoke-Policy $sourceOnlyImage)
+
     $marketingImage = New-PolicyFixture "mapped-steam-marketing"
     Write-TextFile (Join-Path $marketingImage.Repository "marketing/steam/promo/promo.png") "promotional image"
     Write-TextFile (Join-Path $marketingImage.Repository "assets/source/imagegen/promo/source.png") "promotional source"
